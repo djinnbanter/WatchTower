@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1,
+  "ledger_seq": 1,
+  "activity": {
+    "scanned_at": "<TS>",
+    "new_count": 2,
+    "events": [
+      {
+        "time": "<TS-IN>",
+        "type": "performance_spike",
+        "detail": "Lag stayed after the last player left",
+        "source": "scan"
+      },
+      {
+        "time": "<TS-IN>",
+        "type": "performance_spike",
+        "detail": "Sticky lag after players left",
+        "source": "scan"
+      }
+    ]
+  }
+}

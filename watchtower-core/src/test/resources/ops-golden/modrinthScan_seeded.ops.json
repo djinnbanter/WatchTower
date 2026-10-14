@@ -1,0 +1,736 @@
+{
+  "schema_version": 3,
+  "startup_profile": {
+    "total_sec": 12.5,
+    "total_source": "wall_clock",
+    "vanilla_done_sec": 3.1,
+    "wall_clock_sec": 12.5,
+    "done_at": "<TS-SEED>",
+    "phases": [
+      {
+        "id": "construct",
+        "label": "Mod construct",
+        "sec": 7
+      },
+      {
+        "id": "registries",
+        "label": "Registries",
+        "sec": 2
+      }
+    ],
+    "slowest": [
+      {
+        "phase": "construct",
+        "sec": 7
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "status": "ok",
+    "source": "latest_log_last_boot"
+  },
+  "updated_at": "<TS>",
+  "mods_deep": {
+    "updated_at": "<TS-SEED>",
+    "trigger": "jar_change",
+    "class_index": {
+      "status": "ready",
+      "jar_count": 2,
+      "entry_count": 4096,
+      "jars_rebuilt": 1,
+      "jars_reused": 1,
+      "from_cache": false,
+      "built_at": "<TS-SEED>"
+    },
+    "corrupt_jars": [],
+    "config_health": [],
+    "status": "ok",
+    "max_jars_per_wake": 32
+  },
+  "ops_cache_seq": 41,
+  "ledger_seq": 7,
+  "activity": {
+    "scanned_at": "<TS-SEED>",
+    "new_count": 2,
+    "events": [
+      {
+        "time": "<TS-SEED>",
+        "type": "lag_incident",
+        "detail": "Lag spike inc-seed-a",
+        "source": "scan",
+        "incident_id": "inc-seed-a"
+      },
+      {
+        "time": "<TS-SEED>",
+        "type": "clean_stop",
+        "detail": "Server stopped cleanly",
+        "source": "scan"
+      },
+      {
+        "time": "<TS-SEED>",
+        "type": "mod_jar_updated",
+        "detail": "examplecore-1.4.2.jar",
+        "source": "scan",
+        "path": "examplecore-1.4.2.jar"
+      }
+    ]
+  },
+  "mod_log_errors": {
+    "scanned_at": "<TS-SEED>",
+    "new_count": 3,
+    "entries": [
+      {
+        "mod_id": "examplecore",
+        "top_category": "logger_error",
+        "total": 3,
+        "by_category": {
+          "logger_error": 3
+        },
+        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:widget",
+        "last_seen_epoch": <EPOCH-SEED>
+      },
+      {
+        "mod_id": "samplelib",
+        "top_category": "missing_dependency",
+        "total": 1,
+        "by_category": {
+          "missing_dependency": 1
+        },
+        "sample_line": "[main/ERROR] [samplelib/]: Missing optional dependency exampleapi",
+        "last_seen_epoch": <EPOCH-SEED>
+      },
+      {
+        "mod_id": "oldmod",
+        "top_category": "logger_error",
+        "total": 5,
+        "by_category": {
+          "logger_error": 5
+        },
+        "sample_line": "[Server thread/ERROR] [oldmod/]: Failed to read old data file",
+        "last_seen_epoch": <EPOCH-SEED>
+      }
+    ]
+  },
+  "mod_issues": {
+    "updated_at": "<TS-SEED>",
+    "active_count": 1,
+    "entries": [
+      {
+        "id": "MOD-examplecore-1",
+        "mod_id": "examplecore",
+        "severity": "warning",
+        "time": "<TS-SEED>",
+        "title": "examplecore - 3 log errors (logger error)",
+        "narrative": "examplecore logged 3 errors since the last scan.",
+        "top_category": "logger_error",
+        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:widget",
+        "source": "scan",
+        "resolved": false,
+        "hints": [
+          "Check the examplecore config for the recipe id."
+        ]
+      }
+    ]
+  },
+  "silent_fails": {
+    "scanned_at": "<TS-SEED>",
+    "new_count": 1,
+    "entries": [
+      {
+        "kind": "script_error",
+        "severity": "warning",
+        "title": "Script failed quietly",
+        "time": "<TS-SEED>",
+        "path": "kubejs/server_scripts/example.js",
+        "line": 12,
+        "sample_line": "Error in \u0027ServerEvents.recipes\u0027: example is not defined",
+        "key": "script_error|kubejs/server_scripts/example.js:12",
+        "first_seen": "<TS-SEED>",
+        "first_seen_epoch": <EPOCH-SEED>,
+        "last_seen": "<TS-SEED>",
+        "last_seen_epoch": <EPOCH-SEED>
+      },
+      {
+        "kind": "script_error",
+        "severity": "warning",
+        "title": "Script failed quietly",
+        "time": "<TS-SEED>",
+        "path": "kubejs/server_scripts/old.js",
+        "line": 3,
+        "sample_line": "Error in \u0027ServerEvents.tags\u0027: old is not defined",
+        "key": "script_error|kubejs/server_scripts/old.js:3",
+        "first_seen": "<TS-SEED>",
+        "first_seen_epoch": <EPOCH-SEED>,
+        "last_seen": "<TS-SEED>",
+        "last_seen_epoch": <EPOCH-SEED>
+      }
+    ]
+  },
+  "join_clinic": {
+    "scanned_at": "<TS-SEED>",
+    "new_count": 1,
+    "entries": [
+      {
+        "key": "mod_mismatch|alex_example|examplecore",
+        "kind": "mod_mismatch",
+        "platform": "java",
+        "player": "alex_example",
+        "reason": "Client is missing mod examplecore",
+        "confidence": "high",
+        "time": "<TS-SEED>",
+        "sample_line": "alex_example lost connection: Mod mismatch"
+      }
+    ]
+  },
+  "log_stale": {
+    "checked_at": "<TS-SEED>",
+    "active": false,
+    "gap_minutes": 2,
+    "last_mtime": "<TS-SEED>"
+  },
+  "right_now": {
+    "updated_at": "<TS-SEED>",
+    "signals": [
+      {
+        "type": "mod_errors",
+        "label": "1 mod log error",
+        "severity": "warning",
+        "tab": "mods"
+      }
+    ]
+  },
+  "scorecard": {
+    "low_tps_minutes_24h": 4,
+    "low_tps_minutes_7d": 19,
+    "mspt_p95_24h": 41.5,
+    "mspt_jitter_max_24h": 12.25
+  },
+  "disk_jump": {
+    "active": false,
+    "disk_use_pct": 71,
+    "baseline_disk_use_pct": 70,
+    "delta_pct": 1,
+    "scanned_at": "<TS-SEED>"
+  },
+  "disk_projection": {
+    "lookback_hours": 24,
+    "disk_free_gb": 250.5,
+    "disk_use_pct": 71,
+    "sample_minutes": 1380,
+    "verdict": "stable",
+    "confidence": "medium",
+    "message": "Disk use is flat over the last 24 hours.",
+    "scanned_at": "<TS-SEED>"
+  },
+  "world_pressure": {
+    "census_at": "<TS-SEED>",
+    "learning": false,
+    "correlated_with_mspt": false,
+    "correlation": {
+      "correlated": false,
+      "minutes": 0
+    },
+    "dimensions": [
+      {
+        "id": "minecraft:overworld",
+        "entities": 310,
+        "items": 42,
+        "living": 150,
+        "loaded_chunks": 900,
+        "forced_chunks": 0,
+        "spawn_chunks": 25,
+        "mod_forced_chunks": 0,
+        "players": 2,
+        "unattended": false,
+        "top_types": [
+          "minecraft:cow",
+          "minecraft:item"
+        ],
+        "label": "Overworld",
+        "baseline": {
+          "entities_p50": 250,
+          "entities_p95": 400,
+          "chunks_p95": 950,
+          "sample_minutes": 600
+        }
+      }
+    ],
+    "classifiers": [
+      {
+        "kind": "entity_cluster",
+        "dimension": "minecraft:overworld",
+        "severity": "warning",
+        "label": "Entities are clustered",
+        "first_seen": "<TS-SEED>",
+        "last_seen": "<TS-SEED>"
+      }
+    ],
+    "streaks": {
+      "minecraft:overworld": 3
+    },
+    "chunk_write_streaks": {},
+    "meters": {
+      "write_await_ms": 0.9,
+      "write_warn_ms": 50,
+      "pregen_active": false,
+      "chunk_growth_label": "Steady"
+    },
+    "scanned_at": "<TS-SEED>"
+  },
+  "backups_live": {
+    "scanned_at": "<TS-SEED>",
+    "last_backup": {
+      "status": "ok",
+      "age_days": 0.25,
+      "age_hours": 6.0,
+      "path": "backups/world-b.zip"
+    },
+    "status": "ok",
+    "inventory": [
+      {
+        "path": "backups/world-a.zip",
+        "size_gb": 1.25,
+        "mtime": 1780000000
+      },
+      {
+        "path": "backups/world-b.zip",
+        "size_gb": 1.5,
+        "mtime": 1780003600,
+        "verify": {
+          "status": "ok",
+          "checked_at": "<TS-SEED>",
+          "entries": 120
+        }
+      }
+    ],
+    "inventory_summary": {
+      "file_count": 2,
+      "total_gb": 2.8
+    }
+  },
+  "backup_external": {
+    "configured": true,
+    "via": "file",
+    "marker_path": "backup-heartbeat.json",
+    "received_at": "<TS-SEED>",
+    "updated_at": "<TS-SEED>",
+    "status": "failed",
+    "detail": "Last backup job reported an error",
+    "stale": true
+  },
+  "incident_stories": [],
+  "issues_live": [
+    {
+      "id": "DISK_HIGH",
+      "key": "DISK_HIGH",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "<TS-SEED>",
+      "last_seen": "<TS-SEED>",
+      "last_evidence_at": "<TS-SEED>",
+      "evidence_fingerprint": "disk_high:71",
+      "source": "ops",
+      "message": "Disk usage is 71% on the server volume.",
+      "evidence_refs": [
+        "ops:disk_jump"
+      ],
+      "fix_steps": [
+        "Delete old backups from the server volume.",
+        "Move the world backups to another drive."
+      ],
+      "enriched_at": "<TS-SEED>"
+    },
+    {
+      "id": "BACKUP_STALE",
+      "key": "BACKUP_STALE",
+      "severity": "info",
+      "status": "reviewed",
+      "first_seen": "<TS-SEED>",
+      "last_seen": "<TS-SEED>",
+      "last_evidence_at": "<TS-SEED>",
+      "evidence_fingerprint": "backup_stale:30",
+      "source": "ops",
+      "message": "The last backup is older than expected.",
+      "evidence_refs": [
+        "ops:backups_live"
+      ],
+      "fix_steps": [
+        "Check that the backup job is still running."
+      ],
+      "enriched_at": "<TS-SEED>",
+      "resolved_at": "<TS-SEED>"
+    }
+  ],
+  "issues_live_updated_at": "<TS-SEED>",
+  "running_mods": {
+    "scanned_at": "<TS-SEED>",
+    "count": 2,
+    "mods": [
+      {
+        "id": "examplecore",
+        "version": "1.4.2",
+        "display_name": "Example Core",
+        "jar_file": "examplecore-1.4.2.jar",
+        "jar_in_jar": [
+          {
+            "id": "samplenested",
+            "version": "?",
+            "nested_path": "META-INF/jarjar/samplenested-2.0.0.jar"
+          }
+        ],
+        "nested_mod_ids": [
+          "samplenested"
+        ]
+      },
+      {
+        "id": "samplelib",
+        "version": "0.9.1",
+        "display_name": "Sample Lib",
+        "jar_file": "samplelib-0.9.1.jar",
+        "jar_in_jar": [],
+        "nested_mod_ids": []
+      }
+    ]
+  },
+  "mods_inventory": {
+    "scanned_at": "<TS-SEED>",
+    "diff": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "jar": "examplecore-1.4.2.jar",
+          "mod_id": "examplecore",
+          "display_name": "Example Core",
+          "version": "1.4.2",
+          "mtime": 1780000000,
+          "size": 2048000,
+          "change": "changed",
+          "prev_version": "1.4.1",
+          "prev_jar": "examplecore-1.4.1.jar",
+          "prev_size": 2040000,
+          "prev_mtime": 1779000000
+        }
+      ],
+      "drift": [],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1,
+      "drift_count": 0,
+      "has_changes": true
+    },
+    "tldr": "1 updated since last report",
+    "jar_count": 2
+  },
+  "crashes": {
+    "scanned_at": "<TS-SEED>",
+    "count": 2,
+    "unreviewed": 2,
+    "latest": {
+      "file": "crash-a.txt",
+      "mtime": 1780001000,
+      "size": 5120,
+      "source": "scan",
+      "display_label": "Example crash in examplecore",
+      "failure_kind": "mod_exception",
+      "primary_mod_id": "examplecore",
+      "stall_mod_id": "samplelib",
+      "exception": "java.lang.IllegalStateException: prior failure",
+      "summary": "Example summary from the earlier scan",
+      "plain_english": "A mod stopped the server while loading.",
+      "category": "mod_load",
+      "suspect_mod_id": "examplecore",
+      "likely_cause": "examplecore",
+      "confidence": "high",
+      "manual_review": true,
+      "fix_hints": [
+        "Update examplecore to the newest build."
+      ],
+      "fingerprint": "crash-a.txt|1780001000|5120",
+      "acknowledged": false
+    },
+    "latest_unreviewed": {
+      "file": "crash-a.txt",
+      "mtime": 1780001000,
+      "size": 5120,
+      "source": "scan",
+      "display_label": "Example crash in examplecore",
+      "failure_kind": "mod_exception",
+      "primary_mod_id": "examplecore",
+      "stall_mod_id": "samplelib",
+      "exception": "java.lang.IllegalStateException: prior failure",
+      "summary": "Example summary from the earlier scan",
+      "plain_english": "A mod stopped the server while loading.",
+      "category": "mod_load",
+      "suspect_mod_id": "examplecore",
+      "likely_cause": "examplecore",
+      "confidence": "high",
+      "manual_review": true,
+      "fix_hints": [
+        "Update examplecore to the newest build."
+      ],
+      "fingerprint": "crash-a.txt|1780001000|5120",
+      "acknowledged": false
+    },
+    "entries": [
+      {
+        "file": "crash-a.txt",
+        "mtime": 1780001000,
+        "size": 5120,
+        "source": "scan",
+        "display_label": "Example crash in examplecore",
+        "failure_kind": "mod_exception",
+        "primary_mod_id": "examplecore",
+        "stall_mod_id": "samplelib",
+        "exception": "java.lang.IllegalStateException: prior failure",
+        "summary": "Example summary from the earlier scan",
+        "plain_english": "A mod stopped the server while loading.",
+        "category": "mod_load",
+        "suspect_mod_id": "examplecore",
+        "likely_cause": "examplecore",
+        "confidence": "high",
+        "manual_review": true,
+        "fix_hints": [
+          "Update examplecore to the newest build."
+        ],
+        "fingerprint": "crash-a.txt|1780001000|5120",
+        "acknowledged": false
+      },
+      {
+        "file": "crash-b.txt",
+        "mtime": 1779900000,
+        "size": 4096,
+        "source": "scan",
+        "display_label": "Out of memory while loading",
+        "failure_kind": "out_of_memory",
+        "acknowledged": false
+      }
+    ]
+  },
+  "player_directory": {
+    "scanned_at": "<TS-SEED>",
+    "world_name": "world",
+    "players": [
+      {
+        "name": "alex_example",
+        "online": false,
+        "last_seen_at": "<TS-SEED>"
+      }
+    ],
+    "online_count": 0,
+    "known_count": 1
+  },
+  "external_kill": {
+    "detected_at": "<TS-SEED>",
+    "killed_at": "<TS-SEED>",
+    "failure_kind": "external_kill",
+    "subtype": "panel_watchdog",
+    "confidence": "low",
+    "kernel_log_readable": false,
+    "session_boot_at": "<TS-SEED>",
+    "evidence": [],
+    "recent": [],
+    "display_label": "Force-killed from outside the server",
+    "plain_english": "The server stopped abruptly with no clean shutdown.",
+    "likely_cause": "Panel watchdog or external force-kill",
+    "fix_hints": [
+      "Raise the panel stop timeout."
+    ]
+  },
+  "soft_hang": {
+    "active": true,
+    "phase": "ticking",
+    "stall_seconds": 48,
+    "effective_threshold_seconds": 30,
+    "started_at": "<TS-SEED>",
+    "last_tick_at": "<TS-SEED>",
+    "tick_count": 5120
+  },
+  "weekly_digest": {
+    "history": [
+      {
+        "id": "digest-seed-2",
+        "generated_at": "<TS-SEED>",
+        "trigger": "auto",
+        "window_days": 7,
+        "period_start": "<TS-SEED>",
+        "period_end": "<TS-SEED>",
+        "grade": "healthy",
+        "grade_word": "Healthy",
+        "grade_prev": "healthy",
+        "grade_trend": "same",
+        "crashes": {
+          "count": 0
+        },
+        "disk": {},
+        "performance": {
+          "mspt_avg": 22.5,
+          "trend": "steady"
+        },
+        "mods": {
+          "added": 0,
+          "removed": 0,
+          "changed": 1
+        },
+        "summary": "This week: grade Healthy, 0 crashes."
+      },
+      {
+        "id": "digest-seed-1",
+        "generated_at": "<TS-SEED>",
+        "trigger": "auto",
+        "window_days": 7,
+        "period_start": "<TS-SEED>",
+        "period_end": "<TS-SEED>",
+        "grade": "degraded",
+        "grade_word": "Degraded",
+        "grade_prev": "healthy",
+        "grade_trend": "worse",
+        "crashes": {
+          "count": 1
+        },
+        "disk": {},
+        "performance": {
+          "mspt_avg": 30.25,
+          "trend": "worse"
+        },
+        "mods": {
+          "added": 1,
+          "removed": 0,
+          "changed": 0
+        },
+        "summary": "This week: grade Degraded, 1 crash."
+      }
+    ],
+    "updated_at": "<TS-SEED>"
+  },
+  "report_reconcile_at": "<TS-SEED>",
+  "lag_issues": {
+    "updated_at": "<TS-SEED>",
+    "active_count": 3,
+    "entries": [
+      {
+        "id": "LAG-inc-seed-a",
+        "incident_id": "inc-seed-a",
+        "severity": "warning",
+        "time": "<TS-SEED>",
+        "title": "Lag spike - MSPT 85ms - TPS 11.8",
+        "narrative": "The server fell behind for about a minute.",
+        "hints": [
+          "Check entity counts near spawn."
+        ],
+        "findings": [],
+        "metrics": {
+          "tps": 11.8,
+          "mspt": 85.0,
+          "players_online": 2
+        },
+        "players": [],
+        "resolved": false
+      },
+      {
+        "id": "LAG-inc-seed-b",
+        "incident_id": "inc-seed-b",
+        "severity": "warning",
+        "time": "<TS-SEED>",
+        "title": "Lag spike - MSPT 70ms - TPS 14.2",
+        "narrative": "A shorter slowdown, already over.",
+        "hints": [],
+        "findings": [],
+        "metrics": {
+          "tps": 14.2,
+          "mspt": 70.0,
+          "players_online": 1
+        },
+        "players": [],
+        "resolved": true,
+        "resolved_at_epoch": <EPOCH-SEED>
+      },
+      {
+        "id": "LAG-inc-seed-c",
+        "incident_id": "inc-seed-c",
+        "severity": "warning",
+        "time": "<TS-SEED>",
+        "title": "Lag spike - MSPT 62ms - TPS 15.9",
+        "narrative": "A brief slowdown that looks over.",
+        "hints": [],
+        "findings": [],
+        "metrics": {
+          "tps": 15.9,
+          "mspt": 62.0,
+          "players_online": 2
+        },
+        "players": [],
+        "resolved": false,
+        "resolved_at_epoch": <EPOCH-SEED>
+      },
+      {
+        "id": "LAG-inc-seed-old",
+        "incident_id": "inc-seed-old",
+        "severity": "warning",
+        "time": "<TS-SEED>",
+        "title": "Lag spike - MSPT 90ms - TPS 10.5",
+        "narrative": "An older slowdown from a few days ago.",
+        "hints": [],
+        "findings": [],
+        "metrics": {
+          "tps": 10.5,
+          "mspt": 90.0,
+          "players_online": 3
+        },
+        "players": [],
+        "resolved": false
+      }
+    ]
+  },
+  "mods_light": {
+    "updated_at": "<TS-SEED>",
+    "trigger": "jar_change",
+    "mods": [
+      {
+        "id": "examplecore",
+        "version": "1.4.2",
+        "display_name": "Example Core",
+        "jar_file": "examplecore-1.4.2.jar",
+        "jar_in_jar": [],
+        "nested_mod_ids": [],
+        "world_risk": {
+          "level": "none",
+          "reasons": [],
+          "checked": [
+            "world_dimension_folders"
+          ],
+          "not_checked": [
+            "block_entity_nbt_scan"
+          ]
+        },
+        "dependents_count": 1
+      }
+    ]
+  },
+  "modrinth_scan": {
+    "updated_at": "<TS>",
+    "updates": [
+      {
+        "mod_id": "samplelib",
+        "current_version": "0.9.2",
+        "latest_version": "1.0.0"
+      }
+    ],
+    "mods": [
+      {
+        "mod_id": "samplelib",
+        "matched": true
+      }
+    ],
+    "client_only_mods_summary": {
+      "count": 1,
+      "mods": [
+        "examplemap"
+      ]
+    }
+  },
+  "last_support_compose_at": "<TS-SEED>",
+  "zz_future_section": {
+    "kept": true
+  }
+}

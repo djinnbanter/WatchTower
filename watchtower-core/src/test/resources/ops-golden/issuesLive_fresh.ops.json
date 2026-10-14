@@ -1,0 +1,27 @@
+{
+  "schema_version": 3,
+  "issues_live": [
+    {
+      "id": "MOD_ERRORS",
+      "key": "MOD_ERRORS",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "<TS-IN>",
+      "last_seen": "<TS-IN>",
+      "last_evidence_at": "<TS-IN>",
+      "evidence_fingerprint": "mod_errors:2",
+      "source": "ops",
+      "message": "Two mods logged errors.",
+      "evidence_refs": [
+        "ops:mod_issues"
+      ],
+      "fix_steps": [
+        "Open the Mods tab and read the newest error."
+      ],
+      "enriched_at": "<TS-IN>"
+    }
+  ],
+  "issues_live_updated_at": "<TS>",
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

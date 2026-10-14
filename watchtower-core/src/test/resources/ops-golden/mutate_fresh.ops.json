@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "player_directory": {
+    "scanned_at": "<TS-IN>",
+    "world_name": "world",
+    "players": [
+      {
+        "name": "sam_example",
+        "online": true
+      }
+    ],
+    "online_count": 1,
+    "known_count": 1
+  },
+  "updated_at": "<TS>"
+}

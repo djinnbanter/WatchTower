@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "mods_deep": {
+    "updated_at": "<TS-IN>",
+    "trigger": "manual",
+    "class_index": {
+      "status": "ready",
+      "jar_count": 3,
+      "entry_count": 8192
+    },
+    "corrupt_jars": [],
+    "status": "ok"
+  },
+  "updated_at": "<TS>"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 3,
+  "backup_external": {
+    "configured": true,
+    "via": "file",
+    "marker_path": "backup-heartbeat.json",
+    "received_at": "<TS-IN>",
+    "status": "ok",
+    "stale": false
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

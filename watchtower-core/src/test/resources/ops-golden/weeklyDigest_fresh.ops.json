@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "weekly_digest": {
+    "history": [
+      {
+        "id": "digest-new",
+        "generated_at": "<TS-IN>",
+        "trigger": "manual",
+        "window_days": 7,
+        "grade": "degraded",
+        "crashes": {
+          "count": 2
+        },
+        "summary": "This week: grade Degraded, 2 crashes."
+      }
+    ],
+    "updated_at": "<TS>"
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

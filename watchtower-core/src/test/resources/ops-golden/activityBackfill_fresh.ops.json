@@ -1,0 +1,25 @@
+{
+  "schema_version": 3,
+  "activity": {
+    "scanned_at": "<TS>",
+    "new_count": 5,
+    "backfill_active": true,
+    "events": [
+      {
+        "time": "<TS-IN>",
+        "type": "world_save",
+        "detail": "World saved",
+        "source": "scan"
+      },
+      {
+        "time": "<TS-IN>",
+        "type": "player_join",
+        "detail": "sam_example joined",
+        "source": "scan"
+      }
+    ]
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1,
+  "ledger_seq": 1
+}

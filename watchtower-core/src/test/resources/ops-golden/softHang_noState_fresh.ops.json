@@ -1,0 +1,13 @@
+{
+  "schema_version": 3,
+  "soft_hang": {
+    "active": true,
+    "phase": "ticking",
+    "stall_seconds": 75,
+    "likely_cause": "entity_tick",
+    "likely_cause_summary": "Looks stuck while ticking entities",
+    "likely_cause_confidence": "medium",
+    "suspect_mod": "examplecore"
+  },
+  "updated_at": "<TS>"
+}

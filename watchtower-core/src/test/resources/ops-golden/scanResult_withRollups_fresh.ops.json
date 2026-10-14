@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1,
+  "crashes": {
+    "scanned_at": "<TS>",
+    "count": 2,
+    "unreviewed": 1,
+    "entries": [
+      {
+        "file": "crash-a.txt",
+        "mtime": 1780002000,
+        "size": 5200,
+        "source": "scan",
+        "failure_kind": "unknown",
+        "exception": "java.lang.IllegalStateException: example failure",
+        "confidence": "low"
+      },
+      {
+        "file": "crash-c.txt",
+        "mtime": 1780003000,
+        "size": 6144,
+        "source": "scan",
+        "fingerprint": "crash-c.txt|1780003000|6144",
+        "display_label": "Example crash in samplelib",
+        "failure_kind": "mod_exception",
+        "primary_mod_id": "samplelib",
+        "exception": "java.lang.NullPointerException: sample",
+        "plain_english": "A mod hit an unexpected null value.",
+        "likely_cause": "samplelib",
+        "confidence": "medium",
+        "manual_review": false,
+        "fix_hints": [
+          "Update samplelib to the newest build."
+        ]
+      }
+    ],
+    "latest": {
+      "file": "crash-a.txt",
+      "mtime": 1780002000,
+      "size": 5200,
+      "source": "scan",
+      "failure_kind": "unknown",
+      "exception": "java.lang.IllegalStateException: example failure",
+      "confidence": "low"
+    }
+  },
+  "scorecard": {
+    "low_tps_minutes_24h": 2,
+    "low_tps_minutes_7d": 3,
+    "mspt_p95_24h": 52.5,
+    "mspt_jitter_max_24h": 14.3
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1,
+  "ledger_seq": 1,
+  "activity": {
+    "scanned_at": "<TS>",
+    "new_count": 2,
+    "events": [
+      {
+        "time": "<TS-IN>",
+        "type": "world_save",
+        "detail": "World saved",
+        "source": "scan"
+      },
+      {
+        "time": "<TS-IN>",
+        "type": "player_join",
+        "detail": "sam_example joined",
+        "source": "scan"
+      }
+    ]
+  },
+  "mod_log_errors": {
+    "scanned_at": "<TS>",
+    "new_count": 0,
+    "entries": []
+  },
+  "mod_issues": {
+    "updated_at": "<TS>",
+    "active_count": 0,
+    "entries": []
+  },
+  "silent_fails": {
+    "scanned_at": "<TS>",
+    "new_count": 0,
+    "entries": []
+  },
+  "join_clinic": {
+    "scanned_at": "<TS>",
+    "new_count": 0,
+    "entries": []
+  },
+  "right_now": {
+    "updated_at": "<TS>",
+    "signals": []
+  },
+  "scorecard": {}
+}

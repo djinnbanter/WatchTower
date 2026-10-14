@@ -1,0 +1,6466 @@
+[
+ {
+  "id": "aerocopycats",
+  "display_name": "aero_copycats",
+  "version": "1.1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "aiimprovements",
+  "display_name": "AI-Improvements",
+  "version": "0.5.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "aileron",
+  "display_name": "Aileron",
+  "version": "1.21.1-neoforge-1.1.4",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "midnightlib",
+    "display_name": "MidnightLib",
+    "version": "1.6.9"
+   }
+  ],
+  "nested_mod_ids": [
+   "midnightlib"
+  ]
+ },
+ {
+  "id": "alloyed",
+  "display_name": "Alloyed",
+  "version": "3.0.7+1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "farmersdelight",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "createdeco",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "almanac",
+  "display_name": "Almanac",
+  "version": "1.5.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "alternate_current",
+  "display_name": "Alternate Current",
+  "version": "1.9.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "amendments",
+  "display_name": "Amendments",
+  "version": "1.21-2.1.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "moonlight",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "another_furniture",
+  "display_name": "Another Furniture",
+  "version": "4.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "modrinth_categories": [
+   "decoration"
+  ]
+ },
+ {
+  "id": "appleskin",
+  "display_name": "AppleSkin",
+  "version": "3.0.9",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "modrinth_categories": [
+   "food",
+   "utility"
+  ]
+ },
+ {
+  "id": "architectury",
+  "display_name": "Architectury",
+  "version": "13.0.8",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "armorstatues",
+  "display_name": "Armor Statues",
+  "version": "21.1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "puzzleslib",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "statuemenus",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "statuemenus",
+    "display_name": "Statue Menus",
+    "version": "21.1.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "statuemenus"
+  ]
+ },
+ {
+  "id": "asynclogger",
+  "display_name": "Async Logger",
+  "version": "1.1.4+1.21.1-neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "asynclogger",
+    "display_name": "Async Logger",
+    "version": "1.1.4+1.21.1-neoforge"
+   }
+  ],
+  "nested_mod_ids": [
+   "asynclogger"
+  ]
+ },
+ {
+  "id": "asyncparticles",
+  "display_name": "AsyncParticles",
+  "version": "21.1.0b-beta.4",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "mixinsquared",
+    "display_name": "MixinSquared",
+    "version": "0.3.7-beta.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "mixinsquared"
+  ]
+ },
+ {
+  "id": "athena",
+  "display_name": "Athena",
+  "version": "4.0.6",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "automodpack",
+  "display_name": "AutoModpack",
+  "version": "4.0.5",
+  "jar_in_jar": [
+   {
+    "id": "automodpack_mod",
+    "display_name": "AutoModpack",
+    "version": "4.0.5"
+   }
+  ],
+  "nested_mod_ids": [
+   "automodpack_mod"
+  ]
+ },
+ {
+  "id": "axesareweapons",
+  "display_name": "Axes Are Weapons",
+  "version": "1.10.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "cloth_config",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "badoptimizations",
+  "display_name": "BadOptimizations",
+  "version": "2.4.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "com_github_llamalad7_mixinextras",
+    "display_name": "MixinExtras",
+    "version": "0.2.2"
+   }
+  ],
+  "nested_mod_ids": [
+   "com_github_llamalad7_mixinextras"
+  ]
+ },
+ {
+  "id": "balm",
+  "display_name": "Balm",
+  "version": "21.0.59",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "kuma_api",
+    "display_name": "KumaAPI",
+    "version": "21.0.8"
+   }
+  ],
+  "nested_mod_ids": [
+   "kuma_api"
+  ]
+ },
+ {
+  "id": "betteradvancements",
+  "display_name": "Better Advancements",
+  "version": "0.4.3.21",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "better_lib",
+  "display_name": "Better lib",
+  "version": "1.0.109",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "bookshelf",
+  "display_name": "Bookshelf",
+  "version": "21.1.81",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "bountiful",
+  "display_name": "Bountiful",
+  "version": "8.0.0-beta.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "kambrik",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "cerulean",
+  "display_name": "Cerulean",
+  "version": "1.0.0",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "txnilib",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "chat_heads",
+  "display_name": "Chat Heads",
+  "version": "0.15.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "chefsdelight",
+  "display_name": "Chefs Delight",
+  "version": "1.0.5",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "chipped",
+  "display_name": "Chipped",
+  "version": "4.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "resourcefullib",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "athena",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "jei",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "modrinth_categories": [
+   "decoration"
+  ]
+ },
+ {
+  "id": "ctov",
+  "display_name": "ChoiceTheorem's Overhauled Village",
+  "version": "3.6.3",
+  "dependencies": [
+   {
+    "modId": "lithostitched",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "chunky",
+  "display_name": "Chunky",
+  "version": "1.4.23",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "cloth_config",
+  "display_name": "Cloth Config v15 API",
+  "version": "15.0.140",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "collective",
+  "display_name": "Collective",
+  "version": "8.32",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "companion",
+  "display_name": "Companion",
+  "version": "6.2.1",
+  "dependencies": [
+   {
+    "modId": "kiwi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "c2me",
+  "display_name": "Concurrent Chunk Management Engine",
+  "version": "0.4.0-alpha.0.112+1.21.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "dynview",
+    "type": "discouraged",
+    "mandatory": true
+   },
+   {
+    "modId": "betterchunkloading",
+    "type": "discouraged",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "c2me_base",
+    "display_name": "Concurrent Chunk Management Engine (Base)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_client_uncapvd",
+    "display_name": "Concurrent Chunk Management Engine (Client/Uncap View Distance)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_fixes_chunkio_threading_issues",
+    "display_name": "Concurrent Chunk Management Engine (Fixes/Chunk IO/Threading Issues)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_fixes_general_threading_issues",
+    "display_name": "Concurrent Chunk Management Engine (Fixes/General/Threading Issues)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_fixes_worldgen_threading_issues",
+    "display_name": "Concurrent Chunk Management Engine (Fixes/WorldGen/Threading Issues)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_fixes_worldgen_vanilla_bugs",
+    "display_name": "Concurrent Chunk Management Engine (Fixes/WorldGen/Vanilla Bugs)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_notickvd",
+    "display_name": "Concurrent Chunk Management Engine (No Tick View Distance)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_opts_allocs",
+    "display_name": "Concurrent Chunk Management Engine (Optimizations/Memory Allocations)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_opts_chunkio",
+    "display_name": "Concurrent Chunk Management Engine (Optimizations/Chunk IO)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_opts_dfc",
+    "display_name": "Concurrent Chunk Management Engine (Optimizations/Density Function Compiler)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_opts_math",
+    "display_name": "Concurrent Chunk Management Engine (Optimizations/Math)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_opts_natives_math",
+    "display_name": "Concurrent Chunk Management Engine (Optimizations/Natives Math)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_opts_scheduling",
+    "display_name": "Concurrent Chunk Management Engine (Optimizations/Scheduling)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_opts_worldgen_general",
+    "display_name": "Concurrent Chunk Management Engine (Optimizations/General WorldGen)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_opts_worldgen_vanilla",
+    "display_name": "Concurrent Chunk Management Engine (Optimizations/Vanilla WorldGen)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_rewrites_chunk_system",
+    "display_name": "Concurrent Chunk Management Engine (Rewrites/Chunk System)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_rewrites_chunkio",
+    "display_name": "Concurrent Chunk Management Engine (Rewrites/Chunk IO)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_server_utils",
+    "display_name": "Concurrent Chunk Management Engine (Server Utils)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   },
+   {
+    "id": "c2me_threading_lighting",
+    "display_name": "Concurrent Chunk Management Engine (Threading/Lighting)",
+    "version": "0.4.0-alpha.0.112+1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "c2me_base",
+   "c2me_client_uncapvd",
+   "c2me_fixes_chunkio_threading_issues",
+   "c2me_fixes_general_threading_issues",
+   "c2me_fixes_worldgen_threading_issues",
+   "c2me_fixes_worldgen_vanilla_bugs",
+   "c2me_notickvd",
+   "c2me_opts_allocs",
+   "c2me_opts_chunkio",
+   "c2me_opts_dfc",
+   "c2me_opts_math",
+   "c2me_opts_natives_math",
+   "c2me_opts_scheduling",
+   "c2me_opts_worldgen_general",
+   "c2me_opts_worldgen_vanilla",
+   "c2me_rewrites_chunk_system",
+   "c2me_rewrites_chunkio",
+   "c2me_server_utils",
+   "c2me_threading_lighting"
+  ]
+ },
+ {
+  "id": "configureddefaults",
+  "display_name": "Configured Defaults",
+  "version": "21.1.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "connector",
+  "display_name": "Connector",
+  "version": "2.0.0-beta.14+1.21.1-full",
+  "jar_in_jar": [
+   {
+    "id": "connector",
+    "display_name": "Sinytra Connector",
+    "version": "2.0.0-beta.14+1.21.1-full"
+   }
+  ],
+  "nested_mod_ids": [
+   "connector"
+  ]
+ },
+ {
+  "id": "connectorextras",
+  "display_name": "Connector Extras",
+  "version": "1.12.1+1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "connectorextras_terrablender_bridge",
+    "display_name": "Connector Extras Terrablender Bridge",
+    "version": "1.12.1+1.21.1"
+   },
+   {
+    "id": "connectorextras_rei_bridge",
+    "display_name": "Connector Extras REI Bridge",
+    "version": "1.12.1+1.21.1"
+   },
+   {
+    "id": "connectorextras_pehkui_bridge",
+    "display_name": "Connector Extras Pehkui Bridge",
+    "version": "1.12.1+1.21.1"
+   },
+   {
+    "id": "connectorextras_modmenu_bridge",
+    "display_name": "Connector Extras ModMenu Bridge",
+    "version": "1.12.1+1.21.1"
+   },
+   {
+    "id": "modmenu",
+    "display_name": "ModMenu (Connector Extras)",
+    "version": "11.0.1"
+   },
+   {
+    "id": "connectorextras_kubejs_bridge",
+    "display_name": "Connector Extras KubeJS Bridge",
+    "version": "1.12.1+1.21.1"
+   },
+   {
+    "id": "connectorextras_jei_bridge",
+    "display_name": "Connector Extras JEI Bridge",
+    "version": "1.12.1+1.21.1"
+   },
+   {
+    "id": "connectorextras_energy_bridge",
+    "display_name": "Connector Extras Energy Bridge",
+    "version": "1.12.1+1.21.1"
+   },
+   {
+    "id": "connectorextras_emi_bridge",
+    "display_name": "Connector Extras EMI Bridge",
+    "version": "1.12.1+1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "connectorextras_terrablender_bridge",
+   "connectorextras_rei_bridge",
+   "connectorextras_pehkui_bridge",
+   "connectorextras_modmenu_bridge",
+   "modmenu",
+   "connectorextras_kubejs_bridge",
+   "connectorextras_jei_bridge",
+   "connectorextras_energy_bridge",
+   "connectorextras_emi_bridge"
+  ]
+ },
+ {
+  "id": "continuity",
+  "display_name": "Continuity",
+  "version": "3.0.0+1.21.neoforge",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "connector",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "fabric_api",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "controlling",
+  "display_name": "Controlling",
+  "version": "19.0.5",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "searchables",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "coroutil",
+  "display_name": "CoroUtil",
+  "version": "1.21.0-1.3.8",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "create",
+  "display_name": "Create",
+  "version": "6.0.10",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "flywheel",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "ponder",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sodium",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "lithium",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "journeymap",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "xaeroworldmap",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "flywheel",
+    "display_name": "Flywheel",
+    "version": "1.0.6"
+   },
+   {
+    "id": "ponder",
+    "display_name": "Ponder",
+    "version": "1.0.82+mc1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "flywheel",
+   "ponder"
+  ],
+  "modrinth_categories": [
+   "technology"
+  ]
+ },
+ {
+  "id": "create_abyss",
+  "display_name": "Create Abyss",
+  "version": "1.0.0",
+  "dependencies": [
+   {
+    "modId": "create_submarine",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sable",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "lithostitched",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.5.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "sablecompanion"
+  ]
+ },
+ {
+  "id": "aeronautics_bundled",
+  "display_name": "Create Aeronautics",
+  "version": "1.3.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "aeronautics",
+    "display_name": "Create Aeronautics",
+    "version": "1.3.0"
+   },
+   {
+    "id": "offroad",
+    "display_name": "Create Offroad",
+    "version": "1.3.0"
+   },
+   {
+    "id": "simulated",
+    "display_name": "Create Simulated",
+    "version": "1.3.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "aeronautics",
+   "offroad",
+   "simulated"
+  ]
+ },
+ {
+  "id": "bits_n_bobs",
+  "display_name": "Create Bits 'n' Bobs",
+  "version": "0.0.44",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "createaddition",
+  "display_name": "Create Crafts & Additions",
+  "version": "1.6.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "jei",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "computercraft",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "simulated",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.6.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "sablecompanion"
+  ],
+  "modrinth_categories": [
+   "technology"
+  ]
+ },
+ {
+  "id": "createdeco",
+  "display_name": "Create Deco",
+  "version": "2.1.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "create_submarine",
+  "display_name": "Create Deep Seas",
+  "version": "2.2.4",
+  "dependencies": [
+   {
+    "modId": "lithostitched",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "ponder",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sable",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "aeronautics",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "fusion",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.5.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "sablecompanion"
+  ]
+ },
+ {
+  "id": "createdieselgenerators",
+  "display_name": "Create Diesel Generators",
+  "version": "1.21.1-1.3.14",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.6.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "sablecompanion"
+  ],
+  "modrinth_categories": [
+   "technology"
+  ]
+ },
+ {
+  "id": "createcasing",
+  "display_name": "Create Encased",
+  "version": "1.8.1-ht2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "kubejs",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "creategoggles",
+  "display_name": "Create Goggles",
+  "version": "6.1.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "architectury",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "create_high_seas",
+  "display_name": "Create High Seas",
+  "version": "0.1.0",
+  "dependencies": [
+   {
+    "modId": "create_submarine",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.5.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "sablecompanion"
+  ]
+ },
+ {
+  "id": "create_ltab",
+  "display_name": "Create Ltab",
+  "version": "4.0.3"
+ },
+ {
+  "id": "createshufflefilter",
+  "display_name": "Create Shuffle Filter",
+  "version": "2.1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "sliceanddice",
+  "display_name": "Create Slice & Dice",
+  "version": "4.2.4",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "kotlinforforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create_enchantment_industry",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "create_better_villagers",
+  "display_name": "Create_Better_Villagers",
+  "version": "1.3.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "cloth_config",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "aeroworks",
+  "display_name": "Create: Aeroworks",
+  "version": "1.2.11",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sable",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "drivebywire",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "ballastmod",
+  "display_name": "Create: Ballast",
+  "version": "0.1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "bellsandwhistles",
+  "display_name": "Create: Bells & Whistles",
+  "version": "0.4.7-1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "create_bb",
+  "display_name": "Create: Blocks & Bogies",
+  "version": "1.0.7",
+  "dependencies": [
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "railways",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "cardboarded_conveynience",
+  "display_name": "Create: Cardboarded Conveynience",
+  "version": "1.0.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "architectury",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "create_central_kitchen",
+  "display_name": "Create: Central Kitchen",
+  "version": "2.5.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create_dragons_plus",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "farmersdelight",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "create_connected",
+  "display_name": "Create: Connected",
+  "version": "1.3.2-mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.6.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "sablecompanion"
+  ],
+  "modrinth_categories": [
+   "technology",
+   "decoration"
+  ]
+ },
+ {
+  "id": "copycats",
+  "display_name": "Create: Copycats+",
+  "version": "3.0.4+mc.1.21.1-neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "modrinth_categories": [
+   "decoration",
+   "technology"
+  ]
+ },
+ {
+  "id": "create_dragons_plus",
+  "display_name": "Create: Dragons Plus",
+  "version": "1.11.2b",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "conditional_mixin",
+    "display_name": "conditional mixin",
+    "version": "0.6.4"
+   }
+  ],
+  "nested_mod_ids": [
+   "conditional_mixin"
+  ]
+ },
+ {
+  "id": "dndesires",
+  "display_name": "Create: Dreams n' Desires",
+  "version": "2.3a-BETA",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "emi_create_schematics",
+  "display_name": "Create: EMI Schematics",
+  "version": "1.1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "emi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "create_enchantment_industry",
+  "display_name": "Create: Enchantment Industry",
+  "version": "2.4.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create_dragons_plus",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "apothic_enchanting",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "apotheosis",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "apothic_spawners",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "sable",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "touhou_little_maid",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "conditional_mixin",
+    "display_name": "conditional mixin",
+    "version": "0.6.4"
+   }
+  ],
+  "nested_mod_ids": [
+   "conditional_mixin"
+  ],
+  "modrinth_categories": [
+   "technology",
+   "magic"
+  ]
+ },
+ {
+  "id": "create_factory",
+  "display_name": "Create: Factory",
+  "version": "0.7a-1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create_confectionery",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "ecologics",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "createfood",
+  "display_name": "Create: Food",
+  "version": "2.6.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "farmersdelight",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "createframed",
+  "display_name": "Create: Framed",
+  "version": "1.7.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "interiors",
+  "display_name": "Create: Interiors",
+  "version": "0.6.1",
+  "dependencies": [
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "numismatics",
+  "display_name": "Create: Numismatics",
+  "version": "1.0.20+neoforge-mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "villagercurrency",
+  "display_name": "Create: Numismatics: Villager Currency",
+  "version": "1.1.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "numismatics",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "create_pattern_schematics",
+  "display_name": "Create: Pattern Schematics",
+  "version": "2.0.10",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "create_power_loader",
+  "display_name": "Create: Power Loader",
+  "version": "2.0.5-mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.5.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "sablecompanion"
+  ]
+ },
+ {
+  "id": "createprism",
+  "display_name": "Create: Prismatic Shine",
+  "version": "1.2.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "smart_bounds",
+  "display_name": "Create: Smart Bounds",
+  "version": "1.0.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "railways",
+  "display_name": "Create: Steam 'n' Rails 1.21.1",
+  "version": "0.2.1+neoforge-mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "hexcasting",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "voicechat",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "modrinth_categories": [
+   "technology",
+   "transportation"
+  ]
+ },
+ {
+  "id": "fxntstorage",
+  "display_name": "Create: Storage",
+  "version": "1.3.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "curios",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "vanillabackport",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "constructionstick",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "sable",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "create_ultimate_factory",
+  "display_name": "Create: Ultimate Factory",
+  "version": "2.2.4",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "cristellib",
+  "display_name": "Cristel Lib",
+  "version": "3.1.7",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "croptopia",
+  "display_name": "Croptopia",
+  "version": "4.2.4",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "epherolib",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "patchouli",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "croptopiadelight",
+  "display_name": "Croptopia Delight",
+  "version": "1.0.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "croptopia",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "farmersdelight",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "cullleaves",
+  "display_name": "CullLeaves",
+  "version": "4.1.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "midnightlib",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "midnightlib",
+    "display_name": "MidnightLib",
+    "version": "1.9.2"
+   }
+  ],
+  "nested_mod_ids": [
+   "midnightlib"
+  ]
+ },
+ {
+  "id": "curios",
+  "display_name": "Curios API",
+  "version": "9.5.1+1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "modrinth_categories": [
+   "equipment",
+   "library"
+  ]
+ },
+ {
+  "id": "cutthrough",
+  "display_name": "Cut Through",
+  "version": "21.1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "puzzleslib",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "deeperdarker",
+  "display_name": "Deeper and Darker",
+  "version": "1.4.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "delightfulcreators",
+  "display_name": "Delightful Creators",
+  "version": "1.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "farmersdelight",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "dndecor",
+  "display_name": "Design n' Decor",
+  "version": "2.2b",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "flywheel",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "ponder",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "detailab",
+  "display_name": "Detail Armor Bar Reconstructed",
+  "version": "5.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "dsbg",
+  "display_name": "Detected SetBlock Be Gone",
+  "version": "1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "ding",
+  "display_name": "Ding",
+  "version": "1.5.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "ichunutil",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "displaydelight",
+  "display_name": "Display Delight",
+  "version": "1.6.0"
+ },
+ {
+  "id": "distanthorizons",
+  "display_name": "Distant Horizons",
+  "version": "2.4.5-b",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "fabric-screen-api-v1",
+    "display_name": "Fabric Screen API (v1)",
+    "version": "2.0.25+8b68f1c719"
+   },
+   {
+    "id": "fabric-resource-loader-v0",
+    "display_name": "Fabric Resource Loader (v0)",
+    "version": "1.3.1+5b5275af19"
+   },
+   {
+    "id": "fabric-rendering-v1",
+    "display_name": "Fabric Rendering (v1)",
+    "version": "5.0.5+df16efd019"
+   },
+   {
+    "id": "fabric-networking-api-v1",
+    "display_name": "Fabric Networking API (v1)",
+    "version": "4.3.0+c7469b2119"
+   },
+   {
+    "id": "fabric-lifecycle-events-v1",
+    "display_name": "Fabric Lifecycle Events (v1)",
+    "version": "2.5.0+01d9a51c19"
+   },
+   {
+    "id": "fabric-key-binding-api-v1",
+    "display_name": "Fabric Key Binding API (v1)",
+    "version": "1.0.47+0af3f5a719"
+   },
+   {
+    "id": "fabric-events-interaction-v0",
+    "display_name": "Fabric Events Interaction (v0)",
+    "version": "0.7.13+ba9dae0619"
+   },
+   {
+    "id": "fabric-entity-events-v1",
+    "display_name": "Fabric Entity Events (v1)",
+    "version": "1.7.0+2122d82819"
+   },
+   {
+    "id": "fabric-command-api-v2",
+    "display_name": "Fabric Command API (v2)",
+    "version": "2.2.28+6ced4dd919"
+   },
+   {
+    "id": "fabric-api-base",
+    "display_name": "Fabric API Base",
+    "version": "0.4.42+6573ed8c19"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric-screen-api-v1",
+   "fabric-resource-loader-v0",
+   "fabric-rendering-v1",
+   "fabric-networking-api-v1",
+   "fabric-lifecycle-events-v1",
+   "fabric-key-binding-api-v1",
+   "fabric-events-interaction-v0",
+   "fabric-entity-events-v1",
+   "fabric-command-api-v2",
+   "fabric-api-base"
+  ]
+ },
+ {
+  "id": "distractingtrims",
+  "display_name": "DistractingTrims",
+  "version": "21.1.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "bookshelf",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "prickle",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "dungeons_and_taverns",
+  "display_name": "Dungeons AND Taverns",
+  "version": "v4.4.4"
+ },
+ {
+  "id": "dynamic_fps",
+  "display_name": "Dynamic FPS",
+  "version": "3.11.4",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "easyanvils",
+  "display_name": "Easy Anvils",
+  "version": "21.1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "puzzleslib",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "ecologics",
+  "display_name": "Ecologics",
+  "version": "2.3.6",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "eg-inventory-blur",
+  "display_name": "eg-inventory-blur",
+  "version": "1.0.1",
+  "dependencies": [
+   {
+    "modId": "fabricloader",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "java",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "emi",
+  "display_name": "EMI",
+  "version": "1.1.24+1.21.1+neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "REQUIRED",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "emi_loot",
+  "display_name": "EMI Loot",
+  "version": "0.7.9+1.21+neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "emi",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "fzzy_config",
+    "type": "REQUIRED",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "emixx",
+  "display_name": "EMI++",
+  "version": "1.2.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "enchdesc",
+  "display_name": "EnchantmentDescriptions",
+  "version": "21.1.10",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "bookshelf",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "prickle",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "ends_delight",
+  "display_name": "End's Delight",
+  "version": "2.6+neoforge.1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "farmersdelight",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "entity_model_features",
+  "display_name": "Entity Model Features",
+  "version": "3.2.4",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "entity_texture_features",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "entity_texture_features",
+  "display_name": "Entity Texture Features",
+  "version": "7.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "entityculling",
+  "display_name": "EntityCulling",
+  "version": "1.10.5",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "transition",
+    "display_name": "TRansition",
+    "version": "1.0.21"
+   },
+   {
+    "id": "trender",
+    "display_name": "TRender",
+    "version": "1.0.15"
+   }
+  ],
+  "nested_mod_ids": [
+   "transition",
+   "trender"
+  ]
+ },
+ {
+  "id": "epherolib",
+  "display_name": "EpheroLib",
+  "version": "1.2.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "etched",
+  "display_name": "Etched",
+  "version": "5.1.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sophisticatedcore",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "euphoria_patcher",
+  "display_name": "Euphoria Patcher",
+  "version": "1.9.3-r5.8.1-neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "explosiveenhancement",
+  "display_name": "Explosive Enhancement",
+  "version": "1.1.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "extendedwrenches",
+  "display_name": "Extended Wrenches",
+  "version": "2.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "everycomp",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "extra_mod_integrations",
+  "display_name": "Extra Mod Integrations",
+  "version": "1.0.3+1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "emi",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "extra_mod_integrations_core",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "extra_mod_integrations_actually_additions",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "extra_mod_integrations_chipped",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "extra_mod_integrations_farmers_delight",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "extra_mod_integrations_irons_spellbooks",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "extra_mod_integrations_pneumaticcraft",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "extra_mod_integrations_rechiseled",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "extra_mod_integrations_reliquary",
+    "type": "REQUIRED",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "extra_mod_integrations_actually_additions",
+    "display_name": "ExMI Actually Additions",
+    "version": "1.0.3+1.21.1"
+   },
+   {
+    "id": "extra_mod_integrations_chipped",
+    "display_name": "ExMI Chipped",
+    "version": "1.0.3+1.21.1"
+   },
+   {
+    "id": "extra_mod_integrations_core",
+    "display_name": "Extra Mod Integrations Core",
+    "version": "1.0.3+1.21.1"
+   },
+   {
+    "id": "extra_mod_integrations_farmers_delight",
+    "display_name": "ExMI Farmer's Delight",
+    "version": "1.0.3+1.21.1"
+   },
+   {
+    "id": "extra_mod_integrations_irons_spellbooks",
+    "display_name": "ExMI Iron's Spells 'n Spellbooks",
+    "version": "1.0.3+1.21.1"
+   },
+   {
+    "id": "extra_mod_integrations_pneumaticcraft",
+    "display_name": "ExMI PneumaticCraft",
+    "version": "1.0.3+1.21.1"
+   },
+   {
+    "id": "extra_mod_integrations_rechiseled",
+    "display_name": "ExMI Rechiseled",
+    "version": "1.0.3+1.21.1"
+   },
+   {
+    "id": "extra_mod_integrations_reliquary",
+    "display_name": "ExMI Reliquary",
+    "version": "1.0.3+1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "extra_mod_integrations_actually_additions",
+   "extra_mod_integrations_chipped",
+   "extra_mod_integrations_core",
+   "extra_mod_integrations_farmers_delight",
+   "extra_mod_integrations_irons_spellbooks",
+   "extra_mod_integrations_pneumaticcraft",
+   "extra_mod_integrations_rechiseled",
+   "extra_mod_integrations_reliquary"
+  ]
+ },
+ {
+  "id": "fabric-api",
+  "display_name": "Fabric API",
+  "version": "0.116.12+1.21.1",
+  "dependencies": [
+   {
+    "modId": "fabricloader",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "java",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "fabric-api-base",
+    "display_name": "Fabric API Base",
+    "version": "0.4.42+6573ed8c19"
+   },
+   {
+    "id": "fabric-api-lookup-api-v1",
+    "display_name": "Fabric API Lookup API (v1)",
+    "version": "1.6.72+7b3d111d19"
+   },
+   {
+    "id": "fabric-biome-api-v1",
+    "display_name": "Fabric Biome API (v1)",
+    "version": "13.0.31+d527f9fd19"
+   },
+   {
+    "id": "fabric-block-api-v1",
+    "display_name": "Fabric Block API (v1)",
+    "version": "1.1.0+0bc3503219"
+   },
+   {
+    "id": "fabric-block-view-api-v2",
+    "display_name": "Fabric BlockView API (v2)",
+    "version": "1.0.11+ebb2264e19"
+   },
+   {
+    "id": "fabric-blockrenderlayer-v1",
+    "display_name": "Fabric BlockRenderLayer Registration (v1)",
+    "version": "1.1.52+0af3f5a719"
+   },
+   {
+    "id": "fabric-client-tags-api-v1",
+    "display_name": "Fabric Client Tags",
+    "version": "1.1.15+6573ed8c19"
+   },
+   {
+    "id": "fabric-command-api-v1",
+    "display_name": "Fabric Command API (v1)",
+    "version": "1.2.49+f71b366f19"
+   },
+   {
+    "id": "fabric-command-api-v2",
+    "display_name": "Fabric Command API (v2)",
+    "version": "2.2.28+6ced4dd919"
+   },
+   {
+    "id": "fabric-commands-v0",
+    "display_name": "Fabric Commands (v0)",
+    "version": "0.2.66+df3654b319"
+   },
+   {
+    "id": "fabric-content-registries-v0",
+    "display_name": "Fabric Content Registries (v0)",
+    "version": "8.0.19+b559734419"
+   },
+   {
+    "id": "fabric-convention-tags-v1",
+    "display_name": "Fabric Convention Tags",
+    "version": "2.1.7+7f945d5b19"
+   },
+   {
+    "id": "fabric-convention-tags-v2",
+    "display_name": "Fabric Convention Tags (v2)",
+    "version": "2.12.0+c3656daa19"
+   },
+   {
+    "id": "fabric-crash-report-info-v1",
+    "display_name": "Fabric Crash Report Info (v1)",
+    "version": "0.2.29+0af3f5a719"
+   },
+   {
+    "id": "fabric-data-attachment-api-v1",
+    "display_name": "Fabric Data Attachment API (v1)",
+    "version": "1.4.7+5b36e0f719"
+   },
+   {
+    "id": "fabric-data-generation-api-v1",
+    "display_name": "Fabric Data Generation API (v1)",
+    "version": "20.2.38+60a6976219"
+   },
+   {
+    "id": "fabric-dimensions-v1",
+    "display_name": "Fabric Dimensions API (v1)",
+    "version": "4.0.1+65213ef819"
+   },
+   {
+    "id": "fabric-entity-events-v1",
+    "display_name": "Fabric Entity Events (v1)",
+    "version": "1.8.0+2b27e0a419"
+   },
+   {
+    "id": "fabric-events-interaction-v0",
+    "display_name": "Fabric Events Interaction (v0)",
+    "version": "0.7.14+ba9dae0619"
+   },
+   {
+    "id": "fabric-game-rule-api-v1",
+    "display_name": "Fabric Game Rule API (v1)",
+    "version": "1.0.53+6ced4dd919"
+   },
+   {
+    "id": "fabric-item-api-v1",
+    "display_name": "Fabric Item API (v1)",
+    "version": "11.2.0+3b3cb2e819"
+   },
+   {
+    "id": "fabric-item-group-api-v1",
+    "display_name": "Fabric Item Group API (v1)",
+    "version": "4.1.7+def88e3a19"
+   },
+   {
+    "id": "fabric-key-binding-api-v1",
+    "display_name": "Fabric Key Binding API (v1)",
+    "version": "1.0.47+0af3f5a719"
+   },
+   {
+    "id": "fabric-keybindings-v0",
+    "display_name": "Fabric Key Bindings (v0)",
+    "version": "0.2.45+df3654b319"
+   },
+   {
+    "id": "fabric-lifecycle-events-v1",
+    "display_name": "Fabric Lifecycle Events (v1)",
+    "version": "2.6.0+0865547519"
+   },
+   {
+    "id": "fabric-loot-api-v2",
+    "display_name": "Fabric Loot API (v2)",
+    "version": "3.0.15+3f89f5a519"
+   },
+   {
+    "id": "fabric-loot-api-v3",
+    "display_name": "Fabric Loot API (v3)",
+    "version": "1.0.3+3f89f5a519"
+   },
+   {
+    "id": "fabric-message-api-v1",
+    "display_name": "Fabric Message API (v1)",
+    "version": "6.0.14+8aaf3aca19"
+   },
+   {
+    "id": "fabric-model-loading-api-v1",
+    "display_name": "Fabric Model Loading API (v1)",
+    "version": "2.1.0+b4d813fc19"
+   },
+   {
+    "id": "fabric-networking-api-v1",
+    "display_name": "Fabric Networking API (v1)",
+    "version": "4.3.1+d30f6a7919"
+   },
+   {
+    "id": "fabric-object-builder-api-v1",
+    "display_name": "Fabric Object Builder API (v1)",
+    "version": "15.2.1+40875a9319"
+   },
+   {
+    "id": "fabric-particles-v1",
+    "display_name": "Fabric Particles (v1)",
+    "version": "4.0.2+6573ed8c19"
+   },
+   {
+    "id": "fabric-recipe-api-v1",
+    "display_name": "Fabric Recipe API (v1)",
+    "version": "5.0.16+2475392c19"
+   },
+   {
+    "id": "fabric-registry-sync-v0",
+    "display_name": "Fabric Registry Sync (v0)",
+    "version": "5.3.2+e3eddc2119"
+   },
+   {
+    "id": "fabric-renderer-api-v1",
+    "display_name": "Fabric Renderer API (v1)",
+    "version": "3.4.1+b4d813fc19"
+   },
+   {
+    "id": "fabric-renderer-indigo",
+    "display_name": "Fabric Renderer - Indigo",
+    "version": "1.7.1+c705a49c19"
+   },
+   {
+    "id": "fabric-renderer-registries-v1",
+    "display_name": "Fabric Renderer Registries (v1)",
+    "version": "3.2.69+df3654b319"
+   },
+   {
+    "id": "fabric-rendering-data-attachment-v1",
+    "display_name": "Fabric Rendering Data Attachment (v1)",
+    "version": "0.3.49+73761d2e19"
+   },
+   {
+    "id": "fabric-rendering-fluids-v1",
+    "display_name": "Fabric Rendering Fluids (v1)",
+    "version": "3.1.6+1daea21519"
+   },
+   {
+    "id": "fabric-rendering-v0",
+    "display_name": "Fabric Rendering (v0)",
+    "version": "1.1.72+df3654b319"
+   },
+   {
+    "id": "fabric-rendering-v1",
+    "display_name": "Fabric Rendering (v1)",
+    "version": "5.1.0+ab4c25a019"
+   },
+   {
+    "id": "fabric-resource-conditions-api-v1",
+    "display_name": "Fabric Resource Conditions API (v1)",
+    "version": "4.3.0+8dc279b119"
+   },
+   {
+    "id": "fabric-resource-loader-v0",
+    "display_name": "Fabric Resource Loader (v0)",
+    "version": "1.3.1+5b5275af19"
+   },
+   {
+    "id": "fabric-screen-api-v1",
+    "display_name": "Fabric Screen API (v1)",
+    "version": "2.0.25+8b68f1c719"
+   },
+   {
+    "id": "fabric-screen-handler-api-v1",
+    "display_name": "Fabric Screen Handler API (v1)",
+    "version": "1.3.91+b559734419"
+   },
+   {
+    "id": "fabric-sound-api-v1",
+    "display_name": "Fabric Sound API (v1)",
+    "version": "1.0.23+6573ed8c19"
+   },
+   {
+    "id": "fabric-transfer-api-v1",
+    "display_name": "Fabric Transfer API (v1)",
+    "version": "5.4.4+7b3d111d19"
+   },
+   {
+    "id": "fabric-transitive-access-wideners-v1",
+    "display_name": "Fabric Transitive Access Wideners (v1)",
+    "version": "6.2.0+45b9699719"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric-api-base",
+   "fabric-api-lookup-api-v1",
+   "fabric-biome-api-v1",
+   "fabric-block-api-v1",
+   "fabric-block-view-api-v2",
+   "fabric-blockrenderlayer-v1",
+   "fabric-client-tags-api-v1",
+   "fabric-command-api-v1",
+   "fabric-command-api-v2",
+   "fabric-commands-v0",
+   "fabric-content-registries-v0",
+   "fabric-convention-tags-v1",
+   "fabric-convention-tags-v2",
+   "fabric-crash-report-info-v1",
+   "fabric-data-attachment-api-v1",
+   "fabric-data-generation-api-v1",
+   "fabric-dimensions-v1",
+   "fabric-entity-events-v1",
+   "fabric-events-interaction-v0",
+   "fabric-game-rule-api-v1",
+   "fabric-item-api-v1",
+   "fabric-item-group-api-v1",
+   "fabric-key-binding-api-v1",
+   "fabric-keybindings-v0",
+   "fabric-lifecycle-events-v1",
+   "fabric-loot-api-v2",
+   "fabric-loot-api-v3",
+   "fabric-message-api-v1",
+   "fabric-model-loading-api-v1",
+   "fabric-networking-api-v1",
+   "fabric-object-builder-api-v1",
+   "fabric-particles-v1",
+   "fabric-recipe-api-v1",
+   "fabric-registry-sync-v0",
+   "fabric-renderer-api-v1",
+   "fabric-renderer-indigo",
+   "fabric-renderer-registries-v1",
+   "fabric-rendering-data-attachment-v1",
+   "fabric-rendering-fluids-v1",
+   "fabric-rendering-v0",
+   "fabric-rendering-v1",
+   "fabric-resource-conditions-api-v1",
+   "fabric-resource-loader-v0",
+   "fabric-screen-api-v1",
+   "fabric-screen-handler-api-v1",
+   "fabric-sound-api-v1",
+   "fabric-transfer-api-v1",
+   "fabric-transitive-access-wideners-v1"
+  ]
+ },
+ {
+  "id": "farmersdelight",
+  "display_name": "Farmer's Delight",
+  "version": "1.3.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "crafttweaker",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "modrinth_categories": [
+   "food",
+   "adventure"
+  ]
+ },
+ {
+  "id": "fastipping",
+  "display_name": "Fast IP Ping",
+  "version": "1.0.11",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "zfastnoise",
+  "display_name": "Fast Noise Mod",
+  "version": "1.0.12+1.21.1+neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "c2me",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "lithium",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "fastpaintings",
+  "display_name": "Fast Paintings",
+  "version": "1.21-1.3.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "moonlight",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "fastsuite",
+  "display_name": "Fast Suite",
+  "version": "6.0.7",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "placebo",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "ferritecore",
+  "display_name": "Ferrite Core",
+  "version": "7.0.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "flerovium",
+  "display_name": "Flerovium",
+  "version": "1.1.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "fabric_api_base",
+    "display_name": "Forgified Fabric API Base",
+    "version": "1.1.1-all"
+   },
+   {
+    "id": "fabric_block_view_api_v2",
+    "display_name": "Forgified Fabric BlockView API (v2)",
+    "version": "1.1.1-all"
+   },
+   {
+    "id": "fabric_renderer_api_v1",
+    "display_name": "Forgified Fabric Renderer API (v1)",
+    "version": "1.1.1-all"
+   },
+   {
+    "id": "fabric_rendering_data_attachment_v1",
+    "display_name": "Forgified Fabric Rendering Data Attachment (v1)",
+    "version": "1.1.1-all"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric_api_base",
+   "fabric_block_view_api_v2",
+   "fabric_renderer_api_v1",
+   "fabric_rendering_data_attachment_v1"
+  ]
+ },
+ {
+  "id": "fabric_api",
+  "display_name": "Forgified Fabric API",
+  "version": "0.116.7+2.2.4+1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "fabric_api_base",
+    "display_name": "Forgified Fabric API Base",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_api_lookup_api_v1",
+    "display_name": "Forgified Fabric API Lookup API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_biome_api_v1",
+    "display_name": "Forgified Fabric Biome API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_block_api_v1",
+    "display_name": "Forgified Fabric Block API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_block_view_api_v2",
+    "display_name": "Forgified Fabric BlockView API (v2)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_blockrenderlayer_v1",
+    "display_name": "Forgified Fabric BlockRenderLayer Registration (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_client_tags_api_v1",
+    "display_name": "Forgified Fabric Client Tags",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_command_api_v2",
+    "display_name": "Forgified Fabric Command API (v2)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_content_registries_v0",
+    "display_name": "Forgified Fabric Content Registries (v0)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_convention_tags_v1",
+    "display_name": "Forgified Fabric Convention Tags",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_convention_tags_v2",
+    "display_name": "Forgified Fabric Convention Tags (v2)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_data_attachment_api_v1",
+    "display_name": "Forgified Fabric Data Attachment API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_data_generation_api_v1",
+    "display_name": "Forgified Fabric Data Generation API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_entity_events_v1",
+    "display_name": "Forgified Fabric Entity Events (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_events_interaction_v0",
+    "display_name": "Forgified Fabric Events Interaction (v0)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_game_rule_api_v1",
+    "display_name": "Forgified Fabric Game Rule API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_gametest_api_v1",
+    "display_name": "Forgified Fabric Game Test API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_item_api_v1",
+    "display_name": "Forgified Fabric Item API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_item_group_api_v1",
+    "display_name": "Forgified Fabric Item Group API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_key_binding_api_v1",
+    "display_name": "Forgified Fabric Key Binding API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_lifecycle_events_v1",
+    "display_name": "Forgified Fabric Lifecycle Events (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_loot_api_v2",
+    "display_name": "Forgified Fabric Loot API (v2)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_loot_api_v3",
+    "display_name": "Forgified Fabric Loot API (v3)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_message_api_v1",
+    "display_name": "Forgified Fabric Message API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_model_loading_api_v1",
+    "display_name": "Forgified Fabric Model Loading API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_networking_api_v1",
+    "display_name": "Forgified Fabric Networking API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_object_builder_api_v1",
+    "display_name": "Forgified Fabric Object Builder API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_particles_v1",
+    "display_name": "Forgified Fabric Particles (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_recipe_api_v1",
+    "display_name": "Forgified Fabric Recipe API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_registry_sync_v0",
+    "display_name": "Forgified Fabric Registry Sync (v0)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_renderer_api_v1",
+    "display_name": "Forgified Fabric Renderer API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_renderer_indigo",
+    "display_name": "Forgified Fabric Renderer - Indigo",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_rendering_data_attachment_v1",
+    "display_name": "Forgified Fabric Rendering Data Attachment (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_rendering_fluids_v1",
+    "display_name": "Forgified Fabric Rendering Fluids (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_rendering_v1",
+    "display_name": "Forgified Fabric Rendering (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_resource_conditions_api_v1",
+    "display_name": "Forgified Fabric Resource Conditions API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_resource_loader_v0",
+    "display_name": "Forgified Fabric Resource Loader (v0)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_screen_api_v1",
+    "display_name": "Forgified Fabric Screen API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_screen_handler_api_v1",
+    "display_name": "Forgified Fabric Screen Handler API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_sound_api_v1",
+    "display_name": "Forgified Fabric Sound API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_transfer_api_v1",
+    "display_name": "Forgified Fabric Transfer API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_transitive_access_wideners_v1",
+    "display_name": "Forgified Fabric Transitive Access Wideners (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric_api_base",
+   "fabric_api_lookup_api_v1",
+   "fabric_biome_api_v1",
+   "fabric_block_api_v1",
+   "fabric_block_view_api_v2",
+   "fabric_blockrenderlayer_v1",
+   "fabric_client_tags_api_v1",
+   "fabric_command_api_v2",
+   "fabric_content_registries_v0",
+   "fabric_convention_tags_v1",
+   "fabric_convention_tags_v2",
+   "fabric_data_attachment_api_v1",
+   "fabric_data_generation_api_v1",
+   "fabric_entity_events_v1",
+   "fabric_events_interaction_v0",
+   "fabric_game_rule_api_v1",
+   "fabric_gametest_api_v1",
+   "fabric_item_api_v1",
+   "fabric_item_group_api_v1",
+   "fabric_key_binding_api_v1",
+   "fabric_lifecycle_events_v1",
+   "fabric_loot_api_v2",
+   "fabric_loot_api_v3",
+   "fabric_message_api_v1",
+   "fabric_model_loading_api_v1",
+   "fabric_networking_api_v1",
+   "fabric_object_builder_api_v1",
+   "fabric_particles_v1",
+   "fabric_recipe_api_v1",
+   "fabric_registry_sync_v0",
+   "fabric_renderer_api_v1",
+   "fabric_renderer_indigo",
+   "fabric_rendering_data_attachment_v1",
+   "fabric_rendering_fluids_v1",
+   "fabric_rendering_v1",
+   "fabric_resource_conditions_api_v1",
+   "fabric_resource_loader_v0",
+   "fabric_screen_api_v1",
+   "fabric_screen_handler_api_v1",
+   "fabric_sound_api_v1",
+   "fabric_transfer_api_v1",
+   "fabric_transitive_access_wideners_v1"
+  ]
+ },
+ {
+  "id": "forgified_fabric_api",
+  "display_name": "Forgified Fabric API (dummy)",
+  "version": "0.116.7+2.2.4+1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "fabric_api_base",
+    "display_name": "Forgified Fabric API Base",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_api_lookup_api_v1",
+    "display_name": "Forgified Fabric API Lookup API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_biome_api_v1",
+    "display_name": "Forgified Fabric Biome API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_block_api_v1",
+    "display_name": "Forgified Fabric Block API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_block_view_api_v2",
+    "display_name": "Forgified Fabric BlockView API (v2)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_blockrenderlayer_v1",
+    "display_name": "Forgified Fabric BlockRenderLayer Registration (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_client_tags_api_v1",
+    "display_name": "Forgified Fabric Client Tags",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_command_api_v2",
+    "display_name": "Forgified Fabric Command API (v2)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_content_registries_v0",
+    "display_name": "Forgified Fabric Content Registries (v0)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_convention_tags_v1",
+    "display_name": "Forgified Fabric Convention Tags",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_convention_tags_v2",
+    "display_name": "Forgified Fabric Convention Tags (v2)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_data_attachment_api_v1",
+    "display_name": "Forgified Fabric Data Attachment API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_data_generation_api_v1",
+    "display_name": "Forgified Fabric Data Generation API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_entity_events_v1",
+    "display_name": "Forgified Fabric Entity Events (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_events_interaction_v0",
+    "display_name": "Forgified Fabric Events Interaction (v0)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_game_rule_api_v1",
+    "display_name": "Forgified Fabric Game Rule API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_gametest_api_v1",
+    "display_name": "Forgified Fabric Game Test API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_item_api_v1",
+    "display_name": "Forgified Fabric Item API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_item_group_api_v1",
+    "display_name": "Forgified Fabric Item Group API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_key_binding_api_v1",
+    "display_name": "Forgified Fabric Key Binding API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_lifecycle_events_v1",
+    "display_name": "Forgified Fabric Lifecycle Events (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_loot_api_v2",
+    "display_name": "Forgified Fabric Loot API (v2)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_loot_api_v3",
+    "display_name": "Forgified Fabric Loot API (v3)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_message_api_v1",
+    "display_name": "Forgified Fabric Message API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_model_loading_api_v1",
+    "display_name": "Forgified Fabric Model Loading API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_networking_api_v1",
+    "display_name": "Forgified Fabric Networking API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_object_builder_api_v1",
+    "display_name": "Forgified Fabric Object Builder API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_particles_v1",
+    "display_name": "Forgified Fabric Particles (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_recipe_api_v1",
+    "display_name": "Forgified Fabric Recipe API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_registry_sync_v0",
+    "display_name": "Forgified Fabric Registry Sync (v0)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_renderer_api_v1",
+    "display_name": "Forgified Fabric Renderer API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_renderer_indigo",
+    "display_name": "Forgified Fabric Renderer - Indigo",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_rendering_data_attachment_v1",
+    "display_name": "Forgified Fabric Rendering Data Attachment (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_rendering_fluids_v1",
+    "display_name": "Forgified Fabric Rendering Fluids (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_rendering_v1",
+    "display_name": "Forgified Fabric Rendering (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_resource_conditions_api_v1",
+    "display_name": "Forgified Fabric Resource Conditions API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_resource_loader_v0",
+    "display_name": "Forgified Fabric Resource Loader (v0)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_screen_api_v1",
+    "display_name": "Forgified Fabric Screen API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_screen_handler_api_v1",
+    "display_name": "Forgified Fabric Screen Handler API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_sound_api_v1",
+    "display_name": "Forgified Fabric Sound API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_transfer_api_v1",
+    "display_name": "Forgified Fabric Transfer API (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   },
+   {
+    "id": "fabric_transitive_access_wideners_v1",
+    "display_name": "Forgified Fabric Transitive Access Wideners (v1)",
+    "version": "0.116.7+2.2.4+1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric_api_base",
+   "fabric_api_lookup_api_v1",
+   "fabric_biome_api_v1",
+   "fabric_block_api_v1",
+   "fabric_block_view_api_v2",
+   "fabric_blockrenderlayer_v1",
+   "fabric_client_tags_api_v1",
+   "fabric_command_api_v2",
+   "fabric_content_registries_v0",
+   "fabric_convention_tags_v1",
+   "fabric_convention_tags_v2",
+   "fabric_data_attachment_api_v1",
+   "fabric_data_generation_api_v1",
+   "fabric_entity_events_v1",
+   "fabric_events_interaction_v0",
+   "fabric_game_rule_api_v1",
+   "fabric_gametest_api_v1",
+   "fabric_item_api_v1",
+   "fabric_item_group_api_v1",
+   "fabric_key_binding_api_v1",
+   "fabric_lifecycle_events_v1",
+   "fabric_loot_api_v2",
+   "fabric_loot_api_v3",
+   "fabric_message_api_v1",
+   "fabric_model_loading_api_v1",
+   "fabric_networking_api_v1",
+   "fabric_object_builder_api_v1",
+   "fabric_particles_v1",
+   "fabric_recipe_api_v1",
+   "fabric_registry_sync_v0",
+   "fabric_renderer_api_v1",
+   "fabric_renderer_indigo",
+   "fabric_rendering_data_attachment_v1",
+   "fabric_rendering_fluids_v1",
+   "fabric_rendering_v1",
+   "fabric_resource_conditions_api_v1",
+   "fabric_resource_loader_v0",
+   "fabric_screen_api_v1",
+   "fabric_screen_handler_api_v1",
+   "fabric_sound_api_v1",
+   "fabric_transfer_api_v1",
+   "fabric_transitive_access_wideners_v1"
+  ]
+ },
+ {
+  "id": "fusion",
+  "display_name": "Fusion",
+  "version": "1.3.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "fzzy_config",
+  "display_name": "Fzzy Config",
+  "version": "0.7.6+1.21+neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "kotlinforforge",
+    "type": "REQUIRED",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "geckolib",
+  "display_name": "GeckoLib 4",
+  "version": "4.9.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "geophilic",
+  "display_name": "Geophilic",
+  "version": "3.6",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "gpu_tape",
+  "display_name": "GPUTape",
+  "version": "1.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "gml",
+  "display_name": "GroovyModLoader",
+  "version": "6.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "commongroovylibrary",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "commongroovylibrary",
+    "display_name": "CommonGroovyLibrary",
+    "version": "0.5.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "commongroovylibrary"
+  ]
+ },
+ {
+  "id": "treechop",
+  "display_name": "HT's TreeChop",
+  "version": "0.19.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "ichunutil",
+  "display_name": "iChunUtil",
+  "version": "1.0.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "immediatelyfast",
+  "display_name": "ImmediatelyFast",
+  "version": "1.6.10+1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "improved_village_placement",
+  "display_name": "Improved Village Placement",
+  "version": "1.1.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "lithostitched",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "incendium",
+  "display_name": "Incendium",
+  "version": "5.4.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": false
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "iris",
+  "display_name": "Iris",
+  "version": "1.8.14-beta.1+mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "fabric_api_base",
+    "display_name": "Forgified Fabric API Base",
+    "version": "1.8.14-beta.1+mc1.21.1"
+   },
+   {
+    "id": "fabric_block_view_api_v2",
+    "display_name": "Forgified Fabric BlockView API (v2)",
+    "version": "1.8.14-beta.1+mc1.21.1"
+   },
+   {
+    "id": "fabric_renderer_api_v1",
+    "display_name": "Forgified Fabric Renderer API (v1)",
+    "version": "1.8.14-beta.1+mc1.21.1"
+   },
+   {
+    "id": "fabric_rendering_data_attachment_v1",
+    "display_name": "Forgified Fabric Rendering Data Attachment (v1)",
+    "version": "1.8.14-beta.1+mc1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric_api_base",
+   "fabric_block_view_api_v2",
+   "fabric_renderer_api_v1",
+   "fabric_rendering_data_attachment_v1"
+  ]
+ },
+ {
+  "id": "irisflw",
+  "display_name": "Iris Flywheel Compat",
+  "version": "2.4.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "flywheel",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sodium",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "iris",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "flywheel",
+    "display_name": "Flywheel",
+    "version": "1.0.6"
+   }
+  ],
+  "nested_mod_ids": [
+   "flywheel"
+  ]
+ },
+ {
+  "id": "irisveil",
+  "display_name": "Iris Veil Compat",
+  "version": "0.3.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "iris",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "veil",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "ixeris_dummy",
+  "display_name": "Ixeris",
+  "version": "4.5.1+1.21.1-neoforge",
+  "jar_in_jar": [
+   {
+    "id": "ixeris",
+    "display_name": "Ixeris",
+    "version": "4.5.1+1.21.1-neoforge"
+   }
+  ],
+  "nested_mod_ids": [
+   "ixeris"
+  ]
+ },
+ {
+  "id": "kambrik",
+  "display_name": "Kambrik",
+  "version": "8.0.0-beta.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "kotlinforforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "percale",
+    "display_name": "Percale",
+    "version": "1.0.0-beta.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "percale"
+  ]
+ },
+ {
+  "id": "kerria",
+  "display_name": "Kerria",
+  "version": "1.3.1+1.21.1-neoforge",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "kiwi",
+  "display_name": "Kiwi Library",
+  "version": "15.8.4",
+  "jar_in_jar": [
+   {
+    "id": "fabric_api_base",
+    "display_name": "Forgified Fabric API Base",
+    "version": "15.8.4"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric_api_base"
+  ]
+ },
+ {
+  "id": "konkrete",
+  "display_name": "Konkrete",
+  "version": "1.9.9",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "kotlinforforge",
+  "display_name": "Kotlinforforge",
+  "version": "5.11.0-all",
+  "jar_in_jar": [
+   {
+    "id": "kotlinforforge",
+    "display_name": "Kotlin For Forge",
+    "version": "5.11.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "kotlinforforge"
+  ]
+ },
+ {
+  "id": "lambdynlights",
+  "display_name": "LambDynamicLights",
+  "version": "4.8.10+1.21.1",
+  "dependencies": [
+   {
+    "modId": "lambdynlights_runtime",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "lambdynlights_runtime",
+    "display_name": "LambDynamicLights (Runtime)",
+    "version": "4.8.10+1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "lambdynlights_runtime"
+  ]
+ },
+ {
+  "id": "letmedespawn",
+  "display_name": "Let Me Despawn",
+  "version": "1.5.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "almanac",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "libraryferret",
+  "display_name": "Library ferret",
+  "version": "4.0.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "lithium",
+  "display_name": "Lithium",
+  "version": "0.15.3+mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "lithosphere_1_8",
+  "display_name": "Lithosphere 1.8",
+  "version": "1.21.1-8-BETA"
+ },
+ {
+  "id": "lithostitched",
+  "display_name": "Lithostitched",
+  "version": "1.7.11"
+ },
+ {
+  "id": "radiomod",
+  "display_name": "Live Radio Mod",
+  "version": "1.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "jei",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "lodestone",
+  "display_name": "Lodestone",
+  "version": "1.8.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "lootr",
+  "display_name": "Lootr",
+  "version": "1.21.1-1.11.37.120",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "mru",
+  "display_name": "M.R.U",
+  "version": "1.0.19+LTS+1.21.1+neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "mapsyncer",
+  "display_name": "MapSyncer",
+  "version": "1.0.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "midnightlib",
+  "display_name": "MidnightLib",
+  "version": "1.9.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "minersdelight",
+  "display_name": "Miners Delight",
+  "version": "1.4.5",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "lodestone",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "farmersdelight",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "modelfix",
+  "display_name": "Model Gap Fix",
+  "version": "1.21-1.10"
+ },
+ {
+  "id": "modernfix",
+  "display_name": "ModernFix",
+  "version": "5.27.14+mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "jei",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "moonlight",
+  "display_name": "Moonlight Lib",
+  "version": "1.21.1-3.0.19",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "moreculling",
+  "display_name": "More Culling",
+  "version": "1.0.8",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "cloth_config",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "conditional_mixin",
+    "display_name": "conditional mixin",
+    "version": "0.6.3"
+   }
+  ],
+  "nested_mod_ids": [
+   "conditional_mixin"
+  ]
+ },
+ {
+  "id": "more_sounds",
+  "display_name": "More Sounds",
+  "version": "1.21.x-0.3.0-beta",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "forge",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sounds",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sophisticatedcore",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "jei",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "ae2",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "moredensityfunctions",
+  "display_name": "MoreDensityFunctions",
+  "version": "2.3.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "mousetweaks",
+  "display_name": "Mouse Tweaks",
+  "version": "2.26.1"
+ },
+ {
+  "id": "mynethersdelight",
+  "display_name": "My Nether's Delight",
+  "version": "1.10.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "farmersdelight",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minersdelight",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "naturalist",
+  "display_name": "Naturalist",
+  "version": "1.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "geckolib",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "lambdynlights_api",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "neobeefix",
+  "display_name": "Neo Bee Fix",
+  "version": "2.0.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "netherite_horse_armor",
+  "display_name": "Netherite Horse Armor",
+  "version": "1.21.1-2.0a",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "netherportalfix",
+  "display_name": "NetherPortalFix",
+  "version": "21.1.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "balm",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "noisium",
+  "display_name": "Noisium",
+  "version": "2.7.0+mc1.21-1.21.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "nerb",
+  "display_name": "Not Enough Recipe Book",
+  "version": "0.4.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "architectury",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "octolib",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "nowheel",
+  "display_name": "Nowheel",
+  "version": "1.0.6",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "entityculling",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "cloth_config",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "numismatic_bounties",
+  "display_name": "Numismatic Bounties",
+  "version": "2.0",
+  "dependencies": [
+   {
+    "modId": "bountiful",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "extrabounties",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "octolib",
+  "display_name": "OctoLib",
+  "version": "0.6.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "architectury",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "packetfixer",
+  "display_name": "PacketFixer",
+  "version": "3.3.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "particle_effects",
+  "display_name": "Particle Effects",
+  "version": "1.4.0+1.21.1+neoforge",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "oldpotions",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "placebo",
+  "display_name": "Placebo",
+  "version": "9.9.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "platform",
+  "display_name": "Platform",
+  "version": "1.3.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "polytone",
+  "display_name": "Polytone",
+  "version": "1.21-3.7.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "potionstacks",
+  "display_name": "Potion Stacks",
+  "version": "1.0.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "prickle",
+  "display_name": "PrickleMC",
+  "version": "21.1.11",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "puzzleslib",
+  "display_name": "Puzzles Lib",
+  "version": "21.1.52",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "quark",
+  "display_name": "Quark",
+  "version": "4.1-480",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "zeta",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "biolith",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "lootr",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "biolith",
+    "display_name": "Biolith",
+    "version": "3.0.10"
+   }
+  ],
+  "nested_mod_ids": [
+   "biolith"
+  ]
+ },
+ {
+  "id": "quick_pack",
+  "display_name": "quick-pack",
+  "version": "1.3.2"
+ },
+ {
+  "id": "rechiseled",
+  "display_name": "Rechiseled",
+  "version": "1.2.5",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "supermartijn642corelib",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "supermartijn642configlib",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "fusion",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "rechiseled_chipped",
+  "display_name": "Rechiseled: Chipped",
+  "version": "1.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "chipped",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "rechiseled",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "rechiseledcreate",
+  "display_name": "Rechiseled: Create",
+  "version": "1.1.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "supermartijn642corelib",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "rechiseled",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "recipesforcreate",
+  "display_name": "Recipes For Create",
+  "version": "1.2.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "chipped",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "connectiblechains",
+  "display_name": "Reconnectible Chains",
+  "version": "2.2.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "cloth_config",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "reeses_sodium_options",
+  "display_name": "Reese's Sodium Options",
+  "version": "2.2.0+mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sodium",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "controlify",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "regions_unexplored",
+  "display_name": "Regions Unexplored",
+  "version": "0.6.1",
+  "dependencies": [
+   {
+    "modId": "lithostitched",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "lithostitched",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "reintegrated_chipped",
+  "display_name": "Reintegrated Chipped",
+  "version": "1.0.0",
+  "dependencies": [
+   {
+    "modId": "chipped",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "resourcefullib",
+  "display_name": "Resourceful Lib",
+  "version": "3.0.12",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "resourcefulconfig",
+  "display_name": "Resourcefulconfig",
+  "version": "3.0.11",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "resourcify",
+  "display_name": "Resourcify",
+  "version": "1.8.3",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "ritchiesprojectilelib",
+  "display_name": "Ritchie's Projectile Library",
+  "version": "2.1.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "sable",
+  "display_name": "Sable",
+  "version": "2.0.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "flywheel",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "create",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "sable_rapier",
+    "display_name": "Sable Neoforge 1.21.1",
+    "version": "2.0.3"
+   },
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.6.0"
+   },
+   {
+    "id": "veil",
+    "display_name": "Veil",
+    "version": "4.1.4"
+   }
+  ],
+  "nested_mod_ids": [
+   "sable_rapier",
+   "sablecompanion",
+   "veil"
+  ]
+ },
+ {
+  "id": "sablephysicscompat",
+  "display_name": "Sable: Physics Compat",
+  "version": "1.3.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sable",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "scholar",
+  "display_name": "Scholar",
+  "version": "1.2.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "seamlesssleep",
+  "display_name": "Seamless Sleep",
+  "version": "2.5.3",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yet_another_config_lib_v3",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "searchables",
+  "display_name": "Searchables",
+  "version": "1.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "servercore",
+  "display_name": "ServerCore",
+  "version": "1.5.19+1.21.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "smartblockplacement",
+  "display_name": "SmartBlockPlacement",
+  "version": "2.0",
+  "dependencies": [
+   {
+    "modId": "fabricloader",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "fabric",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "smarterfarmers",
+  "display_name": "Smarter Farmers",
+  "version": "1.21-2.2.4",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "REQUIRED",
+    "mandatory": true
+   },
+   {
+    "modId": "moonlight",
+    "type": "REQUIRED",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "smoothswapping",
+  "display_name": "Smooth Swapping",
+  "version": "0.9.3.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "sodium",
+  "display_name": "Sodium",
+  "version": "0.8.12-beta.2+mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "fabric_api_base",
+    "display_name": "Forgified Fabric API Base",
+    "version": "0.8.12-beta.2+mc1.21.1"
+   },
+   {
+    "id": "fabric_block_view_api_v2",
+    "display_name": "Forgified Fabric BlockView API (v2)",
+    "version": "0.8.12-beta.2+mc1.21.1"
+   },
+   {
+    "id": "fabric_renderer_api_v1",
+    "display_name": "Forgified Fabric Renderer API (v1)",
+    "version": "0.8.12-beta.2+mc1.21.1"
+   },
+   {
+    "id": "fabric_rendering_data_attachment_v1",
+    "display_name": "Forgified Fabric Rendering Data Attachment (v1)",
+    "version": "0.8.12-beta.2+mc1.21.1"
+   },
+   {
+    "id": "sodium",
+    "display_name": "Sodium",
+    "version": "0.8.12-beta.2+mc1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric_api_base",
+   "fabric_block_view_api_v2",
+   "fabric_renderer_api_v1",
+   "fabric_rendering_data_attachment_v1",
+   "sodium"
+  ]
+ },
+ {
+  "id": "sodium_extra",
+  "display_name": "Sodium Extra",
+  "version": "0.9.0+mc1.21.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "sodium",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "sound_physics_remastered",
+  "display_name": "Sound Physics Remastered",
+  "version": "1.21.1-1.5.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "cloth_config",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "voicechat",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "sounds",
+  "display_name": "Sounds",
+  "version": "2.4.22+lts",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yet_another_config_lib_v3",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "mru",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "rsls",
+    "type": "optional",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "spark",
+  "display_name": "spark",
+  "version": "1.10.124",
+  "disabled": true,
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "squaremap",
+  "display_name": "squaremap",
+  "version": "1.3.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "cloud",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "cloud",
+    "display_name": "Cloud Command Framework",
+    "version": "2.0.0-beta.9"
+   }
+  ],
+  "nested_mod_ids": [
+   "cloud"
+  ]
+ },
+ {
+  "id": "statuseffectbars",
+  "display_name": "Status Effect Bars",
+  "version": "1.0.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "still_life_b1_0_unofficial_backport",
+  "display_name": "Still Life B1.0[UNOFFICIAL BACKPORT",
+  "version": "1.21.1]"
+ },
+ {
+  "id": "structure_layout_optimizer",
+  "display_name": "Structure Layout Optimizer",
+  "version": "1.0.12"
+ },
+ {
+  "id": "supermartijn642configlib",
+  "display_name": "SuperMartijn642's Config Library",
+  "version": "1.1.8",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "supermartijn642corelib",
+  "display_name": "SuperMartijn642's Core Lib",
+  "version": "1.1.21",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "supplementaries",
+  "display_name": "Supplementaries",
+  "version": "1.21.1-3.6.8",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "moonlight",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "create",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "amendments",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "mixinsquared",
+    "display_name": "MixinSquared",
+    "version": "0.3.3"
+   },
+   {
+    "id": "sablecompanion",
+    "display_name": "Sable Companion",
+    "version": "1.6.0"
+   }
+  ],
+  "nested_mod_ids": [
+   "mixinsquared",
+   "sablecompanion"
+  ],
+  "modrinth_categories": [
+   "decoration",
+   "utility"
+  ]
+ },
+ {
+  "id": "terrablender",
+  "display_name": "TerraBlender",
+  "version": "4.1.0.8",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "jei",
+  "display_name": "TMRV JEI Stub",
+  "version": "19.27.0.340",
+  "modrinth_categories": [
+   "utility"
+  ]
+ },
+ {
+  "id": "toomanyrecipeviewers",
+  "display_name": "TooManyRecipeViewers",
+  "version": "0.8.1+mc.21.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "emi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "t_and_t",
+  "display_name": "Towns and Towers",
+  "version": "1.13.9",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "cristellib",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "trashslot",
+  "display_name": "TrashSlot",
+  "version": "21.1.11",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "balm",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "txnilib",
+  "display_name": "TxniLib",
+  "version": "1.0.24",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "fabric_api",
+    "display_name": "Forgified Fabric API",
+    "version": "1.21.1"
+   }
+  ],
+  "nested_mod_ids": [
+   "fabric_api"
+  ]
+ },
+ {
+  "id": "updatingworldicon",
+  "display_name": "Updating World Icon",
+  "version": "1.0.1",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "vanillabackport",
+  "display_name": "VanillaBackport",
+  "version": "1.1.7.10",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "platform",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "xaerominimap",
+  "display_name": "Xaero's Minimap",
+  "version": "25.3.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "openpartiesandclaims",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "xaeroworldmap",
+    "type": "optional",
+    "mandatory": false
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "xaerolib",
+    "display_name": "XaeroLib",
+    "version": "1.0.42"
+   }
+  ],
+  "nested_mod_ids": [
+   "xaerolib"
+  ],
+  "modrinth_categories": [
+   "utility"
+  ]
+ },
+ {
+  "id": "xaeroworldmap",
+  "display_name": "Xaero's World Map",
+  "version": "1.40.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "openpartiesandclaims",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "xaerominimap",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "xaerobetterpvp",
+    "type": "optional",
+    "mandatory": false
+   },
+   {
+    "modId": "xaerolib",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "jar_in_jar": [
+   {
+    "id": "xaerolib",
+    "display_name": "XaeroLib",
+    "version": "1.0.42"
+   }
+  ],
+  "nested_mod_ids": [
+   "xaerolib"
+  ],
+  "modrinth_categories": [
+   "utility"
+  ]
+ },
+ {
+  "id": "yeetusexperimentus",
+  "display_name": "Yeetus Experimentus",
+  "version": "87.0.0",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "minecraft",
+  "display_name": "YetAnotherConfigLib",
+  "version": "3.8.2+1.21.1-neoforge"
+ },
+ {
+  "id": "yungsapi",
+  "display_name": "YUNG's API",
+  "version": "1.21.1-NeoForge-5.1.6",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ],
+  "modrinth_categories": [
+   "library"
+  ]
+ },
+ {
+  "id": "betterdeserttemples",
+  "display_name": "YUNG's Better Desert Temples",
+  "version": "1.21.1-NeoForge-4.1.5",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "betterdungeons",
+  "display_name": "YUNG's Better Dungeons",
+  "version": "1.21.1-NeoForge-5.1.4",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "betterendisland",
+  "display_name": "YUNG's Better End Island",
+  "version": "1.21.1-NeoForge-3.1.2",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "bettermineshafts",
+  "display_name": "YUNG's Better Mineshafts",
+  "version": "1.21.1-NeoForge-5.1.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "betterfortresses",
+  "display_name": "YUNG's Better Nether Fortresses",
+  "version": "1.21.1-NeoForge-3.1.5",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "betteroceanmonuments",
+  "display_name": "YUNG's Better Ocean Monuments",
+  "version": "1.21.1-NeoForge-4.1.2",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "betterstrongholds",
+  "display_name": "YUNG's Better Strongholds",
+  "version": "1.21.1-NeoForge-5.1.3",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "betterwitchhuts",
+  "display_name": "YUNG's Better Witch Huts",
+  "version": "1.21.1-NeoForge-4.1.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "yungsbridges",
+  "display_name": "YUNG's Bridges",
+  "version": "1.21.1-NeoForge-5.1.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "yungsextras",
+  "display_name": "YUNG's Extras",
+  "version": "1.21.1-NeoForge-5.1.1",
+  "dependencies": [
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "yungsapi",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "zeta",
+  "display_name": "Zeta",
+  "version": "1.1-40",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "zume",
+  "display_name": "Zume",
+  "version": "1.2.2",
+  "dependencies": [
+   {
+    "modId": "neoforge",
+    "type": "required",
+    "mandatory": true
+   },
+   {
+    "modId": "minecraft",
+    "type": "required",
+    "mandatory": true
+   }
+  ]
+ }
+]

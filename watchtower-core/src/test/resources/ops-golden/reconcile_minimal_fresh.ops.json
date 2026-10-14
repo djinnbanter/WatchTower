@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "updated_at": "<TS>",
+  "report_reconcile_at": "<TS>",
+  "ops_cache_seq": 1,
+  "crashes": {
+    "scanned_at": "<TS>",
+    "count": 1,
+    "unreviewed": 1,
+    "latest": {
+      "file": "crash-a.txt",
+      "source": "report",
+      "time": "<TS>",
+      "summary": "Example summary for crash-a.txt",
+      "display_label": "Example crash in examplecore",
+      "failure_kind": "mod_exception",
+      "mtime": 1788256800,
+      "acknowledged": false
+    },
+    "latest_unreviewed": {
+      "file": "crash-a.txt",
+      "source": "report",
+      "time": "<TS>",
+      "summary": "Example summary for crash-a.txt",
+      "display_label": "Example crash in examplecore",
+      "failure_kind": "mod_exception",
+      "mtime": 1788256800,
+      "acknowledged": false
+    },
+    "entries": [
+      {
+        "file": "crash-a.txt",
+        "source": "report",
+        "time": "<TS>",
+        "summary": "Example summary for crash-a.txt",
+        "display_label": "Example crash in examplecore",
+        "failure_kind": "mod_exception",
+        "mtime": 1788256800,
+        "acknowledged": false
+      }
+    ]
+  },
+  "scorecard": {},
+  "lag_issues": {
+    "updated_at": "<TS>",
+    "active_count": 0,
+    "entries": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "issues_live": [
+    {
+      "id": "NOT_IN_LEDGER",
+      "key": "NOT_IN_LEDGER",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "<TS>",
+      "last_seen": "<TS>",
+      "evidence_fingerprint": "",
+      "source": "ops",
+      "message": "",
+      "evidence_refs": [],
+      "fix_steps": []
+    }
+  ],
+  "issues_live_updated_at": "<TS>",
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

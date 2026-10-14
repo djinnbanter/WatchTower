@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1,
+  "ledger_seq": 1,
+  "activity": {
+    "scanned_at": "<TS>",
+    "new_count": 0,
+    "events": []
+  },
+  "mod_log_errors": {
+    "scanned_at": "<TS>",
+    "new_count": 0,
+    "entries": []
+  },
+  "mod_issues": {
+    "updated_at": "<TS>",
+    "active_count": 0,
+    "entries": []
+  },
+  "silent_fails": {
+    "scanned_at": "<TS>",
+    "new_count": 0,
+    "entries": []
+  },
+  "join_clinic": {
+    "scanned_at": "<TS>",
+    "new_count": 0,
+    "entries": []
+  },
+  "log_stale": {
+    "checked_at": "<TS-IN>",
+    "active": true,
+    "gap_minutes": 7,
+    "last_mtime": "<TS-IN>"
+  },
+  "right_now": {
+    "updated_at": "<TS>",
+    "signals": [
+      {
+        "type": "chunky_pregen",
+        "label": "Chunky pregen active",
+        "severity": "info",
+        "detail": "Chunky pregen at 40 percent",
+        "tab": "overview"
+      },
+      {
+        "type": "log_stale",
+        "label": "Log output stale",
+        "severity": "warning",
+        "detail": "7 min since last log write",
+        "tab": "issues"
+      }
+    ]
+  },
+  "scorecard": {}
+}

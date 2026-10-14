@@ -1,0 +1,167 @@
+plugins {
+    id 'java-library'
+    id 'com.google.protobuf' version '0.9.4'
+    id 'com.gradleup.shadow' version '9.0.2'
+}
+
+group = 'dev.mcstatus.watchtower'
+version = '2.0.6'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    // Test-only: the SQLite driver jar is handed to tests by path, never on a compile or runtime classpath.
+    sqliteDriverTest {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+protobuf {
+    protoc {
+        artifact = 'com.google.protobuf:protoc:3.25.5'
+    }
+    generateProtoTasks {
+        all().each { task ->
+            task.builtins {
+                java {
+                    option 'lite'
+                }
+            }
+        }
+    }
+}
+
+configurations {
+    // Dedicated config so shadowJar only embeds protobuf (never gson/totp).
+    protobufRuntime
+    // SnakeYAML for crash rule packs — shaded to avoid JPMS clashes.
+    yamlRuntime
+    // TomlJ for config form editor — shaded to avoid ANTLR clashes.
+    tomlRuntime
+}
+
+dependencies {
+    api 'com.google.code.gson:gson:2.10.1'
+    api 'dev.samstevens.totp:totp:1.7.1'
+    // Compile against protobuf; runtime is shaded+relocated into this module's JAR
+    // so JPMS mods that shadow com.google.protobuf (e.g. GriefLogger via MySQL) do not break Spark parse.
+    compileOnly 'com.google.protobuf:protobuf-javalite:3.25.5'
+    protobufRuntime 'com.google.protobuf:protobuf-javalite:3.25.5'
+    testImplementation 'com.google.protobuf:protobuf-javalite:3.25.5'
+    compileOnly 'org.yaml:snakeyaml:2.2'
+    yamlRuntime 'org.yaml:snakeyaml:2.2'
+    testImplementation 'org.yaml:snakeyaml:2.2'
+    compileOnly 'org.tomlj:tomlj:1.1.1'
+    tomlRuntime('org.tomlj:tomlj:1.1.1') {
+        // Annotations only. NeoForge already ships org.checkerframework.checker.qual as a module;
+        // shading a second copy into core makes the dedicated server fail module resolution on boot.
+        exclude group: 'org.checkerframework', module: 'checker-qual'
+    }
+    testImplementation 'org.tomlj:tomlj:1.1.1'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    sqliteDriverTest "org.xerial:sqlite-jdbc:${rootProject.property('sqlite_jdbc_version')}"
+}
+
+// Passes the resolved driver jar and a build-folder native dir to the test JVM (configuration-cache safe).
+abstract class SqliteTestArgs implements CommandLineArgumentProvider {
+    @InputFiles
+    @PathSensitive(PathSensitivity.NONE)
+    abstract ConfigurableFileCollection getDriver()
+
+    @Internal
+    abstract DirectoryProperty getNativeDir()
+
+    @Override
+    Iterable<String> asArguments() {
+        return [
+                "-Dwatchtower.test.sqliteDriverJar=" + driver.singleFile.absolutePath,
+                "-Dwatchtower.test.nativeDir=" + nativeDir.get().asFile.absolutePath
+        ]
+    }
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    jvmArgumentProviders.add(objects.newInstance(SqliteTestArgs).tap {
+        driver.from(configurations.sqliteDriverTest)
+        nativeDir.set(layout.buildDirectory.dir('sqlite-test-native'))
+    })
+}
+
+tasks.named('jar', Jar) {
+    // Consumers (NeoForge jarJar, CLI) use the shadowed artifact instead.
+    enabled = false
+    manifest {
+        attributes(
+                'FMLModType': 'LIBRARY',
+                'Automatic-Module-Name': 'dev.mcstatus.watchtower.core'
+        )
+    }
+}
+
+tasks.named('shadowJar', com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar) {
+    archiveClassifier.set('')
+    configurations = [
+            project.configurations.protobufRuntime,
+            project.configurations.yamlRuntime,
+            project.configurations.tomlRuntime
+    ]
+    relocate 'com.google.protobuf', 'dev.mcstatus.watchtower.core.internal.protobuf'
+    relocate 'org.yaml.snakeyaml', 'dev.mcstatus.watchtower.core.internal.yaml'
+    relocate 'org.tomlj', 'dev.mcstatus.watchtower.core.internal.tomlj'
+    relocate 'org.antlr', 'dev.mcstatus.watchtower.core.internal.antlr'
+    exclude 'module-info.class'
+    mergeServiceFiles()
+    manifest {
+        attributes(
+                'FMLModType': 'LIBRARY',
+                'Automatic-Module-Name': 'dev.mcstatus.watchtower.core'
+        )
+    }
+}
+
+// Make shadowJar the default jar artifact for project dependencies / jarJar.
+configurations {
+    apiElements {
+        outgoing.artifacts.clear()
+        outgoing.artifact(tasks.named('shadowJar'))
+    }
+    runtimeElements {
+        outgoing.artifacts.clear()
+        outgoing.artifact(tasks.named('shadowJar'))
+    }
+}
+
+artifacts {
+    archives tasks.named('shadowJar')
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('shadowJar')
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('shadowJar')
+}
+
+tasks.register('sparkAuditFixtures', JavaExec) {
+    group = 'verification'
+    description = 'Parse Spark example fixtures and write expected-*.json golden files'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.mcstatus.watchtower.core.collect.SparkFixtureAuditor'
+    args = [rootProject.projectDir.absolutePath]
+    systemProperty 'spark.audit.write', 'true'
+}

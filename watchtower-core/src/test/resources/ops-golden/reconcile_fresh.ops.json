@@ -1,0 +1,286 @@
+{
+  "schema_version": 3,
+  "updated_at": "<TS>",
+  "report_reconcile_at": "<TS>",
+  "ops_cache_seq": 1,
+  "crashes": {
+    "scanned_at": "<TS>",
+    "count": 2,
+    "unreviewed": 2,
+    "latest": {
+      "file": "crash-a.txt",
+      "source": "report",
+      "time": "<TS>",
+      "summary": "Example summary for crash-reports/crash-a.txt",
+      "display_label": "Example crash in examplecore",
+      "exception": "java.lang.IllegalStateException: example failure",
+      "plain_english": "A mod stopped the server while loading.",
+      "failure_kind": "mod_exception",
+      "primary_mod_id": "examplecore",
+      "mtime": 1788256800,
+      "acknowledged": false,
+      "pre_crash": {
+        "tps": 19.5,
+        "players_online": 2
+      }
+    },
+    "latest_unreviewed": {
+      "file": "crash-a.txt",
+      "source": "report",
+      "time": "<TS>",
+      "summary": "Example summary for crash-reports/crash-a.txt",
+      "display_label": "Example crash in examplecore",
+      "exception": "java.lang.IllegalStateException: example failure",
+      "plain_english": "A mod stopped the server while loading.",
+      "failure_kind": "mod_exception",
+      "primary_mod_id": "examplecore",
+      "mtime": 1788256800,
+      "acknowledged": false,
+      "pre_crash": {
+        "tps": 19.5,
+        "players_online": 2
+      }
+    },
+    "entries": [
+      {
+        "file": "crash-a.txt",
+        "source": "report",
+        "time": "<TS>",
+        "summary": "Example summary for crash-reports/crash-a.txt",
+        "display_label": "Example crash in examplecore",
+        "exception": "java.lang.IllegalStateException: example failure",
+        "plain_english": "A mod stopped the server while loading.",
+        "failure_kind": "mod_exception",
+        "primary_mod_id": "examplecore",
+        "mtime": 1788256800,
+        "acknowledged": false,
+        "pre_crash": {
+          "tps": 19.5,
+          "players_online": 2
+        }
+      },
+      {
+        "file": "crash-b.txt",
+        "source": "report",
+        "time": "<TS>",
+        "summary": "Example summary for crash-b.txt",
+        "display_label": "Out of memory while loading",
+        "mod_file": "examplecore-1.4.2.jar",
+        "category": "memory",
+        "suspect_mod_id": "samplelib",
+        "historical": true,
+        "failure_kind": "out_of_memory",
+        "stall_mod_id": "examplecore",
+        "mtime": 1788078600,
+        "acknowledged": false
+      }
+    ]
+  },
+  "scorecard": {},
+  "activity": {
+    "scanned_at": "<TS>",
+    "events": [
+      {
+        "time": "<TS-IN>",
+        "type": "server_start",
+        "detail": "Server started",
+        "source": "report"
+      },
+      {
+        "time": "<TS-IN>",
+        "type": "clean_stop",
+        "detail": "Server stopped cleanly",
+        "source": "report"
+      },
+      {
+        "time": "<TS>",
+        "type": "lag_incident",
+        "detail": "Lag spike captured",
+        "incident_id": "inc-rec-new",
+        "source": "report"
+      },
+      {
+        "time": "<TS>",
+        "type": "lag_incident",
+        "detail": "Lag spike captured",
+        "incident_id": "inc-seed-b",
+        "source": "report"
+      }
+    ]
+  },
+  "lag_issues": {
+    "updated_at": "<TS>",
+    "active_count": 2,
+    "entries": [
+      {
+        "id": "LAG-inc-rec-new",
+        "incident_id": "inc-rec-new",
+        "severity": "warning",
+        "time": "<TS>",
+        "title": "Lag spike — MSPT 80ms · TPS 12.5",
+        "narrative": "MSPT hit 80ms with TPS 12.5 and 3 players online.",
+        "hints": [
+          "3 players online — lag may be player-driven (entities, chunk loading)"
+        ],
+        "findings": [
+          {
+            "kind": "confirmed",
+            "category": "players",
+            "text": "3 player(s) online at spike time"
+          },
+          {
+            "kind": "manual",
+            "category": "attribution",
+            "text": "No single mod/chunk/entity culprit from logs — run Spark profiler and check Spark tab"
+          }
+        ],
+        "metrics": {
+          "tps": 12.5,
+          "mspt": 80.0,
+          "players_online": 3
+        },
+        "players": [
+          "sam_example"
+        ],
+        "resolved": false
+      },
+      {
+        "id": "LAG-inc-seed-b",
+        "incident_id": "inc-seed-b",
+        "severity": "warning",
+        "time": "<TS>",
+        "title": "Lag spike — MSPT 80ms · TPS 12.5",
+        "narrative": "MSPT hit 80ms with TPS 12.5 and 3 players online.",
+        "hints": [
+          "3 players online — lag may be player-driven (entities, chunk loading)"
+        ],
+        "findings": [
+          {
+            "kind": "confirmed",
+            "category": "players",
+            "text": "3 player(s) online at spike time"
+          },
+          {
+            "kind": "manual",
+            "category": "attribution",
+            "text": "No single mod/chunk/entity culprit from logs — run Spark profiler and check Spark tab"
+          }
+        ],
+        "metrics": {
+          "tps": 12.5,
+          "mspt": 80.0,
+          "players_online": 3
+        },
+        "players": [
+          "sam_example"
+        ],
+        "resolved": false
+      }
+    ]
+  },
+  "mod_log_errors": {
+    "scanned_at": "<TS>",
+    "new_count": 0,
+    "entries": [
+      {
+        "mod_id": "examplecore",
+        "top_category": "logger_error",
+        "total": 4,
+        "by_category": {
+          "logger_error": 4
+        },
+        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:gizmo",
+        "last_seen_epoch": <EPOCH>,
+        "source": "report"
+      },
+      {
+        "mod_id": "reportmod",
+        "top_category": "recipe_missing_item",
+        "total": 2,
+        "by_category": {
+          "recipe_missing_item": 2
+        },
+        "sample_line": "[Server thread/ERROR] [reportmod/]: Missing item example:bolt in recipe",
+        "last_seen_epoch": <EPOCH>,
+        "source": "report"
+      }
+    ]
+  },
+  "mod_issues": {
+    "updated_at": "<TS>",
+    "active_count": 2,
+    "entries": [
+      {
+        "id": "MOD-reportmod-0",
+        "mod_id": "reportmod",
+        "severity": "warning",
+        "time": "<TS>",
+        "title": "reportmod — 2 log errors (recipe missing item)",
+        "narrative": "reportmod logged 2 error lines in the scan window (recipe missing item). Sample: [Server thread/ERROR] [reportmod/]: Missing item example:bolt in recipe",
+        "top_category": "recipe_missing_item",
+        "sample_line": "[Server thread/ERROR] [reportmod/]: Missing item example:bolt in recipe",
+        "source": "scan",
+        "resolved": false,
+        "hints": [
+          "Recipe errors often mean a missing dependency mod or version mismatch — compare with a known-good pack.",
+          "Open Mods → Log errors for sample lines and recipe/item ids."
+        ]
+      },
+      {
+        "id": "MOD-examplecore-1",
+        "mod_id": "examplecore",
+        "severity": "info",
+        "time": "<TS>",
+        "title": "examplecore — 4 log errors (logger error)",
+        "narrative": "examplecore logged 4 error lines in the scan window (logger error). Sample: [Server thread/ERROR] [examplecore/]: Failed to load recipe example:gizmo",
+        "top_category": "logger_error",
+        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:gizmo",
+        "source": "scan",
+        "resolved": false,
+        "hints": [
+          "Open Mods → Log errors for sample lines and any fix steps from the latest report."
+        ]
+      }
+    ]
+  },
+  "issues_live": [
+    {
+      "id": "BACKUP_STALE",
+      "key": "BACKUP_STALE",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "<TS>",
+      "last_seen": "<TS>",
+      "last_evidence_at": "<TS>",
+      "evidence_fingerprint": "",
+      "source": "catchup",
+      "message": "The last backup is more than a day old.",
+      "evidence_refs": [
+        "facts:issues"
+      ],
+      "fix_steps": [
+        "Check that the backup job is still running.",
+        "Run a manual backup before the next restart."
+      ]
+    },
+    {
+      "id": "MOD_ERRORS",
+      "key": "MOD_ERRORS",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "<TS>",
+      "last_seen": "<TS>",
+      "last_evidence_at": "<TS>",
+      "evidence_fingerprint": "",
+      "source": "catchup",
+      "message": "Two mods logged errors.",
+      "evidence_refs": [
+        "facts:issues"
+      ],
+      "fix_steps": [
+        "Open the Mods tab and read the newest error."
+      ]
+    }
+  ],
+  "issues_live_updated_at": "<TS>"
+}

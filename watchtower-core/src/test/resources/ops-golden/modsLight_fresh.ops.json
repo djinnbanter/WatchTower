@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "mods_light": {
+    "updated_at": "<TS-IN>",
+    "trigger": "jar_change",
+    "mods": [
+      {
+        "id": "samplelib",
+        "version": "0.9.2",
+        "display_name": "Sample Lib",
+        "jar_file": "samplelib-0.9.2.jar",
+        "dependents_count": 2
+      }
+    ]
+  },
+  "updated_at": "<TS>"
+}

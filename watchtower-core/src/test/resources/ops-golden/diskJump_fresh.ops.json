@@ -1,0 +1,12 @@
+{
+  "schema_version": 3,
+  "disk_jump": {
+    "active": true,
+    "disk_use_pct": 88,
+    "baseline_disk_use_pct": 70,
+    "delta_pct": 18,
+    "scanned_at": "<TS-IN>"
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

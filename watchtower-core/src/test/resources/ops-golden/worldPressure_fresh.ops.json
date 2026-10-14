@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "world_pressure": {
+    "census_at": "<TS-IN>",
+    "learning": false,
+    "dimensions": [
+      {
+        "id": "minecraft:overworld",
+        "entities": 420,
+        "loaded_chunks": 950,
+        "label": "Overworld"
+      }
+    ],
+    "classifiers": [
+      {
+        "kind": "entity_cluster",
+        "dimension": "minecraft:overworld",
+        "severity": "warning",
+        "label": "Entities are clustered",
+        "first_seen": "<TS>",
+        "last_seen": "<TS>"
+      },
+      {
+        "kind": "chunk_growth",
+        "dimension": "minecraft:the_nether",
+        "severity": "warning",
+        "label": "Chunk count is growing",
+        "first_seen": "<TS>",
+        "last_seen": "<TS>"
+      }
+    ],
+    "meters": {
+      "write_await_ms": 1.5
+    },
+    "scanned_at": "<TS>",
+    "streaks": {}
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

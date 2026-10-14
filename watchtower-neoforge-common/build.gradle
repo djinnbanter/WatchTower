@@ -1,0 +1,79 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'dev.mcstatus.watchtower'
+version = rootProject.findProperty('mod_version') ?: '1.0.0'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    // Test-only: the SQLite driver jar is handed to tests by path, never on a compile or runtime classpath.
+    sqliteDriverTest {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+dependencies {
+    api project(':watchtower-core')
+
+    // Auth / TOTP compile (embedded into mod JAR via glue jarJar)
+    implementation 'dev.samstevens.totp:totp:1.7.1'
+    implementation 'com.google.zxing:core:3.4.0'
+    implementation 'com.google.zxing:javase:3.4.0'
+    implementation 'commons-codec:commons-codec:1.13'
+
+    // SLF4J API only — implementation provided by NeoForge at runtime
+    compileOnly 'org.slf4j:slf4j-api:2.0.16'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'org.slf4j:slf4j-api:2.0.16'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.16'
+    sqliteDriverTest "org.xerial:sqlite-jdbc:${rootProject.property('sqlite_jdbc_version')}"
+}
+
+// Passes the resolved driver jar and a build-folder native dir to the test JVM (configuration-cache safe).
+abstract class SqliteTestArgs implements CommandLineArgumentProvider {
+    @InputFiles
+    @PathSensitive(PathSensitivity.NONE)
+    abstract ConfigurableFileCollection getDriver()
+
+    @Internal
+    abstract DirectoryProperty getNativeDir()
+
+    @Override
+    Iterable<String> asArguments() {
+        return [
+                "-Dwatchtower.test.sqliteDriverJar=" + driver.singleFile.absolutePath,
+                "-Dwatchtower.test.nativeDir=" + nativeDir.get().asFile.absolutePath
+        ]
+    }
+}
+
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    jvmArgumentProviders.add(objects.newInstance(SqliteTestArgs).tap {
+        driver.from(configurations.sqliteDriverTest)
+        nativeDir.set(layout.buildDirectory.dir('sqlite-test-native'))
+    })
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes(
+                'Automatic-Module-Name': 'dev.mcstatus.watchtower.neoforge.common',
+                'Implementation-Version': version
+        )
+    }
+}

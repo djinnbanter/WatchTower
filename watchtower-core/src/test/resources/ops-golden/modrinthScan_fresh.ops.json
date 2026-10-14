@@ -1,0 +1,26 @@
+{
+  "schema_version": 3,
+  "modrinth_scan": {
+    "updated_at": "<TS>",
+    "updates": [
+      {
+        "mod_id": "samplelib",
+        "current_version": "0.9.2",
+        "latest_version": "1.0.0"
+      }
+    ],
+    "mods": [
+      {
+        "mod_id": "samplelib",
+        "matched": true
+      }
+    ],
+    "client_only_mods_summary": {
+      "count": 1,
+      "mods": [
+        "examplemap"
+      ]
+    }
+  },
+  "updated_at": "<TS>"
+}

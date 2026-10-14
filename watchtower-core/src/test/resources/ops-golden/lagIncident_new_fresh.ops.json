@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1,
+  "ledger_seq": 1,
+  "lag_issues": {
+    "updated_at": "<TS>",
+    "active_count": 1,
+    "entries": [
+      {
+        "id": "LAG-inc-new-1",
+        "incident_id": "inc-new-1",
+        "severity": "warning",
+        "time": "<TS-IN>",
+        "title": "Lag spike - MSPT 95ms - TPS 10.4",
+        "narrative": "The server fell behind while players loaded new chunks.",
+        "hints": [
+          "Check chunk loading near spawn."
+        ],
+        "findings": [],
+        "metrics": {
+          "tps": 10.4,
+          "mspt": 95.0,
+          "players_online": 3
+        },
+        "players": [],
+        "resolved": false
+      }
+    ]
+  },
+  "activity": {
+    "scanned_at": "<TS>",
+    "new_count": 1,
+    "events": [
+      {
+        "time": "<TS-IN>",
+        "type": "lag_incident",
+        "detail": "Lag spike captured",
+        "incident_id": "inc-new-1",
+        "source": "scan"
+      }
+    ]
+  }
+}

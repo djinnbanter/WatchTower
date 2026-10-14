@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "mods_inventory": {
+    "scanned_at": "<TS-IN>",
+    "diff": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "jar": "samplelib-0.9.2.jar",
+          "mod_id": "samplelib",
+          "display_name": "Sample Lib",
+          "version": "0.9.2",
+          "mtime": 1780000000,
+          "size": 1024000,
+          "change": "changed",
+          "prev_version": "0.9.1"
+        }
+      ],
+      "drift": [],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1,
+      "drift_count": 0,
+      "has_changes": true
+    },
+    "tldr": "1 updated since last report",
+    "jar_count": 2
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

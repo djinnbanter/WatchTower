@@ -1,0 +1,12 @@
+{
+  "schema_version": 3,
+  "backups_live": {
+    "scanned_at": "<TS>",
+    "inventory_summary": {
+      "file_count": 2,
+      "total_gb": 3.8
+    }
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "disk_projection": {
+    "lookback_hours": 24,
+    "disk_free_gb": 40.25,
+    "disk_use_pct": 88,
+    "sample_minutes": 1200,
+    "verdict": "filling",
+    "confidence": "high",
+    "message": "At this rate the disk fills in about 6 days.",
+    "scanned_at": "<TS-IN>"
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}

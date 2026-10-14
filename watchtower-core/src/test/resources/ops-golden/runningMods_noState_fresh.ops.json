@@ -1,0 +1,31 @@
+{
+  "schema_version": 3,
+  "running_mods": {
+    "scanned_at": "<TS>",
+    "count": 1,
+    "mods": [
+      {
+        "id": "examplecore",
+        "version": "1.4.2",
+        "display_name": "Example Core",
+        "jar_file": "examplecore-1.4.2.jar",
+        "jar_in_jar": [
+          {
+            "id": "samplenested",
+            "version": "?",
+            "nested_path": "META-INF/jarjar/samplenested-2.0.0.jar"
+          }
+        ]
+      },
+      {
+        "id": "samplelib",
+        "version": "0.9.1",
+        "display_name": "Sample Lib",
+        "jar_file": "samplelib-0.9.1.jar",
+        "nested": true,
+        "parent_jar": "examplecore-1.4.2.jar"
+      }
+    ]
+  },
+  "updated_at": "<TS>"
+}

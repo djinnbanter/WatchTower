@@ -1,0 +1,249 @@
+{
+  "schema_version": 3,
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1,
+  "ledger_seq": 1,
+  "activity": {
+    "scanned_at": "<TS>",
+    "new_count": 1,
+    "events": [
+      {
+        "time": "<TS-IN>",
+        "type": "mod_jar_updated",
+        "detail": "samplelib-0.9.2.jar",
+        "source": "scan"
+      }
+    ]
+  },
+  "mod_log_errors": {
+    "scanned_at": "<TS>",
+    "new_count": 4,
+    "entries": [
+      {
+        "mod_id": "examplecore",
+        "top_category": "logger_error",
+        "total": 2,
+        "by_category": {
+          "logger_error": 2
+        },
+        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:gadget",
+        "last_seen_epoch": <EPOCH>
+      },
+      {
+        "mod_id": "newmod",
+        "top_category": "recipe_missing_item",
+        "total": 1,
+        "by_category": {
+          "recipe_missing_item": 1
+        },
+        "sample_line": "[Server thread/ERROR] [newmod/]: Missing item example:sprocket in recipe",
+        "last_seen_epoch": <EPOCH>
+      },
+      {
+        "mod_id": "oldmod",
+        "top_category": "logger_error",
+        "total": 1,
+        "by_category": {
+          "logger_error": 1
+        },
+        "sample_line": "[Server thread/ERROR] [oldmod/]: Failed to read old data file again",
+        "last_seen_epoch": <EPOCH>
+      }
+    ]
+  },
+  "mod_issues": {
+    "updated_at": "<TS>",
+    "active_count": 3,
+    "entries": [
+      {
+        "id": "MOD-newmod-0",
+        "mod_id": "newmod",
+        "severity": "warning",
+        "time": "<TS>",
+        "title": "newmod — 1 log error (recipe missing item)",
+        "narrative": "newmod logged 1 error line in the scan window (recipe missing item). Sample: [Server thread/ERROR] [newmod/]: Missing item example:sprocket in recipe",
+        "top_category": "recipe_missing_item",
+        "sample_line": "[Server thread/ERROR] [newmod/]: Missing item example:sprocket in recipe",
+        "source": "scan",
+        "resolved": false,
+        "hints": [
+          "Recipe errors often mean a missing dependency mod or version mismatch — compare with a known-good pack.",
+          "Open Mods → Log errors for sample lines and recipe/item ids."
+        ]
+      },
+      {
+        "id": "MOD-examplecore-1",
+        "mod_id": "examplecore",
+        "severity": "info",
+        "time": "<TS>",
+        "title": "examplecore — 2 log errors (logger error)",
+        "narrative": "examplecore logged 2 error lines in the scan window (logger error). Sample: [Server thread/ERROR] [examplecore/]: Failed to load recipe example:gadget",
+        "top_category": "logger_error",
+        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:gadget",
+        "source": "scan",
+        "resolved": false,
+        "hints": [
+          "Open Mods → Log errors for sample lines and any fix steps from the latest report."
+        ]
+      },
+      {
+        "id": "MOD-oldmod-2",
+        "mod_id": "oldmod",
+        "severity": "info",
+        "time": "<TS>",
+        "title": "oldmod — 1 log error (logger error)",
+        "narrative": "oldmod logged 1 error line in the scan window (logger error). Sample: [Server thread/ERROR] [oldmod/]: Failed to read old data file again",
+        "top_category": "logger_error",
+        "sample_line": "[Server thread/ERROR] [oldmod/]: Failed to read old data file again",
+        "source": "scan",
+        "resolved": false,
+        "hints": [
+          "Open Mods → Log errors for sample lines and any fix steps from the latest report."
+        ]
+      }
+    ]
+  },
+  "silent_fails": {
+    "scanned_at": "<TS>",
+    "new_count": 3,
+    "entries": [
+      {
+        "kind": "script_error",
+        "severity": "warning",
+        "title": "Script failed quietly",
+        "time": "<TS-IN>",
+        "path": "kubejs/server_scripts/example.js",
+        "line": 12,
+        "sample_line": "Error in \u0027ServerEvents.recipes\u0027: kubejs/server_scripts/example.js line 12",
+        "key": "script_error|kubejs/server_scripts/example.js:12",
+        "last_seen": "<TS>",
+        "last_seen_epoch": <EPOCH>,
+        "first_seen": "<TS>",
+        "first_seen_epoch": <EPOCH>
+      },
+      {
+        "kind": "script_error",
+        "severity": "warning",
+        "title": "Script failed quietly",
+        "time": "<TS-IN>",
+        "path": "kubejs/server_scripts/old.js",
+        "line": 3,
+        "sample_line": "Error in \u0027ServerEvents.recipes\u0027: kubejs/server_scripts/old.js line 3",
+        "key": "script_error|kubejs/server_scripts/old.js:3",
+        "last_seen": "<TS>",
+        "last_seen_epoch": <EPOCH>,
+        "first_seen": "<TS>",
+        "first_seen_epoch": <EPOCH>
+      },
+      {
+        "kind": "script_error",
+        "severity": "warning",
+        "title": "Script failed quietly",
+        "time": "<TS-IN>",
+        "path": "kubejs/server_scripts/new.js",
+        "line": 7,
+        "sample_line": "Error in \u0027ServerEvents.recipes\u0027: kubejs/server_scripts/new.js line 7",
+        "key": "script_error|kubejs/server_scripts/new.js:7",
+        "last_seen": "<TS>",
+        "last_seen_epoch": <EPOCH>,
+        "first_seen": "<TS>",
+        "first_seen_epoch": <EPOCH>
+      }
+    ]
+  },
+  "join_clinic": {
+    "scanned_at": "<TS>",
+    "new_count": 2,
+    "entries": [
+      {
+        "key": "mod_mismatch|alex_example|examplecore",
+        "kind": "mod_mismatch",
+        "platform": "java",
+        "player": "alex_example",
+        "time": "<TS-IN>",
+        "confidence": "high",
+        "reason": "Client is missing mod examplecore",
+        "sample_line": "alex_example lost connection: Client is missing mod examplecore",
+        "missing": [],
+        "extra": [
+          {
+            "mod_id": "examplecore"
+          }
+        ],
+        "wrong_version": [],
+        "suppressed_client_only": [],
+        "vs_known_good": false,
+        "fix_copy": "Hey alex_example — the server rejected your join (pack sync mismatch).\n\nRemove these client-only extras (not on the server):\n- examplecore\n\nAsk the admin if you need the pack download."
+      },
+      {
+        "key": "missing_mod|sam_example|examplecore,unknownmod",
+        "kind": "missing_mod",
+        "platform": "java",
+        "player": "sam_example",
+        "time": "<TS-IN>",
+        "confidence": "high",
+        "reason": "Client is missing mods examplecore and unknownmod",
+        "sample_line": "sam_example lost connection: Client is missing mods examplecore and unknownmod",
+        "missing": [],
+        "extra": [
+          {
+            "mod_id": "examplecore"
+          },
+          {
+            "mod_id": "unknownmod"
+          }
+        ],
+        "wrong_version": [],
+        "suppressed_client_only": [],
+        "vs_known_good": false,
+        "fix_copy": "Hey sam_example — the server rejected your join (missing mods).\n\nRemove these client-only extras (not on the server):\n- examplecore\n- unknownmod\n\nAsk the admin if you need the pack download."
+      }
+    ]
+  },
+  "log_stale": {
+    "checked_at": "<TS-IN>",
+    "active": true,
+    "gap_minutes": 7,
+    "last_mtime": "<TS-IN>"
+  },
+  "right_now": {
+    "updated_at": "<TS>",
+    "signals": [
+      {
+        "type": "chunky_pregen",
+        "label": "Chunky pregen active",
+        "severity": "info",
+        "detail": "Chunky pregen at 40 percent",
+        "tab": "overview"
+      },
+      {
+        "type": "kubejs",
+        "label": "KubeJS script error",
+        "severity": "warning",
+        "detail": "Error in \u0027ServerEvents.recipes\u0027: widget is not defined",
+        "tab": "mods"
+      },
+      {
+        "type": "mod_errors",
+        "label": "3 mod log errors",
+        "severity": "warning",
+        "tab": "mods"
+      },
+      {
+        "type": "backup_job",
+        "label": "Backup in progress",
+        "severity": "warning",
+        "detail": "Backup of world started",
+        "tab": "backups"
+      },
+      {
+        "type": "log_stale",
+        "label": "Log output stale",
+        "severity": "warning",
+        "detail": "7 min since last log write",
+        "tab": "issues"
+      }
+    ]
+  },
+  "scorecard": {}
+}

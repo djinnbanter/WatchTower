@@ -1,0 +1,31 @@
+{
+  "schema_version": 3,
+  "backups_live": {
+    "scanned_at": "<TS>",
+    "last_backup": {
+      "status": "ok",
+      "age_days": 0.5,
+      "path": "backups/world-c.zip",
+      "age_hours": 12.0
+    },
+    "status": "ok",
+    "inventory": [
+      {
+        "path": "backups/world-a.zip",
+        "size_gb": 1.25,
+        "mtime": 1780000000
+      },
+      {
+        "path": "backups/world-b.zip",
+        "size_gb": 2.5,
+        "mtime": 1780003600
+      }
+    ],
+    "inventory_summary": {
+      "file_count": 2,
+      "total_gb": 3.8
+    }
+  },
+  "updated_at": "<TS>",
+  "ops_cache_seq": 1
+}
