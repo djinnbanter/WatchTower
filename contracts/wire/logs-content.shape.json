@@ -1,0 +1,11 @@
+{
+  "route": "/api/logs/content",
+  "fields": {
+    "content": ["string"],
+    "file": ["string"],
+    "lines": ["number"],
+    "notice": {"types":["string"],"optional":true},
+    "size": ["number"],
+    "truncated": ["boolean"]
+  }
+}

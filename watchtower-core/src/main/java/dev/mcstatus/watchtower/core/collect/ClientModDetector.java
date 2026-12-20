@@ -1,7 +1,9 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.mods.ModSideScorer;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 
 /**
  * Heuristic detection of client-oriented mods installed on a dedicated server.
@@ -28,11 +30,11 @@ public final class ClientModDetector {
     private ClientModDetector() {
     }
 
-    public static void apply(JsonObject optional) {
-        apply(optional, ReportConfig.builder().build(), "");
+    public static void apply(JsonObject optional, LimitResolver limits) {
+        apply(optional, ReportConfig.builder().build(), "", limits);
     }
 
-    public static void apply(JsonObject optional, ReportConfig config, String serverDir) {
-        ModSideScorer.apply(optional, config, serverDir != null ? serverDir : "");
+    public static void apply(JsonObject optional, ReportConfig config, String serverDir, LimitResolver limits) {
+        ModSideScorer.apply(optional, config, serverDir != null ? serverDir : "", limits);
     }
 }

@@ -1,0 +1,29 @@
+# KubeJS skipped an optional plugin because the mod that supplies it is not installed. This is a notice only: it comes
+# from the known-issue entry kubejs-plugin-notice (rulebook/lists/log-known-issues.yaml), has severity info and no
+# fix steps. One row per server.
+id: issue.known.kubejs-plugin-notice
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.kubejs-plugin-notice
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: info
+  key_suffix: [silent_fail.kind]
+text:
+  title: "KubeJS skipped a plugin"
+  summary: "KubeJS could not load one of its plugins. This is usually a notice. If a KubeJS addon mod (for example KubeJS Create) is installed and its recipes are missing, check that addon for a version made for your game version."
+  fix_steps: []
+tests:
+  - must_match: [known-kubejs-plugin-notice]
+  - must_not_match: [known-kubejs-plugin-notice-near-miss]

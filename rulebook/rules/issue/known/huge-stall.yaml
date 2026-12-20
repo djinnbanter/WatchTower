@@ -1,0 +1,30 @@
+# One "Can't keep up" line of 300 s or more: a frozen VM, not a slow server. The scanners do not count such lines as cant_keep_up either (LogPatterns.HUGE_STALL_MS).
+id: issue.known.huge-stall
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.huge-stall
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: info
+  key_suffix: [silent_fail.kind]
+text:
+  title: "The server stopped responding for minutes or hours"
+  summary: "One \"Can't keep up\" line says the server stopped responding for several minutes or more. If the lag lines around it are small, the server was not just slow: it stopped. That can be a hang, a deadlock, or a pause outside the game, such as a sleeping machine or a VM snapshot."
+  fix_steps:
+    - "Check what happened at that time. Outside the game: the machine slept or hibernated, a VM snapshot or backup froze the server, the host was overloaded or migrated, or the process was paused. Inside the game: read the lines just before the stall for a thread dump or a deadlock."
+    - "If players were disconnected at the same time (Timed out lines), that is the same event."
+    - "If it repeats, keep the host awake, move the snapshot or backup out of play hours, and ask the host about the freeze."
+tests:
+  - must_match: [known-huge-stall]
+  - must_not_match: [known-huge-stall-near-miss]

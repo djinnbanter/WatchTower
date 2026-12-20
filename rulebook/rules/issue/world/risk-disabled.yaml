@@ -1,0 +1,31 @@
+# A mod is switched off but its world data is still there. This is the old live check WORLD_RISK_DISABLED:<mod>: one row per mod.
+# The mod list must say the jar is disabled and the world risk is high.
+id: issue.world.risk-disabled
+group: WORLD_RISK_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: mod.world_risk
+      equals: high
+    - fact: mod.disabled
+      equals: true
+    - fact: mod.id
+      present: true
+    - fact: mod.risk.summary
+      present: true
+    - fact: mod.risk.evidence
+      present: true
+result:
+  severity: warning
+  link: none
+  key_suffix: [mod.id]
+text:
+  title: Disabled mod still tied to the world
+  summary: "{mod.risk.summary}"
+  fix_steps:
+    - "Put the mod's jar back and start the server. If you must remove the mod, stop the server and copy the whole world folder first. Then follow the mod's own removal guide. Do not delete region or data files by hand. Do not start the server without the mod until you have that copy."
+    - "{mod.risk.evidence}"

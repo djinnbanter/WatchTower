@@ -1,0 +1,33 @@
+{
+  "route": "/api/players",
+  "fields": {
+    "player_directory": ["object"],
+    "player_directory.known_count": ["number"],
+    "player_directory.online_count": ["number"],
+    "player_directory.players": ["array"],
+    "player_directory.players[]": ["object"],
+    "player_directory.players[].dimension": {"types":["string"],"optional":true,"source":"live"},
+    "player_directory.players[].last_seen": {"types":["string"],"optional":true},
+    "player_directory.players[].name": ["string"],
+    "player_directory.players[].online": ["boolean"],
+    "player_directory.players[].ping": {"types":["number"],"optional":true,"source":"live"},
+    "player_directory.players[].playtime_hours": {"types":["number"],"optional":true},
+    "player_directory.players[].playtime_ticks": {"types":["number"],"optional":true,"source":"live"},
+    "player_directory.players[].uuid": ["string"],
+    "player_directory.scanned_at": ["string"],
+    "player_directory.window_stats": {"types":["object"],"optional":true},
+    "player_directory.window_stats.peak_at": {"types":["string"],"optional":true},
+    "player_directory.window_stats.peak_concurrent": ["number"],
+    "player_directory.window_stats.player_hours": ["number"],
+    "player_directory.window_stats.sessions": ["array"],
+    "player_directory.window_stats.sessions[]": ["object"],
+    "player_directory.window_stats.sessions[].end_reason": {"types":["string"],"optional":true},
+    "player_directory.window_stats.sessions[].join": ["string"],
+    "player_directory.window_stats.sessions[].leave": {"types":["string"],"optional":true},
+    "player_directory.window_stats.sessions[].minutes": ["number"],
+    "player_directory.window_stats.sessions[].player": ["string"],
+    "player_directory.window_stats.unique_players": ["number"],
+    "player_directory.window_stats_at": {"types":["string"],"optional":true},
+    "player_directory.world_name": ["string"]
+  }
+}

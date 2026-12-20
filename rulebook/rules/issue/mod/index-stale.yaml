@@ -1,0 +1,17 @@
+# The mod class list was rebuilt for this report and is already behind the mods folder.
+# This is the old report check FORENSICS_INDEX_STALE, moved into the rulebook.
+id: issue.mod.index-stale
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.forensics.index_stale
+  equals: true
+result:
+  window: report
+  severity: info
+text:
+  title: Mod class list is out of date
+  summary: "WatchTower's list of mod classes is older than your mods folder, so class-name lookups may miss new mods. Nothing is wrong with the server."

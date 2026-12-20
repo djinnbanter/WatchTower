@@ -76,4 +76,66 @@ class BackupVerifyAttacherTest {
         assertEquals("verified",
                 merged.get(0).getAsJsonObject().getAsJsonObject("verify").get("status").getAsString());
     }
+
+    private static JsonObject priorWith(JsonObject row) {
+        JsonObject v = new JsonObject();
+        v.addProperty("status", "verified");
+        row.add("verify", v);
+        JsonArray inv = new JsonArray();
+        inv.add(row);
+        JsonObject live = new JsonObject();
+        live.add("inventory", inv);
+        return live;
+    }
+
+    private static JsonArray freshOf(JsonObject row) {
+        JsonArray fresh = new JsonArray();
+        fresh.add(row);
+        return fresh;
+    }
+
+    @Test
+    void missingSizeOnOneSideStillCountsAsSameBackup() {
+        JsonObject old = new JsonObject();
+        old.addProperty("path", "/b/world.zip");
+        old.addProperty("mtime", 100L);
+        old.addProperty("size_gb", 1.5);
+        JsonObject now = new JsonObject();
+        now.addProperty("path", "/b/world.zip");
+        now.addProperty("mtime", 100L);
+        JsonArray merged = BackupVerifyAttacher.mergePreserving(freshOf(now), priorWith(old));
+        assertTrue(merged.get(0).getAsJsonObject().has("verify"));
+
+        JsonObject old2 = new JsonObject();
+        old2.addProperty("path", "/b/world.zip");
+        old2.addProperty("mtime", 100L);
+        JsonObject now2 = new JsonObject();
+        now2.addProperty("path", "/b/world.zip");
+        now2.addProperty("mtime", 100L);
+        now2.addProperty("size_gb", 1.5);
+        merged = BackupVerifyAttacher.mergePreserving(freshOf(now2), priorWith(old2));
+        assertTrue(merged.get(0).getAsJsonObject().has("verify"));
+    }
+
+    @Test
+    void differentSizeOrTimeDropsPriorVerify() {
+        JsonObject old = new JsonObject();
+        old.addProperty("path", "/b/world.zip");
+        old.addProperty("mtime", 100L);
+        old.addProperty("size_gb", 1.5);
+        JsonObject resized = new JsonObject();
+        resized.addProperty("path", "/b/world.zip");
+        resized.addProperty("mtime", 100L);
+        resized.addProperty("size_gb", 2.5);
+        assertFalse(BackupVerifyAttacher.mergePreserving(freshOf(resized), priorWith(old))
+                .get(0).getAsJsonObject().has("verify"));
+
+        JsonObject old2 = old.deepCopy();
+        JsonObject newer = new JsonObject();
+        newer.addProperty("path", "/b/world.zip");
+        newer.addProperty("mtime", 200L);
+        newer.addProperty("size_gb", 1.5);
+        assertFalse(BackupVerifyAttacher.mergePreserving(freshOf(newer), priorWith(old2))
+                .get(0).getAsJsonObject().has("verify"));
+    }
 }

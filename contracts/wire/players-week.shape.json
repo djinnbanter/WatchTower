@@ -1,0 +1,32 @@
+{
+  "route": "/api/players/week",
+  "fields": {
+    "days": ["number"],
+    "generated_at": ["string"],
+    "players": ["array"],
+    "players[]": ["object"],
+    "players[].last_seen": {"types":["string"],"optional":true},
+    "players[].name": ["string"],
+    "players[].online": ["boolean"],
+    "players[].sessions": ["array"],
+    "players[].sessions[]": ["object"],
+    "players[].sessions[].end_reason": {"types":["string"],"optional":true},
+    "players[].sessions[].join": ["string"],
+    "players[].sessions[].leave": {"types":["string"],"optional":true},
+    "players[].sessions[].minutes": ["number"],
+    "players[].total_minutes": ["number"],
+    "players[].uuid": {"types":["string"],"optional":true},
+    "week": ["object"],
+    "week.busiest_day": {"types":["string"],"optional":true},
+    "week.ended": ["object"],
+    "week.ended.kicked": ["number"],
+    "week.ended.left": ["number"],
+    "week.ended.timed_out": ["number"],
+    "week.ended.turned_away": ["number"],
+    "week.peak": ["object"],
+    "week.peak.at": {"types":["string"],"optional":true},
+    "week.peak.count": ["number"],
+    "week.total_hours": ["number"],
+    "week.unique_players": ["number"]
+  }
+}

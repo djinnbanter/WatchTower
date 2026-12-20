@@ -1,11 +1,16 @@
 package dev.mcstatus.watchtower.core.ops;
 
+
+import dev.mcstatus.watchtower.core.storage.StorageTestHooks;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
+import dev.mcstatus.watchtower.core.storage.SqliteSchema;
+import dev.mcstatus.watchtower.core.storage.SqliteTestSupport;
+import dev.mcstatus.watchtower.core.storage.SqliteWriter;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -14,6 +19,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -89,7 +95,52 @@ class OpsStoreContractTest {
         });
         InMemoryOpsStore mem = new InMemoryOpsStore();
         Adapter memory = new Adapter("in-memory", mem, mem::seq);
-        return Stream.of(json, memory);
+        return Stream.of(json, memory, sqliteAdapter(dir));
+    }
+
+    private static final List<SqliteWriter> WRITERS = new ArrayList<>();
+
+    @AfterAll
+    static void closeWriters() throws Exception {
+        synchronized (WRITERS) {
+            for (SqliteWriter w : WRITERS) {
+                try {
+                    StorageTestHooks.closeWriter(w);
+                } catch (Exception ignored) {
+                    // One writer that will not close must not leak the rest.
+                }
+            }
+            WRITERS.clear();
+        }
+    }
+
+    private static Adapter sqliteAdapter(Path dir) throws IOException {
+        try {
+            Connection c = SqliteTestSupport.openFile(dir.resolve("ops.db"));
+            SqliteSchema.createVersion1(c);
+            SqliteWriter w = new SqliteWriter(c, SqliteTestSupport.loadRealDriver());
+            w.start();
+            synchronized (WRITERS) {
+                WRITERS.add(w);
+            }
+            Path state = dir.resolve("sqlite-" + WatchtowerFiles.STATE_FILENAME);
+            SqliteOpsStore store = SqliteOpsStore.open(w, state);
+            return new Adapter("sqlite", store, () -> {
+                try {
+                    if (!Files.exists(state)) {
+                        return 0;
+                    }
+                    JsonObject s = StateManager.loadStateObject(state);
+                    return s.has("ops_cache_seq") ? s.get("ops_cache_seq").getAsInt() : 0;
+                } catch (IOException e) {
+                    throw new UncheckedIOException(e);
+                }
+            });
+        } catch (IOException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IOException(e);
+        }
     }
 
     private static List<String> keys(JsonObject o) {

@@ -3,6 +3,7 @@ package dev.mcstatus.watchtower.core.analyze;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.util.Json;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -98,14 +99,14 @@ public final class WorldRiskAnalyzer {
                 continue;
             }
             JsonObject mod = el.getAsJsonObject();
-            String id = str(mod, "id");
+            String id = Json.str(mod, "id", null);
             if (id == null || id.isBlank()) {
-                id = str(mod, "mod_id");
+                id = Json.str(mod, "mod_id", null);
             }
             Path jar = null;
-            String jarFile = str(mod, "jar_file");
+            String jarFile = Json.str(mod, "jar_file", null);
             if (jarFile == null || jarFile.isBlank()) {
-                jarFile = str(mod, "jar");
+                jarFile = Json.str(mod, "jar", null);
             }
             if (serverDir != null && jarFile != null && !jarFile.isBlank()) {
                 jar = serverDir.resolve("mods").resolve(jarFile);
@@ -182,14 +183,4 @@ public final class WorldRiskAnalyzer {
         return arr;
     }
 
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        try {
-            return o.get(key).getAsString();
-        } catch (Exception e) {
-            return null;
-        }
-    }
 }

@@ -1,0 +1,52 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "safe_restart",
+    "result": {
+      "checked_at": "2026-07-20T12:00:00Z",
+      "context": {
+        "backup_age_hours": 3.0,
+        "disk_use_pct": 40.0,
+        "players_online": 6,
+        "pregen_active": false
+      },
+      "headline": "Safe to restart",
+      "reasons": [
+        {
+          "detail": "Newest archive is 3h old (warn at 7d).",
+          "id": "backup_ok",
+          "label": "Fresh backup",
+          "severity": "pass",
+          "tab": "backups",
+          "tab_params": null
+        },
+        {
+          "detail": "6 players will be disconnected on restart.",
+          "id": "players_online",
+          "label": "6 players online",
+          "severity": "info",
+          "tab": "session",
+          "tab_params": null
+        },
+        {
+          "detail": "Chunky / Distant Horizons are not mid-run.",
+          "id": "pregen_clear",
+          "label": "No active pregen",
+          "severity": "pass",
+          "tab": "live",
+          "tab_params": null
+        }
+      ],
+      "summary": "Nothing WatchTower watches is blocking a restart.",
+      "verdict": "safe"
+    }
+  },
+  "case": "advice-safe-restart-players-online",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

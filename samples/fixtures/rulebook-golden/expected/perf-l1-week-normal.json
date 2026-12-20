@@ -1,0 +1,3862 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "baseline_metrics": {
+      "mspt_p50": 9.0,
+      "mspt_p95": 40.4,
+      "players_peak": 11,
+      "sample_minutes": 2016,
+      "tps_p50": 19.97,
+      "tps_p95": 19.99
+    },
+    "dashboard": {
+      "baseline_regression": {
+        "active": false,
+        "can_set_baseline": true,
+        "detail": "WatchTower will capture one after a healthy stretch, or set one manually.",
+        "has_baseline": false,
+        "label": "No performance baseline yet",
+        "threshold_pct": 10.0
+      },
+      "busy_quiet": {
+        "busy_hours": [
+          {
+            "avg_mspt": 38.0,
+            "avg_players": 7.87,
+            "busy": true,
+            "hour_utc": 20,
+            "label": "20:00–21:00 UTC",
+            "sample_minutes": 84
+          },
+          {
+            "avg_mspt": 36.2,
+            "avg_players": 7.44,
+            "busy": true,
+            "hour_utc": 21,
+            "label": "21:00–22:00 UTC",
+            "sample_minutes": 84
+          },
+          {
+            "avg_mspt": 26.5,
+            "avg_players": 6.1,
+            "busy": true,
+            "hour_utc": 19,
+            "label": "19:00–20:00 UTC",
+            "sample_minutes": 84
+          }
+        ],
+        "quiet_hours": [
+          {
+            "avg_mspt": 7.5,
+            "avg_players": 0.51,
+            "busy": false,
+            "hour_utc": 6,
+            "label": "06:00–07:00 UTC",
+            "sample_minutes": 84
+          },
+          {
+            "avg_mspt": 7.3,
+            "avg_players": 0.63,
+            "busy": false,
+            "hour_utc": 7,
+            "label": "07:00–08:00 UTC",
+            "sample_minutes": 84
+          },
+          {
+            "avg_mspt": 8.6,
+            "avg_players": 0.7,
+            "busy": false,
+            "hour_utc": 8,
+            "label": "08:00–09:00 UTC",
+            "sample_minutes": 84
+          }
+        ],
+        "top_vs_median_ratio": 3.45
+      },
+      "correlations": [
+        {
+          "detail": "Avg MSPT 14.6 ms now vs 8.8 ms prior window.",
+          "id": "insight.lag.mspt-trend",
+          "severity": "warning",
+          "title": "Average MSPT up vs prior period"
+        },
+        {
+          "detail": "7 minutes with high MSPT and zero players — background work may be the cause.",
+          "id": "insight.lag.idle",
+          "severity": "warning",
+          "title": "Repeated idle lag"
+        },
+        {
+          "detail": "Busiest hour 20:00–21:00 UTC averages 38 ms MSPT.",
+          "id": "insight.hours.busy-mspt",
+          "severity": "info",
+          "title": "Peak hours carry higher tick cost"
+        }
+      ],
+      "daily_series": [
+        {
+          "cpu_avg": 38.5,
+          "date": "2026-07-21",
+          "heap_avg": 5.82,
+          "low_tps_minutes": 10,
+          "minutes": 138,
+          "mspt_avg": 16.4,
+          "mspt_p95": 71.2,
+          "players_peak": 8,
+          "tps_avg": 19.87
+        },
+        {
+          "cpu_avg": 28.9,
+          "date": "2026-07-22",
+          "heap_avg": 5.76,
+          "low_tps_minutes": 19,
+          "minutes": 288,
+          "mspt_avg": 13.6,
+          "mspt_p95": 62.9,
+          "players_peak": 9,
+          "tps_avg": 19.81
+        },
+        {
+          "cpu_avg": 28.5,
+          "date": "2026-07-23",
+          "heap_avg": 5.73,
+          "low_tps_minutes": 13,
+          "minutes": 288,
+          "mspt_avg": 12.8,
+          "mspt_p95": 58.0,
+          "players_peak": 9,
+          "tps_avg": 19.88
+        },
+        {
+          "cpu_avg": 34.0,
+          "date": "2026-07-24",
+          "heap_avg": 5.79,
+          "low_tps_minutes": 25,
+          "minutes": 288,
+          "mspt_avg": 14.7,
+          "mspt_p95": 66.2,
+          "players_peak": 10,
+          "tps_avg": 19.83
+        },
+        {
+          "cpu_avg": 45.8,
+          "date": "2026-07-25",
+          "heap_avg": 5.9,
+          "low_tps_minutes": 45,
+          "minutes": 288,
+          "mspt_avg": 20.3,
+          "mspt_p95": 70.9,
+          "players_peak": 11,
+          "tps_avg": 19.71
+        },
+        {
+          "cpu_avg": 40.8,
+          "date": "2026-07-26",
+          "heap_avg": 5.81,
+          "low_tps_minutes": 14,
+          "minutes": 288,
+          "mspt_avg": 17.0,
+          "mspt_p95": 57.9,
+          "players_peak": 10,
+          "tps_avg": 19.87
+        },
+        {
+          "cpu_avg": 27.8,
+          "date": "2026-07-27",
+          "heap_avg": 5.75,
+          "low_tps_minutes": 9,
+          "minutes": 288,
+          "mspt_avg": 11.7,
+          "mspt_p95": 54.4,
+          "players_peak": 7,
+          "tps_avg": 19.92
+        },
+        {
+          "cpu_avg": 18.5,
+          "date": "2026-07-28",
+          "heap_avg": 5.69,
+          "low_tps_minutes": 5,
+          "minutes": 149,
+          "mspt_avg": 7.5,
+          "mspt_p95": 51.7,
+          "players_peak": 2,
+          "tps_avg": 19.91
+        }
+      ],
+      "disk_projection": {
+        "confidence": "insufficient",
+        "lookback_hours": 24,
+        "message": "Not enough disk history to project fill rate.",
+        "sample_minutes": 0,
+        "verdict": "insufficient"
+      },
+      "enabled": true,
+      "generated_at": "2026-07-28T12:30:00Z",
+      "hour_of_week": [
+        {
+          "avg_mspt": 14.2,
+          "avg_players": 3.42,
+          "avg_tps": 19.97,
+          "dow": 0,
+          "hour_utc": 0,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 13.6,
+          "avg_players": 3.42,
+          "avg_tps": 19.98,
+          "dow": 0,
+          "hour_utc": 1,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 11.7,
+          "avg_players": 3.0,
+          "avg_tps": 19.96,
+          "dow": 0,
+          "hour_utc": 2,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 11.5,
+          "avg_players": 2.67,
+          "avg_tps": 19.97,
+          "dow": 0,
+          "hour_utc": 3,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.9,
+          "avg_players": 1.67,
+          "avg_tps": 19.96,
+          "dow": 0,
+          "hour_utc": 4,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.4,
+          "avg_players": 1.0,
+          "avg_tps": 19.96,
+          "dow": 0,
+          "hour_utc": 5,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.2,
+          "avg_players": 0.5,
+          "avg_tps": 19.96,
+          "dow": 0,
+          "hour_utc": 6,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.9,
+          "avg_players": 0.75,
+          "avg_tps": 19.97,
+          "dow": 0,
+          "hour_utc": 7,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.0,
+          "avg_players": 0.5,
+          "avg_tps": 19.97,
+          "dow": 0,
+          "hour_utc": 8,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.5,
+          "avg_players": 1.58,
+          "avg_tps": 19.97,
+          "dow": 0,
+          "hour_utc": 9,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.1,
+          "avg_players": 1.67,
+          "avg_tps": 19.85,
+          "dow": 0,
+          "hour_utc": 10,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 12.6,
+          "avg_players": 2.83,
+          "avg_tps": 19.81,
+          "dow": 0,
+          "hour_utc": 11,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 13.8,
+          "avg_players": 3.33,
+          "avg_tps": 19.96,
+          "dow": 0,
+          "hour_utc": 12,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 19.8,
+          "avg_players": 4.5,
+          "avg_tps": 19.86,
+          "dow": 0,
+          "hour_utc": 13,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 20.1,
+          "avg_players": 5.67,
+          "avg_tps": 19.97,
+          "dow": 0,
+          "hour_utc": 14,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 29.3,
+          "avg_players": 7.0,
+          "avg_tps": 19.82,
+          "dow": 0,
+          "hour_utc": 15,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 36.5,
+          "avg_players": 8.08,
+          "avg_tps": 19.57,
+          "dow": 0,
+          "hour_utc": 16,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 17.6,
+          "avg_players": 4.75,
+          "avg_tps": 19.96,
+          "dow": 0,
+          "hour_utc": 17,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 18.5,
+          "avg_players": 4.33,
+          "avg_tps": 19.79,
+          "dow": 0,
+          "hour_utc": 18,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 23.8,
+          "avg_players": 5.75,
+          "avg_tps": 19.94,
+          "dow": 0,
+          "hour_utc": 19,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 37.7,
+          "avg_players": 7.83,
+          "avg_tps": 19.47,
+          "dow": 0,
+          "hour_utc": 20,
+          "low_tps_minutes": 3,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 35.5,
+          "avg_players": 7.5,
+          "avg_tps": 19.63,
+          "dow": 0,
+          "hour_utc": 21,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 24.8,
+          "avg_players": 5.92,
+          "avg_tps": 19.96,
+          "dow": 0,
+          "hour_utc": 22,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 16.6,
+          "avg_players": 3.75,
+          "avg_tps": 19.75,
+          "dow": 0,
+          "hour_utc": 23,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.9,
+          "avg_players": 2.17,
+          "avg_tps": 19.92,
+          "dow": 1,
+          "hour_utc": 0,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.6,
+          "avg_players": 1.42,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 1,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.2,
+          "avg_players": 0.92,
+          "avg_tps": 19.93,
+          "dow": 1,
+          "hour_utc": 2,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.3,
+          "avg_players": 1.0,
+          "avg_tps": 19.76,
+          "dow": 1,
+          "hour_utc": 3,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.0,
+          "avg_players": 0.75,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 4,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.3,
+          "avg_players": 0.83,
+          "avg_tps": 19.94,
+          "dow": 1,
+          "hour_utc": 5,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.3,
+          "avg_players": 0.42,
+          "avg_tps": 19.96,
+          "dow": 1,
+          "hour_utc": 6,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.8,
+          "avg_players": 0.92,
+          "avg_tps": 19.96,
+          "dow": 1,
+          "hour_utc": 7,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 19.7,
+          "avg_players": 0.58,
+          "avg_tps": 19.49,
+          "dow": 1,
+          "hour_utc": 8,
+          "low_tps_minutes": 3,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.0,
+          "avg_players": 0.58,
+          "avg_tps": 19.96,
+          "dow": 1,
+          "hour_utc": 9,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.7,
+          "avg_players": 0.58,
+          "avg_tps": 19.96,
+          "dow": 1,
+          "hour_utc": 10,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.0,
+          "avg_players": 0.83,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 11,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.1,
+          "avg_players": 0.83,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 12,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.1,
+          "avg_players": 1.83,
+          "avg_tps": 19.93,
+          "dow": 1,
+          "hour_utc": 13,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.7,
+          "avg_players": 0.92,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 14,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.0,
+          "avg_players": 0.92,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 15,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.8,
+          "avg_players": 0.83,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 16,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 12.5,
+          "avg_players": 2.92,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 17,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 18.5,
+          "avg_players": 4.83,
+          "avg_tps": 19.96,
+          "dow": 1,
+          "hour_utc": 18,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 24.0,
+          "avg_players": 5.67,
+          "avg_tps": 19.96,
+          "dow": 1,
+          "hour_utc": 19,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 29.9,
+          "avg_players": 6.83,
+          "avg_tps": 19.92,
+          "dow": 1,
+          "hour_utc": 20,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 30.4,
+          "avg_players": 6.83,
+          "avg_tps": 19.83,
+          "dow": 1,
+          "hour_utc": 21,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 20.3,
+          "avg_players": 4.58,
+          "avg_tps": 19.88,
+          "dow": 1,
+          "hour_utc": 22,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.1,
+          "avg_players": 2.58,
+          "avg_tps": 19.97,
+          "dow": 1,
+          "hour_utc": 23,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.3,
+          "avg_players": 1.83,
+          "avg_tps": 19.97,
+          "dow": 2,
+          "hour_utc": 0,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.6,
+          "avg_players": 1.75,
+          "avg_tps": 19.95,
+          "dow": 2,
+          "hour_utc": 1,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 11.2,
+          "avg_players": 0.58,
+          "avg_tps": 19.62,
+          "dow": 2,
+          "hour_utc": 2,
+          "low_tps_minutes": 3,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.8,
+          "avg_players": 0.75,
+          "avg_tps": 19.97,
+          "dow": 2,
+          "hour_utc": 3,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.3,
+          "avg_players": 0.83,
+          "avg_tps": 19.96,
+          "dow": 2,
+          "hour_utc": 4,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.2,
+          "avg_players": 0.75,
+          "avg_tps": 19.97,
+          "dow": 2,
+          "hour_utc": 5,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.3,
+          "avg_players": 0.42,
+          "avg_tps": 19.97,
+          "dow": 2,
+          "hour_utc": 6,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.1,
+          "avg_players": 0.33,
+          "avg_tps": 19.97,
+          "dow": 2,
+          "hour_utc": 7,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.0,
+          "avg_players": 0.83,
+          "avg_tps": 19.94,
+          "dow": 2,
+          "hour_utc": 8,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.9,
+          "avg_players": 0.83,
+          "avg_tps": 19.9,
+          "dow": 2,
+          "hour_utc": 9,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.8,
+          "avg_players": 0.83,
+          "avg_tps": 19.96,
+          "dow": 2,
+          "hour_utc": 10,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.2,
+          "avg_players": 1.0,
+          "avg_tps": 19.97,
+          "dow": 2,
+          "hour_utc": 11,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.0,
+          "avg_players": 0.82,
+          "avg_tps": 19.69,
+          "dow": 2,
+          "hour_utc": 12,
+          "low_tps_minutes": 1,
+          "sample_minutes": 11
+        },
+        {
+          "avg_mspt": 6.6,
+          "avg_players": 0.92,
+          "avg_tps": 19.97,
+          "dow": 2,
+          "hour_utc": 13,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.7,
+          "avg_players": 1.0,
+          "avg_tps": 19.95,
+          "dow": 2,
+          "hour_utc": 14,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.2,
+          "avg_players": 0.75,
+          "avg_tps": 19.86,
+          "dow": 2,
+          "hour_utc": 15,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.7,
+          "avg_players": 0.83,
+          "avg_tps": 19.96,
+          "dow": 2,
+          "hour_utc": 16,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 14.4,
+          "avg_players": 3.92,
+          "avg_tps": 19.96,
+          "dow": 2,
+          "hour_utc": 17,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 20.0,
+          "avg_players": 4.83,
+          "avg_tps": 19.79,
+          "dow": 2,
+          "hour_utc": 18,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 27.3,
+          "avg_players": 5.83,
+          "avg_tps": 19.73,
+          "dow": 2,
+          "hour_utc": 19,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 34.5,
+          "avg_players": 7.17,
+          "avg_tps": 19.56,
+          "dow": 2,
+          "hour_utc": 20,
+          "low_tps_minutes": 4,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 27.6,
+          "avg_players": 6.33,
+          "avg_tps": 19.94,
+          "dow": 2,
+          "hour_utc": 21,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 21.9,
+          "avg_players": 4.67,
+          "avg_tps": 19.8,
+          "dow": 2,
+          "hour_utc": 22,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 11.2,
+          "avg_players": 2.58,
+          "avg_tps": 19.97,
+          "dow": 2,
+          "hour_utc": 23,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.9,
+          "avg_players": 1.42,
+          "avg_tps": 19.97,
+          "dow": 3,
+          "hour_utc": 0,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.7,
+          "avg_players": 1.33,
+          "avg_tps": 19.97,
+          "dow": 3,
+          "hour_utc": 1,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.7,
+          "avg_players": 1.0,
+          "avg_tps": 19.95,
+          "dow": 3,
+          "hour_utc": 2,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.9,
+          "avg_players": 0.67,
+          "avg_tps": 19.86,
+          "dow": 3,
+          "hour_utc": 3,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.3,
+          "avg_players": 0.92,
+          "avg_tps": 19.97,
+          "dow": 3,
+          "hour_utc": 4,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.6,
+          "avg_players": 1.0,
+          "avg_tps": 19.97,
+          "dow": 3,
+          "hour_utc": 5,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.3,
+          "avg_players": 0.67,
+          "avg_tps": 19.84,
+          "dow": 3,
+          "hour_utc": 6,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.7,
+          "avg_players": 0.67,
+          "avg_tps": 19.97,
+          "dow": 3,
+          "hour_utc": 7,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.0,
+          "avg_players": 0.92,
+          "avg_tps": 19.74,
+          "dow": 3,
+          "hour_utc": 8,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.4,
+          "avg_players": 0.75,
+          "avg_tps": 19.79,
+          "dow": 3,
+          "hour_utc": 9,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.7,
+          "avg_players": 0.67,
+          "avg_tps": 19.97,
+          "dow": 3,
+          "hour_utc": 10,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 22.0,
+          "avg_players": 0.67,
+          "avg_tps": 18.72,
+          "dow": 3,
+          "hour_utc": 11,
+          "low_tps_minutes": 4,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.1,
+          "avg_players": 0.42,
+          "avg_tps": 19.92,
+          "dow": 3,
+          "hour_utc": 12,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.0,
+          "avg_players": 1.42,
+          "avg_tps": 19.96,
+          "dow": 3,
+          "hour_utc": 13,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.4,
+          "avg_players": 0.92,
+          "avg_tps": 19.96,
+          "dow": 3,
+          "hour_utc": 14,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 27.6,
+          "avg_players": 0.58,
+          "avg_tps": 19.11,
+          "dow": 3,
+          "hour_utc": 15,
+          "low_tps_minutes": 5,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 17.9,
+          "avg_players": 0.67,
+          "avg_tps": 19.87,
+          "dow": 3,
+          "hour_utc": 16,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 15.7,
+          "avg_players": 4.25,
+          "avg_tps": 19.97,
+          "dow": 3,
+          "hour_utc": 17,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 18.6,
+          "avg_players": 5.0,
+          "avg_tps": 19.96,
+          "dow": 3,
+          "hour_utc": 18,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 23.7,
+          "avg_players": 5.67,
+          "avg_tps": 19.96,
+          "dow": 3,
+          "hour_utc": 19,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 33.6,
+          "avg_players": 7.17,
+          "avg_tps": 19.79,
+          "dow": 3,
+          "hour_utc": 20,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 31.5,
+          "avg_players": 6.25,
+          "avg_tps": 19.41,
+          "dow": 3,
+          "hour_utc": 21,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 21.1,
+          "avg_players": 4.92,
+          "avg_tps": 19.96,
+          "dow": 3,
+          "hour_utc": 22,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 11.8,
+          "avg_players": 2.25,
+          "avg_tps": 19.78,
+          "dow": 3,
+          "hour_utc": 23,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.1,
+          "avg_players": 1.67,
+          "avg_tps": 19.89,
+          "dow": 4,
+          "hour_utc": 0,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.6,
+          "avg_players": 1.83,
+          "avg_tps": 19.96,
+          "dow": 4,
+          "hour_utc": 1,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.3,
+          "avg_players": 1.0,
+          "avg_tps": 19.94,
+          "dow": 4,
+          "hour_utc": 2,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.4,
+          "avg_players": 0.75,
+          "avg_tps": 19.76,
+          "dow": 4,
+          "hour_utc": 3,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.1,
+          "avg_players": 1.0,
+          "avg_tps": 19.97,
+          "dow": 4,
+          "hour_utc": 4,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.2,
+          "avg_players": 0.83,
+          "avg_tps": 19.97,
+          "dow": 4,
+          "hour_utc": 5,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 16.4,
+          "avg_players": 0.42,
+          "avg_tps": 19.92,
+          "dow": 4,
+          "hour_utc": 6,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 14.5,
+          "avg_players": 0.58,
+          "avg_tps": 19.78,
+          "dow": 4,
+          "hour_utc": 7,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.4,
+          "avg_players": 0.42,
+          "avg_tps": 19.97,
+          "dow": 4,
+          "hour_utc": 8,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.3,
+          "avg_players": 0.42,
+          "avg_tps": 19.95,
+          "dow": 4,
+          "hour_utc": 9,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.6,
+          "avg_players": 0.5,
+          "avg_tps": 19.98,
+          "dow": 4,
+          "hour_utc": 10,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 12.6,
+          "avg_players": 0.92,
+          "avg_tps": 19.73,
+          "dow": 4,
+          "hour_utc": 11,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.0,
+          "avg_players": 0.75,
+          "avg_tps": 19.89,
+          "dow": 4,
+          "hour_utc": 12,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.7,
+          "avg_players": 2.0,
+          "avg_tps": 19.96,
+          "dow": 4,
+          "hour_utc": 13,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.2,
+          "avg_players": 0.75,
+          "avg_tps": 19.93,
+          "dow": 4,
+          "hour_utc": 14,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.3,
+          "avg_players": 0.83,
+          "avg_tps": 19.96,
+          "dow": 4,
+          "hour_utc": 15,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 15.3,
+          "avg_players": 0.75,
+          "avg_tps": 19.51,
+          "dow": 4,
+          "hour_utc": 16,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 14.9,
+          "avg_players": 3.42,
+          "avg_tps": 19.96,
+          "dow": 4,
+          "hour_utc": 17,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 17.8,
+          "avg_players": 4.75,
+          "avg_tps": 19.97,
+          "dow": 4,
+          "hour_utc": 18,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 24.5,
+          "avg_players": 5.67,
+          "avg_tps": 19.87,
+          "dow": 4,
+          "hour_utc": 19,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 35.2,
+          "avg_players": 7.25,
+          "avg_tps": 19.5,
+          "dow": 4,
+          "hour_utc": 20,
+          "low_tps_minutes": 3,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 27.8,
+          "avg_players": 6.42,
+          "avg_tps": 19.91,
+          "dow": 4,
+          "hour_utc": 21,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 21.9,
+          "avg_players": 4.92,
+          "avg_tps": 19.94,
+          "dow": 4,
+          "hour_utc": 22,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.8,
+          "avg_players": 1.67,
+          "avg_tps": 19.93,
+          "dow": 4,
+          "hour_utc": 23,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 11.2,
+          "avg_players": 2.25,
+          "avg_tps": 19.93,
+          "dow": 5,
+          "hour_utc": 0,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 11.1,
+          "avg_players": 2.75,
+          "avg_tps": 19.97,
+          "dow": 5,
+          "hour_utc": 1,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.1,
+          "avg_players": 2.17,
+          "avg_tps": 19.96,
+          "dow": 5,
+          "hour_utc": 2,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.3,
+          "avg_players": 1.75,
+          "avg_tps": 19.97,
+          "dow": 5,
+          "hour_utc": 3,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.6,
+          "avg_players": 1.67,
+          "avg_tps": 19.78,
+          "dow": 5,
+          "hour_utc": 4,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.5,
+          "avg_players": 0.42,
+          "avg_tps": 19.97,
+          "dow": 5,
+          "hour_utc": 5,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.9,
+          "avg_players": 0.33,
+          "avg_tps": 19.96,
+          "dow": 5,
+          "hour_utc": 6,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.4,
+          "avg_players": 0.83,
+          "avg_tps": 19.97,
+          "dow": 5,
+          "hour_utc": 7,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.3,
+          "avg_players": 0.83,
+          "avg_tps": 19.97,
+          "dow": 5,
+          "hour_utc": 8,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.1,
+          "avg_players": 0.67,
+          "avg_tps": 19.98,
+          "dow": 5,
+          "hour_utc": 9,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.5,
+          "avg_players": 0.67,
+          "avg_tps": 19.97,
+          "dow": 5,
+          "hour_utc": 10,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.4,
+          "avg_players": 1.0,
+          "avg_tps": 19.79,
+          "dow": 5,
+          "hour_utc": 11,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.9,
+          "avg_players": 1.0,
+          "avg_tps": 19.97,
+          "dow": 5,
+          "hour_utc": 12,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.5,
+          "avg_players": 1.83,
+          "avg_tps": 19.93,
+          "dow": 5,
+          "hour_utc": 13,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 9.1,
+          "avg_players": 1.83,
+          "avg_tps": 19.96,
+          "dow": 5,
+          "hour_utc": 14,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.9,
+          "avg_players": 1.0,
+          "avg_tps": 19.96,
+          "dow": 5,
+          "hour_utc": 15,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 8.3,
+          "avg_players": 1.0,
+          "avg_tps": 19.87,
+          "dow": 5,
+          "hour_utc": 16,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 20.3,
+          "avg_players": 5.33,
+          "avg_tps": 19.87,
+          "dow": 5,
+          "hour_utc": 17,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 25.7,
+          "avg_players": 6.5,
+          "avg_tps": 19.86,
+          "dow": 5,
+          "hour_utc": 18,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 30.7,
+          "avg_players": 7.0,
+          "avg_tps": 19.91,
+          "dow": 5,
+          "hour_utc": 19,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 45.1,
+          "avg_players": 9.08,
+          "avg_tps": 19.06,
+          "dow": 5,
+          "hour_utc": 20,
+          "low_tps_minutes": 9,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 47.1,
+          "avg_players": 8.67,
+          "avg_tps": 18.89,
+          "dow": 5,
+          "hour_utc": 21,
+          "low_tps_minutes": 8,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 34.6,
+          "avg_players": 7.42,
+          "avg_tps": 19.55,
+          "dow": 5,
+          "hour_utc": 22,
+          "low_tps_minutes": 3,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 11.7,
+          "avg_players": 3.0,
+          "avg_tps": 19.94,
+          "dow": 5,
+          "hour_utc": 23,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 13.1,
+          "avg_players": 3.25,
+          "avg_tps": 19.92,
+          "dow": 6,
+          "hour_utc": 0,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 14.3,
+          "avg_players": 3.5,
+          "avg_tps": 19.92,
+          "dow": 6,
+          "hour_utc": 1,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 13.2,
+          "avg_players": 2.42,
+          "avg_tps": 19.72,
+          "dow": 6,
+          "hour_utc": 2,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.5,
+          "avg_players": 2.58,
+          "avg_tps": 19.96,
+          "dow": 6,
+          "hour_utc": 3,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.8,
+          "avg_players": 2.42,
+          "avg_tps": 19.96,
+          "dow": 6,
+          "hour_utc": 4,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.1,
+          "avg_players": 0.5,
+          "avg_tps": 19.98,
+          "dow": 6,
+          "hour_utc": 5,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.3,
+          "avg_players": 0.83,
+          "avg_tps": 19.96,
+          "dow": 6,
+          "hour_utc": 6,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 6.4,
+          "avg_players": 0.33,
+          "avg_tps": 19.92,
+          "dow": 6,
+          "hour_utc": 7,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 5.9,
+          "avg_players": 0.83,
+          "avg_tps": 19.97,
+          "dow": 6,
+          "hour_utc": 8,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 7.4,
+          "avg_players": 1.58,
+          "avg_tps": 19.96,
+          "dow": 6,
+          "hour_utc": 9,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.1,
+          "avg_players": 1.92,
+          "avg_tps": 19.96,
+          "dow": 6,
+          "hour_utc": 10,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 10.6,
+          "avg_players": 2.67,
+          "avg_tps": 19.97,
+          "dow": 6,
+          "hour_utc": 11,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 14.6,
+          "avg_players": 3.83,
+          "avg_tps": 19.96,
+          "dow": 6,
+          "hour_utc": 12,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 20.0,
+          "avg_players": 5.33,
+          "avg_tps": 19.89,
+          "dow": 6,
+          "hour_utc": 13,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 27.1,
+          "avg_players": 6.33,
+          "avg_tps": 19.67,
+          "dow": 6,
+          "hour_utc": 14,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 31.4,
+          "avg_players": 7.83,
+          "avg_tps": 19.89,
+          "dow": 6,
+          "hour_utc": 15,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 40.9,
+          "avg_players": 8.92,
+          "avg_tps": 19.53,
+          "dow": 6,
+          "hour_utc": 16,
+          "low_tps_minutes": 5,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 20.5,
+          "avg_players": 5.83,
+          "avg_tps": 19.97,
+          "dow": 6,
+          "hour_utc": 17,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 24.7,
+          "avg_players": 5.83,
+          "avg_tps": 19.79,
+          "dow": 6,
+          "hour_utc": 18,
+          "low_tps_minutes": 2,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 31.7,
+          "avg_players": 7.08,
+          "avg_tps": 19.87,
+          "dow": 6,
+          "hour_utc": 19,
+          "low_tps_minutes": 1,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 49.8,
+          "avg_players": 9.75,
+          "avg_tps": 18.56,
+          "dow": 6,
+          "hour_utc": 20,
+          "low_tps_minutes": 11,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 53.2,
+          "avg_players": 10.08,
+          "avg_tps": 18.24,
+          "dow": 6,
+          "hour_utc": 21,
+          "low_tps_minutes": 12,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 44.2,
+          "avg_players": 8.08,
+          "avg_tps": 18.51,
+          "dow": 6,
+          "hour_utc": 22,
+          "low_tps_minutes": 6,
+          "sample_minutes": 12
+        },
+        {
+          "avg_mspt": 15.3,
+          "avg_players": 4.25,
+          "avg_tps": 19.97,
+          "dow": 6,
+          "hour_utc": 23,
+          "low_tps_minutes": 0,
+          "sample_minutes": 12
+        }
+      ],
+      "hours": 168,
+      "insights": [
+        {
+          "detail": "7 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
+          "id": "insight.lag.outlier-idle",
+          "severity": "warning",
+          "tab": "issues",
+          "title": "High MSPT with no players"
+        },
+        {
+          "detail": "20:00–21:00 UTC (avg 7.9 players); 21:00–22:00 UTC (avg 7.4 players); 19:00–20:00 UTC (avg 6.1 players)",
+          "id": "insight.hours.busy",
+          "severity": "info",
+          "tab": "performance",
+          "title": "Typically busy hours (7d)"
+        },
+        {
+          "detail": "Avg MSPT 8 ms idle vs 43 ms with more players online.",
+          "id": "insight.lag.player-correlation",
+          "severity": "info",
+          "tab": "performance",
+          "title": "Ticks take longer with players online"
+        }
+      ],
+      "mspt_warn": 50.0,
+      "outlier_minutes": [
+        {
+          "mem_used_gb_avg": 18.61,
+          "mspt_avg": 57.8,
+          "players_max": 1,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-27T08:34:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 18.57,
+          "mspt_avg": 54.8,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-27T08:29:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.59,
+          "mspt_avg": 55.0,
+          "players_max": 7,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-26T21:59:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.2,
+          "mspt_avg": 58.7,
+          "players_max": 8,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-26T20:24:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.55,
+          "mspt_avg": 52.2,
+          "players_max": 9,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-26T16:34:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.42,
+          "mspt_avg": 64.3,
+          "players_max": 7,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T22:59:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.92,
+          "mspt_avg": 52.2,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T22:14:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.84,
+          "mspt_avg": 72.0,
+          "players_max": 11,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T22:09:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.83,
+          "mspt_avg": 64.0,
+          "players_max": 11,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T22:04:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.76,
+          "mspt_avg": 52.9,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:59:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.75,
+          "mspt_avg": 52.3,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:54:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.69,
+          "mspt_avg": 53.7,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:49:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.59,
+          "mspt_avg": 62.2,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:44:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.6,
+          "mspt_avg": 51.8,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:34:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.83,
+          "mspt_avg": 55.1,
+          "players_max": 11,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:29:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.77,
+          "mspt_avg": 53.7,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:24:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.99,
+          "mspt_avg": 50.9,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:19:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 20.07,
+          "mspt_avg": 51.8,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:14:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 20.21,
+          "mspt_avg": 50.0,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:09:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 20.03,
+          "mspt_avg": 55.0,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:04:15.510Z"
+        }
+      ],
+      "period_compare": {
+        "current": {
+          "cpu_pct_avg": 33.4,
+          "heap_used_gb_avg": 5.78,
+          "heap_used_gb_p95": 6.5,
+          "heap_used_gb_peak": 6.75,
+          "low_tps_minutes": 140,
+          "mem_used_gb_avg": 18.83,
+          "mspt_avg": 14.6,
+          "mspt_jitter_max": 40.0,
+          "mspt_p95": 62.9,
+          "outlier_count": 33,
+          "players_peak": 11,
+          "sample_minutes": 2015,
+          "sticky_episode_count": 0,
+          "tps_avg": 19.85
+        },
+        "deltas": {
+          "low_tps_minutes": {
+            "current": 140.0,
+            "delta": 140.0,
+            "prior": 0.0
+          },
+          "mspt_avg": {
+            "current": 14.6,
+            "delta": 5.8,
+            "prior": 8.8
+          },
+          "outlier_count": {
+            "current": 33.0,
+            "delta": 33.0,
+            "prior": 0.0
+          },
+          "players_peak": {
+            "current": 11.0,
+            "delta": 9.0,
+            "prior": 2.0
+          },
+          "sticky_episode_count": {
+            "current": 0.0,
+            "delta": 0.0,
+            "prior": 0.0
+          }
+        },
+        "prior": {
+          "cpu_pct_avg": 25.3,
+          "heap_used_gb_avg": 5.44,
+          "heap_used_gb_p95": 5.44,
+          "heap_used_gb_peak": 5.44,
+          "low_tps_minutes": 0,
+          "mem_used_gb_avg": 18.57,
+          "mspt_avg": 8.8,
+          "mspt_jitter_max": 3.7,
+          "mspt_p95": 11.0,
+          "outlier_count": 0,
+          "players_peak": 2,
+          "sample_minutes": 1,
+          "sticky_episode_count": 0,
+          "tps_avg": 19.99
+        },
+        "window": "7d"
+      },
+      "player_bins": [
+        {
+          "cpu_avg_pct": 15.0,
+          "heap_avg_gb": 5.61,
+          "low_tps_minutes": 12,
+          "minutes": 246,
+          "mspt_avg": 7.8,
+          "mspt_p95": 17.8,
+          "players_band": "0",
+          "tps_avg": 19.85
+        },
+        {
+          "cpu_avg_pct": 22.4,
+          "heap_avg_gb": 5.72,
+          "low_tps_minutes": 33,
+          "minutes": 1124,
+          "mspt_avg": 8.9,
+          "mspt_p95": 19.8,
+          "players_band": "1-3",
+          "tps_avg": 19.92
+        },
+        {
+          "cpu_avg_pct": 54.4,
+          "heap_avg_gb": 5.93,
+          "low_tps_minutes": 37,
+          "minutes": 529,
+          "mspt_avg": 23.4,
+          "mspt_p95": 36.4,
+          "players_band": "4-7",
+          "tps_avg": 19.85
+        },
+        {
+          "cpu_avg_pct": 83.6,
+          "heap_avg_gb": 6.08,
+          "low_tps_minutes": 58,
+          "minutes": 116,
+          "mspt_avg": 43.1,
+          "mspt_p95": 58.3,
+          "players_band": "8-11",
+          "tps_avg": 19.14
+        }
+      ],
+      "players_band_scale": 11,
+      "players_band_scale_source": "observed_peak",
+      "ram_sizing": {
+        "advice": "Tick time is high while the heap looks fine — more RAM will not fix this. Check Live MSPT / Spark before changing the panel plan.",
+        "envelope": "unknown",
+        "gc_verdict": "single_thread_bound",
+        "gc_verdict_source": "window",
+        "heap_used_gb_avg": 5.78,
+        "heap_used_gb_p95": 6.5,
+        "heap_used_gb_peak": 6.75,
+        "ram_upgrade_blocked": true,
+        "sample_minutes": 2015,
+        "span_days": 6.99,
+        "sufficient_data": true,
+        "verdict": "right_sized",
+        "window": "7d",
+        "xmx_source": "unknown"
+      },
+      "related_event_count": 0,
+      "related_events": [],
+      "sticky_lag": [],
+      "sufficient_data": true,
+      "summary_extended": {
+        "cpu_pct_avg": 33.4,
+        "heap_used_gb_avg": 5.78,
+        "heap_used_gb_p95": 6.5,
+        "heap_used_gb_peak": 6.75,
+        "low_tps_minutes": 140,
+        "mem_used_gb_avg": 18.83,
+        "mspt_avg": 14.6,
+        "mspt_jitter_max": 40.0,
+        "mspt_p95": 62.9,
+        "outlier_count": 33,
+        "players_peak": 11,
+        "sample_minutes": 2015,
+        "sticky_episode_count": 0,
+        "tps_avg": 19.85
+      },
+      "tps_warn": 19.5,
+      "window": "7d",
+      "world_pressure_compare": {
+        "busy": {
+          "chunks_p95": 0.0,
+          "entities_p50": 0.0,
+          "entities_p95": 0.0,
+          "hours_utc": [
+            19,
+            20,
+            21
+          ],
+          "sample_minutes": 0
+        },
+        "method": "quiet=p95 during Schedule quiet hours; busy=p95 during busy hours; peak=max minute in window",
+        "peak": {
+          "chunks_max": 0.0,
+          "entities_max": 0.0
+        },
+        "quiet": {
+          "chunks_p95": 0.0,
+          "entities_p50": 0.0,
+          "entities_p95": 0.0,
+          "hours_utc": [
+            6,
+            7,
+            8
+          ],
+          "sample_minutes": 0
+        },
+        "window": "7d"
+      }
+    },
+    "hour_of_week": [
+      {
+        "avg_mspt": 14.2,
+        "avg_players": 3.42,
+        "avg_tps": 19.97,
+        "dow": 0,
+        "hour_utc": 0,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 13.6,
+        "avg_players": 3.42,
+        "avg_tps": 19.98,
+        "dow": 0,
+        "hour_utc": 1,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 11.7,
+        "avg_players": 3.0,
+        "avg_tps": 19.96,
+        "dow": 0,
+        "hour_utc": 2,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 11.5,
+        "avg_players": 2.67,
+        "avg_tps": 19.97,
+        "dow": 0,
+        "hour_utc": 3,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.9,
+        "avg_players": 1.67,
+        "avg_tps": 19.96,
+        "dow": 0,
+        "hour_utc": 4,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.4,
+        "avg_players": 1.0,
+        "avg_tps": 19.96,
+        "dow": 0,
+        "hour_utc": 5,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.2,
+        "avg_players": 0.5,
+        "avg_tps": 19.96,
+        "dow": 0,
+        "hour_utc": 6,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.9,
+        "avg_players": 0.75,
+        "avg_tps": 19.97,
+        "dow": 0,
+        "hour_utc": 7,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.0,
+        "avg_players": 0.5,
+        "avg_tps": 19.97,
+        "dow": 0,
+        "hour_utc": 8,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.5,
+        "avg_players": 1.58,
+        "avg_tps": 19.97,
+        "dow": 0,
+        "hour_utc": 9,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.1,
+        "avg_players": 1.67,
+        "avg_tps": 19.85,
+        "dow": 0,
+        "hour_utc": 10,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 12.6,
+        "avg_players": 2.83,
+        "avg_tps": 19.81,
+        "dow": 0,
+        "hour_utc": 11,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 13.8,
+        "avg_players": 3.33,
+        "avg_tps": 19.96,
+        "dow": 0,
+        "hour_utc": 12,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 19.8,
+        "avg_players": 4.5,
+        "avg_tps": 19.86,
+        "dow": 0,
+        "hour_utc": 13,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 20.1,
+        "avg_players": 5.67,
+        "avg_tps": 19.97,
+        "dow": 0,
+        "hour_utc": 14,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 29.3,
+        "avg_players": 7.0,
+        "avg_tps": 19.82,
+        "dow": 0,
+        "hour_utc": 15,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 36.5,
+        "avg_players": 8.08,
+        "avg_tps": 19.57,
+        "dow": 0,
+        "hour_utc": 16,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 17.6,
+        "avg_players": 4.75,
+        "avg_tps": 19.96,
+        "dow": 0,
+        "hour_utc": 17,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 18.5,
+        "avg_players": 4.33,
+        "avg_tps": 19.79,
+        "dow": 0,
+        "hour_utc": 18,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 23.8,
+        "avg_players": 5.75,
+        "avg_tps": 19.94,
+        "dow": 0,
+        "hour_utc": 19,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 37.7,
+        "avg_players": 7.83,
+        "avg_tps": 19.47,
+        "dow": 0,
+        "hour_utc": 20,
+        "low_tps_minutes": 3,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 35.5,
+        "avg_players": 7.5,
+        "avg_tps": 19.63,
+        "dow": 0,
+        "hour_utc": 21,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 24.8,
+        "avg_players": 5.92,
+        "avg_tps": 19.96,
+        "dow": 0,
+        "hour_utc": 22,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 16.6,
+        "avg_players": 3.75,
+        "avg_tps": 19.75,
+        "dow": 0,
+        "hour_utc": 23,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.9,
+        "avg_players": 2.17,
+        "avg_tps": 19.92,
+        "dow": 1,
+        "hour_utc": 0,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.6,
+        "avg_players": 1.42,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 1,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.2,
+        "avg_players": 0.92,
+        "avg_tps": 19.93,
+        "dow": 1,
+        "hour_utc": 2,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.3,
+        "avg_players": 1.0,
+        "avg_tps": 19.76,
+        "dow": 1,
+        "hour_utc": 3,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.0,
+        "avg_players": 0.75,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 4,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.3,
+        "avg_players": 0.83,
+        "avg_tps": 19.94,
+        "dow": 1,
+        "hour_utc": 5,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.3,
+        "avg_players": 0.42,
+        "avg_tps": 19.96,
+        "dow": 1,
+        "hour_utc": 6,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.8,
+        "avg_players": 0.92,
+        "avg_tps": 19.96,
+        "dow": 1,
+        "hour_utc": 7,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 19.7,
+        "avg_players": 0.58,
+        "avg_tps": 19.49,
+        "dow": 1,
+        "hour_utc": 8,
+        "low_tps_minutes": 3,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.0,
+        "avg_players": 0.58,
+        "avg_tps": 19.96,
+        "dow": 1,
+        "hour_utc": 9,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.7,
+        "avg_players": 0.58,
+        "avg_tps": 19.96,
+        "dow": 1,
+        "hour_utc": 10,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.0,
+        "avg_players": 0.83,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 11,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.1,
+        "avg_players": 0.83,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 12,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.1,
+        "avg_players": 1.83,
+        "avg_tps": 19.93,
+        "dow": 1,
+        "hour_utc": 13,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.7,
+        "avg_players": 0.92,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 14,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.0,
+        "avg_players": 0.92,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 15,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.8,
+        "avg_players": 0.83,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 16,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 12.5,
+        "avg_players": 2.92,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 17,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 18.5,
+        "avg_players": 4.83,
+        "avg_tps": 19.96,
+        "dow": 1,
+        "hour_utc": 18,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 24.0,
+        "avg_players": 5.67,
+        "avg_tps": 19.96,
+        "dow": 1,
+        "hour_utc": 19,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 29.9,
+        "avg_players": 6.83,
+        "avg_tps": 19.92,
+        "dow": 1,
+        "hour_utc": 20,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 30.4,
+        "avg_players": 6.83,
+        "avg_tps": 19.83,
+        "dow": 1,
+        "hour_utc": 21,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 20.3,
+        "avg_players": 4.58,
+        "avg_tps": 19.88,
+        "dow": 1,
+        "hour_utc": 22,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.1,
+        "avg_players": 2.58,
+        "avg_tps": 19.97,
+        "dow": 1,
+        "hour_utc": 23,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.3,
+        "avg_players": 1.83,
+        "avg_tps": 19.97,
+        "dow": 2,
+        "hour_utc": 0,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.6,
+        "avg_players": 1.75,
+        "avg_tps": 19.95,
+        "dow": 2,
+        "hour_utc": 1,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 11.2,
+        "avg_players": 0.58,
+        "avg_tps": 19.62,
+        "dow": 2,
+        "hour_utc": 2,
+        "low_tps_minutes": 3,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.8,
+        "avg_players": 0.75,
+        "avg_tps": 19.97,
+        "dow": 2,
+        "hour_utc": 3,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.3,
+        "avg_players": 0.83,
+        "avg_tps": 19.96,
+        "dow": 2,
+        "hour_utc": 4,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.2,
+        "avg_players": 0.75,
+        "avg_tps": 19.97,
+        "dow": 2,
+        "hour_utc": 5,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.3,
+        "avg_players": 0.42,
+        "avg_tps": 19.97,
+        "dow": 2,
+        "hour_utc": 6,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.1,
+        "avg_players": 0.33,
+        "avg_tps": 19.97,
+        "dow": 2,
+        "hour_utc": 7,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.0,
+        "avg_players": 0.83,
+        "avg_tps": 19.94,
+        "dow": 2,
+        "hour_utc": 8,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.9,
+        "avg_players": 0.83,
+        "avg_tps": 19.9,
+        "dow": 2,
+        "hour_utc": 9,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.8,
+        "avg_players": 0.83,
+        "avg_tps": 19.96,
+        "dow": 2,
+        "hour_utc": 10,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.2,
+        "avg_players": 1.0,
+        "avg_tps": 19.97,
+        "dow": 2,
+        "hour_utc": 11,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.0,
+        "avg_players": 0.92,
+        "avg_tps": 19.72,
+        "dow": 2,
+        "hour_utc": 12,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.6,
+        "avg_players": 0.92,
+        "avg_tps": 19.97,
+        "dow": 2,
+        "hour_utc": 13,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.7,
+        "avg_players": 1.0,
+        "avg_tps": 19.95,
+        "dow": 2,
+        "hour_utc": 14,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.2,
+        "avg_players": 0.75,
+        "avg_tps": 19.86,
+        "dow": 2,
+        "hour_utc": 15,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.7,
+        "avg_players": 0.83,
+        "avg_tps": 19.96,
+        "dow": 2,
+        "hour_utc": 16,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 14.4,
+        "avg_players": 3.92,
+        "avg_tps": 19.96,
+        "dow": 2,
+        "hour_utc": 17,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 20.0,
+        "avg_players": 4.83,
+        "avg_tps": 19.79,
+        "dow": 2,
+        "hour_utc": 18,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 27.3,
+        "avg_players": 5.83,
+        "avg_tps": 19.73,
+        "dow": 2,
+        "hour_utc": 19,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 34.5,
+        "avg_players": 7.17,
+        "avg_tps": 19.56,
+        "dow": 2,
+        "hour_utc": 20,
+        "low_tps_minutes": 4,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 27.6,
+        "avg_players": 6.33,
+        "avg_tps": 19.94,
+        "dow": 2,
+        "hour_utc": 21,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 21.9,
+        "avg_players": 4.67,
+        "avg_tps": 19.8,
+        "dow": 2,
+        "hour_utc": 22,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 11.2,
+        "avg_players": 2.58,
+        "avg_tps": 19.97,
+        "dow": 2,
+        "hour_utc": 23,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.9,
+        "avg_players": 1.42,
+        "avg_tps": 19.97,
+        "dow": 3,
+        "hour_utc": 0,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.7,
+        "avg_players": 1.33,
+        "avg_tps": 19.97,
+        "dow": 3,
+        "hour_utc": 1,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.7,
+        "avg_players": 1.0,
+        "avg_tps": 19.95,
+        "dow": 3,
+        "hour_utc": 2,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.9,
+        "avg_players": 0.67,
+        "avg_tps": 19.86,
+        "dow": 3,
+        "hour_utc": 3,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.3,
+        "avg_players": 0.92,
+        "avg_tps": 19.97,
+        "dow": 3,
+        "hour_utc": 4,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.6,
+        "avg_players": 1.0,
+        "avg_tps": 19.97,
+        "dow": 3,
+        "hour_utc": 5,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.3,
+        "avg_players": 0.67,
+        "avg_tps": 19.84,
+        "dow": 3,
+        "hour_utc": 6,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.7,
+        "avg_players": 0.67,
+        "avg_tps": 19.97,
+        "dow": 3,
+        "hour_utc": 7,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.0,
+        "avg_players": 0.92,
+        "avg_tps": 19.74,
+        "dow": 3,
+        "hour_utc": 8,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.4,
+        "avg_players": 0.75,
+        "avg_tps": 19.79,
+        "dow": 3,
+        "hour_utc": 9,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.7,
+        "avg_players": 0.67,
+        "avg_tps": 19.97,
+        "dow": 3,
+        "hour_utc": 10,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 22.0,
+        "avg_players": 0.67,
+        "avg_tps": 18.72,
+        "dow": 3,
+        "hour_utc": 11,
+        "low_tps_minutes": 4,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.1,
+        "avg_players": 0.42,
+        "avg_tps": 19.92,
+        "dow": 3,
+        "hour_utc": 12,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.0,
+        "avg_players": 1.42,
+        "avg_tps": 19.96,
+        "dow": 3,
+        "hour_utc": 13,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.4,
+        "avg_players": 0.92,
+        "avg_tps": 19.96,
+        "dow": 3,
+        "hour_utc": 14,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 27.6,
+        "avg_players": 0.58,
+        "avg_tps": 19.11,
+        "dow": 3,
+        "hour_utc": 15,
+        "low_tps_minutes": 5,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 17.9,
+        "avg_players": 0.67,
+        "avg_tps": 19.87,
+        "dow": 3,
+        "hour_utc": 16,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 15.7,
+        "avg_players": 4.25,
+        "avg_tps": 19.97,
+        "dow": 3,
+        "hour_utc": 17,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 18.6,
+        "avg_players": 5.0,
+        "avg_tps": 19.96,
+        "dow": 3,
+        "hour_utc": 18,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 23.7,
+        "avg_players": 5.67,
+        "avg_tps": 19.96,
+        "dow": 3,
+        "hour_utc": 19,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 33.6,
+        "avg_players": 7.17,
+        "avg_tps": 19.79,
+        "dow": 3,
+        "hour_utc": 20,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 31.5,
+        "avg_players": 6.25,
+        "avg_tps": 19.41,
+        "dow": 3,
+        "hour_utc": 21,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 21.1,
+        "avg_players": 4.92,
+        "avg_tps": 19.96,
+        "dow": 3,
+        "hour_utc": 22,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 11.8,
+        "avg_players": 2.25,
+        "avg_tps": 19.78,
+        "dow": 3,
+        "hour_utc": 23,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.1,
+        "avg_players": 1.67,
+        "avg_tps": 19.89,
+        "dow": 4,
+        "hour_utc": 0,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.6,
+        "avg_players": 1.83,
+        "avg_tps": 19.96,
+        "dow": 4,
+        "hour_utc": 1,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.3,
+        "avg_players": 1.0,
+        "avg_tps": 19.94,
+        "dow": 4,
+        "hour_utc": 2,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.4,
+        "avg_players": 0.75,
+        "avg_tps": 19.76,
+        "dow": 4,
+        "hour_utc": 3,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.1,
+        "avg_players": 1.0,
+        "avg_tps": 19.97,
+        "dow": 4,
+        "hour_utc": 4,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.2,
+        "avg_players": 0.83,
+        "avg_tps": 19.97,
+        "dow": 4,
+        "hour_utc": 5,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 16.4,
+        "avg_players": 0.42,
+        "avg_tps": 19.92,
+        "dow": 4,
+        "hour_utc": 6,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 14.5,
+        "avg_players": 0.58,
+        "avg_tps": 19.78,
+        "dow": 4,
+        "hour_utc": 7,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.4,
+        "avg_players": 0.42,
+        "avg_tps": 19.97,
+        "dow": 4,
+        "hour_utc": 8,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.3,
+        "avg_players": 0.42,
+        "avg_tps": 19.95,
+        "dow": 4,
+        "hour_utc": 9,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.6,
+        "avg_players": 0.5,
+        "avg_tps": 19.98,
+        "dow": 4,
+        "hour_utc": 10,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 12.6,
+        "avg_players": 0.92,
+        "avg_tps": 19.73,
+        "dow": 4,
+        "hour_utc": 11,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.0,
+        "avg_players": 0.75,
+        "avg_tps": 19.89,
+        "dow": 4,
+        "hour_utc": 12,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.7,
+        "avg_players": 2.0,
+        "avg_tps": 19.96,
+        "dow": 4,
+        "hour_utc": 13,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.2,
+        "avg_players": 0.75,
+        "avg_tps": 19.93,
+        "dow": 4,
+        "hour_utc": 14,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.3,
+        "avg_players": 0.83,
+        "avg_tps": 19.96,
+        "dow": 4,
+        "hour_utc": 15,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 15.3,
+        "avg_players": 0.75,
+        "avg_tps": 19.51,
+        "dow": 4,
+        "hour_utc": 16,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 14.9,
+        "avg_players": 3.42,
+        "avg_tps": 19.96,
+        "dow": 4,
+        "hour_utc": 17,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 17.8,
+        "avg_players": 4.75,
+        "avg_tps": 19.97,
+        "dow": 4,
+        "hour_utc": 18,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 24.5,
+        "avg_players": 5.67,
+        "avg_tps": 19.87,
+        "dow": 4,
+        "hour_utc": 19,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 35.2,
+        "avg_players": 7.25,
+        "avg_tps": 19.5,
+        "dow": 4,
+        "hour_utc": 20,
+        "low_tps_minutes": 3,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 27.8,
+        "avg_players": 6.42,
+        "avg_tps": 19.91,
+        "dow": 4,
+        "hour_utc": 21,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 21.9,
+        "avg_players": 4.92,
+        "avg_tps": 19.94,
+        "dow": 4,
+        "hour_utc": 22,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.8,
+        "avg_players": 1.67,
+        "avg_tps": 19.93,
+        "dow": 4,
+        "hour_utc": 23,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 11.2,
+        "avg_players": 2.25,
+        "avg_tps": 19.93,
+        "dow": 5,
+        "hour_utc": 0,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 11.1,
+        "avg_players": 2.75,
+        "avg_tps": 19.97,
+        "dow": 5,
+        "hour_utc": 1,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.1,
+        "avg_players": 2.17,
+        "avg_tps": 19.96,
+        "dow": 5,
+        "hour_utc": 2,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.3,
+        "avg_players": 1.75,
+        "avg_tps": 19.97,
+        "dow": 5,
+        "hour_utc": 3,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.6,
+        "avg_players": 1.67,
+        "avg_tps": 19.78,
+        "dow": 5,
+        "hour_utc": 4,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.5,
+        "avg_players": 0.42,
+        "avg_tps": 19.97,
+        "dow": 5,
+        "hour_utc": 5,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.9,
+        "avg_players": 0.33,
+        "avg_tps": 19.96,
+        "dow": 5,
+        "hour_utc": 6,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.4,
+        "avg_players": 0.83,
+        "avg_tps": 19.97,
+        "dow": 5,
+        "hour_utc": 7,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.3,
+        "avg_players": 0.83,
+        "avg_tps": 19.97,
+        "dow": 5,
+        "hour_utc": 8,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.1,
+        "avg_players": 0.67,
+        "avg_tps": 19.98,
+        "dow": 5,
+        "hour_utc": 9,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.5,
+        "avg_players": 0.67,
+        "avg_tps": 19.97,
+        "dow": 5,
+        "hour_utc": 10,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.4,
+        "avg_players": 1.0,
+        "avg_tps": 19.79,
+        "dow": 5,
+        "hour_utc": 11,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.9,
+        "avg_players": 1.0,
+        "avg_tps": 19.97,
+        "dow": 5,
+        "hour_utc": 12,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.5,
+        "avg_players": 1.83,
+        "avg_tps": 19.93,
+        "dow": 5,
+        "hour_utc": 13,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 9.1,
+        "avg_players": 1.83,
+        "avg_tps": 19.96,
+        "dow": 5,
+        "hour_utc": 14,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.9,
+        "avg_players": 1.0,
+        "avg_tps": 19.96,
+        "dow": 5,
+        "hour_utc": 15,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 8.3,
+        "avg_players": 1.0,
+        "avg_tps": 19.87,
+        "dow": 5,
+        "hour_utc": 16,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 20.3,
+        "avg_players": 5.33,
+        "avg_tps": 19.87,
+        "dow": 5,
+        "hour_utc": 17,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 25.7,
+        "avg_players": 6.5,
+        "avg_tps": 19.86,
+        "dow": 5,
+        "hour_utc": 18,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 30.7,
+        "avg_players": 7.0,
+        "avg_tps": 19.91,
+        "dow": 5,
+        "hour_utc": 19,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 45.1,
+        "avg_players": 9.08,
+        "avg_tps": 19.06,
+        "dow": 5,
+        "hour_utc": 20,
+        "low_tps_minutes": 9,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 47.1,
+        "avg_players": 8.67,
+        "avg_tps": 18.89,
+        "dow": 5,
+        "hour_utc": 21,
+        "low_tps_minutes": 8,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 34.6,
+        "avg_players": 7.42,
+        "avg_tps": 19.55,
+        "dow": 5,
+        "hour_utc": 22,
+        "low_tps_minutes": 3,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 11.7,
+        "avg_players": 3.0,
+        "avg_tps": 19.94,
+        "dow": 5,
+        "hour_utc": 23,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 13.1,
+        "avg_players": 3.25,
+        "avg_tps": 19.92,
+        "dow": 6,
+        "hour_utc": 0,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 14.3,
+        "avg_players": 3.5,
+        "avg_tps": 19.92,
+        "dow": 6,
+        "hour_utc": 1,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 13.2,
+        "avg_players": 2.42,
+        "avg_tps": 19.72,
+        "dow": 6,
+        "hour_utc": 2,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.5,
+        "avg_players": 2.58,
+        "avg_tps": 19.96,
+        "dow": 6,
+        "hour_utc": 3,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.8,
+        "avg_players": 2.42,
+        "avg_tps": 19.96,
+        "dow": 6,
+        "hour_utc": 4,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.1,
+        "avg_players": 0.5,
+        "avg_tps": 19.98,
+        "dow": 6,
+        "hour_utc": 5,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.3,
+        "avg_players": 0.83,
+        "avg_tps": 19.96,
+        "dow": 6,
+        "hour_utc": 6,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 6.4,
+        "avg_players": 0.33,
+        "avg_tps": 19.92,
+        "dow": 6,
+        "hour_utc": 7,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 5.9,
+        "avg_players": 0.83,
+        "avg_tps": 19.97,
+        "dow": 6,
+        "hour_utc": 8,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 7.4,
+        "avg_players": 1.58,
+        "avg_tps": 19.96,
+        "dow": 6,
+        "hour_utc": 9,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.1,
+        "avg_players": 1.92,
+        "avg_tps": 19.96,
+        "dow": 6,
+        "hour_utc": 10,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 10.6,
+        "avg_players": 2.67,
+        "avg_tps": 19.97,
+        "dow": 6,
+        "hour_utc": 11,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 14.6,
+        "avg_players": 3.83,
+        "avg_tps": 19.96,
+        "dow": 6,
+        "hour_utc": 12,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 20.0,
+        "avg_players": 5.33,
+        "avg_tps": 19.89,
+        "dow": 6,
+        "hour_utc": 13,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 27.1,
+        "avg_players": 6.33,
+        "avg_tps": 19.67,
+        "dow": 6,
+        "hour_utc": 14,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 31.4,
+        "avg_players": 7.83,
+        "avg_tps": 19.89,
+        "dow": 6,
+        "hour_utc": 15,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 40.9,
+        "avg_players": 8.92,
+        "avg_tps": 19.53,
+        "dow": 6,
+        "hour_utc": 16,
+        "low_tps_minutes": 5,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 20.5,
+        "avg_players": 5.83,
+        "avg_tps": 19.97,
+        "dow": 6,
+        "hour_utc": 17,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 24.7,
+        "avg_players": 5.83,
+        "avg_tps": 19.79,
+        "dow": 6,
+        "hour_utc": 18,
+        "low_tps_minutes": 2,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 31.7,
+        "avg_players": 7.08,
+        "avg_tps": 19.87,
+        "dow": 6,
+        "hour_utc": 19,
+        "low_tps_minutes": 1,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 49.8,
+        "avg_players": 9.75,
+        "avg_tps": 18.56,
+        "dow": 6,
+        "hour_utc": 20,
+        "low_tps_minutes": 11,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 53.2,
+        "avg_players": 10.08,
+        "avg_tps": 18.24,
+        "dow": 6,
+        "hour_utc": 21,
+        "low_tps_minutes": 12,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 44.2,
+        "avg_players": 8.08,
+        "avg_tps": 18.51,
+        "dow": 6,
+        "hour_utc": 22,
+        "low_tps_minutes": 6,
+        "sample_minutes": 12
+      },
+      {
+        "avg_mspt": 15.3,
+        "avg_players": 4.25,
+        "avg_tps": 19.97,
+        "dow": 6,
+        "hour_utc": 23,
+        "low_tps_minutes": 0,
+        "sample_minutes": 12
+      }
+    ],
+    "insights": {
+      "busy_quiet": {
+        "busy_hours": [
+          {
+            "avg_mspt": 38.0,
+            "avg_players": 7.87,
+            "busy": true,
+            "hour_utc": 20,
+            "label": "20:00–21:00 UTC",
+            "sample_minutes": 84
+          },
+          {
+            "avg_mspt": 36.2,
+            "avg_players": 7.44,
+            "busy": true,
+            "hour_utc": 21,
+            "label": "21:00–22:00 UTC",
+            "sample_minutes": 84
+          },
+          {
+            "avg_mspt": 26.5,
+            "avg_players": 6.1,
+            "busy": true,
+            "hour_utc": 19,
+            "label": "19:00–20:00 UTC",
+            "sample_minutes": 84
+          }
+        ],
+        "quiet_hours": [
+          {
+            "avg_mspt": 7.5,
+            "avg_players": 0.51,
+            "busy": false,
+            "hour_utc": 6,
+            "label": "06:00–07:00 UTC",
+            "sample_minutes": 84
+          },
+          {
+            "avg_mspt": 7.3,
+            "avg_players": 0.63,
+            "busy": false,
+            "hour_utc": 7,
+            "label": "07:00–08:00 UTC",
+            "sample_minutes": 84
+          },
+          {
+            "avg_mspt": 8.6,
+            "avg_players": 0.7,
+            "busy": false,
+            "hour_utc": 8,
+            "label": "08:00–09:00 UTC",
+            "sample_minutes": 84
+          }
+        ],
+        "top_vs_median_ratio": 3.45
+      },
+      "enabled": true,
+      "generated_at": "2026-07-28T12:30:00Z",
+      "hours": 168,
+      "insights": [
+        {
+          "detail": "7 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
+          "id": "insight.lag.outlier-idle",
+          "severity": "warning",
+          "tab": "issues",
+          "title": "High MSPT with no players"
+        },
+        {
+          "detail": "20:00–21:00 UTC (avg 7.9 players); 21:00–22:00 UTC (avg 7.4 players); 19:00–20:00 UTC (avg 6.1 players)",
+          "id": "insight.hours.busy",
+          "severity": "info",
+          "tab": "performance",
+          "title": "Typically busy hours (7d)"
+        },
+        {
+          "detail": "Avg MSPT 8 ms idle vs 43 ms with more players online.",
+          "id": "insight.lag.player-correlation",
+          "severity": "info",
+          "tab": "performance",
+          "title": "Ticks take longer with players online"
+        }
+      ],
+      "mspt_warn": 50.0,
+      "outlier_minutes": [
+        {
+          "mem_used_gb_avg": 18.61,
+          "mspt_avg": 57.8,
+          "players_max": 1,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-27T08:34:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 18.57,
+          "mspt_avg": 54.8,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-27T08:29:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.59,
+          "mspt_avg": 55.0,
+          "players_max": 7,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-26T21:59:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.2,
+          "mspt_avg": 58.7,
+          "players_max": 8,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-26T20:24:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.55,
+          "mspt_avg": 52.2,
+          "players_max": 9,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-26T16:34:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.42,
+          "mspt_avg": 64.3,
+          "players_max": 7,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T22:59:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.92,
+          "mspt_avg": 52.2,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T22:14:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.84,
+          "mspt_avg": 72.0,
+          "players_max": 11,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T22:09:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.83,
+          "mspt_avg": 64.0,
+          "players_max": 11,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T22:04:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.76,
+          "mspt_avg": 52.9,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:59:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.75,
+          "mspt_avg": 52.3,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:54:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.69,
+          "mspt_avg": 53.7,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:49:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.59,
+          "mspt_avg": 62.2,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:44:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.6,
+          "mspt_avg": 51.8,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:34:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.83,
+          "mspt_avg": 55.1,
+          "players_max": 11,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:29:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.77,
+          "mspt_avg": 53.7,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:24:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 19.99,
+          "mspt_avg": 50.9,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:19:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 20.07,
+          "mspt_avg": 51.8,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:14:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 20.21,
+          "mspt_avg": 50.0,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:09:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 20.03,
+          "mspt_avg": 55.0,
+          "players_max": 10,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-25T21:04:15.510Z"
+        }
+      ],
+      "player_bins": [
+        {
+          "cpu_avg_pct": 15.0,
+          "heap_avg_gb": 5.61,
+          "low_tps_minutes": 12,
+          "minutes": 246,
+          "mspt_avg": 7.8,
+          "mspt_p95": 17.8,
+          "players_band": "0",
+          "tps_avg": 19.85
+        },
+        {
+          "cpu_avg_pct": 22.4,
+          "heap_avg_gb": 5.72,
+          "low_tps_minutes": 33,
+          "minutes": 1125,
+          "mspt_avg": 8.9,
+          "mspt_p95": 19.8,
+          "players_band": "1-3",
+          "tps_avg": 19.92
+        },
+        {
+          "cpu_avg_pct": 54.4,
+          "heap_avg_gb": 5.93,
+          "low_tps_minutes": 37,
+          "minutes": 529,
+          "mspt_avg": 23.4,
+          "mspt_p95": 36.4,
+          "players_band": "4-7",
+          "tps_avg": 19.85
+        },
+        {
+          "cpu_avg_pct": 83.6,
+          "heap_avg_gb": 6.08,
+          "low_tps_minutes": 58,
+          "minutes": 116,
+          "mspt_avg": 43.1,
+          "mspt_p95": 58.3,
+          "players_band": "8-11",
+          "tps_avg": 19.14
+        }
+      ],
+      "players_band_scale": 11,
+      "players_band_scale_source": "observed_peak",
+      "sticky_lag": [],
+      "sufficient_data": true,
+      "tps_warn": 19.5,
+      "window": "7d"
+    },
+    "ram_sizing_stats": {
+      "heap_used_gb_avg": 5.78,
+      "heap_used_gb_p95": 6.5,
+      "heap_used_gb_peak": 6.75,
+      "mspt_avg": 14.6,
+      "mspt_p95": 62.9,
+      "sample_minutes": 2016,
+      "span_days": 7.0,
+      "sufficient_data": true
+    },
+    "window_gc_input": {
+      "mspt": 62.9,
+      "tick_lag": true
+    }
+  },
+  "case": "perf-l1-week-normal",
+  "kind": "perf_insight",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-28T12:30:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

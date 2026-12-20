@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "create",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "ClassNotFoundException: com.simibubi.create.foundation.ponder.PonderWorld (client render pass)"
+    ]
+  }
+}

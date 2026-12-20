@@ -1,0 +1,961 @@
+{
+  "note": "Recorded from ModIssueAdvisor by ModIssueAdvisorRulesTest.recordCases. Do not edit by hand.",
+  "cases": [
+    {
+      "name": "category-recipe_missing_item",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "recipe_missing_item": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "recipe_missing_item",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "recipe_missing_item": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Missing recipes or items may affect gameplay; fix if players notice gaps.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-recipe_compat",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "recipe_compat": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "recipe_compat",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "recipe_compat": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Often harmless if the server runs; fix if players report missing items or recipes.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-recipe_format",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "recipe_format": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "recipe_format",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "recipe_format": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Often harmless if the server runs; fix if players report missing items or recipes.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-registry_missing",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "registry_missing": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "registry_missing",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "registry_missing": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Often harmless if the server runs; fix if players report missing items or recipes.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-loot_parse",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "loot_parse": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "loot_parse",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "loot_parse": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Often harmless if the server runs; fix if players report missing items or recipes.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-mod_corrupt",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "mod_corrupt": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "mod_corrupt",
+            "count": 7,
+            "severity": "warning",
+            "by_category": {
+              "mod_corrupt": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log says that a file which examplemod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+            "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+            "fix_steps": [
+              "Back up the server first. Then find the line in latest.log. It names the file.",
+              "Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+              "If something does not work, send the line and the lines under it to the author of examplemod."
+            ],
+            "explanation": "The log says that a file which examplemod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+            "worry_level": "action",
+            "action_needed": true,
+            "should_worry": "The mod may not work until the file is there."
+          }
+        ],
+        "severe": [
+          {
+            "mod_id": "examplemod",
+            "message": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+            "category": "mod_corrupt"
+          }
+        ]
+      }
+    },
+    {
+      "name": "category-mod_version_mismatch",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "mod_version_mismatch": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "mod_version_mismatch",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "mod_version_mismatch": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "examplemod lists an access transformer file that its jar does not include. NeoForge skips that entry and keeps loading.",
+            "fix": "If examplemod fails later, tell its author.",
+            "fix_steps": [
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "Do not remove examplemod because of this line.",
+              "If examplemod fails later, tell its author."
+            ],
+            "explanation": "examplemod lists an access transformer file that its jar does not include. NeoForge skips that entry and keeps loading.",
+            "worry_level": "informational",
+            "action_needed": false
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-mod_load_failed",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "mod_load_failed": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "mod_load_failed",
+            "count": 7,
+            "severity": "warning",
+            "by_category": {
+              "mod_load_failed": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log says that mod loading failed, and the line names examplemod. WatchTower cannot tell from this line why.",
+            "fix": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+            "fix_steps": [
+              "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+              "Check that each mod is made for your Minecraft and NeoForge versions.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ],
+            "explanation": "The log says that mod loading failed, and the line names examplemod. WatchTower cannot tell from this line why.",
+            "worry_level": "critical",
+            "action_needed": true,
+            "should_worry": "Server may not start reliably or players may be blocked — fix before opening."
+          }
+        ],
+        "severe": [
+          {
+            "mod_id": "examplemod",
+            "message": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+            "category": "mod_load_failed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "category-engine_packaging",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "engine_packaging": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "engine_packaging",
+            "count": 7,
+            "severity": "warning",
+            "by_category": {
+              "engine_packaging": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "WatchTower engine classes missing from mod packaging.",
+            "fix": "Back up the server first. Install WatchTower 1.0 or newer.",
+            "install_hint": "Replace WatchTower JAR in mods/.",
+            "explanation": "WatchTower engine classes missing from mod packaging.",
+            "worry_level": "critical",
+            "action_needed": true,
+            "should_worry": "Server may not start reliably or players may be blocked — fix before opening.",
+            "fix_steps": [
+              "Back up the server first.",
+              "Install WatchTower 1.0 or newer.",
+              "Start the server and look if the line comes back."
+            ]
+          }
+        ],
+        "severe": [
+          {
+            "mod_id": "examplemod",
+            "message": "Back up the server first. Install WatchTower 1.0 or newer.",
+            "category": "engine_packaging"
+          }
+        ]
+      }
+    },
+    {
+      "name": "category-kubejs_script",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "kubejs_script": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "kubejs_script",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "kubejs_script": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has an error line that names KubeJS. WatchTower cannot tell from this line which script or mod caused it.",
+            "fix": "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there.",
+            "explanation": "The log has an error line that names KubeJS. WatchTower cannot tell from this line which script or mod caused it.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Missing recipes or items may affect gameplay; fix if players notice gaps.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there.",
+              "If the server runs and nothing is missing in play, you do not have to do anything."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-create_contraption",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "create_contraption": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "create_contraption",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "create_contraption": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Missing recipes or items may affect gameplay; fix if players notice gaps.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-ae2_grid",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "ae2_grid": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "ae2_grid",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "ae2_grid": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Missing recipes or items may affect gameplay; fix if players notice gaps.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-mod_missing_migration",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "mod_missing_migration": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "mod_missing_migration",
+            "count": 7,
+            "severity": "info",
+            "by_category": {
+              "mod_missing_migration": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Missing recipes or items may affect gameplay; fix if players notice gaps.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "category-server_config_corrupt",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "server_config_corrupt": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "server_config_corrupt",
+            "count": 7,
+            "severity": "warning",
+            "by_category": {
+              "server_config_corrupt": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The server could not read a config file. The line names examplemod.",
+            "fix": "Back up the server first. Then read the line and the lines under it in latest.log. WatchTower found no file name in the line. Config files are in the folder config.",
+            "fix_steps": [
+              "Back up the server first. Then read the line and the lines under it in latest.log.",
+              "WatchTower found no file name in the line. Config files are in the folder config.",
+              "If you changed a config file, correct it, or put back the copy from before the change."
+            ],
+            "explanation": "The server could not read a config file. The line names examplemod.",
+            "worry_level": "action",
+            "action_needed": true,
+            "should_worry": "The mod may not work as you set it until the file can be read."
+          }
+        ],
+        "severe": [
+          {
+            "mod_id": "examplemod",
+            "message": "Back up the server first. Then read the line and the lines under it in latest.log. WatchTower found no file name in the line. Config files are in the folder config.",
+            "category": "server_config_corrupt"
+          }
+        ]
+      }
+    },
+    {
+      "name": "category-logger_error",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "examplemod",
+            "total": 7,
+            "by_category": {
+              "logger_error": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "examplemod",
+            "category": "logger_error",
+            "count": 7,
+            "severity": "low",
+            "by_category": {
+              "logger_error": 7
+            },
+            "sample_line": "[Server thread/ERROR] sample line for examplemod",
+            "why": "The log has an error line that names examplemod. WatchTower cannot tell from this line what caused it.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has an error line that names examplemod. WatchTower cannot tell from this line what caused it.",
+            "worry_level": "low",
+            "action_needed": false,
+            "should_worry": "Log noise unless you see crashes or missing content.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "boot-only-corrupt",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "bootmod",
+            "total": 3,
+            "by_category": {
+              "mod_corrupt": 3
+            },
+            "sample_line": "[Server thread/ERROR] sample line for bootmod",
+            "boot_only": true
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "bootmod",
+            "category": "mod_corrupt",
+            "count": 3,
+            "severity": "warning",
+            "by_category": {
+              "mod_corrupt": 3
+            },
+            "sample_line": "[Server thread/ERROR] sample line for bootmod",
+            "boot_only": true,
+            "blocking": true,
+            "why": "The log says that a file which bootmod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+            "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of bootmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+            "fix_steps": [
+              "Back up the server first. Then find the line in latest.log. It names the file.",
+              "Check the page of bootmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+              "If something does not work, send the line and the lines under it to the author of bootmod."
+            ],
+            "explanation": "The log says that a file which bootmod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+            "worry_level": "action",
+            "action_needed": true,
+            "should_worry": "The mod may not work until the file is there."
+          }
+        ],
+        "severe": [
+          {
+            "mod_id": "bootmod",
+            "message": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of bootmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+            "category": "mod_corrupt"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boot-only-with-priority-crash",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "bootmod",
+            "total": 3,
+            "by_category": {
+              "recipe_missing_item": 3
+            },
+            "sample_line": "[Server thread/ERROR] sample line for bootmod",
+            "boot_only": true
+          },
+          {
+            "mod_id": "livemod",
+            "total": 9,
+            "by_category": {
+              "mod_load_failed": 9
+            },
+            "sample_line": "[Server thread/ERROR] sample line for livemod"
+          }
+        ],
+        "crash_summaries": [
+          {
+            "failure_kind": "mod_runtime",
+            "exception": "java.lang.IllegalStateException: boom"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "livemod",
+            "category": "mod_load_failed",
+            "count": 9,
+            "severity": "warning",
+            "by_category": {
+              "mod_load_failed": 9
+            },
+            "sample_line": "[Server thread/ERROR] sample line for livemod",
+            "why": "The log says that mod loading failed, and the line names livemod. WatchTower cannot tell from this line why.",
+            "fix": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+            "fix_steps": [
+              "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+              "Check that each mod is made for your Minecraft and NeoForge versions.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ],
+            "explanation": "The log says that mod loading failed, and the line names livemod. WatchTower cannot tell from this line why.",
+            "worry_level": "critical",
+            "action_needed": true,
+            "should_worry": "Server may not start reliably or players may be blocked — fix before opening."
+          },
+          {
+            "mod_id": "bootmod",
+            "category": "recipe_missing_item",
+            "count": 3,
+            "severity": "info",
+            "by_category": {
+              "recipe_missing_item": 3
+            },
+            "sample_line": "[Server thread/ERROR] sample line for bootmod",
+            "boot_only": true,
+            "blocking": false,
+            "why": "The log has a line that names bootmod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names bootmod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "low",
+            "action_needed": false,
+            "should_worry": "Missing recipes or items may affect gameplay; fix if players notice gaps.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ],
+            "demoted": true,
+            "demotion_reason": "boot_hygiene"
+          }
+        ],
+        "severe": [
+          {
+            "mod_id": "livemod",
+            "message": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+            "category": "mod_load_failed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-mods-ranked",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "quietmod",
+            "total": 2,
+            "by_category": {
+              "logger_error": 2
+            },
+            "sample_line": "[Server thread/ERROR] sample line for quietmod"
+          },
+          {
+            "mod_id": "loudmod",
+            "total": 40,
+            "by_category": {
+              "ae2_grid": 40
+            },
+            "sample_line": "[Server thread/ERROR] sample line for loudmod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "loudmod",
+            "category": "ae2_grid",
+            "count": 40,
+            "severity": "info",
+            "by_category": {
+              "ae2_grid": 40
+            },
+            "sample_line": "[Server thread/ERROR] sample line for loudmod",
+            "why": "The log has a line that names loudmod. WatchTower cannot tell from this line if something is wrong.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has a line that names loudmod. WatchTower cannot tell from this line if something is wrong.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Missing recipes or items may affect gameplay; fix if players notice gaps.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          },
+          {
+            "mod_id": "quietmod",
+            "category": "logger_error",
+            "count": 2,
+            "severity": "low",
+            "by_category": {
+              "logger_error": 2
+            },
+            "sample_line": "[Server thread/ERROR] sample line for quietmod",
+            "why": "The log has an error line that names quietmod. WatchTower cannot tell from this line what caused it.",
+            "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "explanation": "The log has an error line that names quietmod. WatchTower cannot tell from this line what caused it.",
+            "worry_level": "low",
+            "action_needed": false,
+            "should_worry": "Log noise unless you see crashes or missing content.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If the server runs and nothing is missing in play, you do not have to do anything.",
+              "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "big-count",
+      "optional": {
+        "mod_log_errors": [
+          {
+            "mod_id": "noisymod",
+            "total": 1234,
+            "by_category": {
+              "kubejs_script": 1234
+            },
+            "sample_line": "[Server thread/ERROR] sample line for noisymod"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "noisymod",
+            "category": "kubejs_script",
+            "count": 1234,
+            "severity": "info",
+            "by_category": {
+              "kubejs_script": 1234
+            },
+            "sample_line": "[Server thread/ERROR] sample line for noisymod",
+            "why": "The log has an error line that names KubeJS. WatchTower cannot tell from this line which script or mod caused it.",
+            "fix": "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there.",
+            "explanation": "The log has an error line that names KubeJS. WatchTower cannot tell from this line which script or mod caused it.",
+            "worry_level": "monitor",
+            "action_needed": false,
+            "should_worry": "Missing recipes or items may affect gameplay; fix if players notice gaps.",
+            "fix_steps": [
+              "Find the line in latest.log and read the lines under it. They may name the cause.",
+              "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there.",
+              "If the server runs and nothing is missing in play, you do not have to do anything."
+            ]
+          }
+        ],
+        "severe": []
+      }
+    },
+    {
+      "name": "engine-missing-from-crash",
+      "optional": {
+        "crash_summaries": [
+          {
+            "failure_kind": "startup",
+            "exception": "java.lang.NoClassDefFoundError: dev.mcstatus.watchtower.core.report.ReportEngine"
+          }
+        ]
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "watchtower",
+            "category": "engine_packaging",
+            "severity": "warning",
+            "why": "WatchTower report engine classes were missing from the mod JAR.",
+            "fix": "Install WatchTower 1.0 or newer and restart the server.",
+            "install_hint": "Replace the WatchTower JAR in mods/ with the latest build.",
+            "count": 1,
+            "crash_derived": true,
+            "sample_line": "java.lang.NoClassDefFoundError: dev.mcstatus.watchtower.core.report.ReportEngine"
+          }
+        ],
+        "severe": [
+          {
+            "mod_id": "watchtower",
+            "message": "Install WatchTower 1.0 or newer.",
+            "category": "engine_packaging"
+          }
+        ]
+      }
+    },
+    {
+      "name": "engine-missing-old-engine",
+      "optional": {
+        "crash_summaries": [
+          {
+            "failure_kind": "startup",
+            "exception": "java.lang.NoClassDefFoundError: dev.mcstatus.watchtower.core.report.ReportEngine"
+          }
+        ]
+      },
+      "meta": {
+        "engine_version": "4.0.1"
+      },
+      "expected": {
+        "recommendations": [
+          {
+            "mod_id": "watchtower",
+            "category": "engine_packaging",
+            "severity": "warning",
+            "why": "WatchTower report engine classes were missing from the mod JAR.",
+            "fix": "Install WatchTower 1.0 or newer and restart the server.",
+            "install_hint": "Replace the WatchTower JAR in mods/ with the latest build.",
+            "count": 1,
+            "crash_derived": true,
+            "sample_line": "java.lang.NoClassDefFoundError: dev.mcstatus.watchtower.core.report.ReportEngine"
+          }
+        ],
+        "severe": [
+          {
+            "mod_id": "watchtower",
+            "message": "Install WatchTower 1.0 or newer.",
+            "category": "engine_packaging"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Ids a mixin handler name never names as the cause of a crash. The loader parts and the optimisers hook code that every
+# other mod runs through, so a handler of theirs in a stack says only that the code passed by. 'fabric_*' covers the
+# Fabric API modules. Frames and loader lines that name one of these mods are not affected.
+- name: list.mods.handler_skip
+  items: [fabric, fabric_*, mixinextras, mixin, lithium, sodium, modernfix, ferritecore, c2me, c2me_*, servercore, observable, spark, starlight, scalablelux, vmp, krypton, noisium, alternate_current, clumps, saturn]

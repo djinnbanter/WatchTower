@@ -1,0 +1,3 @@
+- name: limit.log.stale_minutes
+  value: 15
+  conf: LOG_STALE_MINUTES

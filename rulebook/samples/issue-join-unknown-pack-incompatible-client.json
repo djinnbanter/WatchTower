@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "join.group.kind": "unknown_pack",
+    "join.group.missing_count": 0,
+    "join.group.wrong_version_count": 0,
+    "join.group.extra_count": 0,
+    "join.group.severity": "info",
+    "join.group.mods_hash": "da39a3ee5e6b",
+    "join.group.summary": "Steve can't join: their mods do not match the server",
+    "join.group.players": "Steve"
+  }
+}

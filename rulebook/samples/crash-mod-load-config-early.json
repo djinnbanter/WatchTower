@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.IllegalStateException: Cannot get config value before config is loaded.\n\tat TRANSFORMER/neoforge@21.1.234/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(ModConfigSpec.java:1222)"
+    ]
+  }
+}

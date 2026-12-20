@@ -1,0 +1,27 @@
+# The server is slow and max-chained-neighbor-updates is above 1,000,000 or below 0.
+id: spark.compare.chained-neighbor-updates
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: spark.system.tps_1m
+          below: {limit: limit.spark.tick_tps_warn}
+        - fact: spark.system.mspt_p95_1m
+          above: {limit: limit.spark.tick_mspt_warn}
+    - any:
+        - fact: spark.context.chained_updates
+          at_least: 1000001
+        - fact: spark.context.chained_updates
+          below: 0
+result:
+  verdict: chained_neighbor_updates
+  severity: warning
+  data:
+    family: spark.rec-chained-neighbor-updates
+text:
+  title: Compare fewer chained neighbor updates
+  summary: "Suggests testing a lower max-chained-neighbor-updates."

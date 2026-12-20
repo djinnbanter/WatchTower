@@ -12,7 +12,7 @@ class StateManagerGroupDelegateTest {
 
     @Test
     void publicMethodsDelegateAndTheReportWriteStays() throws Exception {
-        Path path = Path.of("src/main/java/dev/mcstatus/watchtower/core/report/StateManager.java");
+        Path path = Path.of("src/main/java/dev/mcstatus/watchtower/core/report/state/StateManager.java");
         if (!Files.isRegularFile(path)) {
             path = Path.of("watchtower-core").resolve(path);
         }
@@ -73,6 +73,7 @@ class StateManagerGroupDelegateTest {
         int next = src.indexOf("public static void acknowledgeCrash", report);
         String reportBody = src.substring(report, next);
         assertFalse(reportBody.contains("CrashReviewState"));
-        assertTrue(reportBody.contains("writeState"));
+        assertTrue(reportBody.contains("batch(statePath"));
+        assertFalse(reportBody.contains("writeState("));
     }
 }

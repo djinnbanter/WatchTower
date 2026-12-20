@@ -1,0 +1,34 @@
+# A mod read a config value before its config was loaded, and the first frame that is not the loader's is of that mod.
+# Comes from the known-issue entry config-too-early (rulebook/lists/log-known-issues.yaml). One row per mod.
+id: issue.known.config-too-early
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.config-too-early
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.mod]
+text:
+  title: A mod asked for a config value too early (mod identified)
+  summary: A mod asked for a config value before its config was loaded.
+  fix_steps:
+    - "Mod {silent_fail.mod} asked for a config value too early. First look for an earlier loading error, because this is often a follow-on."
+    - "If there is none, back up the server first, then try another version of {silent_fail.mod}."
+tests:
+  - must_match: [known-config-too-early]
+  - must_not_match: [known-config-too-early-near-miss]
+  - must_not_match_rule:
+      - { sample: known-config-too-early-unnamed, rule: issue.known.config-too-early }

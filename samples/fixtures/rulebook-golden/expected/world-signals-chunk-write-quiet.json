@@ -1,0 +1,99 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "scans": [
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 0,
+            "players": 0,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 5.0,
+            "write_mb_s": 0.1,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {},
+          "classifiers": [],
+          "meters": {
+            "chunk_growth_label": "Steady",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 400,
+            "write_await_ms": 5.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 1
+      },
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 0,
+            "players": 0,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 5.0,
+            "write_mb_s": 0.1,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {},
+          "classifiers": [],
+          "meters": {
+            "chunk_growth_label": "Steady",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 400,
+            "write_await_ms": 5.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 2
+      },
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 0,
+            "players": 0,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 5.0,
+            "write_mb_s": 0.1,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {},
+          "classifiers": [],
+          "meters": {
+            "chunk_growth_label": "Steady",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 400,
+            "write_await_ms": 5.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 3
+      }
+    ]
+  },
+  "case": "world-signals-chunk-write-quiet",
+  "kind": "world_signals",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

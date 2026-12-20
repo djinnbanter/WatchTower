@@ -1,0 +1,7 @@
+{
+  "auth_required": true,
+  "authenticated": false,
+  "bind_exposed": false,
+  "dashboard_bind_host": "127.0.0.1",
+  "security_update": false
+}

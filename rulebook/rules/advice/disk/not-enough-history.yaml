@@ -1,0 +1,20 @@
+# Fewer than two hourly points of disk history are left after the lookback and the outlier-hour filter, so no fill rate can be worked out.
+id: advice.disk.not-enough-history
+shows_on: advice
+priority: 900
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: disk_projection.kept_hours
+  below: 2
+result:
+  verdict: insufficient
+  severity: info
+  data:
+    family: disk
+    reason: not_enough_history
+text_id: text.advice.disk.not_enough_history
+text:
+  title: Not enough disk history
+  summary: Not enough disk history to project a fill rate.

@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.ops;
 
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.intel.IntelligencePackCatalog;
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class IssuesLiveEvaluatorsPackTest {
@@ -23,7 +25,7 @@ class IssuesLiveEvaluatorsPackTest {
     }
 
     @Test
-    void diskFillPackReplacesMessage() {
+    void diskFillPackNoLongerReplacesMessage() {
         install("DISK_FILL_PROJECTED", "NOT_A_SWITCH");
         try {
             JsonObject cache = new JsonObject();
@@ -34,20 +36,22 @@ class IssuesLiveEvaluatorsPackTest {
             proj.addProperty("message", "≈10 days until full at current growth");
             cache.add(OpsCacheSchema.DISK_PROJECTION, proj);
 
-            List<IssuesLiveRecord> out = IssuesLiveEvaluators.fromDisk(cache, 14.0);
+            List<IssuesLiveRecord> out = LiveRuleSupport.raise(cache);
             assertEquals(1, out.size());
             IssuesLiveRecord r = out.getFirst();
-            assertEquals("DISK_FILL_PROJECTED", r.normalizedKey());
-            assertEquals("warning", r.severity());
-            assertEquals("Pack summary.", r.message());
-            assertEquals("Pack step.", r.fixSteps().getFirst());
+            assertEquals("issue.disk.fill-projected", r.id());
+            assertEquals("DISK_FILL_PROJECTED", r.legacyKey());
+            // F-diskfill: ten days out is not near, so the row is info now (warning only inside three days).
+            assertEquals("info", r.severity());
+            assertEquals("≈10 days until full at current growth", r.message());
+            assertFalse(r.fixSteps().contains("Pack step."));
         } finally {
             IntelligencePackCatalog.clearActive();
         }
     }
 
     @Test
-    void diskJumpPackReplacesMessage() {
+    void diskJumpPackNoLongerReplacesMessage() {
         install("DISK_HIGH", null);
         try {
             JsonObject cache = new JsonObject();
@@ -56,19 +60,20 @@ class IssuesLiveEvaluatorsPackTest {
             jump.addProperty("message", "dropped");
             cache.add(OpsCacheSchema.DISK_JUMP, jump);
 
-            List<IssuesLiveRecord> out = IssuesLiveEvaluators.fromDisk(cache, 14.0);
+            List<IssuesLiveRecord> out = LiveRuleSupport.raise(cache);
             assertEquals(1, out.size());
             IssuesLiveRecord r = out.getFirst();
-            assertEquals("DISK_HIGH", r.normalizedKey());
+            assertEquals("issue.disk.jump", r.id());
+            assertEquals("DISK_HIGH", r.legacyKey());
             assertEquals("warning", r.severity());
-            assertEquals("Pack summary.", r.message());
+            assertEquals("dropped", r.message());
         } finally {
             IntelligencePackCatalog.clearActive();
         }
     }
 
     @Test
-    void backupNotFoundPackReplacesMessage() {
+    void backupNotFoundPackNoLongerReplacesMessage() {
         install("BACKUP_NOT_FOUND", null);
         try {
             JsonObject cache = new JsonObject();
@@ -78,19 +83,20 @@ class IssuesLiveEvaluatorsPackTest {
             backups.add("last_backup", last);
             cache.add(OpsCacheSchema.BACKUPS_LIVE, backups);
 
-            assertTrue(IssuesLiveEvaluators.fromBackups(cache, false).isEmpty());
+            assertTrue(LiveRuleSupport.raise(cache, false, RulebookService.builtin()).isEmpty());
 
-            List<IssuesLiveRecord> out = IssuesLiveEvaluators.fromBackups(cache, true);
+            List<IssuesLiveRecord> out = LiveRuleSupport.raise(cache, true, RulebookService.builtin());
             assertEquals(1, out.size());
-            assertEquals("BACKUP_NOT_FOUND", out.getFirst().normalizedKey());
-            assertEquals("Pack summary.", out.getFirst().message());
+            assertEquals("issue.backup.not-found", out.getFirst().id());
+            assertEquals("BACKUP_NOT_FOUND", out.getFirst().legacyKey());
+            assertEquals("No backup archive found.", out.getFirst().message());
         } finally {
             IntelligencePackCatalog.clearActive();
         }
     }
 
     @Test
-    void logStalePackReplacesMessage() {
+    void logStalePackNoLongerReplacesMessage() {
         install("LOG_STALE", null);
         try {
             JsonObject cache = new JsonObject();
@@ -99,22 +105,23 @@ class IssuesLiveEvaluatorsPackTest {
             stale.addProperty("message", "quiet");
             cache.add(OpsCacheSchema.LOG_STALE, stale);
 
-            List<IssuesLiveRecord> out = IssuesLiveEvaluators.fromLogStale(cache);
+            List<IssuesLiveRecord> out = LiveRuleSupport.raise(cache);
             assertEquals(1, out.size());
-            assertEquals("LOG_STALE", out.getFirst().normalizedKey());
-            assertEquals("Pack summary.", out.getFirst().message());
+            assertEquals("issue.log.stale", out.getFirst().id());
+            assertEquals("LOG_STALE", out.getFirst().legacyKey());
+            assertEquals("quiet", out.getFirst().message());
 
             JsonObject inactive = new JsonObject();
             inactive.addProperty("active", false);
             cache.add(OpsCacheSchema.LOG_STALE, inactive);
-            assertTrue(IssuesLiveEvaluators.fromLogStale(cache).isEmpty());
+            assertTrue(LiveRuleSupport.raise(cache).isEmpty());
         } finally {
             IntelligencePackCatalog.clearActive();
         }
     }
 
     @Test
-    void externalKillPackReplacesMessage() {
+    void externalKillPackNoLongerReplacesMessage() {
         install("oom", "EXTERNAL_KILL_DETECT_ENABLED");
         try {
             JsonObject cache = new JsonObject();
@@ -122,46 +129,48 @@ class IssuesLiveEvaluatorsPackTest {
             ek.addProperty(OpsCacheSchema.EXTERNAL_KILL_SUBTYPE, "oom");
             cache.add(OpsCacheSchema.EXTERNAL_KILL, ek);
 
-            assertTrue(IssuesLiveEvaluators.fromExternalKill(cache, false).isEmpty());
+            assertTrue(LiveRuleSupport.raise(cache, List.of(), new DetectorSettings(true, false, true, true, true, true)).isEmpty());
 
-            List<IssuesLiveRecord> out = IssuesLiveEvaluators.fromExternalKill(cache, true);
+            List<IssuesLiveRecord> out = LiveRuleSupport.raise(cache);
             assertEquals(1, out.size());
             IssuesLiveRecord r = out.getFirst();
-            assertTrue(r.normalizedKey().startsWith("EXTERNAL_KILL"));
+            assertEquals("issue.external.oom", r.key());
+            assertEquals("EXTERNAL_KILL:oom", r.legacyKey());
             assertEquals("warning", r.severity());
-            assertEquals("Pack summary.", r.message());
+            assertEquals("Killed by the OS out-of-memory killer", r.message());
         } finally {
             IntelligencePackCatalog.clearActive();
         }
     }
 
     @Test
-    void modIssuesPackReplacesMessage() {
+    void modIssuesPackNoLongerReplacesMessage() {
         install("MOD_ISSUES", null);
         try {
             JsonObject cache = new JsonObject();
             JsonObject block = new JsonObject();
             JsonArray entries = new JsonArray();
             JsonObject entry = new JsonObject();
-            entry.addProperty("id", "MOD_LOG:example");
+            entry.addProperty("id", "MOD-example");
+            entry.addProperty("mod_id", "example");
             entry.addProperty("message", "old");
             entry.addProperty("severity", "warning");
             entries.add(entry);
             block.add(OpsCacheSchema.MOD_ISSUES_ENTRIES, entries);
             cache.add(OpsCacheSchema.MOD_ISSUES, block);
 
-            List<IssuesLiveRecord> out = IssuesLiveEvaluators.fromModIssues(cache);
+            List<IssuesLiveRecord> out = LiveRuleSupport.raise(cache);
             assertEquals(1, out.size());
-            assertEquals("MOD_LOG:example", out.getFirst().key());
+            assertEquals("issue.mod.log.example", out.getFirst().key());
             assertEquals("warning", out.getFirst().severity());
-            assertEquals("Pack summary.", out.getFirst().message());
+            assertEquals("old", out.getFirst().message());
         } finally {
             IntelligencePackCatalog.clearActive();
         }
     }
 
     @Test
-    void worldRiskDisabledPackReplacesMessage() {
+    void worldRiskDisabledPackNoLongerReplacesMessage() {
         install("WORLD_RISK_DISABLED", "WORLD_RISK_ENABLED");
         try {
             JsonObject cache = new JsonObject();
@@ -181,12 +190,38 @@ class IssuesLiveEvaluatorsPackTest {
             light.add("mods", mods);
             cache.add("mods_light", light);
 
-            assertTrue(IssuesLiveEvaluators.fromWorldRiskDisabled(cache, false).isEmpty());
+            assertTrue(LiveRuleSupport.raise(cache, List.of(), new DetectorSettings(true, true, true, true, true, false)).isEmpty());
 
-            List<IssuesLiveRecord> found = IssuesLiveEvaluators.fromWorldRiskDisabled(cache, true);
+            List<IssuesLiveRecord> found = LiveRuleSupport.raise(cache);
             assertEquals(1, found.size());
-            assertTrue(found.getFirst().normalizedKey().startsWith("WORLD_RISK_DISABLED"));
-            assertEquals("Pack summary.", found.getFirst().message());
+            assertEquals("issue.world.risk-disabled.dimmod", found.getFirst().key());
+            assertEquals("WORLD_RISK_DISABLED:dimmod", found.getFirst().legacyKey());
+            assertEquals("Disabled mod dimmod still looks tied to the world (dimmod-1.0.jar.disabled)", found.getFirst().message());
+        } finally {
+            IntelligencePackCatalog.clearActive();
+        }
+    }
+
+    /** A29 extended: a lag row keeps the rule's own words even when a pack declares a TICK_LAG rule. */
+    @Test
+    void lagPackNoLongerReplacesMessage() {
+        install("TICK_LAG", null);
+        try {
+            JsonObject cache = new JsonObject();
+            JsonObject lag = new JsonObject();
+            JsonArray entries = new JsonArray();
+            JsonObject entry = new JsonObject();
+            entry.addProperty("id", "LAG-1");
+            entry.addProperty("severity", "critical");
+            entries.add(entry);
+            lag.add("entries", entries);
+            cache.add(OpsCacheSchema.LAG_ISSUES, lag);
+
+            List<IssuesLiveRecord> out = LiveRuleSupport.raise(cache);
+            assertEquals(1, out.size());
+            assertEquals("issue.lag.tick", out.getFirst().id());
+            assertEquals("Tick lag detected", out.getFirst().message());
+            assertFalse(out.getFirst().fixSteps().contains("Pack step."));
         } finally {
             IntelligencePackCatalog.clearActive();
         }

@@ -19,8 +19,12 @@ public record CrashDetails(String summary, String modFile, String exception) {
         String modFile = "";
         String exception = "";
         Matcher mod = MOD_FILE.matcher(text);
-        if (mod.find()) {
-            modFile = stripJar(mod.group(1).strip());
+        while (mod.find()) {
+            String value = mod.group(1).strip();
+            if (CrashReportParser.usableModFile(value)) {
+                modFile = stripJar(value);
+                break;
+            }
         }
         for (String line : text.split("\\R")) {
             String trimmed = line.strip();

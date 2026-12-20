@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "report.log.gap_minutes": 20,
+    "report.server.java_running": true,
+    "report.players.online": 2
+  }
+}

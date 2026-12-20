@@ -1,0 +1,85 @@
+{
+  "synthetic": true,
+  "note": "Hand-written boot windows. expect is the primary_mod_id of the crash row built from the window, or null for no name. Java LogFatalCrashTest and the DR logFatalCrash.test.mjs read this file. Mod names are invented.",
+  "cases": [
+    {
+      "id": "frameModNamedWhenInstalled",
+      "lines": [
+        "[28Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+        "[28Nov2026 10:00:00.500] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: ",
+        "     Mod List:",
+        "\t\tName Version (Mod Id)",
+        "",
+        "\t\tAlpha Mod 1.0.0 (alpha)",
+        "\t\tBeta Mod 2.1.0 (beta)",
+        "\t\tGamma Mod 0.3.0 (gamma)",
+        "[28Nov2026 10:00:02.000] [main/ERROR] [FMLLoader/]: ModLoadingException: failed during setup",
+        "\tat com.beta.core.Thing.run(Thing.java:10)"
+      ],
+      "expect": null
+    },
+    {
+      "id": "namedModNotInstalledNamesNone",
+      "lines": [
+        "[28Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+        "\t\tAlpha Mod 1.0.0 (alpha)",
+        "[28Nov2026 10:00:02.000] [main/ERROR] [mixin/]: Mixin apply failed foo.mixins.json:ExampleMixin from mod foo -> net.minecraft.Foo"
+      ],
+      "expect": null
+    },
+    {
+      "id": "namedModInstalledKept",
+      "lines": [
+        "[28Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+        "\t\tAlpha Mod 1.0.0 (alpha)",
+        "\t\tFoo Mod 1.0.0 (foo)",
+        "[28Nov2026 10:00:02.000] [main/ERROR] [mixin/]: Mixin apply failed foo.mixins.json:ExampleMixin from mod foo -> net.minecraft.Foo"
+      ],
+      "expect": "foo"
+    },
+    {
+      "id": "noModListKeepsNamedMod",
+      "lines": [
+        "[28Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+        "[28Nov2026 10:00:02.000] [main/ERROR] [mixin/]: Mixin apply failed foo.mixins.json:ExampleMixin from mod foo -> net.minecraft.Foo"
+      ],
+      "expect": "foo"
+    },
+    {
+      "id": "ambiguousFrameNamesNone",
+      "lines": [
+        "[28Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+        "\t\tAlpha Mod 1.0.0 (alpha)",
+        "\t\tBeta Mod 2.1.0 (beta)",
+        "[28Nov2026 10:00:02.000] [main/ERROR] [FMLLoader/]: ModLoadingException: failed during setup",
+        "\tat TRANSFORMER/alpha@1.0.0/com.alpha.beta.Thing.run(Thing.java:10)",
+        "\tat TRANSFORMER/beta@2.1.0/com.beta.core.Other.run(Other.java:20)"
+      ],
+      "expect": null
+    },
+    {
+      "id": "libraryFrameNotNamed",
+      "lines": [
+        "[28Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+        "\t\tAthena 4.0.6 (athena)",
+        "\t\tBeta Mod 2.1.0 (beta)",
+        "[28Nov2026 10:00:02.000] [main/ERROR] [FMLLoader/]: ModLoadingException: failed during setup",
+        "\tat com.athena.lib.Helper.call(Helper.java:5)",
+        "\tat TRANSFORMER/beta@2.1.0/com.beta.core.Thing.run(Thing.java:10)"
+      ],
+      "expect": null
+    },
+    {
+      "id": "frameWithTransformerPrefix",
+      "lines": [
+        "[28Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+        "\t\tAlpha Mod 1.0.0 (alpha)",
+        "\t\tBeta Mod 2.1.0 (beta)",
+        "[28Nov2026 10:00:02.000] [main/ERROR] [FMLLoader/]: ModLoadingException: failed during setup",
+        "\tat java.base/java.lang.Thread.run(Thread.java:1583)",
+        "\tat TRANSFORMER/beta@2.1.0/com.beta.core.Thing.run(Thing.java:10)"
+      ],
+      "expect": "beta"
+    }
+  ]
+}

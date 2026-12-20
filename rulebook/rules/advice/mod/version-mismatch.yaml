@@ -1,0 +1,25 @@
+# A mod's jar names an access transformer file it does not hold. Rank 4. FML logs the line and keeps loading, so the advice is info (LL2 #1); the mod reaches the issues only when it logged other errors too.
+id: advice.mod.version-mismatch
+shows_on: advice
+priority: 205
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: mod_version_mismatch
+result:
+  verdict: worth_a_look
+  severity: info
+  data:
+    family: mod
+    why: text.dradvice.log_why_version
+    fix: text.dradvice.log_step_match
+    steps: [text.dradvice.log_step_look_backup, text.dradvice.log_step_match, text.dradvice.log_step_author]
+    worry_level: informational
+    action_needed: false  # severe rows (same mod also failed to load) get true in ModIssueAdvisor.analyze and DR modIssueAdvisor.js
+    should_worry: text.dradvice.mod_worry_listed_file
+    explains: true
+text:
+  title: A mod lists a file its jar does not include
+  summary: A mod lists an access transformer file that its jar does not include. NeoForge skips that entry and keeps loading. If the same mod has other errors, read them in the log.

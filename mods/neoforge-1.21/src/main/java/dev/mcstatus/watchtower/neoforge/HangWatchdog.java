@@ -1,10 +1,12 @@
 package dev.mcstatus.watchtower.neoforge;
 
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonNull;
 import dev.mcstatus.watchtower.ModReportConfig;
 import dev.mcstatus.watchtower.OpsScanService;
-import dev.mcstatus.watchtower.WatchtowerStores;
+import dev.mcstatus.watchtower.RulebookRuntime;
+import dev.mcstatus.watchtower.WatchtowerRuntimeState;
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
 import dev.mcstatus.watchtower.core.analyze.HangDumpAnalyzer;
 import dev.mcstatus.watchtower.core.analyze.HangDumpWriter;
@@ -12,29 +14,31 @@ import dev.mcstatus.watchtower.core.analyze.SoftHangDetector;
 import dev.mcstatus.watchtower.core.analyze.SoftHangThreshold;
 import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
 import dev.mcstatus.watchtower.core.ops.OpsCacheWriter;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.runtime.JobHandle;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
+import dev.mcstatus.watchtower.runtime.Owner;
 import dev.mcstatus.watchtower.runtime.ServerContext;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Properties;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Background soft-hang watchdog: dual stall signals → ops-cache peek + Issues live.
+ * The poll is the world job {@code soft-hang} on the server's {@code Jobs} (R49 T4c), every 5 s at a fixed rate.
  */
 public final class HangWatchdog {
 
+    static final String JOB = "soft-hang";
     private static final int POLL_SEC = 5;
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
-    private static ScheduledExecutorService exec;
+    private static volatile JobHandle poll;
 
     private static volatile SoftHangDetector.PollState pollState =
             new SoftHangDetector.PollState(Long.MIN_VALUE, false, 0L);
@@ -49,42 +53,37 @@ public final class HangWatchdog {
         if (server == null || !STARTED.compareAndSet(false, true)) {
             return;
         }
-        ReportConfig config;
-        try {
-            config = ModReportConfig.forServer(server);
-        } catch (Exception e) {
-            STARTED.set(false);
-            return;
-        }
-        if (!config.softHangEnabled()) {
-            STARTED.set(false);
-            return;
-        }
+        // Always scheduled: poll() reads the switch on every run, so turning the watchdog on later needs no restart.
         pollState = new SoftHangDetector.PollState(Long.MIN_VALUE, false, 0L);
         dumpWrittenThisHang = false;
         lastAnalysis = null;
-        exec = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "watchtower-soft-hang");
-            t.setDaemon(true);
-            return t;
-        });
-        exec.scheduleAtFixedRate(() -> {
-            try {
-                poll(server);
-            } catch (Exception e) {
-                try {
-                    ModRuntime.logger().debug("Soft-hang poll failed: {}", e.toString());
-                } catch (Exception ignored) {
-                }
-            }
-        }, POLL_SEC, POLL_SEC, TimeUnit.SECONDS);
+        try {
+            poll = WatchtowerRuntimeState.jobsOf(ModRuntime.state()).periodicAtFixedRate(JOB, Owner.WORLD,
+                    Duration.ofSeconds(POLL_SEC), Duration.ofSeconds(POLL_SEC), () -> {
+                        try {
+                            poll(server);
+                        } catch (Exception e) {
+                            try {
+                                ModRuntime.logger().debug("[{}] Soft-hang poll failed: {}", JOB, e.toString());
+                            } catch (Exception ignored) {
+                                // the logger itself is gone: nothing left to tell
+                            }
+                            throw dev.mcstatus.watchtower.runtime.JobFailures.unchecked(e); // Jobs counts the failure; the schedule keeps running
+                        }
+                    });
+        } catch (RuntimeException refused) {
+            // Jobs stopped (the server is going down): no watchdog for this start.
+            STARTED.set(false);
+            ModRuntime.logger().debug("Soft-hang watchdog not started: {}", refused.toString());
+        }
     }
 
     public static void stop() {
         STARTED.set(false);
-        if (exec != null) {
-            exec.shutdownNow();
-            exec = null;
+        JobHandle running = poll;
+        poll = null;
+        if (running != null) {
+            running.cancel();
         }
         pollState = new SoftHangDetector.PollState(Long.MIN_VALUE, false, 0L);
         dumpWrittenThisHang = false;
@@ -97,7 +96,8 @@ public final class HangWatchdog {
             return;
         }
         long maxTickMs = readMaxTickTimeMs(server.serverDirectory());
-        int effective = SoftHangThreshold.effectiveSeconds(maxTickMs, config.softHangSeconds());
+        int effective = SoftHangThreshold.effectiveSeconds(maxTickMs, config.softHangSeconds(),
+                RulebookRuntime.limits());
         SoftHangDetector.TickStamp stamp = TickMetrics.stamp();
         SoftHangDetector.PollState prev = pollState;
         long nowMs = System.currentTimeMillis();
@@ -135,21 +135,22 @@ public final class HangWatchdog {
             if (dumpRel != null) {
                 try {
                     dumpText = Files.readString(server.serverDirectory().resolve(dumpRel), StandardCharsets.UTF_8);
-                } catch (Exception ignored) {
+                } catch (Exception e) {
+                    ModRuntime.logger().debug("[{}] Hang dump unreadable: {}", JOB, e.toString());
                     dumpText = null;
                 }
             }
             lastAnalysis = HangDumpAnalyzer.analyze(dumpText, d.phase());
             JsonObject peek = buildPeek(true, d, effective, maxTickMs, dumpRel, null);
             putAnalysis(peek, lastAnalysis);
-            OpsCacheWriter.applySoftHang(WatchtowerStores.ops(server), peek);
+            OpsCacheWriter.applySoftHang(StorageHandles.opsStoreForServer(server.serverDirectory()), peek);
             OpsScanService.refreshIssuesLive(server);
         } else if (d.newlyRecovered()) {
             lastRecoveredAtMs = nowMs;
             String dumpRel = dumpWrittenThisHang ? existingDumpHint(server) : null;
             JsonObject peek = buildPeek(false, d, effective, maxTickMs, dumpRel, Instant.ofEpochMilli(nowMs).toString());
             putAnalysis(peek, lastAnalysis);
-            OpsCacheWriter.applySoftHang(WatchtowerStores.ops(server), peek);
+            OpsCacheWriter.applySoftHang(StorageHandles.opsStoreForServer(server.serverDirectory()), peek);
             OpsScanService.refreshIssuesLive(server);
             dumpWrittenThisHang = false;
         } else if (d.active()) {
@@ -157,7 +158,7 @@ public final class HangWatchdog {
             JsonObject peek = buildPeek(true, d, effective, maxTickMs,
                     dumpWrittenThisHang ? existingDumpHint(server) : null, null);
             putAnalysis(peek, lastAnalysis);
-            OpsCacheWriter.applySoftHang(WatchtowerStores.ops(server), peek);
+            OpsCacheWriter.applySoftHang(StorageHandles.opsStoreForServer(server.serverDirectory()), peek);
         }
     }
 
@@ -226,6 +227,7 @@ public final class HangWatchdog {
                             try {
                                 return Files.getLastModifiedTime(a).compareTo(Files.getLastModifiedTime(b));
                             } catch (Exception e) {
+                                ModRuntime.logger().debug("[{}] Hang dump time unreadable: {}", JOB, e.toString());
                                 return 0;
                             }
                         })
@@ -233,6 +235,7 @@ public final class HangWatchdog {
                         .orElse(null);
             }
         } catch (Exception e) {
+            ModRuntime.logger().debug("[{}] Hang dump folder unreadable: {}", JOB, e.toString());
             return null;
         }
     }
@@ -247,6 +250,7 @@ public final class HangWatchdog {
         try (InputStream in = Files.newInputStream(props)) {
             p.load(in);
         } catch (Exception e) {
+            ModRuntime.logger().debug("[{}] server.properties unreadable: {}", JOB, e.toString());
             return 60_000L;
         }
         String raw = p.getProperty("max-tick-time");
@@ -256,6 +260,7 @@ public final class HangWatchdog {
         try {
             return Long.parseLong(raw.trim());
         } catch (NumberFormatException e) {
+            ModRuntime.logger().debug("[{}] max-tick-time is not a number: {}", JOB, raw);
             return 60_000L;
         }
     }

@@ -1,0 +1,9 @@
+/* Loaded only when Settings > Appearance > Font is OpenDyslexic (see app/fontLoader.ts).
+   Regular only: the bold file is another 120 KB, so bold text is the browser's own synthetic bold. */
+@font-face {
+  font-family: 'OpenDyslexic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../../node_modules/@fontsource/opendyslexic/files/opendyslexic-latin-400-normal.woff2') format('woff2');
+}

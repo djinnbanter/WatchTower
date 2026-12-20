@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.report;
 
-import dev.mcstatus.watchtower.core.collect.CollectSupport;
-import dev.mcstatus.watchtower.core.collect.GzipLineReader;
+import dev.mcstatus.watchtower.core.collect.snapshot.CollectSupport;
+import dev.mcstatus.watchtower.core.collect.log.GzipLineReader;
 
 import java.io.IOException;
 import java.nio.file.Files;

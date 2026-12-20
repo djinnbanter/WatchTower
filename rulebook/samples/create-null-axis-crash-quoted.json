@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "create",
+      "flywheel"
+    ],
+    "crash.text.report": "java.lang.NullPointerException: Cannot read field \"x\" because \"mf.axis\" is null\n\tat ContinuousOBBCollider.collideMany(ContinuousOBBCollider.java)"
+  }
+}

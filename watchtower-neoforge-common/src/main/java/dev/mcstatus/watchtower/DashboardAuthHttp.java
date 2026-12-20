@@ -15,15 +15,20 @@ import dev.mcstatus.watchtower.core.auth.AccountRole;
 import dev.mcstatus.watchtower.core.auth.DashboardAuthRecord;
 import dev.mcstatus.watchtower.core.auth.DashboardAuthStore;
 import dev.mcstatus.watchtower.core.auth.GeneratedCredentials;
+import dev.mcstatus.watchtower.core.auth.LoginRateLimiter;
+import dev.mcstatus.watchtower.core.auth.PasswordHasher;
 import dev.mcstatus.watchtower.core.auth.RecoveryCodeService;
 import dev.mcstatus.watchtower.core.auth.SessionManager;
 import dev.mcstatus.watchtower.core.auth.TotpService;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.http.Request;
 import dev.samstevens.totp.qr.QrData;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -35,12 +40,125 @@ public final class DashboardAuthHttp {
     private DashboardAuthHttp() {
     }
 
+    /** Checked against when the name is unknown. Built once, so every unknown name pays for one hash. */
+    private static final PasswordHasher.HashRecord DUMMY_HASH =
+            PasswordHasher.hashPassword("watchtower-dummy-password".toCharArray());
+    private static final java.util.concurrent.atomic.AtomicLong DUMMY_HASH_RUNS =
+            new java.util.concurrent.atomic.AtomicLong();
+
+    static long dummyHashRunsForTest() {
+        return DUMMY_HASH_RUNS.get();
+    }
+
+    /** The one upload route; it takes raw bytes, so it may carry {@code application/octet-stream}. */
+    static final String UPLOAD_PATH = "/api/spark/upload";
+
+    /**
+     * A browser form on another site cannot set a JSON content type without a preflight, and sends
+     * {@code Sec-Fetch-Site} or {@code Origin}. Refuse anything that is not JSON from this same site.
+     */
+    public static boolean isSameSiteJson(HttpExchange ex) {
+        String type = ex.getRequestHeaders().getFirst("Content-Type");
+        if (type == null || !type.toLowerCase(java.util.Locale.ROOT).startsWith("application/json")) {
+            return false;
+        }
+        return fromSameSite(ex);
+    }
+
+    /** Same-site check for the Spark upload: raw bytes, content type {@code application/octet-stream}. */
+    public static boolean isSameSiteUpload(HttpExchange ex) {
+        String type = ex.getRequestHeaders().getFirst("Content-Type");
+        if (type == null || !type.toLowerCase(java.util.Locale.ROOT).startsWith("application/octet-stream")) {
+            return false;
+        }
+        return fromSameSite(ex);
+    }
+
+    /**
+     * The gate for every state-changing request. A body must be JSON (or, on the upload route, octet-stream); a
+     * request with no body needs no content type, because the Desk sends bodyless POSTs without one. In every case
+     * {@code Sec-Fetch-Site} and {@code Origin} must say this site.
+     */
+    public static boolean isSameSiteWrite(HttpExchange ex) {
+        if (!hasBody(ex)) {
+            return fromSameSite(ex);
+        }
+        if (UPLOAD_PATH.equals(ex.getRequestURI().getPath())) {
+            return isSameSiteUpload(ex);
+        }
+        return isSameSiteJson(ex);
+    }
+
+    /**
+     * The same gate for a route that takes raw bytes: a body must be {@code application/octet-stream}; a request with
+     * no body needs no content type. {@code Sec-Fetch-Site} and {@code Origin} must say this site either way.
+     */
+    public static boolean isSameSiteBinaryWrite(HttpExchange ex) {
+        return hasBody(ex) ? isSameSiteUpload(ex) : fromSameSite(ex);
+    }
+
+    /** Answers 403 {@code cross_site} and returns true when the request is not from this site. */
+    static boolean rejectCrossSite(HttpExchange ex) throws IOException {
+        if (isSameSiteWrite(ex)) {
+            return false;
+        }
+        sendJson(ex, 403, errorJson("cross_site", RulebookText.say("text.common.refusal_cross_site", RulebookText.values())));
+        return true;
+    }
+
+    /** Support bundle and raw logs: admin or owner. Answers 403 {@code forbidden} for a viewer. */
+    public static boolean requireAdminOrOwner(HttpExchange ex, SessionManager.SessionState session) throws IOException {
+        if (session != null && session.role().canWrite()) {
+            return true;
+        }
+        DashboardAudit.recordDenied(session, requestTarget(ex), clientIp(ex));
+        sendJson(ex, 403, errorJson("forbidden", RulebookText.say("text.common.refusal_forbidden", RulebookText.values())));
+        return false;
+    }
+
+    private static boolean hasBody(HttpExchange ex) {
+        return hasBody(ex.getRequestHeaders());
+    }
+
+    static boolean hasBody(com.sun.net.httpserver.Headers headers) {
+        if (headers.getFirst("Transfer-Encoding") != null) {
+            return true;
+        }
+        String length = headers.getFirst("Content-Length");
+        if (length == null) {
+            return false;
+        }
+        try {
+            return Long.parseLong(length.trim()) != 0;
+        } catch (NumberFormatException e) {
+            return true;
+        }
+    }
+
+    public static boolean fromSameSite(HttpExchange ex) {
+        String fetchSite = ex.getRequestHeaders().getFirst("Sec-Fetch-Site");
+        if (fetchSite != null) {
+            return "same-origin".equals(fetchSite) || "none".equals(fetchSite);
+        }
+        String origin = ex.getRequestHeaders().getFirst("Origin");
+        if (origin == null) {
+            return true;
+        }
+        String host = ex.getRequestHeaders().getFirst("Host");
+        return host != null && origin.replaceFirst("^[a-zA-Z][a-zA-Z0-9+.-]*://", "").equalsIgnoreCase(host);
+    }
+
+    /**
+     * Pictures may come from any https address (beta.6): Modrinth mod pages pull images from imgur, GitHub and many
+     * other hosts. The Desk shows them only when Modrinth lookup is on. Scripts, frames and everything else stay on
+     * this server: no frame-src, so default-src 'self' blocks embedded players.
+     */
     public static void applySecurityHeaders(Headers headers) {
         headers.set("X-Frame-Options", "DENY");
         headers.set("X-Content-Type-Options", "nosniff");
         headers.set("Content-Security-Policy",
                 "default-src 'self'; script-src 'self'; "
-                        + "img-src 'self' data: https://crafthead.net https://cdn.modrinth.com; "
+                        + "img-src 'self' data: https:; "
                         + "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
                         + "font-src 'self' https://fonts.gstatic.com");
     }
@@ -62,28 +180,41 @@ public final class DashboardAuthHttp {
             sendText(ex, 405, "Method not allowed");
             return;
         }
+        if (rejectCrossSite(ex)) {
+            return;
+        }
         if (rejectWhenAuthUnavailable(ex)) {
             return;
         }
         String ip = clientIp(ex);
-        if (DashboardAuthServices.rateLimiter().isBlocked(ip)) {
-            sendJson(ex, 429, errorJson("too_many_attempts", "Too many login attempts. Try again later."));
-            return;
-        }
         JsonObject body = parseBody(ex);
         String username = text(body, "username");
         String password = text(body, "password");
         boolean remember = body.has("remember") && body.get("remember").getAsBoolean();
 
+        LoginRateLimiter limiter = DashboardAuthServices.rateLimiter();
+        FailedLoginAudit failedAudit = DashboardAuthServices.failedLoginAudit();
+        if (limiter.isBlocked(ip, username)) {
+            // A refused try is still a failed sign-in for the audit count.
+            failedAudit.record(ip, username, Instant.now().getEpochSecond());
+            sendJson(ex, 429, errorJson("too_many_attempts", "Too many login attempts. Try again later."));
+            return;
+        }
+
         DashboardAuthStore store = DashboardAuthServices.store();
         DashboardAuthRecord account = store != null ? store.findByUsername(username) : null;
+        if (account == null) {
+            // Same work as a real check, so an unknown name answers in the same time as a known one.
+            DUMMY_HASH_RUNS.incrementAndGet();
+            PasswordHasher.verify(password.toCharArray(), DUMMY_HASH);
+        }
         if (account == null || !store.verifyPassword(account.id, password.toCharArray())) {
-            DashboardAuthServices.rateLimiter().recordFailure(ip);
-            DashboardAudit.recordAnonymous("login_failed", username, null, ip, AuditEvent.FAILED);
+            limiter.recordFailure(ip, username);
+            failedAudit.record(ip, username, Instant.now().getEpochSecond());
             sendJson(ex, 401, errorJson("invalid_credentials", "Invalid username or password"));
             return;
         }
-        DashboardAuthServices.rateLimiter().recordSuccess(ip);
+        limiter.recordSuccess(ip, username);
 
         boolean totpEnabled = store.totpEnabled(account.id);
         boolean mustChange = store.mustChangePassword(account.id);
@@ -94,19 +225,25 @@ public final class DashboardAuthHttp {
         store.recordLogin(account.id);
         DashboardAudit.record("login_ok", session, null, remember ? "remember=true" : null, ip);
         setSessionCookie(ex, session, remember, secureCookie(ex));
+        if (session.isFullyAuthenticated()) {
+            OpsPollScheduler.get().refreshSchedule();
+        }
 
         JsonObject out = new JsonObject();
         out.addProperty("ok", true);
         out.addProperty("username", account.username);
         out.addProperty("role", role.wire());
         out.addProperty("must_change_password", mustChange);
-        out.addProperty("totp_required", totpEnabled && !mustChange);
+        out.addProperty("totp_required", totpEnabled);
         sendJson(ex, 200, out);
     }
 
     public static void handleTotp(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
             sendText(ex, 405, "Method not allowed");
+            return;
+        }
+        if (rejectCrossSite(ex)) {
             return;
         }
         SessionManager.SessionState session = requireSession(ex, true, true);
@@ -122,17 +259,22 @@ public final class DashboardAuthHttp {
         String code = text(body, "code");
         boolean recovery = body.has("recovery") && body.get("recovery").getAsBoolean();
 
-        boolean ok = recovery
-                ? store.verifyTotpOrRecovery(session.accountId(), code)
-                : store.verifyTotpCode(session.accountId(), code);
-        if (!ok) {
+        DashboardAuthStore.TotpSignIn outcome =
+                store.checkCode(session.sessionId(), session.accountId(), null, code, recovery);
+        if (outcome != DashboardAuthStore.TotpSignIn.OK) {
+            if (sendCodeRefusal(ex, session, store, outcome)) {
+                return;
+            }
             sendJson(ex, 401, errorJson("invalid_code", "Invalid authenticator or recovery code"));
             return;
         }
         SessionManager.SessionState updated = DashboardAuthServices.sessions().markTotpVerified(session.sessionId());
         if (updated == null) {
-            sendJson(ex, 401, errorJson("session_expired", "Session expired — sign in again"));
+            sendJson(ex, 401, errorJson("session_expired", "Session expired. Sign in again."));
             return;
+        }
+        if (updated.isFullyAuthenticated()) {
+            OpsPollScheduler.get().refreshSchedule();
         }
         JsonObject out = new JsonObject();
         out.addProperty("ok", true);
@@ -141,9 +283,34 @@ public final class DashboardAuthHttp {
         sendJson(ex, 200, out);
     }
 
+    /**
+     * Audits a refused code check and answers the cases that are the same on every route: a locked account (429)
+     * and a revoked session (401). Returns false when the caller still has to answer (wrong code or password).
+     */
+    private static boolean sendCodeRefusal(HttpExchange ex, SessionManager.SessionState session,
+            DashboardAuthStore store, DashboardAuthStore.TotpSignIn outcome) throws IOException {
+        boolean locked = outcome == DashboardAuthStore.TotpSignIn.ACCOUNT_LOCKED
+                || store.totpLocked(session.accountId());
+        DashboardAudit.recordFailed(session, locked ? "2fa_locked" : "2fa_code", clientIp(ex));
+        if (outcome == DashboardAuthStore.TotpSignIn.ACCOUNT_LOCKED) {
+            sendJson(ex, 429, errorJson("too_many_codes",
+                    "Too many codes tried. Wait 15 minutes, then sign in again."));
+            return true;
+        }
+        if (outcome == DashboardAuthStore.TotpSignIn.SESSION_REVOKED) {
+            DashboardAuthServices.sessions().revoke(session.sessionId());
+            sendJson(ex, 401, errorJson("session_expired", "Session expired. Sign in again."));
+            return true;
+        }
+        return false;
+    }
+
     public static void handleLogout(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
             sendText(ex, 405, "Method not allowed");
+            return;
+        }
+        if (rejectCrossSite(ex)) {
             return;
         }
         SessionManager.SessionState session = resolveSession(ex);
@@ -162,7 +329,10 @@ public final class DashboardAuthHttp {
             sendText(ex, 405, "Method not allowed");
             return;
         }
-        SessionManager.SessionState session = requireSession(ex, true, true);
+        if (rejectCrossSite(ex)) {
+            return;
+        }
+        SessionManager.SessionState session = requireSession(ex, true, false);
         if (session == null) {
             return;
         }
@@ -175,10 +345,22 @@ public final class DashboardAuthHttp {
             return;
         }
         DashboardAuthStore store = DashboardAuthServices.store();
+        // A stolen full session must not get endless guesses at the current password: same cap as sign-in.
+        LoginRateLimiter limiter = DashboardAuthServices.rateLimiter();
+        FailedLoginAudit failedAudit = DashboardAuthServices.failedLoginAudit();
+        String ip = clientIp(ex);
+        if (limiter.isBlocked(ip, session.username())) {
+            failedAudit.record(ip, session.username(), Instant.now().getEpochSecond());
+            sendJson(ex, 429, errorJson("too_many_attempts", "Too many login attempts. Try again later."));
+            return;
+        }
         if (store == null || !store.verifyPassword(session.accountId(), current.toCharArray())) {
+            limiter.recordFailure(ip, session.username());
+            failedAudit.record(ip, session.username(), Instant.now().getEpochSecond());
             sendJson(ex, 401, errorJson("invalid_password", "Current password is incorrect"));
             return;
         }
+        limiter.recordSuccess(ip, session.username());
 
         boolean mustChange = session.mustChangePassword();
         String resolvedUsername = null;
@@ -216,6 +398,10 @@ public final class DashboardAuthHttp {
         DashboardAuthServices.sessions().revokeOtherSessions(session.accountId(), session.sessionId());
         SessionManager.SessionState updated = DashboardAuthServices.sessions()
                 .markAccountSetup(session.sessionId(), resolvedUsername);
+        if (updated != null && updated.isFullyAuthenticated()) {
+            // Login could not start the poll: this session was still on the first-password step.
+            OpsPollScheduler.get().refreshSchedule();
+        }
         JsonObject out = new JsonObject();
         out.addProperty("ok", true);
         if (updated != null) {
@@ -229,6 +415,9 @@ public final class DashboardAuthHttp {
     public static void handleChangeUsername(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
             sendText(ex, 405, "Method not allowed");
+            return;
+        }
+        if (rejectCrossSite(ex)) {
             return;
         }
         SessionManager.SessionState session = requireFullSession(ex);
@@ -254,11 +443,48 @@ public final class DashboardAuthHttp {
             sendText(ex, 405, "Method not allowed");
             return;
         }
+        if (rejectCrossSite(ex)) {
+            return;
+        }
         SessionManager.SessionState session = requireFullSession(ex);
         if (session == null) {
             return;
         }
         DashboardAuthStore store = DashboardAuthServices.store();
+        if (store == null) {
+            sendJson(ex, 503, errorJson("auth_unavailable", "Sign-in is not available right now"));
+            return;
+        }
+        JsonObject body = parseBody(ex);
+        String currentPassword = text(body, "current_password");
+        String code = text(body, "code");
+        boolean twoFaOn = store.totpEnabled(session.accountId());
+        // Blank fields are a form mistake, not a guess: they are not counted.
+        if (currentPassword.isEmpty()) {
+            sendJson(ex, 403, errorJson("password_required", "Enter your current password."));
+            return;
+        }
+        if (twoFaOn && code.isBlank()) {
+            sendJson(ex, 403, errorJson("code_required", "Enter a code from your authenticator app."));
+            return;
+        }
+        // Setting up again must not let a stolen session swap the authenticator: it needs a current code too.
+        DashboardAuthStore.TotpSignIn outcome = store.checkCode(
+                session.sessionId(), session.accountId(), currentPassword.toCharArray(), code, false);
+        if (outcome != DashboardAuthStore.TotpSignIn.OK) {
+            if (sendCodeRefusal(ex, session, store, outcome)) {
+                return;
+            }
+            if (outcome == DashboardAuthStore.TotpSignIn.BAD_PASSWORD) {
+                sendJson(ex, 403, errorJson("password_required", "Enter your current password."));
+            } else if (outcome == DashboardAuthStore.TotpSignIn.CODE_REUSED) {
+                sendJson(ex, 403, errorJson("code_reused",
+                        "That code was just used. Wait for the next one, then try again."));
+            } else {
+                sendJson(ex, 403, errorJson("code_required", "Enter a code from your authenticator app."));
+            }
+            return;
+        }
         String secret = store.beginTotpSetup(session.accountId());
         TotpService totp = store.totpService();
         QrData qrData = totp.buildQrData(issuer, session.username(), secret);
@@ -277,6 +503,9 @@ public final class DashboardAuthHttp {
     public static void handleTotpConfirm(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
             sendText(ex, 405, "Method not allowed");
+            return;
+        }
+        if (rejectCrossSite(ex)) {
             return;
         }
         SessionManager.SessionState session = requireFullSession(ex);
@@ -310,6 +539,9 @@ public final class DashboardAuthHttp {
             sendText(ex, 405, "Method not allowed");
             return;
         }
+        if (rejectCrossSite(ex)) {
+            return;
+        }
         SessionManager.SessionState session = requireFullSession(ex);
         if (session == null) {
             return;
@@ -317,6 +549,7 @@ public final class DashboardAuthHttp {
         JsonObject body = parseBody(ex);
         try {
             DashboardAuthServices.store().disableTotp(
+                    session.sessionId(),
                     session.accountId(),
                     text(body, "password").toCharArray(),
                     text(body, "code")
@@ -325,6 +558,10 @@ public final class DashboardAuthHttp {
             JsonObject out = new JsonObject();
             out.addProperty("ok", true);
             sendJson(ex, 200, out);
+        } catch (DashboardAuthStore.CodeRefused e) {
+            if (!sendCodeRefusal(ex, session, DashboardAuthServices.store(), e.outcome())) {
+                sendJson(ex, 400, errorJson("disable_failed", e.getMessage()));
+            }
         } catch (IllegalArgumentException e) {
             sendJson(ex, 400, errorJson("disable_failed", e.getMessage()));
         }
@@ -335,6 +572,9 @@ public final class DashboardAuthHttp {
             sendText(ex, 405, "Method not allowed");
             return;
         }
+        if (rejectCrossSite(ex)) {
+            return;
+        }
         SessionManager.SessionState session = requireFullSession(ex);
         if (session == null) {
             return;
@@ -343,6 +583,7 @@ public final class DashboardAuthHttp {
         try {
             RecoveryCodeService.GeneratedCodes codes =
                     DashboardAuthServices.store().regenerateRecoveryCodes(
+                            session.sessionId(),
                             session.accountId(),
                             text(body, "password").toCharArray(),
                             text(body, "code")
@@ -356,6 +597,10 @@ public final class DashboardAuthHttp {
             }
             out.add("recovery_codes", plain);
             sendJson(ex, 200, out);
+        } catch (DashboardAuthStore.CodeRefused e) {
+            if (!sendCodeRefusal(ex, session, DashboardAuthServices.store(), e.outcome())) {
+                sendJson(ex, 400, errorJson("regenerate_failed", e.getMessage()));
+            }
         } catch (Exception e) {
             sendJson(ex, 400, errorJson("regenerate_failed", e.getMessage()));
         }
@@ -408,7 +653,7 @@ public final class DashboardAuthHttp {
         if (!requireOwner(ex, session)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(ex, RequestBodies.JSON);
         String username = text(body, "username");
         String roleRaw = text(body, "role");
         AccountRole role = AccountRole.fromWire(roleRaw);
@@ -441,7 +686,7 @@ public final class DashboardAuthHttp {
         if (!requireOwner(ex, session)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(ex, RequestBodies.JSON);
         String id = text(body, "id");
         if (id.isBlank()) {
             sendJson(ex, 400, errorJson("invalid_account", "Missing id"));
@@ -523,7 +768,8 @@ public final class DashboardAuthHttp {
         } catch (IllegalArgumentException e) {
             sendJson(ex, 400, errorJson("invalid_account", e.getMessage()));
         } catch (IOException e) {
-            sendJson(ex, 500, errorJson("save_failed", e.getMessage() != null ? e.getMessage() : "save failed"));
+            ModRuntime.logger().warn("Account save failed: {}", e.toString());
+            sendJson(ex, 500, errorJson("save_failed", RulebookText.say("text.common.account_save_failed", RulebookText.values())));
         }
     }
 
@@ -533,11 +779,14 @@ public final class DashboardAuthHttp {
             sendText(ex, 405, "Method not allowed");
             return;
         }
+        if (rejectCrossSite(ex)) {
+            return;
+        }
         SessionManager.SessionState session = requireSession(ex, false, false);
         if (session == null) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(ex, RequestBodies.JSON);
         String ip = clientIp(ex);
         DashboardAuthStore store = DashboardAuthServices.store();
         if (store == null) {
@@ -572,11 +821,14 @@ public final class DashboardAuthHttp {
             sendText(ex, 405, "Method not allowed");
             return;
         }
+        if (rejectCrossSite(ex)) {
+            return;
+        }
         SessionManager.SessionState session = requireSession(ex, false, false);
         if (session == null) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(ex, RequestBodies.JSON);
         String ip = clientIp(ex);
         DashboardAuthStore store = DashboardAuthServices.store();
         if (store == null) {
@@ -584,22 +836,99 @@ public final class DashboardAuthHttp {
             return;
         }
         try {
-            String theme = text(body, "theme");
-            String accent = text(body, "accent");
-            store.updateAppearance(session.accountId(), theme, accent);
+            String theme = appearanceText(body, "theme");
+            String accent = appearanceText(body, "accent");
+            String timezone = appearanceText(body, "timezone");
+            // Key absent or blank: leave the zone. Key present as JSON null: clear it (browser default).
+            boolean clearZone = body != null && body.has("timezone") && body.get("timezone").isJsonNull();
+            String density = appearanceText(body, "density");
+            String clock = appearanceText(body, "clock");
+            Boolean scanlines = appearanceFlag(body, "scanlines");
+            String font = appearanceText(body, "font");
+            String spacing = appearanceText(body, "spacing");
+            String motion = appearanceText(body, "motion");
+            store.updateAppearance(session.accountId(), theme, accent, timezone, clearZone, density, scanlines, clock,
+                    font, spacing, motion);
             DashboardAuthRecord account = store.findById(session.accountId());
             DashboardAudit.record("appearance_saved", session, session.username(),
-                    theme + "/" + accent, ip);
+                    appearanceDetail(theme, accent, clearZone ? "timezone cleared" : timezone, density, clock,
+                            scanlines == null ? null : (scanlines ? "scanlines on" : "scanlines off"), font, spacing, motion), ip);
             JsonObject out = new JsonObject();
             out.addProperty("ok", true);
             if (account != null) {
-                out.addProperty("ui_theme", account.ui_theme);
-                out.addProperty("ui_accent", account.ui_accent);
+                if (account.ui_theme != null) {
+                    out.addProperty("ui_theme", account.ui_theme);
+                }
+                if (account.ui_accent != null) {
+                    out.addProperty("ui_accent", account.ui_accent);
+                }
+                if (account.ui_timezone != null) {
+                    out.addProperty("ui_timezone", account.ui_timezone);
+                }
+                putDisplayPrefs(out, account);
             }
             sendJson(ex, 200, out);
         } catch (IllegalArgumentException e) {
             sendJson(ex, 400, errorJson("invalid_appearance", e.getMessage()));
         }
+    }
+
+    /** A theme, accent or zone must be text. An object or array is a bad value (400), not a crash. */
+    private static String appearanceText(JsonObject body, String key) {
+        if (body != null && body.has(key) && !body.get(key).isJsonNull() && !body.get(key).isJsonPrimitive()) {
+            throw new IllegalArgumentException(RulebookText.say("text.common.appearance_bad_value", java.util.Map.of()));
+        }
+        return text(body, key);
+    }
+
+    /** Scanlines must be a JSON true or false. Absent or null leaves the saved value. Anything else is a 400. */
+    private static Boolean appearanceFlag(JsonObject body, String key) {
+        if (body == null || !body.has(key) || body.get(key).isJsonNull()) {
+            return null;
+        }
+        if (!body.get(key).isJsonPrimitive() || !body.get(key).getAsJsonPrimitive().isBoolean()) {
+            throw new IllegalArgumentException(RulebookText.say("text.common.appearance_bad_flag", java.util.Map.of()));
+        }
+        return body.get(key).getAsBoolean();
+    }
+
+    /**
+     * Density, scanlines and clock, like theme and accent: sent only once the account saved them. A client reads a
+     * missing key as comfortable, off and 24h.
+     */
+    private static void putDisplayPrefs(JsonObject out, DashboardAuthRecord account) {
+        if (account.ui_density != null && !account.ui_density.isBlank()) {
+            out.addProperty("ui_density", account.ui_density);
+        }
+        if (account.ui_scanlines != null) {
+            out.addProperty("ui_scanlines", account.ui_scanlines);
+        }
+        if (account.ui_clock != null && !account.ui_clock.isBlank()) {
+            out.addProperty("ui_clock", account.ui_clock);
+        }
+        if ("roomy".equals(account.ui_spacing) || "normal".equals(account.ui_spacing)) {
+            out.addProperty("ui_spacing", account.ui_spacing);
+        }
+        if ("reduce".equals(account.ui_motion) || "system".equals(account.ui_motion)) {
+            out.addProperty("ui_motion", account.ui_motion);
+        }
+        // A hand-edited value that is not a known font is left out, so the Desk keeps its default.
+        String font = dev.mcstatus.watchtower.core.auth.DashboardAuthStore.knownUiFont(account.ui_font);
+        if (font != null) {
+            out.addProperty("ui_font", font);
+        }
+    }
+
+    /** What the audit row shows: only the fields this save sent, as they were sent. */
+    private static String appearanceDetail(String theme, String accent, String timezone, String density,
+            String clock, String scanlines, String font, String spacing, String motion) {
+        java.util.StringJoiner detail = new java.util.StringJoiner("/");
+        for (String part : new String[] {theme, accent, timezone, density, clock, scanlines, font, spacing, motion}) {
+            if (part != null && !part.isBlank()) {
+                detail.add(part.trim());
+            }
+        }
+        return detail.toString();
     }
 
     private static void putMinecraftLink(JsonObject out, DashboardAuthRecord account) {
@@ -692,7 +1021,7 @@ public final class DashboardAuthHttp {
         if (!requireOwner(ex, session)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(ex, RequestBodies.JSON);
         String id = text(body, "id");
         if (id.isBlank()) {
             sendJson(ex, 400, errorJson("invalid_account", "Missing id"));
@@ -725,7 +1054,7 @@ public final class DashboardAuthHttp {
         if (!requireOwner(ex, session)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(ex, RequestBodies.JSON);
         String id = text(body, "id");
         if (id.isBlank()) {
             sendJson(ex, 400, errorJson("invalid_account", "Missing id"));
@@ -762,8 +1091,7 @@ public final class DashboardAuthHttp {
             return;
         }
         int limit = clampInt(parseQueryLimit(ex), 200, 1, AuditLog.MAX_ENTRIES);
-        Path auditPath = DashboardAuthServices.auditPath();
-        List<AuditEvent> probe = AuditLog.read(auditPath, limit + 1);
+        List<AuditEvent> probe = DashboardAuthServices.auditStore().recent(limit + 1);
         boolean truncated = probe.size() > limit;
         List<AuditEvent> entries = truncated ? probe.subList(0, limit) : probe;
         JsonArray arr = new JsonArray();
@@ -779,20 +1107,7 @@ public final class DashboardAuthHttp {
     }
 
     private static int parseQueryLimit(HttpExchange ex) {
-        String query = ex.getRequestURI().getQuery();
-        if (query == null) {
-            return 200;
-        }
-        for (String part : query.split("&")) {
-            if (part.startsWith("limit=")) {
-                try {
-                    return Integer.parseInt(part.substring(6));
-                } catch (NumberFormatException ignored) {
-                    return 200;
-                }
-            }
-        }
-        return 200;
+        return QueryParams.intParam(QueryParams.parse(ex), "limit", 200);
     }
 
     private static int clampInt(int value, int fallback, int min, int max) {
@@ -828,11 +1143,19 @@ public final class DashboardAuthHttp {
             return null;
         }
         if (!allowTotpPending && session.totpRequired() && !session.totpVerified()) {
-            sendJson(ex, 403, errorJson("totp_required", "Authenticator code required"));
+            sendJson(ex, 403, errorJson("totp_required", RulebookText.say("text.common.refusal_totp_required", RulebookText.values())));
             return null;
         }
         ex.setAttribute("wt.session", session);
         return session;
+    }
+
+    /** True when the request carries a valid session that has finished sign-in (no password change or 2FA step pending). */
+    public static boolean hasFullSession(HttpExchange ex) {
+        SessionManager.SessionState session = resolveSession(ex);
+        return session != null
+                && !session.mustChangePassword()
+                && !(session.totpRequired() && !session.totpVerified());
     }
 
     public static SessionManager.SessionState sessionOf(HttpExchange ex) {
@@ -848,7 +1171,7 @@ public final class DashboardAuthHttp {
 
     public static void sendReadOnly(HttpExchange ex) throws IOException {
         sendJson(ex, 403, errorJson("read_only_account",
-                "Your account can view Watchtower but not change it"));
+                RulebookText.say("text.common.refusal_read_only", RulebookText.values())));
     }
 
     public static boolean requireOwner(HttpExchange ex, SessionManager.SessionState session) throws IOException {
@@ -893,7 +1216,7 @@ public final class DashboardAuthHttp {
         out.addProperty("must_change_password", session.mustChangePassword());
         out.addProperty("totp_enabled", account != null && account.totp_enabled);
         out.addProperty("totp_required",
-                session.totpRequired() && !session.totpVerified() && !session.mustChangePassword());
+                session.totpRequired() && !session.totpVerified());
         out.addProperty("role", session.role().wire());
         out.addProperty("can_write", session.role().canWrite());
         out.addProperty("can_manage_accounts", session.role().canManageAccounts());
@@ -907,6 +1230,10 @@ public final class DashboardAuthHttp {
             if (account.ui_accent != null && !account.ui_accent.isBlank()) {
                 out.addProperty("ui_accent", account.ui_accent);
             }
+            if (account.ui_timezone != null && !account.ui_timezone.isBlank()) {
+                out.addProperty("ui_timezone", account.ui_timezone);
+            }
+            putDisplayPrefs(out, account);
         }
         if (hostname != null) {
             out.addProperty("hostname", hostname);
@@ -918,9 +1245,7 @@ public final class DashboardAuthHttp {
         if (!DashboardAuthServices.isUnavailable()) {
             return false;
         }
-        sendJson(ex, 503, errorJson("auth_unavailable",
-                "Dashboard accounts could not be loaded. Check the server log, then run "
-                        + "/watchtower dashboard reset-password to rebuild the owner account."));
+        sendJson(ex, 503, errorJson("auth_unavailable", DashboardAuthServices.authUnavailableMessage()));
         return true;
     }
 
@@ -985,8 +1310,19 @@ public final class DashboardAuthHttp {
     }
 
     private static JsonObject parseBody(HttpExchange ex) throws IOException {
-        String raw = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-        if (raw.isBlank()) {
+        return parseBody(ex, RequestBodies.AUTH);
+    }
+
+    private static JsonObject parseBody(HttpExchange ex, int maxBytes) throws IOException {
+        Object held = ex.getAttribute(Request.class.getName());
+        if (held instanceof Request req) {
+            return jsonBody(new String(req.body(), StandardCharsets.UTF_8));
+        }
+        return jsonBody(RequestBodies.readString(ex, maxBytes));
+    }
+
+    private static JsonObject jsonBody(String raw) {
+        if (raw == null || raw.isBlank()) {
             return new JsonObject();
         }
         return GSON.fromJson(raw, JsonObject.class);

@@ -4,7 +4,10 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.analyze.FactsBuilder;
+import dev.mcstatus.watchtower.core.ops.issues.IssueIdMoves;
 import dev.mcstatus.watchtower.core.panel.PanelLabels;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.util.Json;
 import dev.mcstatus.watchtower.core.util.TimeParse;
 
 import java.util.ArrayList;
@@ -21,6 +24,17 @@ public final class BriefWriter {
     private BriefWriter() {
     }
 
+    private static String statusUnknown() {
+        return RulebookText.say("text.brief.status_unknown", RulebookText.values());
+    }
+
+    private static boolean isHeartbeatMessage(String message) {
+        if (message == null) {
+            return false;
+        }
+        return message.equals(RulebookText.say("text.brief.facts.issue_backup_ext_missing", RulebookText.values()));
+    }
+
     public static String writeBrief(JsonObject facts) {
         JsonObject meta = obj(facts, "meta");
         JsonObject health = obj(facts, "health");
@@ -34,20 +48,21 @@ public final class BriefWriter {
         String current = strOr(health, "current_status", strOr(health, "status", "unknown"))
                 .toUpperCase(Locale.ROOT);
         String hostname = strOr(meta, "hostname", "unknown");
-        String serverDir = str(meta, "server_dir");
+        String serverDir = Json.str(meta, "server_dir", null);
         if (serverDir == null) {
             serverDir = "[not detected]";
         }
         String panel = strOr(meta, "panel", "unknown");
         String loader = strOr(meta, "loader", "unknown");
-        boolean javaUp = bool(health, "java_running", false);
+        boolean javaUp = Json.bool(health, "java_running", false);
+        boolean javaUnknown = !javaUp && Json.bool(health, "java_running_unknown", false);
 
         List<JsonObject> activeIssues = new ArrayList<>();
         List<JsonObject> histIssues = new ArrayList<>();
         if (issues != null) {
             for (JsonElement el : issues) {
                 JsonObject i = el.getAsJsonObject();
-                if (bool(i, "historical", false)) {
+                if (Json.bool(i, "historical", false)) {
                     histIssues.add(i);
                 } else {
                     activeIssues.add(i);
@@ -58,12 +73,12 @@ public final class BriefWriter {
         List<String> lines = new ArrayList<>();
         lines.add("=".repeat(80));
         lines.add("MINECRAFT SERVER — HEALTH REPORT");
-        lines.add("Generated: " + TimeParse.fmtTime(str(meta, "generated"))
+        lines.add("Generated: " + TimeParse.fmtTime(Json.str(meta, "generated", null))
                 + "  |  Host: " + hostname);
         String statusLine = BriefFormatters.fmtWindowLine(meta != null ? meta : new JsonObject())
                 + "  |  Overall: " + overall + "  |  Now: " + current;
         lines.add(statusLine);
-        String statusNote = str(health, "status_note");
+        String statusNote = Json.str(health, "status_note", null);
         if (statusNote != null && !statusNote.isEmpty()) {
             lines.add(statusNote);
         }
@@ -84,10 +99,10 @@ public final class BriefWriter {
 
         lines.add("AT A GLANCE");
         lines.add("-".repeat(40));
-        Double javaUptime = dbl(system, "java_uptime_sec");
+        Double javaUptime = Json.numOrNull(system, "java_uptime_sec");
         String javaU = javaUptime != null
                 ? String.format(Locale.US, " (up %.1fh)", javaUptime / 3600.0) : "";
-        Double gap = dbl(health, "log_gap_minutes");
+        Double gap = Json.numOrNull(health, "log_gap_minutes");
         String logS;
         if (gap != null && gap <= 1) {
             logS = "fresh (just now)";
@@ -111,8 +126,8 @@ public final class BriefWriter {
         if (issueCounts == null) {
             // Fallback: open-only from activeIssues (pre-issue_counts facts)
             for (JsonObject i : activeIssues) {
-                if ("critical".equals(str(i, "severity"))) ac++;
-                if ("warning".equals(str(i, "severity"))) aw++;
+                if ("critical".equals(Json.str(i, "severity", null))) ac++;
+                if ("warning".equals(Json.str(i, "severity", null))) aw++;
             }
         }
         int hc = histIssues.size();
@@ -128,8 +143,13 @@ public final class BriefWriter {
                 : null;
         String panelStatus = PanelLabels.glanceStatusUnknownAware(panel, panelRunningFlag);
         lines.add(String.format("  Java: %s%s   Panel: %s   Logs: %s",
-                javaUp ? "RUNNING" : "DOWN", javaU, panelStatus, logS));
+                javaUp ? "RUNNING" : javaUnknown ? statusUnknown() : "DOWN", javaU, panelStatus, logS));
         lines.add("  Issues: " + issueS);
+        int waitingCrashes = TldrBuilder.unreviewedCrashReason(facts);
+        if (waitingCrashes > 0) {
+            lines.add("  " + RulebookText.say("text.brief.why_critical", RulebookText.values("reason",
+                    RulebookText.say("text.brief.crashes_waiting", RulebookText.values("count", waitingCrashes)))));
+        }
         lines.add("  Note: Overall/Issues open counts are continuous open issues only — not Overview scorecard grade.");
         lines.add("  " + BriefFormatters.fmtPlayersLine(mc != null ? mc : new JsonObject()));
 
@@ -141,9 +161,9 @@ public final class BriefWriter {
             String etaS = BriefFormatters.fmtDhEta(last, dh);
             String etaPart = etaS.isEmpty() ? "" : ", ETA: " + etaS;
             String state;
-            if (bool(dh, "pregen_paused", false)) {
+            if (Json.bool(dh, "pregen_paused", false)) {
                 state = "paused";
-            } else if (bool(dh, "pregen_active", false)) {
+            } else if (Json.bool(dh, "pregen_active", false)) {
                 state = "active";
             } else {
                 state = "idle";
@@ -167,15 +187,16 @@ public final class BriefWriter {
 
         lines.add("SUMMARY");
         lines.add("-".repeat(40));
-        lines.add("Java process: " + (javaUp ? "RUNNING" : "NOT RUNNING"));
+        lines.add("Java process: " + (javaUp ? "RUNNING" : javaUnknown ? statusUnknown() : "NOT RUNNING"));
         if (health != null && health.has("panel_running") && PanelLabels.hasDaemon(panel)) {
-            lines.add("Panel process: " + (bool(health, "panel_running", false) ? "RUNNING" : "NOT RUNNING"));
+            lines.add("Panel process: " + (health.get("panel_running").isJsonNull() ? statusUnknown()
+                    : Json.bool(health, "panel_running", false) ? "RUNNING" : "NOT RUNNING"));
         }
-        if (str(health, "last_log_time") != null) {
-            lines.add("Last log activity: " + TimeParse.fmtTime(str(health, "last_log_time"))
+        if (Json.str(health, "last_log_time", null) != null) {
+            lines.add("Last log activity: " + TimeParse.fmtTime(Json.str(health, "last_log_time", null))
                     + TimeParse.fmtGap(gap));
         }
-        Double uptimeSec = dbl(system, "uptime_seconds");
+        Double uptimeSec = Json.numOrNull(system, "uptime_seconds");
         lines.add(uptimeSec != null && uptimeSec > 0
                 ? String.format(Locale.US, "Machine uptime: %.1f hours", uptimeSec / 3600.0)
                 : "Machine uptime: ?");
@@ -194,17 +215,18 @@ public final class BriefWriter {
         if (caCrashLine != null) {
             lines.add(caCrashLine);
         }
-        boolean oomAny = bool(mc, "oom_in_logs", false) || hasIssueId(issues, "OOM")
-                || hasIssueId(issues, "OOM_HEAP") || hasIssueId(issues, "OOM_NATIVE");
-        int crashN = array(mc, "new_crash_reports") != null ? array(mc, "new_crash_reports").size() : 0;
-        lines.add(String.format("Lookback: %d crash report(s), %s, %d tick-lag warning(s)",
+        boolean oomAny = Json.bool(mc, "oom_in_logs", false) || hasIssueId(issues, "issue.memory.oom")
+                || hasIssueId(issues, "issue.memory.oom-heap") || hasIssueId(issues, "issue.memory.oom-native")
+                || hasIssueId(issues, "issue.memory.oom-metaspace");
+        int crashN = dev.mcstatus.watchtower.core.collect.CrashReportScanner.countForFacts(facts);
+        lines.add(String.format(Locale.ROOT, "Lookback: %d crash report(s), %s, %d tick-lag warning(s)",
                 crashN, oomAny ? "OOM seen" : "no OOM", integer(mc, "cant_keep_up_count", 0)));
         if (dh != null) {
             JsonObject first = obj(dh, "first");
             JsonObject last = obj(dh, "last");
             String pctPart = BriefFormatters.fmtDhProgressSuffix(last);
-            String cpsPart = dbl(dh, "cps_avg") != null
-                    ? String.format(Locale.US, " (~%.0f cps)", dbl(dh, "cps_avg")) : "";
+            String cpsPart = Json.numOrNull(dh, "cps_avg") != null
+                    ? String.format(Locale.US, " (~%.0f cps)", Json.numOrNull(dh, "cps_avg")) : "";
             lines.add("DH pregen: " + strOr(first, "chunks", "?") + " -> "
                     + strOr(last, "chunks", "?") + " / " + strOr(last, "total", "?")
                     + " chunks" + pctPart + cpsPart);
@@ -226,7 +248,7 @@ public final class BriefWriter {
         lines.add("-".repeat(40));
         lines.add("  " + BriefFormatters.fmtPlayersLine(mc != null ? mc : new JsonObject()));
         if (ps != null && (integer(ps, "unique_players", 0) > 0 || integer(ps, "peak_concurrent", 0) > 0)) {
-            lines.add(String.format("  Window: peak %d  |  unique %d  |  player hours %s",
+            lines.add(String.format(Locale.ROOT, "  Window: peak %d  |  unique %d  |  player hours %s",
                     integer(ps, "peak_concurrent", 0),
                     integer(ps, "unique_players", 0),
                     strOr(ps, "player_hours", "0")));
@@ -235,9 +257,9 @@ public final class BriefWriter {
                 int start = Math.max(0, sessions.size() - 5);
                 for (int i = start; i < sessions.size(); i++) {
                     JsonObject s = sessions.get(i).getAsJsonObject();
-                    String leave = str(s, "leave");
+                    String leave = Json.str(s, "leave", null);
                     lines.add("  " + strOr(s, "player", "?") + " joined "
-                            + TimeParse.fmtTime(str(s, "join"))
+                            + TimeParse.fmtTime(Json.str(s, "join", null))
                             + (leave != null ? " → left " + TimeParse.fmtTime(leave) : " (still online)"));
                 }
             }
@@ -248,15 +270,19 @@ public final class BriefWriter {
 
         lines.add("SERVER LIFECYCLE");
         lines.add("-".repeat(40));
-        if (mc != null && str(mc, "server_started") != null) {
-            lines.add("  Current session started: " + TimeParse.fmtTime(str(mc, "server_started")));
+        if (mc != null && Json.str(mc, "server_started", null) != null) {
+            lines.add("  Current session started: " + TimeParse.fmtTime(Json.str(mc, "server_started", null)));
         }
         int stops = countEventType(events, "clean_stop");
         int starts = countEventType(events, "server_start");
-        lines.add("  Start events in window: " + starts + "  |  Clean stops: " + stops);
+        int launches = mc != null ? integer(mc, "launch_count", 0) : 0;
+        String launchNote = launches > starts
+                ? RulebookText.say("text.brief.facts.launch_note", RulebookText.values("launches", launches)) : "";
+        lines.add("  " + RulebookText.say("text.brief.facts.start_events",
+                RulebookText.values("starts", starts, "note", launchNote, "stops", stops)));
         JsonObject counts = optional != null ? obj(optional, "panel_command_counts") : null;
         if (counts != null && !counts.entrySet().isEmpty()) {
-            lines.add(String.format("  Panel commands: %d start, %d stop, %d restart, %d kill",
+            lines.add(String.format(Locale.ROOT, "  Panel commands: %d start, %d stop, %d restart, %d kill",
                     integer(counts, "start", 0),
                     integer(counts, "stop", 0),
                     integer(counts, "restart", 0),
@@ -299,7 +325,7 @@ public final class BriefWriter {
                     modLine = "  Mods: " + modN + " jar(s)";
                     Integer delta = integer(mc, "mod_count_delta");
                     if (delta != null && delta != 0) {
-                        modLine += String.format(" (%s%d since last run)", delta > 0 ? "+" : "", delta);
+                        modLine += String.format(Locale.ROOT, " (%s%d since last run)", delta > 0 ? "+" : "", delta);
                     }
                 } else {
                     modLine = "  " + modLine;
@@ -315,8 +341,8 @@ public final class BriefWriter {
 
         lines.add("PERFORMANCE");
         lines.add("-".repeat(40));
-        if (mc != null && dbl(mc, "worst_tick_lag_ms") != null) {
-            lines.add("  Worst tick lag: " + String.format(Locale.US, "%.0f", dbl(mc, "worst_tick_lag_ms"))
+        if (mc != null && Json.numOrNull(mc, "worst_tick_lag_ms") != null) {
+            lines.add("  Worst tick lag: " + String.format(Locale.US, "%.0f", Json.numOrNull(mc, "worst_tick_lag_ms"))
                     + " ms behind");
         }
         int sessionLag = integer(mc, "cant_keep_up_session_count",
@@ -343,8 +369,8 @@ public final class BriefWriter {
         if (attrLine != null) {
             lines.add(attrLine);
         }
-        Double rss = dbl(system, "java_rss_gb");
-        Double xmx = dbl(system, "java_xmx_gb");
+        Double rss = Json.numOrNull(system, "java_rss_gb");
+        Double xmx = Json.numOrNull(system, "java_xmx_gb");
         if (rss != null) {
             if (xmx != null && xmx >= 1) {
                 lines.add(String.format(Locale.US,
@@ -377,9 +403,9 @@ public final class BriefWriter {
             lines.add("DISTANT HORIZONS");
             lines.add("-".repeat(40));
             String state;
-            if (bool(dh, "pregen_paused", false)) {
+            if (Json.bool(dh, "pregen_paused", false)) {
                 state = "paused since last restart";
-            } else if (bool(dh, "pregen_active", false)) {
+            } else if (Json.bool(dh, "pregen_active", false)) {
                 state = "active";
             } else {
                 state = "no recent progress";
@@ -388,7 +414,7 @@ public final class BriefWriter {
             JsonObject last = obj(dh, "last");
             String pctS = BriefFormatters.fmtDhPct(last);
             String etaS = BriefFormatters.fmtDhEta(last, dh);
-            Double cps = last != null ? dbl(last, "cps") : null;
+            Double cps = last != null ? Json.numOrNull(last, "cps") : null;
             List<String> parts = new ArrayList<>();
             if (!pctS.isEmpty()) {
                 parts.add("Completion: " + pctS);
@@ -402,10 +428,10 @@ public final class BriefWriter {
             if (!parts.isEmpty()) {
                 lines.add("  " + String.join(" | ", parts));
             }
-            if (last != null && str(last, "quote") != null) {
+            if (last != null && Json.str(last, "quote", null) != null) {
                 lines.add("  Last pregen line (" + strOr(last, "file", "?") + ":"
                         + strOr(last, "line", "?") + "):");
-                lines.add("    > " + str(last, "quote"));
+                lines.add("    > " + Json.str(last, "quote", null));
             }
             if (dh.has("hours_since_last") && !dh.get("hours_since_last").isJsonNull()) {
                 lines.add("  Hours since last pregen log: " + dh.get("hours_since_last").getAsString());
@@ -413,6 +439,7 @@ public final class BriefWriter {
             lines.add("");
         }
 
+        lines.addAll(BriefFormatters.fmtCrashSection(optional));
         lines.addAll(BriefFormatters.fmtModsSection(optional, integer(mc, "mod_count")));
         lines.addAll(BriefFormatters.fmtModLogHealthSection(optional));
         lines.addAll(BriefFormatters.fmtClientOnlyModsSection(optional));
@@ -425,15 +452,15 @@ public final class BriefWriter {
                 JsonObject inc = el.getAsJsonObject();
                 String src = strOr(inc, "source", "auto");
                 String trig = strOr(inc, "trigger", src);
-                String line = "  " + TimeParse.fmtTime(str(inc, "pinned_at"))
+                String line = "  " + TimeParse.fmtTime(Json.str(inc, "pinned_at", null))
                         + "  [" + src + "/" + trig + "]  "
                         + strOr(inc, "narrative", strOr(inc, "title", "Lag spike"));
                 if (inc.has("mspt") && inc.has("tps")) {
                     line += String.format(Locale.US, " (MSPT %.0f, TPS %.1f)",
                             inc.get("mspt").getAsDouble(), inc.get("tps").getAsDouble());
                 }
-                if (inc.has("note") && str(inc, "note") != null && !str(inc, "note").isBlank()) {
-                    line += " — note: " + str(inc, "note");
+                if (inc.has("note") && Json.str(inc, "note", null) != null && !Json.str(inc, "note", null).isBlank()) {
+                    line += " — note: " + Json.str(inc, "note", null);
                 }
                 lines.add(line);
             }
@@ -445,7 +472,7 @@ public final class BriefWriter {
         List<JsonObject> ranked = TimelineRanker.rankedTimeline(events);
         if (!ranked.isEmpty()) {
             for (JsonObject e : ranked) {
-                lines.add("  " + TimeParse.fmtTime(str(e, "time")) + "  " + TimelineRanker.eventLabel(e));
+                lines.add("  " + TimeParse.fmtTime(Json.str(e, "time", null)) + "  " + TimelineRanker.eventLabel(e));
             }
         } else {
             lines.add("  [no notable events in window]");
@@ -459,9 +486,9 @@ public final class BriefWriter {
         } else {
             if (!activeIssues.isEmpty()) {
                 lines.add("  ACTIVE");
-                for (JsonObject i : activeIssues) {
+                for (JsonObject i : sortedForPrint(activeIssues)) {
                     String sev = strOr(i, "severity", "warning").toUpperCase(Locale.ROOT);
-                    lines.add("    [" + sev + "] " + str(i, "message"));
+                    lines.add("    [" + sev + "] " + Json.str(i, "message", null));
                     JsonArray evidence = array(i, "evidence");
                     if (evidence != null) {
                         for (JsonElement evEl : evidence) {
@@ -475,10 +502,10 @@ public final class BriefWriter {
             }
             if (!histIssues.isEmpty()) {
                 lines.add("  HISTORICAL (in window, server recovered)");
-                for (JsonObject i : histIssues) {
+                for (JsonObject i : sortedForPrint(histIssues)) {
                     String sev = strOr(i, "severity", "warning").toUpperCase(Locale.ROOT);
-                    lines.add("    [" + sev + "] " + str(i, "message"));
-                    if (!"SESSION_ATTACH_HISTORICAL".equals(str(i, "id"))) {
+                    lines.add("    [" + sev + "] " + Json.str(i, "message", null));
+                    if (!"issue.session.attach-historical".equals(Json.str(i, "id", null))) {
                         JsonArray evidence = array(i, "evidence");
                         if (evidence != null) {
                             for (JsonElement evEl : evidence) {
@@ -490,7 +517,7 @@ public final class BriefWriter {
                     } else {
                         JsonArray evidence = array(i, "evidence");
                         if (evidence != null && !evidence.isEmpty()) {
-                            String quote = str(evidence.get(0).getAsJsonObject(), "quote");
+                            String quote = Json.str(evidence.get(0).getAsJsonObject(), "quote", null);
                             if (quote != null) {
                                 quote = quote.strip();
                                 if (!quote.isEmpty()) {
@@ -510,23 +537,36 @@ public final class BriefWriter {
         Set<String> seen = new HashSet<>();
         Set<String> priorityIds = new HashSet<>();
         for (JsonObject i : activeIssues) {
-            if ("critical".equals(str(i, "severity"))) {
+            if ("critical".equals(Json.str(i, "severity", null))) {
                 priorityIds.add(strOr(i, "id", ""));
             }
         }
+        // Only a report that names its setup gets the host steps; an older report reads as it always did.
+        String hostSteps = Json.str(meta, "host_id", "").isBlank() ? null
+                : dev.mcstatus.watchtower.core.panel.HostMemorySteps.joined(
+                Json.str(meta, "host_id", ""), Json.str(meta, "host_kind", ""), Json.str(meta, "host_name", ""));
         boolean skipModLoadBoilerplate = BriefFormatters.hasWarningModRecommendations(optional);
         if (issues != null) {
             for (JsonElement el : issues) {
                 JsonObject i = el.getAsJsonObject();
-                if (bool(i, "historical", false) && !priorityIds.contains(strOr(i, "id", ""))) {
+                if (Json.bool(i, "historical", false) && !priorityIds.contains(strOr(i, "id", ""))) {
                     continue;
                 }
                 String iid = strOr(i, "id", "");
-                if (skipModLoadBoilerplate && "MOD_LOAD_FAILED".equals(iid)) {
+                if (skipModLoadBoilerplate && "issue.mod.load-failed".equals(iid)) {
                     continue;
                 }
                 String prefix = priorityIds.contains(iid) ? "Priority: " : "";
-                List<String> actions = FactsBuilder.ACTIONS.get(iid);
+                // actions() answers by rule id only (R15b task 11). Rows stored before R11 hold an old upper-case
+                // id, so map it to its report rule id first; those rows keep their actions.
+                List<String> actions = FactsBuilder.actions(IssueIdMoves.reportId(iid), hostSteps);
+                // The report gives a missing heartbeat the same id as a missing local archive. The advice follows the
+                // words of the issue, so a heartbeat problem is not told to set up local backups.
+                if ("issue.backup.not-found".equals(IssueIdMoves.reportId(iid)) && isHeartbeatMessage(Json.str(i, "message", null))) {
+                    actions = List.of(
+                            RulebookText.say("text.brief.facts.action.backup_ext_missing_1", RulebookText.values()),
+                            RulebookText.say("text.brief.facts.action.backup_ext_missing_2", RulebookText.values()));
+                }
                 if (actions != null) {
                     for (String a : actions) {
                         String line = prefix.isEmpty() ? "  - " + a : "  - " + prefix + a;
@@ -538,8 +578,8 @@ public final class BriefWriter {
                 }
             }
         }
-        if (optional != null && dh != null && bool(dh, "pregen_paused", false) && javaUp) {
-            for (String a : FactsBuilder.ACTIONS.getOrDefault("DH_PREGEN_INFO", List.of())) {
+        if (optional != null && dh != null && Json.bool(dh, "pregen_paused", false) && javaUp) {
+            for (String a : FactsBuilder.actions(FactsBuilder.DH_PREGEN_INFO)) {
                 if (!seen.contains(a)) {
                     seen.add(a);
                     actionLines.add("  - " + a);
@@ -574,13 +614,40 @@ public final class BriefWriter {
         return String.join("\n", lines) + "\n";
     }
 
+    /**
+     * Copy sorted for printing: severity first, then rule_priority (absent counts 0), both highest
+     * first. The sort is stable, so equal issues keep stored order. rule_priority is absent on report
+     * facts today, so the second key does nothing until a raiser writes it.
+     */
+    private static List<JsonObject> sortedForPrint(List<JsonObject> in) {
+        List<JsonObject> out = new ArrayList<>(in);
+        out.sort((a, b) -> {
+            int bySeverity = Integer.compare(
+                    BriefFormatters.severityRank(Json.str(b, "severity", null)),
+                    BriefFormatters.severityRank(Json.str(a, "severity", null)));
+            if (bySeverity != 0) {
+                return bySeverity;
+            }
+            return Integer.compare(rulePriority(b), rulePriority(a));
+        });
+        return out;
+    }
+
+    private static int rulePriority(JsonObject i) {
+        if (i.has("rule_priority") && i.get("rule_priority").isJsonPrimitive()
+                && i.get("rule_priority").getAsJsonPrimitive().isNumber()) {
+            return i.get("rule_priority").getAsInt();
+        }
+        return 0;
+    }
+
     private static int countEventType(JsonArray events, String type) {
         if (events == null) {
             return 0;
         }
         int n = 0;
         for (JsonElement el : events) {
-            if (type.equals(str(el.getAsJsonObject(), "type"))) {
+            if (type.equals(Json.str(el.getAsJsonObject(), "type", null))) {
                 n++;
             }
         }
@@ -592,7 +659,7 @@ public final class BriefWriter {
             return false;
         }
         for (JsonElement el : issues) {
-            if (id.equals(str(el.getAsJsonObject(), "id"))) {
+            if (id.equals(Json.str(el.getAsJsonObject(), "id", null))) {
                 return true;
             }
         }
@@ -613,27 +680,9 @@ public final class BriefWriter {
         return o.getAsJsonArray(key);
     }
 
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        JsonElement el = o.get(key);
-        if (el.isJsonPrimitive()) {
-            return el.getAsString();
-        }
-        return el.toString();
-    }
-
     private static String strOr(JsonObject o, String key, String def) {
-        String s = str(o, key);
+        String s = Json.text(o, key, null);
         return s != null ? s : def;
-    }
-
-    private static Double dbl(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsDouble();
     }
 
     private static Integer integer(JsonObject o, String key) {
@@ -648,10 +697,4 @@ public final class BriefWriter {
         return v != null ? v : def;
     }
 
-    private static boolean bool(JsonObject o, String key, boolean def) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return def;
-        }
-        return o.get(key).getAsBoolean();
-    }
 }

@@ -1,0 +1,4 @@
+{
+  "note": "R65 task 11. Fields the jar shape lists as always sent, that a preview fixture does not send (kind absent). web/dashboard-v3 does not check fixtures against this list; web/dashboard-v3/test/wire-contract-files.test.ts only checks that the file is valid (same entry rules as preview-allow.json, until R65 only), that every entry is in date against the private tracker, and, in gapListIsEmpty, that the list stays empty. The archived Desk (web/dashboard-archive-2026-12) ran the fixture check that used it and is out of the gate. Task 14 fix round fixed the recorded samples, so the list is empty.",
+  "entries": []
+}

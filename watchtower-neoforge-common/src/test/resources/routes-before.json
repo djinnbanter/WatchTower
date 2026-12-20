@@ -1,0 +1,2154 @@
+{
+  "source": "watchtower-neoforge-common/src/main/java/dev/mcstatus/watchtower/DashboardHttpServer.java",
+  "head": "ac89c6c",
+  "ctxCount": 128,
+  "routeCount": 127,
+  "routes": [
+    {
+      "path": "/",
+      "handler": "handleRoot",
+      "line": 254,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "public",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Serves the dashboard shell and classpath assets with no session."
+    },
+    {
+      "path": "/api/live",
+      "handler": "handleLive",
+      "line": 255,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/storage",
+      "handler": "handleStorage",
+      "line": 256,
+      "dropsOverview": false,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "The only registration that does not add dropOverviewMetaAfterWrites."
+    },
+    {
+      "path": "/api/storage/engine",
+      "handler": "handleEngine",
+      "line": 257,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "owner",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": "requireApiAuth in handleStorageWrite, then StorageRoutes requires the owner."
+    },
+    {
+      "path": "/api/storage/cancel",
+      "handler": "handleCancel",
+      "line": 258,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "owner",
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": "requireApiAuth in handleStorageWrite, then StorageRoutes requires the owner. This one does not read a body."
+    },
+    {
+      "path": "/api/storage/recovery",
+      "handler": "handleRecovery",
+      "line": 259,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "owner",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": "requireApiAuth in handleStorageWrite, then StorageRoutes requires the owner."
+    },
+    {
+      "path": "/api/storage/full-detail",
+      "handler": "handleFullDetail",
+      "line": 260,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "owner",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": "requireApiAuth in handleStorageWrite, then StorageRoutes requires the owner."
+    },
+    {
+      "path": "/api/players",
+      "handler": "handlePlayers",
+      "line": 262,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/samples",
+      "handler": "handleSamples",
+      "line": 263,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/config",
+      "handler": "handleConfig",
+      "line": 264,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "public",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "GET answers without a session. A full session adds hostname, bind host, and icon mtime."
+    },
+    {
+      "path": "/api/settings",
+      "handler": "handleSettings",
+      "line": 265,
+      "dropsOverview": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/data-sources",
+      "handler": "handleDataSources",
+      "line": 266,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/update/check",
+      "handler": "handleUpdateCheck",
+      "line": 267,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/overview/meta",
+      "handler": "handleOverviewMeta",
+      "line": 268,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/performance/rollups",
+      "handler": "handlePerformanceRollups",
+      "line": 269,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/performance/insights",
+      "handler": "handlePerformanceInsights",
+      "line": 270,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/performance/dashboard",
+      "handler": "handlePerformanceDashboard",
+      "line": 271,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/performance/baseline",
+      "handler": "handlePerformanceBaseline",
+      "line": 272,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": "POST set_now writes the baseline Overview meta shows as baseline_regression_tldr."
+    },
+    {
+      "path": "/api/performance/export",
+      "handler": "handlePerformanceExport",
+      "line": 273,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/server/icon",
+      "handler": "handleServerIcon",
+      "line": 274,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/support/bundle",
+      "handler": "handleSupportBundle",
+      "line": 275,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "canWrite",
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": true,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Copies the zip with transferTo. requireAdminOrOwner checks canWrite."
+    },
+    {
+      "path": "/api/support/catalog",
+      "handler": "handleSupportCatalog",
+      "line": 276,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/support/compose",
+      "handler": "handleSupportCompose",
+      "line": 277,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "support.compose",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Starts compose on the server thread and returns. The report is written later."
+    },
+    {
+      "path": "/api/support/quality-gate",
+      "handler": "handleSupportQualityGate",
+      "line": 278,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/reports/latest",
+      "handler": "handleReportsLatest",
+      "line": 279,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/reports/index",
+      "handler": "handleReportsIndex",
+      "line": 280,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/reports/get",
+      "handler": "handleReportsGet",
+      "line": 281,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/reports/status",
+      "handler": "handleReportsStatus",
+      "line": 282,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/activity",
+      "handler": "handleActivity",
+      "line": 283,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/activity/scan",
+      "handler": "handleActivityScan",
+      "line": 284,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/onboarding/audit",
+      "handler": "handleOnboardingAudit",
+      "line": 285,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Starts discovery on the server thread and returns."
+    },
+    {
+      "path": "/api/onboarding/discovery/start",
+      "handler": "handleDiscoveryStart",
+      "line": 286,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Starts discovery on the server thread and returns."
+    },
+    {
+      "path": "/api/onboarding/discovery/status",
+      "handler": "handleDiscoveryStatus",
+      "line": 287,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/config-audit",
+      "handler": "handleConfigAudit",
+      "line": 288,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/weekly-digest",
+      "handler": "handleWeeklyDigest",
+      "line": 289,
+      "dropsOverview": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "GET reads the saved digest. POST generate_now builds one on this thread."
+    },
+    {
+      "path": "/api/incidents",
+      "handler": "handleIncidents",
+      "line": 290,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/incidents/get",
+      "handler": "handleIncidentGet",
+      "line": 291,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/incidents/pin",
+      "handler": "handleIncidentPin",
+      "line": 292,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/issues/peek",
+      "handler": "handleIssuesPeek",
+      "line": 293,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/soft-hang/dump",
+      "handler": "handleSoftHangDump",
+      "line": 294,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/issues/acks",
+      "handler": "handleIssueAcks",
+      "line": 295,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/issues/ack",
+      "handler": "handleIssueAck",
+      "line": 296,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/issues/acknowledge-all",
+      "handler": "handleIssueAckAll",
+      "line": 297,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/issues/suppressions",
+      "handler": "handleIssueSuppressions",
+      "line": 298,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/issues/suppress",
+      "handler": "handleIssueSuppress",
+      "line": 299,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/issues/unsuppress",
+      "handler": "handleIssueUnsuppress",
+      "line": 300,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/rules",
+      "handler": "handleRulesList",
+      "line": 301,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/rulebook",
+      "handler": "handleRulebook",
+      "line": 302,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "The same context also serves POST /api/rulebook/update."
+    },
+    {
+      "path": "/api/rulebook/update",
+      "handler": "handleRulebook",
+      "line": 302,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 16384,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": "This path has no ctx registration of its own."
+    },
+    {
+      "path": "/api/rulebook/rules",
+      "handler": "handleRulebook",
+      "line": 303,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/rulebook/limits",
+      "handler": "handleRulebook",
+      "line": 304,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/rulebook/rules/switch",
+      "handler": "handleRulebook",
+      "line": 305,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 16384,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": "POST body is read in RulebookRoutes.serve, capped at 16384 bytes."
+    },
+    {
+      "path": "/api/rules/get",
+      "handler": "handleRulesGet",
+      "line": 308,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/reports/run",
+      "handler": "handleReportsRun",
+      "line": 310,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Starts compose on the server thread and returns. The report is written later."
+    },
+    {
+      "path": "/api/modrinth/status",
+      "handler": "handleModrinthStatus",
+      "line": 311,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/modrinth/scan",
+      "handler": "handleModrinthScan",
+      "line": 312,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Starts the scan on the server thread and returns."
+    },
+    {
+      "path": "/api/crashes/acks",
+      "handler": "handleCrashAcks",
+      "line": 313,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/crashes/ack",
+      "handler": "handleCrashAck",
+      "line": 314,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "crashes.review",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/crashes/acknowledge-all",
+      "handler": "handleCrashAckAll",
+      "line": 315,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "crashes.review",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/crashes/context",
+      "handler": "handleCrashContext",
+      "line": 316,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/crashes/report",
+      "handler": "handleCrashReport",
+      "line": 317,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/crashes/scan",
+      "handler": "handleCrashScan",
+      "line": 318,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/crashes",
+      "handler": "handleCrashesGrouped",
+      "line": 319,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/inbox/dismiss",
+      "handler": "handleInboxDismiss",
+      "line": 320,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": "Changes the inbox the Overview page lists."
+    },
+    {
+      "path": "/api/inbox",
+      "handler": "handleInboxGet",
+      "line": 321,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/logs/list",
+      "handler": "handleLogsList",
+      "line": 322,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/logs/index",
+      "handler": "handleLogsList",
+      "line": 324,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Alias of handleLogsList."
+    },
+    {
+      "path": "/api/logs/content",
+      "handler": "handleLogsContent",
+      "line": 325,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "canWrite",
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/scan",
+      "handler": "handleModsScan",
+      "line": 326,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/disable",
+      "handler": "handleModsDisable",
+      "line": 327,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.disable",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/enable",
+      "handler": "handleModsEnable",
+      "line": 328,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.disable",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": "Uses the mods.disable capability, the same check as disable."
+    },
+    {
+      "path": "/api/mods/tree",
+      "handler": "handleModsTree",
+      "line": 329,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/icon",
+      "handler": "handleModIcon",
+      "line": 330,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/forensics/status",
+      "handler": "handleModsForensicsStatus",
+      "line": 331,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/forensics/find-class",
+      "handler": "handleModsForensicsFindClass",
+      "line": 332,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/forensics/find-package",
+      "handler": "handleModsForensicsFindPackage",
+      "line": 333,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/forensics/scan-corrupt",
+      "handler": "handleModsForensicsScanCorrupt",
+      "line": 334,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/forensics/config-health",
+      "handler": "handleModsForensicsConfigHealth",
+      "line": 335,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Scans only when the latest facts have no config_health array."
+    },
+    {
+      "path": "/api/mods/configs",
+      "handler": "handleModsConfigs",
+      "line": 336,
+      "dropsOverview": true,
+      "methods": [
+        "GET",
+        "PUT"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.config",
+      "readsBody": true,
+      "bodyCap": 1114112,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": "GET and PUT. The body cap applies to PUT."
+    },
+    {
+      "path": "/api/mods/configs/undo",
+      "handler": "handleModsConfigsUndo",
+      "line": 337,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.config",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/mutate/status",
+      "handler": "handleModsMutateStatus",
+      "line": 338,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/mutate/versions",
+      "handler": "handleModsMutateVersions",
+      "line": 339,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/mutate/swap",
+      "handler": "handleModsMutateSwap",
+      "line": 340,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.mutate",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/mutate/batch",
+      "handler": "handleModsMutateBatch",
+      "line": 341,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.mutate",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/mutate/install",
+      "handler": "handleModsMutateInstall",
+      "line": 342,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.mutate",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/mutate/quarantine",
+      "handler": "handleModsMutateQuarantine",
+      "line": 343,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.mutate",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/mutate/undo",
+      "handler": "handleModsMutateUndo",
+      "line": 344,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "mods.mutate",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/mods/mutate/jobs",
+      "handler": "handleModsMutateJobs",
+      "line": 345,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "GET. A job id is taken from the path after this prefix, and the exact path answers 400. No mods.mutate check."
+    },
+    {
+      "path": "/api/mods/mutate/backups",
+      "handler": "handleModsMutateBackups",
+      "line": 346,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/ops-cache",
+      "handler": "handleOpsCache",
+      "line": 347,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/client-mods/ignores",
+      "handler": "handleClientModIgnores",
+      "line": 348,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/client-mods/ignore",
+      "handler": "handleClientModIgnore",
+      "line": 349,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": "Writes a client-mod ignore that the issue list hides."
+    },
+    {
+      "path": "/api/backups/scan",
+      "handler": "handleBackupScan",
+      "line": 350,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/backups/verify",
+      "handler": "handleBackupVerify",
+      "line": 351,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/backups/test-restore",
+      "handler": "handleBackupTestRestore",
+      "line": 352,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/backups/test-restore/status",
+      "handler": "handleBackupTestRestoreStatus",
+      "line": 353,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/backups/test-restore/cleanup",
+      "handler": "handleBackupTestRestoreCleanup",
+      "line": 354,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/backups/dirs",
+      "handler": "handleBackupDirs",
+      "line": 355,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": "A successful POST saves the folder list and then scans backups on this thread."
+    },
+    {
+      "path": "/api/backups/heartbeat",
+      "handler": "handleBackupHeartbeat",
+      "line": 356,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "webhook token",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 16384,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": "POST with the backup webhook token. No session. Body cap is 16 KiB."
+    },
+    {
+      "path": "/api/backups/external",
+      "handler": "handleBackupExternal",
+      "line": 357,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": ""
+    },
+    {
+      "path": "/api/backups/external/test",
+      "handler": "handleBackupExternalTest",
+      "line": 358,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": true,
+      "notes": "Writes a test heartbeat into the backup marker and ops cache. No request body."
+    },
+    {
+      "path": "/api/spark/profiles",
+      "handler": "handleSparkProfiles",
+      "line": 359,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/spark/profile",
+      "handler": "handleSparkProfile",
+      "line": 360,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/spark/import",
+      "handler": "handleSparkImport",
+      "line": 361,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/spark/upload",
+      "handler": "handleSparkUpload",
+      "line": 362,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 67108864,
+      "streams": true,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Reads the raw request stream, capped at SparkBytebinImport.MAX_DOWNLOAD_BYTES."
+    },
+    {
+      "path": "/api/spark/tree",
+      "handler": "handleSparkTree",
+      "line": 363,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/spark/compare",
+      "handler": "handleSparkCompare",
+      "line": 364,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/fs/roots",
+      "handler": "handleFsRoots",
+      "line": 365,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/fs/list",
+      "handler": "handleFsList",
+      "line": 366,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/auth/session",
+      "handler": "handleAuthSession",
+      "line": 367,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "public",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/auth/login",
+      "handler": "handleAuthLogin",
+      "line": 368,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "public",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 4096,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Public POST. No session."
+    },
+    {
+      "path": "/api/auth/totp",
+      "handler": "handleAuthTotp",
+      "line": 369,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "other: totp pending session",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 4096,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Session may still be waiting on the authenticator step."
+    },
+    {
+      "path": "/api/auth/logout",
+      "handler": "handleAuthLogout",
+      "line": 370,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "public",
+      "roleOrCapability": null,
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "POST. A missing session still answers ok."
+    },
+    {
+      "path": "/api/auth/change-password",
+      "handler": "handleAuthChangePassword",
+      "line": 371,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "other: must-change session",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 4096,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Session may still be required to change its password. No canWrite check."
+    },
+    {
+      "path": "/api/auth/change-username",
+      "handler": "handleAuthChangeUsername",
+      "line": 372,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "full session only",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 4096,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Full session. No canWrite check."
+    },
+    {
+      "path": "/api/auth/totp/setup",
+      "handler": "handleAuthTotpSetup",
+      "line": 373,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "full session only",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 4096,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/auth/totp/confirm",
+      "handler": "handleAuthTotpConfirm",
+      "line": 374,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "full session only",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 4096,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/auth/totp/disable",
+      "handler": "handleAuthTotpDisable",
+      "line": 375,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "full session only",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 4096,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/auth/recovery/regenerate",
+      "handler": "handleAuthRecoveryRegenerate",
+      "line": 376,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "full session only",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 4096,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/accounts",
+      "handler": "handleAccounts",
+      "line": 377,
+      "dropsOverview": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "owner",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": "GET lists and POST creates. Owner for both. The body cap applies to POST."
+    },
+    {
+      "path": "/api/accounts/update",
+      "handler": "handleAccountUpdate",
+      "line": 378,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "owner",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/accounts/reset-password",
+      "handler": "handleAccountResetPassword",
+      "line": 379,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "owner",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/accounts/delete",
+      "handler": "handleAccountDelete",
+      "line": 380,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "owner",
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": ""
+    },
+    {
+      "path": "/api/accounts/me/minecraft",
+      "handler": "handleMyMinecraftLink",
+      "line": 381,
+      "dropsOverview": true,
+      "methods": [
+        "POST"
+      ],
+      "auth": "full session only",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": "Full session POST. No canWrite check."
+    },
+    {
+      "path": "/api/accounts/me/appearance",
+      "handler": "handleMyAppearance",
+      "line": 382,
+      "dropsOverview": true,
+      "methods": [
+        "PUT"
+      ],
+      "auth": "full session only",
+      "roleOrCapability": null,
+      "readsBody": true,
+      "bodyCap": 65536,
+      "streams": false,
+      "selfAudited": true,
+      "writesOverview": false,
+      "notes": "Full session PUT. No canWrite check."
+    },
+    {
+      "path": "/api/audit-log",
+      "handler": "handleAuditLog",
+      "line": 383,
+      "dropsOverview": true,
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireApiAuth",
+      "roleOrCapability": "canWrite",
+      "readsBody": false,
+      "bodyCap": null,
+      "streams": false,
+      "selfAudited": false,
+      "writesOverview": false,
+      "notes": ""
+    }
+  ]
+}

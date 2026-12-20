@@ -1,0 +1,39 @@
+# A biome lists a placed feature that no mod or datapack registered, so FeatureSorter fails while it orders the
+# features of a new chunk. The error quotes the missing key ('ResourceKey[minecraft:worldgen/placed_feature / ns:id]').
+# The mod whose chunk generator called FeatureSorter (often a dimension mod) only ran the code; it is not blamed.
+# The unquoted "unbound value: ResourceKey[" cascade stays crash.mod.intdyn-unbound (845). Ranks above it and above
+# crash.mod.runtime (820), below crash.mod.load-worldgen (900).
+id: crash.mod.worldgen-feature-cycle
+shows_on: crashes
+priority: 846
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.text.scan
+      regex: "Trying to access unbound value 'ResourceKey\\[minecraft:worldgen/placed_feature\\s*/"
+    # FeatureSorter shows in a log excerpt. A parsed report keeps no vanilla frames in the scan text, so its
+    # description ("Exception generating new chunk") stands in for it there.
+    - any:
+        - fact: crash.text.scan
+          regex: 'FeatureSorter'
+        - fact: crash.text.scan
+          regex: '(?i)Exception generating new chunk'
+result:
+  type: mod_load_worldgen
+  confidence: high
+meta:
+  family: mod
+  category: mod
+  blame: none
+text:
+  title: A biome references a missing worldgen feature
+  summary: A biome asks for a placed feature that is not registered, so the server could not generate a new chunk. The missing feature is named in the error line.
+  fix_steps:
+    - Back up the server first.
+    - Read the error line. The part after the slash names the missing feature and the mod or datapack it belongs to.
+    - If that mod was removed or updated, put back the version that had the feature, or remove the datapack or biome mod that still lists it. Then start the server again.
+tests:
+  - must_match: [crash-mod-worldgen-feature-cycle]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-worldgen-feature-cycle-near-miss]

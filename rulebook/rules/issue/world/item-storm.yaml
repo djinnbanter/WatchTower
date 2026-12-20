@@ -1,0 +1,44 @@
+# Dropped items make up a big share of a dimension for several scans in a row. This is the old live check
+# WORLD_PRESSURE:item_storm:<dimension>. It is a warning, and critical (the -critical rule) when the dimension holds
+# 3000 items or the world check found entity count and tick time moving together.
+id: issue.world.item-storm
+group: WORLD_PRESSURE_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: world.item_streak
+      at_least: {limit: limit.world.item_storm_scans}
+    - fact: world_pressure.items
+      at_least: {limit: limit.world.item_storm_min_items}
+    - any:
+        - fact: world.item_share
+          at_least: {limit: limit.world.item_storm_share}
+        - all:
+            - not:
+                fact: world_pressure.learning
+                equals: true
+            - fact: world.entities_over_p95_ratio
+              at_least: {limit: limit.world.entities_over_p95_ratio}
+    - not:
+        any:
+            - fact: world_pressure.items
+              at_least: {limit: limit.world.item_storm_critical_items}
+            - fact: world.mspt_correlated
+              equals: true
+    - fact: world.item_summary
+      present: true
+    - fact: world.item_steps
+      present: true
+result:
+  severity: warning
+  link: insights.world
+  key_suffix: [world_pressure.dimension]
+text:
+  title: Item storm (building up)
+  summary: "{world.item_summary}"
+  fix_steps:
+    - "{world.item_steps}"

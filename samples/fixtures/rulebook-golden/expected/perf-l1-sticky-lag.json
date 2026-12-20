@@ -1,0 +1,764 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "baseline_metrics": {
+      "mspt_p50": 68.0,
+      "mspt_p95": 68.0,
+      "players_peak": 3,
+      "sample_minutes": 180,
+      "tps_p50": 19.2,
+      "tps_p95": 19.2
+    },
+    "dashboard": {
+      "baseline_regression": {
+        "active": false,
+        "can_set_baseline": true,
+        "detail": "WatchTower will capture one after a healthy stretch, or set one manually.",
+        "has_baseline": false,
+        "label": "No performance baseline yet",
+        "threshold_pct": 10.0
+      },
+      "busy_quiet": {
+        "busy_hours": [
+          {
+            "avg_mspt": 23.0,
+            "avg_players": 2.5,
+            "busy": true,
+            "hour_utc": 9,
+            "label": "09:00–10:00 UTC",
+            "sample_minutes": 36
+          },
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": true,
+            "hour_utc": 10,
+            "label": "10:00–11:00 UTC",
+            "sample_minutes": 60
+          },
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": true,
+            "hour_utc": 11,
+            "label": "11:00–12:00 UTC",
+            "sample_minutes": 60
+          }
+        ],
+        "quiet_hours": [
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": false,
+            "hour_utc": 12,
+            "label": "12:00–13:00 UTC",
+            "sample_minutes": 24
+          },
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": false,
+            "hour_utc": 11,
+            "label": "11:00–12:00 UTC",
+            "sample_minutes": 60
+          },
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": false,
+            "hour_utc": 10,
+            "label": "10:00–11:00 UTC",
+            "sample_minutes": 60
+          }
+        ],
+        "top_vs_median_ratio": 0.34
+      },
+      "correlations": [
+        {
+          "detail": "150 minutes with high MSPT and zero players — background work may be the cause.",
+          "id": "insight.lag.idle",
+          "severity": "warning",
+          "title": "Repeated idle lag"
+        },
+        {
+          "detail": "1 episode(s) where MSPT stayed high after players left.",
+          "id": "insight.lag.sticky-sessions",
+          "severity": "warning",
+          "title": "Post-session sticky lag detected"
+        }
+      ],
+      "daily_series": [
+        {
+          "cpu_avg": 42.0,
+          "date": "2026-07-28",
+          "heap_avg": 5.8,
+          "low_tps_minutes": 0,
+          "minutes": 180,
+          "mspt_avg": 59.0,
+          "mspt_p95": 73.0,
+          "players_peak": 3,
+          "tps_avg": 19.08
+        }
+      ],
+      "disk_projection": {
+        "confidence": "insufficient",
+        "lookback_hours": 24,
+        "message": "Not enough disk history to project fill rate.",
+        "sample_minutes": 0,
+        "verdict": "insufficient"
+      },
+      "enabled": true,
+      "generated_at": "2026-07-28T12:30:00Z",
+      "hour_of_week": [
+        {
+          "avg_mspt": 23.0,
+          "avg_players": 2.5,
+          "avg_tps": 18.62,
+          "dow": 2,
+          "hour_utc": 9,
+          "low_tps_minutes": 0,
+          "sample_minutes": 36
+        },
+        {
+          "avg_mspt": 68.0,
+          "avg_players": 0.0,
+          "avg_tps": 19.2,
+          "dow": 2,
+          "hour_utc": 10,
+          "low_tps_minutes": 0,
+          "sample_minutes": 60
+        },
+        {
+          "avg_mspt": 68.0,
+          "avg_players": 0.0,
+          "avg_tps": 19.2,
+          "dow": 2,
+          "hour_utc": 11,
+          "low_tps_minutes": 0,
+          "sample_minutes": 60
+        },
+        {
+          "avg_mspt": 68.0,
+          "avg_players": 0.0,
+          "avg_tps": 19.2,
+          "dow": 2,
+          "hour_utc": 12,
+          "low_tps_minutes": 0,
+          "sample_minutes": 24
+        }
+      ],
+      "hours": 168,
+      "insights": [
+        {
+          "detail": "MSPT stayed above threshold for 150 min after players left (peak 68 ms)",
+          "id": "insight.lag.sticky",
+          "severity": "warning",
+          "tab": "performance",
+          "title": "Sticky lag after players left"
+        },
+        {
+          "detail": "150 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
+          "id": "insight.lag.outlier-idle",
+          "severity": "warning",
+          "tab": "issues",
+          "title": "High MSPT with no players"
+        },
+        {
+          "detail": "12:00–13:00 UTC (avg 0.0 players)",
+          "id": "insight.hours.quiet",
+          "severity": "info",
+          "tab": "performance",
+          "title": "Quietest hour"
+        }
+      ],
+      "mspt_warn": 50.0,
+      "outlier_minutes": [
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:23:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:22:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:21:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:20:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:19:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:18:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:17:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:16:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:15:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:14:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:13:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:12:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:11:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:10:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:09:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:08:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:07:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:06:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:05:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:04:15.510Z"
+        }
+      ],
+      "period_compare": {
+        "current": {
+          "cpu_pct_avg": 42.0,
+          "heap_used_gb_avg": 5.8,
+          "heap_used_gb_p95": 5.8,
+          "heap_used_gb_peak": 5.8,
+          "low_tps_minutes": 0,
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 59.0,
+          "mspt_jitter_max": 4.0,
+          "mspt_p95": 73.0,
+          "outlier_count": 150,
+          "players_peak": 3,
+          "sample_minutes": 180,
+          "sticky_episode_count": 1,
+          "tps_avg": 19.08
+        },
+        "deltas": {},
+        "prior": {
+          "sample_minutes": 0
+        },
+        "window": "7d"
+      },
+      "player_bins": [
+        {
+          "cpu_avg_pct": 42.0,
+          "heap_avg_gb": 5.8,
+          "low_tps_minutes": 0,
+          "minutes": 150,
+          "mspt_avg": 68.0,
+          "mspt_p95": 73.0,
+          "players_band": "0",
+          "tps_avg": 19.2
+        },
+        {
+          "cpu_avg_pct": 42.0,
+          "heap_avg_gb": 5.8,
+          "low_tps_minutes": 0,
+          "minutes": 30,
+          "mspt_avg": 14.0,
+          "mspt_p95": 19.0,
+          "players_band": "3",
+          "tps_avg": 18.5
+        }
+      ],
+      "players_band_scale": 3,
+      "players_band_scale_source": "observed_peak",
+      "ram_sizing": {
+        "advice": "Need at least 7 days of live heap history before WatchTower can right-size -Xmx.",
+        "envelope": "unknown",
+        "gc_verdict": "single_thread_bound",
+        "gc_verdict_source": "window",
+        "heap_used_gb_avg": 5.8,
+        "heap_used_gb_p95": 5.8,
+        "heap_used_gb_peak": 5.8,
+        "ram_upgrade_blocked": false,
+        "sample_minutes": 180,
+        "span_days": 0.12,
+        "sufficient_data": false,
+        "verdict": "insufficient_data",
+        "window": "7d",
+        "xmx_source": "unknown"
+      },
+      "related_event_count": 0,
+      "related_events": [],
+      "sticky_lag": [
+        {
+          "duration_min": 150,
+          "ended_at": "2026-07-28T12:23:15Z",
+          "narrative": "MSPT stayed above threshold for 150 min after players left (peak 68 ms)",
+          "peak_mspt": 68.0,
+          "started_at": "2026-07-28T09:54:15Z"
+        }
+      ],
+      "sufficient_data": true,
+      "summary_extended": {
+        "cpu_pct_avg": 42.0,
+        "heap_used_gb_avg": 5.8,
+        "heap_used_gb_p95": 5.8,
+        "heap_used_gb_peak": 5.8,
+        "low_tps_minutes": 0,
+        "mem_used_gb_avg": 13.2,
+        "mspt_avg": 59.0,
+        "mspt_jitter_max": 4.0,
+        "mspt_p95": 73.0,
+        "outlier_count": 150,
+        "players_peak": 3,
+        "sample_minutes": 180,
+        "sticky_episode_count": 1,
+        "tps_avg": 19.08
+      },
+      "tps_warn": 19.5,
+      "window": "7d",
+      "world_pressure_compare": {
+        "busy": {
+          "chunks_p95": 0.0,
+          "entities_p50": 0.0,
+          "entities_p95": 0.0,
+          "hours_utc": [
+            9,
+            10,
+            11
+          ],
+          "sample_minutes": 0
+        },
+        "method": "quiet=p95 during Schedule quiet hours; busy=p95 during busy hours; peak=max minute in window",
+        "peak": {
+          "chunks_max": 0.0,
+          "entities_max": 0.0
+        },
+        "quiet": {
+          "chunks_p95": 0.0,
+          "entities_p50": 0.0,
+          "entities_p95": 0.0,
+          "hours_utc": [
+            10,
+            11,
+            12
+          ],
+          "sample_minutes": 0
+        },
+        "window": "7d"
+      }
+    },
+    "hour_of_week": [
+      {
+        "avg_mspt": 23.0,
+        "avg_players": 2.5,
+        "avg_tps": 18.62,
+        "dow": 2,
+        "hour_utc": 9,
+        "low_tps_minutes": 0,
+        "sample_minutes": 36
+      },
+      {
+        "avg_mspt": 68.0,
+        "avg_players": 0.0,
+        "avg_tps": 19.2,
+        "dow": 2,
+        "hour_utc": 10,
+        "low_tps_minutes": 0,
+        "sample_minutes": 60
+      },
+      {
+        "avg_mspt": 68.0,
+        "avg_players": 0.0,
+        "avg_tps": 19.2,
+        "dow": 2,
+        "hour_utc": 11,
+        "low_tps_minutes": 0,
+        "sample_minutes": 60
+      },
+      {
+        "avg_mspt": 68.0,
+        "avg_players": 0.0,
+        "avg_tps": 19.2,
+        "dow": 2,
+        "hour_utc": 12,
+        "low_tps_minutes": 0,
+        "sample_minutes": 24
+      }
+    ],
+    "insights": {
+      "busy_quiet": {
+        "busy_hours": [
+          {
+            "avg_mspt": 23.0,
+            "avg_players": 2.5,
+            "busy": true,
+            "hour_utc": 9,
+            "label": "09:00–10:00 UTC",
+            "sample_minutes": 36
+          },
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": true,
+            "hour_utc": 10,
+            "label": "10:00–11:00 UTC",
+            "sample_minutes": 60
+          },
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": true,
+            "hour_utc": 11,
+            "label": "11:00–12:00 UTC",
+            "sample_minutes": 60
+          }
+        ],
+        "quiet_hours": [
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": false,
+            "hour_utc": 12,
+            "label": "12:00–13:00 UTC",
+            "sample_minutes": 24
+          },
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": false,
+            "hour_utc": 11,
+            "label": "11:00–12:00 UTC",
+            "sample_minutes": 60
+          },
+          {
+            "avg_mspt": 68.0,
+            "avg_players": 0.0,
+            "busy": false,
+            "hour_utc": 10,
+            "label": "10:00–11:00 UTC",
+            "sample_minutes": 60
+          }
+        ],
+        "top_vs_median_ratio": 0.34
+      },
+      "enabled": true,
+      "generated_at": "2026-07-28T12:30:00Z",
+      "hours": 168,
+      "insights": [
+        {
+          "detail": "MSPT stayed above threshold for 150 min after players left (peak 68 ms)",
+          "id": "insight.lag.sticky",
+          "severity": "warning",
+          "tab": "performance",
+          "title": "Sticky lag after players left"
+        },
+        {
+          "detail": "150 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
+          "id": "insight.lag.outlier-idle",
+          "severity": "warning",
+          "tab": "issues",
+          "title": "High MSPT with no players"
+        },
+        {
+          "detail": "12:00–13:00 UTC (avg 0.0 players)",
+          "id": "insight.hours.quiet",
+          "severity": "info",
+          "tab": "performance",
+          "title": "Quietest hour"
+        }
+      ],
+      "mspt_warn": 50.0,
+      "outlier_minutes": [
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:23:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:22:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:21:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:20:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:19:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:18:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:17:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:16:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:15:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:14:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:13:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:12:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:11:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:10:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:09:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:08:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:07:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:06:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:05:15.510Z"
+        },
+        {
+          "mem_used_gb_avg": 13.2,
+          "mspt_avg": 68.0,
+          "players_max": 0,
+          "reason": "high_mspt_idle",
+          "ts": "2026-07-28T12:04:15.510Z"
+        }
+      ],
+      "player_bins": [
+        {
+          "cpu_avg_pct": 42.0,
+          "heap_avg_gb": 5.8,
+          "low_tps_minutes": 0,
+          "minutes": 150,
+          "mspt_avg": 68.0,
+          "mspt_p95": 73.0,
+          "players_band": "0",
+          "tps_avg": 19.2
+        },
+        {
+          "cpu_avg_pct": 42.0,
+          "heap_avg_gb": 5.8,
+          "low_tps_minutes": 0,
+          "minutes": 30,
+          "mspt_avg": 14.0,
+          "mspt_p95": 19.0,
+          "players_band": "3",
+          "tps_avg": 18.5
+        }
+      ],
+      "players_band_scale": 3,
+      "players_band_scale_source": "observed_peak",
+      "sticky_lag": [
+        {
+          "duration_min": 150,
+          "ended_at": "2026-07-28T12:23:15Z",
+          "narrative": "MSPT stayed above threshold for 150 min after players left (peak 68 ms)",
+          "peak_mspt": 68.0,
+          "started_at": "2026-07-28T09:54:15Z"
+        }
+      ],
+      "sufficient_data": true,
+      "tps_warn": 19.5,
+      "window": "7d"
+    },
+    "ram_sizing_stats": {
+      "heap_used_gb_avg": 5.8,
+      "heap_used_gb_p95": 5.8,
+      "heap_used_gb_peak": 5.8,
+      "mspt_avg": 59.0,
+      "mspt_p95": 73.0,
+      "sample_minutes": 180,
+      "span_days": 0.12,
+      "sufficient_data": false
+    },
+    "window_gc_input": {
+      "mspt": 73.0,
+      "tick_lag": true
+    }
+  },
+  "case": "perf-l1-sticky-lag",
+  "kind": "perf_insight",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-28T12:30:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

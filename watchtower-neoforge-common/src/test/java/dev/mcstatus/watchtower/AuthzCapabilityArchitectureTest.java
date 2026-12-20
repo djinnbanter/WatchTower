@@ -5,23 +5,28 @@ import org.junit.jupiter.api.Test;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AuthzCapabilityArchitectureTest {
 
     @Test
     void handlersNameTheirCapability() throws Exception {
-        String mutate = Files.readString(file("ModMutateHttp.java"));
-        String http = Files.readString(file("DashboardHttpServer.java"));
-        assertTrue(slice(mutate, "void handleDisableEnable", "public static void handleDisable")
-                .contains("MODS_DISABLE"));
-        assertTrue(slice(mutate, "public static void handleConfigs(", "public static void handleConfigsUndo")
-                .contains("MODS_CONFIG"));
-        assertTrue(slice(http, "private void handleCrashAck(", "private void handleCrashAckAll")
-                .contains("CRASHES_REVIEW"));
-        assertTrue(slice(http, "private void handleSupportCompose", "private void handleSupportBundle")
+        // R65 T1: the right lives on the route row; the policy words the refusal.
+        String mods = Files.readString(file("http/routes/ModRoutes.java"));
+        String crashes = Files.readString(file("http/routes/CrashRoutes.java"));
+        String reports = Files.readString(file("http/routes/ReportRoutes.java"));
+        String policy = Files.readString(file("http/RequestPolicy.java"));
+        assertTrue(slice(mods, "\"/api/mods/disable\"", "ModRoutes::handleModsDisable").contains("MODS_DISABLE"));
+        assertTrue(slice(mods, "\"/api/mods/configs\"", "ModRoutes::handleModsConfigs)").contains("MODS_CONFIG"));
+        assertTrue(slice(crashes, "\"/api/crashes/ack\"", "CrashRoutes::handleCrashAck").contains("CRASHES_REVIEW"));
+        assertTrue(slice(reports, "\"/api/support/compose\"", "ReportRoutes::handleSupportCompose")
                 .contains("SUPPORT_COMPOSE"));
-        assertTrue(mutate.contains("Owner must grant this permission ("));
+        assertTrue(policy.contains("text.common.refusal_capability_required"));
+        assertTrue(policy.contains("text.common.refusal_owner_only"));
+        assertTrue(policy.contains("text.common.refusal_forbidden"));
+        assertTrue(policy.contains("text.common.refusal_too_large"));
+        assertFalse(policy.contains("Owner must grant this permission"), "the sentence lives in the rulebook text");
     }
 
     private static String slice(String src, String start, String end) {

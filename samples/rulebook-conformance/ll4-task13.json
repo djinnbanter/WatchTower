@@ -1,0 +1,2487 @@
+{
+ "note": "LL4 task 13. Caught errors, plugin errors, boots that ended in the main thread and loggers that are no mod, with made-up mod names. Shared by Ll4Task13Test (Java) and ll4Task13.test.mjs (DR). hits: the known-issue rows left after the whole log. oneRow: the log gives a crash row with this mod and no handler-error row.",
+ "installed": [
+  "alphamod",
+  "betamod"
+ ],
+ "cases": [
+  {
+   "id": "eventWithListeners",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "causedByDecides",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "Caused by: java.lang.IllegalStateException: deep",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.Deep.x(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\t... 12 more",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "betamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "oneErrorLoggedTwiceIsOne",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.neoforge.network.registration.NetworkRegistry/]: Failed to process a synchronized task of the payload: alphamod:sync",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "repeatsAreCounted",
+   "lines": [
+    "[01Dec2026 10:00:00.050] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.150] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.250] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "localizedDate",
+   "lines": [
+    "[09März2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[09März2026 10:00:01.000] [Server thread/INFO] [x/]: y"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cyrillicDate",
+   "lines": [
+    "[01дек.2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01дек.2026 10:00:01.000] [Server thread/INFO] [x/]: y"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shortLoggerTimeOnly",
+   "lines": [
+    "[10:00:00] [Server thread/ERROR] [ne.ne.bu.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[10:00:01] [Server thread/INFO] [x/]: y"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "noTimeHeader",
+   "lines": [
+    "[Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[Server thread/INFO] [x/]: y",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.Later.z(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "packetWarn",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/WARN] [net.minecraft.server.network.ServerConnectionListener/]: Failed to handle packet for /1.2.3.4:5",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "installedOrNot",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ],
+   "installed": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "chatThatQuotesIt",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: <bob> [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "chatWarn",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: <bob> [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "pasteUnderInfo",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online",
+    "[Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "relay",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Relay/INFO] [discordlink/]: [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "relayError",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Relay/ERROR] [discordlink/]: other server said [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "debug",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/DEBUG] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "stderrThatQuotesIt",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [STDERR/]: [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "gameOnly",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.b(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "pluginOnly",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat com.example.shop.ShopListener.on(ShopListener.java:4) ~[shop.jar:?]",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "noStack",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "disconnect",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.io.IOException: Connection reset by peer",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "outOfMemory",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.OutOfMemoryError: Java heap space",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "twoModsTopThrew",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "castOfTwoMods",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.ClassCastException: x",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.b(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "strangerThrew",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat com.example.shop.ShopListener.on(ShopListener.java:4) ~[shop.jar:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "strangerInTheCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "Caused by: java.lang.IllegalStateException: x",
+    "\tat com.example.shop.ShopListener.on(ShopListener.java:4) ~[shop.jar:?]",
+    "\t... 9 more",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "modOnlyFiredTheEvent",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.b(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.fire(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mixinHandlerOfAnother",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.handler$zbc000$betamod$hook(A.java:5) ~[server.jar%23200!/:?] {}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "betamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mixinHandlerAlone",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.handler$zbc000$betamod$hook(A.java:5) ~[server.jar%23200!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.b(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "betamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mixinThrew",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "Caused by: org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure",
+    "\tat org.spongepowered.asm.mixin.X.y(X.java:1)",
+    "\t... 9 more",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "loopOfTwoMods",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.StackOverflowError: null",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "classForName",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat java.base/java.lang.Class.forName(Class.java:1) ~[?:?] {}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cutAtTheEnd",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.b(X.java:1) ~[server.jar%23200!/:?] {re:mixin}"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cutInsideTheCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "Caused by: java.lang.IllegalStateException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.z(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "wholeAtTheEnd",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "laterFrameIsNotBorrowed",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.b(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "modLoading",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [modloading-worker-0/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "clientClassIsToldOnce",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "client-on-server",
+     "mod": "alphamod"
+    }
+   ]
+  },
+  {
+   "id": "configTooEarlyIsToldOnce",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "config-too-early",
+     "mod": "alphamod"
+    }
+   ],
+   "installed": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "stoppedOnIt",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 11111111-2222-3333-4444-555555555555",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "anotherModStoppedOnTheSameText",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.Handler.on(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 11111111-2222-3333-4444-555555555555",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "stoppedOnItSaved",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/crash-reports/x.txt",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "stoppedOnItWrapped",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "net.minecraft.ReportedException: Ticking entity",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.A.b(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "Caused by: java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 11111111-2222-3333-4444-555555555555",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "stoppedOnAnother",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.IllegalStateException: other",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 11111111-2222-3333-4444-555555555555",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "chatAnnounceDropsNothing",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: <bob> ]: This crash report has been saved to",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "bootEndsOnIt",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 11111111-2222-3333-4444-555555555555",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "reportWhileRunning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (12.345s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 11111111-2222-3333-4444-555555555555",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "pluginEvent",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [Minecraft/]: Could not pass event PlayerInteractEvent to ShopPlugin v4.0.6",
+    "java.lang.NoSuchMethodError: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "plugin-error",
+     "mod": "shopplugin"
+    }
+   ]
+  },
+  {
+   "id": "pluginEnable",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [Minecraft/]: Error occurred while enabling ShopPlugin v23.2 (Is it up to date?)",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "plugin-error",
+     "mod": "shopplugin"
+    }
+   ]
+  },
+  {
+   "id": "pluginConsole",
+   "lines": [
+    "[10:00:00 ERROR]: Could not pass event BlockBreakEvent to ShopPlugin v4.0.6"
+   ],
+   "hits": [
+    {
+     "id": "plugin-error",
+     "mod": "shopplugin"
+    }
+   ]
+  },
+  {
+   "id": "pluginCommand",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/WARN] [net.minecraft.commands.Commands/]: Command exception: /shop",
+    "org.bukkit.command.CommandException: Unhandled exception executing command 'shop' in plugin ShopPlugin v2.0.4",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "plugin-error",
+     "mod": "shopplugin"
+    }
+   ]
+  },
+  {
+   "id": "pluginChat",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: <bob> Could not pass event X to ShopPlugin v1",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "pluginInfo",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [x/]: Could not pass event X to ShopPlugin v1",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "modsOwnPacketWords",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [alphamod/]: Failed to handle packet alphamod:sync",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "modsOwnTaskWords",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.net.Net/]: Error executing task on alpha pool",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "modsOwnTaskWordsIo",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.net.Net/]: Error executing task on alpha pool",
+    "java.io.IOException: gone",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "modsOwnTaskWordsOtherMod",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [alphamod/]: Error executing task on queue 3",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.Handler.on(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "modsOwnShortLogger",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [PacketHandler/]: Failed to handle packet alphamod:sync",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "gameLogger_fullTask",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gameLogger_cutTask",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ne.mi.ut.th.BlockableEventLoop/]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gameLogger_shortTask",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [minecraft/BlockableEventLoop]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gameLogger_fullPayload",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.neoforge.network.registration.NetworkRegistry/]: Failed to process a synchronized task of the payload: alphamod:sync",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gameLogger_cutPayload",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to process a synchronized task of the payload: alphamod:sync",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gameLogger_fullPacket",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.network.protocol.PacketUtils/]: Failed to handle packet X, suppressing error",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gameLogger_shortPacket",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [minecraft/ServerPacketListener]: Failed to handle packet X, suppressing error",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "methodOfAMixinThrew",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.betamod$tick(Level.java:9) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "stoppedOnTheSameTextElsewhere",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.util.ConcurrentModificationException",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.x(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.util.ConcurrentModificationException: null",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Other.y(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForge/]: Preparing crash report with UUID 1"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "stoppedOnAnotherFrameInOnePoll",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.x(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Other.y(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/crash-reports/a.txt"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "loopOfTwoModsAfterDone",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.StackOverflowError: null",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "loopOfTwoModsThenDone",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.StackOverflowError: null",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\""
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": null,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "taskErrorOfABootThatWorked",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\""
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "onePacketErrorUnderTwoHeaders",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [minecraft/ServerPacketListener]: Failed to handle packet X, suppressing error",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.neoforge.network.registration.NetworkRegistry/]: Failed to process a synchronized task of the payload: alphamod:sync",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "bootEndAfterDoneDropsNothing",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cutStopIsNoProof",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "nearMiss_PacketEvents_0",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [PacketEvents/]: Failed to inject user",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_BlockShop_1",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [BlockShop/]: Failed to load shop",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_ServerScanner_2",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ServerScanner/]: Failed to load shop",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_NetworkFactory_3",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [NetworkFactory/]: Failed to load shop",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_PacketTweaks_4",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [PacketTweaks/]: Failed to handle packet X, suppressing error",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_BlockLoop_5",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [BlockLoop/]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_NetworkEntry_6",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [NetworkEntry/]: Failed to process a synchronized task of the payload: alphamod:sync",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_ServerListener_7",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ServerListener/]: Failed to handle packet X, suppressing error",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_MyEventBus_8",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [MyEventBus/]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_EventBus_9",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [EventBus/]: Exception in a handler",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_BlockableEventLoop_10",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [BlockableEventLoop/]: Error evaluating alpha",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_NetworkRegistry_11",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [NetworkRegistry/]: Failed to tidy up",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_ServerPacketListener_12",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ServerPacketListener/]: Failed to teleport Bob",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_PacketUtils_13",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [PacketUtils/]: Failed to tidy up",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_classOfAMod",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.BlockableEventLoop/]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": []
+  },
+  {
+   "id": "nearMiss_mainOfAMod",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [main/WARN] [com.betamod.Main/]: Failed to load datapacks, can't proceed with server load",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gameLogger_connection",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Netty Server IO #1/WARN] [net.minecraft.server.network.ServerConnectionListener/]: Failed to handle packet for /127.0.0.1:1",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "hits": [
+    {
+     "id": "handler-error",
+     "mod": "alphamod",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "crash": [
+  {
+   "id": "taskErrorIsNoCrash",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "row": null
+  },
+  {
+   "id": "taskErrorThatEndsTheBoot",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 11111111-2222-3333-4444-555555555555"
+   ],
+   "row": {
+    "mod": "alphamod"
+   }
+  },
+  {
+   "id": "eventErrorIsNoCrash",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "row": null
+  },
+  {
+   "id": "runningServer",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (12.345s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "row": null
+  },
+  {
+   "id": "stopAfterDone",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (12.345s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 8",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "\t\t1: net.neoforged.bus.ConsumerEventHandler@1a2b3c",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat net.neoforged.bus.EventBus.post(EventBus.java:350) ~[bus-8.0.5.jar%23130!/:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 11111111-2222-3333-4444-555555555555",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "row": {
+    "mod": "alphamod"
+   }
+  },
+  {
+   "id": "mainThreadProvesNoMod",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "Exception in thread \"main\" java.lang.RuntimeException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "row": {
+    "mod": null
+   }
+  },
+  {
+   "id": "mainThreadUnderAWarning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [main/WARN] [mixin/]: x",
+    "Exception in thread \"main\" java.lang.RuntimeException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "row": {
+    "mod": null
+   }
+  },
+  {
+   "id": "mainThreadAfterDone",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (12.345s)! For help, type \"help\"",
+    "Exception in thread \"main\" java.lang.RuntimeException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "row": null
+  },
+  {
+   "id": "mainThreadInChat",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [x/]: <bob> Exception in thread \"main\" java.lang.RuntimeException: boom",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "row": null
+  },
+  {
+   "id": "aFatalLineBeatsTheMainThread",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "Exception in thread \"main\" java.lang.RuntimeException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [main/FATAL] [net.minecraft.server.Main/]: Failed to start the minecraft server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "row": {
+    "mod": "betamod"
+   }
+  },
+  {
+   "id": "datapacksRefused",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [main/WARN] [net.minecraft.server.Main/]: Failed to load datapacks, can't proceed with server load. You can either fix your datapacks or reset to vanilla with --safeMode",
+    "java.lang.NoSuchMethodError: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.a(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "row": {
+    "mod": null
+   }
+  },
+  {
+   "id": "datapacksRefusedInChat",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [x/]: <bob> Failed to load datapacks, can't proceed with server load",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "row": null
+  },
+  {
+   "id": "wrapperMainThreadThenServer",
+   "lines": [
+    "[wrapper] starting",
+    "Exception in thread \"main\" java.lang.IllegalStateException: no update",
+    "\tat com.wrapper.Main.main(X.java:1)",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "row": null
+  },
+  {
+   "id": "wrapperMainThreadThenConsole",
+   "lines": [
+    "[wrapper] starting",
+    "Exception in thread \"main\" java.lang.IllegalStateException: no update",
+    "\tat com.wrapper.Main.main(X.java:1)",
+    "[10:00:01 INFO]: There are 0 players online"
+   ],
+   "row": null
+  },
+  {
+   "id": "datapacksRefusedThenALaterBoot",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/WARN] [net.minecraft.server.Main/]: Failed to load datapacks, can't proceed with server load.",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting minecraft server version 1.21.1"
+   ],
+   "row": null
+  },
+  {
+   "id": "stopSavedWithoutDone",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.IllegalStateException: other",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.Handler.on(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/crash-reports/a.txt"
+   ],
+   "row": {
+    "mod": "betamod"
+   }
+  },
+  {
+   "id": "stopWithTextBelowIsNoEnd",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 0 players online"
+   ],
+   "row": null
+  },
+  {
+   "id": "cutStopIsNoProof",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}"
+   ],
+   "row": null
+  },
+  {
+   "id": "mainOfAMod",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/WARN] [com.betamod.Main/]: Failed to load datapacks, can't proceed with server load",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "row": null
+  }
+ ],
+ "modlog": [
+  {
+   "id": "superClassNamesTheOwner",
+   "line": "[01Dec2026 10:00:00.000] [main/ERROR] [mixin/]: betamod.mixins.json:FooMixin from mod betamod: Super class 'com.x.Y' of com.z.W was not found in the hierarchy of target class",
+   "mod": "betamod"
+  },
+  {
+   "id": "superClassOfAnUnknownMod",
+   "line": "[01Dec2026 10:00:00.000] [main/ERROR] [mixin/]: gone.mixins.json:FooMixin from mod gone: Super class 'com.x.Y' of com.z.W was not found in the hierarchy of target class",
+   "mod": null
+  },
+  {
+   "id": "superClassWithNoOwner",
+   "line": "[01Dec2026 10:00:00.000] [main/ERROR] [mixin/]: Super class 'com.x.Y' of com.z.W was not found in the hierarchy of target class",
+   "mod": null
+  },
+  {
+   "id": "eventBusIsNoMod",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.other.util.EventBus/]: Could not dispatch",
+   "mod": null
+  },
+  {
+   "id": "chunkSystemIsNoMod",
+   "line": "[01Dec2026 10:00:00.000] [c2me-worker-2/ERROR] [Chunk System of minecraft:overworld/]: Error upgrading chunk",
+   "mod": null
+  },
+  {
+   "id": "loaderModIsNoMod",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ne.ne.ne.co.NeoForgeMod/]: boom",
+   "mod": null
+  },
+  {
+   "id": "modsOwnPacketWords",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [alphamod/]: Failed to handle packet alphamod:sync",
+   "mod": "alphamod"
+  },
+  {
+   "id": "modsOwnTaskWords",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.net.Net/]: Error executing task on alpha pool",
+   "mod": "alphamod"
+  },
+  {
+   "id": "modsOwnTaskWordsOtherMod",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [alphamod/]: Error executing task on queue 3",
+   "mod": "alphamod"
+  },
+  {
+   "id": "classOfAMod_EventBus",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.network.EventBus/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "shortLogger_EventBus",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [EventBus/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "classOfAMod_NeoForgeMod",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.network.NeoForgeMod/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "shortLogger_NeoForgeMod",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [NeoForgeMod/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "classOfAMod_FMLModContainer",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.network.FMLModContainer/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "shortLogger_FMLModContainer",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [FMLModContainer/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "classOfAMod_NetworkRegistry",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.network.NetworkRegistry/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "shortLogger_NetworkRegistry",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [NetworkRegistry/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "classOfAMod_BlockableEventLoop",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.network.BlockableEventLoop/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "shortLogger_BlockableEventLoop",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [BlockableEventLoop/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "classOfAMod_ServerPacketListener",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.network.ServerPacketListener/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "shortLogger_ServerPacketListener",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ServerPacketListener/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "classOfAMod_LevelChunk",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.network.LevelChunk/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "shortLogger_LevelChunk",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [LevelChunk/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "classOfAMod_CheckedThreadLocalRandom",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.alphamod.network.CheckedThreadLocalRandom/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "shortLogger_CheckedThreadLocalRandom",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [CheckedThreadLocalRandom/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "rootPackageOfAMod",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [alphamod.EventBus/]: Failed to load thing",
+   "mod": "alphamod"
+  },
+  {
+   "id": "classOfBeta",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [com.betamod.world.LevelChunk/]: Failed to load thing",
+   "mod": "betamod"
+  },
+  {
+   "id": "cutLoaderLogger",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "cutGameLogger",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ne.mi.wo.le.ch.LevelChunk/]: Failed to load thing",
+   "mod": null
+  },
+  {
+   "id": "nearMiss_PacketEvents",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [PacketEvents/]: Failed to inject user",
+   "mod": "packetevents",
+   "installed": [
+    "packetevents"
+   ]
+  },
+  {
+   "id": "nearMiss_BlockShop",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [BlockShop/]: Failed to inject user",
+   "mod": "blockshop",
+   "installed": [
+    "blockshop"
+   ]
+  },
+  {
+   "id": "nearMiss_ServerScanner",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [ServerScanner/]: Failed to inject user",
+   "mod": "serverscanner",
+   "installed": [
+    "serverscanner"
+   ]
+  },
+  {
+   "id": "nearMiss_NetworkFactory",
+   "line": "[01Dec2026 10:00:00.000] [Server thread/ERROR] [NetworkFactory/]: Failed to inject user",
+   "mod": "networkfactory",
+   "installed": [
+    "networkfactory"
+   ]
+  }
+ ],
+ "oneRow": [
+  {
+   "id": "busThenDatapacks",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [main/WARN] [net.minecraft.server.Main/]: Failed to load datapacks, can't proceed with server load. You can either fix your datapacks or reset to vanilla with --safeMode",
+    "java.util.concurrent.ExecutionException: java.lang.NullPointerException: boom",
+    "\tat java.base/java.util.concurrent.CompletableFuture.reportGet(X.java:1) ~[?:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:200) ~[server.jar%23200!/:?] {}",
+    "Caused by: java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\t... 3 more"
+   ],
+   "mod": "alphamod"
+  },
+  {
+   "id": "busThenFailedToStart",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "mod": "alphamod"
+  },
+  {
+   "id": "busThenMainThread",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "Exception in thread \"main\" java.util.concurrent.ExecutionException: java.lang.NullPointerException: boom",
+    "\tat java.base/java.util.concurrent.CompletableFuture.reportGet(X.java:1) ~[?:?] {}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:200) ~[server.jar%23200!/:?] {}",
+    "Caused by: java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\t... 3 more"
+   ],
+   "mod": "alphamod"
+  },
+  {
+   "id": "busThenMainThreadInOneLine",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "Exception in thread \"main\" java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "mod": "alphamod"
+  },
+  {
+   "id": "overflowInABoot",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: null",
+    "java.lang.StackOverflowError: null",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.go(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.go(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "mod": null
+  },
+  {
+   "id": "noMessage",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.util.ConcurrentModificationException",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.x(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.util.ConcurrentModificationException: null",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.x(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForge/]: Preparing crash report with UUID 1"
+   ],
+   "mod": "alphamod"
+  },
+  {
+   "id": "stopIsTheLastEntry",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (5.1s)! For help, type \"help\"",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+   ],
+   "mod": "alphamod"
+  },
+  {
+   "id": "stopWithoutABootLine",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/crash-reports/a.txt"
+   ],
+   "mod": "alphamod"
+  },
+  {
+   "id": "taskErrorEndsTheBoot",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[01Dec2026 10:00:00.000] [main/INFO] [x/]: more",
+    "[01Dec2026 10:00:00.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForge/]: Preparing crash report with UUID 1"
+   ],
+   "mod": "alphamod"
+  },
+  {
+   "id": "consoleForm",
+   "lines": [
+    "[10:00:00] [Server thread/ERROR] [minecraft/EventBus]: hello",
+    "[10:00:00] [Server thread/ERROR] [ne.ne.bu.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "\tIndex: 1",
+    "\tListeners:",
+    "\t\t0: NORMAL",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[10:00:00] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.Handler.on(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}",
+    "[10:00:00] [Server thread/ERROR] [minecraft/MinecraftServer]: This crash report has been saved to: /srv/a.txt"
+   ],
+   "mod": "alphamod"
+  }
+ ]
+}

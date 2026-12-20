@@ -1,0 +1,35 @@
+# A grouped item keyed by namespace. Ids in the minecraft: namespace and blank ids are ignored. Lookahead is fine here: list rows run on java.util.regex.
+id: issue.known.skipped-entity-mod-removed
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.skipped-entity-mod-removed
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Saved mobs or blocks from a missing mod were skipped"
+  summary: "The world holds mobs or blocks from {silent_fail.count:plural:mod:mods} that are not installed, for example {silent_fail.examples}. The game skips them, so they can be lost when the world saves."
+  fix_steps:
+    - "Stop the server and copy the whole world folder first."
+    - "Put the named mod back (it is the text before the colon in the log line), in the version the world used, then start the server."
+    - "If you removed the mod on purpose, accept that its blocks and mobs are gone, or restore the backup from before you removed it."
+    - "Next time, clear a mod's blocks and mobs out of the world before you remove the mod."
+tests:
+  - must_match: [known-skipped-entity-mod-removed]
+  - must_not_match: [known-skipped-entity-mod-removed-near-miss]

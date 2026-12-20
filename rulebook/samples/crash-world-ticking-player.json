@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.ticking.kind": "entity",
+    "crash.ticking.type": "minecraft:player",
+    "crash.ticking.pos": "1, 2, 3",
+    "crash.ticking.player": true,
+    "crash.ticking.player_name": "Hana_Sky"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "samples/fixtures/ca-parity/duplicate-mods-boot.log": 0,
+  "samples/fixtures/ca-parity/fml-dependency-banner.log": 0,
+  "samples/fixtures/ca-parity/language-provider-mismatch.log": 0,
+  "samples/fixtures/crash-intelligence/boot-loot.log": 0,
+  "samples/fixtures/crash-intelligence/fml-multiblock.log": 0,
+  "samples/fixtures/dr-advice/lag-lines.log": 3,
+  "samples/fixtures/forensics/corrupt-zip-boot.log": 0,
+  "samples/fixtures/forensics/stderr-fml-early.log": 0,
+  "samples/fixtures/join-clinic/fabric-mod-rejection.log": 0,
+  "samples/fixtures/join-clinic/neoforge-mismatched-channel.log": 0,
+  "samples/fixtures/join-clinic/neoforge-missing-mod.log": 0,
+  "samples/fixtures/join-clinic/ordinary-timeout.log": 0,
+  "samples/fixtures/ops-log/backup-restart-lines.log": 0,
+  "samples/logs/debug.log": 0,
+  "samples/logs/latest.log": 0,
+  "samples/watchtower-dr/watchtower-dr-bundle-2026-06-20_06-59-08/logs/debug/debug.log": 32,
+  "samples/watchtower-dr/watchtower-dr-bundle-2026-06-20_06-59-08/logs/regular/latest.log": 61,
+  "web/dr-viewer/examples/type2-missing-dep/logs/latest.log": 0,
+  "web/dr-viewer/examples/type2-mod-load/logs/latest.log": 0
+}

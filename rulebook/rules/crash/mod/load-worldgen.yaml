@@ -1,0 +1,30 @@
+# Feature order cycle or fatal RegistryDataLoader error in world generation / datapacks.
+id: crash.mod.load-worldgen
+shows_on: crashes
+priority: 900
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: crash.text.scan
+      regex: '(?i)feature order cycle|featurecycleexception|a feature cycle was found'
+    - all:
+        - fact: crash.text.scan
+          regex: '(?i)Errors in registry\b|RegistryDataLoader\.load|Loading errors encountered:'
+        - fact: crash.text.scan
+          regex: '(?i)Failed to get element|Errors in registry\b|Failed to load datapacks, can.t proceed with server load'
+result:
+  type: mod_load_worldgen
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: World generation data failed to load. Either two mods add world features in an order that loops, or a datapack or mod sent data the server cannot read. The error lines name the files.
+  fix_steps:
+    - Back up the server first.
+    - Read the lines under "Feature order cycle" or "Errors in registry" for the mod, datapack or file named.
+    - Fix or remove that datapack or mod, then start again. If two biome or terrain mods are named together, remove the one added last.
+tests:
+  - must_match: [crash-mod-load-worldgen, crash-mod-load-worldgen-registry]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-load-worldgen-registry-near-miss]

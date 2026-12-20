@@ -1,0 +1,26 @@
+# At least one mod recommendation is a version or compat conflict (a recipe compat, load or registry problem) or
+# asks for an update, install or removal. This is the old report check MOD_UPDATE_CONFLICT. The report writes one
+# row: the recommendation's own advice when there is one, else the count; the live scan never runs this rule. It is a
+# warning when a crash or a failed start of this report names one of those mods, else info.
+id: issue.mod.update-conflict
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.mod.update_conflict_count
+  at_least: 1
+result:
+  severity:
+    cases:
+      - when:
+          fact: report.mod.update_conflict_confirmed
+          at_least: 1
+        severity: warning
+    else: info
+  link: mods
+  window: report
+text:
+  title: Mod update or compat conflict
+  summary: "Mod version or compat conflict detected."

@@ -1,0 +1,175 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "analyze_no_rollups": {
+      "census_at": "2026-07-29T00:11:58Z",
+      "classifiers": [],
+      "correlated_with_mspt": false,
+      "correlation": {
+        "correlated": false,
+        "minutes": 0
+      },
+      "dimensions": [
+        {
+          "baseline": {
+            "chunks_p95": 0.0,
+            "entities_p50": 0.0,
+            "entities_p95": 0.0,
+            "sample_minutes": 0
+          },
+          "entities": 5200,
+          "forced_chunks": 4,
+          "id": "minecraft:overworld",
+          "items": 200,
+          "items_baseline": 200.0,
+          "label": "Overworld",
+          "living": 4800,
+          "loaded_chunks": 640,
+          "players": 2,
+          "top_types": [
+            {
+              "count": 2100,
+              "type": "minecraft:zombie"
+            },
+            {
+              "count": 900,
+              "type": "minecraft:cow"
+            }
+          ],
+          "unattended": false
+        }
+      ],
+      "learning": true,
+      "streaks": {}
+    },
+    "rich_baseline_scans": [
+      {
+        "classifiers": [],
+        "scan": 1,
+        "streaks": {
+          "mob_spike:minecraft:overworld": 1
+        }
+      },
+      {
+        "classifiers": [],
+        "scan": 2,
+        "streaks": {
+          "mob_spike:minecraft:overworld": 2
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "4,800 living entities in Overworld — total load is 2.7x the quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 5200,
+              "forced_chunks": 4,
+              "items": 200,
+              "loaded_chunks": 640
+            },
+            "headline": "Mob spike in Overworld",
+            "kind": "mob_spike",
+            "next_steps": [
+              "Check spawners, farms, and mob grinders in Overworld",
+              "Confirm entity cramming / despawn settings are intentional",
+              "Capture a Spark profile for entity type hotspots"
+            ],
+            "sustained_scans": 3
+          }
+        ],
+        "scan": 3,
+        "streaks": {
+          "mob_spike:minecraft:overworld": 3
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "4,800 living entities in Overworld — total load is 2.7x the quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 5200,
+              "forced_chunks": 4,
+              "items": 200,
+              "loaded_chunks": 640
+            },
+            "headline": "Mob spike in Overworld",
+            "kind": "mob_spike",
+            "next_steps": [
+              "Check spawners, farms, and mob grinders in Overworld",
+              "Confirm entity cramming / despawn settings are intentional",
+              "Capture a Spark profile for entity type hotspots"
+            ],
+            "sustained_scans": 4
+          }
+        ],
+        "scan": 4,
+        "streaks": {
+          "mob_spike:minecraft:overworld": 4
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "4,800 living entities in Overworld — total load is 2.7x the quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 5200,
+              "forced_chunks": 4,
+              "items": 200,
+              "loaded_chunks": 640
+            },
+            "headline": "Mob spike in Overworld",
+            "kind": "mob_spike",
+            "next_steps": [
+              "Check spawners, farms, and mob grinders in Overworld",
+              "Confirm entity cramming / despawn settings are intentional",
+              "Capture a Spark profile for entity type hotspots"
+            ],
+            "sustained_scans": 5
+          }
+        ],
+        "scan": 5,
+        "streaks": {
+          "mob_spike:minecraft:overworld": 5
+        }
+      }
+    ],
+    "thin_baseline_learning_scans": [
+      {
+        "classifiers": [],
+        "scan": 1,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 2,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 3,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 4,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 5,
+        "streaks": {}
+      }
+    ]
+  },
+  "case": "world-census-mob-spike",
+  "kind": "world_census",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

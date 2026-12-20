@@ -1,0 +1,15 @@
+# At least two minutes were slow while nobody was online.
+id: insight.lag.outlier-idle
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: insights.outlier_idle.count
+  at_least: 2
+result:
+  severity: warning
+text:
+  title: High MSPT with no players
+  summary: "The server was slow while empty. Check backups, autosave, Chunky and force-loaded chunks."

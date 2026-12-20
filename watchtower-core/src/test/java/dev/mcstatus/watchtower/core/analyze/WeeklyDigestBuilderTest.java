@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -41,7 +43,7 @@ class WeeklyDigestBuilderTest {
         JsonObject cache = stripMeta(root);
 
         JsonObject entry = WeeklyDigestBuilder.build(
-                cache, scorecard, rows, priorHistory, "auto", SETTINGS, FIXTURE_NOW);
+                cache, scorecard, rows, priorHistory, "auto", SETTINGS, FIXTURE_NOW, limits());
         assertNotNull(entry);
 
         assertEquals(expected.get("grade").getAsString(), entry.get("grade").getAsString());
@@ -74,7 +76,7 @@ class WeeklyDigestBuilderTest {
         JsonObject cache = stripMeta(root);
 
         JsonObject entry = WeeklyDigestBuilder.build(
-                cache, scorecard, rows, null, "auto", SETTINGS, FIXTURE_NOW);
+                cache, scorecard, rows, null, "auto", SETTINGS, FIXTURE_NOW, limits());
         assertNotNull(entry);
 
         assertEquals(expected.get("grade").getAsString(), entry.get("grade").getAsString());
@@ -98,6 +100,19 @@ class WeeklyDigestBuilderTest {
         }
     }
 
+    /** The headline is a sentence about the week. It carries no time stamp and no "Grade at digest" prefix. */
+    @Test
+    void headlineHasNoSnapshotTime() {
+        JsonObject scorecard = new JsonObject();
+        scorecard.addProperty("grade", "healthy");
+        scorecard.addProperty("grade_word", "Healthy");
+        JsonObject entry = WeeklyDigestBuilder.build(
+                new JsonObject(), scorecard, List.of(), null, "auto", SETTINGS, FIXTURE_NOW, limits());
+        assertEquals("No crashes this week.", entry.get("headline").getAsString());
+        assertEquals(entry.get("headline").getAsString(), entry.get("summary").getAsString());
+        assertFalse(entry.get("summary").getAsString().contains("UTC"));
+    }
+
     @Test
     void disabledYieldsNull() {
         JsonObject scorecard = new JsonObject();
@@ -105,7 +120,7 @@ class WeeklyDigestBuilderTest {
         scorecard.addProperty("grade_word", "Healthy");
         WeeklyDigestBuilder.Settings disabled = new WeeklyDigestBuilder.Settings(false, 7, 8);
         assertNull(WeeklyDigestBuilder.build(
-                new JsonObject(), scorecard, List.of(), null, "auto", disabled, FIXTURE_NOW));
+                new JsonObject(), scorecard, List.of(), null, "auto", disabled, FIXTURE_NOW, limits()));
     }
 
     @Test
@@ -143,9 +158,9 @@ class WeeklyDigestBuilderTest {
         JsonObject cache = stripMeta(root);
 
         JsonObject auto = WeeklyDigestBuilder.build(
-                cache, scorecard, rows, priorHistory, "auto", SETTINGS, FIXTURE_NOW);
+                cache, scorecard, rows, priorHistory, "auto", SETTINGS, FIXTURE_NOW, limits());
         JsonObject manual = WeeklyDigestBuilder.build(
-                cache, scorecard, rows, priorHistory, "manual", SETTINGS, FIXTURE_NOW);
+                cache, scorecard, rows, priorHistory, "manual", SETTINGS, FIXTURE_NOW, limits());
         assertNotNull(auto);
         assertNotNull(manual);
         assertEquals("auto", auto.get("trigger").getAsString());
@@ -155,6 +170,58 @@ class WeeklyDigestBuilderTest {
         manual.remove("trigger");
         assertEquals(auto, manual);
     }
+
+
+    // ---- wording pins: the disk and performance lines, piece by piece
+
+    private static JsonObject lineFor(String area, String disk, String perf) {
+        JsonObject ops = new JsonObject();
+        JsonObject scorecard = new JsonObject();
+        scorecard.addProperty("grade", "healthy");
+        scorecard.addProperty("grade_word", "Healthy");
+        ops.add("disk_projection", JsonParser.parseString(disk).getAsJsonObject());
+        List<JsonObject> rows = new ArrayList<>();
+        for (int i = 0; i < 120; i++) {
+            rows.add(JsonParser.parseString("{\"ts\":\"2026-07-28T1" + (i % 6) + ":" + (10 + i % 40)
+                    + ":00Z\",\"tps_avg\":20,\"mspt_avg\":" + perf + "}").getAsJsonObject());
+        }
+        JsonObject entry = WeeklyDigestBuilder.build(ops, scorecard, rows, null, "auto", SETTINGS, FIXTURE_NOW, limits());
+        for (JsonElement el : entry.getAsJsonArray("lines")) {
+            if (area.equals(el.getAsJsonObject().get("area").getAsString())) {
+                return el.getAsJsonObject();
+            }
+        }
+        return null;
+    }
+
+    @Test
+    void diskLinePieces() {
+        assertEquals("57% full, grew about 14.7 GB this week, about 174 days until full",
+                lineFor("disk", "{\"confidence\":\"ok\",\"disk_use_pct\":57,\"fill_rate_gb_per_day\":2.1,"
+                        + "\"days_until_full\":173.5}", "10").get("text").getAsString());
+        assertEquals("57% full, shrank about 2.5 GB this week",
+                lineFor("disk", "{\"confidence\":\"ok\",\"disk_use_pct\":57,\"fill_rate_gb_per_day\":-0.357}", "10")
+                        .get("text").getAsString());
+        assertEquals("57% full", lineFor("disk", "{\"confidence\":\"ok\",\"disk_use_pct\":57,"
+                + "\"fill_rate_gb_per_day\":0.001}", "10").get("text").getAsString());
+        assertNull(lineFor("disk", "{\"confidence\":\"low\",\"disk_use_pct\":57}", "10"));
+    }
+
+    @Test
+    void performanceLineHasAWholeNumberWithoutADecimal() {
+        assertEquals("Tick time averaged 10 ms, too little data to compare with last week",
+                lineFor("performance", "{}", "10").get("text").getAsString());
+    }
+
+    @Test
+    void unknownGradeWordWhenScorecardHasNoGrade() throws Exception {
+        JsonObject entry = WeeklyDigestBuilder.build(new JsonObject(), null, List.of(), null, "auto", SETTINGS,
+                FIXTURE_NOW, limits());
+        assertEquals("Unknown", entry.get("grade_word").getAsString());
+        assertEquals("No crashes this week.", entry.get("summary").getAsString());
+    }
+
+
 
     private static JsonObject loadFixture(String name) throws Exception {
         Path path = Path.of("..", "samples", "fixtures", "ops-cache", name);
@@ -195,5 +262,9 @@ class WeeklyDigestBuilderTest {
             }
         }
         return new JsonArray();
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

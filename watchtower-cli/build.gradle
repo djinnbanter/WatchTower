@@ -1,5 +1,7 @@
 plugins {
     id 'java'
+    // InstalledRulebook (signed-rulebook test kit) lives in src/testFixtures; the common module's tests use it too.
+    id 'java-test-fixtures'
 }
 
 group = 'dev.mcstatus.watchtower'
@@ -13,9 +15,12 @@ repositories {
 
 dependencies {
     implementation project(':watchtower-core')
-    testImplementation platform('org.junit:junit-bom:5.11.4')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testFixturesImplementation project(':watchtower-core')
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
+    // Tests only: a real database file needs the driver. The fat jar (runtimeClasspath) never sees it.
+    testImplementation libs.sqlite.jdbc
 }
 
 base {
@@ -42,12 +47,16 @@ tasks.register('fatJar', Jar) {
         }
     }
     manifest {
-        attributes('Main-Class': 'dev.mcstatus.watchtower.cli.DrCliMain')
+        attributes('Main-Class': 'dev.mcstatus.watchtower.cli.DrCliMain', 'Implementation-Version': rootProject.ext.wtBuildVersion, 'Implementation-Title': 'watchtower-cli')
     }
 }
 
+// java-test-fixtures makes the test classpath resolve this project through its jar. That jar used to be
+// disabled, so the tests only compiled when an old fat jar (same file name) happened to sit in build/libs.
+// Keep a thin jar for that, out of build/libs so the release folder still holds just the fat jar.
 tasks.named('jar') {
-    enabled = false
+    archiveClassifier = 'plain'
+    destinationDirectory = layout.buildDirectory.dir('plain-libs')
 }
 
 // The DR CLI stays driverless: no SQLite classes and no private resources in the fat jar.

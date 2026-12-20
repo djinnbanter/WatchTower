@@ -19,23 +19,31 @@ configurations {
     }
 }
 
+// The mod-and-CLI findings test needs the CLI classes and its signed-rulebook test helper.
+evaluationDependsOn(':watchtower-cli')
+evaluationDependsOn(':watchtower-core')
+
 dependencies {
     api project(':watchtower-core')
 
     // Auth / TOTP compile (embedded into mod JAR via glue jarJar)
-    implementation 'dev.samstevens.totp:totp:1.7.1'
-    implementation 'com.google.zxing:core:3.4.0'
-    implementation 'com.google.zxing:javase:3.4.0'
-    implementation 'commons-codec:commons-codec:1.13'
+    implementation libs.totp
+    implementation libs.zxing.core
+    implementation libs.zxing.javase
+    implementation libs.commons.codec
 
     // SLF4J API only — implementation provided by NeoForge at runtime
-    compileOnly 'org.slf4j:slf4j-api:2.0.16'
+    compileOnly libs.slf4j.api
 
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
-    testImplementation 'org.slf4j:slf4j-api:2.0.16'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.16'
-    sqliteDriverTest "org.xerial:sqlite-jdbc:${rootProject.property('sqlite_jdbc_version')}"
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.junit.jupiter
+    testImplementation project(':watchtower-cli').sourceSets.main.output
+    testImplementation project(':watchtower-cli').sourceSets.testFixtures.output
+    testImplementation project(':watchtower-core').sourceSets.storageHooks.output
+    testImplementation libs.slf4j.api
+    testRuntimeOnly libs.junit.platform.launcher
+    testRuntimeOnly libs.slf4j.simple
+    sqliteDriverTest libs.sqlite.jdbc
 }
 
 // Passes the resolved driver jar and a build-folder native dir to the test JVM (configuration-cache safe).
@@ -59,6 +67,8 @@ abstract class SqliteTestArgs implements CommandLineArgumentProvider {
 
 tasks.named('test', Test).configure {
     useJUnitPlatform()
+    // R45: -Dwire.record=true makes WireShapeRecorder write contracts/wire/ instead of comparing.
+    ['wire.record'].each { k -> if (System.getProperty(k)) { systemProperty k, System.getProperty(k) } }
     jvmArgumentProviders.add(objects.newInstance(SqliteTestArgs).tap {
         driver.from(configurations.sqliteDriverTest)
         nativeDir.set(layout.buildDirectory.dir('sqlite-test-native'))
@@ -76,4 +86,11 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Version': version
         )
     }
+}
+
+tasks.register('printRoutes', JavaExec) {
+    group = 'watchtower'
+    description = 'Print the dashboard route table as JSON.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.mcstatus.watchtower.PrintRoutes'
 }

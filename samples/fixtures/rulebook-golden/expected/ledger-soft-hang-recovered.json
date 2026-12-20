@@ -1,0 +1,19 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "loaded": [],
+    "missed_pass": [],
+    "pass1": [],
+    "pass2_evidence_gone": [],
+    "pass3_inputs_cleared": [],
+    "soft_hang_detected": []
+  },
+  "case": "ledger-soft-hang-recovered",
+  "kind": "ledger",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-21T12:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

@@ -5,6 +5,8 @@ import com.google.gson.JsonParser;
 import dev.mcstatus.watchtower.core.intel.IntelligencePackCatalog;
 import dev.mcstatus.watchtower.core.intel.IntelligencePackSchema;
 import dev.mcstatus.watchtower.core.ops.IssuesLiveRecord;
+import dev.mcstatus.watchtower.core.ops.LiveRuleSupport;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -20,13 +22,14 @@ class ClientOnServerConditionTest {
     @Test
     void detectEmitsHighConfidenceIrisAndOffIsEmpty() throws Exception {
         JsonObject cache = loadFixture("samples/fixtures/issues-live/client-on-server-band.json");
-        List<IssuesLiveRecord> on = ClientOnServerCondition.detect(cache, true);
-        assertEquals("CLIENT_ON_SERVER:IRIS", on.get(0).normalizedKey());
-        assertTrue(ClientOnServerCondition.detect(cache, false).isEmpty());
+        List<IssuesLiveRecord> on = LiveRuleSupport.raise(cache);
+        assertEquals("CLIENT_ON_SERVER:IRIS", LiveRuleSupport.one(on, "issue.mod.client-on-server.iris").legacyKey().toUpperCase(java.util.Locale.ROOT));
+        assertEquals(1, on.size());
+        assertTrue(LiveRuleSupport.raise(cache, List.of(), RulebookService.builtin(), LiveRuleSupport.NOW, false).isEmpty());
     }
 
     @Test
-    void packReplacesClientOnServerWords() throws Exception {
+    void packNoLongerReplacesClientOnServerWords() throws Exception {
         IntelligencePackCatalog.install(new IntelligencePackSchema.LoadResult(
                 "published", "2",
                 java.util.List.of(new IntelligencePackSchema.Rule(
@@ -35,10 +38,13 @@ class ClientOnServerConditionTest {
                 java.util.List.of()));
         try {
             JsonObject cache = loadFixture("samples/fixtures/issues-live/client-on-server-band.json");
-            List<IssuesLiveRecord> on = ClientOnServerCondition.detect(cache, true);
-            assertEquals("CLIENT_ON_SERVER:IRIS", on.get(0).normalizedKey());
-            assertEquals("Pack summary.", on.get(0).message());
-            assertTrue(ClientOnServerCondition.detect(cache, false).isEmpty());
+            List<IssuesLiveRecord> on = LiveRuleSupport.raise(cache);
+            IssuesLiveRecord row = LiveRuleSupport.one(on, "issue.mod.client-on-server.iris");
+            assertEquals("CLIENT_ON_SERVER:IRIS", row.legacyKey().toUpperCase(java.util.Locale.ROOT));
+            assertEquals("Iris looks like a mod for the game client. WatchTower found no failure of it on this server. "
+                    + "About the mod: Known client-only shader mod", row.message());
+            assertTrue(LiveRuleSupport.raise(cache, List.of(), RulebookService.builtin(), LiveRuleSupport.NOW, false)
+                    .isEmpty());
         } finally {
             IntelligencePackCatalog.clearActive();
         }

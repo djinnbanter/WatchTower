@@ -1,0 +1,13 @@
+{
+  "java": "21.0.5",
+  "java_vendor": "Eclipse Adoptium",
+  "loader": "NeoForge",
+  "loader_version": "21.1.233",
+  "minecraft": "1.21.1",
+  "panel": {},
+  "spark": {
+    "loaded": true,
+    "version": "1.10.119"
+  },
+  "watchtower": "2.0.0"
+}

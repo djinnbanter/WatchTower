@@ -1,0 +1,24 @@
+{
+  "route": "/api/accounts",
+  "fields": {
+    "accounts": ["array"],
+    "accounts[]": ["object"],
+    "accounts[].can_compose_support": ["boolean"],
+    "accounts[].can_disable_mods": ["boolean"],
+    "accounts[].can_edit_configs": ["boolean"],
+    "accounts[].can_mutate_mods": ["boolean"],
+    "accounts[].can_review_crashes": ["boolean"],
+    "accounts[].capabilities": ["array"],
+    "accounts[].capabilities[]": ["string"],
+    "accounts[].created_at": ["string"],
+    "accounts[].disabled": ["boolean"],
+    "accounts[].id": ["string"],
+    "accounts[].is_you": ["boolean"],
+    "accounts[].last_login_at": {"types":["string"],"optional":true},
+    "accounts[].minecraft_name": {"types":["string"],"optional":true,"source":"live"},
+    "accounts[].minecraft_uuid": {"types":["string"],"optional":true,"source":"live"},
+    "accounts[].role": ["string"],
+    "accounts[].totp_enabled": ["boolean"],
+    "accounts[].username": ["string"]
+  }
+}

@@ -1,0 +1,21 @@
+# Config files the Activity page never reports as changed. Mods re-save these at every start, or they are pictures and
+# backup copies that say nothing about how the server is set up. Each item is a path from the server folder with "/"
+# between folders. "*" matches any characters inside one folder name, "**" matches any number of folders. Capital letters
+# do not matter. Read by core/ops/PackChangeActivityScanner.java.
+- name: list.activity.config_ignore
+  items:
+    - "config/fml.toml"
+    - "config/fancymenu/assets/**"
+    - "config/fancymenu/panoramas/**"
+    - "config/worldedit/.archive-unpack/**"
+    - "**/*.png"
+    - "**/*.jpg"
+    - "**/*.jpeg"
+    - "**/*.gif"
+    - "**/*.ogg"
+    - "**/*.icns"
+    - "**/*.backup*"
+    - "**/*.bak"
+    - "**/*.bak.*"
+    - "**/*.old"
+    - "**/*.lock"

@@ -1,0 +1,28 @@
+# A view or simulation distance a little under the usual band, but above the very-low line. It still reads fine.
+id: advice.properties.fine-below-band
+shows_on: advice
+priority: 600
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+      - fact: properties.row.key
+        equals: view-distance
+      - fact: properties.row.value_num
+        below: {limit: limit.properties.view_distance.fine_min}
+    - all:
+      - fact: properties.row.key
+        equals: simulation-distance
+      - fact: properties.row.value_num
+        below: {limit: limit.properties.simulation_distance.fine_min}
+result:
+  verdict: fine
+  severity: info
+  data:
+    family: properties.audit
+    branch: below_band
+text:
+  title: A little below the usual range
+  summary: The value is a little below the usual range but fine for many packs.

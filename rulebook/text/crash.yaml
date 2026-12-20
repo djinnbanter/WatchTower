@@ -1,0 +1,1079 @@
+# Issue and action sentences FactsBuilder writes for stops, session kills, out-of-memory and crash reports.
+# The action entries are numbered in the order the Recommended Actions list shows them.
+- name: text.crash.action.server_down_1
+  text: "Start the server from your panel or service manager."
+- name: text.crash.action.server_down_2
+  text: "Check full report for last log lines and crash reports."
+- name: text.crash.action.abnormal_stop_1
+  text: "Server stopped without a clean 'Stopping server' message — likely crash, hang, or process kill."
+- name: text.crash.action.abnormal_stop_2
+  text: "Avoid running the server attached to an SSH terminal; use systemd, screen, or tmux."
+- name: text.crash.action.abnormal_stop_3
+  text: "Check panel/service logs and kernel OOM entries in the full report."
+- name: text.crash.action.session_attach_1
+  text: "Panel or server process may be tied to an SSH/su session that closed."
+- name: text.crash.action.session_attach_2
+  text: "Run Crafty/your panel as a systemd service so disconnects do not kill Minecraft."
+- name: text.crash.action.session_attach_historical_1
+  text: "A past su/SSH session kill was recorded in this window — ensure Crafty runs as a service."
+- name: text.crash.action.oom_1
+  text: "Review JVM heap (-Xmx) and reduce chunk loaders / pregen aggressiveness."
+- name: text.crash.action.oom_2
+  text: "Check for OutOfMemoryError or kernel OOM lines in the full report."
+- name: text.crash.action.oom_heap_1
+  text: "Back up the server first. Raise -Xmx only if the machine still has free RAM after it; leave about 1 to 1.5 GB for the operating system."
+- name: text.crash.action.oom_heap_2
+  text: "If it comes back after a bigger -Xmx, a mod may be leaking memory: take a Spark heap summary (/spark heapsummary) and look at the top entries."
+- name: text.crash.action.oom_native_1
+  text: "Do not raise -Xmx first. If the error says \"unable to create native thread\", the machine either ran out of memory or hit a limit on how many threads or processes the server may start. Ask your host about the process limit, and check free RAM. If it says \"Direct buffer memory\", check -XX:MaxDirectMemorySize and free RAM."
+- name: text.crash.action.oom_native_2
+  text: "Review mods that allocate off-heap buffers; prefer FerriteCore / ModernFix guidance."
+- name: text.crash.action.oom_metaspace_1
+  text: "Raising -Xmx will not help. Check -XX:MaxMetaspaceSize in your start flags and raise it or remove it."
+- name: text.crash.action.oom_metaspace_2
+  text: "If you did not set it, a mod may be loading classes without end. Look at the mods added before the crashes began."
+- name: text.crash.action.crash_report_1
+  text: "Open the new crash report under crash-reports/ and address the mod or config cited."
+- name: text.crash.action.crash_report_2
+  text: "Acknowledge each report after review so health reflects current risk."
+- name: text.crash.issue_server_down
+  text: "Minecraft Java process is not running but logs show activity in the lookback window."
+- name: text.crash.issue_abnormal_stop
+  text: "Logs stopped without a clean shutdown message."
+- name: text.crash.issue_abnormal_stop_gap
+  args: [minutes]
+  text: "Logging stopped ~{minutes} minutes ago with no clean shutdown."
+- name: text.crash.issue_abnormal_stop_startup
+  text: "The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup."
+- name: text.crash.issue_session_attach
+  text: "A user session closed around the time the server stopped — common when the panel runs inside SSH/su."
+- name: text.crash.issue_session_attach_historical
+  args: [count, suffix]
+  text: "Crafty su session closed ({count} instance{suffix} in window) — server has since recovered."
+- name: text.crash.evidence_su_crafty
+  args: [count, times]
+  text: "{count} su crafty session close(s): {times}"
+- name: text.crash.issue_oom
+  text: "Out-of-memory condition detected in logs or kernel journal."
+- name: text.crash.issue_oom_historical
+  text: "The host ran out of memory before this boot."
+- name: text.crash.issue_oom_native
+  text: "Java ran out of memory outside the heap (direct buffers, threads or native memory)."
+- name: text.crash.issue_oom_heap
+  text: "Java ran out of heap memory (the game's main memory)."
+- name: text.crash.issue_oom_metaspace
+  text: "Java ran out of Metaspace, the memory that holds loaded classes. Raising -Xmx will not fix it."
+- name: text.crash.issue_crash_report
+  args: [names]
+  text: "New crash report(s) in lookback window: {names}"
+- name: text.crash.issue_crash_report_latest
+  args: [label]
+  text: " — Latest: {label}"
+# CrashNarrator: the plain-English crash sentence, the short cause label and the fix hints for each kind of crash.
+- name: text.crash.narrator.mixin_load_with_mod
+  args: [config, mod]
+  text: "Mixin config {config} failed while loading mod {mod}. Update or remove that mod."
+- name: text.crash.narrator.mixin_load_config_only
+  args: [config]
+  text: "Mixin config {config} failed to load. Identify the owning mod and update or remove it."
+- name: text.crash.narrator.mixin_load_generic
+  text: "A mixin config failed to initialise during mod loading."
+- name: text.crash.narrator.mixin_inject_with_mod
+  args: [mod]
+  text: "Mixin from mod {mod} could not attach to the code it expects. This {mod} may be made for another version of Minecraft or of the mod it changes."
+- name: text.crash.narrator.mixin_inject_generic
+  text: "A mixin could not attach to the code it expects. The mod it comes from may be made for another version of Minecraft or of the mod it changes."
+- name: text.crash.narrator.hint_mixin_inject_backup
+  text: "Back up the server first."
+- name: text.crash.narrator.hint_mixin_inject_update
+  args: [mod]
+  text: "Use a version of {mod} that is made for this Minecraft version and for the mod it changes. If there is none, take {mod} out."
+- name: text.crash.narrator.hint_mixin_inject_update_generic
+  text: "Find the mod the mixin comes from in the crash report. Use a version of it that is made for this Minecraft version and for the mod it changes."
+- name: text.crash.narrator.cause_mixin_load
+  text: "Mixin load failure"
+- name: text.crash.narrator.mixin_conflict_pair
+  args: [mod, other]
+  text: "Mixin conflict between {mod} and {other}. Update both mods."
+- name: text.crash.narrator.mixin_conflict_generic
+  text: "Two mods' mixins conflict during apply. Update or remove one of them."
+- name: text.crash.narrator.cause_mixin_conflict
+  text: "Mixin conflict"
+- name: text.crash.narrator.config_corrupt
+  text: "A mod SERVER config (.toml) failed to parse. Back up the server, then correct the file."
+- name: text.crash.narrator.cause_config_corrupt
+  text: "Corrupt server config"
+- name: text.crash.narrator.asset_location_default
+  text: "a resource path"
+- name: text.crash.narrator.asset_invalid
+  args: [location]
+  text: "Invalid resource location {location}. Fix the illegal characters in the datapack or mod that owns it."
+- name: text.crash.narrator.cause_asset_invalid
+  text: "Invalid asset path"
+- name: text.crash.narrator.duplicate_mods
+  text: "Duplicate mod jars blocked boot. Remove the duplicate from mods/."
+- name: text.crash.narrator.cause_duplicate_mods
+  text: "Duplicate mods"
+- name: text.crash.narrator.worldgen_cycle
+  text: "World generation data failed to load. Remove or update the biome/terrain mod or datapack the error names."
+- name: text.crash.narrator.cause_worldgen_cycle
+  text: "Worldgen feature cycle"
+- name: text.crash.narrator.ferritecore_compat
+  text: "A mod read a block table that FerriteCore removes to save memory. Back up config/ferritecore-mixin.toml, set populateNeighborTable = true, and restart. This uses a little more memory. Report the crash to FerriteCore as its message asks."
+- name: text.crash.narrator.cause_ferritecore_compat
+  text: "FerriteCore compat"
+- name: text.crash.narrator.ecosystem_default
+  text: "Create ecosystem"
+- name: text.crash.narrator.ecosystem_mismatch
+  args: [mod]
+  text: "Ecosystem mismatch for {mod}. Align Create/Railways/addon versions or update the gated mod."
+- name: text.crash.narrator.cause_ecosystem_mismatch
+  text: "Mod ecosystem mismatch"
+- name: text.crash.narrator.kubejs_script
+  text: "KubeJS datapack failed to parse. Fix or remove the broken script under kubejs/data."
+- name: text.crash.narrator.cause_kubejs_script
+  text: "KubeJS script error"
+- name: text.crash.narrator.who_default
+  text: "A mod"
+- name: text.crash.narrator.dependency_unknown_installed
+  args: [who, dep, range]
+  text: "{who} needs {dep} {range}."
+- name: text.crash.narrator.dependency_too_old
+  args: [who, dep, range, has]
+  text: "{who} needs {dep} {range}, but the server has {dep} {has}."
+- name: text.crash.narrator.dependency_not_installed
+  args: [who, dep, range]
+  text: "{who} needs {dep} {range}, and {dep} is not installed."
+- name: text.crash.narrator.dependency_pair
+  args: [requirer, dep, range]
+  text: "{requirer} needs {dep} {range}"
+- name: text.crash.narrator.dependency_pair_has
+  args: [requirer, dep, range, has]
+  text: "{requirer} needs {dep} {range} (the server has {has})"
+- name: text.crash.narrator.dependency_pair_missing
+  args: [requirer, dep, range]
+  text: "{requirer} needs {dep} {range} (not installed)"
+- name: text.crash.narrator.dependency_pairs
+  args: [list]
+  text: "These mods are missing what they need: {list}."
+- name: text.crash.narrator.cause_dependency_too_old
+  text: "Required mod too old"
+- name: text.crash.narrator.dependency_also
+  args: [reason]
+  text: "The log also says: \"{reason}\""
+- name: text.crash.narrator.cause_dependency_range
+  text: "Required mod version not accepted"
+- name: text.crash.narrator.cause_dependency_missing
+  text: "Required mod missing"
+- name: text.crash.narrator.cause_dependency_unclear
+  text: "Required mod missing or the wrong version"
+- name: text.crash.narrator.dependency_unstated_mod
+  args: [mod]
+  text: "{mod} needs another mod that is missing or the wrong version. This report does not say which one."
+- name: text.crash.narrator.dependency_unstated
+  text: "A mod needs another mod that is missing or the wrong version. This report does not say which ones."
+- name: text.crash.narrator.client_on_server_mod
+  args: [mod]
+  text: "{mod} loads client code on the server. A dedicated server does not have that code, so it failed."
+- name: text.crash.narrator.client_on_server
+  text: "A mod loads client code on the server. A dedicated server does not have that code, so it failed. WatchTower cannot tell which mod from this log."
+- name: text.crash.narrator.mod_load_dependency
+  args: [mod]
+  text: "{mod} failed to load. WatchTower cannot tell why from this log."
+- name: text.crash.narrator.mod_load_generic
+  args: [mod]
+  text: "{mod} failed to load. WatchTower cannot tell why from this log."
+- name: text.crash.narrator.mod_load_reason
+  args: [mod, reason]
+  text: "{mod} failed to load. The log says: \"{reason}\""
+- name: text.crash.narrator.mod_load_unnamed_reason
+  args: [reason]
+  text: "A mod failed to load. The log says: \"{reason}\""
+- name: text.crash.narrator.mod_load_provider
+  args: [mod, provider]
+  text: "{mod} needs the language provider {provider}, and the server does not have one that fits."
+- name: text.crash.narrator.mod_load_list
+  args: [list]
+  text: "These mods failed to load: {list}"
+- name: text.crash.narrator.kotlin_missing_library
+  text: "Kotlin for Forge started but could not find its own Kotlin library."
+- name: text.crash.narrator.cause_kotlin_missing_library
+  text: "Missing Kotlin library"
+- name: text.crash.narrator.mod_load_unnamed
+  text: "A mod failed to load. WatchTower cannot tell which one, or why, from this log."
+- name: text.crash.narrator.mod_load_many
+  args: [count, list]
+  text: "{count} mods failed to load: {list}."
+- name: text.crash.narrator.cause_mod_load
+  text: "Mod failed to load"
+- name: text.crash.narrator.java_version_mismatch
+  text: "A jar needs a newer Java than the server runs."
+- name: text.crash.narrator.java_version_mismatch_versions
+  args: [needs, runs]
+  text: "A jar needs a newer Java than the server runs: it needs Java {needs}, and the server runs Java {runs}."
+- name: text.crash.narrator.cause_java_version_mismatch
+  text: "Java version mismatch"
+- name: text.crash.narrator.java_too_new
+  args: [needs]
+  text: "Something on the server was built for Java {needs}, which is newer than this Minecraft version uses. Either the server runs a Java that is too new, or one mod was built for a newer Java."
+- name: text.crash.narrator.cause_java_too_new
+  text: "Java version too new"
+- name: text.crash.narrator.file_locked
+  text: "A file or the world folder is locked by another process. Close other Minecraft/Java instances and retry."
+- name: text.crash.narrator.cause_file_locked
+  text: "File in use"
+- name: text.crash.narrator.world_data_corrupt
+  text: "World or chunk NBT data looks corrupt (ZLIB/EOF while loading). Restore the affected region from a backup."
+- name: text.crash.narrator.cause_world_data_corrupt
+  text: "Corrupt world data"
+- name: text.crash.narrator.stall_default
+  text: "map render"
+- name: text.crash.narrator.tick_hang_pregen
+  args: [stall, seconds]
+  text: "Server tick hang: {stall} blocked while Chunky pregen was active (~{seconds}s). Pause pregen or defer map render."
+- name: text.crash.narrator.cause_tick_hang_pregen
+  text: "Tick hang / pregen contention"
+- name: text.crash.narrator.server_hung
+  args: [seconds]
+  text: "The main server thread stopped responding for ~{seconds}s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod."
+- name: text.crash.narrator.cause_server_hung
+  text: "Server hung"
+- name: text.crash.narrator.oom_native
+  text: "The JVM ran out of native or direct memory."
+- name: text.crash.narrator.cause_oom_native
+  text: "Out of native memory"
+- name: text.crash.narrator.oom_metaspace
+  text: "Java ran out of Metaspace, the memory that holds loaded classes. This is not the heap, so raising -Xmx will not fix it."
+- name: text.crash.narrator.cause_oom_metaspace
+  text: "Out of Metaspace"
+- name: text.crash.narrator.oom_heap
+  text: "Java ran out of heap memory during play."
+- name: text.crash.narrator.cause_oom_heap
+  text: "Out of memory"
+- name: text.crash.narrator.create_contraption
+  args: [mod]
+  text: "Create contraption collision ({mod}). Stop the stuck assembly so the world can load, then update Create if needed."
+- name: text.crash.narrator.create_null_axis
+  args: [mod]
+  text: "Create crashed because a moving structure hit a block at its own centre ({mod})."
+- name: text.crash.narrator.create_crash
+  args: [mod]
+  text: "Create crashed during play ({mod}). Inspect the stack and update Create or matching addons if versions look wrong."
+- name: text.crash.narrator.mod_crash
+  args: [mod]
+  text: "The crash points to mod {mod}."
+- name: text.crash.narrator.mod_called_early
+  args: [mod, other]
+  text: "{mod} called {other} before {other} was ready. Update both mods, or remove {mod} to confirm."
+# Source for the three api_mismatch entries: the Java SE API notes for NoSuchMethodError and AbstractMethodError, which say
+# the error happens at run time when a class changed incompatibly after the code that calls it was built. LL4 G3.
+- name: text.crash.narrator.mod_api_mismatch
+  args: [mod, other]
+  text: "{mod} calls code that the installed {other} does not have. The two mods were built for different versions of each other."
+- name: text.crash.narrator.mod_api_lacks
+  args: [mod, other]
+  text: "{mod} does not have a method that the installed {other} asks it for. The two mods were built for different versions of each other."
+- name: text.crash.narrator.hint_api_mismatch_backup
+  text: "Back up the server first."
+- name: text.crash.narrator.hint_api_mismatch_update
+  args: [mod, other]
+  text: "Update {mod} and {other} together to versions built for each other. If that does not help, remove {mod} to confirm."
+- name: text.crash.narrator.cause_mod_crash
+  text: "Mod crash"
+- name: text.crash.narrator.host_resource
+  text: "A host or JVM resource limit was hit. Review CPU, RAM, and disk around the crash time."
+- name: text.crash.narrator.cause_host_resource
+  text: "Host resource limit"
+- name: text.crash.narrator.loader_bootstrap
+  text: "The mod loader failed while the server was starting, and WatchTower cannot tell the cause from this log."
+- name: text.crash.narrator.loader_failed
+  text: "The mod loader failed, and WatchTower cannot tell the cause from this log."
+- name: text.crash.narrator.cause_loader_bootstrap
+  text: "Loader bootstrap failure"
+# The unknown-crash sentence is built from four pieces; each optional piece starts with its own space.
+- name: text.crash.narrator.unknown_lead
+  text: "We could not determine a specific cause"
+- name: text.crash.narrator.data_file_corrupt
+  text: "A compressed data file could not be read, and it looks damaged. The lines around the error may name the file."
+- name: text.crash.narrator.cause_data_file_corrupt
+  text: "A compressed data file is damaged."
+- name: text.crash.narrator.disk_full
+  text: "A file could not be written because the disk has no free space or a storage limit was reached."
+- name: text.crash.narrator.cause_disk_full
+  text: "No free disk space"
+- name: text.crash.hint.disk_full_1
+  text: "Check the free space on the disk that holds the server folder, and the storage limit of your host. On Linux, also check inodes with df -i."
+- name: text.crash.hint.disk_full_2
+  text: "Back up the server first, to another disk, before you move or delete files."
+- name: text.crash.hint.disk_full_3
+  text: "When there is free space again, start the server."
+- name: text.crash.narrator.open_files
+  text: "A file could not be opened because the server reached its limit of open files."
+- name: text.crash.narrator.cause_open_files
+  text: "Open-file limit reached"
+- name: text.crash.hint.open_files_1
+  text: "Check the open-file limit of the running server process (on Linux: cat /proc/<pid>/limits). Under systemd the limit is LimitNOFILE in the service file, under Docker it is the container's ulimit."
+- name: text.crash.hint.open_files_2
+  text: "If it is low (1024 is common), raise it to 65536 in the service file or ask your host to raise it, then start the server."
+- name: text.crash.hint.open_files_3
+  text: "Back up the server first if you want to move files."
+- name: text.crash.narrator.file_access
+  text: "A file could not be read or written. The server had no permission, or the disk is read-only."
+- name: text.crash.narrator.cause_file_access
+  text: "No access to a file"
+- name: text.crash.hint.file_access_1
+  text: "Read the file path in the error, if the error names one."
+- name: text.crash.hint.file_access_2
+  text: "Check that the user that runs the server owns the server folder and has permission to write in it, and that the disk is not read-only."
+- name: text.crash.hint.file_access_3
+  text: "Back up the server first, before you change permissions or move files."
+- name: text.crash.narrator.registry_duplicate
+  text: "A registry key was registered twice."
+- name: text.crash.narrator.registry_unbound
+  text: "A registry value was used before it was registered."
+- name: text.crash.narrator.unknown_file
+  args: [file]
+  text: " for crash report {file}"
+- name: text.crash.narrator.unknown_time
+  args: [time]
+  text: " ({time})"
+- name: text.crash.narrator.unknown_mentions
+  args: [known]
+  text: " The report mentions: {known}."
+- name: text.crash.narrator.unknown_inside
+  args: [mod]
+  text: " The error was thrown inside {mod}, caller not known."
+- name: text.crash.narrator.cause_unknown
+  text: "Unknown"
+- name: text.crash.narrator.hint_mod_update
+  args: [mod]
+  text: "Update or reinstall {mod} from Modrinth or the official source"
+- name: text.crash.narrator.hint_mod_check_log
+  args: [mod]
+  text: "Check latest.log for missing dependencies for {mod}"
+- name: text.crash.narrator.hint_mod_find_failed
+  text: "Open latest.log and find which mod failed to load"
+- name: text.crash.narrator.hint_mod_install_dependency
+  text: "Install or update the dependency mod cited in the failure message"
+- name: text.crash.narrator.hint_mod_fix_listed
+  text: "Back up the server first. Then fix the problem named for each mod and start the server again."
+- name: text.crash.narrator.hint_mod_listed_one_by_one
+  text: "Back up the server first. Then update or remove the listed mods one at a time, starting with the first one, until the server starts."
+- name: text.crash.narrator.hint_mod_remove_recent
+  text: "Back up the server first. Then remove recently added mods one at a time until the server starts"
+- name: text.crash.narrator.hint_review_open_report
+  text: "Open the full crash report under crash-reports/ and read the root exception"
+- name: text.crash.narrator.hint_review_search
+  text: "Search the mod id or exception online or in your pack issue tracker"
+- name: text.crash.narrator.hint_review_mark_reviewed
+  text: "Mark reviewed after you confirm the crash is resolved or historical"
+# fix-plan.ts sentences copied word for word (R9). The Desk keeps its own copy until the Java port reads these.
+- name: text.crash.title.watchdog_pregen_mod
+  args: [mod]
+  text: "Server tick hang — map/pregen ({mod})"
+- name: text.crash.title.watchdog_pregen
+  text: "Hang during world gen / map render"
+- name: text.crash.title.watchdog
+  text: "Server tick hang"
+- name: text.crash.title.external_kill_oom
+  text: "Killed by the OS out-of-memory killer"
+- name: text.crash.title.external_kill
+  text: "Force-killed from outside the server"
+- name: text.crash.title.create_contraption
+  text: "Create contraption collision"
+- name: text.crash.title.create_runtime
+  text: "Create crashed while ticking"
+- name: text.crash.title.mod_runtime_mod
+  args: [mod]
+  text: "Mod crash ({mod})"
+- name: text.crash.title.mixin_load_mod
+  args: [mod]
+  text: "Mixin failed to load ({mod})"
+- name: text.crash.title.mixin_load
+  text: "Mixin config failed to load"
+- name: text.crash.title.mixin_conflict_mod
+  args: [mod]
+  text: "Mixin conflict ({mod})"
+- name: text.crash.title.mixin_conflict
+  text: "Mixin conflict between mods"
+- name: text.crash.title.duplicate_mods
+  text: "Duplicate mods installed"
+- name: text.crash.title.config_mod
+  args: [mod]
+  text: "Corrupt SERVER config ({mod})"
+- name: text.crash.title.config
+  text: "Corrupt SERVER config"
+- name: text.crash.title.asset_mod
+  args: [mod]
+  text: "Invalid resource location ({mod})"
+- name: text.crash.title.asset
+  text: "Invalid resource location"
+- name: text.crash.title.dependency_mod
+  args: [mod]
+  text: "Missing dependency ({mod})"
+- name: text.crash.title.dependency
+  text: "Missing or mismatched dependency"
+- name: text.crash.title.worldgen
+  text: "World generation data failed to load"
+- name: text.crash.title.compat_mod
+  args: [mod]
+  text: "Mod compatibility ({mod})"
+- name: text.crash.title.compat
+  text: "Mod compatibility issue"
+- name: text.crash.title.ecosystem_mod
+  args: [mod]
+  text: "Ecosystem mismatch ({mod})"
+- name: text.crash.title.ecosystem
+  text: "Mod ecosystem version mismatch"
+- name: text.crash.title.script_mod
+  args: [mod]
+  text: "Script/datapack parse ({mod})"
+- name: text.crash.title.script
+  text: "Script or datapack parse failure"
+- name: text.crash.title.platform_mismatch
+  text: "Java / class version mismatch"
+- name: text.crash.title.env_lock
+  text: "File locked by another process"
+- name: text.crash.title.mod_load_mod
+  args: [mod]
+  text: "Mod failed to load ({mod})"
+- name: text.crash.title.host
+  text: "Host / memory"
+- name: text.crash.title.crash
+  text: "Crash"
+- name: text.crash.confidence.high
+  text: "High"
+- name: text.crash.confidence.medium
+  text: "Medium"
+- name: text.crash.confidence.low
+  text: "Low"
+- name: text.crash.mod_name.default
+  text: "mod"
+- name: text.crash.mod_name.create
+  text: "Create"
+- name: text.crash.mod_name.createaddition
+  text: "Create Additions"
+- name: text.crash.mod_name.flywheel
+  text: "Flywheel"
+- name: text.crash.mod_name.chunky
+  text: "Chunky"
+- name: text.crash.mod_name.squaremap
+  text: "squaremap"
+- name: text.crash.step.mark_reviewed
+  text: "Mark reviewed when the crash is fixed or confirmed historical"
+- name: text.crash.step.update_to_version
+  args: [mod, version]
+  text: "Update {mod} to {version} on Modrinth"
+- name: text.crash.headline.pause_pregen_mod
+  args: [mod]
+  text: "Pause pregen / defer {mod}, then restart and watch for repeats"
+- name: text.crash.headline.pause_pregen_map_render
+  text: "Pause pregen / defer map render, then restart and watch for repeats"
+- name: text.crash.headline.watchdog_read_dump
+  text: "Read the watchdog thread dump, then pause pregen only if it appears there"
+- name: text.crash.headline.create_contraption
+  text: "Stop the stuck Create assembly so the world can load, then update Create if needed"
+- name: text.crash.headline.create_runtime
+  text: "Inspect the Create stack and update Create or matching addons if versions look wrong"
+- name: text.crash.headline.update_to_version
+  args: [mod, version]
+  text: "Update {mod} to {version}, then restart"
+- name: text.crash.headline.update_generic
+  args: [mod]
+  text: "Update {mod}, then restart and watch for repeats"
+- name: text.crash.headline.install_missing_dependency
+  args: [mod]
+  text: "Install the missing dependency for {mod}, then restart"
+- name: text.crash.headline.remove_or_replace
+  args: [mod]
+  text: "Remove or replace {mod}, then restart and confirm the crash is gone"
+- name: text.crash.headline.world_nbt
+  text: "Back up the world, then restore the affected region"
+- name: text.crash.headline.mixin_update_or_remove
+  args: [mod]
+  text: "Update or temporarily remove {mod}, then restart"
+- name: text.crash.headline.mixin_resolve
+  text: "Resolve the mixin conflict, then restart"
+- name: text.crash.headline.duplicate_mods
+  text: "Remove the duplicate jar from mods/, then restart"
+- name: text.crash.headline.config_mod
+  args: [mod]
+  text: "Back up, correct the SERVER config for {mod}, then restart"
+- name: text.crash.headline.config
+  text: "Back up, correct the SERVER config, then restart"
+- name: text.crash.headline.asset
+  text: "Fix the invalid resource location in the datapack/mod, then restart"
+- name: text.crash.headline.dependency_mod
+  args: [mod]
+  text: "Install or update the missing dependency for {mod}, then restart"
+- name: text.crash.headline.dependency
+  text: "Install or update the missing dependency / language provider, then restart"
+- name: text.crash.headline.worldgen
+  text: "Back up the server first, then fix or remove the datapack or mod the error names"
+- name: text.crash.headline.compat_mod
+  args: [mod]
+  text: "Adjust {mod} compat settings (or update), then restart"
+- name: text.crash.headline.compat
+  text: "Adjust FerriteCore / compat settings, then restart"
+- name: text.crash.headline.script
+  text: "Fix or remove the broken KubeJS/datapack script, then restart"
+- name: text.crash.headline.ecosystem
+  text: "Align Create / Railways (or related) versions, then restart"
+- name: text.crash.headline.platform_mismatch
+  text: "Change the Java version of the server, then restart"
+- name: text.crash.headline.env_lock
+  text: "Close other Minecraft/Java processes locking the file, then restart"
+- name: text.crash.headline.external_kill_oom
+  text: "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing"
+- name: text.crash.headline.external_kill
+  text: "Raise the panel stop / watchdog timeout so a slow save is not force-killed"
+- name: text.crash.headline.host_resource
+  text: "Review heap/native memory and host resources around the crash time"
+- name: text.crash.headline.mod_runtime_mod
+  args: [mod]
+  text: "Update or temporarily remove {mod}, then restart and watch for repeats"
+- name: text.crash.group.mod_runtime
+  text: "A mod crashed while the server was running"
+- name: text.crash.group.mod_load_dependency
+  text: "A mod is missing a dependency"
+- name: text.crash.group.mod_load_failed
+  text: "A mod failed to load"
+- name: text.crash.group.mod_client_on_server
+  text: "A mod loaded a client-only class on the server"
+- name: text.crash.group.mod_load_script
+  text: "A mod script failed to load"
+- name: text.crash.group.mod_load_mixin
+  text: "A mod's mixin failed to apply"
+- name: text.crash.group.mod_load_mixin_conflict
+  text: "Two mods' mixins clash"
+- name: text.crash.group.mod_load_duplicate
+  text: "The same mod is installed twice"
+- name: text.crash.group.mod_load_config
+  text: "A mod's config failed to load"
+- name: text.crash.group.mod_load_asset
+  text: "A mod's data or assets failed to load"
+- name: text.crash.group.mod_load_worldgen
+  text: "A mod's world generation data failed to load"
+- name: text.crash.group.mod_load_compat
+  text: "A mod does not support this game or loader version"
+- name: text.crash.group.mod_load_ecosystem
+  text: "A mod library or loader add-on failed"
+- name: text.crash.group.platform_mismatch
+  text: "Wrong loader or Minecraft version"
+- name: text.crash.group.env_lock
+  text: "Another process holds the world or server files"
+- name: text.crash.group.world_nbt_corrupt
+  text: "Corrupt world data"
+- name: text.crash.group.watchdog
+  text: "The server stopped responding"
+- name: text.crash.group.watchdog_followup
+  text: "Crash right after a watchdog stop"
+- name: text.crash.group.watchdog_pregen
+  text: "The server stopped responding during pregeneration"
+- name: text.crash.group.host_resource
+  text: "The host ran out of memory or another resource"
+- name: text.crash.group.external_kill
+  text: "The server was stopped from outside"
+- name: text.crash.group.loader
+  text: "The loader failed during startup"
+- name: text.crash.group.unknown
+  text: "Crash with no known cause"
+- name: text.crash.group.other
+  text: "Other crashes"
+- name: text.crash.group.other_kind
+  args: [kind]
+  text: "Other {kind} crashes"
+- name: text.crash.chip.killed
+  text: "Killed"
+- name: text.crash.chip.hang
+  text: "Hang"
+- name: text.crash.chip.host
+  text: "Host"
+- name: text.crash.chip.mod
+  text: "Mod"
+- name: text.crash.chip.other
+  text: "Other"
+- name: text.crash.step.update_from_to
+  args: [mod, installed, version]
+  text: "Update {mod} from {installed} to {version} (Modrinth build for your loader)"
+- name: text.crash.step.check_newer_build
+  args: [mod, installed]
+  text: "Check Modrinth for a {mod} build newer than {installed} that matches your loader"
+- name: text.crash.step.then_update_partner
+  args: [mod, installed, version]
+  text: "Then update {mod} from {installed} to {version} to satisfy jar dependencies"
+- name: text.crash.headline.mixin_update_with_partner
+  args: [mod, installed, version, partner, partner_version]
+  text: "Update {mod} {installed} → {version} (mixin conflicts with {partner} {partner_version})"
+- name: text.crash.headline.update_from_to
+  args: [mod, installed, version]
+  text: "Update {mod} from {installed} to {version}, then restart"
+- name: text.crash.headline.mixin_conflicts_with
+  args: [mod, installed, partner, partner_version]
+  text: "{mod} {installed} conflicts with {partner} {partner_version} — update {mod} on Modrinth"
+- name: text.crash.headline.update_arrow
+  args: [mod, installed, version]
+  text: "Update {mod} {installed} → {version}, then restart"
+# Fix hints and labels that CrashClassifier and ExternalKillDetector wrote as Java literals (R64 task 7). Words are the Java English, unchanged.
+- name: text.crash.hint.oom_native_1
+  text: "Native/direct memory exhausted — do not raise -Xmx as the first fix."
+- name: text.crash.hint.oom_native_2
+  text: "Lower direct-buffer / native pressure, or raise OS RAM / page file."
+- name: text.crash.hint.oom_native_3
+  text: "Check for native leaks (too many threads, worldgen, or conflicting render libs); FerriteCore / ModernFix tips can help."
+- name: text.crash.hint.oom_metaspace_1
+  text: "This is not the heap, so raising -Xmx will not fix it."
+- name: text.crash.hint.oom_metaspace_2
+  text: "Check -XX:MaxMetaspaceSize in your start flags. If it is set, raise it or remove it."
+- name: text.crash.hint.oom_metaspace_3
+  text: "If it is not set, a mod may be loading classes without end. Look at the mods added before the crashes began."
+- name: text.crash.hint.oom_heap_lowuse_1
+  args: [used, max]
+  text: "This report shows about {used} of {max} heap in use when it was written, so a bigger -Xmx may not be what is missing."
+- name: text.crash.hint.oom_heap_lowuse_2
+  text: "Look at what was loading just before the crash in latest.log."
+- name: text.crash.hint.kotlin_backup
+  text: "Back up the server first."
+- name: text.crash.hint.kotlin_reinstall
+  text: "Reinstall the full Kotlin for Forge jar in `mods/`."
+- name: text.crash.hint.java_version_1
+  text: "Back up the server first."
+- name: text.crash.hint.java_version_2
+  args: [needs, runs]
+  text: "Change the Java version of the server to Java {needs} or newer. It runs Java {runs} now."
+- name: text.crash.hint.java_version_module
+  args: [needs]
+  text: "A mod or library was built for Java {needs} or newer, and this server runs an older Java. Install Java {needs} or newer for the server, then start it again."
+- name: text.crash.hint.java_version_3
+  args: [needs]
+  text: "If your Minecraft version does not support Java {needs}, the jar may be made for another Minecraft version."
+- name: text.crash.hint.java_too_new_2
+  text: "Check which Java the server starts with. Minecraft before 26.1 runs on Java 21, and Minecraft 26.1 and newer on Java 25. If the server runs a newer Java than that, switch it to the right one."
+- name: text.crash.hint.java_too_new_3
+  args: [needs]
+  text: "If the server already runs the right Java, a mod was built for Java {needs}. Update or replace that mod with a build for your Minecraft version."
+- name: text.crash.hint.data_file_1
+  text: "Back up the server first."
+- name: text.crash.hint.data_file_2
+  text: "Find the file name in the lines around the error."
+- name: text.crash.hint.data_file_3
+  text: "Restore only that file from a backup. If no backup exists, ask in your support channel before deleting anything."
+- name: text.crash.hint.oom_heap_1
+  text: "Confirm the pack needs more heap before raising RAM — oversized packs and leaks look the same."
+- name: text.crash.hint.oom_heap_2
+  text: "Increase Java heap (-Xmx) only if the host still has free RAM; otherwise find leaks or shrink the pack."
+- name: text.crash.hint.oom_heap_3
+  text: "Check duplicate mods, oversized chunk loaders, or run Spark heap analysis."
+- name: text.crash.hint.external_kill_oom_1
+  text: "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed."
+- name: text.crash.hint.external_kill_oom_2
+  text: "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit."
+- name: text.crash.hint.external_kill_oom_3
+  text: "Open Insights → Configs for the RAM sizing advisor before changing flags."
+- name: text.crash.hint.external_kill_oom_4
+  text: "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
+- name: text.crash.hint.external_kill_panel_1
+  text: "The server was terminated from outside the JVM with no clean shutdown and no crash report."
+- name: text.crash.hint.external_kill_panel_2
+  text: "Raise the panel stop / watchdog timeout so a slow world save is not force-killed."
+- name: text.crash.hint.external_kill_panel_3
+  text: "Check panel logs around the kill time for stop / kill / restart commands."
+- name: text.crash.hint.external_kill_panel_kernel
+  text: "Kernel logs are unreadable here, so an OS out-of-memory kill cannot be ruled out — also check your memory limit in Insights → Configs."
+- name: text.crash.hint.mod_create_contraption_break
+  text: "Back up the world first. Then find the contraption controller or bearing and break it to stop the stuck assembly, so the world can load."
+- name: text.crash.hint.mod_create_contraption_reduce
+  text: "Reduce stress or split oversized contraptions near the crash location."
+- name: text.crash.hint.mod_create_contraption_known_npe
+  text: "Create 6.0.10 has a known contraption collision NPE — update Create when a fixed build is available, or temporarily roll back to 6.0.9."
+- name: text.crash.hint.mod_create_contraption_update
+  text: "Update Create if a newer NeoForge build exists; check the Create issue tracker for collision NPEs."
+- name: text.crash.hint.mod_create_null_axis_cause
+  text: "Create 6.0.10 can crash when a moving structure hits a block at its own centre. There is no fixed Create for this yet."
+- name: text.crash.hint.mod_create_null_axis_fix
+  text: "Back up the server first. Then either add the server-side mod Create OBB Collision Crash Fix, or go back to Create 6.0.9 (world compatibility not checked)."
+- name: text.crash.hint.mod_create_null_axis_other
+  text: "A moving structure hit a block at its own centre. This crash was reported on Create 6.0.10, and WatchTower has no checked fix for the version on this server. Back up the server first. Then check the Create issue tracker."
+- name: text.crash.hint.mod_create_contraption_addons
+  args: [addons]
+  text: "Also check collider-mixin addons ({addons}) for versions matching Create."
+- name: text.crash.hint.mod_create_update_matching
+  text: "Update Create to a matching NeoForge build, then restart and watch for repeats."
+- name: text.crash.hint.mod_create_inspect
+  text: "Inspect the Create stack frames and update matching Create addons if versions look mismatched."
+- name: text.crash.hint.mod_create_restart
+  text: "Restart the server and watch for repeats after any jar change."
+- name: text.crash.hint.mod_create_flywheel
+  text: "Flywheel appears on the stack — remove conflicting separate Flywheel jars (Create bundles the matching one)."
+- name: text.crash.hint.mod_update_or_remove
+  args: [mod]
+  text: "Back up the server first. Then update or temporarily remove mod '{mod}', and restart."
+- name: text.crash.hint.mod_redownload_jar
+  text: "Re-download the mod JAR from the official source — the jar may be corrupt."
+- name: text.crash.hint.mod_open_report
+  text: "Open the crash report and find the mod cited in the stack trace."
+- name: text.crash.hint.mod_update_or_remove_suspect
+  text: "Back up the server first. Once the report names a mod, update it or take it out, then restart the server."
+- name: text.crash.hint.mod_mixin_pair
+  text: "If mixins are involved, update both conflicting mods to versions tested together."
+- name: text.crash.hint.watchdog_pregen_1
+  text: "Pause Chunky / map pregen or reduce radius before changing RAM or other settings."
+- name: text.crash.hint.watchdog_pregen_2
+  args: [mod]
+  text: "Defer {mod} full render until pregen completes."
+- name: text.crash.hint.watchdog_pregen_3
+  text: "Restart the server and watch MSPT before re-enabling pregen."
+- name: text.crash.hint.watchdog_1
+  text: "Read the watchdog thread dump. The stuck stack names the hang (mod, worldgen or farm). Run a Spark profile (/spark profiler) or look at the server thread in the dump to see what the tick was doing."
+- name: text.crash.hint.watchdog_2
+  text: "If the dump shows saving or disk calls, check free disk space and disk speed. If it shows garbage collection, check memory (Insights). If it shows nothing in the game, the host may have paused or throttled the machine. Pause Chunky, Distant Horizons or a map render only if they appear in the dump."
+- name: text.crash.hint.watchdog_3
+  text: "Do not set max-tick-time to -1. It hides the stop and the server can freeze instead. If MSPT was high, reduce simulation distance or find chunk loaders and rogue entities."
+- name: text.crash.external_kill.oom_plain
+  text: "The server process was killed from outside the JVM by the OS or container out-of-memory killer. There is no Minecraft crash report because the process was terminated by the host, not by a mod exception."
+- name: text.crash.external_kill.oom_cause
+  text: "Container or host memory limit exceeded"
+- name: text.crash.external_kill.panel_plain
+  text: "The server stopped abruptly with no clean shutdown and no Minecraft crash report. This usually means a hosting panel watchdog, stop timeout, or external SIGKILL terminated the process."
+- name: text.crash.external_kill.panel_cause
+  text: "Panel watchdog or external force-kill"
+# A crash that names a client-only rendering mod (D10, AMP evidence 25 Nov 2026): the fix is to take it off the server.
+- name: text.crash.title.client_only_mod
+  args: [mod]
+  text: "Client-only mod on the server ({mod})"
+- name: text.crash.headline.client_only_mod
+  args: [mod]
+  text: "Remove {mod} from the server's mods folder, then restart"
+- name: text.crash.title.client_only_mods
+  args: [mods]
+  text: "Client-only mods on the server ({mods})"
+- name: text.crash.headline.client_only_mods
+  args: [mods]
+  text: "Remove {mods} from the server's mods folder, then restart"
+- name: text.crash.hint.client_only_mods
+  args: [mods]
+  text: "These mods run only on players' computers: {mods}. Remove them from the server `mods/` folder and keep them on clients."
+- name: text.crash.hint.backup_first
+  text: "Back up the server first."
+# A version range, as the loader's own line states it. It goes into the {range} of the sentences above and below.
+- name: text.crash.range.lower
+  args: [version]
+  text: "{version} or newer"
+- name: text.crash.range.below
+  args: [version, below]
+  text: "{version} or newer and below {below}"
+- name: text.crash.range.up_to
+  args: [version, up_to]
+  text: "{version} or newer and {up_to} or older"
+- name: text.crash.hint.dependency_follow_log
+  args: [deps]
+  text: "Install or change {deps} so it matches what the log asks for, then restart."
+- name: text.crash.hint.dependency_platform_log
+  args: [mods]
+  text: "Use a version of {mods} that is made for this server."
+- name: text.crash.hint.dependency_range
+  args: [dep, range]
+  text: "Put a {dep} version in mods/ that is {range}, then restart."
+- name: text.crash.hint.dependency_range_has
+  args: [dep, range, has]
+  text: "Use a {dep} version that is {range} (the server has {has}), then restart."
+- name: text.crash.hint.dependency_install
+  args: [dep, version]
+  text: "Install or update {dep} to {version} or newer in mods/, then restart."
+- name: text.crash.hint.dependency_update
+  args: [dep, version, has]
+  text: "Update {dep} to {version} or newer (the server has {has}), then restart."
+- name: text.crash.hint.dependency_add
+  args: [dep, version]
+  text: "Install {dep} {version} or newer in mods/, then restart."
+# The game, the loader, Java and the language providers inside the loader: never a jar in mods/. The text is the name an
+# owner knows. The id of the text is the dependency id.
+- name: text.crash.platform.minecraft
+  text: "Minecraft"
+- name: text.crash.platform.neoforge
+  text: "NeoForge"
+- name: text.crash.platform.forge
+  text: "Forge"
+- name: text.crash.platform.fabricloader
+  text: "Fabric Loader"
+- name: text.crash.platform.java
+  text: "Java"
+- name: text.crash.platform.javafml
+  text: "javafml"
+- name: text.crash.platform.lowcodefml
+  text: "lowcodefml"
+- name: text.crash.hint.dependency_put_back
+  args: [mod]
+  text: "Or put back the {mod} version that worked before."
+- name: text.crash.hint.dependency_put_back_many
+  args: [mods]
+  text: "Or put back the versions of {mods} that worked before."
+- name: text.crash.hint.dependency_platform
+  args: [mod, platform, range]
+  text: "{mod} needs {platform} {range}. Use a version of {mod} made for this server, or run the server on {platform} {range}."
+- name: text.crash.hint.dependency_platform_many
+  args: [mods, platform, range]
+  text: "{mods} need {platform} {range}. Use versions of those mods made for this server, or run the server on {platform} {range}."
+- name: text.crash.hint.provider_platform
+  args: [mod, provider]
+  text: "The language provider {provider} comes with the mod loader. Use a version of {mod} made for the mod loader version this server runs."
+- name: text.crash.hint.dependency_install_versions
+  args: [dep, list]
+  text: "Install a version of {dep} that satisfies every mod listed ({list}), or update the mods, then restart."
+- name: text.crash.hint.client_only_dependency
+  args: [mod, dep]
+  text: "{mod} needs {dep}, which is a client-only mod. Remove {mod} from the server's mods folder, then restart."
+- name: text.crash.hint.client_only_dependency_many
+  args: [mods, dep]
+  text: "{mods} need {dep}, which is a client-only mod. Remove those mods from the server's mods folder, then restart."
+- name: text.crash.hint.client_only_mod
+  args: [mod]
+  text: "{mod} is a client-only mod and does not belong on a server. Remove it from the server's mods folder, then restart."
+- name: text.crash.hint.fabric_jar
+  args: [jar]
+  text: "{jar} is a Fabric mod. NeoForge cannot load it by itself. Use the NeoForge version of that mod, or install Sinytra Connector, or remove the jar."
+- name: text.crash.hint.client_only_keep_on_clients
+  text: "Players can keep it in their own game folders."
+# A mod loaded a client-only class on the server (crash.mod.client-on-server).
+- name: text.crash.client_on_server.title_mod
+  args: [mod]
+  text: "Client-only class loaded on the server ({mod})"
+- name: text.crash.client_on_server.title
+  text: "Client-only class loaded on the server"
+- name: text.crash.client_on_server.headline_mod
+  args: [mod]
+  text: "Back up the server first, then try another version of {mod} or ask its author"
+- name: text.crash.client_on_server.headline
+  text: "Back up the server first, then find the mod that loaded a client-only class and try another version of it"
+- name: text.crash.client_on_server.fix
+  args: [mod]
+  text: "{mod} loads client code on the server. Check the mod's page: if it says client only, remove it from the server's mods folder. If it also works on servers, try a version made for your Minecraft version and loader, or ask its author."
+- name: text.crash.client_on_server.find
+  text: "Look in the stack of the error for the mod that asked for the client-only class. Check the mod's page: if it says client only, remove it from the server's mods folder. If it also works on servers, try a version made for your Minecraft version and loader, or ask its author."
+# Words for the crash rules that carry their own title and one-line headline. The row uses them in place of the
+# words for the rule's kind (text.crash.rule.<rule id>.title and .headline).
+- name: text.crash.rule.crash.world.nbt_too_big.title
+  text: "A mod sent too much NBT data"
+- name: text.crash.rule.crash.world.nbt_too_big.headline
+  text: "Back up the world, then find which mod sent a data packet over Minecraft's 2 MB limit"
+- name: text.crash.rule.crash.host.disk_full.title
+  text: "The disk is full"
+- name: text.crash.rule.crash.host.disk_full.headline
+  text: "Check the free disk space and the storage limit of your host"
+- name: text.crash.rule.crash.host.open_files.title
+  text: "Too many files were open"
+- name: text.crash.rule.crash.host.open_files.headline
+  text: "Check the open-file limit of the server"
+- name: text.crash.rule.crash.host.file_access.title
+  text: "The server had no access to a file"
+- name: text.crash.rule.crash.host.file_access.headline
+  text: "Check the permissions of the server folder and that the disk is not read-only"
+- name: text.crash.rule.crash.host.native_library_sable.title
+  text: "Sable could not load its physics library"
+- name: text.crash.rule.crash.host.native_library_sable.headline
+  text: "Update Sable to its newest build, then check the server's OS and CPU"
+- name: text.crash.rule.crash.mod.quark_double_namespace.title
+  text: "Quark config is from an older Minecraft version"
+- name: text.crash.rule.crash.mod.quark_double_namespace.headline
+  text: "Stop the server, back up config/, then move config/quark-common.toml out so Quark writes a new one"
+- name: text.crash.rule.crash.mod.mekanism_cap_cache.title
+  text: "A Mekanism block ticked on a cleared cache"
+- name: text.crash.rule.crash.mod.mekanism_cap_cache.headline
+  text: "Back up the world first, then update Mekanism and keep it installed"
+- name: text.crash.rule.crash.mod.intdyn_unbound.title
+  text: "A registry value was never registered"
+- name: text.crash.rule.crash.mod.intdyn_unbound.headline
+  text: "Check the first error above this one, because the mod in the line is usually not the cause"
+- name: text.crash.rule.crash.mod.duplicate_registry_key.title
+  text: "A mod registered the same key twice"
+- name: text.crash.rule.crash.mod.duplicate_registry_key.headline
+  text: "Back up the server first, then look for a second copy or another version of the mod in the crash frames"
+- name: text.crash.rule.crash.mod.kotlin_missing_library.title
+  text: "Kotlin for Forge could not find its Kotlin library"
+- name: text.crash.rule.crash.mod.kotlin_missing_library.headline
+  text: "Back up the server first, then reinstall the full Kotlin for Forge jar"
+- name: text.crash.rule.crash.client.manual_debug.title
+  text: "The crash was triggered on purpose"
+- name: text.crash.rule.crash.client.manual_debug.headline
+  text: "Nothing is broken: someone triggered this crash with the F3+C debug keys"
+- name: text.crash_page.title
+  text: "Crash report"
+- name: text.crash_page.not_certain
+  text: "WatchTower is not certain about this cause. Read the crash text below before you change anything."
+- name: text.crash_page.before_crash
+  text: "Before the crash"
+- name: text.crash_page.no_snapshot
+  text: "No snapshot was kept for this crash."
+- name: text.crash_page.mod_changes
+  text: "Mod changes"
+- name: text.crash_page.text_cut
+  args: [shown, total]
+  text: "The crash text was cut. This page shows {shown} of {total} bytes."
+- name: text.crash_page.written_by_boot
+  text: "Written by WatchTower on a server start."
+- name: text.crash_page.written_by_dying
+  text: "Written by WatchTower as the server was going down."
+- name: text.crash_page.written_by_cli
+  text: "Written by the WatchTower recovery tool."
+- name: text.crash_page.share_with_care
+  text: "This file holds the same names, paths and addresses as the crash text and the server log. Share it with care."
+- name: text.crash_page.mod_added
+  text: "added"
+- name: text.crash_page.mod_removed
+  text: "removed"
+- name: text.crash_page.mod_changed
+  text: "changed"
+- name: text.crash_page.mod_updated
+  text: "updated"
+- name: text.crash_page.heading
+  text: "The server crashed"
+- name: text.crash_page.fact_kind
+  text: "Failure kind"
+- name: text.crash_page.fact_mod
+  text: "Suspect mod"
+- name: text.crash_page.fact_where
+  text: "Where"
+- name: text.crash_page.fact_fingerprint
+  text: "Fingerprint"
+- name: text.crash_page.do_this
+  text: "Do this"
+- name: text.crash_page.do_then
+  text: "Then"
+- name: text.crash_page.rule_label
+  args: [rule]
+  text: "rule {rule}"
+- name: text.crash_page.before_title
+  args: [minutes]
+  text: "The {minutes:plural:minute:minutes} before the crash"
+- name: text.crash_page.window_range
+  args: [from, to]
+  text: "{from} to {to}"
+- name: text.crash_page.vital_mspt
+  text: "Tick time at crash"
+- name: text.crash_page.vital_mspt_sub
+  args: [peak, budget]
+  text: "peak {peak} ms · budget {budget} ms"
+- name: text.crash_page.vital_tps
+  text: "TPS at crash"
+- name: text.crash_page.vital_tps_sub
+  args: [low, target]
+  text: "lowest {low} · target {target}"
+- name: text.crash_page.vital_players
+  text: "Players online"
+- name: text.crash_page.vital_players_sub
+  args: [peak]
+  text: "peak {peak} in the window"
+- name: text.crash_page.vital_chunk
+  text: "Chunk pregen"
+- name: text.crash_page.chunk_running
+  text: "Running"
+- name: text.crash_page.note_over
+  args: [budget, time, ago]
+  text: "Tick time went over the {budget} ms budget at {time}, {ago} before the crash."
+- name: text.crash_page.note_over_climbing
+  args: [budget, time, ago]
+  text: "Tick time went over the {budget} ms budget at {time}, {ago} before the crash, and kept climbing."
+- name: text.crash_page.ago_minutes
+  args: [count]
+  text: "{count:plural:minute:minutes}"
+- name: text.crash_page.ago_under_minute
+  text: "less than a minute"
+- name: text.crash_page.chart_mspt
+  text: "Tick time, ms"
+- name: text.crash_page.chart_tps
+  text: "TPS"
+- name: text.crash_page.chart_players
+  text: "Players online"
+- name: text.crash_page.chart_aria
+  args: [name, minutes]
+  text: "{name} over the {minutes:plural:minute:minutes} before the crash"
+- name: text.crash_page.chart_aria_plain
+  args: [name]
+  text: "{name} in the time before the crash"
+- name: text.crash_page.chart_budget
+  args: [budget]
+  text: "{budget} ms budget"
+- name: text.crash_page.chart_target
+  args: [target]
+  text: "{target} target"
+- name: text.crash_page.chart_crash
+  args: [time]
+  text: "Crash {time}"
+- name: text.crash_page.stats_avg_peak
+  args: [avg, peak]
+  text: "avg {avg} · peak {peak}"
+- name: text.crash_page.stats_avg_low
+  args: [avg, low]
+  text: "avg {avg} · lowest {low}"
+- name: text.crash_page.stats_peak
+  args: [peak]
+  text: "peak {peak}"
+- name: text.crash_page.mod_count
+  args: [count]
+  text: "{count:plural:change:changes}"
+- name: text.crash_page.col_change
+  text: "Change"
+- name: text.crash_page.col_mod
+  text: "Mod"
+- name: text.crash_page.col_before
+  text: "Before"
+- name: text.crash_page.col_after
+  text: "After"
+- name: text.crash_page.where_title
+  text: "Where it broke"
+- name: text.crash_page.where_hint
+  text: "top of the stack first"
+- name: text.crash_page.log_title
+  text: "Server log before the crash"
+- name: text.crash_page.log_hint
+  args: [count]
+  text: "last {count:plural:line:lines} of latest.log"
+- name: text.crash_page.full_report
+  text: "The full crash report"
+- name: text.crash_page.recovery_found
+  text: "What the recovery tool found"
+- name: text.crash_page.advisory
+  text: "WatchTower only advises. It never restarts the server or changes world files."
+- name: text.crash_page.vital_mspt_froze
+  args: [secs]
+  text: "Froze for {secs} s"
+- name: text.crash_page.vital_mspt_froze_sub
+  args: [last]
+  text: "last sample before it: {last} ms"
+- name: text.crash_page.note_hang
+  args: [time, secs]
+  text: "The server stopped ticking at {time} and the watchdog stopped it {secs} s later."
+- name: text.crash_page.chart_froze_crash
+  args: [secs, time]
+  text: "Froze {secs} s, crash {time}"
+- name: text.crash_page.note_over_stayed
+  args: [budget, time, ago]
+  text: "Tick time went over the {budget} ms budget at {time}, {ago} before the crash, and stayed over it."
+- name: text.crash_page.value_ms
+  args: [value]
+  text: "{value} ms"
+- name: text.crash_page.value_pct
+  args: [value]
+  text: "{value}%"
+- name: text.crash_page.size_kb
+  args: [kb]
+  text: "{kb} KB"
+- name: text.crash_page.vital_mspt_last
+  args: [time]
+  text: "Tick time, last sample {time}"
+- name: text.crash_page.vital_mspt_last_untimed
+  text: "Tick time, last sample"
+- name: text.crash_page.vital_tps_last
+  args: [time]
+  text: "TPS, last sample {time}"
+- name: text.crash_page.vital_tps_last_untimed
+  text: "TPS, last sample"
+- name: text.crash_page.vital_tps_frozen
+  text: "TPS, last sample before the freeze"
+- name: text.crash_page.vital_players_last
+  args: [time]
+  text: "Players online, last sample {time}"
+- name: text.crash_page.vital_players_last_untimed
+  text: "Players online, last sample"
+- name: text.crash_page.vital_players_frozen
+  text: "Players, last sample before the freeze"

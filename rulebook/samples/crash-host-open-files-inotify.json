@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.io.IOException: User limit of inotify instances reached or too many open files",
+    "mods.installed_ids": [],
+    "crash.exception": "java.io.IOException: User limit of inotify instances reached or too many open files"
+  }
+}

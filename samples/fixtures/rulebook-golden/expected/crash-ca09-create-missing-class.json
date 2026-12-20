@@ -1,0 +1,46 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "unknown",
+      "details": {},
+      "failureKind": "unknown",
+      "fixHints": [
+        "Read the full crash report under crash-reports/ for the root exception.",
+        "Search the mod id or exception online or in your pack's issue tracker.",
+        "Acknowledge after review if the crash is historical and already resolved."
+      ],
+      "primaryModId": null,
+      "stallModId": null,
+      "suspectModId": null
+    },
+    "narrative": {
+      "confidence": "low",
+      "fixHints": [
+        "Open the full crash report under crash-reports/ and read the root exception",
+        "Search the mod id or exception online or in your pack issue tracker",
+        "Mark reviewed after you confirm the crash is resolved or historical"
+      ],
+      "likelyCause": "Unknown",
+      "manualReview": true,
+      "plainEnglish": "We could not determine a specific cause. The report mentions: ---- Minecraft Crash Report ----\n// Create 6 missing class (synthetic CA-09)\n\njava.lang.NoClassDefFoundError: com/simibubi/create/foundation/utility/Couple\nCaus…."
+    }
+  },
+  "case": "crash-ca09-create-missing-class",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": false,
+    "exception": "NoClassDefFoundError"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

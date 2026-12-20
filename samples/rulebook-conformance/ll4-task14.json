@@ -1,0 +1,1600 @@
+{
+ "note": "LL4 task 14: what a mod-log row says. Read by Ll4Task14Test and ll4Task14.test.mjs.",
+ "cases": [
+  {
+   "id": "missingModNotInstalled",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:blocks/ore - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:blocks/ore. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "missingModInstalled",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:blocks/ore - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: betamod:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:blocks/ore. The log says that the server had no item with the id betamod:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The mod betamod is installed, but the server had no item with the id betamod:dust. The file may be made for another version of betamod, or a setting turned it off.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "missingNoModList",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:blocks/ore - Unknown registry key in ResourceKey[minecraft:root / minecraft:loot_condition_type]: gamma:x"
+   ],
+   "installed": [],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:blocks/ore. The log says that the server had no loot condition type with the id gamma:x. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Check whether the mod or data pack that gives gamma:x is installed.",
+    "The file has the namespace alphamod. It can come from a mod, a data pack or a script. If you made or changed it, back up the server first, then correct it."
+   ]
+  },
+  {
+   "id": "gameIdMissing",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:blocks/ore - Unknown registry key in ResourceKey[minecraft:root / minecraft:enchantment]: minecraft:sweeping"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:blocks/ore. The log says that the server had no enchantment with the id minecraft:sweeping. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The id minecraft:sweeping has a namespace that the game and mods share. Search latest.log for alphamod:blocks/ore to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "lootOfTheGame",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:minecraft:chests/igloo - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "gamma",
+   "why": "The game could not load the loot table minecraft:chests/igloo. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace minecraft, which the game and mods share. A mod, a data pack or a script can add such a file. If you made or changed it, back up the server first, then correct it."
+   ]
+  },
+  {
+   "id": "scriptId",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: kubejs:steel"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod",
+    "kubejs"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. The log says that the server had no item with the id kubejs:steel. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The id kubejs:steel has the namespace kubejs, so a script may have to add it. Read the scripts for that id.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "fileOfAScript",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe kubejs:r: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: betamod:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod",
+    "kubejs"
+   ],
+   "mod": "kubejs",
+   "why": "The game could not load the recipe kubejs:r. The log says that the server had no item with the id betamod:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The mod betamod is installed, but the server had no item with the id betamod:dust. The file may be made for another version of betamod, or a setting turned it off.",
+    "The file has the namespace kubejs, so it can come from a script. If you made or changed that script, back up the server first, then correct it."
+   ]
+  },
+  {
+   "id": "formOfAScriptFile",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe kubejs:r: com.google.gson.JsonParseException: Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod",
+    "kubejs"
+   ],
+   "mod": "kubejs",
+   "why": "The game could not load the recipe kubejs:r. The log says that the file was not in the form that the game or the mod reads. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for kubejs:r to read the whole line.",
+    "The file has the namespace kubejs, so it can come from a script. If you made or changed that script, back up the server first, then correct it."
+   ]
+  },
+  {
+   "id": "fileOfAPack",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:mypack:a - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "mypack",
+   "why": "The game could not load the loot table mypack:a. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace mypack. It can come from a mod, a data pack or a script. If you made or changed it, back up the server first, then correct it."
+   ]
+  },
+  {
+   "id": "formOfAPack",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:mypack:a - Not a json array: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "mypack",
+   "why": "The game could not load the loot table mypack:a. The log says that the file was not in the form that the game or the mod reads. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for mypack:a to read the whole line.",
+    "The file has the namespace mypack. It can come from a mod, a data pack or a script. If you made or changed it, back up the server first, then correct it."
+   ]
+  },
+  {
+   "id": "eitherMissingKey",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Failed to parse either. First: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust; Second: Not a json array: {\"a\":1}"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "secondMissingKey",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Failed to parse either. First: Not a json array: {\"a\":\"x; y\"}; Second: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust missed input: {\"b\":1}"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "failedToGetElement",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Failed to parse either. First: Failed to get element ResourceKey[minecraft:item / gamma:x]; Second: Not a json array: {}"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. The log says that the server had no item with the id gamma:x. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:x is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "unknownElementId",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Failed to parse either. First: Unknown element id gamma:x; Second: Unknown item"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the server had no entry with the id gamma:x. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:x is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "unknownEnchantment",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Map entry \"x\" : Unknown enchantment gamma:zap"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. The log says that the server had no enchantment with the id gamma:zap. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:zap is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "unknownWithNoId",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Failed to parse either. First: Not a json array: {}; Second: Unknown item"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. WatchTower cannot tell from this log what is wrong with the file. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:a to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "exception",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Exception occurred when decoding {\"a\":1}: java.lang.NullPointerException: x is null"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. An error happened while the game read the file, and the line does not say what caused it. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "otherException",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: java.lang.IllegalStateException: Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. An error happened while the game read the file, and the line does not say what caused it. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "lootField",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - No key value in MapLike[{\"type\":\"minecraft:uniform\"}]"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. The log says that the file had no part named value. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The file may be made for another version of the game or of a mod. Search latest.log for alphamod:a to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "recipeField",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: No key validItems in MapLike[{\"type\":\"alphamod:t\"}]"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the file had no part named validItems. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The file may be made for another version of the game or of a mod. Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "fieldAndAnOwnSentence",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: No key tag in MapLike[{\"a\":1}]; No ingredients for the recipe"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. WatchTower cannot tell from this log what is wrong with the file. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "twoFieldReasons",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Map entry '#' : Failed to parse either. First: Not a json array: {\"a\":1}; Second: No key tag in MapLike[{}]"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the file was not in the form that the game or the mod reads. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The file may be made for another version of the game or of a mod. Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "fieldThenMissing",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: No key tag in MapLike[{\"a\":1}]; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "form",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: {\"a\":1}"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the file was not in the form that the game or the mod reads. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The file may be made for another version of the game or of a mod. Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "ownSentence",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: main_output is required"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. WatchTower cannot tell from this log what is wrong with the file. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "ownSentenceThatStartsWithNotA",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a good recipe"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. WatchTower cannot tell from this log what is wrong with the file. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "oldUnknownItem",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Unknown item 'gamma:dust'"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "noReasonOnTheLine",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe alphamod:r/x"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. WatchTower cannot tell from this log what is wrong with the file. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "cutLoggerName",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [ne.mi.wo.it.cr.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the file was not in the form that the game or the mod reads. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The file may be made for another version of the game or of a mod. Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "otherKindOfFile",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:item_modifier]:alphamod:m - Unknown registry key in ResourceKey[minecraft:root / minecraft:loot_function_type]: gamma:f"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the item modifier alphamod:m. The log says that the server had no loot function type with the id gamma:f. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this item modifier out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:f is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "reasonPast200",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:blocks/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:blocks/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "idWithAPeriod",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust."
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "maskedId",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:du***"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. WatchTower cannot tell from this log what is wrong with the file. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:a to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "quotedContent",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: {\"text\":\"Unknown item 'gamma:q'\"}"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the file was not in the form that the game or the mod reads. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The file may be made for another version of the game or of a mod. Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "quotedContentWithABreak",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: \"x; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:q\""
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the file was not in the form that the game or the mod reads. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The file may be made for another version of the game or of a mod. Search latest.log for alphamod:r/x to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "idCutAtTheEnd",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - some words xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dustzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the loot table alphamod:a. WatchTower cannot tell from this log what is wrong with the file. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this loot table out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "Search latest.log for alphamod:a to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "thirtyFilesOneOther",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t0 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t1 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t2 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t3 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t4 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t5 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t6 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t7 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t8 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t9 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t10 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t11 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t12 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t13 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t14 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t15 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t16 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t17 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t18 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t19 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t20 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t21 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t22 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t23 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t24 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t25 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t26 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t27 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t28 - Not a json array: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t29 - Not a json array: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 30 data files. The log gives different reasons for them. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the reason for one, search latest.log for its name.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "twoMissingIds",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t0 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:a",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:t1: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: delta:b"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 2 data files. The log gives different reasons for them. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the reason for one, search latest.log for its name.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "everyKindOfReason",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t0 - No key value in MapLike[{}]",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:t1: com.google.gson.JsonParseException: Exception occurred when decoding x",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:t2: com.google.gson.JsonParseException: main_output is required"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 3 data files. The log gives different reasons for them. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the reason for one, search latest.log for its name.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "oneMissingIdInFourFiles",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t0 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t1 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t2 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t3 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 4 data files. The log says that the server had no item with the id gamma:dust. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "oneGameIdInTwoFiles",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t0 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: minecraft:old",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t1 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: minecraft:old"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 2 data files. The log says that the server had no item with the id minecraft:old. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the whole line for one, search latest.log for its name.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "oneFormInTwoFiles",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:mypack:t0 - Not a string: 1",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:mypack:t1 - Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "mypack",
+   "why": "The game could not load 2 data files. The log says that none of them was in the form that the game or the mod reads. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the whole line for one, search latest.log for its name.",
+    "These files can come from a mod, a data pack or a script. If you made or changed one of them, back up the server first, then correct it."
+   ]
+  },
+  {
+   "id": "onePartInTwoFiles",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t0 - No key value in MapLike[{}]",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t1 - No key value in MapLike[{}]"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 2 data files. The log says that none of them had the part named value. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the whole line for one, search latest.log for its name.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "oneExceptionInTwoFiles",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:t0: com.google.gson.JsonParseException: Exception occurred when decoding x",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:t1: com.google.gson.JsonParseException: Exception occurred when decoding x"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 2 data files. An error happened while the game read each of them, and the lines do not say what caused it. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the whole line for one, search latest.log for its name.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "noReasonInTwoFiles",
+   "sev": "warning",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:t0: com.google.gson.JsonParseException: main_output is required",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:t1: com.google.gson.JsonParseException: main_output is required"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 2 data files. WatchTower cannot tell from this log what is wrong with them. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the whole line for one, search latest.log for its name.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "oneFileTwiceIsOneFile",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: main_output is required",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r/x. The log says that the server had no item with the id gamma:dust. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "WatchTower found no mod with the id gamma. Check whether the mod or data pack that gives gamma:dust is installed.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  },
+  {
+   "id": "moreThanForty",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t0 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t1 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t2 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t3 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t4 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t5 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t6 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t7 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t8 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t9 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t10 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t11 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t12 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t13 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t14 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t15 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t16 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t17 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t18 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t19 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t20 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t21 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t22 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t23 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t24 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t25 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t26 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t27 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t28 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t29 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t30 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t31 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t32 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t33 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t34 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t35 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t36 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t37 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t38 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t39 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t40 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t41 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t42 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t43 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:t44 - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load 45 data files. The newest of these lines is from 2026-12-01.",
+   "steps": [
+    "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The files are listed under Technical details. To read the reason for one, search latest.log for its name.",
+    "These files have the namespace alphamod, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of alphamod."
+   ]
+  },
+  {
+   "id": "loggerErrorHasNoDataCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [alphamod/]: Something broke"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has an error line that names alphamod. WatchTower cannot tell from this line what caused it.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ]
+  },
+  {
+   "id": "kubejsLineHasNoDataCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [KubeJS Server/]: alphamod:r/x failed"
+   ],
+   "installed": [
+    "kubejs",
+    "alphamod"
+   ],
+   "mod": "kubejs",
+   "why": null,
+   "steps": null
+  },
+  {
+   "id": "badIdIsNotQuoted",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/<b>x: com.google.gson.JsonParseException: Not a string"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": null,
+   "steps": null
+  },
+  {
+   "id": "chatIsNoCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: <player> Parsing error loading recipe alphamod:r/x: hello"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": null,
+   "steps": null
+  },
+  {
+   "id": "infoIsNoCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": null,
+   "steps": null
+  },
+  {
+   "id": "quoteOfAModIsNoCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [betamod.chat/]: player said: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:alphamod:a - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: gamma:dust"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": null,
+   "steps": null
+  },
+  {
+   "id": "modLoggerWithTheClassNameIsNoCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [betamod.RecipeManager/]: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": null,
+   "steps": null
+  },
+  {
+   "id": "quoteInTheMiddleIsNoCause",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: player said: Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": null,
+   "steps": null
+  },
+  {
+   "id": "noRecordIsNoCause",
+   "lines": [
+    "Parsing error loading recipe alphamod:r/x: com.google.gson.JsonParseException: Not a string: 1"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": null,
+   "steps": null
+  },
+  {
+   "id": "failedLoad",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/FATAL] [net.neoforged.fml/]: Mod loading has failed. Mod (alphamod) has failed to load"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log says that mod loading failed, and the line names alphamod. WatchTower cannot tell from this line why.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "listedFileMissing",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.fml/]: Mixin config alpha.mixins.json provided by mod alphamod does not exist!"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log says that a file which alphamod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+   "steps": [
+    "Back up the server first. Then find the line in latest.log. It names the file.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "configFileNamed",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.fml/]: net.neoforged.fml.config.ConfigTracker$ConfigLoadingException: Failed loading config file alpha/common-rules.toml of type SERVER for modid alphamod"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The server could not read the config file alpha/common-rules.toml.",
+   "steps": [
+    "Back up the server first. Then look for alpha/common-rules.toml in the folder config and in the folder serverconfig of the world.",
+    "Move that file out of its folder. A new file with the default settings is written at the next start.",
+    "Read your own settings from the old file and set them again in the new one."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "configFileNotNamed",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.fml/]: net.neoforged.fml.config.ConfigTracker$ConfigLoadingException: Failed loading config of type SERVER for modid alphamod"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The server could not read a config file. The line names alphamod.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log.",
+    "WatchTower found no file name in the line. Config files are in the folder config.",
+    "If you changed a config file, correct it, or put back the copy from before the change."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "configPathOfTheComputerIsNotSaid",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.fml/]: net.neoforged.fml.config.ConfigTracker$ConfigLoadingException: Failed loading config file C:/Users/x/alpha.toml of type SERVER for modid alphamod"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The server could not read a config file. The line names alphamod.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log.",
+    "WatchTower found no file name in the line. Config files are in the folder config.",
+    "If you changed a config file, correct it, or put back the copy from before the change."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "chatSaysLoadFailed",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: <player> Mod loading has failed. Mod (alphamod) x"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has a line that names alphamod. WatchTower cannot tell from this line if something is wrong.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "info",
+   "advice_severity": "info"
+  },
+  {
+   "id": "modQuotesLoadFailed",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [betamod.chat/]: player said: Mod loading has failed. Mod (alphamod) x"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has a line that names alphamod. WatchTower cannot tell from this line if something is wrong.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "info",
+   "advice_severity": "info"
+  },
+  {
+   "id": "chatSaysFileMissing",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: <player> a.json provided by mod alphamod does not exist!"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has a line that names alphamod. WatchTower cannot tell from this line if something is wrong.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "info",
+   "advice_severity": "info"
+  },
+  {
+   "id": "chatAndThenTheRealLine",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: <player> Mod loading has failed. Mod (alphamod) x",
+    "[01Dec2026 10:00:00.000] [main/FATAL] [net.neoforged.fml/]: Mod loading has failed. Mod (alphamod) has failed to load"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log says that mod loading failed, and the line names alphamod. WatchTower cannot tell from this line why.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "exceptionLineOfTheLoader",
+   "lines": [
+    "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed. Mod (alphamod) x"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log says that mod loading failed, and the line names alphamod. WatchTower cannot tell from this line why.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "registryOfNoMod",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.minecraft.core.Registry/]: gamma:block is not found from registry"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "gamma",
+   "why": "The log has a line that names gamma. WatchTower cannot tell from this line if something is wrong.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+   ],
+   "sev": "info"
+  },
+  {
+   "id": "accessTransformerAndAnotherError",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.neoforged.fml/]: Access transformer file META-INF/a.cfg provided by mod alphamod does not exist!",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [alphamod/]: boom"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log says that a file which alphamod lists is not in its jar, and the log has other errors that name alphamod. WatchTower cannot tell from these lines if they belong together.",
+   "steps": [
+    "Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "accessTransformerAlone",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.neoforged.fml/]: Access transformer file META-INF/a.cfg provided by mod alphamod does not exist!"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "alphamod lists an access transformer file that its jar does not include. NeoForge skips that entry and keeps loading.",
+   "steps": [
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "Do not remove alphamod because of this line.",
+    "If alphamod fails later, tell its author."
+   ],
+   "fix": "If alphamod fails later, tell its author.",
+   "advice_severity": "info"
+  },
+  {
+   "id": "accessTransformerAndManyOtherErrors",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.neoforged.fml/]: Access transformer file META-INF/a.cfg provided by mod alphamod does not exist!",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [alphamod/]: boom",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [alphamod/]: boom 2",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [alphamod/]: boom 3"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has an error line that names alphamod. WatchTower cannot tell from this line what caused it.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ]
+  },
+  {
+   "id": "loadFailureLeadsOverManyLines",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/FATAL] [net.neoforged.fml/]: Mod loading has failed. Mod (alphamod) has failed to load",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [alphamod/]: boom",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [alphamod/]: boom 2",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [alphamod/]: boom 3"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log says that mod loading failed, and the line names alphamod. WatchTower cannot tell from this line why.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "configPathAboveTheFolder",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.fml/]: net.neoforged.fml.config.ConfigTracker$ConfigLoadingException: Failed loading config file ../../x/alpha.toml of type SERVER for modid alphamod"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The server could not read a config file. The line names alphamod.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log.",
+    "WatchTower found no file name in the line. Config files are in the folder config.",
+    "If you changed a config file, correct it, or put back the copy from before the change."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "configPathUpInTheMiddle",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.fml/]: net.neoforged.fml.config.ConfigTracker$ConfigLoadingException: Failed loading config file alpha/../../x.toml of type SERVER for modid alphamod"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The server could not read a config file. The line names alphamod.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log.",
+    "WatchTower found no file name in the line. Config files are in the folder config.",
+    "If you changed a config file, correct it, or put back the copy from before the change."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "configPathFromTheRoot",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.fml/]: net.neoforged.fml.config.ConfigTracker$ConfigLoadingException: Failed loading config file /etc/x/alpha.toml of type SERVER for modid alphamod"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The server could not read a config file. The line names alphamod.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log.",
+    "WatchTower found no file name in the line. Config files are in the folder config.",
+    "If you changed a config file, correct it, or put back the copy from before the change."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "configPathBackslash",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/ERROR] [net.neoforged.fml/]: net.neoforged.fml.config.ConfigTracker$ConfigLoadingException: Failed loading config file ..\\x\\alpha.toml of type SERVER for modid alphamod"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The server could not read a config file. The line names alphamod.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log.",
+    "WatchTower found no file name in the line. Config files are in the folder config.",
+    "If you changed a config file, correct it, or put back the copy from before the change."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "gameRecordQuotesLoadFailed",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: Failed to handle packet: <player> says Mod loading has failed. Mod (alphamod)"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has a line that names alphamod. WatchTower cannot tell from this line if something is wrong.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "advice_severity": "info"
+  },
+  {
+   "id": "gameRecordQuotesFileMissing",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: Failed to handle packet: <player> says a.json provided by mod alphamod does not exist!"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has a line that names alphamod. WatchTower cannot tell from this line if something is wrong.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "advice_severity": "info"
+  },
+  {
+   "id": "gameRecordQuotesConfig",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: Failed to handle packet: <player> says ConfigLoadingException: Failed loading config file a.toml of type SERVER for modid alphamod"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has a line that names alphamod. WatchTower cannot tell from this line if something is wrong.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "advice_severity": "info"
+  },
+  {
+   "id": "gameRecordQuotesAccessTransformer",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: Failed to handle packet: <player> says Access transformer file a provided by mod alphamod does not exist!"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log has a line that names alphamod. WatchTower cannot tell from this line if something is wrong.",
+   "steps": [
+    "Find the line in latest.log and read the lines under it. They may name the cause.",
+    "If the server runs and nothing is missing in play, you do not have to do anything.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "advice_severity": "info"
+  },
+  {
+   "id": "provenRecordWithALead",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [main/FATAL] [net.minecraft.server.Main/]: Failed to start the minecraft server net.neoforged.fml.ModLoadingException: Mod loading has failed. Mod (alphamod) x"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The log says that mod loading failed, and the line names alphamod. WatchTower cannot tell from this line why.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ],
+   "sev": "critical"
+  },
+  {
+   "id": "chatDoesNotHideARecipe",
+   "lines": [
+    "[01Dec2026 10:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: <player> Mod loading has failed. Mod (alphamod) x",
+    "[01Dec2026 10:00:00.000] [Worker-Main-3/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe alphamod:r: com.google.gson.JsonParseException: Not a string: 5"
+   ],
+   "installed": [
+    "alphamod",
+    "betamod"
+   ],
+   "mod": "alphamod",
+   "why": "The game could not load the recipe alphamod:r. The log says that the file was not in the form that the game or the mod reads. The line is from 2026-12-01.",
+   "steps": [
+    "The game left this recipe out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+    "The file may be made for another version of the game or of a mod. Search latest.log for alphamod:r to read the whole line.",
+    "The file has the namespace alphamod, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of alphamod."
+   ]
+  }
+ ],
+ "row_cases": [
+  {
+   "id": "twoRowsOfOneMod",
+   "rows": [
+    {
+     "mod_id": "alphamod",
+     "total": 2,
+     "by_category": {
+      "mod_version_mismatch": 2
+     },
+     "top_category": "mod_version_mismatch",
+     "mod_loaded": true,
+     "last_seen_epoch": 1796119200
+    },
+    {
+     "mod_id": "alphamod",
+     "total": 1,
+     "by_category": {
+      "logger_error": 1
+     },
+     "top_category": "logger_error",
+     "mod_loaded": true,
+     "last_seen_epoch": 1796119100
+    }
+   ],
+   "total": 3,
+   "severity": "critical",
+   "why": "The log says that a file which alphamod lists is not in its jar, and the log has other errors that name alphamod. WatchTower cannot tell from these lines if they belong together.",
+   "steps": [
+    "Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ]
+  },
+  {
+   "id": "twoRowsTheOtherWay",
+   "rows": [
+    {
+     "mod_id": "alphamod",
+     "total": 1,
+     "by_category": {
+      "logger_error": 1
+     },
+     "top_category": "logger_error",
+     "mod_loaded": true
+    },
+    {
+     "mod_id": "alphamod",
+     "total": 1,
+     "by_category": {
+      "mod_load_failed": 1
+     },
+     "top_category": "mod_load_failed",
+     "mod_loaded": true
+    }
+   ],
+   "total": 2,
+   "severity": "critical",
+   "why": "The log says that mod loading failed, and the line names alphamod. WatchTower cannot tell from this line why.",
+   "steps": [
+    "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ]
+  },
+  {
+   "id": "unprovenRowBesideAnErrorRow",
+   "rows": [
+    {
+     "mod_id": "alphamod",
+     "total": 9,
+     "by_category": {
+      "mod_load_failed": 9
+     },
+     "top_category": "mod_load_failed",
+     "unproven": [
+      "mod_load_failed"
+     ],
+     "mod_loaded": true
+    },
+    {
+     "mod_id": "alphamod",
+     "total": 1,
+     "by_category": {
+      "mod_corrupt": 1
+     },
+     "top_category": "mod_corrupt",
+     "mod_loaded": true
+    }
+   ],
+   "total": 10,
+   "severity": "critical",
+   "why": "The log says that a file which alphamod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+   "steps": [
+    "Back up the server first. Then find the line in latest.log. It names the file.",
+    "Check the page of alphamod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "If something does not work, send the line and the lines under it to the author of alphamod."
+   ]
+  }
+ ]
+}

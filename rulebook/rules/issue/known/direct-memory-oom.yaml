@@ -1,0 +1,30 @@
+# Java ran out of direct (off-heap) memory. A list row only: crash reports already reach issue.memory.oom-native through the crash classifier, and that rule never runs in the live scan, so this row covers latest.log (Netty).
+id: issue.known.direct-memory-oom
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.direct-memory-oom
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "The server ran out of off-heap memory"
+  summary: "Java ran out of direct (off-heap) memory. This is not the main heap, so raising -Xmx does not fix it."
+  fix_steps:
+    - "Open user_jvm_args.txt (or your host's startup flags) and look for -XX:MaxDirectMemorySize. If it is there and small, raise it or remove the line. If it is not there, do not add one. Copy the file first."
+    - "Check that the machine or container still has free RAM beyond -Xmx. Java needs room outside the heap."
+    - "If it keeps happening, read the lines above the error for a mod name and update or remove that mod."
+tests:
+  - must_match: [known-direct-memory-oom]
+  - must_not_match: [known-direct-memory-oom-near-miss]

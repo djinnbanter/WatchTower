@@ -18,9 +18,9 @@ class OpsScanServiceArchitectureTest {
         Path src = Path.of("src/main/java/dev/mcstatus/watchtower/OpsScanService.java");
         assertTrue(Files.isRegularFile(src), "OpsScanService source present");
         String text = Files.readString(src);
-        assertFalse(text.contains("import dev.mcstatus.watchtower.core.collect.StagingBuilder"),
+        assertFalse(text.contains("import dev.mcstatus.watchtower.core.collect.snapshot.StagingBuilder"),
                 "OpsScanService must not import StagingBuilder");
-        assertFalse(text.contains("import dev.mcstatus.watchtower.core.report.ReportEngine"),
+        assertFalse(text.contains("import dev.mcstatus.watchtower.core.report.engine.ReportEngine"),
                 "OpsScanService must not import ReportEngine");
         assertFalse(text.matches("(?s).*\\bStagingBuilder\\s*\\."),
                 "OpsScanService must not call StagingBuilder");

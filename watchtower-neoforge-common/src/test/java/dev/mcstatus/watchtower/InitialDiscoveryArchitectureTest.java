@@ -15,9 +15,16 @@ class InitialDiscoveryArchitectureTest {
         Path src = Path.of("src/main/java/dev/mcstatus/watchtower/InitialDiscoveryRunner.java");
         assertTrue(Files.isRegularFile(src), "InitialDiscoveryRunner source present");
         String text = Files.readString(src);
-        assertTrue(text.contains("import dev.mcstatus.watchtower.core.report.ReportEngine"),
+        assertTrue(text.contains("import dev.mcstatus.watchtower.core.report.engine.ReportEngine"),
                 "InitialDiscoveryRunner must import ReportEngine for the first-run baseline");
         assertTrue(text.contains("ReportEngine.run"),
                 "InitialDiscoveryRunner must call ReportEngine.run for the deep audit baseline");
+    }
+
+    @Test
+    void discoveryRunnerWarnsWhenTheFindingsStepFailed() throws Exception {
+        String text = Files.readString(Path.of("src/main/java/dev/mcstatus/watchtower/InitialDiscoveryRunner.java"));
+        assertTrue(text.contains("warnIfFindingsFailed(result"),
+                "InitialDiscoveryRunner must log a warning with the cause when the findings step failed");
     }
 }

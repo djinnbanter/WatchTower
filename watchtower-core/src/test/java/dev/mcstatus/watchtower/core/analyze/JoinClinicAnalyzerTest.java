@@ -43,6 +43,25 @@ class JoinClinicAnalyzerTest {
     }
 
     @Test
+    void fixedNowOverloadControlsRetentionAndScannedAt() throws Exception {
+        JsonObject fixture = load("analyze-missing-vs-server.json");
+        fixture.getAsJsonObject("raw").addProperty("time", "2026-07-21T11:00:00Z");
+        List<JsonObject> raw = List.of(fixture.getAsJsonObject("raw"));
+        JsonObject cache = fixture.getAsJsonObject("cache");
+
+        Instant sameDay = Instant.parse("2026-07-21T12:00:00Z");
+        JsonObject kept = JoinClinicAnalyzer.analyze(raw, cache, null, sameDay);
+        assertEquals(1, kept.getAsJsonArray("entries").size());
+        assertEquals("2026-07-21T12:00:00Z", kept.get("scanned_at").getAsString());
+        assertEquals(kept, JoinClinicAnalyzer.analyze(raw, cache, null, sameDay));
+
+        Instant weeksLater = Instant.parse("2026-09-01T12:00:00Z");
+        JsonObject expired = JoinClinicAnalyzer.analyze(raw, cache, null, weeksLater);
+        assertEquals(0, expired.getAsJsonArray("entries").size());
+        assertEquals("2026-09-01T12:00:00Z", expired.get("scanned_at").getAsString());
+    }
+
+    @Test
     void clientOnlyExtraIsSuppressed() throws Exception {
         JsonObject fixture = load("analyze-client-only-suppressed.json");
         fixture.getAsJsonObject("raw").addProperty("time", Instant.now().toString());

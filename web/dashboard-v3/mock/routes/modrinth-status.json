@@ -1,0 +1,80 @@
+{
+  "enabled": true,
+  "running": false,
+  "stage": "done",
+  "stage_label": "Modrinth scan complete",
+  "stage_detail": null,
+  "stage_bands": {
+    "hash": "Hash jars",
+    "lookup": "Lookup Modrinth",
+    "compat": "Check compatibility",
+    "impact": "Analyze pack impact"
+  },
+  "progress": {
+    "done": 146,
+    "total": 146
+  },
+  "batch": {
+    "index": 2,
+    "count": 2,
+    "size": 128
+  },
+  "eta_seconds": null,
+  "last_run": {
+    "started_at": "2026-10-31T21:39:42Z",
+    "finished_at": "2026-10-31T21:40:00Z",
+    "duration_ms": 18000,
+    "success": true
+  },
+  "stats": {
+    "jars_considered": 146,
+    "jars_capped": 500,
+    "cache_hits": 120,
+    "cache_misses": 26,
+    "cache_hit_rate": 82.2,
+    "cache_entries": 145,
+    "matched": 141,
+    "unresolved": 5,
+    "outdated": 6,
+    "coverage_pct": 97,
+    "api_requests": 4,
+    "rate_limit_waits": 0,
+    "hash_batches": 2,
+    "project_batches": 1,
+    "bytes_hashed": 198420100,
+    "jars_per_minute": 486,
+    "oldest_cache_age_seconds": 3600,
+    "rps": 2.4,
+    "truncated": false,
+    "minecraft_version": "1.21.1",
+    "compat_mc_missing": false,
+    "side_tag_mix": {
+      "server_required": 18,
+      "client_only": 12,
+      "both": 106,
+      "other": 10
+    },
+    "top_outdated": [
+      {
+        "mod_id": "create",
+        "title": "Create",
+        "current_version": "6.0.6",
+        "latest_compatible": "6.0.10"
+      },
+      {
+        "mod_id": "flywheel",
+        "title": "Flywheel",
+        "current_version": "1.0.1",
+        "latest_compatible": "1.0.2"
+      },
+      {
+        "mod_id": "jei",
+        "title": "Just Enough Items",
+        "current_version": "19.21.0.243",
+        "latest_compatible": "19.21.2.250"
+      }
+    ]
+  },
+  "success": true,
+  "error": null
+}

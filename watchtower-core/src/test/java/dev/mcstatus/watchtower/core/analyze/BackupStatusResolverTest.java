@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

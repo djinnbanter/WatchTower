@@ -39,9 +39,9 @@ public final class PanelResolver {
         }
 
         PanelMatch m = match.get();
-        boolean running = false;
+        ProcessChecks.Tri running = ProcessChecks.Tri.NO;
         if (m.hasPanelDaemon()) {
-            running = ProcessChecks.isPanelRunning(m.pgrepPattern(), m.systemdUnit());
+            running = ProcessChecks.panelProcess(m.pgrepPattern(), m.systemdUnit());
         }
         return PanelInfo.fromMatch(m, running);
     }

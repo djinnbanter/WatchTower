@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.NoClassDefFoundError: Could not initialize class net.minecraft.client.ExampleScreen"
+    ],
+    "crash.text.failure": [
+      "java.lang.NoClassDefFoundError: Could not initialize class net.minecraft.client.ExampleScreen"
+    ]
+  }
+}

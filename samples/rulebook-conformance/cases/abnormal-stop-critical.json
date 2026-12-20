@@ -1,0 +1,88 @@
+{
+  "name": "abnormal-stop-critical",
+  "rule_yaml": "id: \"issue.server.abnormal-stop\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 100\nwhen:\n  all:\n    - fact: \"abnormal_stop.active\"\n      equals: true\n    - fact: \"abnormal_stop.summary\"\n      present: true\nresult:\n  severity: \"critical\"\ntext:\n  title: \"Server stopped without a clean shutdown\"\n  summary: \"{abnormal_stop.summary}\"\n  fix_steps:\n    - \"Server stopped without a clean 'Stopping server' message — likely crash, hang, or process kill.\"\n    - \"Avoid running the server attached to an SSH terminal; use systemd, screen, or tmux.\"\n    - \"Check panel/service logs and kernel OOM entries in the full report.\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "abnormal_stop.active",
+        "type": "YES_NO",
+        "unit": "",
+        "drComputable": false
+      },
+      {
+        "name": "abnormal_stop.summary",
+        "type": "TEXT",
+        "unit": "",
+        "drComputable": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/server/abnormal-stop.yaml",
+        "rule": {
+          "id": "issue.server.abnormal-stop",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 100,
+          "when": {
+            "all": [
+              {
+                "fact": "abnormal_stop.active",
+                "equals": true
+              },
+              {
+                "fact": "abnormal_stop.summary",
+                "present": true
+              }
+            ]
+          },
+          "result": {
+            "severity": "critical"
+          },
+          "text": {
+            "title": "Server stopped without a clean shutdown",
+            "summary": "{abnormal_stop.summary}",
+            "fix_steps": [
+              "Server stopped without a clean 'Stopping server' message — likely crash, hang, or process kill.",
+              "Avoid running the server attached to an SSH terminal; use systemd, screen, or tmux.",
+              "Check panel/service logs and kernel OOM entries in the full report."
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "abnormal_stop.active": true,
+    "abnormal_stop.summary": "Logs stopped without a clean shutdown message."
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"abnormal_stop.active\":\"true\",\"abnormal_stop.summary\":\"Logs stopped without a clean shutdown message.\"},\"priority\":100,\"result\":{\"severity\":\"critical\"},\"ruleId\":\"issue.server.abnormal-stop\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[\"Server stopped without a clean 'Stopping server' message — likely crash, hang, or process kill.\",\"Avoid running the server attached to an SSH terminal; use systemd, screen, or tmux.\",\"Check panel/service logs and kernel OOM entries in the full report.\"],\"summary\":\"Logs stopped without a clean shutdown message.\",\"title\":\"Server stopped without a clean shutdown\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

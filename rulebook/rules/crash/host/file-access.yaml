@@ -1,0 +1,35 @@
+# The system refused to open or write a file. The mod that asked for the file is not the cause, so no mod is named.
+# It reads the report's own exception and its root cause only, never other text, and only the words of the system itself:
+# the whole message, or after the path at its end. Ranks above the out-of-memory and the load rules.
+id: crash.host.file-access
+shows_on: crashes
+priority: 985
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: crash.exception
+      regex: '^java\.(?:io\.IOException: |io\.FileNotFoundException: [^\n]+ \(|nio\.file\.\w+Exception: [^\n]+: )(?:Permission denied|Access is denied|Read-only file system)\)?\s*$'
+    - fact: crash.root_exception
+      regex: '^java\.(?:io\.IOException: |io\.FileNotFoundException: [^\n]+ \(|nio\.file\.\w+Exception: [^\n]+: )(?:Permission denied|Access is denied|Read-only file system)\)?\s*$'
+    - fact: crash.exception
+      regex: '^java\.nio\.file\.AccessDeniedException\b'
+    - fact: crash.root_exception
+      regex: '^java\.nio\.file\.AccessDeniedException\b'
+result:
+  type: host_resource
+  confidence: high
+meta:
+  family: host
+  blame: none
+text:
+  title: The server had no access to a file
+  summary: A file could not be read or written. The server had no permission, or the disk is read-only.
+  fix_steps:
+    - Read the file path in the error, if the error names one.
+    - Check that the user that runs the server owns the server folder and has permission to write in it, and that the disk is not read-only.
+    - Back up the server first, before you change permissions or move files.
+tests:
+  - must_match: [crash-host-file-access]
+  - must_not_match: [crash-host-file-access-near-miss, crash-host-file-access-web, crash-host-file-access-player, crash-host-file-access-program, crash-host-file-access-jar, crash-other-unknown, crash-no-match-clean]

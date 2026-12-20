@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "create",
+      "railways"
+    ],
+    "crash.text.scan": [
+      "Create 6.0.0 is installed with Railways 1.5.0"
+    ],
+    "crash.signals": [
+      "crash.ecosystem.create-railways-mismatch"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+# Kotlin for Forge started but could not find its own Kotlin library. Both parts must be in the log: a missing class of
+# the base Kotlin runtime (kotlin/jvm/internal or kotlin/Unit), and KotlinLanguageLoader in the same crash. A missing
+# kotlin class on its own could come from any mod, and a class that only a newer Kotlin has (kotlin/uuid) is the fault
+# of the mod that wants it, so neither is matched. Ranks above crash.mod.load-dependency (840) so the Kotlin text wins.
+id: crash.mod.kotlin-missing-library
+shows_on: crashes
+priority: 850
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-kotlin-missing-library]
+  - must_not_match: [crash-kotlin-other-near-miss, crash-other-unknown, crash-no-match-clean]
+when:
+  all:
+    - fact: crash.text.scan
+      regex: '(?i)NoClassDefFoundError:\s*kotlin/(?:jvm/internal|Unit\b)'
+    - fact: crash.text.scan
+      regex: 'KotlinLanguageLoader'
+result:
+  type: mod_load_dependency
+  confidence: high
+meta:
+  family: mod
+text:
+  title: Kotlin for Forge could not find its Kotlin library
+  summary: Kotlin for Forge could not find its Kotlin library.
+  fix_steps:
+    - Back up the server first.
+    - Reinstall the full Kotlin for Forge jar in `mods/`.

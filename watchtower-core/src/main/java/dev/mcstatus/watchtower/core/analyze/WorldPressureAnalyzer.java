@@ -2,8 +2,14 @@ package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import dev.mcstatus.watchtower.core.live.PerformanceRollupAccumulator;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.util.Json;
 
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -22,13 +28,9 @@ import java.util.Set;
  */
 public final class WorldPressureAnalyzer {
 
+    /** Minutes of rollups before the quiet-hours baseline counts as learned: a sample floor, not a verdict. */
     public static final int LEARNING_MIN_MINUTES = 360;
-    public static final int ITEM_STORM_MIN_ITEMS = 1200;
-    public static final double ITEM_STORM_SHARE = 0.40;
-    public static final int ITEM_STORM_CRITICAL_ITEMS = 3000;
-    public static final int ITEM_STORM_SUSTAINED = 3;
-    public static final int MOB_SPIKE_MIN_LIVING = 900;
-    public static final int MOB_SPIKE_SUSTAINED = 3;
+    /** Minutes of rollups a correlation needs: a sample floor, not a verdict. */
     public static final int CORRELATION_MIN_MINUTES = 60;
 
     private WorldPressureAnalyzer() {
@@ -43,6 +45,12 @@ public final class WorldPressureAnalyzer {
      * @param msptWarn MSPT warn threshold from config
      */
     public static JsonObject analyze(JsonObject census, List<JsonObject> rows, JsonObject prev, double msptWarn) {
+        return analyze(census, rows, prev, msptWarn, builtinLimits());
+    }
+
+    /** Same, and the streak lengths and gates come from {@code limits} (the {@code limit.world.*} entries). */
+    public static JsonObject analyze(
+            JsonObject census, List<JsonObject> rows, JsonObject prev, double msptWarn, LimitResolver limits) {
         if (census == null) {
             census = new JsonObject();
         }
@@ -60,7 +68,7 @@ public final class WorldPressureAnalyzer {
             prevStreaks = prevBlock.getAsJsonObject("streaks").deepCopy();
         }
 
-        ClassifyResult classified = classify(census, baseline, prevStreaks, learning, correlated);
+        ClassifyResult classified = classify(census, baseline, prevStreaks, learning, correlated, limits);
 
         JsonObject out = new JsonObject();
         if (census.has("census_at")) {
@@ -69,7 +77,17 @@ public final class WorldPressureAnalyzer {
         out.addProperty("learning", learning);
         out.addProperty("correlated_with_mspt", correlated);
         out.add("correlation", corr);
-        out.add("dimensions", enrichDimensions(census, baseline));
+        out.add("dimensions", enrichDimensions(census, baseline, prevBlock,
+                ChunkWritePressureAnalyzer.limit(limits, "limit.world.item_storm_min_items", 1200)));
+        // The pile table comes from the census as it is. A census that skipped it sends no pile fields.
+        if (census.has("piles") && census.get("piles").isJsonArray()) {
+            out.add("piles", census.getAsJsonArray("piles").deepCopy());
+            if (census.has("piles_at")) {
+                out.add("piles_at", census.get("piles_at"));
+            }
+            out.addProperty("piles_truncated",
+                    census.has("piles_truncated") && census.get("piles_truncated").getAsBoolean());
+        }
         out.add("classifiers", classified.classifiers);
         out.add("streaks", classified.streaks);
         return out;
@@ -160,8 +178,7 @@ public final class WorldPressureAnalyzer {
         out.add("quiet", quietBaseline(rows));
         out.add("busy", busyBaseline(rows));
         out.add("peak", windowPeak(rows));
-        out.addProperty("method",
-                "quiet=p95 during Schedule quiet hours; busy=p95 during busy hours; peak=max minute in window");
+        out.addProperty("method", RulebookText.say("text.issue.world.method", RulebookText.values()));
         return out;
     }
 
@@ -290,11 +307,28 @@ public final class WorldPressureAnalyzer {
             JsonObject prevStreaks,
             boolean learning,
             boolean correlatedWithMspt) {
+        return classify(census, baseline, prevStreaks, learning, correlatedWithMspt, builtinLimits());
+    }
+
+    /** Same, with the gates read from {@code limits}. */
+    public static ClassifyResult classify(
+            JsonObject census,
+            JsonObject baseline,
+            JsonObject prevStreaks,
+            boolean learning,
+            boolean correlatedWithMspt,
+            LimitResolver limits) {
+        double minItems = ChunkWritePressureAnalyzer.limit(limits, "limit.world.item_storm_min_items", 1200);
+        double itemShare = ChunkWritePressureAnalyzer.limit(limits, "limit.world.item_storm_share", 0.40);
+        int itemScans = (int) ChunkWritePressureAnalyzer.limit(limits, "limit.world.item_storm_scans", 3);
+        double minLiving = ChunkWritePressureAnalyzer.limit(limits, "limit.world.mob_spike_min_living", 900);
+        int mobScans = (int) ChunkWritePressureAnalyzer.limit(limits, "limit.world.mob_spike_scans", 3);
+        double ratio = ChunkWritePressureAnalyzer.limit(limits, "limit.world.entities_over_p95_ratio", 2);
         JsonArray classifiers = new JsonArray();
         JsonObject streaks = prevStreaks != null ? prevStreaks.deepCopy() : new JsonObject();
         Set<String> activeKeys = new HashSet<>();
 
-        double entitiesP95 = dbl(baseline, "entities_p95", 0);
+        double entitiesP95 = Json.num(baseline, "entities_p95", 0);
 
         JsonArray dims = census.has("dimensions") && census.get("dimensions").isJsonArray()
                 ? census.getAsJsonArray("dimensions") : new JsonArray();
@@ -303,50 +337,42 @@ public final class WorldPressureAnalyzer {
                 continue;
             }
             JsonObject d = el.getAsJsonObject();
-            String dimId = str(d, "id", "unknown");
+            String dimId = Json.str(d, "id", "unknown");
             String label = dimensionLabel(dimId);
-            long entities = (long) dbl(d, "entities", 0);
-            long items = (long) dbl(d, "items", 0);
-            long living = (long) dbl(d, "living", 0);
-            long loadedChunks = (long) dbl(d, "loaded_chunks", 0);
-            long forcedChunks = (long) dbl(d, "forced_chunks", 0);
+            long entities = (long) Json.num(d, "entities", 0);
+            long items = (long) Json.num(d, "items", 0);
+            long living = (long) Json.num(d, "living", 0);
+            long loadedChunks = (long) Json.num(d, "loaded_chunks", 0);
+            long forcedChunks = (long) Json.num(d, "forced_chunks", 0);
 
             // item_storm
-            boolean itemAbs = items >= ITEM_STORM_MIN_ITEMS
-                    && (entities > 0 && (double) items / entities >= ITEM_STORM_SHARE
-                    || (!learning && entitiesP95 > 0 && entities >= entitiesP95 * 2));
+            boolean itemAbs = items >= minItems
+                    && (entities > 0 && (double) items / entities >= itemShare
+                    || (!learning && entitiesP95 > 0 && entities >= entitiesP95 * ratio));
             // Absolute share path also works while learning
-            if (!itemAbs && items >= ITEM_STORM_MIN_ITEMS && entities > 0
-                    && (double) items / entities >= ITEM_STORM_SHARE) {
+            if (!itemAbs && items >= minItems && entities > 0
+                    && (double) items / entities >= itemShare) {
                 itemAbs = true;
             }
             maybeEmit(classifiers, streaks, activeKeys, "item_storm", dimId, label, itemAbs,
-                    ITEM_STORM_SUSTAINED,
-                    items >= ITEM_STORM_CRITICAL_ITEMS || correlatedWithMspt ? "critical" : "warning",
-                    "Item storm in " + label,
-                    itemStormDetail(items, entities, label, entitiesP95, learning),
+                    itemScans,
+                    itemHeadline(label),
+                    itemStormDetail(items, entities, label, entitiesP95, learning)
+                            + itemPileSentence(census, dimId),
                     items, entities, loadedChunks, forcedChunks,
-                    List.of(
-                            "Fly to the busiest chunks in " + label + " and check hoppers/void filters on item farms",
-                            "Look for broken item vacuum or overflow near forced chunks",
-                            "Capture a Spark profile and open World → busy chunks for a precise hotspot"));
+                    itemSteps(label));
 
             // mob_spike — baseline-gated; silent while learning
             boolean mobAbs = !learning
-                    && living >= MOB_SPIKE_MIN_LIVING
+                    && living >= minLiving
                     && entitiesP95 > 0
-                    && entities >= entitiesP95 * 2;
+                    && entities >= entitiesP95 * ratio;
             maybeEmit(classifiers, streaks, activeKeys, "mob_spike", dimId, label, mobAbs,
-                    MOB_SPIKE_SUSTAINED, "warning",
-                    "Mob spike in " + label,
-                    String.format(Locale.US,
-                            "%,d living entities in %s — total load is %.1fx the quiet-hours normal.",
-                            living, label, entitiesP95 > 0 ? entities / entitiesP95 : 0),
+                    mobScans,
+                    mobHeadline(label),
+                    mobDetail(living, entities, label, entitiesP95),
                     items, entities, loadedChunks, forcedChunks,
-                    List.of(
-                            "Check spawners, farms, and mob grinders in " + label,
-                            "Confirm entity cramming / despawn settings are intentional",
-                            "Capture a Spark profile for entity type hotspots"));
+                    mobSteps(label));
         }
 
         // Decay streaks not active this scan
@@ -395,7 +421,11 @@ public final class WorldPressureAnalyzer {
     public record ClassifyResult(JsonArray classifiers, JsonObject streaks) {
     }
 
-    private static JsonArray enrichDimensions(JsonObject census, JsonObject baseline) {
+    /** How far one calm scan pulls the item baseline toward the current count (about an hour at one scan a minute). */
+    static final double ITEMS_BASELINE_WEIGHT = 0.05;
+
+    private static JsonArray enrichDimensions(
+            JsonObject census, JsonObject baseline, JsonObject prevBlock, double minItems) {
         JsonArray out = new JsonArray();
         JsonArray dims = census.has("dimensions") && census.get("dimensions").isJsonArray()
                 ? census.getAsJsonArray("dimensions") : new JsonArray();
@@ -404,21 +434,50 @@ public final class WorldPressureAnalyzer {
                 continue;
             }
             JsonObject d = el.getAsJsonObject().deepCopy();
-            String id = str(d, "id", "unknown");
+            String id = Json.str(d, "id", "unknown");
             d.addProperty("label", dimensionLabel(id));
             if (!d.has("unattended")) {
                 d.addProperty("unattended",
-                        (int) dbl(d, "players", 0) == 0 && dbl(d, "loaded_chunks", 0) > 0);
+                        (int) Json.num(d, "players", 0) == 0 && Json.num(d, "loaded_chunks", 0) > 0);
             }
             JsonObject b = new JsonObject();
-            b.addProperty("entities_p50", dbl(baseline, "entities_p50", 0));
-            b.addProperty("entities_p95", dbl(baseline, "entities_p95", 0));
-            b.addProperty("chunks_p95", dbl(baseline, "chunks_p95", 0));
-            b.addProperty("sample_minutes", (int) dbl(baseline, "sample_minutes", 0));
+            b.addProperty("entities_p50", Json.num(baseline, "entities_p50", 0));
+            b.addProperty("entities_p95", Json.num(baseline, "entities_p95", 0));
+            b.addProperty("chunks_p95", Json.num(baseline, "chunks_p95", 0));
+            b.addProperty("sample_minutes", (int) Json.num(baseline, "sample_minutes", 0));
             d.add("baseline", b);
+            d.add("items_baseline", nextItemsBaseline(
+                    prevItemsBaseline(prevBlock, id), Json.num(d, "items", 0), minItems));
             out.add(d);
         }
         return out;
+    }
+
+    /** The item baseline the previous scan stored for this dimension, or null when it had none. */
+    private static Double prevItemsBaseline(JsonObject prevBlock, String dimId) {
+        if (prevBlock == null || !prevBlock.has("dimensions") || !prevBlock.get("dimensions").isJsonArray()) {
+            return null;
+        }
+        for (JsonElement el : prevBlock.getAsJsonArray("dimensions")) {
+            if (el.isJsonObject() && dimId.equals(Json.str(el.getAsJsonObject(), "id", ""))) {
+                JsonElement v = el.getAsJsonObject().get("items_baseline");
+                return v != null && v.isJsonPrimitive() && v.getAsJsonPrimitive().isNumber() ? v.getAsDouble() : null;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * A slow average of loose items per dimension, learned only from calm scans (below the item storm
+     * floor). A storm leaves it as it was, so a pile never teaches WatchTower that piles are normal.
+     * Null until the first calm scan.
+     */
+    private static JsonElement nextItemsBaseline(Double prev, double items, double minItems) {
+        if (items >= minItems) {
+            return prev == null ? JsonNull.INSTANCE : new JsonPrimitive(round1(prev));
+        }
+        double next = prev == null ? items : prev + (items - prev) * ITEMS_BASELINE_WEIGHT;
+        return new JsonPrimitive(round1(next));
     }
 
     private static void maybeEmit(
@@ -430,7 +489,6 @@ public final class WorldPressureAnalyzer {
             String label,
             boolean absoluteHit,
             int sustainedNeed,
-            String severity,
             String headline,
             String detail,
             long items,
@@ -453,7 +511,6 @@ public final class WorldPressureAnalyzer {
         JsonObject c = new JsonObject();
         c.addProperty("kind", kind);
         c.addProperty("dimension", dimId);
-        c.addProperty("severity", severity);
         c.addProperty("sustained_scans", streak);
         c.addProperty("headline", headline);
         c.addProperty("detail", detail);
@@ -471,16 +528,91 @@ public final class WorldPressureAnalyzer {
         classifiers.add(c);
     }
 
-    private static String itemStormDetail(long items, long entities, String label, double entitiesP95, boolean learning) {
+    private static LimitResolver builtinLimits() {
+        return LimitResolver.bookOnly(RulebookService.builtinBook());
+    }
+
+    /** The headline of an item storm row. */
+    public static String itemHeadline(String label) {
+        return RulebookText.say("text.issue.world.item_storm_headline", RulebookText.values("label", label));
+    }
+
+    /** The fix steps of an item storm row, in order. */
+    public static List<String> itemSteps(String label) {
+        return List.of(
+                RulebookText.say("text.issue.world.item_storm_step_1", RulebookText.values("label", label)),
+                RulebookText.say("text.issue.world.item_storm_step_2", RulebookText.values()),
+                RulebookText.say("text.issue.world.item_storm_step_3", RulebookText.values()));
+    }
+
+    /** The headline of a mob spike row. */
+    public static String mobHeadline(String label) {
+        return RulebookText.say("text.issue.world.mob_spike_headline", RulebookText.values("label", label));
+    }
+
+    /** The detail of a mob spike row. */
+    public static String mobDetail(long living, long entities, String label, double entitiesP95) {
+        return RulebookText.say("text.issue.world.mob_spike_detail", RulebookText.values(
+                "living", String.format(Locale.US, "%,d", living),
+                "label", label,
+                "load", String.format(Locale.US, "%.1f", entitiesP95 > 0 ? entities / entitiesP95 : 0)));
+    }
+
+    /** The fix steps of a mob spike row, in order. */
+    public static List<String> mobSteps(String label) {
+        return List.of(
+                RulebookText.say("text.issue.world.mob_spike_step_1", RulebookText.values("label", label)),
+                RulebookText.say("text.issue.world.mob_spike_step_2", RulebookText.values()),
+                RulebookText.say("text.issue.world.mob_spike_step_3", RulebookText.values()));
+    }
+
+    /**
+     * One more sentence for an item storm row: the biggest item pile in that dimension, by chunk and block
+     * position. Empty when the census has no pile table or no item pile there.
+     */
+    static String itemPileSentence(JsonObject census, String dimId) {
+        if (census == null || !census.has("piles") || !census.get("piles").isJsonArray()) {
+            return "";
+        }
+        JsonObject best = null;
+        for (JsonElement el : census.getAsJsonArray("piles")) {
+            if (!el.isJsonObject()) {
+                continue;
+            }
+            JsonObject p = el.getAsJsonObject();
+            if (!dimId.equals(Json.str(p, "dimension", "")) || !"items".equals(Json.str(p, "kind", ""))) {
+                continue;
+            }
+            if (best == null || Json.num(p, "count", 0) > Json.num(best, "count", 0)) {
+                best = p;
+            }
+        }
+        if (best == null) {
+            return "";
+        }
+        return " " + RulebookText.say("text.issue.world.item_storm_pile", RulebookText.values(
+                "count", String.format(Locale.US, "%,d", (long) Json.num(best, "count", 0)),
+                "chunk_x", String.valueOf((long) Json.num(best, "chunk_x", 0)),
+                "chunk_z", String.valueOf((long) Json.num(best, "chunk_z", 0)),
+                "x", String.valueOf((long) Json.num(best, "x", 0)),
+                "y", String.valueOf((long) Json.num(best, "y", 0)),
+                "z", String.valueOf((long) Json.num(best, "z", 0))));
+    }
+
+    /** The detail of an item storm row. */
+    public static String itemStormDetail(long items, long entities, String label, double entitiesP95, boolean learning) {
         double share = entities > 0 ? (100.0 * items / entities) : 0;
         if (learning || entitiesP95 <= 0) {
-            return String.format(Locale.US,
-                    "%,d item entities in %s — %.0f%% of entities there.",
-                    items, label, share);
+            return RulebookText.say("text.issue.world.item_storm_detail_learning", RulebookText.values(
+                    "items", String.format(Locale.US, "%,d", items),
+                    "label", label,
+                    "share", String.format(Locale.US, "%.0f", share)));
         }
-        return String.format(Locale.US,
-                "%,d item entities in %s — %.0f%% of entities there; total load is %.1fx quiet-hours normal.",
-                items, label, share, entities / entitiesP95);
+        return RulebookText.say("text.issue.world.item_storm_detail", RulebookText.values(
+                "items", String.format(Locale.US, "%,d", items),
+                "label", label,
+                "share", String.format(Locale.US, "%.0f", share),
+                "load", String.format(Locale.US, "%.1f", entities / entitiesP95)));
     }
 
     private static double msptOf(JsonObject row) {
@@ -491,24 +623,6 @@ public final class WorldPressureAnalyzer {
             return row.get("mspt_avg").getAsDouble();
         }
         return 0;
-    }
-
-    private static double dbl(JsonObject o, String key, double def) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return def;
-        }
-        try {
-            return o.get(key).getAsDouble();
-        } catch (Exception e) {
-            return def;
-        }
-    }
-
-    private static String str(JsonObject o, String key, String def) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return def;
-        }
-        return o.get(key).getAsString();
     }
 
     private static double round1(double v) {

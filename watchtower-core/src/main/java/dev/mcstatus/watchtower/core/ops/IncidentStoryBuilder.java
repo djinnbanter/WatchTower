@@ -1,5 +1,8 @@
 package dev.mcstatus.watchtower.core.ops;
 
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.util.Json;
+import dev.mcstatus.watchtower.core.util.Times;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -38,7 +41,8 @@ public final class IncidentStoryBuilder {
     public static final String DOMAIN_LIFECYCLE = "lifecycle";
 
     private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
-    private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter CLOCK = Times.pattern("HH:mm");
+    private static final DateTimeFormatter ZONE = Times.pattern("z");
 
     private IncidentStoryBuilder() {
     }
@@ -47,10 +51,20 @@ public final class IncidentStoryBuilder {
             boolean enabled,
             int windowMin,
             int lookbackHours,
-            int maxStories
+            int maxStories,
+            int backupStaleHours
     ) {
+        public Settings(boolean enabled, int windowMin, int lookbackHours, int maxStories) {
+            this(enabled, windowMin, lookbackHours, maxStories, defaultBackupStaleHours());
+        }
+
+        /** The one default the config keys carry, so a four-argument Settings cannot drift from the real setting. */
+        static int defaultBackupStaleHours() {
+            return Integer.parseInt(dev.mcstatus.watchtower.core.config.ConfKeys.BACKUP_STALE_HOURS.defaultValue());
+        }
+
         public static Settings defaults() {
-            return new Settings(true, 30, 48, 10);
+            return new Settings(true, 30, 48, 10, defaultBackupStaleHours());
         }
 
         public Settings sanitized() {
@@ -58,7 +72,8 @@ public final class IncidentStoryBuilder {
                     enabled,
                     Math.max(1, windowMin),
                     Math.max(1, lookbackHours),
-                    Math.max(1, maxStories)
+                    Math.max(1, maxStories),
+                    Math.max(1, backupStaleHours)
             );
         }
     }
@@ -83,7 +98,10 @@ public final class IncidentStoryBuilder {
         long cutoff = nowEpoch - (long) cfg.lookbackHours() * 3600L;
         long windowSec = (long) cfg.windowMin() * 60L;
 
-        List<Candidate> candidates = collectCandidates(opsCache, factsEvents, cutoff);
+        List<Long> startEpochs = new ArrayList<>();
+        List<Candidate> candidates = collectCandidates(opsCache, factsEvents, cutoff, nowEpoch,
+                cfg.backupStaleHours(), startEpochs);
+        candidates = markDownAtMiss(candidates, startEpochs);
         candidates.sort(Comparator.comparingLong(c -> c.epoch));
 
         List<List<Candidate>> clusters = cluster(candidates, windowSec);
@@ -106,7 +124,39 @@ public final class IncidentStoryBuilder {
         return out;
     }
 
-    private static List<Candidate> collectCandidates(JsonObject opsCache, JsonArray factsEvents, long cutoff) {
+    /**
+     * A stale-backup miss is "down then" only when a stop or crash at or before the expected time has no
+     * server start between it and that time.
+     */
+    private static List<Candidate> markDownAtMiss(List<Candidate> candidates, List<Long> startEpochs) {
+        List<Candidate> out = new ArrayList<>(candidates.size());
+        for (Candidate c : candidates) {
+            if (!c.missed) {
+                out.add(c);
+                continue;
+            }
+            long latestDown = Long.MIN_VALUE;
+            for (Candidate d : candidates) {
+                if ((DOMAIN_LIFECYCLE.equals(d.domain) || DOMAIN_CRASH.equals(d.domain)) && d.epoch <= c.epoch) {
+                    latestDown = Math.max(latestDown, d.epoch);
+                }
+            }
+            boolean down = latestDown != Long.MIN_VALUE;
+            if (down) {
+                for (long s : startEpochs) {
+                    if (s > latestDown && s <= c.epoch) {
+                        down = false;
+                        break;
+                    }
+                }
+            }
+            out.add(new Candidate(c.type, c.domain, c.epoch, c.iso, c.detail, c.tabLink, c.incidentId, c.file, true, down));
+        }
+        return out;
+    }
+
+    private static List<Candidate> collectCandidates(JsonObject opsCache, JsonArray factsEvents, long cutoff,
+                                                     long nowEpoch, int backupStaleHours, List<Long> startEpochs) {
         List<Candidate> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         Set<String> lagIncidentIds = new HashSet<>();
@@ -119,11 +169,11 @@ public final class IncidentStoryBuilder {
                         continue;
                     }
                     JsonObject entry = el.getAsJsonObject();
-                    Instant t = TimeParse.parseTime(str(entry, "time"));
+                    Instant t = TimeParse.parseTime(Json.str(entry, "time", null));
                     if (t == null || t.getEpochSecond() < cutoff) {
                         continue;
                     }
-                    String incidentId = str(entry, "incident_id");
+                    String incidentId = Json.str(entry, "incident_id", null);
                     if (incidentId != null) {
                         lagIncidentIds.add(incidentId);
                     }
@@ -142,13 +192,13 @@ public final class IncidentStoryBuilder {
                         continue;
                     }
                     JsonObject ev = el.getAsJsonObject();
-                    String type = str(ev, OpsCacheSchema.EVENT_TYPE);
-                    Instant t = TimeParse.parseTime(str(ev, OpsCacheSchema.EVENT_TIME));
+                    String type = Json.str(ev, OpsCacheSchema.EVENT_TYPE, null);
+                    Instant t = TimeParse.parseTime(Json.str(ev, OpsCacheSchema.EVENT_TIME, null));
                     if (t == null || t.getEpochSecond() < cutoff || type == null) {
                         continue;
                     }
                     if ("lag_incident".equals(type) || "performance_spike".equals(type) || "tick_lag".equals(type)) {
-                        String incidentId = str(ev, OpsCacheSchema.EVENT_INCIDENT_ID);
+                        String incidentId = Json.str(ev, OpsCacheSchema.EVENT_INCIDENT_ID, null);
                         if (incidentId != null && lagIncidentIds.contains(incidentId)) {
                             continue;
                         }
@@ -156,14 +206,16 @@ public final class IncidentStoryBuilder {
                             // Prefer structured lag_issues when any exist in window.
                             continue;
                         }
-                        String detail = str(ev, OpsCacheSchema.EVENT_DETAIL);
+                        String detail = Json.str(ev, OpsCacheSchema.EVENT_DETAIL, null);
                         if (detail == null || detail.isBlank()) {
                             detail = "Lag spike";
                         }
                         String tab = incidentId != null ? "issues" : "activity";
                         addUnique(out, seen, candidate(TYPE_LAG_SPIKE, DOMAIN_LAG, t, detail, tab, incidentId, null));
+                    } else if ("server_start".equals(type)) {
+                        startEpochs.add(t.getEpochSecond());
                     } else if ("clean_stop".equals(type)) {
-                        String detail = str(ev, OpsCacheSchema.EVENT_DETAIL);
+                        String detail = Json.str(ev, OpsCacheSchema.EVENT_DETAIL, null);
                         if (detail == null || detail.isBlank()) {
                             detail = "Clean stop";
                         }
@@ -185,14 +237,14 @@ public final class IncidentStoryBuilder {
                     if (t == null || t.getEpochSecond() < cutoff) {
                         continue;
                     }
-                    String detail = str(entry, OpsCacheSchema.ENTRY_DISPLAY_LABEL);
+                    String detail = Json.str(entry, OpsCacheSchema.ENTRY_DISPLAY_LABEL, null);
                     if (detail == null || detail.isBlank()) {
-                        detail = str(entry, OpsCacheSchema.ENTRY_FILE);
+                        detail = Json.str(entry, OpsCacheSchema.ENTRY_FILE, null);
                     }
                     if (detail == null || detail.isBlank()) {
                         detail = "Crash report";
                     }
-                    String file = str(entry, OpsCacheSchema.ENTRY_FILE);
+                    String file = Json.str(entry, OpsCacheSchema.ENTRY_FILE, null);
                     addUnique(out, seen, candidate(TYPE_CRASH, DOMAIN_CRASH, t, detail, "crashes", null, file));
                 }
             }
@@ -204,23 +256,23 @@ public final class IncidentStoryBuilder {
                     continue;
                 }
                 JsonObject ev = el.getAsJsonObject();
-                String type = str(ev, "type");
-                Instant t = TimeParse.parseTime(str(ev, "time"));
+                String type = Json.str(ev, "type", null);
+                Instant t = TimeParse.parseTime(Json.str(ev, "time", null));
                 if (t == null || t.getEpochSecond() < cutoff || type == null) {
                     continue;
                 }
                 if ("crash_report".equals(type) || "kernel_oom".equals(type) || "crash".equals(type)) {
-                    String detail = str(ev, "detail");
+                    String detail = Json.str(ev, "detail", null);
                     if (detail == null || detail.isBlank()) {
                         detail = "crash_report".equals(type) ? "Crash report" : type;
                     }
-                    String file = str(ev, "file");
+                    String file = Json.str(ev, "file", null);
                     if (file == null) {
-                        file = str(ev, "path");
+                        file = Json.str(ev, "path", null);
                     }
                     addUnique(out, seen, candidate(TYPE_CRASH, DOMAIN_CRASH, t, detail, "crashes", null, file));
                 } else if ("clean_stop".equals(type)) {
-                    String detail = str(ev, "detail");
+                    String detail = Json.str(ev, "detail", null);
                     if (detail == null || detail.isBlank()) {
                         detail = "Clean stop";
                     }
@@ -230,7 +282,7 @@ public final class IncidentStoryBuilder {
         }
 
         addModChangeCandidate(opsCache, cutoff, out, seen);
-        addBackupCandidates(opsCache, cutoff, out, seen);
+        addBackupCandidates(opsCache, cutoff, nowEpoch, backupStaleHours, out, seen);
 
         return out;
     }
@@ -255,35 +307,36 @@ public final class IncidentStoryBuilder {
         if (maxMtime > 0) {
             t = Instant.ofEpochSecond(maxMtime);
         } else {
-            t = TimeParse.parseTime(str(block, "scanned_at"));
+            t = TimeParse.parseTime(Json.str(block, "scanned_at", null));
         }
         if (t == null || t.getEpochSecond() < cutoff) {
             return;
         }
-        String detail = str(block, "tldr");
+        String detail = Json.str(block, "tldr", null);
         if (detail == null || detail.isBlank()) {
             detail = summarizeModDiff(diff);
         }
         addUnique(out, seen, candidate(TYPE_MOD_CHANGE, DOMAIN_MOD, t, detail, "mods", null, null));
     }
 
-    private static void addBackupCandidates(JsonObject opsCache, long cutoff, List<Candidate> out, Set<String> seen) {
+    private static void addBackupCandidates(JsonObject opsCache, long cutoff, long nowEpoch, int backupStaleHours,
+                                            List<Candidate> out, Set<String> seen) {
         if (opsCache == null) {
             return;
         }
         if (opsCache.has(OpsCacheSchema.BACKUP_EXTERNAL)
                 && opsCache.get(OpsCacheSchema.BACKUP_EXTERNAL).isJsonObject()) {
             JsonObject ext = opsCache.getAsJsonObject(OpsCacheSchema.BACKUP_EXTERNAL);
-            if ("failed".equals(str(ext, "status"))) {
-                Instant t = TimeParse.parseTime(str(ext, "updated_at"));
+            if ("failed".equals(Json.str(ext, "status", null))) {
+                Instant t = TimeParse.parseTime(Json.str(ext, "updated_at", null));
                 if (t == null) {
-                    t = TimeParse.parseTime(str(ext, "checked_at"));
+                    t = TimeParse.parseTime(Json.str(ext, "checked_at", null));
                 }
                 if (t == null) {
-                    t = TimeParse.parseTime(str(ext, "last_success_at"));
+                    t = TimeParse.parseTime(Json.str(ext, "last_success_at", null));
                 }
                 if (t != null && t.getEpochSecond() >= cutoff) {
-                    String detail = str(ext, "detail");
+                    String detail = Json.str(ext, "detail", null);
                     if (detail == null || detail.isBlank()) {
                         detail = "External backup failed";
                     }
@@ -297,13 +350,13 @@ public final class IncidentStoryBuilder {
             JsonObject live = opsCache.getAsJsonObject(OpsCacheSchema.BACKUPS_LIVE);
             if (live.has("last_backup") && live.get("last_backup").isJsonObject()) {
                 JsonObject lb = live.getAsJsonObject("last_backup");
-                String status = str(lb, "status");
-                boolean stale = bool(lb, "stale", false) || "stale".equals(status);
+                String status = Json.str(lb, "status", null);
+                boolean stale = Json.bool(lb, "stale", false) || "stale".equals(status);
                 boolean missing = "not_found".equals(status) || "missing".equals(status);
                 if (stale || missing) {
-                    Instant t = TimeParse.parseTime(str(lb, "mtime_iso"));
+                    Instant t = TimeParse.parseTime(Json.str(lb, "mtime_iso", null));
                     if (t == null) {
-                        t = TimeParse.parseTime(str(lb, "time"));
+                        t = TimeParse.parseTime(Json.str(lb, "time", null));
                     }
                     if (t == null && lb.has("mtime") && lb.get("mtime").isJsonPrimitive()) {
                         try {
@@ -312,13 +365,19 @@ public final class IncidentStoryBuilder {
                             t = null;
                         }
                     }
-                    if (t == null) {
-                        t = TimeParse.parseTime(str(live, "scanned_at"));
+                    boolean expectedTime = t != null;
+                    if (expectedTime) {
+                        // t is the last good copy. The miss is when the next one was due.
+                        long due = Math.min(t.getEpochSecond() + (long) backupStaleHours * 3600L, nowEpoch);
+                        t = Instant.ofEpochSecond(Math.max(due, t.getEpochSecond()));
+                    } else {
+                        t = TimeParse.parseTime(Json.str(live, OpsCacheSchema.BACKUPS_LIVE_UPDATED_AT, null));
                     }
                     if (t != null && t.getEpochSecond() >= cutoff) {
                         String detail = stale ? "Backup stale" : "Backup not found";
-                        // Mark as backup_failed candidate; causal narrative only when clustered with downtime.
-                        addUnique(out, seen, candidate(TYPE_BACKUP_FAILED, DOMAIN_BACKUP, t, detail, "backups", null, null));
+                        Candidate c = candidate(TYPE_BACKUP_FAILED, DOMAIN_BACKUP, t, detail, "backups", null, null);
+                        addUnique(out, seen, expectedTime ? new Candidate(c.type, c.domain, c.epoch, c.iso, c.detail,
+                                c.tabLink, c.incidentId, c.file, true, false) : c);
                     }
                 }
             }
@@ -373,9 +432,20 @@ public final class IncidentStoryBuilder {
             return null;
         }
 
-        boolean hasDowntime = domains.contains(DOMAIN_LIFECYCLE) || domains.contains(DOMAIN_CRASH);
-        boolean hasBackup = domains.contains(DOMAIN_BACKUP);
-        boolean backupAfterDowntime = hasBackup && hasDowntime;
+        // "Because" needs the stop or crash to start at or before the backup failure. Both are in this
+        // cluster, so the story window is the cause window.
+        long downSince = Long.MAX_VALUE;
+        for (Candidate c : cluster) {
+            if (DOMAIN_LIFECYCLE.equals(c.domain) || DOMAIN_CRASH.equals(c.domain)) {
+                downSince = Math.min(downSince, c.epoch);
+            }
+        }
+        boolean backupAfterDowntime = false;
+        for (Candidate c : cluster) {
+            if (TYPE_BACKUP_FAILED.equals(c.type) && causal(c, downSince)) {
+                backupAfterDowntime = true;
+            }
+        }
 
         List<String> ruleMatches = new ArrayList<>();
         if (backupAfterDowntime) {
@@ -408,7 +478,7 @@ public final class IncidentStoryBuilder {
 
         Candidate first = cluster.get(0);
         Candidate last = cluster.get(cluster.size() - 1);
-        String narrative = buildNarrative(cluster, backupAfterDowntime);
+        String narrative = buildNarrative(cluster, downSince);
 
         JsonObject story = new JsonObject();
         story.addProperty("id", "story-" + sanitizeId(first.iso));
@@ -425,7 +495,7 @@ public final class IncidentStoryBuilder {
         return story;
     }
 
-    private static String buildNarrative(List<Candidate> cluster, boolean backupAfterDowntime) {
+    private static String buildNarrative(List<Candidate> cluster, long downSince) {
         List<Candidate> primary = new ArrayList<>();
         for (Candidate c : cluster) {
             if (!TYPE_SERVER_DOWN.equals(c.type)) {
@@ -440,11 +510,17 @@ public final class IncidentStoryBuilder {
         for (int i = 0; i < primary.size(); i++) {
             Candidate c = primary.get(i);
             String clock = clockLabel(c.iso);
-            String piece = phraseFor(c, clock, backupAfterDowntime && TYPE_BACKUP_FAILED.equals(c.type));
+            boolean causal = TYPE_BACKUP_FAILED.equals(c.type) && causal(c, downSince);
+            String piece = phraseFor(c, clock, causal);
+            if (c.missed && i > 0) {
+                piece = Character.toLowerCase(piece.charAt(0)) + piece.substring(1);
+            }
             if (i == 0) {
                 sb.append(capitalize(piece));
+            } else if (c.missed && i == primary.size() - 1) {
+                sb.append("; ").append(piece);
             } else if (i == primary.size() - 1 && primary.size() > 1) {
-                if (backupAfterDowntime && TYPE_BACKUP_FAILED.equals(c.type)) {
+                if (causal) {
                     sb.append("; ").append(piece);
                 } else {
                     sb.append(" preceded ").append(piece);
@@ -459,7 +535,18 @@ public final class IncidentStoryBuilder {
         return sb.toString();
     }
 
+    /** A miss dated by its expected time is down only when a recorded window covers it. Other failures use the cluster. */
+    private static boolean causal(Candidate c, long downSince) {
+        return c.missed ? c.downThen : downSince <= c.epoch;
+    }
+
     private static String phraseFor(Candidate c, String clock, boolean causalBackup) {
+        if (c.missed) {
+            if (causalBackup) {
+                return RulebookText.say("text.incident.backup_missed_down", RulebookText.values("time", clock));
+            }
+            return RulebookText.say("text.incident.backup_missed", RulebookText.values("time", clock));
+        }
         return switch (c.type) {
             case TYPE_LAG_SPIKE -> "Lag spike at " + clock
                     + (c.detail != null && !c.detail.isBlank() && !c.detail.equalsIgnoreCase("Lag spike")
@@ -518,7 +605,7 @@ public final class IncidentStoryBuilder {
                 continue;
             }
             JsonObject ev = el.getAsJsonObject();
-            keys.add(str(ev, "type") + "|" + str(ev, "at") + "|" + str(ev, "detail"));
+            keys.add(Json.str(ev, "type", null) + "|" + Json.str(ev, "at", null) + "|" + Json.str(ev, "detail", null));
         }
         return keys;
     }
@@ -547,7 +634,7 @@ public final class IncidentStoryBuilder {
             String file
     ) {
         String iso = ZonedDateTime.ofInstant(t, ZoneOffset.UTC).format(ISO);
-        return new Candidate(type, domain, t.getEpochSecond(), iso, detail, tabLink, incidentId, file);
+        return new Candidate(type, domain, t.getEpochSecond(), iso, detail, tabLink, incidentId, file, false, false);
     }
 
     private static void addUnique(List<Candidate> out, Set<String> seen, Candidate c) {
@@ -568,14 +655,14 @@ public final class IncidentStoryBuilder {
                 // fall through
             }
         }
-        return TimeParse.parseTime(str(entry, "time"));
+        return TimeParse.parseTime(Json.str(entry, "time", null));
     }
 
     private static String lagDetail(JsonObject entry) {
         if (entry.has("metrics") && entry.get("metrics").isJsonObject()) {
             JsonObject m = entry.getAsJsonObject("metrics");
-            Double mspt = num(m, "mspt");
-            Double tps = num(m, "tps");
+            Double mspt = Json.numOrNull(m, "mspt");
+            Double tps = Json.numOrNull(m, "tps");
             if (mspt != null && tps != null) {
                 return String.format(Locale.US, "MSPT %.0fms · TPS %.1f", mspt, tps);
             }
@@ -583,11 +670,11 @@ public final class IncidentStoryBuilder {
                 return String.format(Locale.US, "MSPT %.0fms", mspt);
             }
         }
-        String title = str(entry, "title");
+        String title = Json.str(entry, "title", null);
         if (title != null && !title.isBlank()) {
             return title;
         }
-        String narrative = str(entry, "narrative");
+        String narrative = Json.str(entry, "narrative", null);
         if (narrative != null && !narrative.isBlank()) {
             return shorten(narrative);
         }
@@ -639,7 +726,9 @@ public final class IncidentStoryBuilder {
         if (t == null) {
             return iso;
         }
-        return ZonedDateTime.ofInstant(t, ZoneOffset.UTC).format(CLOCK);
+        ZonedDateTime local = ZonedDateTime.ofInstant(t, Times.displayZone());
+        return RulebookText.say("text.incident.clock",
+                RulebookText.values("time", local.format(CLOCK), "zone", local.format(ZONE)));
     }
 
     private static String sanitizeId(String iso) {
@@ -668,41 +757,8 @@ public final class IncidentStoryBuilder {
     }
 
     private static long storyEpoch(JsonObject story, String key) {
-        Instant t = TimeParse.parseTime(str(story, key));
+        Instant t = TimeParse.parseTime(Json.str(story, key, null));
         return t != null ? t.getEpochSecond() : 0;
-    }
-
-    private static String str(JsonObject o, String key) {
-        if (o == null || key == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        try {
-            return o.get(key).getAsString();
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
-    private static boolean bool(JsonObject o, String key, boolean def) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return def;
-        }
-        try {
-            return o.get(key).getAsBoolean();
-        } catch (Exception e) {
-            return def;
-        }
-    }
-
-    private static Double num(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        try {
-            return o.get(key).getAsDouble();
-        } catch (Exception e) {
-            return null;
-        }
     }
 
     private static int intOr(JsonObject o, String key, int def) {
@@ -724,7 +780,9 @@ public final class IncidentStoryBuilder {
             String detail,
             String tabLink,
             String incidentId,
-            String file
+            String file,
+            boolean missed,
+            boolean downThen
     ) {
     }
 }

@@ -1,0 +1,26 @@
+# Sentences for why the database could not open. The Java picks the entry; the values fill the gaps.
+- name: text.storage.lock_held_by_pid
+  args: [pid]
+  text: "Another WatchTower process (PID {pid}) has this world's database open. Stop it, then start the server again."
+- name: text.storage.lock_held_unknown
+  text: "Another process has this world's database open. Stop it, then start the server again."
+- name: text.storage.lock_held_self
+  text: "This server already has the world's database open."
+- name: text.storage.lock_file_error
+  args: [reason]
+  text: "WatchTower could not open its database lock file ({reason}). Check the folder's permissions and free space, then start the server again."
+- name: text.storage.backup_no_space
+  text: "WatchTower did not update the database because there is not enough free disk space to back it up first. Free some space, then restart the server. Until then WatchTower keeps watching from memory."
+- name: text.storage.backup_failed
+  text: "WatchTower could not save a backup copy of the database before updating it, so it did not update it. Your database is unchanged. Check the folder's permissions and free space, then restart the server. Until then WatchTower keeps watching from memory."
+- name: text.storage.migration_failed
+  text: "WatchTower could not update the database to the new format. Your database is unchanged, and a backup copy is in watchtower/storage/backups. Restart the server to try again. Until then WatchTower keeps watching from memory."
+- name: text.storage.newer_database
+  text: "This database was made by a newer WatchTower."
+- name: text.storage.newer_database_degraded
+  text: "This database was made by a newer WatchTower. WatchTower did not open it and did not change it. Update WatchTower to use it. Until then WatchTower keeps watching from memory."
+- name: text.storage.health_unknown
+  text: "Database health unknown: the start-up check ran out of time. WatchTower is saving normally and checks again next start."
+- name: text.storage.open_failed
+  args: [message]
+  text: "SQLite could not open the WatchTower database ({message})."

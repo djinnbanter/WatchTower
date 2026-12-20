@@ -2,11 +2,42 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.collect.mods.ModNesting;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ModNestingTest {
+
+    @Test
+    void foldsNestedPeerWhenStoredIdKeptAComment() {
+        JsonArray mods = new JsonArray();
+        JsonObject parent = new JsonObject();
+        parent.addProperty("id", "aeronautics");
+        parent.addProperty("jar_file", "aeronautics-1.0.jar");
+        JsonArray jij = new JsonArray();
+        JsonObject row = new JsonObject();
+        row.addProperty("id", "\"veil\" #mandatory");
+        jij.add(row);
+        parent.add("jar_in_jar", jij);
+        JsonArray ids = new JsonArray();
+        ids.add("\"veil\" #mandatory");
+        parent.add("nested_mod_ids", ids);
+        mods.add(parent);
+        JsonObject veil = new JsonObject();
+        veil.addProperty("id", "veil");
+        veil.addProperty("version", "1.2");
+        mods.add(veil);
+
+        ModNesting.foldOptionalMods(mods, null);
+
+        assertEquals(1, mods.size());
+        JsonObject out = mods.get(0).getAsJsonObject();
+        assertEquals("aeronautics", out.get("id").getAsString());
+        assertEquals("veil", out.getAsJsonArray("nested_mod_ids").get(0).getAsString());
+        assertEquals("veil",
+                out.getAsJsonArray("jar_in_jar").get(0).getAsJsonObject().get("id").getAsString());
+    }
 
     @Test
     void foldsNestedPeersUnderParent() {

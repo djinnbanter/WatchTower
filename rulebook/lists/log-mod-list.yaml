@@ -1,0 +1,44 @@
+# Lines of latest.log that list the installed mods. WatchTower reads the mod ids from them so a crash found only in the
+# log can name a mod that is really installed (and drop a name that is not, such as a typo id or a library).
+# Each item: one Java regex per item, case-insensitive, 200 characters at most. Capture group 1 is the mod id.
+#   An item that starts with "reset: " is not an id pattern. It marks the start of a mod list (no group needed):
+#   when it matches, the ids read so far are dropped, so only the list of the last boot in the log counts and a mod
+#   removed between two boots is not treated as installed.
+#   NeoForge prints "Mod List:" once at boot, then one tab-indented line per mod: "<Name> <Version> (<mod id>)".
+#   The header line "Name Version (Mod Id)" has a space inside the brackets, so it never matches. The line needs a
+#   tab, a name, a version with no spaces that holds a digit, then the id in brackets, so a stack frame such as
+#   "at a.b.C.m (SourceFile)" or "(Unknown Source)", a "Caused by: foo bar (baz)" line or a thread line never adds
+#   an id. A mod whose display name starts with "At " or "-" is skipped on purpose: that is the stack-frame guard.
+#   This item skips no ids.
+#   Fabric prints "Loading N mods:" then one tab-indented line per mod: "- <id> <version>". A mod bundled inside
+#   another mod is printed under its parent as "|-- <id> <version>" or "\-- <id> <version>". Those count as
+#   installed too: the loader really loaded them. The Fabric item skips the ids minecraft, java, forge, neoforge and
+#   fabricloader. The version must start with a digit, "v" or "mc" and a digit.
+#   Forge and NeoForge also print a table of mod lines in the form "<file>.jar | <Name> | <mod id> | <version> | ... |
+#   Manifest: ...". The first cell can be a cut-off name, or the name can come first and the file name can be missing,
+#   so the id is read from the second or the third cell and the row must hold a "Manifest:" cell. The table items skip
+#   the ids minecraft, forge and neoforge. A mod id may start with a digit, and it must hold a letter.
+#   Three more prefixes mark a list. "end: " ends the list on a line with no leading white space (a new log record
+#   starts); the reader also ends it on the first line that sits less deep than the rows, so a report printed after
+#   the table cannot spoil it. "partial: " matches a line inside a list that no id item read (a table row with a pipe
+#   that gave no id, which also covers a cut cell or a row with no Manifest cell; a Fabric line with no version; a
+#   NeoForge line with an open bracket). The first cell of a table row may be up to 200 characters. A list with a cut-off line is incomplete and gives no ids at all, so a mod that the cut left out is
+#   never treated as not installed. "loaded: " reads the id of a mod that ran code in a TRANSFORMER/<id>@ stack
+#   frame; those ids are kept apart from the table ids and never make a list complete.
+#   Limits that the lines cannot show: a table that lost whole rows, or a row cut inside its first cell with no pipe
+#   left, still reads as complete. A file cut at the head line cap leaves a list that is still open at the last line
+#   incomplete; the reader cannot tell a list that the cut hid completely.
+# A log with no matching line gives an empty set, and the crash then keeps the mod its first fatal line names.
+- name: list.log.mod_list_lines
+  items:
+    - 'reset: \bLoading \d+ mods?\b'
+    - 'reset: ^\s*Mod List:\s*$'
+    - 'end: ^\S'
+    - '^\t+(?!(?:at\s|-))[^()\s][^()]* [^\s()]*\d[^\s()]* \(([0-9]*[a-z][a-z0-9_.-]*)\)\s*$'
+    - '^\s+(?:-|[|\\]--) (?!(?:minecraft|java|forge|neoforge|fabricloader) )([0-9]*[a-z][a-z0-9_-]*) (?:[0-9v]|mc\d)\S*\s*$'
+    - '^\s+[^|]{1,200}\|[^|]*\|\s*(?!(?:minecraft|forge|neoforge)\s*\|)([0-9]*[a-z][a-z0-9_.-]*)\s*\|(?:[^|]*\|){1,2}\s*Manifest:'
+    - '^\s+[^|]{1,200}\|\s*(?!(?:minecraft|forge|neoforge)\s*\|)([0-9]*[a-z][a-z0-9_.-]*)\s*\|[^|]*\|\s*Manifest:'
+    - 'partial: ^\s+(?!.*\|\s*(?:minecraft|forge|neoforge)\s*\|)(?!.*\|\s*(?:mod\s*)?id\s*\|)[^|]*\|.*$'
+    - 'partial: ^\s+(?:-|[|\\]--) \S+\s*$'
+    - 'partial: ^\t+[^()\s][^()]*\([^)]*$'
+    - 'loaded: \bTRANSFORMER/(?!(?:minecraft|neoforge|forge|fml_loader|spongeneo)@)([0-9]*[a-z][a-z0-9_]*)@'

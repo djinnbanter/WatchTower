@@ -1,0 +1,18 @@
+# The grade is F or critical, or the health status is critical.
+id: advice.restart.health-critical
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.health_critical
+  equals: true
+result:
+  verdict: health_critical
+  severity: warning
+  data:
+    family: restart.health
+text:
+  title: Server health reads critical
+  summary: "The scorecard or health status reads critical."

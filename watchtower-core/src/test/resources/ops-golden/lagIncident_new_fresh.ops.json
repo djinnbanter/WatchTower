@@ -29,7 +29,7 @@
     ]
   },
   "activity": {
-    "scanned_at": "<TS>",
+    "updated_at": "<TS>",
     "new_count": 1,
     "events": [
       {
@@ -40,5 +40,23 @@
         "source": "scan"
       }
     ]
+  },
+  "status": {
+    "status": "warning",
+    "grade": "degraded",
+    "grade_word": "Degraded",
+    "reasons": [
+      {
+        "code": "no_rollup_history",
+        "severity": "warning",
+        "message": "No performance history yet. The grade settles after the server has run for a while.",
+        "tab": "insights"
+      }
+    ],
+    "open_issue_count": 0,
+    "unreviewed_crashes": 0,
+    "needs_you_count": 0,
+    "issues_badge_count": 0,
+    "computed_at": "<TS>"
   }
 }

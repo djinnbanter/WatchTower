@@ -2108,12 +2108,19 @@
     "top_mod_id": "create",
     "top_mod_count": 2,
     "summary_contains": [
-      "grade Degraded",
-      "2 crashes",
-      "both create",
-      "disk ≈+14.7 GB",
-      "MSPT up",
-      "Do this next"
+      "2 crash reports from 25 Jul to 26 Jul still need a look",
+      "the server grade is Degraded",
+      "2 new crashes this week"
+    ],
+    "summary_excludes": [
+      "Do this",
+      "Grade at digest",
+      "UTC"
+    ],
+    "lines_contain": [
+      "2 not reviewed yet, 2 new this week, most often blamed on create",
+      "57% full, grew about 14.7 GB this week, about 174 days until full",
+      "3 added, 2 removed, 4 updated"
     ]
   }
 }

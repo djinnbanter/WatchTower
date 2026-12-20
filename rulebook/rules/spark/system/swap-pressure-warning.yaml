@@ -1,0 +1,26 @@
+# Swap is in use, RAM is 85 percent used or more, and swap is 25 percent of the swap or more, or 20 GB or more.
+id: spark.system.swap-pressure-warning
+shows_on: advice
+priority: 110
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.system.swap_used_gb
+      above: 0
+    - fact: spark.system.ram_used_pct
+      at_least: 85
+    - any:
+        - fact: spark.system.swap_share_pct
+          at_least: 25
+        - fact: spark.system.swap_used_gb
+          at_least: 20
+result:
+  verdict: swap_pressure
+  severity: warning
+  data:
+    family: spark.system-swap-pressure
+text:
+  title: The host is using swap
+  summary: "The host has pushed memory out to swap."

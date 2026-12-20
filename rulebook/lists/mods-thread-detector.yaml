@@ -1,0 +1,5 @@
+# Thread-safety guard classes that throw when a foreign thread touches main-thread game state.
+# Java reads this list generically and inspects `current: <thread>` instead of blaming a bystander mod.
+- name: list.mods.thread_detector
+  items:
+    - CheckedThreadLocalRandom

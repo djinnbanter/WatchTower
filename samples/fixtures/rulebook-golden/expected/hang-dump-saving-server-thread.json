@@ -1,0 +1,30 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "phase": "saving",
+    "phase_only": {
+      "likelyCause": "saving",
+      "likelyCauseConfidence": "low",
+      "likelyCauseSummary": "Looks stuck while saving the world",
+      "suspectMod": null,
+      "suspectModNote": null
+    },
+    "with_dump": {
+      "likelyCause": "saving",
+      "likelyCauseConfidence": "medium",
+      "likelyCauseSummary": "Looks stuck while saving the world",
+      "suspectMod": null,
+      "suspectModNote": null
+    }
+  },
+  "case": "hang-dump-saving-server-thread",
+  "kind": "soft_hang_dump",
+  "limits": {
+    "phase": "saving"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

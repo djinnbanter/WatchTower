@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics",
+      "at com.example.othermod.Thing.run(Thing.java:12)"
+    ]
+  }
+}

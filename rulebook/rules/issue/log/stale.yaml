@@ -1,0 +1,41 @@
+# The server log has not been written to for longer than the stale-minutes limit, while Java runs.
+# This is the old check LOG_STALE, in both windows. The live branch uses the live check's exact verdict, so a gap
+# of 15.02 minutes counts as over a 15 minute limit even though it shows as 15.0. The report branch reads the
+# report's own gap and Java state.
+id: issue.log.stale
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+        - fact: log.stale
+          equals: true
+        - fact: log.stale_summary
+          present: true
+        - any:
+            - fact: live.players
+              not_equals: 0
+            - not:
+                fact: live.players
+                present: true
+    - all:
+        - fact: report.log.gap_minutes
+          above: {limit: limit.log.stale_minutes}
+        - fact: report.server.java_running
+          equals: true
+        - fact: report.players.online
+          not_equals: 0
+result:
+  severity: warning
+  window: both
+text:
+  title: Server log looks stale
+  summary: "{log.stale_summary}"
+  fix_steps:
+    - "Nothing has been written to latest.log for a while. If nobody is online this is normal. If players say the server is frozen, check whether the Java process uses CPU, and try /spark tps or a console command."
+tests:
+  - must_match: [issue-log-stale-two-players, issue-log-stale-players-unknown, issue-log-stale-live-two-players, issue-log-stale-live-players-unknown]
+  - must_not_match: [issue-log-stale-no-players, issue-log-stale-live-no-players]

@@ -13,8 +13,20 @@ sourceSets.main.resources {
 }
 
 // The sqlite-jdbc jar travels as a plain private resource (never jar-in-jar, never on a class path).
-// This task copies it byte for byte and writes a two-line properties file next to it, no timestamp.
+// The upstream jar carries native libraries for about 25 platforms (13 MB). This task repacks it with
+// only the platforms a Minecraft server runs on, byte-stable (sorted entries, fixed times, no extras),
+// and writes a two-line properties file next to it with the version and the hash of the repacked bytes.
+// A host on a dropped platform cannot load the driver and keeps watching from memory, as for any
+// driver failure.
 abstract class GenerateSqlitePrivate extends DefaultTask {
+    // Native folders under org/sqlite/native/ that stay in. Everything else there is dropped.
+    static final Set<String> KEEP_NATIVE = [
+            'Windows/x86_64', 'Windows/aarch64',
+            'Linux/x86_64', 'Linux/aarch64',
+            'Linux-Musl/x86_64', 'Linux-Musl/aarch64',
+            'Mac/x86_64', 'Mac/aarch64'
+    ] as Set
+
     @InputFiles
     @PathSensitive(PathSensitivity.NONE)
     abstract ConfigurableFileCollection getDriver()
@@ -25,6 +37,45 @@ abstract class GenerateSqlitePrivate extends DefaultTask {
     @OutputDirectory
     abstract DirectoryProperty getOutputDir()
 
+    static boolean keep(String name) {
+        String p = 'org/sqlite/native/'
+        if (!name.startsWith(p)) {
+            return true
+        }
+        String rest = name.substring(p.length())
+        if (rest.isEmpty()) {
+            return true
+        }
+        String[] parts = rest.split('/')
+        if (parts.length < 2) {
+            return false
+        }
+        return KEEP_NATIVE.contains(parts[0] + '/' + parts[1])
+    }
+
+    static byte[] repack(File src) {
+        def zin = new java.util.zip.ZipFile(src)
+        try {
+            List<java.util.zip.ZipEntry> entries = zin.entries().toList()
+                    .findAll { !it.isDirectory() && keep(it.name) }
+                    .sort { it.name }
+            def bos = new ByteArrayOutputStream()
+            def zout = new java.util.zip.ZipOutputStream(bos)
+            zout.setLevel(9)
+            for (java.util.zip.ZipEntry e : entries) {
+                def out = new java.util.zip.ZipEntry(e.name)
+                out.setTime(978307200000L) // fixed time, so the same input gives the same bytes
+                zout.putNextEntry(out)
+                zin.getInputStream(e).withCloseable { zout << it }
+                zout.closeEntry()
+            }
+            zout.close()
+            return bos.toByteArray()
+        } finally {
+            zin.close()
+        }
+    }
+
     @TaskAction
     void generate() {
         File src = driver.singleFile
@@ -32,7 +83,7 @@ abstract class GenerateSqlitePrivate extends DefaultTask {
         if (!dir.isDirectory() && !dir.mkdirs()) {
             throw new GradleException("Cannot create ${dir}")
         }
-        byte[] bytes = src.bytes
+        byte[] bytes = repack(src)
         new File(dir, 'sqlite-jdbc.bin').bytes = bytes
         String sha = java.security.MessageDigest.getInstance('SHA-256').digest(bytes)
                 .collect { String.format('%02x', it & 0xff) }.join('')
@@ -48,11 +99,11 @@ configurations {
     }
 }
 
-def sqliteJdbcVersion = rootProject.property('sqlite_jdbc_version') as String
+def sqliteDriverVersion = libs.versions.sqlite.jdbc.get()
 
 def generateSqlitePrivate = tasks.register('generateSqlitePrivate', GenerateSqlitePrivate) {
     driver.from(configurations.sqlitePrivate)
-    driverVersion.set(sqliteJdbcVersion)
+    driverVersion.set(sqliteDriverVersion)
     outputDir.set(layout.buildDirectory.dir('generated/sqlite-private'))
 }
 
@@ -106,28 +157,28 @@ dependencies {
     jarJar project(':watchtower-core')
     jarJar project(':watchtower-neoforge-common')
 
-    jarJar('dev.samstevens.totp:totp:1.7.1') {
+    jarJar(libs.totp) {
         version {
             strictly '[1.7,1.8)'
-            prefer '1.7.1'
+            prefer libs.versions.totp.get()
         }
     }
-    jarJar('com.google.zxing:core:3.4.0') {
+    jarJar(libs.zxing.core) {
         version {
             strictly '[3.4,3.5)'
-            prefer '3.4.0'
+            prefer libs.versions.zxing.get()
         }
     }
-    jarJar('com.google.zxing:javase:3.4.0') {
+    jarJar(libs.zxing.javase) {
         version {
             strictly '[3.4,3.5)'
-            prefer '3.4.0'
+            prefer libs.versions.zxing.get()
         }
     }
-    jarJar('commons-codec:commons-codec:1.13') {
+    jarJar(libs.commons.codec) {
         version {
             strictly '[1.13,1.14)'
-            prefer '1.13'
+            prefer libs.versions.commons.codec.get()
         }
     }
 
@@ -137,10 +188,12 @@ dependencies {
     additionalRuntimeClasspath project(':watchtower-core')
     additionalRuntimeClasspath project(':watchtower-neoforge-common')
 
-    sqlitePrivate "org.xerial:sqlite-jdbc:${sqlite_jdbc_version}"
+    sqlitePrivate libs.sqlite.jdbc
 
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
+    testRuntimeOnly libs.slf4j.api
 }
 
 tasks.named('test', Test).configure {
@@ -156,7 +209,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,
-            mod_version            : mod_version,
+            mod_version            : rootProject.ext.wtBuildVersion,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -174,14 +227,42 @@ tasks.withType(JavaCompile).configureEach {
 tasks.named('jar', Jar).configure {
     archiveFileName = "watchtower-neoforge-${mod_version}+mc1.21.jar"
     manifest {
-        attributes('Implementation-Version': mod_version)
+        attributes('Implementation-Version': rootProject.ext.wtBuildVersion)
     }
+    // The GPL licence and the third-party notices travel with the jar (RC A2).
+    from(rootProject.file('LICENSE')) { into 'META-INF' }
+    from(rootProject.file('NOTICE')) { into 'META-INF' }
     dependsOn tasks.named('syncDashboard')
 }
 
-def dashboardDir = rootProject.file('web/dashboard-v2')
+def dashboardDir = rootProject.file('web/dashboard-v3')
 def dashboardDist = new File(dashboardDir, 'dist')
 def dashboardWebOut = layout.buildDirectory.dir('generated/resources/assets/watchtower/web')
+
+// Everything `npm run build:embed` reads. A change to any of these must rebuild the jar, so each one is a task
+// input. build-wiki reads docs/wiki and build-roadmap reads docs/ROADMAP.md, both outside the dashboard folder;
+// vite.config.ts reads gradle.properties for the version and imports scripts/mock-api.ts (which reads mock/);
+// public/ holds the licence list; the wire-shape reader sits under src/api.
+// tools/test-embed-inputs.mjs checks this list against the files the build reads.
+def embedInputDirs = [
+        new File(dashboardDir, 'src'),
+        new File(dashboardDir, 'scripts'),
+        new File(dashboardDir, 'mock'),
+        new File(dashboardDir, 'assets'),
+        new File(dashboardDir, 'public'),
+        rootProject.file('docs/wiki'),
+]
+def embedInputFiles = [
+        new File(dashboardDir, 'package.json'),
+        new File(dashboardDir, 'package-lock.json'),
+        new File(dashboardDir, 'vite.config.ts'),
+        new File(dashboardDir, 'index.html'),
+        new File(dashboardDir, 'tsconfig.json'),
+        rootProject.file('docs/ROADMAP.md'),
+        rootProject.file('gradle.properties'),
+        // copy-static-assets copies it when it exists; inputs.files tolerates a missing file.
+        new File(dashboardDir, 'favicon.ico'),
+]
 
 tasks.register('buildDashboardAssets', Exec) {
     workingDir dashboardDir
@@ -191,13 +272,19 @@ tasks.register('buildDashboardAssets', Exec) {
     } else {
         commandLine 'npm', 'run', 'build:embed'
     }
-    inputs.dir(new File(dashboardDir, 'src'))
-    inputs.dir(new File(dashboardDir, 'assets'))
-    inputs.dir(rootProject.file('docs/wiki'))
-    inputs.file(new File(dashboardDir, 'package.json'))
-    inputs.file(new File(dashboardDir, 'vite.config.ts'))
-    inputs.file(new File(dashboardDir, 'index.html'))
+    embedInputDirs.each { inputs.dir(it) }
+    inputs.files(embedInputFiles)
     outputs.dir(dashboardDist)
+}
+
+// Lists what buildDashboardAssets reads, one "EMBED-INPUT <path>" line each. tools/test-embed-inputs.mjs uses it.
+tasks.register('printEmbedInputs') {
+    group = 'verification'
+    description = 'Print every file and folder the Desk embed build reads'
+    def lines = (embedInputDirs + embedInputFiles).collect { 'EMBED-INPUT ' + it.absolutePath }
+    doLast {
+        lines.each { println it }
+    }
 }
 
 tasks.register('syncDashboard', Copy) {
@@ -221,181 +308,12 @@ tasks.named('processResources') {
     dependsOn tasks.named('syncDashboard')
 }
 
-tasks.register('verifyModJar') {
-    def jarArchive = tasks.named('jar', Jar).flatMap { it.archiveFile }
-    dependsOn tasks.named('jar')
-    inputs.file(jarArchive)
-    def expectedSqliteVersion = sqliteJdbcVersion
-    inputs.property('sqliteJdbcVersion', expectedSqliteVersion)
-    doLast {
-        def jarFile = jarArchive.get().asFile
-        if (!jarFile.isFile()) {
-            throw new GradleException("Mod JAR not found: ${jarFile}")
-        }
-        if (jarFile.length() < 150_000) {
-            throw new GradleException(
-                    "Mod JAR too small (${jarFile.length()} bytes) — watchtower-core likely not embedded: ${jarFile.name}"
-            )
-        }
-
-        def nestedJarContains = { java.util.zip.ZipFile outerZip, java.util.zip.ZipEntry nestedEntry, String classPath ->
-            outerZip.getInputStream(nestedEntry).withCloseable { input ->
-                def nestedZip = new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(input.readAllBytes()))
-                def found = false
-                def entry
-                while ((entry = nestedZip.nextEntry) != null) {
-                    if (entry.name == classPath) {
-                        found = true
-                        break
-                    }
-                }
-                nestedZip.close()
-                found
-            }
-        }
-
-        def zip = new java.util.zip.ZipFile(jarFile)
-        try {
-            if (zip.getEntry('META-INF/jarjar/metadata.json') == null) {
-                throw new GradleException("Missing META-INF/jarjar/metadata.json in ${jarFile.name}")
-            }
-
-            def embeddedEntries = zip.entries().findAll { it.name.startsWith('META-INF/jarjar/') && it.name.endsWith('.jar') }
-            def embedded = embeddedEntries.collect { it.name }
-
-            def coreEntry = embeddedEntries.find { e -> e.name.contains('watchtower-core') }
-            if (coreEntry == null) {
-                throw new GradleException("No nested watchtower-core JAR in META-INF/jarjar/ of ${jarFile.name}")
-            }
-            if (!nestedJarContains(zip, coreEntry, 'dev/mcstatus/watchtower/core/report/ReportEngine.class')) {
-                throw new GradleException("Nested watchtower-core JAR missing ReportEngine.class")
-            }
-            if (!nestedJarContains(zip, coreEntry,
-                    'dev/mcstatus/watchtower/core/internal/protobuf/GeneratedMessageLite.class')) {
-                throw new GradleException(
-                        'Nested watchtower-core JAR missing relocated protobuf runtime (JPMS isolation)')
-            }
-            if (nestedJarContains(zip, coreEntry, 'com/google/protobuf/GeneratedMessageLite.class')) {
-                throw new GradleException(
-                        'Nested watchtower-core must not ship unrelocated com.google.protobuf (JPMS conflict)')
-            }
-            if (nestedJarContains(zip, coreEntry, 'org/checkerframework/checker/nullness/qual/Nullable.class')) {
-                throw new GradleException(
-                        'Nested watchtower-core must not ship org.checkerframework (dedicated server fails to boot: JPMS conflict)')
-            }
-
-            def commonEntry = embeddedEntries.find { e -> e.name.contains('watchtower-neoforge-common') }
-            if (commonEntry == null) {
-                throw new GradleException("No nested watchtower-neoforge-common JAR in META-INF/jarjar/ of ${jarFile.name}")
-            }
-            if (!nestedJarContains(zip, commonEntry, 'dev/mcstatus/watchtower/DashboardHttpServer.class')) {
-                throw new GradleException("Nested watchtower-neoforge-common JAR missing DashboardHttpServer.class")
-            }
-
-            def totpEntry = embeddedEntries.find { e -> e.name.toLowerCase().contains('totp') }
-            if (totpEntry == null) {
-                throw new GradleException("No nested TOTP JAR in META-INF/jarjar/ of ${jarFile.name}")
-            }
-            if (!nestedJarContains(zip, totpEntry, 'dev/samstevens/totp/qr/QrGenerator.class')) {
-                throw new GradleException("Nested TOTP JAR missing QrGenerator.class")
-            }
-
-            def zxingEntry = embeddedEntries.find { e ->
-                nestedJarContains(zip, e, 'com/google/zxing/Writer.class')
-            }
-            if (zxingEntry == null) {
-                throw new GradleException("No nested ZXing JAR with Writer.class in META-INF/jarjar/ of ${jarFile.name}")
-            }
-
-            def gsonEmbedded = embedded.find { it.toLowerCase().contains('gson') }
-            if (gsonEmbedded != null) {
-                throw new GradleException(
-                        "Gson must not be embedded (module conflict on boot): ${gsonEmbedded}"
-                )
-            }
-
-            // Private SQLite driver resource: present, hash matches, and nowhere else in the jar
-            def sqliteBinEntry = zip.getEntry('META-INF/watchtower-private/sqlite-jdbc.bin')
-            def sqlitePropsEntry = zip.getEntry('META-INF/watchtower-private/sqlite-jdbc.properties')
-            if (sqliteBinEntry == null) {
-                throw new GradleException("Missing META-INF/watchtower-private/sqlite-jdbc.bin in ${jarFile.name}")
-            }
-            if (sqlitePropsEntry == null) {
-                throw new GradleException("Missing META-INF/watchtower-private/sqlite-jdbc.properties in ${jarFile.name}")
-            }
-            def sqliteProps = new Properties()
-            zip.getInputStream(sqlitePropsEntry).withCloseable { sqliteProps.load(it) }
-            def binHash = zip.getInputStream(sqliteBinEntry).withCloseable { input ->
-                java.security.MessageDigest.getInstance('SHA-256').digest(input.readAllBytes())
-                        .collect { String.format('%02x', it & 0xff) }.join('')
-            }
-            if (sqliteProps.getProperty('sha256') != binHash) {
-                throw new GradleException(
-                        "sqlite-jdbc.bin SHA-256 ${binHash} does not match sqlite-jdbc.properties sha256=${sqliteProps.getProperty('sha256')}")
-            }
-            if (sqliteProps.getProperty('version') != expectedSqliteVersion) {
-                throw new GradleException(
-                        "sqlite-jdbc.properties version=${sqliteProps.getProperty('version')} but sqlite_jdbc_version=${expectedSqliteVersion}")
-            }
-            def sqliteClassEntry = zip.entries().find { it.name.startsWith('org/sqlite/') }
-            if (sqliteClassEntry != null) {
-                throw new GradleException("SQLite driver classes must not be in the outer jar: ${sqliteClassEntry.name}")
-            }
-            def sqliteJarjar = zip.entries().find {
-                it.name.startsWith('META-INF/jarjar/') && it.name.toLowerCase().contains('sqlite')
-            }
-            if (sqliteJarjar != null) {
-                throw new GradleException("SQLite driver must not be jar-in-jar: ${sqliteJarjar.name}")
-            }
-            def nestedSqlite = embeddedEntries.find { e ->
-                nestedJarContains(zip, e, 'org/sqlite/JDBC.class')
-            }
-            if (nestedSqlite != null) {
-                throw new GradleException("Nested jar contains org/sqlite/JDBC.class: ${nestedSqlite.name}")
-            }
-            def sqliteJarEntry = zip.entries().find {
-                it.name.toLowerCase().endsWith('.jar') && it.name.toLowerCase().contains('sqlite')
-            }
-            if (sqliteJarEntry != null) {
-                throw new GradleException("Jar entry with sqlite in its name must not exist: ${sqliteJarEntry.name}")
-            }
-
-            // React (Vite) dashboard assets
-            def requiredWebAssets = [
-                    'assets/watchtower/web/index.html',
-                    'assets/watchtower/web/assets/watchtower-icon-simple.png',
-            ]
-            requiredWebAssets.each { assetPath ->
-                if (zip.getEntry(assetPath) == null) {
-                    throw new GradleException("Missing embedded dashboard asset ${assetPath} in ${jarFile.name}")
-                }
-            }
-            def indexEntry = zip.getEntry('assets/watchtower/web/index.html')
-            def indexText = new String(zip.getInputStream(indexEntry).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)
-            if (!indexText.contains('root') || !(indexText.contains('assets/') || indexText.contains('./assets/'))) {
-                throw new GradleException("Embedded index.html does not look like a Vite React build in ${jarFile.name}")
-            }
-            // Reject legacy Preact dashboard tree
-            if (zip.getEntry('assets/watchtower/web/src/main.js') != null) {
-                throw new GradleException("Legacy Preact src/main.js must not be embedded in ${jarFile.name}")
-            }
-            if (zip.getEntry('assets/watchtower/web/vendor/preact.module.js') != null) {
-                throw new GradleException("Legacy Preact vendor must not be embedded in ${jarFile.name}")
-            }
-            if (zip.getEntry('assets/watchtower/web/tower/data.js') != null) {
-                throw new GradleException("Legacy tower/ UI must not be embedded in ${jarFile.name}")
-            }
-            // Ensure at least one hashed JS chunk is present
-            def hasJsChunk = zip.entries().any { it.name.startsWith('assets/watchtower/web/assets/') && it.name.endsWith('.js') }
-            if (!hasJsChunk) {
-                throw new GradleException("No Vite JS chunks under assets/watchtower/web/assets/ in ${jarFile.name}")
-            }
-            logger.lifecycle("verifyModJar OK: ${jarFile.name} (${jarFile.length()} bytes)")
-            logger.lifecycle("  embedded: ${embedded.join(', ')}")
-        } finally {
-            zip.close()
-        }
-    }
+// The checks on the finished jar live in buildSrc (ModJarChecks), where they have tests of their own.
+tasks.register('verifyModJar', dev.mcstatus.watchtower.build.VerifyModJarTask) {
+    group = 'verification'
+    description = 'Check the mod jar: nested jars, no double shipping, private SQLite driver, embedded Desk'
+    jar.set(tasks.named('jar', Jar).flatMap { it.archiveFile })
+    sqliteJdbcVersion.set(sqliteDriverVersion)
 }
 
 tasks.named('build') {

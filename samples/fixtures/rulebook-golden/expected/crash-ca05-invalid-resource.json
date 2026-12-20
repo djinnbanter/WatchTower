@@ -1,0 +1,44 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "mod",
+      "details": {
+        "invalid_location": "coolmod:Bad"
+      },
+      "failureKind": "mod_load_asset",
+      "fixHints": [
+        "A resource path has an illegal character: coolmod:Bad — fix the datapack/mod asset name (only a-z 0-9 / . _ -)."
+      ],
+      "primaryModId": "coolmod",
+      "stallModId": null,
+      "suspectModId": "coolmod"
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "A resource path has an illegal character: coolmod:Bad — fix the datapack/mod asset name (only a-z 0-9 / . _ -)."
+      ],
+      "likelyCause": "Invalid asset path",
+      "manualReview": false,
+      "plainEnglish": "Invalid resource location coolmod:Bad. Fix the illegal characters in the datapack or mod that owns it."
+    }
+  },
+  "case": "crash-ca05-invalid-resource",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": false,
+    "exception": "ResourceLocationException"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

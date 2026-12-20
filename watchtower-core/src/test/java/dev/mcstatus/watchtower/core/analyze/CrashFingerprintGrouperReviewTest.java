@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -28,14 +29,21 @@ class CrashFingerprintGrouperReviewTest {
 
     @Test
     void opsCacheWriterAsksTheProjection() throws Exception {
-        Path path = Path.of("src/main/java/dev/mcstatus/watchtower/core/ops/OpsCacheWriter.java");
+        Path path = Path.of("src/main/java/dev/mcstatus/watchtower/core/ops/write/CrashAckStamp.java");
         if (!Files.isRegularFile(path)) {
             path = Path.of("watchtower-core").resolve(path);
         }
         String src = Files.readString(path);
-        int start = src.indexOf("public static JsonObject applyCrashAcks");
-        int end = src.indexOf("public static JsonObject applyBackupExternal");
+        int start = src.indexOf("public static void stamp");
+        int end = src.length();
         assertTrue(src.substring(start, end).contains("CrashReviewProjection.unreviewedFiles"));
+        for (String writer : List.of("ScanWriters", "ReviewWriters", "ReconcileWriters")) {
+            Path w = Path.of("src/main/java/dev/mcstatus/watchtower/core/ops/write/" + writer + ".java");
+            if (!Files.isRegularFile(w)) {
+                w = Path.of("watchtower-core").resolve(w);
+            }
+            assertTrue(Files.readString(w).contains("CrashAckStamp.stamp"), writer + " must call CrashAckStamp.stamp");
+        }
     }
 
     private static JsonArray rows() {

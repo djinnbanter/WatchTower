@@ -1,6 +1,7 @@
 package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.util.Json;
 
 import java.util.Locale;
 
@@ -50,23 +51,20 @@ public final class DiskNudgeEvaluator {
         if (!trackingEnabled) {
             return nudge;
         }
-        boolean externalConfigured = backupExternal != null && bool(backupExternal, "configured", false);
+        boolean externalConfigured = backupExternal != null && Json.bool(backupExternal, "configured", false);
         boolean externalFresh = externalConfigured
-                && ("success".equals(str(backupExternal, "status")) || "running".equals(str(backupExternal, "status")))
-                && !bool(backupExternal, "stale", false);
+                && ("success".equals(Json.str(backupExternal, "status", null)) || "running".equals(Json.str(backupExternal, "status", null)))
+                && !Json.bool(backupExternal, "stale", false);
 
         if (lastBackup == null && !externalConfigured) {
             return nudge;
         }
-        String status = lastBackup != null ? str(lastBackup, "status") : null;
+        String status = lastBackup != null ? Json.str(lastBackup, "status", null) : null;
         if ("unconfigured".equals(status) && !externalConfigured) {
             return nudge;
         }
-        boolean stale = lastBackup != null && bool(lastBackup, "stale", false);
+        boolean stale = lastBackup != null && Json.bool(lastBackup, "stale", false);
         Double ageDays = lastBackup != null ? jsonDouble(lastBackup, "age_days") : null;
-        if (!stale && ageDays != null) {
-            stale = ageDays > backupWarnDays;
-        }
         if ("not_found".equals(status) && externalFresh) {
             return nudge;
         }
@@ -76,7 +74,7 @@ public final class DiskNudgeEvaluator {
             nudge.addProperty("message", "No backup archive found in the configured search paths.");
             return nudge;
         }
-        if (externalConfigured && (bool(backupExternal, "stale", false) || "stale".equals(str(backupExternal, "status")))) {
+        if (externalConfigured && (Json.bool(backupExternal, "stale", false) || "stale".equals(Json.str(backupExternal, "status", null)))) {
             boolean localFresh = lastBackup != null && "success".equals(status) && !stale;
             if (localFresh) {
                 return nudge;
@@ -88,7 +86,7 @@ public final class DiskNudgeEvaluator {
                 nudge.addProperty("age_days", extAge);
             }
             nudge.addProperty("warn_days", backupWarnDays);
-            String source = str(backupExternal, "source");
+            String source = Json.str(backupExternal, "source", null);
             nudge.addProperty("message", String.format(Locale.US,
                     "External backup is %s days old (warn > %d days)%s.",
                     extAge != null ? String.format(Locale.US, "%.1f", extAge) : "?",
@@ -106,7 +104,7 @@ public final class DiskNudgeEvaluator {
                 nudge.addProperty("age_days", ageDays);
             }
             nudge.addProperty("warn_days", backupWarnDays);
-            String path = str(lastBackup, "path");
+            String path = Json.str(lastBackup, "path", null);
             nudge.addProperty("message", String.format(Locale.US,
                     "Newest backup is %s days old (warn > %d days)%s.",
                     ageDays != null ? String.format(Locale.US, "%.1f", ageDays) : "?",
@@ -130,17 +128,4 @@ public final class DiskNudgeEvaluator {
         return o.get(key).getAsDouble();
     }
 
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsString();
-    }
-
-    private static boolean bool(JsonObject o, String key, boolean defaultValue) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return defaultValue;
-        }
-        return o.get(key).getAsBoolean();
-    }
 }

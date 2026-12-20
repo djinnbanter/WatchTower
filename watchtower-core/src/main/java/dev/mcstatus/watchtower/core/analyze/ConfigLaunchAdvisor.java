@@ -2,11 +2,20 @@ package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.collect.ServerPropertiesReader;
+import dev.mcstatus.watchtower.core.collect.world.ServerPropertiesReader;
+import dev.mcstatus.watchtower.core.findings.AdviceDecision;
+import dev.mcstatus.watchtower.core.findings.AdviceFallback;
+import dev.mcstatus.watchtower.core.findings.AdviceRules;
+import dev.mcstatus.watchtower.core.rulebook.FactCatalogue;
+import dev.mcstatus.watchtower.core.rulebook.Facts;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.Set;
 
 /**
  * Read-only launch &amp; config audit for dedicated servers (1.1.2).
@@ -25,9 +34,37 @@ public final class ConfigLaunchAdvisor {
     private ConfigLaunchAdvisor() {
     }
 
+    /** Tests only: no production code calls this. It reads the built-in book alone, so a local limit does nothing. Production passes the live limits. */
     public static JsonObject build(ServerPropertiesReader.Result props, JsonObject jvmHealth) {
+        return build(props, jvmHealth, Instant.now());
+    }
+
+    /** Tests only, with an explicit clock; it reads the built-in book alone. Production passes the live limits. */
+    public static JsonObject build(ServerPropertiesReader.Result props, JsonObject jvmHealth, Instant now) {
+        return build(props, jvmHealth, now, LimitResolver.bookOnly(RulebookService.builtinBook()));
+    }
+
+    /**
+     * The audit, with each row's verdict decided by the {@code advice.properties.*} rules and the bands read from
+     * {@code limits}. A row whose rules give no usable answer is built by the frozen code instead.
+     */
+    public static JsonObject build(ServerPropertiesReader.Result props, JsonObject jvmHealth, Instant now,
+                                   LimitResolver limits) {
+        return assemble(props, jvmHealth, now, limits);
+    }
+
+    /**
+     * Today's audit, frozen (with the F1 sentence for a simulation distance just above the band). It is the answer
+     * of last resort for each row, and the reference a test compares the rules against. It goes with the Java audit (R15).
+     */
+    static JsonObject frozenBuild(ServerPropertiesReader.Result props, JsonObject jvmHealth, Instant now) {
+        return assemble(props, jvmHealth, now, null);
+    }
+
+    private static JsonObject assemble(ServerPropertiesReader.Result props, JsonObject jvmHealth, Instant now,
+                                       LimitResolver limits) {
         JsonObject out = new JsonObject();
-        out.addProperty("updated_at", Instant.now().atOffset(ZoneOffset.UTC).format(ISO));
+        out.addProperty("updated_at", now.atOffset(ZoneOffset.UTC).format(ISO));
         out.addProperty("source", "server.properties");
         out.addProperty("path", "server.properties");
         out.addProperty("read_only", true);
@@ -36,7 +73,7 @@ public final class ConfigLaunchAdvisor {
             out.addProperty("status", "unavailable");
             out.addProperty("detail", props != null && props.error() != null
                     ? props.error()
-                    : "Could not read server.properties");
+                    : RulebookText.say("text.advice.launch_audit.props_unreadable", RulebookText.values()));
             out.add("properties", new JsonArray());
             out.add("summary", summary(0, 0, 0));
             attachJvm(out, jvmHealth);
@@ -49,23 +86,33 @@ public final class ConfigLaunchAdvisor {
         }
 
         JsonArray rows = new JsonArray();
-        addIntKey(rows, props, "view-distance", "View distance",
-                6, 10, 3, 10,
-                "6–10",
-                "Higher view-distance loads more chunks per player — often the first place modded servers cut lag.",
-                "Very low view-distance can feel abrupt for players; consider raising if intentional.");
+        if (limits == null || !addRuled(rows, props, VIEW, limits)) {
+            addIntKey(rows, props, "view-distance", "View distance",
+                    6, 10, 3, 10,
+                    "6–10",
+                    RulebookText.say("text.advice.launch_audit.view_lower_detail", RulebookText.values()),
+                    RulebookText.say("text.advice.launch_audit.view_raise_detail", RulebookText.values()));
+        }
         // simulation-distance: skip if absent (older MC)
-        if (props.get("simulation-distance") != null) {
+        if (props.get("simulation-distance") != null
+                && (limits == null || !addRuled(rows, props, SIM, limits))) {
             addIntKey(rows, props, "simulation-distance", "Simulation distance",
                     4, 8, 3, 10,
                     "4–8",
-                    "Higher simulation-distance keeps more chunks ticking — consider lowering on busy modded servers.",
-                    "Very low simulation-distance can stall farms and redstone; consider raising if intentional.");
+                    RulebookText.say("text.advice.launch_audit.sim_lower_detail", RulebookText.values()),
+                    RulebookText.say("text.advice.launch_audit.sim_raise_detail", RulebookText.values()));
         }
-        addMaxTickTime(rows, props);
-        addCompression(rows, props);
-        addSyncChunkWrites(rows, props);
-        if (props.get("entity-broadcast-range-percentage") != null) {
+        if (limits == null || !addRuled(rows, props, TICK, limits)) {
+            addMaxTickTime(rows, props);
+        }
+        if (limits == null || !addRuled(rows, props, COMPRESSION, limits)) {
+            addCompression(rows, props);
+        }
+        if (limits == null || !addRuled(rows, props, SYNC, limits)) {
+            addSyncChunkWrites(rows, props);
+        }
+        if (props.get("entity-broadcast-range-percentage") != null
+                && (limits == null || !addRuled(rows, props, ENTITY, limits))) {
             addEntityBroadcast(rows, props);
         }
 
@@ -106,32 +153,34 @@ public final class ConfigLaunchAdvisor {
         JsonObject row = baseRow(key, title, raw, recommended);
         if (raw == null || raw.isBlank()) {
             row.addProperty("verdict", VERDICT_MISSING);
-            row.addProperty("detail", title + " is not set in server.properties.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.int_missing", RulebookText.values("title", title)));
             rows.add(row);
             return;
         }
         Integer n = props.getInt(key);
         if (n == null) {
             row.addProperty("verdict", VERDICT_UNKNOWN);
-            row.addProperty("detail", "Could not parse " + key + " as a number.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.int_unparsable", RulebookText.values("key", key)));
             rows.add(row);
             return;
         }
         row.addProperty("value_num", n);
         if (n >= fineLow && n <= fineHigh) {
             row.addProperty("verdict", VERDICT_FINE);
-            row.addProperty("detail", title + " " + n + " is in the usual range for modded dedicated servers.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.int_fine", RulebookText.values("title", title, "n", String.valueOf(n))));
         } else if (n > lowerAbove) {
             row.addProperty("verdict", VERDICT_CONSIDER_LOWERING);
-            row.addProperty("detail", n + " is above the usual " + fineLow + "–" + fineHigh
-                    + " range for modded dedicated servers. " + lowerDetail);
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.int_high", RulebookText.values("n", String.valueOf(n), "low", String.valueOf(fineLow), "high", String.valueOf(fineHigh), "detail", lowerDetail)));
         } else if (n <= raiseBelowInclusive) {
             row.addProperty("verdict", VERDICT_CONSIDER_RAISING);
-            row.addProperty("detail", n + " is very low. " + raiseDetail);
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.int_low", RulebookText.values("n", String.valueOf(n), "detail", raiseDetail)));
         } else {
-            // Between raiseBelow and fineLow (e.g. view-distance 4–5): treat as fine-ish / soft note
+            // Between raiseBelow and fineLow (e.g. view-distance 4–5), or above fineHigh but not over lowerAbove
+            // (e.g. simulation-distance 9 and 10): treat as fine-ish / soft note
             row.addProperty("verdict", VERDICT_FINE);
-            row.addProperty("detail", title + " " + n + " is a bit below the common 6–10 band but fine for many packs.");
+            row.addProperty("detail", n > fineHigh
+                    ? RulebookText.say("text.advice.launch_audit.int_above_band", RulebookText.values("title", title, "n", String.valueOf(n), "low", String.valueOf(fineLow), "high", String.valueOf(fineHigh)))
+                    : RulebookText.say("text.advice.launch_audit.int_below_band", RulebookText.values("title", title, "n", String.valueOf(n))));
         }
         rows.add(row);
     }
@@ -142,14 +191,14 @@ public final class ConfigLaunchAdvisor {
         JsonObject row = baseRow(key, "Max tick time", raw, "60000 or -1");
         if (raw == null || raw.isBlank()) {
             row.addProperty("verdict", VERDICT_MISSING);
-            row.addProperty("detail", "max-tick-time is not set.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.tick_missing", RulebookText.values()));
             rows.add(row);
             return;
         }
         Integer n = props.getInt(key);
         if (n == null) {
             row.addProperty("verdict", VERDICT_UNKNOWN);
-            row.addProperty("detail", "Could not parse max-tick-time.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.tick_unparsable", RulebookText.values()));
             rows.add(row);
             return;
         }
@@ -157,14 +206,14 @@ public final class ConfigLaunchAdvisor {
         if (n == -1 || n >= 60000) {
             row.addProperty("verdict", VERDICT_FINE);
             row.addProperty("detail", n == -1
-                    ? "Watchdog is disabled (-1) — fine for many modded dedicated servers."
-                    : "max-tick-time " + n + "ms gives the server room before a watchdog kill.");
+                    ? RulebookText.say("text.advice.launch_audit.tick_off", RulebookText.values())
+                    : RulebookText.say("text.advice.launch_audit.tick_ok", RulebookText.values("n", String.valueOf(n))));
         } else if (n > 0) {
             row.addProperty("verdict", VERDICT_CONSIDER_RAISING);
-            row.addProperty("detail", n + "ms is below 60000 — the watchdog can kill a modded server during heavy ticks. Consider raising or setting -1.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.tick_low", RulebookText.values("n", String.valueOf(n))));
         } else {
             row.addProperty("verdict", VERDICT_UNKNOWN);
-            row.addProperty("detail", "Unexpected max-tick-time value.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.tick_odd", RulebookText.values()));
         }
         rows.add(row);
     }
@@ -175,30 +224,33 @@ public final class ConfigLaunchAdvisor {
         JsonObject row = baseRow(key, "Network compression", raw, "256");
         if (raw == null || raw.isBlank()) {
             row.addProperty("verdict", VERDICT_MISSING);
-            row.addProperty("detail", "network-compression-threshold is not set.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.compression_missing", RulebookText.values()));
             rows.add(row);
             return;
         }
         Integer n = props.getInt(key);
         if (n == null) {
             row.addProperty("verdict", VERDICT_UNKNOWN);
-            row.addProperty("detail", "Could not parse network-compression-threshold.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.compression_unparsable", RulebookText.values()));
             rows.add(row);
             return;
         }
         row.addProperty("value_num", n);
         if (n == 0) {
             row.addProperty("verdict", VERDICT_CONSIDER_RAISING);
-            row.addProperty("detail", "Compression is off (0). Consider raising toward 256 to reduce bandwidth.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.compression_off", RulebookText.values()));
+        } else if (n == -1) {
+            row.addProperty("verdict", VERDICT_FINE);
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.compression_disabled", RulebookText.values()));
         } else if (n > 1024) {
             row.addProperty("verdict", VERDICT_CONSIDER_LOWERING);
-            row.addProperty("detail", n + " is high — packets compress less often. Consider lowering toward 256.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.compression_high", RulebookText.values("n", String.valueOf(n))));
         } else if (n >= 64 && n <= 512) {
             row.addProperty("verdict", VERDICT_FINE);
-            row.addProperty("detail", "Compression threshold " + n + " is in a common range.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.compression_common", RulebookText.values("n", String.valueOf(n))));
         } else {
             row.addProperty("verdict", VERDICT_FINE);
-            row.addProperty("detail", "Compression threshold " + n + " is acceptable.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.compression_acceptable", RulebookText.values("n", String.valueOf(n))));
         }
         rows.add(row);
     }
@@ -206,26 +258,26 @@ public final class ConfigLaunchAdvisor {
     private static void addSyncChunkWrites(JsonArray rows, ServerPropertiesReader.Result props) {
         String key = "sync-chunk-writes";
         String raw = props.get(key);
-        JsonObject row = baseRow(key, "Sync chunk writes", raw, "false");
+        JsonObject row = baseRow(key, "Sync chunk writes", raw, "true");
         if (raw == null || raw.isBlank()) {
             row.addProperty("verdict", VERDICT_MISSING);
-            row.addProperty("detail", "sync-chunk-writes is not set.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.sync_missing", RulebookText.values()));
             rows.add(row);
             return;
         }
         Boolean b = props.getBoolean(key);
         if (b == null) {
             row.addProperty("verdict", VERDICT_UNKNOWN);
-            row.addProperty("detail", "Could not parse sync-chunk-writes.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.sync_unparsable", RulebookText.values()));
             rows.add(row);
             return;
         }
         if (b) {
-            row.addProperty("verdict", VERDICT_CONSIDER_LOWERING);
-            row.addProperty("detail", "sync-chunk-writes is true. Consider setting false on dedicated servers to reduce stutter from synchronous disk flushes.");
+            row.addProperty("verdict", VERDICT_FINE);
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.sync_on", RulebookText.values()));
         } else {
             row.addProperty("verdict", VERDICT_FINE);
-            row.addProperty("detail", "Async chunk writes (false) — fine for dedicated servers.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.sync_off", RulebookText.values()));
         }
         rows.add(row);
     }
@@ -237,22 +289,237 @@ public final class ConfigLaunchAdvisor {
         Integer n = props.getInt(key);
         if (n == null) {
             row.addProperty("verdict", VERDICT_UNKNOWN);
-            row.addProperty("detail", "Could not parse entity-broadcast-range-percentage.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.entity_unparsable", RulebookText.values()));
             rows.add(row);
             return;
         }
         row.addProperty("value_num", n);
         if (n > 100) {
             row.addProperty("verdict", VERDICT_CONSIDER_LOWERING);
-            row.addProperty("detail", n + "% sends entity updates farther than default. Consider lowering toward 100 or below on busy servers.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.entity_high", RulebookText.values("n", String.valueOf(n))));
         } else if (n >= 50) {
             row.addProperty("verdict", VERDICT_FINE);
-            row.addProperty("detail", "Entity broadcast " + n + "% is in a common range.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.entity_common", RulebookText.values("n", String.valueOf(n))));
         } else {
             row.addProperty("verdict", VERDICT_FINE);
-            row.addProperty("detail", "Entity broadcast " + n + "% is low — fine if intentional for performance.");
+            row.addProperty("detail", RulebookText.say("text.advice.launch_audit.entity_low", RulebookText.values("n", String.valueOf(n))));
         }
         rows.add(row);
+    }
+
+    // ---- the startup-audit rows, decided by advice.properties.* rules -------------------------------
+
+    /** The advice family of the startup-audit rows. The settings-advice rows use their own. */
+    static final String FAMILY = "properties.audit";
+
+    /** One audited key: what its row is called, and where its bands live in the limit file. */
+    private record Spec(String key, String title, String recommended, boolean yesNo, String limits) {
+    }
+
+    private static final Spec VIEW = new Spec("view-distance", "View distance", "6–10", false, "view_distance");
+    private static final Spec SIM = new Spec("simulation-distance", "Simulation distance", "4–8", false,
+            "simulation_distance");
+    private static final Spec TICK = new Spec("max-tick-time", "Max tick time", "60000 or -1", false, "max_tick_time");
+    private static final Spec COMPRESSION = new Spec("network-compression-threshold", "Network compression", "256",
+            false, "compression");
+    private static final Spec SYNC = new Spec("sync-chunk-writes", "Sync chunk writes", "true", true, null);
+    private static final Spec ENTITY = new Spec("entity-broadcast-range-percentage", "Entity broadcast range", "100",
+            false, "entity_broadcast");
+
+    private static final String BRANCH_UNPARSABLE = "unparsable";
+    private static final String BRANCH_ODD = "odd";
+    private static final String BRANCH_IN_BAND = "in_band";
+    private static final String BRANCH_BELOW_BAND = "below_band";
+    private static final String BRANCH_ABOVE_BAND = "above_band";
+    private static final String BRANCH_DISABLED = "disabled";
+    private static final String BRANCH_OTHER = "other";
+    private static final String BRANCH_HIGH = "high";
+    private static final String BRANCH_LOW = "low";
+
+    /** The facts {@link #rowBag} puts in the advice bag. A test checks this list against the bags. */
+    public static Set<String> factNames() {
+        return Set.of("properties.row.key", "properties.row.blank", "properties.row.parse_ok",
+                "properties.row.value_num", "properties.row.value_bool");
+    }
+
+    private static Spec specOf(String key) {
+        for (Spec s : new Spec[]{VIEW, SIM, TICK, COMPRESSION, SYNC, ENTITY}) {
+            if (s.key.equals(key)) {
+                return s;
+            }
+        }
+        throw new IllegalArgumentException("not an audited key: " + key);
+    }
+
+    /** The bag the rules read for one row: its key, whether it is blank, and the number or yes/no it holds. */
+    static Facts rowBag(ServerPropertiesReader.Result props, String key) {
+        return rowBag(props, specOf(key));
+    }
+
+    private static Facts rowBag(ServerPropertiesReader.Result props, Spec s) {
+        String raw = props.get(s.key);
+        boolean blank = raw == null || raw.isBlank();
+        Integer n = !blank && !s.yesNo ? props.getInt(s.key) : null;
+        Boolean b = !blank && s.yesNo ? props.getBoolean(s.key) : null;
+        Facts.Builder bag = Facts.builder(FactCatalogue.builtin())
+                .put("properties.row.key", s.key)
+                .put("properties.row.blank", blank)
+                .put("properties.row.parse_ok", n != null || b != null);
+        if (n != null) {
+            AdviceBags.putFinite(bag, "properties.row.value_num", n);
+        }
+        if (b != null) {
+            bag.put("properties.row.value_bool", b);
+        }
+        return bag.build();
+    }
+
+    /** What the rules decide for one row. A fallback decision means the frozen code builds that row. */
+    static AdviceDecision decision(ServerPropertiesReader.Result props, String key, LimitResolver limits) {
+        return AdviceRules.decide(FAMILY, rowBag(props, key), AdviceFallback.nothing(), limits);
+    }
+
+    private static boolean addRuled(JsonArray rows, ServerPropertiesReader.Result props, Spec s,
+                                    LimitResolver limits) {
+        AdviceDecision d = AdviceRules.decide(FAMILY, rowBag(props, s), AdviceFallback.nothing(), limits);
+        JsonObject row = ruledRow(props, s, d, limits);
+        if (row == null) {
+            return false;
+        }
+        rows.add(row);
+        return true;
+    }
+
+    /**
+     * The row for a rule answer, or null when the answer cannot be used: no rule answered, the verdict and branch
+     * words are not a pair this key knows, or the answer needs a value the file does not hold.
+     */
+    private static JsonObject ruledRow(ServerPropertiesReader.Result props, Spec s, AdviceDecision d,
+                                       LimitResolver limits) {
+        if (d.fromFallback()) {
+            return null;
+        }
+        String raw = props.get(s.key);
+        boolean blank = raw == null || raw.isBlank();
+        Integer n = !blank && !s.yesNo ? props.getInt(s.key) : null;
+        Boolean b = !blank && s.yesNo ? props.getBoolean(s.key) : null;
+        boolean parsed = n != null || b != null;
+        String branch = d.data().get("branch") instanceof String w ? w : "";
+        String detail = sentence(s, d.verdict(), branch, blank, parsed, n, limits);
+        if (detail == null) {
+            return null;
+        }
+        JsonObject row = baseRow(s.key, s.title, raw, s.recommended);
+        if (n != null) {
+            row.addProperty("value_num", n);
+        }
+        row.addProperty("verdict", d.verdict());
+        row.addProperty("detail", detail);
+        return row;
+    }
+
+    private static String sentence(Spec s, String verdict, String branch, boolean blank, boolean parsed, Integer n,
+                                   LimitResolver limits) {
+        String at = "text.advice.launch_audit.";
+        String num = String.valueOf(n);
+        if (VERDICT_MISSING.equals(verdict)) {
+            if (!blank) {
+                return null;
+            }
+            if (s == VIEW || s == SIM) {
+                return RulebookText.say(at + "int_missing", RulebookText.values("title", s.title));
+            }
+            return s == ENTITY ? null : RulebookText.say(at + shortName(s) + "_missing", RulebookText.values());
+        }
+        if (VERDICT_UNKNOWN.equals(verdict)) {
+            if (BRANCH_UNPARSABLE.equals(branch) && !parsed) {
+                return s == VIEW || s == SIM
+                        ? RulebookText.say(at + "int_unparsable", RulebookText.values("key", s.key))
+                        : RulebookText.say(at + shortName(s) + "_unparsable", RulebookText.values());
+            }
+            return BRANCH_ODD.equals(branch) && s == TICK && parsed
+                    ? RulebookText.say(at + "tick_odd", RulebookText.values()) : null;
+        }
+        if (!parsed) {
+            return null;
+        }
+        boolean fine = VERDICT_FINE.equals(verdict);
+        boolean lowering = VERDICT_CONSIDER_LOWERING.equals(verdict) && BRANCH_HIGH.equals(branch);
+        boolean raising = VERDICT_CONSIDER_RAISING.equals(verdict) && BRANCH_LOW.equals(branch);
+        if (!fine && !lowering && !raising) {
+            return null;
+        }
+        if (s == VIEW || s == SIM) {
+            String low = limitText(limits, s, "fine_min");
+            String high = limitText(limits, s, "fine_max");
+            String view = s == VIEW ? "view" : "sim";
+            if (fine && BRANCH_IN_BAND.equals(branch)) {
+                return RulebookText.say(at + "int_fine", RulebookText.values("title", s.title, "n", num));
+            }
+            if (fine && BRANCH_BELOW_BAND.equals(branch)) {
+                return RulebookText.say(at + "int_below_band", RulebookText.values("title", s.title, "n", num));
+            }
+            if (fine && BRANCH_ABOVE_BAND.equals(branch)) {
+                return RulebookText.say(at + "int_above_band",
+                        RulebookText.values("title", s.title, "n", num, "low", low, "high", high));
+            }
+            if (lowering) {
+                return RulebookText.say(at + "int_high", RulebookText.values("n", num, "low", low, "high", high,
+                        "detail", RulebookText.say(at + view + "_lower_detail", RulebookText.values())));
+            }
+            return raising ? RulebookText.say(at + "int_low", RulebookText.values("n", num,
+                    "detail", RulebookText.say(at + view + "_raise_detail", RulebookText.values()))) : null;
+        }
+        if (s == TICK) {
+            if (fine && BRANCH_DISABLED.equals(branch)) {
+                return RulebookText.say(at + "tick_off", RulebookText.values());
+            }
+            if (fine && BRANCH_IN_BAND.equals(branch)) {
+                return RulebookText.say(at + "tick_ok", RulebookText.values("n", num));
+            }
+            return raising ? RulebookText.say(at + "tick_low", RulebookText.values("n", num)) : null;
+        }
+        if (s == COMPRESSION) {
+            if (raising) {
+                return RulebookText.say(at + "compression_off", RulebookText.values());
+            }
+            if (lowering) {
+                return RulebookText.say(at + "compression_high", RulebookText.values("n", num));
+            }
+            if (fine && "-1".equals(num)) {
+                return RulebookText.say(at + "compression_disabled", RulebookText.values());
+            }
+            if (fine && BRANCH_IN_BAND.equals(branch)) {
+                return RulebookText.say(at + "compression_common", RulebookText.values("n", num));
+            }
+            return fine && BRANCH_OTHER.equals(branch)
+                    ? RulebookText.say(at + "compression_acceptable", RulebookText.values("n", num)) : null;
+        }
+        if (s == SYNC) {
+            if (!fine) {
+                return null;
+            }
+            return BRANCH_IN_BAND.equals(branch) ? RulebookText.say(at + "sync_on", RulebookText.values())
+                    : BRANCH_OTHER.equals(branch) ? RulebookText.say(at + "sync_off", RulebookText.values()) : null;
+        }
+        if (lowering) {
+            return RulebookText.say(at + "entity_high", RulebookText.values("n", num));
+        }
+        if (fine && BRANCH_IN_BAND.equals(branch)) {
+            return RulebookText.say(at + "entity_common", RulebookText.values("n", num));
+        }
+        return fine && BRANCH_OTHER.equals(branch)
+                ? RulebookText.say(at + "entity_low", RulebookText.values("n", num)) : null;
+    }
+
+    private static String shortName(Spec s) {
+        return s == TICK ? "tick" : s == COMPRESSION ? "compression" : s == SYNC ? "sync" : "entity";
+    }
+
+    /** A band edge from the limits, as the whole number it was before it became a limit. */
+    private static String limitText(LimitResolver limits, Spec s, String edge) {
+        double v = limits.value("limit.properties." + s.limits + "." + edge);
+        return v == Math.rint(v) ? String.valueOf((long) v) : String.valueOf(v);
     }
 
     private static JsonObject baseRow(String key, String title, String raw, String recommended) {
@@ -297,7 +564,7 @@ public final class ConfigLaunchAdvisor {
                 jvm.addProperty("java_major", jvmHealth.get("java_major").getAsInt());
             }
         } else {
-            jvm.addProperty("advice", "Run a report or open Live to load JVM flag advice.");
+            jvm.addProperty("advice", RulebookText.say("text.advice.launch_audit.jvm_load_advice", RulebookText.values()));
         }
         out.add("jvm", jvm);
     }

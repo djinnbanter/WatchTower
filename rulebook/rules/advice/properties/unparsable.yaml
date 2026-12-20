@@ -1,0 +1,19 @@
+# The value is there but cannot be read as a number or a yes/no word.
+id: advice.properties.unparsable
+shows_on: advice
+priority: 850
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: properties.row.parse_ok
+  equals: false
+result:
+  verdict: unknown
+  severity: info
+  data:
+    family: properties.audit
+    branch: unparsable
+text:
+  title: Setting cannot be read
+  summary: The startup check could not read this setting as a number or yes/no.

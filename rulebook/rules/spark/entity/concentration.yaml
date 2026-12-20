@@ -1,0 +1,37 @@
+# The 20 busiest chunks hold at least 40 percent of the entities, and the world is not a quiet healthy one.
+id: spark.entity.concentration
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.entity.top20_pct
+      at_least: 40
+    - any:
+        - fact: spark.entity.world_grade
+          present: false
+        - fact: spark.entity.world_grade
+          not_equals: healthy
+        - fact: spark.context.players
+          present: false
+        - fact: spark.context.players
+          above: 0
+        - fact: spark.entity.mspt_typical
+          present: false
+        - fact: spark.entity.mspt_typical
+          above: 10
+        - fact: spark.entity.mspt_p95
+          present: false
+        - fact: spark.entity.mspt_p95
+          above: 20
+result:
+  verdict: entity_concentration
+  severity: info
+  data:
+    family: spark.entity-concentration
+    variant: plain
+text:
+  title: Entities are crowded in few chunks
+  summary: "A few chunks hold much of the entity count."

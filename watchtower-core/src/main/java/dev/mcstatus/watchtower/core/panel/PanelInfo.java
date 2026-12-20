@@ -8,8 +8,14 @@ public record PanelInfo(
         String panelRoot,
         boolean panelRunning,
         boolean hasPanelDaemon,
-        boolean lifecycleSupported
+        boolean lifecycleSupported,
+        boolean panelRunningKnown
 ) {
+    /** Panel state where the running check was made. */
+    public PanelInfo(String panelId, String panelRoot, boolean panelRunning, boolean hasPanelDaemon, boolean lifecycleSupported) {
+        this(panelId, panelRoot, panelRunning, hasPanelDaemon, lifecycleSupported, true);
+    }
+
     public static PanelInfo unknown() {
         return new PanelInfo("unknown", null, false, false, false);
     }
@@ -18,13 +24,14 @@ public record PanelInfo(
         return new PanelInfo("none", null, false, false, false);
     }
 
-    public static PanelInfo fromMatch(PanelMatch match, boolean running) {
+    public static PanelInfo fromMatch(PanelMatch match, ProcessChecks.Tri running) {
         return new PanelInfo(
                 match.panelId(),
                 match.panelRoot(),
-                running,
+                running == ProcessChecks.Tri.YES,
                 match.hasPanelDaemon(),
-                match.lifecycleSupported()
+                match.lifecycleSupported(),
+                running != ProcessChecks.Tri.UNKNOWN
         );
     }
 }

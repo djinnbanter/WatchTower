@@ -1,0 +1,22 @@
+# max-tick-time of -1 turns the watchdog off.
+id: advice.properties.fine-disabled
+shows_on: advice
+priority: 810
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: properties.row.key
+      equals: max-tick-time
+    - fact: properties.row.value_num
+      equals: -1
+result:
+  verdict: fine
+  severity: info
+  data:
+    family: properties.audit
+    branch: disabled
+text:
+  title: Watchdog is off
+  summary: max-tick-time is -1, so the watchdog is off. A frozen server will not stop by itself.

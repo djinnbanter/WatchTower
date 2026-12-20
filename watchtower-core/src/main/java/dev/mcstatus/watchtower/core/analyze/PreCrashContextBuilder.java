@@ -1,16 +1,18 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.util.Json;
+import dev.mcstatus.watchtower.core.util.LogReader;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.collect.CollectSupport;
+import dev.mcstatus.watchtower.core.collect.snapshot.CollectSupport;
 import dev.mcstatus.watchtower.core.collect.LogPatterns;
+import dev.mcstatus.watchtower.core.collect.PlayerNames;
 import dev.mcstatus.watchtower.core.live.LiveHistoryStore;
 import dev.mcstatus.watchtower.core.live.MetricsStore;
 import dev.mcstatus.watchtower.core.util.TimeParse;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -43,7 +45,40 @@ public final class PreCrashContextBuilder {
             JsonArray events) {
         int minutes = windowMinutes > 0 ? windowMinutes : DEFAULT_WINDOW_MINUTES;
         JsonObject live = store != null ? store.getWindowBefore(crashEpochSec, minutes) : null;
-        return buildFromWindow(crashEpochSec, minutes, live, logPath, optional, events);
+        return buildFromWindow(crashEpochSec, minutes, live, readLogLines(logPath), optional, events);
+    }
+
+    /**
+     * Same as {@link #build} for a log that was already read (see {@link #readLogLines}), so the build does no
+     * file access. {@code logLines} is null when the log is missing or unreadable.
+     */
+    public static JsonObject buildFromLines(
+            long crashEpochSec,
+            int windowMinutes,
+            LiveHistoryStore store,
+            List<String> logLines,
+            JsonObject optional,
+            JsonArray events) {
+        int minutes = windowMinutes > 0 ? windowMinutes : DEFAULT_WINDOW_MINUTES;
+        JsonObject live = store != null ? store.getWindowBefore(crashEpochSec, minutes) : null;
+        return buildFromWindow(crashEpochSec, minutes, live, logLines, optional, events);
+    }
+
+    /** The last lines of the log, or null when the file is missing or cannot be read. */
+    public static List<String> readLogLines(Path logPath) {
+        return readLogLines(logPath, null);
+    }
+
+    /** Same, and unreadable bytes go to the staging warnings (staging may be null). */
+    public static List<String> readLogLines(Path logPath, JsonObject staging) {
+        if (logPath == null || !Files.isRegularFile(logPath)) {
+            return null;
+        }
+        try {
+            return tailLines(logPath, LOG_TAIL_LINES, staging);
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     /** Same as {@link #build} with the live window read from a {@link MetricsStore}. */
@@ -56,14 +91,26 @@ public final class PreCrashContextBuilder {
             JsonArray events) {
         int minutes = windowMinutes > 0 ? windowMinutes : DEFAULT_WINDOW_MINUTES;
         JsonObject live = metrics != null ? metrics.liveWindowBefore(crashEpochSec, minutes) : null;
-        return buildFromWindow(crashEpochSec, minutes, live, logPath, optional, events);
+        return buildFromWindow(crashEpochSec, minutes, live, readLogLines(logPath), optional, events);
+    }
+
+    /** As {@link #buildWithMetrics}, from a live window the caller already read (for example from memory). */
+    public static JsonObject buildWithWindow(
+            long crashEpochSec,
+            int windowMinutes,
+            JsonObject liveWindow,
+            Path logPath,
+            JsonObject optional,
+            JsonArray events) {
+        int minutes = windowMinutes > 0 ? windowMinutes : DEFAULT_WINDOW_MINUTES;
+        return buildFromWindow(crashEpochSec, minutes, liveWindow, readLogLines(logPath), optional, events);
     }
 
     private static JsonObject buildFromWindow(
             long crashEpochSec,
             int minutes,
             JsonObject live,
-            Path logPath,
+            List<String> logLines,
             JsonObject optional,
             JsonArray events) {
         long startEpoch = crashEpochSec - (long) minutes * 60L;
@@ -89,17 +136,17 @@ public final class PreCrashContextBuilder {
             hasLive = tps != null && tps.has("points") && tps.getAsJsonArray("points").size() > 0;
         }
 
-        JsonObject chunkGen = buildChunkGen(startEpoch, crashEpochSec, logPath, optional);
+        JsonObject chunkGen = buildChunkGen(startEpoch, crashEpochSec, logLines, optional);
         if (chunkGen != null) {
             out.add("chunk_gen", chunkGen);
         }
 
-        JsonArray commands = buildCommands(startEpoch, crashEpochSec, logPath, optional, events);
+        JsonArray commands = buildCommands(startEpoch, crashEpochSec, logLines, optional, events);
         if (!commands.isEmpty()) {
             out.add("commands", commands);
         }
 
-        JsonArray logTail = buildLogTail(startEpoch, crashEpochSec, logPath);
+        JsonArray logTail = buildLogTail(startEpoch, crashEpochSec, logLines);
         if (!logTail.isEmpty()) {
             out.add("log_tail", logTail);
         }
@@ -111,24 +158,24 @@ public final class PreCrashContextBuilder {
         return out;
     }
 
-    private static JsonObject buildChunkGen(long startEpoch, long endEpoch, Path logPath, JsonObject optional) {
+    private static JsonObject buildChunkGen(long startEpoch, long endEpoch, List<String> logLines, JsonObject optional) {
         if (optional != null && optional.has("map_render") && optional.get("map_render").isJsonObject()) {
             JsonObject mr = optional.getAsJsonObject("map_render");
-            if (bool(mr, "active", false)) {
-                String source = str(mr, "source");
+            if (Json.bool(mr, "active", false)) {
+                String source = Json.str(mr, "source", null);
                 if (source != null && (source.toLowerCase(Locale.ROOT).contains("squaremap")
                         || source.toLowerCase(Locale.ROOT).contains("bluemap"))) {
                     JsonObject out = new JsonObject();
                     out.addProperty("active", true);
                     out.addProperty("source", source);
-                    if (str(mr, "last_line") != null) {
-                        out.addProperty("last_line", str(mr, "last_line"));
+                    if (Json.str(mr, "last_line", null) != null) {
+                        out.addProperty("last_line", Json.str(mr, "last_line", null));
                     }
                     return out;
                 }
             }
         }
-        JsonObject fromLog = chunkGenFromLog(startEpoch, endEpoch, logPath);
+        JsonObject fromLog = chunkGenFromLog(startEpoch, endEpoch, logLines);
         if (fromLog != null) {
             return fromLog;
         }
@@ -140,17 +187,17 @@ public final class PreCrashContextBuilder {
         if (last == null) {
             return null;
         }
-        Instant lastTime = TimeParse.parseTime(str(last, "time"));
+        Instant lastTime = TimeParse.parseTime(Json.str(last, "time", null));
         if (lastTime == null || lastTime.getEpochSecond() < startEpoch || lastTime.getEpochSecond() > endEpoch) {
-            if (!bool(dh, "pregen_active", false)) {
+            if (!Json.bool(dh, "pregen_active", false)) {
                 return null;
             }
         }
         JsonObject out = new JsonObject();
-        out.addProperty("active", bool(dh, "pregen_active", false));
+        out.addProperty("active", Json.bool(dh, "pregen_active", false));
         out.addProperty("source", "dh_pregen");
-        if (str(last, "quote") != null) {
-            out.addProperty("last_line", str(last, "quote"));
+        if (Json.str(last, "quote", null) != null) {
+            out.addProperty("last_line", Json.str(last, "quote", null));
         }
         if (last.has("pct") && !last.get("pct").isJsonNull()) {
             out.addProperty("pct", last.get("pct").getAsDouble());
@@ -158,8 +205,8 @@ public final class PreCrashContextBuilder {
         return out;
     }
 
-    private static JsonObject chunkGenFromLog(long startEpoch, long endEpoch, Path logPath) {
-        if (logPath == null || !Files.isRegularFile(logPath)) {
+    private static JsonObject chunkGenFromLog(long startEpoch, long endEpoch, List<String> logLines) {
+        if (logLines == null) {
             return null;
         }
         JsonObject bestMap = null;
@@ -168,56 +215,69 @@ public final class PreCrashContextBuilder {
         long bestDhEpoch = 0;
         JsonObject bestChunky = null;
         long bestChunkyEpoch = 0;
-        try {
-            List<String> lines = tailLines(logPath, LOG_TAIL_LINES);
-            for (String line : lines) {
-                ZonedDateTime ts = CollectSupport.parseLogTs(line);
-                if (ts == null) {
-                    continue;
+        List<String> lines = logLines;
+        for (String line : lines) {
+            ZonedDateTime ts = CollectSupport.parseLogTs(line);
+            if (ts == null) {
+                continue;
+            }
+            long epoch = ts.toEpochSecond();
+            if (epoch < startEpoch || epoch > endEpoch) {
+                continue;
+            }
+            if (LogPatterns.SQUAREMAP_RUNTIME.matcher(line).find()
+                    && !line.toLowerCase(Locale.ROOT).contains("moddiscoverer")
+                    && !line.contains(" SCAN")) {
+                if (epoch >= bestMapEpoch) {
+                    bestMapEpoch = epoch;
+                    bestMap = new JsonObject();
+                    bestMap.addProperty("active", true);
+                    bestMap.addProperty("source", "squaremap");
+                    bestMap.addProperty("last_line", line.strip());
                 }
-                long epoch = ts.toEpochSecond();
-                if (epoch < startEpoch || epoch > endEpoch) {
-                    continue;
+            } else if (LogPatterns.BLUEMAP_RUNTIME.matcher(line).find()
+                    && !line.toLowerCase(Locale.ROOT).contains("moddiscoverer")
+                    && !line.contains(" SCAN")) {
+                if (epoch >= bestMapEpoch) {
+                    bestMapEpoch = epoch;
+                    bestMap = new JsonObject();
+                    bestMap.addProperty("active", true);
+                    bestMap.addProperty("source", "bluemap");
+                    bestMap.addProperty("last_line", line.strip());
                 }
-                if (LogPatterns.SQUAREMAP_RUNTIME.matcher(line).find()
-                        && !line.toLowerCase(Locale.ROOT).contains("moddiscoverer")
-                        && !line.contains(" SCAN")) {
-                    if (epoch >= bestMapEpoch) {
-                        bestMapEpoch = epoch;
-                        bestMap = new JsonObject();
-                        bestMap.addProperty("active", true);
-                        bestMap.addProperty("source", "squaremap");
-                        bestMap.addProperty("last_line", line.strip());
-                    }
-                } else if (LogPatterns.BLUEMAP_RUNTIME.matcher(line).find()
-                        && !line.toLowerCase(Locale.ROOT).contains("moddiscoverer")
-                        && !line.contains(" SCAN")) {
-                    if (epoch >= bestMapEpoch) {
-                        bestMapEpoch = epoch;
-                        bestMap = new JsonObject();
-                        bestMap.addProperty("active", true);
-                        bestMap.addProperty("source", "bluemap");
-                        bestMap.addProperty("last_line", line.strip());
-                    }
-                }
-                Matcher dh = LogPatterns.PREGEN.matcher(line);
-                if (dh.find()) {
-                    if (epoch >= bestDhEpoch) {
-                        bestDhEpoch = epoch;
-                        bestDh = new JsonObject();
-                        bestDh.addProperty("active", true);
-                        bestDh.addProperty("source", "dh_pregen");
-                        bestDh.addProperty("last_line", line.strip());
-                        if (dh.group(4) != null) {
-                            try {
-                                bestDh.addProperty("pct", Double.parseDouble(dh.group(4)));
-                            } catch (NumberFormatException ignored) {
-                            }
+            }
+            Matcher dh = LogPatterns.PREGEN.matcher(line);
+            if (dh.find()) {
+                if (epoch >= bestDhEpoch) {
+                    bestDhEpoch = epoch;
+                    bestDh = new JsonObject();
+                    bestDh.addProperty("active", true);
+                    bestDh.addProperty("source", "dh_pregen");
+                    bestDh.addProperty("last_line", line.strip());
+                    if (dh.group(4) != null) {
+                        try {
+                            bestDh.addProperty("pct", Double.parseDouble(dh.group(4)));
+                        } catch (NumberFormatException ignored) {
                         }
                     }
                 }
-                Matcher chunkyTask = LogPatterns.CHUNKY_TASK.matcher(line);
-                if (chunkyTask.find()) {
+            }
+            Matcher chunkyTask = LogPatterns.CHUNKY_TASK.matcher(line);
+            if (chunkyTask.find()) {
+                if (epoch >= bestChunkyEpoch) {
+                    bestChunkyEpoch = epoch;
+                    bestChunky = new JsonObject();
+                    bestChunky.addProperty("active", true);
+                    bestChunky.addProperty("source", "chunky");
+                    bestChunky.addProperty("last_line", line.strip());
+                    try {
+                        bestChunky.addProperty("pct", Double.parseDouble(chunkyTask.group(3)));
+                    } catch (NumberFormatException ignored) {
+                    }
+                }
+            } else {
+                Matcher chunky = LogPatterns.CHUNKY_PROGRESS.matcher(line);
+                if (chunky.find()) {
                     if (epoch >= bestChunkyEpoch) {
                         bestChunkyEpoch = epoch;
                         bestChunky = new JsonObject();
@@ -225,29 +285,12 @@ public final class PreCrashContextBuilder {
                         bestChunky.addProperty("source", "chunky");
                         bestChunky.addProperty("last_line", line.strip());
                         try {
-                            bestChunky.addProperty("pct", Double.parseDouble(chunkyTask.group(3)));
+                            bestChunky.addProperty("pct", Double.parseDouble(chunky.group(1)));
                         } catch (NumberFormatException ignored) {
-                        }
-                    }
-                } else {
-                    Matcher chunky = LogPatterns.CHUNKY_PROGRESS.matcher(line);
-                    if (chunky.find()) {
-                        if (epoch >= bestChunkyEpoch) {
-                            bestChunkyEpoch = epoch;
-                            bestChunky = new JsonObject();
-                            bestChunky.addProperty("active", true);
-                            bestChunky.addProperty("source", "chunky");
-                            bestChunky.addProperty("last_line", line.strip());
-                            try {
-                                bestChunky.addProperty("pct", Double.parseDouble(chunky.group(1)));
-                            } catch (NumberFormatException ignored) {
-                            }
                         }
                     }
                 }
             }
-        } catch (IOException ignored) {
-            return null;
         }
         if (bestMap != null) {
             return bestMap;
@@ -258,26 +301,22 @@ public final class PreCrashContextBuilder {
         return bestChunky;
     }
 
-    private static JsonArray buildLogTail(long startEpoch, long endEpoch, Path logPath) {
+    private static JsonArray buildLogTail(long startEpoch, long endEpoch, List<String> logLines) {
         JsonArray out = new JsonArray();
-        if (logPath == null || !Files.isRegularFile(logPath)) {
+        if (logLines == null) {
             return out;
         }
         List<String> inWindow = new ArrayList<>();
-        try {
-            for (String line : tailLines(logPath, LOG_TAIL_LINES)) {
-                ZonedDateTime ts = CollectSupport.parseLogTs(line);
-                if (ts == null) {
-                    continue;
-                }
-                long epoch = ts.toEpochSecond();
-                if (epoch < startEpoch || epoch > endEpoch) {
-                    continue;
-                }
-                inWindow.add(line.strip());
+        for (String line : logLines) {
+            ZonedDateTime ts = CollectSupport.parseLogTs(line);
+            if (ts == null) {
+                continue;
             }
-        } catch (IOException ignored) {
-            return out;
+            long epoch = ts.toEpochSecond();
+            if (epoch < startEpoch || epoch > endEpoch) {
+                continue;
+            }
+            inWindow.add(line.strip());
         }
         int from = Math.max(0, inWindow.size() - MAX_LOG_TAIL);
         for (int i = from; i < inWindow.size(); i++) {
@@ -289,34 +328,31 @@ public final class PreCrashContextBuilder {
     private static JsonArray buildCommands(
             long startEpoch,
             long endEpoch,
-            Path logPath,
+            List<String> logLines,
             JsonObject optional,
             JsonArray events) {
         List<CommandRow> rows = new ArrayList<>();
 
-        if (logPath != null && Files.isRegularFile(logPath)) {
-            try {
-                for (String line : tailLines(logPath, LOG_TAIL_LINES)) {
-                    ZonedDateTime ts = CollectSupport.parseLogTs(line);
-                    if (ts == null) {
-                        continue;
-                    }
-                    long epoch = ts.toEpochSecond();
-                    if (epoch < startEpoch || epoch > endEpoch) {
-                        continue;
-                    }
-                    Matcher issued = LogPatterns.COMMAND_ISSUED.matcher(line);
-                    if (issued.find()) {
-                        String player = extractPlayer(line);
-                        rows.add(new CommandRow(epoch, CollectSupport.iso(ts), player, issued.group(1).strip(), null));
-                        continue;
-                    }
-                    Matcher console = LogPatterns.CONSOLE_COMMAND.matcher(line);
-                    if (console.find()) {
-                        rows.add(new CommandRow(epoch, CollectSupport.iso(ts), null, console.group(1).strip(), null));
-                    }
+        if (logLines != null) {
+            for (String line : logLines) {
+                ZonedDateTime ts = CollectSupport.parseLogTs(line);
+                if (ts == null) {
+                    continue;
                 }
-            } catch (IOException ignored) {
+                long epoch = ts.toEpochSecond();
+                if (epoch < startEpoch || epoch > endEpoch) {
+                    continue;
+                }
+                Matcher issued = LogPatterns.COMMAND_ISSUED.matcher(line);
+                if (issued.find()) {
+                    String player = extractPlayer(line);
+                    rows.add(new CommandRow(epoch, CollectSupport.iso(ts), player, issued.group(1).strip(), null));
+                    continue;
+                }
+                Matcher console = LogPatterns.CONSOLE_COMMAND.matcher(line);
+                if (console.find()) {
+                    rows.add(new CommandRow(epoch, CollectSupport.iso(ts), null, console.group(1).strip(), null));
+                }
             }
         }
 
@@ -326,15 +362,15 @@ public final class PreCrashContextBuilder {
                     continue;
                 }
                 JsonObject cmd = el.getAsJsonObject();
-                Instant t = TimeParse.parseTime(str(cmd, "time"));
+                Instant t = TimeParse.parseTime(Json.str(cmd, "time", null));
                 if (t == null || t.getEpochSecond() < startEpoch || t.getEpochSecond() > endEpoch) {
                     continue;
                 }
-                String command = str(cmd, "cmd");
+                String command = Json.str(cmd, "cmd", null);
                 if (command == null || command.isBlank()) {
                     continue;
                 }
-                rows.add(new CommandRow(t.getEpochSecond(), str(cmd, "time"), null, command, "panel"));
+                rows.add(new CommandRow(t.getEpochSecond(), Json.str(cmd, "time", null), null, command, "panel"));
             }
         }
 
@@ -344,18 +380,18 @@ public final class PreCrashContextBuilder {
                     continue;
                 }
                 JsonObject ev = el.getAsJsonObject();
-                if (!"panel_command".equals(str(ev, "type"))) {
+                if (!"panel_command".equals(Json.str(ev, "type", null))) {
                     continue;
                 }
-                Instant t = TimeParse.parseTime(str(ev, "time"));
+                Instant t = TimeParse.parseTime(Json.str(ev, "time", null));
                 if (t == null || t.getEpochSecond() < startEpoch || t.getEpochSecond() > endEpoch) {
                     continue;
                 }
-                String detail = str(ev, "detail");
+                String detail = Json.str(ev, "detail", null);
                 if (detail == null || detail.isBlank()) {
                     continue;
                 }
-                rows.add(new CommandRow(t.getEpochSecond(), str(ev, "time"), null, detail, "panel"));
+                rows.add(new CommandRow(t.getEpochSecond(), Json.str(ev, "time", null), null, detail, "panel"));
             }
         }
 
@@ -379,38 +415,16 @@ public final class PreCrashContextBuilder {
     }
 
     private static String extractPlayer(String line) {
-        int bracket = line.indexOf("]:");
-        if (bracket < 0) {
-            return null;
-        }
-        String head = line.substring(0, bracket);
-        int slash = head.lastIndexOf('/');
-        if (slash >= 0 && slash + 1 < head.length()) {
-            return head.substring(slash + 1).strip();
-        }
-        return null;
+        String player = PlayerNames.beforeIssuedCommand(line);
+        return player.isEmpty() ? null : player;
     }
 
-    private static List<String> tailLines(Path path, int maxLines) throws IOException {
-        List<String> all = Files.readAllLines(path, StandardCharsets.UTF_8);
+    private static List<String> tailLines(Path path, int maxLines, JsonObject staging) throws IOException {
+        List<String> all = LogReader.readAllLines(path, staging);
         if (all.size() <= maxLines) {
             return all;
         }
         return all.subList(all.size() - maxLines, all.size());
-    }
-
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsString();
-    }
-
-    private static boolean bool(JsonObject o, String key, boolean def) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return def;
-        }
-        return o.get(key).getAsBoolean();
     }
 
     private record CommandRow(long epoch, String timeIso, String player, String command, String source) {

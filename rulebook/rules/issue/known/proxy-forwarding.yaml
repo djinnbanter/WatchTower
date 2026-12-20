@@ -1,0 +1,29 @@
+# Comes from the known-issue entry proxy-forwarding (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.proxy-forwarding
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.proxy-forwarding
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "The proxy refused a connection"
+  summary: "A connection was refused because its forwarding information was invalid. Either the forwarding secret differs, or the player connected without the proxy."
+  fix_steps:
+    - "Back up the server first."
+    - "To tell which: if the player joined through the proxy, compare the forwarding secret on the proxy and on the server. If nobody joined through the proxy at that time, someone reached the server port directly; close that port to the public so only the proxy can reach it."
+tests:
+  - must_match: [known-proxy-forwarding]
+  - must_not_match: [known-proxy-forwarding-near-miss]

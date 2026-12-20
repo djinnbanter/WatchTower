@@ -1,5 +1,8 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.snapshot.ExtrasCollector;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -18,7 +21,6 @@ import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
-import dev.mcstatus.watchtower.core.live.MetricsStores;
 
 /**
  * Samples GC MXBeans, heap pressure, and JVM input arguments for Live + report.
@@ -39,6 +41,11 @@ public final class JvmHealthCollector {
     }
 
     public static JsonObject sampleLive(Double xmxGbHint) {
+        return sampleLive(xmxGbHint, null);
+    }
+
+    /** {@code limits} supplies the large-heap line ({@code limit.gc.large_heap_gb}); null means the built-in book. */
+    public static JsonObject sampleLive(Double xmxGbHint, LimitResolver limits) {
         JsonObject out = new JsonObject();
         out.add("jvm_gc", sampleGcDelta());
         JsonObject heap = sampleHeap();
@@ -50,7 +57,7 @@ public final class JvmHealthCollector {
         List<String> args = readInputArguments();
         out.addProperty("current_flags", joinFlags(args));
         out.addProperty("flags_source", "runtime_mxbean");
-        out.add("flags", classifyArgs(args, xmxHint));
+        out.add("flags", classifyArgs(args, xmxHint, limits));
         out.addProperty("java_version", System.getProperty("java.version", ""));
         out.addProperty("java_major", parseJavaMajor(System.getProperty("java.specification.version"),
                 System.getProperty("java.version")));
@@ -63,6 +70,10 @@ public final class JvmHealthCollector {
      * Prefer L1 rollup averages (via {@link #averageL1JvmHealth}) for pause % when raising Issues.
      */
     public static JsonObject sampleReport(String serverDir, Double xmxGbHint) {
+        return sampleReport(serverDir, xmxGbHint, null);
+    }
+
+    public static JsonObject sampleReport(String serverDir, Double xmxGbHint, LimitResolver limits) {
         JsonObject out = new JsonObject();
         JsonObject heap = sampleHeap();
         out.add("heap", heap);
@@ -90,7 +101,7 @@ public final class JvmHealthCollector {
         }
         out.addProperty("current_flags", joinFlags(args));
         out.addProperty("flags_source", flagsSource);
-        out.add("flags", classifyArgs(args, xmxHint));
+        out.add("flags", classifyArgs(args, xmxHint, limits));
 
         JsonObject cumulative = sampleGcCumulative();
         out.add("jvm_gc", cumulative);
@@ -114,13 +125,24 @@ public final class JvmHealthCollector {
      */
     public static JsonObject averageL1JvmHealth(Path rollupsPath, int hours) {
         JsonObject out = new JsonObject();
-        List<JsonObject> rows = MetricsStores.rollupsAt(rollupsPath).rollupsForHours(Math.max(1, hours));
+        List<JsonObject> rows;
+        try {
+            rows = StorageHandles.rollupSource(rollupsPath).rollupsForHours(Math.max(1, hours));
+        } catch (IllegalStateException stopped) { // a stopped world has no rollups to average (D34)
+            dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(stopped);
+            return out;
+        }
         if (rows.isEmpty()) {
             return out;
         }
         List<Double> pressure = new ArrayList<>();
         List<Double> pause = new ArrayList<>();
+        List<Double> afterGc = new ArrayList<>();
         for (JsonObject row : rows) {
+            // Only rows that carry an after-GC reading count. Older rows are skipped, never filled in.
+            if (row.has("heap_after_gc_pct_avg") && !row.get("heap_after_gc_pct_avg").isJsonNull()) {
+                afterGc.add(row.get("heap_after_gc_pct_avg").getAsDouble());
+            }
             if (row.has("heap_pressure_pct_avg") && !row.get("heap_pressure_pct_avg").isJsonNull()) {
                 pressure.add(row.get("heap_pressure_pct_avg").getAsDouble());
             }
@@ -131,6 +153,9 @@ public final class JvmHealthCollector {
         out.addProperty("sample_minutes", rows.size());
         if (!pressure.isEmpty()) {
             out.addProperty("heap_pressure_pct_avg", round1(avg(pressure)));
+        }
+        if (!afterGc.isEmpty()) {
+            out.addProperty("heap_after_gc_pct_avg", round1(avg(afterGc)));
         }
         if (!pause.isEmpty()) {
             out.addProperty("gc_pause_pct_avg", round1(avg(pause)));
@@ -219,6 +244,49 @@ public final class JvmHealthCollector {
         return out;
     }
 
+    /**
+     * Heap in use right after the most recent collection, as a share of the heap maximum. Null when the JVM
+     * offers no collection record (or none has run yet): the caller leaves the reading out, it is never
+     * the pre-GC number.
+     */
+    static Double afterGcPct(double maxMb) {
+        try {
+            com.sun.management.GcInfo latest = null;
+            for (java.lang.management.GarbageCollectorMXBean b : ManagementFactory.getGarbageCollectorMXBeans()) {
+                if (b instanceof com.sun.management.GarbageCollectorMXBean g) {
+                    com.sun.management.GcInfo info = g.getLastGcInfo();
+                    if (info != null && (latest == null || info.getEndTime() > latest.getEndTime())) {
+                        latest = info;
+                    }
+                }
+            }
+            if (latest == null || maxMb <= 0) {
+                return null;
+            }
+            java.util.Set<String> heapPools = new java.util.HashSet<>();
+            for (java.lang.management.MemoryPoolMXBean pool : ManagementFactory.getMemoryPoolMXBeans()) {
+                if (pool.getType() == java.lang.management.MemoryType.HEAP) {
+                    heapPools.add(pool.getName());
+                }
+            }
+            long used = 0;
+            boolean any = false;
+            for (java.util.Map.Entry<String, MemoryUsage> e : latest.getMemoryUsageAfterGc().entrySet()) {
+                if (heapPools.contains(e.getKey())) {
+                    used += e.getValue().getUsed();
+                    any = true;
+                }
+            }
+            if (!any) {
+                return null;
+            }
+            double usedMb = used / (1024.0 * 1024.0);
+            return round1(Math.min(100.0, (usedMb * 100.0) / maxMb));
+        } catch (RuntimeException | LinkageError e) {
+            return null;
+        }
+    }
+
     public static JsonObject sampleHeap() {
         JsonObject out = new JsonObject();
         try {
@@ -236,6 +304,10 @@ public final class JvmHealthCollector {
             out.addProperty("committed_mb", round1(committed / (1024.0 * 1024.0)));
             if (maxMb > 0) {
                 out.addProperty("pressure_pct", round1(Math.min(100.0, (usedMb * 100.0) / maxMb)));
+                Double afterGc = afterGcPct(maxMb);
+                if (afterGc != null) {
+                    out.addProperty("after_gc_pct", afterGc);
+                }
             }
         } catch (Exception e) {
             Runtime rt = Runtime.getRuntime();
@@ -306,6 +378,10 @@ public final class JvmHealthCollector {
     }
 
     public static JsonObject classifyArgs(List<String> args, double xmxGbHint) {
+        return classifyArgs(args, xmxGbHint, null);
+    }
+
+    public static JsonObject classifyArgs(List<String> args, double xmxGbHint, LimitResolver limits) {
         if (args == null || args.isEmpty()) {
             JsonObject u = new JsonObject();
             u.addProperty("flags_profile", JvmFlagsClassifier.PROFILE_UNKNOWN);
@@ -316,7 +392,8 @@ public final class JvmHealthCollector {
             u.add("missing_flags_paste", new JsonArray());
             return u;
         }
-        return JvmFlagsClassifier.classify(args, xmxGbHint);
+        return limits == null ? JvmFlagsClassifier.classify(args, xmxGbHint)
+                : JvmFlagsClassifier.classify(args, xmxGbHint, limits.value("limit.gc.large_heap_gb"));
     }
 
     /** Space-join JVM args for display / copy (empty string when none). */

@@ -1,0 +1,29 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "gc",
+    "result": {
+      "advice": "Java’s memory limit is nearly full (92% used). Give the server a higher -Xmx, or look for a memory leak. Tweaking GC flags alone will not help when memory is already maxed out. You are already on WatchTower’s recommended Aikar / flags.sh setup for Java 21, 8G memory.",
+      "baseline_name": "Aikar / flags.sh G1",
+      "baseline_variant": "standard",
+      "context": {
+        "java_major": 21,
+        "xmx_gb": 8.0
+      },
+      "missing_flags": [],
+      "missing_flags_paste": [],
+      "raise_gc_pressure_issue": true,
+      "recommend_action": "keep",
+      "recommended_flags": null,
+      "verdict": "heap_bound"
+    }
+  },
+  "case": "advice-gc-heap-bound",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

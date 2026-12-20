@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.exception": "java.lang.IllegalStateException: something odd",
+    "crash.text.combined": "java.lang.illegalstateexception: something odd",
+    "crash.has_mod_frame": false,
+    "crash.text.scan": [
+      "java.lang.IllegalStateException: something odd\n\tat cpw.mods.modlauncher.Launcher.run(Launcher.java:108)"
+    ]
+  }
+}

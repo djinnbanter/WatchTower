@@ -2,6 +2,8 @@ package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 
 /**
  * Warn when Sinytra Connector is loaded — Fabric mods can be unstable.
@@ -9,15 +11,12 @@ import com.google.gson.JsonObject;
  */
 public final class ConnectorHygieneScanner {
 
-    private static final String MESSAGE =
-            "Sinytra Connector loaded — Fabric mods can be unstable.";
-
     private ConnectorHygieneScanner() {
     }
 
-    public static JsonArray scan(JsonArray mods) {
+    public static JsonArray scan(JsonArray mods, LimitResolver limits) {
         JsonArray out = new JsonArray();
-        ModListGate gate = ModListGate.fromMods(mods);
+        ModListGate gate = ModListGate.fromMods(mods, limits);
         if (!gate.hasConnector()) {
             return out;
         }
@@ -27,9 +26,21 @@ public final class ConnectorHygieneScanner {
         row.addProperty("severity", "info");
         row.addProperty("boot_only", true);
         row.addProperty("blocking", false);
-        row.addProperty("message", MESSAGE);
+        row.addProperty("message", RulebookText.say("text.advice.connector.sinytra_loaded", RulebookText.values()));
         out.add(row);
         return out;
+    }
+
+    /** Returns {@code { scanned_at, entries }} when Sinytra Connector warnings exist, else {@code null}. */
+    public static JsonObject buildBlock(JsonArray mods, LimitResolver limits, String scannedAt) {
+        JsonArray entries = scan(mods, limits);
+        if (entries.isEmpty()) {
+            return null;
+        }
+        JsonObject block = new JsonObject();
+        block.addProperty("scanned_at", scannedAt);
+        block.add("entries", entries);
+        return block;
     }
 
     private static String preferredConnectorId(ModListGate gate) {

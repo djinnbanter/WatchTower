@@ -1,0 +1,25 @@
+# A mod server config file failed to parse. Rank 4.
+id: advice.mod.server-config-corrupt
+shows_on: advice
+priority: 120
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: server_config_corrupt
+result:
+  verdict: needs_attention
+  severity: warning
+  data:
+    family: mod
+    why: text.dradvice.log_why_config
+    fix: text.dradvice.log_step_config_fix
+    steps: [text.dradvice.log_step_config_read, text.dradvice.log_step_config_none, text.dradvice.log_step_config_fix]
+    worry_level: action
+    action_needed: true
+    should_worry: text.dradvice.mod_worry_config
+    explains: true
+text:
+  title: A server config file could not be read
+  summary: The server could not read a config file of a mod, so find it and correct it.

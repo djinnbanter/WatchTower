@@ -1,0 +1,31 @@
+# Comes from the known-issue entry oom-metaspace (rulebook/lists/log-known-issues.yaml). One row per server.
+# The report route (issue.memory.oom-metaspace) never sees a plain log line, so this entry covers it.
+id: issue.known.oom-metaspace
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.oom-metaspace
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Java ran out of Metaspace"
+  summary: "Java ran out of Metaspace, the memory that holds loaded classes. It sits outside the heap."
+  fix_steps:
+    - "Back up the server first."
+    - "Metaspace is outside the heap, so a bigger -Xmx does not help. If -XX:MaxMetaspaceSize is set in your start flags, raise it or remove it."
+    - "If -XX:MaxMetaspaceSize is not set, check the memory limit your host or container gives the whole server process, and the number of mods. A restart clears it for now."
+tests:
+  - must_match: [known-oom-metaspace]
+  - must_not_match: [known-oom-metaspace-near-miss]

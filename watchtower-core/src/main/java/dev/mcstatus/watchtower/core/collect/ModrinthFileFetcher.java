@@ -1,17 +1,22 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.mods.ModrinthLookupService;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.net.Internet;
+import dev.mcstatus.watchtower.core.net.Outbound;
+import dev.mcstatus.watchtower.core.net.OutboundCalls;
+import dev.mcstatus.watchtower.core.net.OutboundRefused;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
-import java.time.Duration;
 import java.util.HexFormat;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -41,31 +46,12 @@ public final class ModrinthFileFetcher {
     private final ByteDownloader downloader;
 
     public ModrinthFileFetcher() {
-        this(defaultHttpDownloader());
+        this(Internet.outbound());
     }
 
-    public ModrinthFileFetcher(HttpClient client) {
-        this(url -> {
-            if (!isAllowedDownloadUrl(url)) {
-                throw new IOException("Download host not allowed");
-            }
-            HttpRequest request = HttpRequest.newBuilder(url)
-                    .timeout(Duration.ofMinutes(2))
-                    .header("User-Agent", "WatchTower/mod-mutate")
-                    .GET()
-                    .build();
-            try {
-                // Caller-supplied clients should also use Redirect.NEVER; allowlist is checked again here.
-                HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
-                if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                    throw new IOException("HTTP " + response.statusCode());
-                }
-                return response.body();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw e;
-            }
-        });
+    /** Downloads through {@code outbound}: the "modrinth-file" call, its switch, host list and size cap. */
+    public ModrinthFileFetcher(Outbound outbound) {
+        this(outboundDownloader(Objects.requireNonNull(outbound, "outbound")));
     }
 
     public ModrinthFileFetcher(ByteDownloader downloader) {
@@ -105,7 +91,7 @@ public final class ModrinthFileFetcher {
             if (bytes == null) {
                 return Result.fail("download_empty", "Empty download");
             }
-            Files.write(target, bytes);
+            SafeFiles.write(target, bytes, Durability.NO_SYNC);
             Result verified = verifyFile(target, expectedSha512);
             if (!verified.ok()) {
                 Files.deleteIfExists(target);
@@ -119,6 +105,12 @@ public final class ModrinthFileFetcher {
             } catch (IOException ignored) {
             }
             return Result.fail("interrupted", "Download interrupted");
+        } catch (OutboundRefused e) {
+            try {
+                Files.deleteIfExists(target);
+            } catch (IOException ignored) {
+            }
+            return Result.fail("download_failed", Internet.plainReason(e));
         } catch (IOException e) {
             try {
                 Files.deleteIfExists(target);
@@ -186,22 +178,13 @@ public final class ModrinthFileFetcher {
         return "cdn.modrinth.com".equalsIgnoreCase(host.trim());
     }
 
-    private static ByteDownloader defaultHttpDownloader() {
-        // Never follow redirects — a 30x to an internal host would bypass the URL allowlist.
-        HttpClient client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(15))
-                .followRedirects(HttpClient.Redirect.NEVER)
-                .build();
+    private static ByteDownloader outboundDownloader(Outbound outbound) {
         return url -> {
             if (!isAllowedDownloadUrl(url)) {
                 throw new IOException("Download host not allowed");
             }
-            HttpRequest request = HttpRequest.newBuilder(url)
-                    .timeout(Duration.ofMinutes(2))
-                    .header("User-Agent", "WatchTower/mod-mutate")
-                    .GET()
-                    .build();
-            HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+            HttpResponse<byte[]> response = outbound.get(OutboundCalls.MODRINTH_FILE.name(), url,
+                    Map.of("User-Agent", "WatchTower/mod-mutate"));
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
                 throw new IOException("HTTP " + response.statusCode());
             }

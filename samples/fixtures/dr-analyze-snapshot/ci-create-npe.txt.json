@@ -1,0 +1,153 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — Create crashed because a moving structure hit a block at its own centre (create).\n    → A moving structure hit a block at its own centre. This crash was reported on Create 6.0.10, and WatchTower has no checked fix for the version on this server. Back up the server first. Then check the Create issue tracker.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): create-npe.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "facts": {
+  "collection_warnings": [
+   "No log files found — add logs/latest.log for best results."
+  ],
+  "events": [
+   {
+    "detail": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" becau…",
+    "importance": 10,
+    "source": "upload",
+    "time": "2026-06-18T12:00:00.000Z",
+    "type": "crash_report"
+   }
+  ],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "critical",
+   "status_note": "Analyzed from uploaded export (server was not running)."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "NO_LOG_ACTIVITY",
+    "message": "No log activity found in the uploaded files.",
+    "severity": "warning"
+   },
+   {
+    "historical": false,
+    "id": "CRASH_REPORT",
+    "message": "New crash report(s): create-npe.txt",
+    "severity": "critical"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [
+    "No log files found — add logs/latest.log for best results."
+   ],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "log_had_activity_in_window": false,
+   "new_crash_reports": [
+    {
+     "description": "Exception ticking world",
+     "display_label": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" becau…",
+     "exception": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" because \"mf.axis\" is null",
+     "file": "create-npe.txt",
+     "primary_mod_id": "create",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" because \"mf.axis\" is null",
+     "stack_frames": [
+      {
+       "location": "ContraptionCollision.java:42",
+       "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ContraptionCollision.tick",
+       "mod_id": "create"
+      },
+      {
+       "location": "ControlledContraptionEntity.java:88",
+       "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ControlledContraptionEntity.tick",
+       "mod_id": "create"
+      }
+     ],
+     "summary": "Exception ticking world",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [
+    {
+     "category": "mod",
+     "confidence": "medium",
+     "description": "Exception ticking world",
+     "display_label": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" becau…",
+     "exception": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" because \"mf.axis\" is null",
+     "failure_kind": "mod_runtime",
+     "file": "create-npe.txt",
+     "fix_hints": [
+      "A moving structure hit a block at its own centre. This crash was reported on Create 6.0.10, and WatchTower has no checked fix for the version on this server. Back up the server first. Then check the Create issue tracker."
+     ],
+     "historical": false,
+     "likely_cause": "Mod crash",
+     "manual_review": false,
+     "matched_pack_id": "builtin",
+     "plain_english": "Create crashed because a moving structure hit a block at its own centre (create).",
+     "primary_mod_id": "create",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" because \"mf.axis\" is null",
+     "rule_id": "crash.mod.runtime",
+     "stack_frames": [
+      {
+       "location": "ContraptionCollision.java:42",
+       "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ContraptionCollision.tick",
+       "mod_id": "create"
+      },
+      {
+       "location": "ControlledContraptionEntity.java:88",
+       "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ControlledContraptionEntity.tick",
+       "mod_id": "create"
+      }
+     ],
+     "summary": "Exception ticking world",
+     "suspect_mod_id": "create",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "mod_log_errors": [],
+   "mod_recommendations": [],
+   "startup_profile": {
+    "done_at": null,
+    "errors": [],
+    "phases": [],
+    "slowest": [],
+    "status": "incomplete",
+    "total_sec": null,
+    "warnings": []
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": [
+  "No log files found — add logs/latest.log for best results."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "settingUserNameHidden",
+      "input": "[12:00:00] [Render thread/INFO]: Setting user: Alice_01",
+      "expected": "[12:00:00] [Render thread/INFO]: Setting user: <player>"
+    },
+    {
+      "name": "otherLinesUntouched",
+      "input": "Setting username field",
+      "expected": "Setting username field"
+    },
+    {
+      "name": "runOfSpacesAfterTheColon",
+      "input": "[12:00:00] [Render thread/INFO]: Setting user:   Alice_01",
+      "expected": "[12:00:00] [Render thread/INFO]: Setting user:   <player>"
+    },
+    {
+      "name": "runOfSpacesAlreadyHidden",
+      "input": "Setting user:   <player>",
+      "expected": "Setting user:   <player>"
+    }
+  ]
+}

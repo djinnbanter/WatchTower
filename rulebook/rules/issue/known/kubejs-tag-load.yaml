@@ -1,0 +1,36 @@
+# Tags could not load because they name items or tags that are not there. KubeJS logs this. Comes from the grouped
+# known-issue entry kubejs-tag-load (rulebook/lists/log-known-issues.yaml), so it is not shown as a script error.
+# One row for all tags, with a count and the first three ids.
+id: issue.known.kubejs-tag-load
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.kubejs-tag-load
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "{silent_fail.count:plural:tag:tags} could not load"
+  summary: "Missing items or tags kept {silent_fail.count:plural:tag:tags} from loading. For example {silent_fail.examples}."
+  fix_steps:
+    - 'Back up the server first. Each log line names the tag. If the game plays normally, this is often harmless. If something is missing in game, install the mod that adds the missing items, or remove them from that tag file.'
+tests:
+  - must_match: [known-kubejs-tag-load]
+  - must_not_match: [known-kubejs-tag-load-near-miss]

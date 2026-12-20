@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.nio.file.ReadOnlyFileSystemException",
+    "mods.installed_ids": [],
+    "crash.exception": "java.nio.file.ReadOnlyFileSystemException"
+  }
+}

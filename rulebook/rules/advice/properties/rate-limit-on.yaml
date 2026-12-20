@@ -1,0 +1,21 @@
+# rate-limit is on (a number above 0). The server kicks players who send more packets than that per second. No threshold: no safe minimum has a source.
+id: advice.properties.rate-limit-on
+shows_on: advice
+priority: 600
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: properties.row.key
+      equals: rate-limit
+    - fact: properties.row.value_num
+      above: 0
+result:
+  verdict: fine
+  severity: info
+  data:
+    family: properties.settings
+text:
+  title: rate-limit is on
+  summary: rate-limit is on at {properties.row.value_num}. Players who send more packets than that per second are kicked. 0 turns it off.

@@ -1,0 +1,26 @@
+# The F3+C debug keys were used on purpose. Ranks above every mod rule so no frame is blamed.
+id: crash.client.manual-debug
+shows_on: crashes
+priority: 995
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-manual-debug]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]
+when:
+  any:
+    - fact: crash.text.description
+      regex: '(?i)Manually triggered debug crash'
+    - fact: crash.text.scan
+      regex: 'Manually triggered debug crash'
+result:
+  type: unknown
+  confidence: high
+meta:
+  family: other
+text:
+  title: The crash was triggered on purpose
+  summary: Someone triggered this crash on purpose with the F3+C debug keys. Nothing is broken.
+  fix_steps:
+    - A dedicated server cannot get this from a key press. If it shows on your server, a client crash report was probably copied into the server folder.

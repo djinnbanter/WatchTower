@@ -1,77 +1,69 @@
-# Join clinic
+# Join Clinic
 
-**A friend can't join** and the admin spends Friday night diffing `mods/` folders by hand. Join clinic watches `latest.log` for Forge/NeoForge/Fabric pack-sync rejections, names the mods involved, and gives you a player-safe Copy fix list.
+Join Clinic explains why a player was turned away because their mods do not match the server's. It is for an admin who would otherwise compare `mods/` folders by hand.
 
-Watchtower **never** changes `mods/` or the world for you — advice and copy only.
-
----
+WatchTower reads the server log, names the mods involved and gives you a message to send the player. It never changes `mods/` or the world.
 
 ## What it detects
 
-On the usual ops log scan (same cadence as activity / silent fails), Watchtower looks for disconnect lines whose reason is pack-related:
+On each log scan, WatchTower looks for disconnect lines with a pack-related reason.
 
-| Kind | Typical log language |
-|------|----------------------|
-| **mismatched_channel** | Incompatible mod set / mismatched channels |
-| **missing_mod** | Mod rejection / missing required mods |
-| **wrong_version** | Mod mismatch with required vs client version |
-| **registry** | Registry incompatibility |
-| **unknown_pack** | Other pack/network mismatch wording |
+| Kind shown | Typical log wording |
+|------------|---------------------|
+| Mismatched channels | Incompatible mod set or mismatched channels. |
+| Missing mods | A required mod is missing. |
+| Wrong versions | The client and server versions of a mod differ. |
+| Registry mismatch | Registry incompatibility. |
+| Pack sync | Other pack or network mismatch wording. |
 
-Ordinary timeouts, kicks, whitelist denials, and auth failures are ignored.
+Timeouts, kicks, whitelist denials and sign-in failures are ignored.
 
-Named mod ids come from channel/registry namespaces and rejection lists on the **server log only** (no client-log paste). Confidence is `high` when mod ids were captured, otherwise `medium`/`low`.
+Mod names come from the channel and registry lines in the server log. WatchTower does not read client logs. Confidence is high when mod names were found, and medium or low when they were not.
 
----
+## How the diff is labelled
 
-## Diff labels
-
-Each rejection is compared to the server's running mods (or jar inventory):
+Each rejection is compared with the mods the server runs.
 
 | Label | Meaning |
 |-------|---------|
-| **missing** | Log named a mod the server has — client likely lacks it |
-| **wrong_version** | Log named both required and client versions for a mod |
-| **extra** | Log named a mod the server does not have |
-| **suppressed_client_only** | Would be “extra”, but already scored `likely_removable` / `client_library` — not shown as a false positive |
+| missing | The log named a mod the server has. The client probably lacks it. |
+| wrong version | The log gave both the required and the client version. |
+| extra | The log named a mod the server does not have. |
+| suppressed client-only | Would count as extra, but the mod is a known client-only jar, so it is hidden. |
 
-If jar drift is present on the inventory baseline, the entry may set **vs known-good** so Copy fix mentions pack drift.
-
----
+If the jar baseline has drifted, the message can mention pack drift.
 
 ## Where you see it
 
-- **Session → Session activity** — failed joins appear in the right-column feed with joins and leaves; expand a failed row for named mod chips and **Copy fix**
-- **Issues** — open `JOIN_SYNC:…` rows; primary action **Open Session activity**
-- **Overview** — attention queue picks up open Issues automatically
+- **Players**: a player who failed to join shows a **Can't join** tag in the list. Failed joins also appear on the **Joins and leaves** tab.
+- A click opens a dialog headed **MODPACK SYNC DISCREPANCIES**. It lists **Missing on Client:** and **Wrong Mod Version on Client:**, and has the button **Copy Discord Fix Instructions**.
+- **Issues**: rows with ids that start `issue.join.`. The action is **Open Session activity**.
+- **Overview**: open issues reach the attention queue on their own.
 
-Issue ids look like `JOIN_SYNC:mismatched_channel|PlayerName|create,flywheel`.
+One issue covers every player who hit the same kind of problem with the same mods. Ten players missing the same mod make one row. An id looks like `issue.join.mismatched-channel.3f9a1c0b7d42`: the kind, then 12 characters standing for the set of mods.
 
----
+Older ids that named a player, such as `JOIN_SYNC:mismatched_channel|PlayerName|create,flywheel`, close as superseded. A review or mute on one moves to the new row the first time WatchTower starts after the update. An old id in `issue_suppressions` still mutes the new row, and because one row now covers all its players, it mutes them all. A regex that named a player no longer matches. A regex like `^JOIN_SYNC` still works.
 
-## What to do
+## Help a player who cannot join
 
-1. Open **Session → Session activity** (or the Issue’s **Open Session activity** action).
-2. Expand the failed join, hit **Copy fix**, and paste to the player (IPs/tokens are redacted).
-3. Have them install/update the listed mods (or remove extras), then retry join.
-4. If the pack drifted on the server, confirm the jar baseline before blaming the client.
+1. Open **Players**, or select **Open Session activity** on the issue.
+2. Open the failed join and select **Copy Discord Fix Instructions**.
+3. Paste the text to the player. Addresses and tokens are redacted.
+4. Ask them to install or update the listed mods, or remove extras, and try again.
+5. If the server's own jars changed, check the jar baseline on [[Mods]] before blaming the client.
 
----
-
-## Kill-switch
+## Turn it off
 
 | Key | Default | Effect |
 |-----|---------|--------|
-| `JOIN_CLINIC_ENABLED` | `true` | When false, join rejections are not raised as Issues (scanner/analyzer still follow ops-cache merge when enabled paths run — Issues evaluator respects the flag) |
+| `JOIN_CLINIC_ENABLED` | `true` | When false, join rejections are not raised as issues. |
 
 See [[Configuration]].
 
----
-
 ## Related
 
-- [[Session]] — roster + Session activity plate
-- [[Issues]] — `JOIN_SYNC` findings
-- [[Mods]] — jar inventory / drift
-- [[HTTP-API]] — `ops-cache.join_clinic`
-- [[Script Failed Silently]] — similar log → Issue pipeline
+- [[Session]]
+- [[Issues]]
+- [[Mods]]
+- [[HTTP-API]]
+- [[Script-Failed-Silently]]

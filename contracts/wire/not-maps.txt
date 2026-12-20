@@ -1,0 +1,7 @@
+# R45 D19. Objects with more than 32 keys that are still fixed field names, not data, so the shape keeps their
+# keys typed. One line each: <route> <path> -- <reason>. The path is written as the shape writes it; (root) is
+# the whole answer. A line here beats the more-than-32-keys rule only: maps.txt, id-like keys and keys that
+# cannot be a path part still make a map.
+/api/settings (root) -- SettingsRoutes.buildSettingsJson: the watchtower.conf keys plus fixed settings fields, a set fixed by the jar
+/api/reports/latest facts.optional -- FactsBuilder.java:810: the facts optional block, one fixed field name per collector (crash_summaries, mods, spark_profile ...); busy has 33
+/api/live latest -- LiveMetricsService builds the latest sample: one fixed field name per reading (tps, mspt, heap_mb, jvm_gc, disk_use_pct, load_avg ...); a real jar sends more than 32 of them

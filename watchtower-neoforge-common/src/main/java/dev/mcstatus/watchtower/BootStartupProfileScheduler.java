@@ -1,16 +1,20 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.collect.StartupProfileScanner;
+import dev.mcstatus.watchtower.core.collect.log.StartupProfileScanner;
 import dev.mcstatus.watchtower.core.ops.OpsCacheWriter;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import dev.mcstatus.watchtower.runtime.ServerContext;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import dev.mcstatus.watchtower.runtime.JobHandle;
+import dev.mcstatus.watchtower.runtime.JobFailures;
+import dev.mcstatus.watchtower.runtime.ModRuntime;
+import dev.mcstatus.watchtower.runtime.Owner;
+
+import java.time.Duration;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -20,7 +24,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class BootStartupProfileScheduler {
 
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
-    private static ScheduledExecutorService exec;
+    static final String JOB = "boot-startup-profile";
+
+    private static volatile JobHandle job;
 
     private BootStartupProfileScheduler() {
     }
@@ -39,24 +45,26 @@ public final class BootStartupProfileScheduler {
             return;
         }
         int delaySec = Math.max(15, config.startupProfileBootDelaySec());
-        exec = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "watchtower-boot-startup-profile");
-            t.setDaemon(true);
-            return t;
-        });
-        exec.schedule(() -> {
-            try {
-                runOnce(server);
-            } catch (Exception ignored) {
-            }
-        }, delaySec, TimeUnit.SECONDS);
+        try {
+            job = CurrentJobs.get().once(JOB, Owner.WORLD, Duration.ofSeconds(delaySec), () -> {
+                try {
+                    runOnce(server);
+                } catch (Exception e) {
+                    ModRuntime.logger().debug("Boot startup profile scan failed ({}): {}", JOB, e.toString());
+                    throw JobFailures.unchecked(e);
+                }
+            });
+        } catch (RuntimeException refused) {
+            ModRuntime.logger().debug("Boot startup profile scan not scheduled: {}", refused.toString());
+        }
     }
 
     public static void stop() {
         STARTED.set(false);
-        if (exec != null) {
-            exec.shutdownNow();
-            exec = null;
+        JobHandle j = job;
+        job = null;
+        if (j != null) {
+            j.cancel();
         }
     }
 
@@ -65,7 +73,7 @@ public final class BootStartupProfileScheduler {
         if (!Files.isRegularFile(latest)) {
             return;
         }
-        OpsCacheWriter.mutate(WatchtowerStores.ops(server), cache -> {
+        OpsCacheWriter.mutate(StorageHandles.opsStoreForServer(server.serverDirectory()), cache -> {
             JsonObject previous = cache.has("startup_profile") && cache.get("startup_profile").isJsonObject()
                     ? cache.getAsJsonObject("startup_profile")
                     : null;

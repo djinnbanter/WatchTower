@@ -1,0 +1,17 @@
+- name: limit.disk.fill_warn_days
+  value: 14
+  conf: DISK_FILL_WARN_DAYS
+  min: 1
+  max: 365
+- name: limit.disk.fill_clear_margin_days
+  value: 2
+  min: 0
+  max: 30
+- name: limit.disk.fill_warning_days
+  value: 3
+  min: 1
+  max: 365
+- name: limit.disk.stable_fill_gb_day
+  value: 0.01
+- name: limit.disk.projection_ok_hours
+  value: 24

@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "[28Nov2026 10:00:01.100] [main/ERROR] [FMLLoader/]: Mod examplemod requires azurelib 2.3.0 or above\n[28Nov2026 10:00:01.101] [main/ERROR] [FMLLoader/]: Currently, azurelib is 2.0.1\n[28Nov2026 10:00:01.500] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+    ],
+    "crash.text.failure": [
+      "[28Nov2026 10:00:01.100] [main/ERROR] [FMLLoader/]: Mod examplemod requires azurelib 2.3.0 or above\n[28Nov2026 10:00:01.101] [main/ERROR] [FMLLoader/]: Currently, azurelib is 2.0.1\n[28Nov2026 10:00:01.500] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+    ]
+  }
+}

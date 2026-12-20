@@ -1,0 +1,63 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "host_resource",
+      "details": {},
+      "failureKind": "watchdog_pregen",
+      "fixHints": [
+        "Pause Chunky / map pregen or reduce radius before changing RAM or other settings.",
+        "Defer squaremap full render until pregen completes.",
+        "Restart the server and watch MSPT before re-enabling pregen."
+      ],
+      "primaryModId": "squaremap",
+      "stallModId": "squaremap",
+      "suspectModId": "squaremap"
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Pause Chunky / map pregen or reduce radius before changing RAM or other settings.",
+        "Defer squaremap full render until pregen completes.",
+        "Restart the server and watch MSPT before re-enabling pregen."
+      ],
+      "likelyCause": "Tick hang / pregen contention",
+      "manualReview": false,
+      "plainEnglish": "Server tick hang: squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render."
+    },
+    "parsed_report": {
+      "description": "Watching Server",
+      "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+      "primary_mod_id": "squaremap",
+      "root_exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+      "stack_frames": [
+        {
+          "method": "TRANSFORMER/squaremap@1.2.0/xyz.jpenilla.squaremap.plugin.render.FullRender.run",
+          "mod_id": "squaremap",
+          "source": "FullRender.java:120"
+        },
+        {
+          "method": "TRANSFORMER/squaremap@1.2.0/xyz.jpenilla.squaremap.common.task.UpdatePlayers.run",
+          "mod_id": "squaremap",
+          "source": "UpdatePlayers.java:40"
+        }
+      ],
+      "summary": "Watching Server",
+      "watchdog_tick_ms": 60000
+    }
+  },
+  "case": "crash-intel-watchdog-pregen",
+  "kind": "crash_report",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

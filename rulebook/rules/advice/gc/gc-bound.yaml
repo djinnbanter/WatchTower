@@ -1,0 +1,26 @@
+# Garbage collection pauses are the limit. Step 2 of the GC verdict tree: the pause share is at or over the pause
+# limit and the heap is not already near full (a missing heap number counts as not near full). The heap-bound rule
+# ranks above this one.
+id: advice.gc.gc-bound
+shows_on: advice
+priority: 300
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: gc.pause_pct
+      at_least: {limit: limit.gc.pause_pct}
+    - any:
+        - fact: jvm.heap_after_gc_pct
+          present: false
+        - fact: jvm.heap_after_gc_pct
+          below: {limit: limit.band.heap_pct.warn}
+result:
+  verdict: gc_bound
+  severity: warning
+  data:
+    family: gc.verdict
+text:
+  title: Garbage collection is the limit
+  summary: Garbage collection pauses take a large share of the time while the heap has room.

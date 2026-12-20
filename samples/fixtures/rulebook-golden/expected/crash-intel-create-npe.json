@@ -1,0 +1,62 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "mod",
+      "details": {
+        "collider_null_axis": true,
+        "create_issue": "contraption_collision",
+        "exception_class": "java.lang.NullPointerException"
+      },
+      "failureKind": "mod_runtime",
+      "fixHints": [
+        "A moving structure hit a block at its own centre. This crash was reported on Create 6.0.10, and WatchTower has no checked fix for the version on this server. Back up the server first. Then check the Create issue tracker."
+      ],
+      "primaryModId": "create",
+      "stallModId": null,
+      "suspectModId": "create"
+    },
+    "narrative": {
+      "confidence": "medium",
+      "fixHints": [
+        "A moving structure hit a block at its own centre. This crash was reported on Create 6.0.10, and WatchTower has no checked fix for the version on this server. Back up the server first. Then check the Create issue tracker."
+      ],
+      "likelyCause": "Mod crash",
+      "manualReview": false,
+      "plainEnglish": "Create crashed because a moving structure hit a block at its own centre (create)."
+    },
+    "parsed_report": {
+      "description": "Exception ticking world",
+      "exception": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" because \"mf.axis\" is null",
+      "primary_mod_id": "create",
+      "root_exception": "java.lang.NullPointerException: Cannot invoke \"com.simibubi.create.content.contraptions.ContraptionCollision.mf()\" because \"mf.axis\" is null",
+      "stack_frames": [
+        {
+          "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ContraptionCollision.tick",
+          "mod_id": "create",
+          "source": "ContraptionCollision.java:42"
+        },
+        {
+          "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ControlledContraptionEntity.tick",
+          "mod_id": "create",
+          "source": "ControlledContraptionEntity.java:88"
+        }
+      ],
+      "summary": "Exception ticking world"
+    }
+  },
+  "case": "crash-intel-create-npe",
+  "kind": "crash_report",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

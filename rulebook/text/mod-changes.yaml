@@ -1,0 +1,269 @@
+# What WatchTower says when a change to the mods folder is refused or fails, and the words in the audit row when a mod change ends. The Java picks the entry; the values fill the gaps.
+- name: text.mods.mutation.unreadable
+  text: "That file could not be checked, so nothing was changed."
+- name: text.mods.mutation.outside
+  text: "That file is not inside the mods folder, so nothing was changed."
+- name: text.mods.mutation.not_a_jar
+  text: "Only .jar and .jar.disabled files in the mods folder can be changed."
+- name: text.mods.mutation.own_jar
+  text: "WatchTower will not change its own jar."
+- name: text.mods.mutation.jar_name_invalid
+  text: "That jar name is not valid."
+- name: text.mods.mutation.change_failed
+  text: "The change failed."
+- name: text.mods.mutation.impact_changed
+  text: "Impact changed or version does not match what you confirmed — review again and confirm"
+- name: text.mods.mutation.batch_impact_changed
+  text: "Batch selection or impact changed — review again and confirm"
+- name: text.mods.mutation.io_failed
+  args: [why]
+  text: "The file could not be changed ({why})."
+- name: text.mods.mutation.backup_index_broken
+  text: "The list of saved mod backups is damaged, so nothing was changed. Your saved jars are still in the mod-backups folder. Move index.json out of that folder to start a fresh list, then try again."
+- name: text.mods.mutation.io_unknown
+  text: "the disk gave no reason"
+- name: text.mods.mutation.audit_what_default
+  text: "mod change"
+- name: text.mods.mutation.audit_unfinished
+  text: "unfinished"
+- name: text.mods.mutation.audit_failed
+  args: [what, code]
+  text: "{what} - {code}"
+- name: text.mods.mutation.audit_failed_why
+  args: [what, code, why]
+  text: "{what} - {code}: {why}"
+# The pack update briefing on the Mods page: the lead sentence, the section titles and the band badges. The Java picks the entry by band and count; the Desk shows what it is sent.
+- name: text.mods.briefing.none
+  text: "No updates in this pack."
+- name: text.mods.briefing.jars_one
+  text: "1 newer jar"
+- name: text.mods.briefing.jars_many
+  args: [total]
+  text: "{total} newer jars"
+- name: text.mods.briefing.breaking_one
+  text: "1 would break this pack"
+- name: text.mods.briefing.breaking_many
+  args: [count]
+  text: "{count} would break this pack"
+- name: text.mods.briefing.caution_one
+  text: "1 still needs a closer look"
+- name: text.mods.briefing.caution_many
+  args: [count]
+  text: "{count} still need a closer look"
+- name: text.mods.briefing.unknown_one
+  text: "1 of them"
+- name: text.mods.briefing.unknown_many
+  args: [count]
+  text: "{count} of them"
+- name: text.mods.briefing.lead_breaking
+  args: [jars, detail]
+  text: "{jars}. {detail} — start there."
+- name: text.mods.briefing.lead_caution
+  args: [jars, detail]
+  text: "{jars}. Nothing looks like a hard break; {detail}."
+- name: text.mods.briefing.lead_unknown
+  args: [jars, detail]
+  text: "{jars}. WatchTower could not judge pack impact for {detail}."
+- name: text.mods.briefing.lead_safe
+  args: [jars]
+  text: "{jars}. WatchTower did not find pack blockers."
+- name: text.mods.briefing.section_breaking
+  text: "Don't touch yet"
+- name: text.mods.briefing.section_caution
+  text: "Look before you swap"
+- name: text.mods.briefing.section_unknown
+  text: "No pack-impact data"
+- name: text.mods.briefing.section_safe
+  text: "No pack blockers"
+- name: text.mods.briefing.badge_breaking
+  text: "Break"
+- name: text.mods.briefing.badge_caution
+  text: "Caution"
+- name: text.mods.briefing.badge_safe
+  text: "Safe"
+- name: text.mods.briefing.badge_unknown
+  text: "Unknown"
+# The Mods page footer under the update list. The Desk puts in the number of rows it lists where {count} stands.
+- name: text.mods.briefing.footer_breaking
+  args: [count]
+  text: "{count} break"
+- name: text.mods.briefing.footer_caution
+  args: [count]
+  text: "{count} caution"
+- name: text.mods.briefing.footer_unknown
+  args: [count]
+  text: "{count} unknown"
+- name: text.mods.briefing.footer_safe
+  args: [count]
+  text: "{count} safe"
+- name: text.mods.briefing.swap_none
+  text: "Swap selected jars"
+- name: text.mods.briefing.swap_one
+  text: "Swap 1 selected jar"
+- name: text.mods.briefing.swap_many
+  args: [count]
+  text: "Swap {count} selected jars"
+# The Modrinth scan: the stage line the scan reports and the four band names over the progress bar.
+- name: text.mods.scan.stage_prepare
+  text: "Preparing Modrinth scan"
+- name: text.mods.scan.stage_compat_mc
+  args: [version]
+  text: "Checking compatible updates for MC {version}"
+- name: text.mods.scan.stage_compat_loader_only
+  text: "Checking updates (Minecraft version unknown — loader filter only)"
+- name: text.mods.scan.stage_impact
+  text: "Analyzing update impact"
+- name: text.mods.scan.stage_persist
+  text: "Saving Modrinth results"
+- name: text.mods.scan.stage_done
+  text: "Modrinth scan complete"
+- name: text.mods.scan.stage_failed
+  text: "Modrinth scan failed"
+- name: text.mods.scan.band_hash
+  text: "Hash"
+- name: text.mods.scan.band_lookup
+  text: "Lookup"
+- name: text.mods.scan.band_compat
+  text: "Updates"
+- name: text.mods.scan.band_impact
+  text: "Impact"
+- name: text.mods.scan.error_disabled
+  text: "Modrinth lookup is disabled or unavailable in disaster-recovery mode."
+- name: text.mods.scan.error_no_inventory
+  text: "No mod inventory available — wait for Scanning or add jars to mods/."
+- name: text.mods.scan.error_failed
+  text: "Modrinth scan failed."
+- name: text.mods.scan.result_done
+  text: "Modrinth scan complete."
+- name: text.mods.scan.stage_hash
+  text: "Hashing installed mod jars"
+- name: text.mods.scan.stage_cache
+  text: "Checking Modrinth cache"
+- name: text.mods.scan.detail_need_lookup
+  args: [count]
+  text: "{count} jars need Modrinth lookup"
+- name: text.mods.scan.stage_version_files
+  text: "Resolving Modrinth version files"
+- name: text.mods.scan.stage_projects
+  text: "Loading Modrinth projects"
+- name: text.mods.scan.error_scan_running
+  text: "A Modrinth scan is already running. Wait for it to finish, then clear the cache."
+- name: text.mods.scan.error_cache_clear
+  text: "Could not delete the Modrinth cache file."
+- name: text.mods.mutation.fingerprint_required
+  text: "Confirm again after reviewing impact — impact_fingerprint is required"
+- name: text.mods.mutation.non_safe_confirm_required
+  text: "This batch includes Caution or Break updates — confirm allow_non_safe after reviewing impact"
+# Why an update row has the band it has: the four reason labels, the one-line reason, the checks and the confidence line. The Java picks the entry; the values fill the gaps. Lists of mods arrive as one string.
+- name: text.mods.impact.label_needs_mod
+  text: "Needs another mod"
+- name: text.mods.impact.label_update_together
+  text: "Update together"
+- name: text.mods.impact.label_others_rely
+  text: "Other mods rely on it"
+- name: text.mods.impact.label_could_not_check
+  text: "Couldn't check"
+- name: text.mods.impact.label_clear
+  text: "Nothing in the way"
+- name: text.mods.impact.reason_clear
+  text: "Every check had an answer and nothing in the pack stands in the way."
+- name: text.mods.impact.reason_needs_install
+  args: [mods]
+  text: "This update needs {mods}, and it is not installed. Add it first."
+- name: text.mods.impact.reason_conflict
+  args: [mods]
+  text: "This update says it does not work with {mods}, which is installed."
+- name: text.mods.impact.reason_update_together
+  args: [mods]
+  text: "{mods} only accepts older versions of this mod. Update them together, or leave both alone."
+- name: text.mods.impact.reason_pair
+  args: [mods]
+  text: "{mods} is the other half of this pair. Update both in one go."
+- name: text.mods.impact.reason_pair_missing
+  args: [mods]
+  text: "This mod works with {mods}, and it is missing from the pack."
+- name: text.mods.impact.reason_others_rely
+  args: [mods]
+  text: "{mods} rely on this mod. Their version ranges allow the new version, so restart and test them after the update."
+- name: text.mods.impact.reason_others_rely_unlisted
+  args: [mods]
+  text: "{mods} rely on this mod, and the new release lists no dependencies to compare against. Restart and test them after the update."
+- name: text.mods.impact.reason_ranges
+  args: [mods]
+  text: "WatchTower could not tell whether the new version fits {mods}. Their version ranges could not be read."
+- name: text.mods.impact.reason_none_listed
+  text: "The new release lists no dependencies, so there was nothing to check it against. Read its changelog first."
+- name: text.mods.impact.reason_fetch_failed
+  text: "Modrinth did not answer when WatchTower asked for this release's dependency list. Run the scan again."
+- name: text.mods.impact.reason_unreadable
+  text: "Modrinth listed dependencies for this release, but WatchTower could not read them. Check the release page."
+- name: text.mods.impact.reason_old_cache
+  text: "This answer was saved by an older WatchTower without a dependency list. Run the scan again."
+- name: text.mods.impact.reason_not_checked
+  text: "Modrinth has not been asked about this mod yet. Run the scan."
+- name: text.mods.impact.check_deps_installed
+  text: "Required mods are installed"
+- name: text.mods.impact.check_versions_in_range
+  text: "Mods that rely on it accept the new version"
+- name: text.mods.impact.check_dependents
+  text: "Mods that rely on it"
+- name: text.mods.impact.check_conflicts
+  text: "Nothing installed clashes with it"
+- name: text.mods.impact.check_dep_data
+  text: "Dependency data from Modrinth"
+- name: text.mods.impact.check_pair
+  text: "Paired mod is installed"
+- name: text.mods.impact.detail_deps_ok
+  text: "Everything it needs is already here."
+- name: text.mods.impact.detail_deps_fail
+  args: [mods]
+  text: "Missing: {mods}."
+- name: text.mods.impact.detail_no_data
+  text: "Could not tell without the dependency list."
+- name: text.mods.impact.detail_range_none
+  text: "No mod in the pack sets a version range on it."
+- name: text.mods.impact.detail_range_ok
+  text: "Every mod that relies on it accepts the new version."
+- name: text.mods.impact.detail_range_fail
+  args: [mods]
+  text: "Outside the range: {mods}."
+- name: text.mods.impact.detail_range_unknown
+  args: [mods]
+  text: "Could not check: {mods}."
+- name: text.mods.impact.detail_dependents_none
+  text: "No other mod needs it."
+- name: text.mods.impact.detail_dependents_some
+  args: [mods]
+  text: "{mods}."
+- name: text.mods.impact.detail_conflicts_ok
+  text: "No installed mod is marked as clashing."
+- name: text.mods.impact.detail_conflicts_fail
+  args: [mods]
+  text: "Marked as clashing: {mods}."
+- name: text.mods.impact.detail_data_listed
+  text: "Modrinth listed the dependencies for this release."
+- name: text.mods.impact.detail_pair_ok
+  args: [mods]
+  text: "{mods} is installed. Update it with this one."
+- name: text.mods.impact.detail_pair_fail
+  args: [mods]
+  text: "{mods} is not installed."
+- name: text.mods.impact.why_range_unreadable
+  args: [range]
+  text: "its version range ({range}) could not be read"
+- name: text.mods.impact.why_no_candidate
+  args: [range]
+  text: "the new version number is missing, so {range} could not be tested"
+- name: text.mods.impact.why_version_unknown
+  text: "its installed version is not known"
+- name: text.mods.impact.confidence_high
+  text: "Modrinth listed the dependencies and every check had an answer."
+- name: text.mods.impact.confidence_medium_unknown
+  text: "The dependencies were read, but some checks had no answer."
+- name: text.mods.impact.confidence_medium_rely
+  text: "The dependencies were read. Other mods rely on it, and WatchTower cannot test them."
+- name: text.mods.impact.confidence_low
+  text: "There is no dependency list to check, so only the installed mods were compared."
+- name: text.mods.impact.more_mods
+  args: [shown, rest]
+  text: "{shown} and {rest} more"

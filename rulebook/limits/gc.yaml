@@ -1,0 +1,16 @@
+- name: limit.gc.pause_pct
+  value: 10
+- name: limit.gc.single_thread_heap
+  value: 70
+- name: limit.gc.single_thread_pause
+  value: 5
+- name: limit.gc.large_heap_gb
+  value: 12
+- name: limit.gc.zgc_min_gb
+  value: 16
+- name: limit.gc.zgc_min_java
+  value: 21
+- name: limit.gc.zgc_min_cores
+  value: 8
+- name: limit.gc.zgenerational_max_java
+  value: 22

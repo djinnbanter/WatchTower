@@ -1,0 +1,28 @@
+# The flag set is close but missing a piece, so complete it.
+id: advice.gc.complete-baseline
+shows_on: advice
+priority: 300
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: gc.flags_profile
+      equals: g1_basic
+    - fact: gc.material_missing_flags
+      equals: true
+    - all:
+        - fact: gc.flags_profile
+          equals: aikars
+        - fact: gc.large_heap_overrides_ok
+          equals: true
+        - fact: gc.xms_equals_xmx
+          equals: false
+result:
+  severity: info
+  data:
+    family: gc.action
+    action: complete_baseline
+text:
+  title: Complete the baseline flags
+  summary: The flag set is close but missing a piece, so complete it.

@@ -2,10 +2,11 @@ package dev.mcstatus.watchtower;
 
 import dev.mcstatus.watchtower.runtime.ServerContext;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import dev.mcstatus.watchtower.runtime.JobHandle;
+import dev.mcstatus.watchtower.runtime.ModRuntime;
+import dev.mcstatus.watchtower.runtime.Owner;
+
+import java.time.Duration;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -15,14 +16,13 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class OpsPollScheduler {
 
     private static final OpsPollScheduler INSTANCE = new OpsPollScheduler();
-    private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(r -> {
-        Thread t = new Thread(r, "watchtower-ops-poll");
-        t.setDaemon(true);
-        return t;
-    });
-    private final AtomicReference<ScheduledFuture<?>> future = new AtomicReference<>();
+    static final String JOB = "ops-poll";
+
+    /** The live schedule, a periodic world job on {@link CurrentJobs}; cancelling it ends its thread. */
+    private final AtomicReference<JobHandle> future = new AtomicReference<>();
     private volatile ServerContext server;
     private volatile int pollSec = 60;
+    private WatchtowerConfStore.Registration confChanges;
 
     private OpsPollScheduler() {
     }
@@ -38,14 +38,26 @@ public final class OpsPollScheduler {
         } catch (Exception e) {
             pollSec = 60;
         }
+        closeConfChanges();
+        confChanges = WatchtowerConfStore.forServerDir(server.serverDirectory())
+                .onChange(conf -> refreshSchedule());
     }
 
     public void unbind() {
+        closeConfChanges();
         stop();
         server = null;
     }
 
-    public void refreshSchedule() {
+    private void closeConfChanges() {
+        WatchtowerConfStore.Registration registration = confChanges;
+        confChanges = null;
+        if (registration != null) {
+            registration.close();
+        }
+    }
+
+    public synchronized void refreshSchedule() {
         ServerContext s = server;
         if (s == null) {
             stop();
@@ -62,25 +74,28 @@ public final class OpsPollScheduler {
         if (future.get() != null) {
             return;
         }
-        ScheduledFuture<?> f = executor.scheduleAtFixedRate(
-                () -> {
-                    ServerContext current = server;
-                    if (current == null || !hasAuthenticatedSession()) {
-                        stop();
-                        return;
-                    }
-                    OpsScanService.runRoutinePoll(current);
-                },
-                pollSec,
-                pollSec,
-                TimeUnit.SECONDS);
+        JobHandle f;
+        try {
+            f = CurrentJobs.get().periodicAtFixedRate(JOB, Owner.WORLD,
+                    Duration.ofSeconds(pollSec), Duration.ofSeconds(pollSec), () -> {
+                        ServerContext current = server;
+                        if (current == null || !hasAuthenticatedSession()) {
+                            stop();
+                            return;
+                        }
+                        OpsScanService.runRoutinePoll(current);
+                    });
+        } catch (RuntimeException refused) {
+            ModRuntime.logger().debug("Ops poll not scheduled: {}", refused.toString());
+            return;
+        }
         future.set(f);
     }
 
     public void stop() {
-        ScheduledFuture<?> f = future.getAndSet(null);
+        JobHandle f = future.getAndSet(null);
         if (f != null) {
-            f.cancel(false);
+            f.cancel();
         }
     }
 

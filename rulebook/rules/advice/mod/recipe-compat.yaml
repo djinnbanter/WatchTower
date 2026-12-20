@@ -1,0 +1,29 @@
+# Integration recipes between two mods fail. Rank 2.
+id: advice.mod.recipe-compat
+shows_on: advice
+priority: 240
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: recipe_compat
+result:
+  verdict: worth_a_look
+  severity: info
+  data:
+    family: mod
+    action: pair_update
+    action_detail: text.dradvice.action_pair_update
+    why: text.dradvice.mod_why_compat
+    fix: text.dradvice.mod_fix_compat
+    install_hint: text.dradvice.mod_hint_compat
+    partner_default: text.dradvice.mod_partner_default
+    action_partner_default: text.dradvice.partner_paired
+    worry_level: monitor
+    action_needed: false
+    should_worry: text.dradvice.mod_worry_harmless
+    explains: true
+text:
+  title: Two mods disagree on recipes
+  summary: Integration recipes between two mods reference missing items or serializers, so update both together.

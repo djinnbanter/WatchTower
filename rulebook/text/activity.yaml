@@ -1,0 +1,10 @@
+# What the Activity page says about changes WatchTower finds by scanning the mods and config folders. The Java picks the
+# entry; the values fill the gaps.
+- name: text.activity.config_resaved
+  args: [count]
+  text: "Mods re-saved {count} config files at start, nothing changed"
+- name: text.activity.config_resaved_one
+  text: "A mod re-saved 1 config file at start, nothing changed"
+- name: text.activity.jar_updated
+  args: [name, from, to]
+  text: "{name} {from} → {to}"

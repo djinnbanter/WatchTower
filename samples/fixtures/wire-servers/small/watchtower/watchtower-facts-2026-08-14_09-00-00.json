@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "generated": "2026-08-14T08:59:00+00:00",
+    "hostname": "example-host",
+    "report_mode": "live",
+    "lookback_minutes": 1440,
+    "lookback_hours": 24,
+    "server_dir": "/srv/small-server",
+    "panel": "none",
+    "loader": "neoforge"
+  },
+  "health": {
+    "status": "ok",
+    "current_status": "ok",
+    "status_note": "No issues in the last 24h.",
+    "java_running": true,
+    "panel_running": false,
+    "last_log_time": "2026-08-14T08:59:00Z",
+    "log_gap_minutes": 0.8
+  },
+  "system": {
+    "uptime_seconds": 604800,
+    "cpu_count": 4,
+    "mem_available_gb": 6.2,
+    "disk_use_pct": 31.4,
+    "java_xms_gb": 2,
+    "java_xmx_gb": 4
+  },
+  "events": [],
+  "minecraft": {
+    "mod_count": 12,
+    "players_online_now": 0,
+    "players_online_names": [],
+    "tps": {
+      "source": "watchtower",
+      "polled_at": "2026-08-14T08:59:00Z",
+      "overworld": {}
+    },
+    "cant_keep_up_count": 0,
+    "new_crash_reports": [],
+    "log_errors": 0
+  },
+  "optional": {
+    "mods": [
+      {
+        "id": "create",
+        "version": "6.0.4",
+        "display_name": "Create"
+      },
+      {
+        "id": "jei",
+        "version": "19.21.1.247",
+        "display_name": "JEI"
+      },
+      {
+        "id": "farmersdelight",
+        "version": "1.2.7",
+        "display_name": "Farmer's Delight"
+      },
+      {
+        "id": "waystones",
+        "version": "21.1.2",
+        "display_name": "Waystones"
+      },
+      {
+        "id": "journeymap",
+        "version": "6.0.0",
+        "display_name": "JourneyMap"
+      },
+      {
+        "id": "spark",
+        "version": "1.10.119",
+        "display_name": "spark"
+      },
+      {
+        "id": "cloth_config",
+        "version": "15.0.140",
+        "display_name": "Cloth Config"
+      },
+      {
+        "id": "architectury",
+        "version": "13.0.8",
+        "display_name": "Architectury API"
+      },
+      {
+        "id": "curios",
+        "version": "9.2.1",
+        "display_name": "Curios API"
+      },
+      {
+        "id": "patchouli",
+        "version": "1.21-88",
+        "display_name": "Patchouli"
+      },
+      {
+        "id": "supplementaries",
+        "version": "3.1.2",
+        "display_name": "Supplementaries"
+      },
+      {
+        "id": "moonlight",
+        "version": "1.21-2.14.5",
+        "display_name": "Moonlight Lib"
+      }
+    ],
+    "last_backup": {
+      "status": "ok",
+      "path": "2026-08-14_03-00-00.zip",
+      "size_gb": 0.79,
+      "time": "2026-08-14T03:00:00Z",
+      "age_days": 0.3,
+      "warn_days": 7,
+      "stale": false,
+      "inventory_count": 3
+    }
+  },
+  "issues": [],
+  "thresholds": {
+    "mspt_warn": 50,
+    "log_stale_minutes": 15
+  }
+}

@@ -1,16 +1,18 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.ops.ActivityGapBackfill;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
+import dev.mcstatus.watchtower.runtime.JobFailures;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 import dev.mcstatus.watchtower.runtime.ServerContext;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import dev.mcstatus.watchtower.runtime.JobHandle;
+import dev.mcstatus.watchtower.runtime.Owner;
+
+import java.time.Duration;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -19,16 +21,21 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 public final class ActivityGapBackfillScheduler {
 
-    private static final AtomicBoolean RUNNING = new AtomicBoolean(false);
+    static final String BOOT_JOB = "activity-gap-boot";
+    static final String RUN_JOB = "activity-gap";
+
     private static final AtomicReference<JsonObject> LAST_STATUS = new AtomicReference<>(null);
-    private static ExecutorService exec;
-    private static ScheduledExecutorService bootExec;
     private static final AtomicBoolean BOOT_STARTED = new AtomicBoolean(false);
+    /** True from {@link #stop()} until the next boot: no run may start (inventory row 2, revive after stop). */
+    private static final AtomicBoolean STOPPED = new AtomicBoolean(false);
+    private static volatile JobHandle bootJob;
 
     private ActivityGapBackfillScheduler() {
     }
 
     public static void startBootCatchup(ServerContext server) {
+        // A boot call starts a new world: runs may start again.
+        STOPPED.set(false);
         if (server == null || !BOOT_STARTED.compareAndSet(false, true)) {
             return;
         }
@@ -41,37 +48,35 @@ public final class ActivityGapBackfillScheduler {
         if (!config.activityGapBackfillEnabled()) {
             return;
         }
-        bootExec = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "watchtower-activity-gap-boot");
-            t.setDaemon(true);
-            return t;
-        });
         int delaySec = Math.max(30, config.startupProfileBootDelaySec());
-        bootExec.schedule(() -> {
-            try {
-                if (ActivityGapBackfill.shouldEnqueue(
-                        server.serverDirectory().toAbsolutePath().toString(),
-                        WatchtowerPaths.statePath(server),
-                        config)) {
-                    enqueue(server, "boot_gap");
+        try {
+            bootJob = CurrentJobs.get().once(BOOT_JOB, Owner.WORLD, Duration.ofSeconds(delaySec), () -> {
+                try {
+                    if (ActivityGapBackfill.shouldEnqueue(
+                            server.serverDirectory().toAbsolutePath().toString(),
+                            WatchtowerPaths.statePath(server),
+                            config)) {
+                        enqueue(server, "boot_gap");
+                    }
+                } catch (Exception e) {
+                    ModRuntime.logger().debug("Activity gap boot catchup failed: {}", e.toString());
+                    throw JobFailures.unchecked(e);
                 }
-            } catch (Exception e) {
-                ModRuntime.logger().debug("Activity gap boot catchup failed: {}", e.toString());
-            }
-        }, delaySec, TimeUnit.SECONDS);
+            });
+        } catch (RuntimeException refused) {
+            ModRuntime.logger().debug("Activity gap boot catchup not scheduled: {}", refused.toString());
+        }
     }
 
+    /** Cancels the boot catch-up and refuses new runs until the next boot. A run in progress ends at the jobs stop. */
     public static void stop() {
+        STOPPED.set(true);
         BOOT_STARTED.set(false);
-        if (bootExec != null) {
-            bootExec.shutdownNow();
-            bootExec = null;
+        JobHandle boot = bootJob;
+        bootJob = null;
+        if (boot != null) {
+            boot.cancel();
         }
-        if (exec != null) {
-            exec.shutdownNow();
-            exec = null;
-        }
-        RUNNING.set(false);
     }
 
     public static void maybeEnqueue(ServerContext server, ReportConfig config) {
@@ -89,28 +94,13 @@ public final class ActivityGapBackfillScheduler {
     }
 
     public static void enqueue(ServerContext server, String trigger) {
-        if (server == null) {
+        if (server == null || STOPPED.get()) {
             return;
         }
-        ensureExec();
-        if (!RUNNING.compareAndSet(false, true)) {
-            JsonObject busy = new JsonObject();
-            busy.addProperty("status", "busy");
-            busy.addProperty("trigger", trigger);
-            LAST_STATUS.set(busy);
-            return;
-        }
-        JsonObject starting = new JsonObject();
-        starting.addProperty("status", "running");
-        starting.addProperty("trigger", trigger);
-        LAST_STATUS.set(starting);
-        exec.execute(() -> {
-            try {
-                runOnce(server, trigger);
-            } finally {
-                RUNNING.set(false);
-            }
-        });
+        LaunchStatus.start(LAST_STATUS, RUN_JOB, trigger, () -> {
+            runOnce(server, trigger);
+            return null;
+        }, "Activity gap backfill");
     }
 
     static void runOnce(ServerContext server, String trigger) {
@@ -120,7 +110,7 @@ public final class ActivityGapBackfillScheduler {
             ActivityGapBackfill.WakeResult result = ActivityGapBackfill.runWake(
                     serverDir,
                     WatchtowerPaths.statePath(server),
-                    WatchtowerStores.ops(server),
+                    StorageHandles.opsStoreForServer(server.serverDirectory()),
                     config);
             JsonObject status = new JsonObject();
             status.addProperty("status", result.complete() ? "ok" : "partial");
@@ -146,21 +136,15 @@ public final class ActivityGapBackfillScheduler {
     }
 
     public static boolean isRunning() {
-        return RUNNING.get();
+        try {
+            return CurrentJobs.get().singleFlight(RUN_JOB, Owner.WORLD).isRunning();
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     public static JsonObject lastStatus() {
         JsonObject s = LAST_STATUS.get();
         return s != null ? s.deepCopy() : null;
-    }
-
-    private static synchronized void ensureExec() {
-        if (exec == null || exec.isShutdown()) {
-            exec = Executors.newSingleThreadExecutor(r -> {
-                Thread t = new Thread(r, "watchtower-activity-gap");
-                t.setDaemon(true);
-                return t;
-            });
-        }
     }
 }

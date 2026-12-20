@@ -1,0 +1,14 @@
+.ks { display: flex; flex-direction: column; gap: 32px; max-width: 1100px; }
+.ks-lead { margin-top: 8px; max-width: 46em; color: var(--mute); }
+.ks-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ks-stack { display: flex; flex-direction: column; gap: 16px; }
+.ks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.ks-label { font-size: 13px; color: var(--mute); }
+.ks-spark { display: flex; align-items: center; gap: 16px; }
+.ks-spark-num { font-family: var(--font-mono); font-size: 22px; color: var(--ink); white-space: nowrap; }
+.ks-spark-line { flex: 1; min-width: 120px; }
+.ks-chart-fallback { min-height: 220px; display: flex; align-items: center; color: var(--mute); }
+.ks-mono { font-family: var(--font-mono); font-size: 14px; color: var(--body); }
+.ks-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; font-size: 14px; }
+.ks-dl dt { color: var(--mute); }
+.ks-dl dd { font-family: var(--font-mono); color: var(--ink); }

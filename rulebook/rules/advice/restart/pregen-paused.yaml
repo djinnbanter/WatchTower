@@ -1,0 +1,18 @@
+# A pre-generation task is paused.
+id: advice.restart.pregen-paused
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.pregen_paused
+  equals: true
+result:
+  verdict: pregen_paused
+  severity: warning
+  data:
+    family: restart.pregen
+text:
+  title: World pre-generation is paused
+  summary: "A pre-generation task is paused and a restart may lose its place."

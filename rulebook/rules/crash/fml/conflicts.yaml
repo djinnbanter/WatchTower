@@ -1,0 +1,24 @@
+# The loader's banner lists mods that cannot run together (fml_conflicts_between_mods).
+# Same gate the loader log parser used: the banner sits on a log line ("]: ") and an indented detail line follows.
+# A banner alone, as in a healthy boot, is not a finding.
+# Forge only: on NeoForge 1.21.1 this banner is only a warning that the loader keeps going past.
+id: crash.fml.conflicts
+replaces: fml_conflicts_between_mods
+shows_on: crashes
+priority: 90
+applies_to:
+  minecraft: [all versions]
+  loader: [forge]
+when:
+  fact: crash.text.scan
+  regex: '(?im)^[^\n]*\]: [^\n]*(?:conflicts|incompatibilities) between mods:[^\n]*\r?\n(?:[ \t]|more details:[ \t\r]*$|a potential solution has been determined, this may resolve your problem:[ \t\r]*$)'
+result:
+  type: mod_load_dependency
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: The loader lists mods that cannot run together.
+tests:
+  - must_match: [crash-fml-conflicts]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-fml-banner-no-continuation, crash-fml-optional-warning-healthy]

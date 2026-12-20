@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "forge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Conflicts between mods:\n\tMod 'othermod' cannot run next to 'examplemod'"
+    ]
+  }
+}

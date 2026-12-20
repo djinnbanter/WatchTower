@@ -1,0 +1,33 @@
+# A pregeneration tool (Chunky or Distant Horizons) is running while the disk write latency stays above the warning line.
+# This is the old live check WORLD_PRESSURE:pregen_outrunning_disk:<dimension>. It is critical (the -critical rule) at three
+# times the warning line.
+id: issue.world.pregen-outrunning-disk-critical
+group: WORLD_PRESSURE_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: world.pregen_streak
+      at_least: {limit: limit.world.chunk_write_scans}
+    - fact: world.pregen_active
+      equals: true
+    - fact: world.write_await_over_warn_ratio
+      at_least: {limit: limit.world.write_latency_warn_multiple}
+    - fact: world.write_await_over_warn_ratio
+      at_least: {limit: limit.world.write_latency_critical_multiple}
+    - fact: world.pregen_summary
+      present: true
+result:
+  severity: critical
+  link: insights.world
+  key_suffix: [world_pressure.dimension]
+text:
+  title: Pregen is outrunning the disk (writes very slow)
+  summary: "{world.pregen_summary}"
+  fix_steps:
+    - "Pause pregen and let the disk catch up."
+    - "Wait for chunk saves to finish before making more world changes."
+    - "Do not restart mid-flush when write latency is this high."

@@ -1,0 +1,15 @@
+# The server kept lagging after the last player left, at least once in this window.
+id: insight.lag.sticky
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: insights.sticky.episode_count
+  above: 0
+result:
+  severity: warning
+text:
+  title: Sticky lag after players left
+  summary: "The server stayed slow while empty."

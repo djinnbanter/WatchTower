@@ -1,0 +1,29 @@
+# A data file names a vanilla or loader block or item (namespace minecraft, forge, neoforge or c) that this server does not
+# have. That is never a missing mod. The usual cause is a pack made for another Minecraft version.
+id: issue.script.datapack-vanilla
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: datapack_vanilla
+    - fact: silent_fail.summary
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.location]
+text:
+  title: A data file names a block or item the server does not have
+  summary: "{silent_fail.summary}"
+  fix_steps:
+    - "A data file names a block or item the server does not have. `grass` became `short_grass` in 1.20.3, so a pack made for another Minecraft version needs an update."
+    - "Back up the server first. Then update the datapack or pack that holds the file, or remove it if you do not need it."

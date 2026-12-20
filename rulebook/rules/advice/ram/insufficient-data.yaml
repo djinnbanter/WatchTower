@@ -1,0 +1,19 @@
+# There is not enough live heap history yet to size the heap.
+id: advice.ram.insufficient-data
+shows_on: advice
+priority: 800
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: ram.sufficient_data
+  equals: false
+result:
+  verdict: insufficient_data
+  severity: info
+  data:
+    family: ram
+    upgrade_blocked: false
+text:
+  title: Not enough heap history
+  summary: Need more live heap history before the heap can be right-sized.

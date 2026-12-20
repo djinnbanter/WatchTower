@@ -29,4 +29,11 @@ class ModMutateImpactFingerprintTest {
                         "v1\ncreate\nver_abc\nsafe\nok\n[]"), 16),
                 fp);
     }
+
+    @Test
+    void previewFixtureValuesMatchTheJavaOutput() {
+        // The values the preview sends for the Create fixture (scripts/fixture-mutate.test.ts pins the same strings).
+        assertEquals("ifp_b36f0d1", ModMutateImpactFingerprint.compute("create", "gG7zRrvL", "", "", "[]"));
+        assertEquals("ifp_9c101d9d", ModMutateImpactFingerprint.compute("create", "u1OEc3sB", "", "", "[]"));
+    }
 }

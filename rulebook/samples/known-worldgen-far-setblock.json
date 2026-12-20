@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "silent_fail.kind": "known.worldgen-far-setblock",
+    "silent_fail.severity": "info",
+    "silent_fail.count": 600,
+    "silent_fail.examples": ""
+  }
+}

@@ -1,0 +1,29 @@
+# One long tick, with tick speed and slow-tick time both inside the warn limits: a single stall, not ongoing lag.
+# It wins over the plain warning row (200) and loses to the critical row (300).
+id: spark.tick.single-stall
+shows_on: advice
+priority: 250
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.tick.mspt_max_5m
+      present: true
+    - fact: spark.timeline.worst_mspt
+      at_least: {limit: limit.spark.tick_hitch_warn_ms}
+    - fact: spark.tick.mspt_p95_1m
+      at_most: {limit: limit.spark.tick_mspt_warn}
+    - fact: spark.tick.tps_1m
+      at_least: {limit: limit.spark.tick_tps_warn}
+result:
+  verdict: tick_health
+  severity: warning
+  data:
+    family: spark.tick-health
+text:
+  title: Server had one long tick
+  summary: "The longest tick in the last 5 minutes took {spark.tick.mspt_max_5m:int} ms. It may have happened before this capture started. 95% of ticks finished within {spark.tick.mspt_p95_1m:int} ms, so this was a single stall, not ongoing lag."
+tests:
+  - must_not_match_rule:
+      - { sample: spark-tick-long-capture-short, rule: spark.tick.single-stall }

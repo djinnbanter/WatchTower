@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "Failed to read player data: Not in GZIP format",
+    "mods.installed_ids": [],
+    "crash.text.description": "Loading NBT data",
+    "crash.text.combined": "java.lang.runtimeexception loading nbt data java.util.zip.zipexception: not in gzip format at net.minecraft.nbt.nbtio.readcompressed",
+    "crash.exception": "java.lang.RuntimeException",
+    "crash.root_exception": "java.util.zip.ZipException: Not in GZIP format"
+  }
+}

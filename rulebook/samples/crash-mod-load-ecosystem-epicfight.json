@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "epicfight",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.ClassNotFoundException: yesman.epicfight.main.EpicFightMod"
+    ]
+  }
+}

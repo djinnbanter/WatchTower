@@ -1,0 +1,38 @@
+# A worldgen feature or structure wrote a block outside the chunk being generated ("Detected setBlock in a far chunk").
+# A few lines are harmless. Info below limit.known.far_setblock_flood lines, a warning from there, as generation slows.
+# Comes from the grouped known-issue entry worldgen-far-setblock.
+id: issue.known.worldgen-far-setblock
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.worldgen-far-setblock
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+result:
+  link: logs
+  severity:
+    cases:
+      - when:
+          fact: silent_fail.count
+          at_least: {limit: limit.known.far_setblock_flood}
+        severity: warning
+    else: info
+  key_suffix: [silent_fail.kind]
+text:
+  title: "World generation wrote blocks outside its chunk"
+  summary: "A worldgen feature or structure placed blocks outside the chunk it was generating ({silent_fail.count:plural:time:times}). A few of these are harmless; many slow down chunk generation."
+  fix_steps:
+    - "Read a line in latest.log. The part after \"currently generating\" names the feature or structure and its mod."
+    - "Update that mod. Many mods fixed these features in later versions."
+    - "If the lines keep coming and generation is slow, stop the server and copy the mod config or datapack first. Then turn that feature off there."
+tests:
+  - must_match: [known-worldgen-far-setblock]
+  - must_not_match: [known-worldgen-far-setblock-near-miss]

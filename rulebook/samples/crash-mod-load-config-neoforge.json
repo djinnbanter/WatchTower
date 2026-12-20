@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "supplementaries"
+    ],
+    "crash.text.scan": [
+      "java.lang.RuntimeException: Failed to recreate config file supplementaries-common.toml of type COMMON for modid supplementaries\nCaused by: java.nio.file.AccessDeniedException: config/supplementaries-common.toml"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+// buildSrc holds build logic that has tests: the mod jar check. It reads the same version catalogue as the
+// other projects, so a library version lives in one place.
+dependencyResolutionManagement {
+    versionCatalogs {
+        libs {
+            from(files('../gradle/libs.versions.toml'))
+        }
+    }
+}

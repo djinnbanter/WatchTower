@@ -33,7 +33,7 @@ const Health = {
 
   modDriver(facts, ignores) {
     const errs = facts?.optional?.mod_log_errors ?? [];
-    const corrupt = errs.find((e) => e.mod_id === 'pride' || e.by_category?.mod_corrupt);
+    const corrupt = errs.find((e) => e.by_category?.mod_corrupt);
     if (corrupt) {
       return {
         id: 'MOD_LOAD_FAILED',
@@ -70,7 +70,7 @@ const Health = {
       severity: 'critical',
       title: `Unresolved Crashes (${unacked.length})`,
       summary: `${unacked.length} crash report(s) need review`,
-      historical: unacked.every((c) => c.historical),
+      historical: false, // every unreviewed crash is Critical now, old or not
       fixes: Labels.fixHints('CRASH_REPORT'),
       crashes: unacked,
     };
@@ -195,7 +195,7 @@ const Health = {
     }
 
     const errs = facts?.optional?.mod_log_errors ?? [];
-    const corrupt = errs.find((e) => e.mod_id === 'pride' || e.by_category?.mod_corrupt);
+    const corrupt = errs.find((e) => e.by_category?.mod_corrupt);
     if (corrupt) {
       items.push({
         id: 'MOD_LOAD_FAILED',
@@ -225,7 +225,7 @@ const Health = {
         optional: true,
         fixes: Labels.fixHints('CLIENT_NOISE'),
         kind: 'client_mods',
-        summary: `${clientSummary.likely_removable_count ?? 0} likely removable`,
+        summary: `${clientSummary.likely_removable_count ?? 0} look client-only`,
       });
     }
 
@@ -288,12 +288,11 @@ const Health = {
         quote: c.exception || c.summary || c.plain_english || '',
         time: c.time,
       }));
-      const allHistorical = unacked.every((c) => c.historical);
       items.push({
         key: 'crash:unreviewed',
         kind: 'crash',
         severity: 'critical',
-        tier: allHistorical ? 'historical' : 'now',
+        tier: 'now',
         title: `${unacked.length} unreviewed crash${unacked.length === 1 ? '' : 's'}`,
         summary: 'Review crash reports and acknowledge on the Crashes tab when resolved.',
         detail: null,
@@ -506,6 +505,15 @@ const Health = {
     return items;
   },
 
+  /** A missing tick reading is said plainly, never shown as a perfect 20 TPS / 0 ms. */
+  tickPerformanceSentence(tps, mspt) {
+    const has = (v) => v != null && Number.isFinite(Number(v));
+    if (has(tps) && has(mspt)) return ` Tick performance is ${Number(tps).toFixed(1)} TPS (${Number(mspt).toFixed(1)} ms per tick).`;
+    if (has(tps)) return ` Tick performance is ${Number(tps).toFixed(1)} TPS.`;
+    if (has(mspt)) return ` Ticks take ${Number(mspt).toFixed(1)} ms.`;
+    return ' There is no tick reading yet.';
+  },
+
   buildTldrHtml(facts, acks, liveLatest, ignores) {
     const h = facts?.health || {};
     const health = this.displayHealth(facts, acks, ignores);
@@ -514,11 +522,11 @@ const Health = {
     const parts = [];
 
     const players = liveLatest?.players_online ?? mc.players_online_now ?? 0;
-    const tps = liveLatest?.tps ?? mc.tps?.overworld?.tps ?? facts?.optional?.watchtower_native?.dimensions?.[0]?.tps ?? 20;
-    const mspt = liveLatest?.mspt ?? mc.tps?.overworld?.mspt ?? 0;
+    const tps = liveLatest?.tps ?? mc.tps?.overworld?.tps ?? facts?.optional?.watchtower_native?.dimensions?.[0]?.tps ?? null;
+    const mspt = liveLatest?.mspt ?? mc.tps?.overworld?.mspt ?? null;
 
     if (h.java_running) {
-      parts.push(`<strong class="text-green">The server is online</strong> with ${players} player${players === 1 ? '' : 's'} connected. Tick performance is ${Number(tps).toFixed(1)} TPS (${Number(mspt).toFixed(1)} ms per tick).`);
+      parts.push(`<strong class="text-green">The server is online</strong> with ${players} player${players === 1 ? '' : 's'} connected.${this.tickPerformanceSentence(tps, mspt)}`);
     } else {
       parts.push('<strong class="text-red">The Minecraft process is not running.</strong> Check Crafty or your panel and review recent logs.');
     }
@@ -637,15 +645,6 @@ const Health = {
         severity: 'critical',
         title: 'Review crash reports',
         body: Labels.fixHints('CRASH_REPORT')[0] || 'Open crash-reports/ and address cited mods.',
-        code: null,
-      });
-    }
-    const clientSummary = ClientModIgnores.effectiveSummary(facts, ignores);
-    if (clientSummary?.likely_removable_count > 0) {
-      steps.push({
-        severity: 'info',
-        title: 'Reduce client-mod log noise',
-        body: `${clientSummary.likely_removable_count} client-only mods can be removed from server mods/ — see Mods tab.`,
         code: null,
       });
     }

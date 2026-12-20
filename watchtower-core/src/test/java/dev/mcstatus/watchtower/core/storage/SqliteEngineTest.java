@@ -83,6 +83,21 @@ class SqliteEngineTest {
     }
 
     @Test
+    void openerRefusesOrphanWal() throws Exception {
+        for (String side : new String[] {"-wal", "-shm"}) {
+            Path d = Files.createTempDirectory(other, "orphan");
+            Path orphan = d.resolve(WatchtowerFiles.DATABASE_FILENAME + side);
+            Files.writeString(orphan, "left over");
+
+            StorageOpenResult res = SqliteEngine.open(req(d));
+
+            assertCleanFailure(d, res, SqliteStartException.Reason.ORPHAN_WAL);
+            assertFalse(Files.exists(d.resolve(WatchtowerFiles.DATABASE_FILENAME)), side);
+            assertEquals("left over", Files.readString(orphan), side);
+        }
+    }
+
+    @Test
     void freshOpenHasPragmasTablesAndMeta() throws Exception {
         StorageOpenResult res = openOk(req(dir));
         assertNull(res.reason());
@@ -98,7 +113,7 @@ class SqliteEngineTest {
             assertEquals("-8000", pragma(c, "cache_size"));
             assertEquals("1000", pragma(c, "wal_autocheckpoint"));
             assertEquals(String.valueOf(32L * 1024 * 1024), pragma(c, "journal_size_limit"));
-            assertEquals("1", pragma(c, "user_version"));
+            assertEquals("3", pragma(c, "user_version"));
             List<String> tables = new ArrayList<>();
             try (Statement s = c.createStatement();
                  ResultSet rs = s.executeQuery("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")) {
@@ -106,7 +121,8 @@ class SqliteEngineTest {
                     tables.add(rs.getString(1));
                 }
             }
-            assertEquals(List.of("issues_live", "live_points", "meta", "ops_sections", "rollups"), tables);
+            assertEquals(List.of("audit_log", "incidents", "issues_live", "live_points", "meta", "ops_sections",
+                    "reports", "rollups", "sqlite_sequence", "state_sections", "system_snapshots"), tables);
             String seriesType = null;
             try (Statement s = c.createStatement();
                  ResultSet rs = s.executeQuery("PRAGMA table_info(live_points)")) {
@@ -211,8 +227,8 @@ class SqliteEngineTest {
     @Test
     void uncleanStopMakesTheNextOpenRunQuickCheck() throws Exception {
         SqliteEngine e = openOk(req(dir)).engine();
-        e.abandonForTest();
-        StorageOpenResult res = openOk(req(dir).withQuickCheckThresholdBytes(0));
+        StorageTestHooks.abandon(e);
+        StorageOpenResult res = openOk(req(dir));
         try {
             assertTrue(res.quickCheckRan());
         } finally {
@@ -221,11 +237,17 @@ class SqliteEngineTest {
     }
 
     @Test
-    void cleanStopWithThresholdZeroSkipsQuickCheck() throws Exception {
-        openOk(req(dir)).engine().close();
-        StorageOpenResult res = openOk(req(dir).withQuickCheckThresholdBytes(0));
+    void quickCheckRunsEvenWhenTheFileIsBeyond256MbAfterACleanStop() throws Exception {
+        StorageOpenResult first = openOk(req(dir));
+        Path db = first.engine().databaseFile();
+        first.engine().close();
+        try (java.io.RandomAccessFile raf = new java.io.RandomAccessFile(db.toFile(), "rw")) {
+            raf.setLength(300L * 1024 * 1024);
+        }
+        assertTrue(java.nio.file.Files.size(db) > 256L * 1024 * 1024, "file is past the old 256 MB skip");
+        StorageOpenResult res = openOk(req(dir));
         try {
-            assertFalse(res.quickCheckRan());
+            assertTrue(res.quickCheckRan(), "m1: no size or clean-stop shortcut");
         } finally {
             res.engine().close();
         }
@@ -255,7 +277,7 @@ class SqliteEngineTest {
             s.execute("PRAGMA wal_checkpoint(TRUNCATE)");
         }
         // abandoning leaves clean_stop = 0, so the check will run
-        e.abandonForTest();
+        StorageTestHooks.abandon(e);
         Path db = dir.resolve(WatchtowerFiles.DATABASE_FILENAME);
         byte[] bytes = Files.readAllBytes(db);
         assertTrue(bytes.length > 4096 * 4, "need several pages, got " + bytes.length);
@@ -280,7 +302,7 @@ class SqliteEngineTest {
         Files.write(db, junk);
         StorageOpenResult res = SqliteEngine.open(req(dir));
         assertNotNull(res.cause());
-        assertCleanFailure(dir, res, SqliteStartException.Reason.OTHER);
+        assertCleanFailure(dir, res, SqliteStartException.Reason.INTEGRITY_FAILED);
         assertArrayEquals(junk, Files.readAllBytes(db));
     }
 
@@ -311,7 +333,7 @@ class SqliteEngineTest {
 
     @Test
     void lowerVersionRunsTheMigrationSteps() throws Exception {
-        openOk(req(dir)).engine().close();
+        openOk(req(dir).withMigrations(List.of())).engine().close();
         List<SqliteMigrations.Step> steps = twoSteps();
         StorageOpenResult res = openOk(req(dir).withMigrations(steps));
         try {
@@ -360,6 +382,31 @@ class SqliteEngineTest {
         }
         assertEquals(SqliteStartException.Reason.LOCK_HELD, res.reason());
         assertEquals("weird", res.unknownFsType());
+    }
+
+    @Test
+    void refusedOpenNamesTheHolderAndDoesNotWait() throws Exception {
+        SqliteLockFile held = SqliteLockFile.tryAcquire(dir.resolve(WatchtowerFiles.DATABASE_LOCK_FILENAME));
+        assertNotNull(held);
+        try {
+            long start = System.nanoTime();
+            StorageOpenResult res = SqliteEngine.open(req(dir));
+            long ms = (System.nanoTime() - start) / 1_000_000;
+            assertEquals(SqliteStartException.Reason.LOCK_HELD, res.reason());
+            assertEquals(ProcessHandle.current().pid(), res.holderPid());
+            assertTrue(ms < 5_000, "a held lock refuses at once, took " + ms + " ms");
+        } finally {
+            held.close();
+        }
+    }
+
+    @Test
+    void lockFileErrorIsNotReportedAsAnotherProcess() throws Exception {
+        Files.createDirectory(dir.resolve(WatchtowerFiles.DATABASE_LOCK_FILENAME));
+        StorageOpenResult res = SqliteEngine.open(req(dir));
+        assertEquals(SqliteStartException.Reason.LOCK_FILE_ERROR, res.reason());
+        assertEquals(SqliteLockFile.UNKNOWN_PID, res.holderPid());
+        assertFalse(res.message().isBlank());
     }
 
     @Test
@@ -529,6 +576,49 @@ class SqliteEngineTest {
         StorageOpenResult res = SqliteEngine.open(req(dir).withPragmaReader(lying));
         assertCleanFailure(dir, res, SqliteStartException.Reason.WAL_NOT_ENABLED);
         openOk(req(dir)).engine().close();
+    }
+
+    @Test
+    void versionOneMissingLivePointsIsRefused() throws Exception {
+        openOk(req(dir)).engine().close();
+        Path db = dir.resolve(WatchtowerFiles.DATABASE_FILENAME);
+        try (Connection c = SqliteTestSupport.openFile(db); Statement s = c.createStatement()) {
+            s.execute("DROP TABLE live_points");
+        }
+        StorageOpenResult res = SqliteEngine.open(req(dir));
+        assertCleanFailure(dir, res, SqliteStartException.Reason.UNKNOWN_DATABASE);
+        List<String> tables = new ArrayList<>();
+        try (Connection c = SqliteTestSupport.openFile(db); Statement s = c.createStatement();
+             ResultSet rs = s.executeQuery("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")) {
+            while (rs.next()) {
+                tables.add(rs.getString(1));
+            }
+        }
+        assertEquals(List.of("audit_log", "incidents", "issues_live", "meta", "ops_sections", "reports", "rollups",
+                "sqlite_sequence", "state_sections", "system_snapshots"), tables);
+    }
+
+    @Test
+    void versionTwoMissingReportsIsRefusedByName() throws Exception {
+        openOk(req(dir)).engine().close();
+        Path db = dir.resolve(WatchtowerFiles.DATABASE_FILENAME);
+        try (Connection c = SqliteTestSupport.openFile(db); Statement s = c.createStatement()) {
+            s.execute("DROP TABLE reports");
+        }
+        StorageOpenResult res = SqliteEngine.open(req(dir));
+        assertCleanFailure(dir, res, SqliteStartException.Reason.UNKNOWN_DATABASE);
+        assertTrue(res.message().contains("reports"), res.message());
+        assertTrue(res.message().contains("version-2"), res.message());
+    }
+
+    @Test
+    void openMarkerSurvivesWithoutALaterCheckpoint() throws Exception {
+        SqliteEngine e = openOk(req(dir)).engine();
+        StorageTestHooks.abandon(e);
+        Path db = dir.resolve(WatchtowerFiles.DATABASE_FILENAME);
+        try (Connection c = SqliteTestSupport.openFile(db)) {
+            assertEquals("0", meta(c).get("clean_stop"));
+        }
     }
 
     @Test

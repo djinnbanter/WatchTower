@@ -1,0 +1,164 @@
+{
+  "schema_version": 3,
+  "mod_log_errors": {
+    "scanned_at": "\u003ctime\u003e",
+    "new_count": 0,
+    "entries": [
+      {
+        "mod_id": "create",
+        "top_category": "logger_error",
+        "total": 5,
+        "last_seen_epoch": 0,
+        "reason_counts": {
+          "real_problem": 3
+        },
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "create logged 3 errors at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 3,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "create logged 3 errors at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ],
+        "by_category": {
+          "logger_error": 5
+        }
+      },
+      {
+        "mod_id": "jei",
+        "top_category": "logger_error",
+        "total": 1,
+        "last_seen_epoch": 0,
+        "reason_counts": {
+          "real_problem": 1
+        },
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "jei logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 1,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "jei logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "mods": 2,
+      "lines": 6,
+      "needs_action": 2,
+      "worth_a_look": 0,
+      "safe_to_ignore": 0
+    }
+  },
+  "mod_issues": {
+    "active_count": 2,
+    "entries": [
+      {
+        "id": "MOD-create",
+        "mod_id": "create",
+        "severity": "info",
+        "time": "\u003ctime\u003e",
+        "title": "create — 5 log errors (logger error)",
+        "narrative": "create logged 5 error lines in the scan window (logger error).",
+        "top_category": "logger_error",
+        "summary": "The log has an error line that names create. WatchTower cannot tell from this line what caused it.",
+        "issue_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "source": "scan",
+        "resolved": false,
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "create logged 3 errors at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 3,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "create logged 3 errors at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ],
+        "hints": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ]
+      },
+      {
+        "id": "MOD-jei",
+        "mod_id": "jei",
+        "severity": "info",
+        "time": "\u003ctime\u003e",
+        "title": "jei — 1 log error (logger error)",
+        "narrative": "jei logged 1 error line in the scan window (logger error).",
+        "top_category": "logger_error",
+        "summary": "The log has an error line that names jei. WatchTower cannot tell from this line what caused it.",
+        "issue_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "source": "scan",
+        "resolved": false,
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "jei logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 1,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "jei logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ],
+        "hints": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ]
+      }
+    ]
+  },
+  "status": {
+    "status": "warning",
+    "grade": "degraded",
+    "grade_word": "Degraded",
+    "reasons": [
+      {
+        "code": "no_rollup_history",
+        "severity": "warning",
+        "message": "No performance history yet. The grade settles after the server has run for a while.",
+        "tab": "insights"
+      }
+    ],
+    "open_issue_count": 0,
+    "unreviewed_crashes": 0,
+    "needs_you_count": 0,
+    "issues_badge_count": 0,
+    "computed_at": "\u003ctime\u003e"
+  }
+}

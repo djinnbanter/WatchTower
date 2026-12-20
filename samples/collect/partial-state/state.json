@@ -1,0 +1,11 @@
+{
+  "acknowledged_crashes": {"crash-2026-11-01": {"at": "2026-11-01T10:00:00Z"}},
+  "tps_samples": [
+    {"time": "@T1@", "mspt": 21.4, "source": "watchtower"},
+    "junk",
+    {"mspt": 30.0, "source": "watchtower"},
+    {"time": "@T2@", "mspt": 22.1, "source": "watchtower"},
+    7
+  ],
+  "cpu_samples": "oops"
+}

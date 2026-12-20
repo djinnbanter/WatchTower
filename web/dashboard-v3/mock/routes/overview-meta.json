@@ -1,0 +1,182 @@
+{
+  "activity_scanned_at": "2026-10-31T21:45:12Z",
+  "age_hours": 18.8,
+  "backup_mode": "local_only",
+  "backup_nudge": { "active": false, "domain": "backups" },
+  "backup_poll_active": true,
+  "backups_scanned_at": "2026-10-31T21:40:00Z",
+  "crash_tldr": {
+    "at": "2026-10-30T07:44:00Z",
+    "file": "crash-2026-10-30_07.44.12-server.txt",
+    "label": "Friday 07:44, a Create contraption stopped the tick",
+    "unreviewed": 1
+  },
+  "disk_nudge": { "active": false, "disk_free_gb": 387, "domain": "disk" },
+  "environment": {
+    "confidence": "high",
+    "deployment": "bare_metal",
+    "hosting": "none",
+    "metrics": {
+      "backups": { "status": "depends" },
+      "disk_use_pct": { "display_label": "Disk", "note": "Filesystem usage for the server data path.", "status": "approximate" },
+      "heap": { "status": "trusted" },
+      "host_cpu_pct": { "status": "trusted" },
+      "mem_available_gb": { "status": "trusted" },
+      "mem_total_gb": { "display_label": "Host memory", "note": "Derived from /proc/meminfo when cgroup limits are unknown.", "status": "approximate" },
+      "mem_used_gb": { "display_label": "Host memory used", "note": "Derived from /proc/meminfo when cgroup limits are unknown.", "status": "approximate" },
+      "network": { "display_label": "Network", "status": "approximate" },
+      "thermal": { "display_label": "Temperature", "note": "Host sensor, may not reflect JVM load.", "status": "approximate" },
+      "tps_mspt": { "status": "trusted" }
+    },
+    "summary": "Game server appears to run directly on the host."
+  },
+  "lag_tldr": {
+    "incident_id": "lag-2026-10-31-2058",
+    "label": "Slow ticks from dropped items",
+    "narrative": "Ticks have run slow since 20:58. About 2,200 loose dropped items are piled near the farms.",
+    "severity": "warning",
+    "started_at": "2026-10-31T20:58:00Z"
+  },
+  "last_report_at": "2026-10-31T21:00:00Z",
+  "last_report_file": "watchtower-report-2026-10-31_21.00.json",
+  "mod_restart_nudge": { "active": false, "jars": [] },
+  "mods_changed_tldr": { "added_count": 0, "label": "3 mods updated this week", "removed_count": 0 },
+  "mods_scanned_at": "2026-10-31T21:30:00Z",
+  "ops_cache_updated_at": "2026-10-31T21:46:00Z",
+  "ops_log_scan_active": false,
+  "ops_poll_active": true,
+  "restart_hygiene": {
+    "active": false,
+    "checked_at": "2026-10-31T21:46:00Z",
+    "quiet_window": {
+      "avg_mspt": 22,
+      "avg_players": 1,
+      "next_end_at": "2026-11-01T06:00:00Z",
+      "next_start_at": "2026-11-01T04:00:00Z",
+      "sample_minutes": 10080
+    },
+    "suppressed_reason": ""
+  },
+  "right_now": {
+    "signals": [
+      {
+        "detail": "Ticks have run slow since 20:58. About 2,200 loose dropped items are piled near the farms.",
+        "label": "Slow ticks from dropped items",
+        "severity": "warning",
+        "tab": "issues",
+        "type": "lag"
+      }
+    ],
+    "updated_at": "2026-10-31T21:46:00Z"
+  },
+  "rss_hint": { "show": false },
+  "running_mod_count": 146,
+  "safe_restart": {
+    "checked_at": "2026-10-31T21:46:00Z",
+    "context": {
+      "backup_age_hours": 18.8,
+      "disk_use_pct": 61,
+      "latest_crash_at": "2026-10-30T07:44:00Z",
+      "players_online": 27,
+      "pregen_active": true
+    },
+    "headline": "Wait before restarting",
+    "reasons": [
+      {
+        "detail": "27 players are on. A restart would drop them.",
+        "id": "players_online",
+        "label": "Players online",
+        "severity": "blocker",
+        "tab": "session"
+      },
+      {
+        "detail": "Chunk pregeneration is running. A restart would cut it off.",
+        "id": "pregen_active",
+        "label": "Pregeneration running",
+        "severity": "caution",
+        "tab": "live"
+      }
+    ],
+    "summary": "Players online: 27 players are on. A restart would drop them.",
+    "verdict": "wait"
+  },
+  "scorecard": {
+    "crashes": {
+      "latest_at": "2026-10-30T07:44:00Z",
+      "latest_file": "crash-2026-10-30_07.44.12-server.txt",
+      "latest_label": "Ticking entity (Create contraption)",
+      "unreviewed": 1
+    },
+    "grade": "degraded",
+    "grade_reasons": [
+      {
+        "code": "low_tps_24h",
+        "message": "48 low-TPS minutes in the last 24h",
+        "severity": "warning",
+        "tab": "insights"
+      },
+      {
+        "code": "mspt_p95_24h",
+        "message": "MSPT p95 58ms exceeds warn threshold",
+        "severity": "warning",
+        "tab": "insights"
+      }
+    ],
+    "grade_word": "Degraded",
+    "performance": {
+      "low_tps_minutes_24h": 48,
+      "low_tps_minutes_7d": 52,
+      "mspt_jitter_max_24h": 14.1,
+      "mspt_p95_24h": 58.4,
+      "save_pulse_minutes_24h": 3,
+      "subtitle": "48 low-TPS minutes (24h) · MSPT p95 58ms"
+    }
+  },
+  "stale": false,
+  "status": {
+    "computed_at": "2026-10-31T21:46:00Z",
+    "grade": "degraded",
+    "grade_word": "Degraded",
+    "open_issue_count": 7,
+    "needs_you_count": 4,
+    "issues_badge_count": 6,
+    "reasons": [
+      {
+        "code": "low_tps_24h",
+        "message": "48 low-TPS minutes in the last 24h",
+        "severity": "warning",
+        "tab": "insights"
+      },
+      {
+        "code": "mspt_p95_24h",
+        "message": "MSPT p95 58ms exceeds warn threshold",
+        "severity": "warning",
+        "tab": "insights"
+      }
+    ],
+    "status": "warning",
+    "unreviewed_crash_groups": 1,
+    "unreviewed_crashes": 1,
+    "worst_open_severity": "warning"
+  },
+  "update_check": {
+    "checked_at": "2026-10-31T21:30:00Z",
+    "current": "2.0.0",
+    "enabled": true,
+    "latest_version": "2.0.0",
+    "modrinth_url": "https://modrinth.com/mod/watchtower",
+    "published_at": "2026-10-24T12:00:00Z",
+    "update_available": false,
+    "urls": {
+      "github": "https://github.com/djinnbanter/WatchTower",
+      "modrinth": "https://modrinth.com/mod/watchtower",
+      "release_page": "https://github.com/djinnbanter/WatchTower/releases/tag/v2.0.0"
+    }
+  },
+  "uptime": {
+    "java_uptime_sec": 136740,
+    "last_stop_at": "2026-10-30T07:44:00Z",
+    "last_stop_kind": "crash"
+  },
+  "version": "2.0.0"
+}

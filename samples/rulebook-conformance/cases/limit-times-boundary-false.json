@@ -1,0 +1,76 @@
+{
+  "name": "limit-times-boundary-false",
+  "rule_yaml": "id: \"issue.conf.limit-times-edge\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"mc.tps.overworld.mspt\"\n  below:\n    limit: \"mspt_limit\"\n    times: 0.5\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {
+      "mspt_limit": 10
+    },
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/limit-times-edge.yaml",
+        "rule": {
+          "id": "issue.conf.limit-times-edge",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "mc.tps.overworld.mspt",
+            "below": {
+              "limit": "mspt_limit",
+              "times": 0.5
+            }
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {
+      "mspt_limit": 10
+    },
+    "lists": {}
+  },
+  "facts": {
+    "mc.tps.overworld.mspt": 5.0
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

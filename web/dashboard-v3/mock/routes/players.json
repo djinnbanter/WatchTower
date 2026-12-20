@@ -1,0 +1,476 @@
+{
+  "player_directory": {
+    "known_count": 40,
+    "online_count": 27,
+    "players": [
+      {
+        "name": "Kestrel_",
+        "uuid": "951cbcc4-f724-455e-a529-b9278e842f6a",
+        "online": true,
+        "ping": 38,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 15264000,
+        "playtime_hours": 212
+      },
+      {
+        "name": "mossy_tam",
+        "uuid": "9ea433ea-27e3-4e36-a0ea-5630579dea8d",
+        "online": true,
+        "ping": 44,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 13536000,
+        "playtime_hours": 188
+      },
+      {
+        "name": "Pellucid",
+        "uuid": "5e8a17c3-c640-49d2-83fb-a0d7924e1b56",
+        "online": true,
+        "ping": 61,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 4608000,
+        "playtime_hours": 64
+      },
+      {
+        "name": "Bramblewick",
+        "uuid": "a84d02e6-19c3-4b77-8f50-6d3e2a91c4b8",
+        "online": true,
+        "ping": 112,
+        "dimension": "minecraft:the_nether",
+        "playtime_ticks": 10512000,
+        "playtime_hours": 146
+      },
+      {
+        "name": "ella",
+        "uuid": "3f1c9a52-7b0e-4d18-9a64-2c5e81b7d0a1",
+        "online": true,
+        "ping": 22,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 21744000,
+        "playtime_hours": 302
+      },
+      {
+        "name": "quillfeather",
+        "uuid": "46d62ce2-7f20-4fad-aa2c-3c707d527d7a",
+        "online": true,
+        "ping": 47,
+        "dimension": "minecraft:the_end",
+        "playtime_ticks": 6984000,
+        "playtime_hours": 97
+      },
+      {
+        "name": "NordWind",
+        "uuid": "917946c7-477e-4c1a-a572-ca0cfe4b6921",
+        "online": true,
+        "ping": 39,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 11160000,
+        "playtime_hours": 155
+      },
+      {
+        "name": "tinker_bo",
+        "uuid": "80ae6758-410a-4c5d-a735-fa123f131fda",
+        "online": true,
+        "ping": 55,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 5832000,
+        "playtime_hours": 81
+      },
+      {
+        "name": "Ashgrove",
+        "uuid": "d1a4bae0-75c3-4a7a-ab83-a1ceba793aa3",
+        "online": true,
+        "ping": 186,
+        "dimension": "minecraft:the_nether",
+        "playtime_ticks": 2880000,
+        "playtime_hours": 40
+      },
+      {
+        "name": "redstone_rae",
+        "uuid": "be6ee5c4-fa52-49be-a92e-a5b55899e61d",
+        "online": true,
+        "ping": 41,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 16776000,
+        "playtime_hours": 233
+      },
+      {
+        "name": "Lumen_",
+        "uuid": "05d2e713-c35d-47e7-a5de-2e6d6c1369b4",
+        "online": true,
+        "ping": 49,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 8640000,
+        "playtime_hours": 120
+      },
+      {
+        "name": "copperjack",
+        "uuid": "b4b969c0-2309-4b3f-a82d-7cd1a2a7a996",
+        "online": true,
+        "ping": 33,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 5544000,
+        "playtime_hours": 77
+      },
+      {
+        "name": "Wren",
+        "uuid": "50e87b45-53d9-4386-a938-3ef04f896036",
+        "online": true,
+        "ping": 70,
+        "dimension": "minecraft:the_nether",
+        "playtime_ticks": 4248000,
+        "playtime_hours": 59
+      },
+      {
+        "name": "oakhart",
+        "uuid": "0082bd93-c1d8-4da9-a876-a78c61f97aa3",
+        "online": true,
+        "ping": 45,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 12096000,
+        "playtime_hours": 168
+      },
+      {
+        "name": "Saffron_K",
+        "uuid": "d29e6f40-83b1-4c05-a7e2-14b95c80d6f3",
+        "online": true,
+        "ping": 52,
+        "dimension": "minecraft:the_end",
+        "playtime_ticks": 6624000,
+        "playtime_hours": 92
+      },
+      {
+        "name": "deepslate_dan",
+        "uuid": "38eda39d-d5b9-47bf-a654-8c13da0a7c0f",
+        "online": true,
+        "ping": 38,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 10080000,
+        "playtime_hours": 140
+      },
+      {
+        "name": "Mirela",
+        "uuid": "bcedb0b2-3071-4c81-a2ff-1ae347efd5cb",
+        "online": true,
+        "ping": 64,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 4752000,
+        "playtime_hours": 66
+      },
+      {
+        "name": "tovarich",
+        "uuid": "d6fd996c-3062-4569-a86d-00f9a9111920",
+        "online": true,
+        "ping": 140,
+        "dimension": "minecraft:the_nether",
+        "playtime_ticks": 2232000,
+        "playtime_hours": 31
+      },
+      {
+        "name": "Glimmer",
+        "uuid": "39d57821-2cca-4bce-a40c-95c1d4cb6dbb",
+        "online": true,
+        "ping": 43,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 7272000,
+        "playtime_hours": 101
+      },
+      {
+        "name": "hollyhock",
+        "uuid": "46423e04-ad45-4c09-ad81-df62aa8ac542",
+        "online": true,
+        "ping": 36,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 6120000,
+        "playtime_hours": 85
+      },
+      {
+        "name": "Bastion99",
+        "uuid": "12358490-5dc5-4018-afea-b22bed17404b",
+        "online": true,
+        "ping": 58,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 3384000,
+        "playtime_hours": 47
+      },
+      {
+        "name": "fennel",
+        "uuid": "154a78a2-15b9-4f08-a1bd-0571b582100b",
+        "online": true,
+        "ping": 48,
+        "dimension": "minecraft:the_nether",
+        "playtime_ticks": 9288000,
+        "playtime_hours": 129
+      },
+      {
+        "name": "Corvid",
+        "uuid": "cc1a6808-9299-4341-a17e-3ef64624aaed",
+        "online": true,
+        "ping": 41,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 5256000,
+        "playtime_hours": 73
+      },
+      {
+        "name": "juniper_ay",
+        "uuid": "4e28d9f4-1989-4be0-aa69-c67e9c036d8a",
+        "online": true,
+        "ping": 67,
+        "dimension": "minecraft:the_end",
+        "playtime_ticks": 4176000,
+        "playtime_hours": 58
+      },
+      {
+        "name": "Otterpop",
+        "uuid": "59a40ceb-b9bb-4db7-ae80-126512f64be3",
+        "online": true,
+        "ping": 39,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 7992000,
+        "playtime_hours": 111
+      },
+      {
+        "name": "Ravenna",
+        "uuid": "1402b697-3679-4408-aa48-f32e2b1b2083",
+        "online": true,
+        "ping": 52,
+        "dimension": "minecraft:overworld",
+        "playtime_ticks": 6768000,
+        "playtime_hours": 94
+      },
+      {
+        "name": "stonewort",
+        "uuid": "988e710f-9982-4ec7-ac8e-efba87a63fb8",
+        "online": true,
+        "ping": 44,
+        "dimension": "minecraft:the_nether",
+        "playtime_ticks": 4464000,
+        "playtime_hours": 62
+      },
+      {
+        "name": "FridayGuest",
+        "uuid": "b61f4d08-2e97-4a3c-95d1-7c83e0a5f2d4",
+        "online": false,
+        "playtime_ticks": 216000,
+        "playtime_hours": 3,
+        "last_seen": "2026-10-31T21:12:00Z"
+      },
+      {
+        "name": "Halcyon_",
+        "uuid": "0c7be3d9-5a42-41f6-b1d8-9e60f27a35c2",
+        "online": false,
+        "playtime_ticks": 12672000,
+        "playtime_hours": 176,
+        "last_seen": "2026-10-31T21:44:03Z"
+      },
+      {
+        "name": "pinecone",
+        "uuid": "d9745d22-76f1-47f7-a19f-bc4866e2afb9",
+        "online": false,
+        "playtime_ticks": 1728000,
+        "playtime_hours": 24,
+        "last_seen": "2026-10-31T20:58:03Z"
+      },
+      {
+        "name": "Thistledown",
+        "uuid": "6101d13d-2672-4ec6-aaea-600204647f24",
+        "online": false,
+        "playtime_ticks": 4176000,
+        "playtime_hours": 58,
+        "last_seen": "2026-10-31T20:41:40Z"
+      },
+      {
+        "name": "rowan_mc",
+        "uuid": "fa0d1ebe-f78b-429b-a62b-ae5c6269d7c7",
+        "online": false,
+        "playtime_ticks": 10152000,
+        "playtime_hours": 141,
+        "last_seen": "2026-10-31T20:43:30Z"
+      },
+      {
+        "name": "Pip_the_Mole",
+        "uuid": "370296b4-830c-425f-a523-84d429018126",
+        "online": false,
+        "playtime_ticks": 1944000,
+        "playtime_hours": 27,
+        "last_seen": "2026-10-31T20:45:00Z"
+      },
+      {
+        "name": "sundial",
+        "uuid": "1e5fce62-7b66-4898-a6e1-2e9e83010f5c",
+        "online": false,
+        "playtime_ticks": 6912000,
+        "playtime_hours": 96,
+        "last_seen": "2026-10-31T20:46:30Z"
+      },
+      {
+        "name": "BrackenFox",
+        "uuid": "56c8813b-9ef4-4697-a731-3aad4f33015c",
+        "online": false,
+        "playtime_ticks": 5256000,
+        "playtime_hours": 73,
+        "last_seen": "2026-10-31T20:48:40Z"
+      },
+      {
+        "name": "lowtide",
+        "uuid": "a075896c-6063-4bc1-add3-5909f6115f2e",
+        "online": false,
+        "playtime_ticks": 864000,
+        "playtime_hours": 12,
+        "last_seen": "2026-10-31T20:50:20Z"
+      },
+      {
+        "name": "Marigold_7",
+        "uuid": "693e0b9b-f4cd-4119-a248-2dd948922d28",
+        "online": false,
+        "playtime_ticks": 14760000,
+        "playtime_hours": 205,
+        "last_seen": "2026-10-31T20:52:10Z"
+      },
+      {
+        "name": "cinderpaw",
+        "uuid": "d2763ba9-be31-47cd-a52b-7dd05a9f6c73",
+        "online": false,
+        "playtime_ticks": 3168000,
+        "playtime_hours": 44,
+        "last_seen": "2026-10-31T20:55:30Z"
+      },
+      {
+        "name": "Hazelwood",
+        "uuid": "408a2f91-a6b0-46b1-a83e-077ae4a53bf0",
+        "online": false,
+        "playtime_ticks": 5976000,
+        "playtime_hours": 83,
+        "last_seen": "2026-10-31T21:03:20Z"
+      },
+      {
+        "name": "amberleaf",
+        "uuid": "dacfacdf-8e59-4548-a08f-61923574e46d",
+        "online": false,
+        "playtime_ticks": 2592000,
+        "playtime_hours": 36,
+        "last_seen": "2026-10-31T21:18:40Z"
+      }
+    ],
+    "scanned_at": "2026-10-31T21:45:00Z",
+    "world_name": "ironvale",
+    "window_stats": {
+      "peak_concurrent": 31,
+      "peak_at": "2026-10-31T20:40:14Z",
+      "player_hours": 64.3,
+      "unique_players": 39,
+      "sessions": [
+        {
+          "player": "Bramblewick",
+          "join": "2026-10-31T21:42:14Z",
+          "minutes": 2.8
+        },
+        {
+          "player": "Pellucid",
+          "join": "2026-10-31T21:32:14Z",
+          "minutes": 12.8
+        },
+        {
+          "player": "tovarich",
+          "join": "2026-10-31T21:15:14Z",
+          "minutes": 29.8
+        },
+        {
+          "player": "FridayGuest",
+          "join": "2026-10-31T21:12:00Z",
+          "leave": "2026-10-31T21:12:00Z",
+          "minutes": 0,
+          "end_reason": "turned_away"
+        },
+        {
+          "player": "FridayGuest",
+          "join": "2026-10-31T21:09:00Z",
+          "leave": "2026-10-31T21:09:00Z",
+          "minutes": 0,
+          "end_reason": "turned_away"
+        },
+        {
+          "player": "Ashgrove",
+          "join": "2026-10-31T21:06:14Z",
+          "minutes": 38.8
+        },
+        {
+          "player": "FridayGuest",
+          "join": "2026-10-31T21:06:00Z",
+          "leave": "2026-10-31T21:06:00Z",
+          "minutes": 0,
+          "end_reason": "turned_away"
+        },
+        {
+          "player": "Bastion99",
+          "join": "2026-10-31T20:59:14Z",
+          "minutes": 45.8
+        },
+        {
+          "player": "Otterpop",
+          "join": "2026-10-31T20:51:14Z",
+          "minutes": 53.8
+        },
+        {
+          "player": "juniper_ay",
+          "join": "2026-10-31T20:48:14Z",
+          "minutes": 56.8
+        },
+        {
+          "player": "Wren",
+          "join": "2026-10-31T20:47:14Z",
+          "minutes": 57.8
+        },
+        {
+          "player": "Ravenna",
+          "join": "2026-10-31T20:44:14Z",
+          "minutes": 60.8
+        },
+        {
+          "player": "Mirela",
+          "join": "2026-10-31T20:40:14Z",
+          "minutes": 64.8
+        },
+        {
+          "player": "stonewort",
+          "join": "2026-10-31T20:40:14Z",
+          "minutes": 64.8
+        },
+        {
+          "player": "pinecone",
+          "join": "2026-10-31T20:36:14Z",
+          "leave": "2026-10-31T20:58:03Z",
+          "minutes": 21.8,
+          "end_reason": "left"
+        },
+        {
+          "player": "Corvid",
+          "join": "2026-10-31T20:33:14Z",
+          "minutes": 71.8
+        },
+        {
+          "player": "copperjack",
+          "join": "2026-10-31T20:29:14Z",
+          "minutes": 75.8
+        },
+        {
+          "player": "amberleaf",
+          "join": "2026-10-31T20:28:00Z",
+          "leave": "2026-10-31T21:18:40Z",
+          "minutes": 50.7,
+          "end_reason": "left"
+        },
+        {
+          "player": "tinker_bo",
+          "join": "2026-10-31T20:25:14Z",
+          "minutes": 79.8
+        },
+        {
+          "player": "hollyhock",
+          "join": "2026-10-31T20:21:14Z",
+          "minutes": 83.8
+        }
+      ]
+    },
+    "window_stats_at": "2026-10-31T21:40:00Z"
+  }
+}

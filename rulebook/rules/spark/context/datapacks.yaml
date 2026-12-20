@@ -1,0 +1,21 @@
+# The capture lists at least 8 datapacks and at least 5 of them come from the world or an unknown source.
+id: spark.context.datapacks
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.datapacks.total
+      at_least: 8
+    - fact: spark.datapacks.world_or_unknown
+      at_least: 5
+result:
+  verdict: datapack_context
+  severity: info
+  data:
+    family: spark.context-datapacks
+text:
+  title: Many datapacks came from the world folder
+  summary: "Many datapacks come from the world or an unknown source."

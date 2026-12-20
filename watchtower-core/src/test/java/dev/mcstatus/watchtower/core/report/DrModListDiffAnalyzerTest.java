@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.report;
 
+import dev.mcstatus.watchtower.core.report.dr.DrModListDiffAnalyzer;
+import dev.mcstatus.watchtower.core.report.dr.DrModListFromLogParser;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

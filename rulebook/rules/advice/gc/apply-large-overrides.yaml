@@ -1,0 +1,21 @@
+# The Aikar flags are set but the large-heap overrides are missing for this heap size.
+id: advice.gc.apply-large-overrides
+shows_on: advice
+priority: 500
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: gc.flags_profile
+      equals: aikars
+    - fact: gc.large_heap_overrides_ok
+      equals: false
+result:
+  severity: info
+  data:
+    family: gc.action
+    action: apply_large_overrides
+text:
+  title: Apply the large-heap overrides
+  summary: The Aikar flags are set but the large-heap overrides are missing for this heap size.

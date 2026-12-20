@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "Saving NBT data: Not in GZIP format from an upload",
+    "mods.installed_ids": [],
+    "crash.text.description": "Saving NBT data",
+    "crash.text.combined": "java.lang.runtimeexception saving nbt data java.util.zip.zipexception: not in gzip format",
+    "crash.exception": "java.lang.RuntimeException",
+    "crash.root_exception": "java.util.zip.ZipException: Not in GZIP format",
+    "crash.text.scan": [
+      "java.util.zip.ZipException: Not in GZIP format\n\tat java.base/java.util.zip.GZIPInputStream.readHeader(GZIPInputStream.java:166)\n\tat java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:100)\n\tat com.example.Uploader.run(Uploader.java:9)"
+    ]
+  }
+}

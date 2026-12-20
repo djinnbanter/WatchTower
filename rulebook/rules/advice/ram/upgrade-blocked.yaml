@@ -1,0 +1,28 @@
+# More RAM will not help: the tick time is the limit, or garbage collection is while the heap is not full. The answer is right-sized with the upgrade blocked.
+id: advice.ram.upgrade-blocked
+shows_on: advice
+priority: 700
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: gc.verdict
+      equals: single_thread_bound
+    - all:
+        - fact: gc.verdict
+          equals: gc_bound
+        - any:
+            - fact: ram.pressure_p95_pct
+              present: false
+            - fact: ram.pressure_p95_pct
+              below: {limit: limit.ram.under_pressure_p95_min}
+result:
+  verdict: right_sized
+  severity: info
+  data:
+    family: ram
+    upgrade_blocked: true
+text:
+  title: More RAM will not help
+  summary: The limit is not the heap, so more RAM would not fix it.

@@ -1,0 +1,56 @@
+# The value is inside the usual band for its key, or sync-chunk-writes is on (the safe default).
+id: advice.properties.fine-in-band
+shows_on: advice
+priority: 750
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+      - fact: properties.row.key
+        equals: view-distance
+      - fact: properties.row.value_num
+        at_least: {limit: limit.properties.view_distance.fine_min}
+      - fact: properties.row.value_num
+        at_most: {limit: limit.properties.view_distance.fine_max}
+    - all:
+      - fact: properties.row.key
+        equals: simulation-distance
+      - fact: properties.row.value_num
+        at_least: {limit: limit.properties.simulation_distance.fine_min}
+      - fact: properties.row.value_num
+        at_most: {limit: limit.properties.simulation_distance.fine_max}
+    - all:
+      - fact: properties.row.key
+        equals: max-tick-time
+      - fact: properties.row.value_num
+        at_least: {limit: limit.properties.max_tick_time.fine_min}
+    - all:
+      - fact: properties.row.key
+        equals: network-compression-threshold
+      - fact: properties.row.value_num
+        at_least: {limit: limit.properties.compression.fine_min}
+      - fact: properties.row.value_num
+        at_most: {limit: limit.properties.compression.fine_max}
+    - all:
+      - fact: properties.row.key
+        equals: entity-broadcast-range-percentage
+      - fact: properties.row.value_num
+        at_least: {limit: limit.properties.entity_broadcast.fine_min}
+      - fact: properties.row.value_num
+        at_most: {limit: limit.properties.entity_broadcast.lower_above}
+    - all:
+      - fact: properties.row.key
+        equals: sync-chunk-writes
+      - fact: properties.row.value_bool
+        equals: true
+result:
+  verdict: fine
+  severity: info
+  data:
+    family: properties.audit
+    branch: in_band
+text:
+  title: Setting is in the usual range
+  summary: The value is in the usual range for modded dedicated servers.

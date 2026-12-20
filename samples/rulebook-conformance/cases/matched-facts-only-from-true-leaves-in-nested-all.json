@@ -1,0 +1,99 @@
+{
+  "name": "matched-facts-only-from-true-leaves-in-nested-all",
+  "rule_yaml": "id: \"issue.conf.nested-matched\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  any:\n    - all:\n        - fact: \"crash.primary_mod_id\"\n          equals: \"create\"\n        - fact: \"mc.tps.overworld.mspt\"\n          above: 50\n    - fact: \"crash.text.combined\"\n      contains: \"x\"\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "crash.primary_mod_id",
+        "type": "TEXT",
+        "unit": "mod id",
+        "drComputable": true
+      },
+      {
+        "name": "crash.text.combined",
+        "type": "TEXT",
+        "unit": "",
+        "drComputable": true
+      },
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/nested-matched.yaml",
+        "rule": {
+          "id": "issue.conf.nested-matched",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "fact": "crash.primary_mod_id",
+                    "equals": "create"
+                  },
+                  {
+                    "fact": "mc.tps.overworld.mspt",
+                    "above": 50
+                  }
+                ]
+              },
+              {
+                "fact": "crash.text.combined",
+                "contains": "x"
+              }
+            ]
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "crash.primary_mod_id": "create",
+    "mc.tps.overworld.mspt": 40,
+    "crash.text.combined": "x"
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"crash.text.combined\":\"x\"},\"priority\":50,\"result\":{\"severity\":\"warning\"},\"ruleId\":\"issue.conf.nested-matched\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"Conformance summary\",\"title\":\"Conformance title\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

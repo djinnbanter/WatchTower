@@ -1,0 +1,31 @@
+# Java did not start. Seen only by the CLI or a pasted log: the server never boots, so the live scan never runs.
+id: issue.known.jvm-start-failed
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.jvm-start-failed
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Java would not start the server"
+  summary: "Java refused to start before Minecraft loaded. The lines in the log name the cause: a memory setting, a Java option, or the wrong Java."
+  fix_steps:
+    - "In the same window you start the server from, run java -version. NeoForge 1.21.x needs Java 21."
+    - "If the error is about memory, copy user_jvm_args.txt first. Then lower -Xmx in it (or the RAM setting on your host panel) to less than the machine's free RAM and start again."
+    - "If the log says Unrecognized VM option or experimental, copy user_jvm_args.txt (or your start script) first. Then remove the flag the line names."
+    - "Start the server again."
+tests:
+  - must_match: [known-jvm-start-failed]
+  - must_not_match: [known-jvm-start-failed-near-miss]

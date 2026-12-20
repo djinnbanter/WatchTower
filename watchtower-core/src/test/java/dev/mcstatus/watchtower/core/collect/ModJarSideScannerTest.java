@@ -29,4 +29,55 @@ class ModJarSideScannerTest {
         assertEquals(2, result.totalClasses());
         assertEquals(0.5, result.clientRatio(), 0.01);
     }
+
+    private static Path jarWith(Path dir, String name, String... entries) throws Exception {
+        Path jar = dir.resolve(name);
+        try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(jar))) {
+            for (String e : entries) {
+                zos.putNextEntry(new ZipEntry(e));
+                zos.write("{}".getBytes(StandardCharsets.UTF_8));
+                zos.closeEntry();
+            }
+        }
+        return jar;
+    }
+
+    @Test
+    void blockstateOrBlockModelOrItemModelOrBlockLootCountsAsContent(@TempDir Path temp) throws Exception {
+        for (String entry : new String[] {
+                "assets/decor/blockstates/chair.json",
+                "assets/decor/models/block/chair.json",
+                "assets/decor/models/item/chair.json",
+                "data/decor/loot_table/blocks/chair.json",
+                "data/decor/loot_tables/blocks/chair.json" }) {
+            Path jar = jarWith(temp, Integer.toHexString(entry.hashCode()) + ".jar", entry);
+            assertTrue(ModJarSideScanner.registersContent(jar), entry);
+        }
+    }
+
+    @Test
+    void jarWithoutContentResourcesIsNotContent(@TempDir Path temp) throws Exception {
+        Path jar = jarWith(temp, "ui.jar", "META-INF/neoforge.mods.toml", "com/example/Ui.class",
+                "assets/ui/lang/en_us.json", "assets/ui/textures/gui/panel.png", "assets/ui/models/gui/panel.json");
+        assertFalse(ModJarSideScanner.registersContent(jar));
+    }
+
+    @Test
+    void brokenOrMissingJarGivesNoSignalAndNoThrow(@TempDir Path temp) throws Exception {
+        Path junk = temp.resolve("junk.jar");
+        Files.write(junk, new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 });
+        assertFalse(ModJarSideScanner.registersContent(junk));
+        assertFalse(ModJarSideScanner.registersContent(temp.resolve("nope.jar")));
+        assertFalse(ModJarSideScanner.registersContent(null));
+    }
+
+    @Test
+    void contentEntryPastTheEntryLimitIsNotLookedFor(@TempDir Path temp) throws Exception {
+        String[] names = new String[ModJarSideScanner.MAX_CONTENT_ENTRIES + 1];
+        for (int i = 0; i < ModJarSideScanner.MAX_CONTENT_ENTRIES; i++) {
+            names[i] = "com/example/C" + i + ".class";
+        }
+        names[ModJarSideScanner.MAX_CONTENT_ENTRIES] = "assets/decor/blockstates/late.json";
+        assertFalse(ModJarSideScanner.registersContent(jarWith(temp, "big.jar", names)));
+    }
 }

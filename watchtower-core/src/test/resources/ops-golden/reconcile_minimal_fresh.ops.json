@@ -1,10 +1,9 @@
 {
   "schema_version": 3,
   "updated_at": "<TS>",
-  "report_reconcile_at": "<TS>",
   "ops_cache_seq": 1,
   "crashes": {
-    "scanned_at": "<TS>",
+    "updated_at": "<TS>",
     "count": 1,
     "unreviewed": 1,
     "latest": {
@@ -17,6 +16,7 @@
       "mtime": 1788256800,
       "acknowledged": false
     },
+    "unreviewed_groups": 1,
     "latest_unreviewed": {
       "file": "crash-a.txt",
       "source": "report",
@@ -40,10 +40,26 @@
       }
     ]
   },
-  "scorecard": {},
-  "lag_issues": {
-    "updated_at": "<TS>",
-    "active_count": 0,
-    "entries": []
+  "scorecard": {
+    "sample_minutes_24h": 0
+  },
+  "status": {
+    "status": "critical",
+    "grade": "critical",
+    "grade_word": "Critical",
+    "reasons": [
+      {
+        "code": "unreviewed_crashes",
+        "severity": "critical",
+        "message": "1 unreviewed crash report",
+        "tab": "crashes"
+      }
+    ],
+    "open_issue_count": 0,
+    "unreviewed_crashes": 1,
+    "needs_you_count": 1,
+    "issues_badge_count": 0,
+    "unreviewed_crash_groups": 1,
+    "computed_at": "<TS>"
   }
 }

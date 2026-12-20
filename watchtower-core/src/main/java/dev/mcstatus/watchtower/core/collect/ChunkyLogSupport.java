@@ -1,6 +1,7 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.collect.snapshot.CollectSupport;
 
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
@@ -64,14 +65,20 @@ public final class ChunkyLogSupport {
                 state.rateVals.add(rate);
             }
         }
-        state.lastProgressEpoch = (long) CollectSupport.epochSeconds(ts);
-        state.paused = false;
+        if (state.newest == null || !ts.isBefore(state.newest)) {
+            state.newest = ts;
+            state.paused = false;
+        }
     }
 
     public static void markPaused(ChunkyState state, ZonedDateTime ts) {
-        state.paused = true;
-        if (ts != null) {
-            state.lastProgressEpoch = (long) CollectSupport.epochSeconds(ts);
+        if (ts == null) {
+            state.paused = true;
+            return;
+        }
+        if (state.newest == null || !ts.isBefore(state.newest)) {
+            state.newest = ts;
+            state.paused = true;
         }
     }
 
@@ -135,9 +142,9 @@ public final class ChunkyLogSupport {
         public JsonObject first;
         public JsonObject last;
         public final List<Double> rateVals = new ArrayList<>();
-        public long lastProgressEpoch;
         public long lastProcessed = -1;
-        public long lastProcessedChangeEpoch;
+        /** Time of the newest progress or pause line seen. Only a line this new may change {@code paused}. */
+        public ZonedDateTime newest;
         public boolean paused;
         public int chunkGenFailures;
         public boolean taskConfused;

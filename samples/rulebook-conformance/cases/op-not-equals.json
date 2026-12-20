@@ -1,0 +1,68 @@
+{
+  "name": "op-not-equals",
+  "rule_yaml": "id: \"issue.conf.not-equals\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"crash.primary_mod_id\"\n  not_equals: \"create\"\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "crash.primary_mod_id",
+        "type": "TEXT",
+        "unit": "mod id",
+        "drComputable": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/not-equals.yaml",
+        "rule": {
+          "id": "issue.conf.not-equals",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "crash.primary_mod_id",
+            "not_equals": "create"
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "crash.primary_mod_id": "ae2"
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"crash.primary_mod_id\":\"ae2\"},\"priority\":50,\"result\":{\"severity\":\"warning\"},\"ruleId\":\"issue.conf.not-equals\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"Conformance summary\",\"title\":\"Conformance title\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

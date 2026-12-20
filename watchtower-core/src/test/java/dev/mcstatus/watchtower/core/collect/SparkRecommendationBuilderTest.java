@@ -2,6 +2,7 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.collect.spark.SparkRecommendationBuilder;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -26,9 +27,9 @@ class SparkRecommendationBuilderTest {
         rollups.add(rollup);
         profile.add("mod_rollups", rollups);
 
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
         String first = profile.toString();
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
         assertEquals(first, profile.toString());
 
         for (var element : profile.getAsJsonArray("key_findings")) {
@@ -83,14 +84,14 @@ class SparkRecommendationBuilderTest {
         profile.add("system", system);
         profile.add("mod_rollups", new JsonArray());
 
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
 
         String json = profile.getAsJsonArray("key_findings").toString();
-        assertTrue(json.contains("spark.quality.short_capture"));
-        assertTrue(json.contains("spark.quality.tick_filtered"));
-        assertTrue(json.contains("spark.timeline.isolated_lag"));
-        assertTrue(json.contains("spark.system.cpu_pressure"));
-        assertTrue(json.contains("spark.system.gc_context"));
+        assertTrue(json.contains("spark.quality.short-capture"));
+        assertTrue(json.contains("spark.quality.tick-filtered"));
+        assertTrue(json.contains("spark.timeline.isolated-lag"));
+        assertTrue(json.contains("spark.system.cpu-pressure"));
+        assertTrue(json.contains("spark.system.gc-context"));
         assertFalse(json.toLowerCase().contains("will improve"));
         assertFalse(json.toLowerCase().contains("root cause is"));
     }
@@ -102,6 +103,7 @@ class SparkRecommendationBuilderTest {
         JsonObject context = new JsonObject();
         context.addProperty("tps_1m", 10.0);
         context.addProperty("mspt_p95_1m", 120.0);
+        context.addProperty("world_entities", 2244);
         JsonObject composition = new JsonObject();
         composition.addProperty("xp_orbs", 633);
         composition.addProperty("items", 545);
@@ -150,13 +152,13 @@ class SparkRecommendationBuilderTest {
         profile.add("mod_rollups", new JsonArray());
         profile.add("source_rollups", new JsonArray());
 
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
         String json = profile.getAsJsonArray("key_findings").toString();
         assertTrue(json.contains("spark.entity.composition"));
         assertTrue(json.contains("spark.entity.hotspots"));
         assertTrue(json.contains("spark.entity.concentration"));
-        assertTrue(json.contains("spark.system.swap_pressure"));
-        assertTrue(json.contains("spark.system.tick_vs_cpu"));
+        assertTrue(json.contains("spark.system.swap-pressure"));
+        assertTrue(json.contains("spark.system.tick-vs-cpu"));
         assertFalse(json.toLowerCase().contains("root cause"));
         assertFalse(json.toLowerCase().contains("will improve"));
         assertFalse(json.toLowerCase().contains("caused the lag"));
@@ -186,9 +188,9 @@ class SparkRecommendationBuilderTest {
         profile.add("mod_rollups", new JsonArray());
         profile.add("source_rollups", new JsonArray());
 
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
         String json = profile.getAsJsonArray("key_findings").toString();
-        assertTrue(json.contains("spark.entity.unattended_hotspots"));
+        assertTrue(json.contains("spark.entity.unattended-hotspots"));
         assertTrue(json.contains("the_nether"));
         assertFalse(json.toLowerCase().contains("root cause"));
     }
@@ -223,12 +225,12 @@ class SparkRecommendationBuilderTest {
         profile.add("mod_rollups", rollups);
         profile.add("source_rollups", rollups.deepCopy());
 
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
         String findings = profile.getAsJsonArray("key_findings").toString();
         String recommendations = profile.getAsJsonArray("recommendations").toString();
         assertFalse(findings.contains("spark.source.jvm"));
         assertFalse(recommendations.toLowerCase().contains("compare jvm"));
-        assertTrue(findings.contains("spark.source.create.own_share"));
+        assertTrue(findings.contains("spark.source.own-share.create"));
         assertFalse(profile.getAsJsonObject("evidence_summary")
                 .get("why_watchtower_says_this").getAsString().toLowerCase().contains("exclusive profiler"));
     }
@@ -240,6 +242,7 @@ class SparkRecommendationBuilderTest {
         JsonObject context = new JsonObject();
         context.addProperty("tps_1m", 18.0);
         context.addProperty("mspt_p95_1m", 55.0);
+        context.addProperty("world_entities", 1200);
         JsonObject composition = new JsonObject();
         composition.addProperty("glue_share_pct", 16.0);
         composition.addProperty("xp_items_share_pct", 10.0);
@@ -262,7 +265,7 @@ class SparkRecommendationBuilderTest {
         profile.add("mod_rollups", new JsonArray());
         profile.add("source_rollups", new JsonArray());
 
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
         String json = profile.getAsJsonArray("key_findings").toString();
         assertTrue(json.contains("spark.entity.composition"));
         assertFalse(json.contains("spark.entity.hotspots"));
@@ -279,12 +282,17 @@ class SparkRecommendationBuilderTest {
         context.addProperty("mspt_max_1m", 180.0);
         context.addProperty("mspt_max_5m", 5021.0);
         profile.add("context", context);
+        // B3: the grade reads the worst tick inside the capture, so the stall has to be in the timeline.
+        JsonArray windows = new JsonArray();
+        windows.add(windowRow(19.8, 180, 1000, 2000));
+        windows.add(windowRow(19.0, 5021, 1000, 2000));
+        profile.add("timeline", windows);
         profile.add("system", new JsonObject());
         profile.add("capture", new JsonObject());
         profile.add("mod_rollups", new JsonArray());
         profile.add("source_rollups", new JsonArray());
 
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
         JsonObject tick = null;
         for (var el : profile.getAsJsonArray("key_findings")) {
             if (el.isJsonObject() && "spark.tick.health".equals(el.getAsJsonObject().get("id").getAsString())) {
@@ -339,8 +347,8 @@ class SparkRecommendationBuilderTest {
         JsonArray modRecs = new JsonArray();
         modRecs.add(modRec);
 
-        SparkRecommendationBuilder.enrich(profile);
-        SparkRecommendationBuilder.mergeModRecommendations(profile, modRecs);
+        SparkRecommendationBuilder.enrich(profile, limits());
+        SparkRecommendationBuilder.mergeModRecommendations(profile, modRecs, limits());
 
         JsonArray recs = profile.getAsJsonArray("recommendations");
         JsonObject sableRec = null;
@@ -387,11 +395,11 @@ class SparkRecommendationBuilderTest {
         JsonArray modRecs = new JsonArray();
         modRecs.add(modRec);
 
-        SparkRecommendationBuilder.enrich(profile);
-        SparkRecommendationBuilder.mergeModRecommendations(profile, modRecs);
+        SparkRecommendationBuilder.enrich(profile, limits());
+        SparkRecommendationBuilder.mergeModRecommendations(profile, modRecs, limits());
         JsonObject createRec = findCreateModRec(profile);
         int firstSize = createRec.getAsJsonArray("actions").size();
-        SparkRecommendationBuilder.mergeModRecommendations(profile, modRecs);
+        SparkRecommendationBuilder.mergeModRecommendations(profile, modRecs, limits());
         int secondSize = findCreateModRec(profile).getAsJsonArray("actions").size();
         assertEquals(firstSize, secondSize);
     }
@@ -416,5 +424,10 @@ class SparkRecommendationBuilderTest {
         assertTrue(confidence.equals("observed")
                 || confidence.equals("correlated")
                 || confidence.equals("contextual"));
+    }
+
+    private static dev.mcstatus.watchtower.core.rulebook.LimitResolver limits() {
+        return dev.mcstatus.watchtower.core.rulebook.LimitResolver.bookOnly(
+                dev.mcstatus.watchtower.core.rulebook.RulebookService.builtinBook());
     }
 }

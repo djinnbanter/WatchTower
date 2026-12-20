@@ -1,0 +1,18 @@
+# The Java version is too old for this Minecraft, so fix it before any flag change.
+id: advice.gc.fix-java-first
+shows_on: advice
+priority: 700
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: jvm.java_upgrade_needed
+  equals: true
+result:
+  severity: info
+  data:
+    family: gc.action
+    action: fix_java_first
+text:
+  title: Fix Java first
+  summary: The Java version is too old for this Minecraft, so fix it before any flag change.

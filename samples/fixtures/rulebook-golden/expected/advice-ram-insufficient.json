@@ -1,0 +1,26 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "ram_sizing",
+    "result": {
+      "advice": "Need at least 7 days of live heap history before WatchTower can right-size -Xmx.",
+      "envelope": "unknown",
+      "gc_verdict": "healthy",
+      "gc_verdict_source": "window",
+      "ram_upgrade_blocked": false,
+      "sufficient_data": false,
+      "verdict": "insufficient_data",
+      "window": "7d",
+      "xmx_gb": 8.0,
+      "xmx_source": "live"
+    }
+  },
+  "case": "advice-ram-insufficient",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

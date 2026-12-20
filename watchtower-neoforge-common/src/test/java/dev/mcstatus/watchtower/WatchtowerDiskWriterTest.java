@@ -17,6 +17,7 @@ class WatchtowerDiskWriterTest {
     @AfterEach
     void tearDown() {
         WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.start();
     }
 
     @Test
@@ -61,10 +62,15 @@ class WatchtowerDiskWriterTest {
     }
 
     @Test
-    void submitAfterStopRestartsTheWriter() throws Exception {
+    void submitAfterStopIsRefusedUntilStart() throws Exception {
+        // R49 T4a (spec 3.2, inventory row 31): named rewrite of submitAfterStopRestartsTheWriter. stop() now means
+        // stop: a later submit is refused instead of bringing the thread back, until the next start().
         WatchtowerDiskWriter.stop();
         CountDownLatch done = new CountDownLatch(1);
-        WatchtowerDiskWriter.submit("restart", done::countDown);
-        assertTrue(done.await(5, TimeUnit.SECONDS), "writer must restart on demand");
+        assertFalse(WatchtowerDiskWriter.submit("late", done::countDown), "a stopped writer must not restart");
+        assertFalse(WatchtowerDiskWriter.isRunning());
+        WatchtowerDiskWriter.start();
+        assertTrue(WatchtowerDiskWriter.submit("restart", done::countDown));
+        assertTrue(done.await(5, TimeUnit.SECONDS), "writer runs again after start()");
     }
 }

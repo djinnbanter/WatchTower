@@ -1,0 +1,19 @@
+{
+  "top": [
+    "packs",
+    "warnings"
+  ],
+  "pack": [
+    "builtin",
+    "id",
+    "name",
+    "priority",
+    "rules",
+    "source"
+  ],
+  "rule_builtin": [
+    "description",
+    "id",
+    "priority"
+  ]
+}

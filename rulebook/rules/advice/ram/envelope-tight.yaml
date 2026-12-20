@@ -1,0 +1,18 @@
+# The Java heap leaves too little room outside Java on this host. This runs before the data check, so a tight host needs no history.
+id: advice.ram.envelope-tight
+shows_on: advice
+priority: 900
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: ram.envelope
+  in: [low, critical]
+result:
+  verdict: envelope_tight
+  severity: warning
+  data:
+    family: ram
+text:
+  title: Heap leaves too little room
+  summary: The heap leaves little room outside Java on this host, so the host may kill the server.

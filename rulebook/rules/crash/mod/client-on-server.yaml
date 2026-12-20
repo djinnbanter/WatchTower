@@ -1,0 +1,46 @@
+# The server stopped because a mod loaded a client-only class: the loader refused the class ("for invalid dist
+# DEDICATED_SERVER", newer ones "not present on the dedicated server"), or the failure itself says a class of a client
+# package of the game or the loader is not there or not open. It ranks above crash.mod.load-error and crash.mod.runtime.
+# The text is the failure's own (crash.text.failure): a line of a later, caught entry in a log does not count.
+# A missing class of Forge (net.minecraftforge) is not proof: on a NeoForge server it is a mod for the wrong loader.
+# "Could not initialize class" is not proof: the class was there and its own code threw.
+# A report of a physical client never gets this row (the classifier drops it).
+# A Mixin error that came first is not this problem: when mixin error text is present the rule stays out, so
+# crash.mod.load-mixin (p960) wins. A mixin conflict is not in this text; the priority (945, under
+# crash.mod.load-mixin-conflict at 950) keeps that rule ahead when both match.
+# The not clause copies the phrase list of crash.mod.load-mixin. Keep the two lists in step: a phrase added to
+# one goes into the other.
+# The mixin-first and Mixin apply failed samples are must_match on crash.mod.load-mixin only: rulebookCheck refuses a
+# sample that one rule lists as must_not_match while another rule matches it, so the not clause is tested through those.
+# A caught line where the server stays up is not a crash: the known-issue entry client-on-server covers that.
+# A loader event entry ("Caught exception during event ... dispatch for modid") with a client class refused by
+# RuntimeDistCleaner, followed by "Stopping server" in a boot with no Done, is a stop row from list.log.fatal_lines
+# (LL5 Patch 12), and its failure text is that refusal, so this rule names it. A probe that reaches Done stays a known issue.
+id: crash.mod.client-on-server
+shows_on: crashes
+priority: 945
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: crash.text.failure
+          regex: '(?i)Attempted to load class \S{1,300} for invalid dist DEDICATED_SERVER|not present on the dedicated server'
+        - fact: crash.text.failure
+          regex: '(?:NoClassDefFoundError|ClassNotFoundException): (?:net[./]minecraft[./]client|com[./]mojang[./]blaze3d|net[./]neoforged[./]neoforge[./]client)[./]'
+        - fact: crash.text.failure
+          regex: 'IllegalAccessError: failed to access class net\.minecraft\.client\.'
+    - not:
+        fact: crash.text.scan
+        regex: '(?i)mixininitialisationerror|error initialising mixin config|Mixin apply failed|Mixin .* failed to apply'
+result:
+  type: mod_client_on_server
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A mod loaded a client-only class on the server.
+tests:
+  - must_match: [crash-mod-client-on-server, crash-mod-client-on-server-missing-class, crash-mod-client-on-server-own-class]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-client-on-server-caught-near-miss, crash-mod-client-on-server-init-near-miss, crash-mod-client-on-server-chat-near-miss]

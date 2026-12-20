@@ -1,0 +1,25 @@
+# Mod loading failed and the text mentions a script or KubeJS.
+id: crash.mod.load-script
+shows_on: crashes
+priority: 830
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.mod_load_signal
+      equals: true
+    - fact: crash.text.combined
+      regex: 'kubejs|\bscripts?\b|\.js\b'
+result:
+  type: mod_load_script
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A script failed while mods were loading.
+tests:
+  - must_match: [crash-mod-load-script]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]
+  - must_not_match_rule:
+      - { sample: crash-mod-load-script-near-miss, rule: crash.mod.load-script }

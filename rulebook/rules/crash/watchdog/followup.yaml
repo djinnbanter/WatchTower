@@ -1,0 +1,25 @@
+# A watchdog stop that came right after another crash, so it is the same incident.
+# Pairing needs both crashes, so the incident id is stamped after rules run (IncidentChainBuilder). The rule
+# is here so the catalogue can name the finding.
+id: crash.watchdog.followup
+shows_on: crashes
+priority: 970
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.is_watchdog
+      equals: true
+    - fact: crash.group.incident_id
+      regex: '\S'
+result:
+  type: watchdog_followup
+  confidence: high
+meta:
+  family: hang
+text:
+  summary: The watchdog stopped the server right after another crash. It is the same incident.
+tests:
+  - must_match: [crash-watchdog-followup]
+  - must_not_match: [crash-watchdog-unpaired, crash-other-unknown, crash-no-match-clean]

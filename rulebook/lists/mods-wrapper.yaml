@@ -1,0 +1,8 @@
+# Ids that sit between other mods and the game (a compatibility layer, a cross-loader API, a catcher of errors, the
+# mixin libraries). A frame of theirs shows where the call went through, not what broke, so no reader blames one as
+# the cause of a crash while another mod is in the frames, and a wrapper alone in the frames names no mod. The loader
+# naming one as failed ("X (id) has failed to load correctly") still names it.
+- name: list.mods.wrapper
+  # arclight, youer, mohist and spongeneo are hybrid servers that run Bukkit plugins on a mod loader: their frames sit
+  # between a plugin and the game. cardboard is the same for Fabric only.
+  items: [connector, connectormod, architectury, neruina, mixin, mixinextras, arclight, youer, mohist, spongeneo, cardboard]

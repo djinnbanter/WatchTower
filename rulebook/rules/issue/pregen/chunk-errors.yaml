@@ -1,0 +1,25 @@
+# Chunky pregen is running and the log shows at least as many chunk generation failures as the limit (3 by
+# default). This is the old report check CHUNK_GEN_DURING_PREGEN, now a warning with steps. The report raises it while
+# the game runs; the live scan never runs this rule.
+id: issue.pregen.chunk-errors
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.pregen.chunky_active
+      equals: true
+    - fact: report.pregen.chunk_fail_count
+      at_least: {limit: limit.pregen.chunk_gen_fail_count}
+result:
+  severity: warning
+  window: report
+text:
+  title: Chunk errors during pregen
+  summary: "{report.pregen.chunk_fail_count} chunk generation failures were logged while Chunky pregen ran."
+  fix_steps:
+    - "Pause Chunky with /chunky pause, then check latest.log for the first error."
+    - "Back up the world first."
+    - "If the error names a mod, update or remove that mod before you restart the pregeneration."

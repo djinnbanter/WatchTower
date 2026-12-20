@@ -22,7 +22,7 @@ class EvidencePrivacyTest {
         assertEquals("redacted", redacted.get("privacy").getAsString());
         assertEquals("redacted", EvidencePrivacy.REDACTED.wire());
         assertEquals(
-                "Privacy: text artifacts are redacted (secrets, IPs, UUIDs). Spark profiles are binary and unredacted.",
+                "Privacy: text artifacts are redacted (secrets, IPs, UUIDs). Spark profiles are binary and are never included.",
                 EvidencePrivacy.REDACTED.readmeParagraph());
     }
 }

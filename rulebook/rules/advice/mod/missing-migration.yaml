@@ -1,0 +1,25 @@
+# A mod logged a missing data migration. Rank 3. Default words.
+id: advice.mod.missing-migration
+shows_on: advice
+priority: 130
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: mod_missing_migration
+result:
+  verdict: worth_a_look
+  severity: info
+  data:
+    family: mod
+    why: text.dradvice.why_default
+    fix: text.advice.mod.missing_migration_fix
+    install_hint: text.dradvice.hint_default
+    worry_level: monitor
+    action_needed: false
+    should_worry: text.dradvice.mod_worry_gaps
+    explains: true
+text:
+  title: A mod migration is missing
+  summary: A mod logged a missing data migration. If you removed that mod on purpose, nothing is wrong.

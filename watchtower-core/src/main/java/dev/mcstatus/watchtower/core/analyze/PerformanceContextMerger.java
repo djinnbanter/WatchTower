@@ -5,6 +5,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
 
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.util.Json;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -40,7 +42,7 @@ public final class PerformanceContextMerger {
                         continue;
                     }
                     JsonObject ev = el.getAsJsonObject();
-                    String type = str(ev, OpsCacheSchema.EVENT_TYPE);
+                    String type = Json.str(ev, OpsCacheSchema.EVENT_TYPE, null);
                     if (!"performance_spike".equals(type) && !"tick_lag".equals(type)) {
                         continue;
                     }
@@ -58,7 +60,7 @@ public final class PerformanceContextMerger {
                     }
                     JsonObject entry = el.getAsJsonObject();
                     JsonObject ev = new JsonObject();
-                    String time = str(entry, "time");
+                    String time = Json.str(entry, "time", null);
                     if (time == null) {
                         continue;
                     }
@@ -66,8 +68,8 @@ public final class PerformanceContextMerger {
                     ev.addProperty(OpsCacheSchema.EVENT_TYPE, "lag_incident");
                     ev.addProperty(OpsCacheSchema.EVENT_DETAIL,
                             entry.has("title") ? entry.get("title").getAsString()
-                                    : "Lag incident detected");
-                    ev.addProperty(OpsCacheSchema.EVENT_SOURCE, str(entry, "source"));
+                                    : RulebookText.say("text.insight.lag_incident_default", RulebookText.values()));
+                    ev.addProperty(OpsCacheSchema.EVENT_SOURCE, Json.str(entry, "source", null));
                     if (entry.has("incident_id")) {
                         ev.addProperty(OpsCacheSchema.EVENT_INCIDENT_ID, entry.get("incident_id").getAsString());
                     }
@@ -87,7 +89,7 @@ public final class PerformanceContextMerger {
             ev.addProperty(OpsCacheSchema.EVENT_TYPE, "pin");
             String detail = incident.has("note") ? incident.get("note").getAsString()
                     : incident.has("narrative") ? incident.get("narrative").getAsString()
-                    : "Manual lag pin";
+                    : RulebookText.say("text.insight.pin_default", RulebookText.values());
             ev.addProperty(OpsCacheSchema.EVENT_DETAIL, detail);
             ev.addProperty(OpsCacheSchema.EVENT_SOURCE, "pin");
             if (incident.has("id")) {
@@ -120,7 +122,7 @@ public final class PerformanceContextMerger {
                 int inBusy = 0;
                 for (int i = 0; i < relatedEvents.size(); i++) {
                     JsonObject ev = relatedEvents.get(i).getAsJsonObject();
-                    String type = str(ev, OpsCacheSchema.EVENT_TYPE);
+                    String type = Json.str(ev, OpsCacheSchema.EVENT_TYPE, null);
                     if (!"lag_incident".equals(type) && !"tick_lag".equals(type)) {
                         continue;
                     }
@@ -136,13 +138,14 @@ public final class PerformanceContextMerger {
                         out.add(0, correlation(
                                 "lag_busy_hours",
                                 "info",
-                                "Lag events cluster in busy hours",
-                                pct + "% of lag-related events in window fell in typically busy UTC hours."));
+                                RulebookText.say("text.insight.lag_busy_hours_title", RulebookText.values()),
+                                RulebookText.say("text.insight.lag_busy_hours_detail", RulebookText.values("pct", String.valueOf(pct)))));
                     }
                 }
             }
         }
 
+        // Real input cannot reach this cap: the engine builds at most five cards and this adds one.
         JsonArray arr = new JsonArray();
         for (int i = 0; i < Math.min(6, out.size()); i++) {
             arr.add(out.get(i));
@@ -153,7 +156,7 @@ public final class PerformanceContextMerger {
     private static int countLagLike(JsonArray relatedEvents) {
         int n = 0;
         for (int i = 0; i < relatedEvents.size(); i++) {
-            String type = str(relatedEvents.get(i).getAsJsonObject(), OpsCacheSchema.EVENT_TYPE);
+            String type = Json.str(relatedEvents.get(i).getAsJsonObject(), OpsCacheSchema.EVENT_TYPE, null);
             if ("lag_incident".equals(type) || "tick_lag".equals(type) || "performance_spike".equals(type)) {
                 n++;
             }
@@ -162,9 +165,9 @@ public final class PerformanceContextMerger {
     }
 
     private static int hourFromEvent(JsonObject ev) {
-        String time = str(ev, OpsCacheSchema.EVENT_TIME);
+        String time = Json.str(ev, OpsCacheSchema.EVENT_TIME, null);
         if (time == null) {
-            time = str(ev, "ts");
+            time = Json.str(ev, "ts", null);
         }
         if (time == null) {
             return -1;
@@ -187,15 +190,15 @@ public final class PerformanceContextMerger {
         if (epoch < windowStart) {
             return;
         }
-        String key = type + "|" + str(ev, OpsCacheSchema.EVENT_TIME) + "|" + str(ev, OpsCacheSchema.EVENT_DETAIL);
+        String key = type + "|" + Json.str(ev, OpsCacheSchema.EVENT_TIME, null) + "|" + Json.str(ev, OpsCacheSchema.EVENT_DETAIL, null);
         if (!seen.add(key)) {
             return;
         }
         JsonObject normalized = new JsonObject();
-        normalized.addProperty("ts", str(ev, OpsCacheSchema.EVENT_TIME));
+        normalized.addProperty("ts", Json.str(ev, OpsCacheSchema.EVENT_TIME, null));
         normalized.addProperty("type", type);
         normalized.addProperty("title", titleForType(type));
-        normalized.addProperty("detail", str(ev, OpsCacheSchema.EVENT_DETAIL));
+        normalized.addProperty("detail", Json.str(ev, OpsCacheSchema.EVENT_DETAIL, null));
         normalized.addProperty("tab_link", tabForType(type));
         if (ev.has(OpsCacheSchema.EVENT_INCIDENT_ID)) {
             normalized.addProperty("incident_id", ev.get(OpsCacheSchema.EVENT_INCIDENT_ID).getAsString());
@@ -205,10 +208,10 @@ public final class PerformanceContextMerger {
 
     private static String titleForType(String type) {
         return switch (type) {
-            case "performance_spike" -> "Sticky lag after players left";
-            case "tick_lag" -> "Server tick lag";
-            case "lag_incident" -> "Lag incident";
-            case "pin" -> "Lag pin snapshot";
+            case "performance_spike" -> RulebookText.say("text.insight.sticky_title", RulebookText.values());
+            case "tick_lag" -> RulebookText.say("text.insight.event_tick_lag", RulebookText.values());
+            case "lag_incident" -> RulebookText.say("text.insight.event_lag_incident", RulebookText.values());
+            case "pin" -> RulebookText.say("text.insight.event_pin", RulebookText.values());
             default -> type;
         };
     }
@@ -222,7 +225,7 @@ public final class PerformanceContextMerger {
     }
 
     private static long eventEpoch(JsonObject ev) {
-        String time = str(ev, OpsCacheSchema.EVENT_TIME);
+        String time = Json.str(ev, OpsCacheSchema.EVENT_TIME, null);
         if (time == null) {
             time = ev.has("ts") ? ev.get("ts").getAsString() : null;
         }
@@ -243,13 +246,6 @@ public final class PerformanceContextMerger {
         o.addProperty("title", title);
         o.addProperty("detail", detail);
         return o;
-    }
-
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsString();
     }
 
     private static JsonArray toArray(List<JsonObject> items) {

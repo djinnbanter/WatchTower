@@ -1,0 +1,18 @@
+# The idle part of the server thread is 50 percent or more of the profile.
+id: spark.capacity.idle-share
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.capacity.idle_pct
+  at_least: 50
+result:
+  verdict: idle_share
+  severity: info
+  data:
+    family: spark.capacity-idle-share
+text:
+  title: The server thread had spare time
+  summary: "Most of the server thread's time was spent waiting for the next tick. The server had room to spare."

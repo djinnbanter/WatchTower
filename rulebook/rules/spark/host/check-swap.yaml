@@ -1,0 +1,18 @@
+# The host has any swap in use: check the host's memory.
+id: spark.host.check-swap
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.system.swap_used_gb
+  above: 0
+result:
+  verdict: check_swap
+  severity: info
+  data:
+    family: spark.rec-check-swap
+text:
+  title: Check the host's swap use
+  summary: "Suggests checking why the host swaps."

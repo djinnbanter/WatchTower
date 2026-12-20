@@ -236,11 +236,11 @@ class LiveHistoryStoreTest {
         snap.addProperty("mspt", 4.0);
         store.append(snap);
 
-        assertEquals(raw, seriesCount(store, "net_rx_mbps"),
+        assertEquals(raw, rawCount(store, "net_rx_mbps"),
                 "appendIoMetrics must keep every raw point until compactForFlush");
-        assertEquals(raw, seriesCount(store, "thermal_package"),
+        assertEquals(raw, rawCount(store, "thermal_package"),
                 "appendThermal must keep every raw point until compactForFlush");
-        assertEquals(raw + 1, seriesCount(store, "mspt"),
+        assertEquals(raw + 1, rawCount(store, "mspt"),
                 "append must keep loaded raw points until compactForFlush");
 
         store.compactForFlush();
@@ -400,11 +400,11 @@ class LiveHistoryStoreTest {
             throw new AssertionError("compactForFlush failed", error.get());
         }
 
-        JsonArray rx = store.getSamples(1, 5000).getAsJsonArray("net_rx_mbps");
+        List<LiveSeriesRetention.Point> rx = store.snapshotForFlush().series().get("net_rx_mbps");
         assertEquals(2, rx.size(), "a same-epoch point appended after the copy must still be in the list");
         boolean found = false;
         for (var el : rx) {
-            if (el.getAsJsonObject().get("v").getAsDouble() == 7.5) {
+            if (el.value() == 7.5) {
                 found = true;
             }
         }
@@ -416,7 +416,7 @@ class LiveHistoryStoreTest {
         Path src = Path.of("src/main/java/dev/mcstatus/watchtower/core/live/LiveHistoryStore.java");
         assertTrue(Files.isRegularFile(src), "source present: " + src.toAbsolutePath());
         String text = Files.readString(src, StandardCharsets.UTF_8);
-        String append = between(text, "public void append(JsonObject snapshot)", "public void appendThermal");
+        String append = between(text, "public long append(JsonObject snapshot)", "public void appendThermal");
         String thermal = between(text, "public void appendThermal", "public void appendSystemBasics");
         String system = between(text, "public void appendSystemBasics", "public void appendIoMetrics");
         String io = between(text, "public void appendIoMetrics", "private void appendOptionalPoint");
@@ -433,6 +433,11 @@ class LiveHistoryStoreTest {
         assertFalse(io.contains("compactForFlush"), "appendIoMetrics must not compact under the store lock");
         assertFalse(text.contains("COMPACT_INTERVAL_SEC"), "there must not be a second compact timer");
         assertFalse(text.contains("Thread.sleep"), "production compact must not sleep");
+    }
+
+    /** Raw points held, before any bucketing on the way out. */
+    private static int rawCount(LiveHistoryStore store, String key) {
+        return store.snapshotForFlush().series().get(key).size();
     }
 
     private static int seriesCount(LiveHistoryStore store, String key) {
@@ -460,5 +465,129 @@ class LiveHistoryStoreTest {
             idx = end + 2;
         }
         assertTrue(calls > 0, method + " must append points");
+    }
+
+    @Test
+    void appendReturnsTheStampedEpoch() {
+        LiveHistoryStore store = new LiveHistoryStore();
+        store.configure(1, 24, 30, tempDir.resolve("live-history.json"));
+        store.setClockForTest(() -> 1_700_000_000L);
+        JsonObject snap = new JsonObject();
+        snap.addProperty("mspt", 3.5);
+        assertEquals(1_700_000_000L, store.append(snap));
+        var mspt = store.snapshotForFlush().series().get("mspt");
+        assertEquals(1_700_000_000L, mspt.get(mspt.size() - 1).epochSec());
+    }
+
+    private LiveHistoryStore storeWithMemSeries(long now) {
+        LiveHistoryStore store = new LiveHistoryStore();
+        store.configure(1, 24, 30, tempDir.resolve("live-history.json"));
+        store.setClockForTest(() -> now);
+        store.setWindowClockForTest(() -> now);
+        for (int i = 0; i < 2000; i++) {
+            store.appendSystemBasics(now - (1999L - i) * 5L, (double) i, null, null, null);
+        }
+        return store;
+    }
+
+    @Test
+    void windowSliceMatchesLinearFilter() {
+        long now = 1_700_000_000L;
+        LiveHistoryStore store = storeWithMemSeries(now);
+        for (long windowSec : new long[] {60L, 600L, 10_000L}) {
+            int minutes = (int) (windowSec / 60L);
+            JsonObject s = windowSec == 10_000L ? store.getSamplesForMinutes(167, 5000) : store.getSamplesForMinutes(minutes, 5000);
+            long span = windowSec == 10_000L ? 167L * 60L : windowSec;
+            JsonArray arr = s.getAsJsonArray("mem_available_gb");
+            int expected = 0;
+            for (int i = 0; i < 2000; i++) {
+                if (now - (1999L - i) * 5L >= now - span) {
+                    expected++;
+                }
+            }
+            // The answer is clock-aligned buckets of the raw points inside the window (cut at a bucket edge).
+            int width = LiveBuckets.widthSec(span, 5000);
+            long cutoff = LiveBuckets.alignedCutoff(now, span, width);
+            LiveBuckets.Accumulator acc = new LiveBuckets.Accumulator(width);
+            for (int i = 0; i < 2000; i++) {
+                long t = now - (1999L - i) * 5L;
+                if (t >= cutoff) {
+                    acc.addRaw(t, i);
+                }
+            }
+            JsonArray want = acc.toJson();
+            assertEquals(want, arr, "window " + span);
+            assertEquals(width, s.get("bucket_sec").getAsInt());
+            assertTrue(expected >= arr.size());
+            assertEquals(1999.0, arr.get(arr.size() - 1).getAsJsonObject().get("max").getAsDouble(), 0.001);
+        }
+    }
+
+    @Test
+    void appendIsNotBlockedWhileDownsampling() throws Exception {
+        long now = 1_700_000_000L;
+        LiveHistoryStore store = storeWithMemSeries(now);
+        CountDownLatch inHook = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        store.afterSliceHookForTest = () -> {
+            inHook.countDown();
+            try {
+                release.await(20, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        };
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(2);
+        try {
+            var reader = pool.submit(() -> store.getSamplesForMinutes(10, 5000));
+            assertTrue(inHook.await(5, TimeUnit.SECONDS), "hook not reached");
+            JsonObject snap = new JsonObject();
+            snap.addProperty("mspt", 4.0);
+            var writer = pool.submit(() -> store.append(snap));
+            try {
+                writer.get(1, TimeUnit.SECONDS);
+            } finally {
+                release.countDown();
+            }
+            reader.get(10, TimeUnit.SECONDS);
+        } finally {
+            release.countDown();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void windowWithNoPointsInItIsEmptyNotTheWholeSeries() {
+        long now = 1_700_000_000L;
+        LiveHistoryStore store = new LiveHistoryStore();
+        store.configure(1, 24, 30, tempDir.resolve("live-history.json"));
+        store.setClockForTest(() -> now);
+        store.setWindowClockForTest(() -> now);
+        for (int i = 0; i < 20; i++) {
+            store.appendSystemBasics(now - 7200L - i * 5L, (double) i, null, null, null);
+        }
+        JsonObject s = store.getSamplesForMinutes(10, 5000);
+        assertEquals(0, s.getAsJsonArray("mem_available_gb").size());
+    }
+
+    @Test
+    void pointsAtTheWindowStartAreKeptWhenSeveralShareOneSecond() {
+        long now = 1_700_000_000L;
+        long start = now - 600L;
+        LiveHistoryStore store = new LiveHistoryStore();
+        store.configure(1, 24, 30, tempDir.resolve("live-history.json"));
+        store.setClockForTest(() -> now);
+        store.setWindowClockForTest(() -> now);
+        // Thermal points are appended as given. The slow readings merge two points in one second, so they would hide the case.
+        store.appendThermal(start - 1, 1.0, null);
+        store.appendThermal(start, 2.0, null);
+        store.appendThermal(start, 3.0, null);
+        store.appendThermal(start + 1, 4.0, null);
+        JsonArray arr = store.getSamplesForMinutes(10, 5000).getAsJsonArray("thermal_package");
+        // 600 s over 5 s buckets: the window starts on a bucket edge. The point before it is out; the three after share one bucket.
+        assertEquals(1, arr.size(), "the point before the start is out, the three after it are one bucket");
+        JsonObject b = arr.get(0).getAsJsonObject();
+        assertEquals(3.0, b.get("avg").getAsDouble(), 0.001);
+        assertEquals(4.0, b.get("max").getAsDouble(), 0.001);
     }
 }

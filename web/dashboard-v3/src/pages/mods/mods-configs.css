@@ -1,0 +1,108 @@
+/* Configs tab: mods with config files on the left, the selected mod's files on the right. */
+.mc-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* The list stays in view and scrolls inside itself; only the file side scrolls the page. */
+.mc-side {
+  position: sticky;
+  top: var(--mc-stick-top, 72px);
+  /* --mc-side-max is set from the measured top of the column (ModsConfigsTab); the fallback is a guess. */
+  max-height: var(--mc-side-max, calc(100dvh - var(--mc-stick-top, 72px) - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mc-search {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  background: var(--s2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 15px;
+}
+
+.mc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--s1);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.mc-list li + li { border-top: 1px solid var(--hair); }
+
+.mc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  box-sizing: border-box;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.mc-item:hover { background: rgb(var(--ink-rgb) / 0.04); }
+.mc-item[aria-current='true'] {
+  background: rgb(var(--ink-rgb) / 0.06);
+  box-shadow: inset 2px 0 0 var(--amber);
+}
+.mc-item:focus-visible, .mc-search:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+
+.mc-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.mc-count { font-family: var(--font-mono); font-size: 13px; color: var(--mute); }
+.mc-edited { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
+
+.mc-legend { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mute); }
+.mc-about { margin-top: var(--sp-gap-2); }
+.mc-none { margin: 0; font-size: 15px; color: var(--body); }
+
+.mc-main { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.mc-main-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mc-main-title { margin: 0; font-size: 20px; font-weight: 600; }
+.mc-note { margin: 0; font-size: 14px; }
+
+.mc-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.mc-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.mc-card-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mc-card-name { font-family: var(--font-mono); font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.mc-card-meta { font-size: 13px; }
+
+@media (max-width: 900px) {
+  .mc-layout { grid-template-columns: minmax(0, 1fr); }
+  .mc-side { position: static; max-height: none; }
+  .mc-list { max-height: 40vh; }
+}

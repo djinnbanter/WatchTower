@@ -1,0 +1,32 @@
+# Fabric Loader refused the mod set. One row per server. Does not replace crash.fml.preload-incompatible.
+id: issue.known.fabric-incompatible-mods
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [fabric]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.fabric-incompatible-mods
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Fabric found mods that do not fit together"
+  summary: "Fabric Loader stopped the server because some mods do not fit the game version or each other."
+  fix_steps:
+    - "Stop the server and copy the server folder somewhere safe."
+    - "Open latest.log and read the lines under \"A potential solution has been determined\". They say which mod to add, replace or remove, and which version."
+    - "Install or update the mod that line names. Fabric API and Fabric Loader count too. Use files made for your exact Minecraft version, from Modrinth or CurseForge. On a host panel, choose the newer Fabric Loader version there."
+    - "If a line says two mods conflict, remove one of them."
+    - "Start the server again and check the error is gone."
+tests:
+  - must_match: [known-fabric-incompatible-mods]
+  - must_not_match: [known-fabric-incompatible-mods-near-miss]

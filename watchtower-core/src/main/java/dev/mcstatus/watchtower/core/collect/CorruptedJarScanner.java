@@ -70,38 +70,56 @@ public final class CorruptedJarScanner {
         if (modsDir == null || !Files.isDirectory(modsDir)) {
             return hits;
         }
+        List<Path> jars = new ArrayList<>();
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(modsDir, "*.jar")) {
             for (Path jar : stream) {
-                String name = jar.getFileName().toString();
-                if (!Files.isRegularFile(jar)) {
-                    hits.add(new Hit(name, "not_file", "not a regular file", guessModId(name), "zip_walk"));
-                    continue;
-                }
-                try {
-                    long size = Files.size(jar);
-                    if (size <= 0) {
-                        hits.add(new Hit(name, "empty", "jar file is empty", guessModId(name), "zip_walk"));
-                        continue;
-                    }
-                    try (ZipFile zip = new ZipFile(jar.toFile())) {
-                        if (!zip.entries().hasMoreElements()) {
-                            hits.add(new Hit(name, "empty", "zip has no entries", guessModId(name), "zip_walk"));
-                        }
-                    }
-                } catch (ZipException e) {
-                    hits.add(new Hit(name, "zip_error",
-                            e.getMessage() != null ? e.getMessage() : "ZipException",
-                            guessModId(name), "zip_walk"));
-                } catch (IOException e) {
-                    hits.add(new Hit(name, "io_error",
-                            e.getMessage() != null ? e.getMessage() : "IOException",
-                            guessModId(name), "zip_walk"));
-                }
+                jars.add(jar);
             }
         } catch (IOException e) {
             hits.add(new Hit(modsDir.toString(), "io_error",
                     e.getMessage() != null ? e.getMessage() : "cannot list mods",
                     null, "zip_walk"));
+            return hits;
+        }
+        hits.addAll(checkJars(jars));
+        return hits;
+    }
+
+    /**
+     * Checks each jar and reports problems in file-name order. The folder listing comes back in a
+     * different order on Windows and Linux, so the order is fixed here and the report reads the same everywhere.
+     */
+    static List<Hit> checkJars(List<Path> found) {
+        List<Hit> hits = new ArrayList<>();
+        List<Path> jars = new ArrayList<>(found);
+        jars.sort(java.util.Comparator.comparing((Path p) -> p.getFileName().toString(), String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(p -> p.getFileName().toString()));
+        for (Path jar : jars) {
+            String name = jar.getFileName().toString();
+            if (!Files.isRegularFile(jar)) {
+                hits.add(new Hit(name, "not_file", "not a regular file", guessModId(name), "zip_walk"));
+                continue;
+            }
+            try {
+                long size = Files.size(jar);
+                if (size <= 0) {
+                    hits.add(new Hit(name, "empty", "jar file is empty", guessModId(name), "zip_walk"));
+                    continue;
+                }
+                try (ZipFile zip = new ZipFile(jar.toFile())) {
+                    if (!zip.entries().hasMoreElements()) {
+                        hits.add(new Hit(name, "empty", "zip has no entries", guessModId(name), "zip_walk"));
+                    }
+                }
+            } catch (ZipException e) {
+                hits.add(new Hit(name, "zip_error",
+                        e.getMessage() != null ? e.getMessage() : "ZipException",
+                        guessModId(name), "zip_walk"));
+            } catch (IOException e) {
+                hits.add(new Hit(name, "io_error",
+                        e.getMessage() != null ? e.getMessage() : "IOException",
+                        guessModId(name), "zip_walk"));
+            }
         }
         return hits;
     }

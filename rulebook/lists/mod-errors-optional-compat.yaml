@@ -1,0 +1,12 @@
+# Words that mark a mod-log error line as optional compat data, not a broken mod: a recipe or loot table that a mod or
+# pack ships for another mod that is not installed, and that the game skips on purpose. A row whose line has one of
+# these words is info, never a warning. Each item is plain text, matched without case anywhere in the line.
+# A line that names an id of a mod that is not loaded is optional data too; that check needs the server's mod list and
+# is skipped when the list is not known, so a real error is never hidden (NamespaceRelevance).
+- name: list.mod_errors.optional_compat_skip
+  items:
+    - conditions not met
+    - modid:example
+    - optional dependency
+    - optional data map
+    - data map entry for an absent

@@ -1,0 +1,17 @@
+{
+  "route": "/api/update/check",
+  "fields": {
+    "current": ["string"],
+    "enabled": ["boolean"],
+    "error": {"types":["string"],"optional":true,"source":"live"},
+    "latest_version": {"types":["string"],"optional":true},
+    "modrinth_url": ["string"],
+    "published_at": {"types":["string"],"optional":true},
+    "refreshing": ["boolean"],
+    "update_available": ["boolean"],
+    "urls": {"types":["object"],"optional":true},
+    "urls.github": ["string"],
+    "urls.modrinth": ["string"],
+    "urls.release_page": ["string"]
+  }
+}

@@ -76,8 +76,10 @@ class SqliteSchemaTest {
                 }
             }
             assertEquals("minute_epoch", cols.get(0));
-            assertEquals("extra", cols.get(cols.size() - 1));
-            assertEquals(24, cols.size());
+            // v1 shipped with extra last; step 3 appends heap_after_gc_pct_avg after it, in every file.
+            assertEquals("heap_after_gc_pct_avg", cols.get(cols.size() - 1));
+            assertEquals("extra", cols.get(cols.size() - 2));
+            assertEquals(25, cols.size());
         }
     }
 
@@ -122,7 +124,7 @@ class SqliteSchemaTest {
     }
 
     @Test
-    void failingStepKeepsPreviousVersion() throws Exception {
+    void failingStepRollsBackEveryStep() throws Exception {
         List<SqliteMigrations.Step> steps = List.of(
             new SqliteMigrations.Step(2, c -> {
                 try (Statement s = c.createStatement()) {
@@ -138,8 +140,9 @@ class SqliteSchemaTest {
         try (Connection c = SqliteTestSupport.openFile(dir.resolve("f.db"))) {
             SqliteSchema.createVersion1(c);
             assertThrows(SQLException.class, () -> SqliteMigrations.upgrade(c, 1, steps));
-            assertEquals(2, SqliteSchema.readUserVersion(c));
-            assertTrue(tables(c).contains("two"));
+            // one transaction for the whole upgrade (spec 3.2): the file never rests between versions
+            assertEquals(1, SqliteSchema.readUserVersion(c));
+            assertFalse(tables(c).contains("two"));
             assertFalse(tables(c).contains("three"));
             assertTrue(c.getAutoCommit());
         }

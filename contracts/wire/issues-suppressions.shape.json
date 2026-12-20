@@ -1,0 +1,12 @@
+{
+  "route": "/api/issues/suppressions",
+  "fields": {
+    "conf_ids": ["array"],
+    "conf_ids[]": ["string"],
+    "merged": ["array"],
+    "merged[]": ["object"],
+    "merged[].id": ["string"],
+    "merged[].source": ["string"],
+    "state": ["array"]
+  }
+}

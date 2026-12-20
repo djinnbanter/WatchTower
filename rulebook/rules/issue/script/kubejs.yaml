@@ -1,0 +1,29 @@
+# A script or datapack failed without a crash. This is the old live check SILENT_FAIL:<kind>|<path>: one row per failing file and
+# line. The fix steps match SilentFailSignatures (a test pins them). The row's severity is the one the log scan gave.
+id: issue.script.kubejs
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: kubejs
+    - fact: silent_fail.summary
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.location]
+text:
+  title: KubeJS script error
+  summary: "{silent_fail.summary}"
+  fix_steps:
+    - "Back up the server first. Then open the script at the reported path and fix the line it names."
+    - "Run /kubejs reload server-scripts (or /reload, which also reloads recipes and tags) after fixing it. On 1.20.1 and older the command is /kubejs reload server_scripts. Errors in startup scripts need /kubejs reload startup-scripts or a server restart. Then open logs/kubejs/server.log to confirm the error is gone."

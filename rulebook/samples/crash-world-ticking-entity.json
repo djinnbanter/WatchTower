@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.ticking.kind": "entity",
+    "crash.ticking.type": "minecraft:zombie",
+    "crash.ticking.pos": "10, 64, -4",
+    "crash.ticking.player": false
+  }
+}

@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.ops;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -73,8 +73,9 @@ class ActivityLedgerScannerTest {
                 + logLine("Alex joined the game") + "\n", StandardCharsets.UTF_8, java.nio.file.StandardOpenOption.APPEND);
         ActivityLedgerScanner.ScanResult third = ActivityLedgerScanner.scanIncremental(
                 server.toString(), statePath, 50);
-        assertEquals(1, third.newCount());
-        assertEquals("Alex", str(third.events().get(0), "detail"));
+        assertEquals(2, third.newCount());
+        assertEquals("Steve", str(third.events().get(0), "detail"));
+        assertEquals("Alex", str(third.events().get(1), "detail"));
 
         JsonObject offset = StateManager.getActivityLogOffset(statePath);
         assertTrue(offset.has("byte_offset"));

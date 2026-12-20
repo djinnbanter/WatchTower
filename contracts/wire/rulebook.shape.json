@@ -1,0 +1,30 @@
+{
+  "route": "/api/rulebook",
+  "fields": {
+    "merged_version": ["string"],
+    "needs_newer": ["number"],
+    "paused": ["number"],
+    "sources": ["array"],
+    "sources[]": ["object"],
+    "sources[].diagnostics": ["number"],
+    "sources[].messages": ["array"],
+    "sources[].rules": ["number"],
+    "sources[].source": ["string"],
+    "sources[].version": ["string","null"],
+    "switched_off": ["number"],
+    "update": ["object"],
+    "update.current_version": ["null"],
+    "update.import_reason": ["null"],
+    "update.import_result": ["null"],
+    "update.last_check_at": ["null"],
+    "update.last_reason": ["string","null"],
+    "update.last_reason_code": ["string","null"],
+    "update.last_result": ["string","null"],
+    "update.loaded_at": ["null"],
+    "update.loaded_version": ["null"],
+    "update.pin": ["null"],
+    "update.previous_version": ["null"],
+    "update.source": ["string"],
+    "update.updates_enabled": ["boolean"]
+  }
+}

@@ -1,0 +1,54 @@
+# A world or chunk file would not load: the saved data is cut short or damaged.
+# The text facts used here are lower case, so the patterns are lower case too.
+# A GZIP error is not matched here (LL4 task 12 review B1): GZIP is the format of player and level data, not of region
+# chunks, and the region advice would name the wrong file. crash.world.data-file-corrupt owns such a crash.
+id: crash.world.nbt-corrupt
+shows_on: crashes
+priority: 990
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - not:
+        fact: crash.text.combined
+        regex: 'not in gzip format'
+    - any:
+        - all:
+            - fact: crash.text.description
+              regex: '(?i)loading nbt|nbt data'
+            - fact: crash.text.combined
+              regex: 'zlib|eofexception'
+        - all:
+            - fact: crash.text.description
+              regex: '(?i)loading nbt|nbt data'
+            - any:
+                - fact: crash.text.combined
+                  regex: 'nbtio|chunkserializer'
+                - fact: crash.exception
+                  regex: '(?i)nbt'
+                - fact: crash.root_exception
+                  regex: '(?i)nbt'
+        - all:
+            - fact: crash.text.combined
+              regex: 'zlib|eofexception'
+            - any:
+                - fact: crash.text.combined
+                  regex: 'nbtio|chunkserializer'
+                - fact: crash.exception
+                  regex: '(?i)nbt'
+                - fact: crash.root_exception
+                  regex: '(?i)nbt'
+result:
+  type: world_nbt_corrupt
+  confidence: high
+meta:
+  family: host
+text:
+  summary: A world or chunk file is damaged, so the server could not read it.
+tests:
+  - must_match: [crash-world-nbt-corrupt]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]
+  - must_not_match_rule:
+      - { sample: crash-nbt-too-big, rule: crash.world.nbt-corrupt }
+      - { sample: crash-world-nbt-gzip-near-miss, rule: crash.world.nbt-corrupt }

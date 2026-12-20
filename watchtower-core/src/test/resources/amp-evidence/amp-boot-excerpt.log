@@ -1,0 +1,21 @@
+[25Nov2026 23:48:14.066] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.267, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430]
+[25Nov2026 23:48:14.638] [main/WARN] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Skipping jar. File /home/amp/.ampdata/instances/Minecraft02/Minecraft/mods/DistantHorizonsApi-7.2.0.jar is a Fabric mod and cannot be loaded
+[25Nov2026 23:48:16.780] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "DistantHorizonsApi-7.2.0_mapped_moj_1.21.1.jar" [locator: org.sinytra.connector.locator.ConnectorLocator@545de5a4]
+[25Nov2026 23:48:16.787] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "org.sinytra.connector-2.0.0-beta.17+1.21.1-mod.jar" [parent: , locator: org.sinytra.connector.locator.ConnectorLocator@545de5a4, reader: mod manifest]
+		Biomes O' Plenty 21.1.0.14 (biomesoplenty)
+		Blueprint 8.2.0 (blueprint)
+		Clumps 19.0.0.1 (clumps)
+		GlitchCore 2.1.0.2 (glitchcore)
+		Serene Seasons 10.1.0.9 (sereneseasons)
+		Sinytra Connector 2.0.0-beta.17+1.21.1 (connector)
+		TerraBlender 4.1.0.8 (terrablender)
+[25Nov2026 23:48:16.815] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod thirstcanteen does not exist!
+[25Nov2026 23:48:19.113] [main/WARN] [mixin/]: @Mixin target cn.mlus.thirst.content.thirst.PlayerThirstManager was not found thirstcanteen.mixins.json:MixinPlayerThirstManager from mod thirstcanteen
+[25Nov2026 23:48:19.114] [main/WARN] [mixin/]: Error loading class: cn/mlus/thirst/api/ThirstHelper (java.lang.ClassNotFoundException: cn.mlus.thirst.api.ThirstHelper)
+[25Nov2026 23:48:19.114] [main/WARN] [mixin/]: @Mixin target cn.mlus.thirst.api.ThirstHelper was not found thirstcanteen.mixins.json:MixinThirstHelper from mod thirstcanteen
+[25Nov2026 23:48:40.400] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_twilightforest_timewood - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: railways:track_twilightforest_timewood
+[25Nov2026 23:48:40.403] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_natures_spirit_cypress_wide - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: railways:track_natures_spirit_cypress_wide
+[25Nov2026 23:48:40.404] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_tfc_birch_wide - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: railways:track_tfc_birch_wide
+[25Nov2026 23:48:40.378] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_twilightforest_darkwood - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: railways:track_twilightforest_darkwood
+[25Nov2026 23:48:40.383] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_amber_fan_dyeing_catalyst
+[25Nov2026 23:48:40.382] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:createcasing:blocks/weathered_iron_slicer - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: createcasing:weathered_iron_slicer

@@ -2,6 +2,7 @@ package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,18 +15,20 @@ public final class ModHintEngine {
     private ModHintEngine() {
     }
 
-    public static JsonObject buildHintBundle(String modId, String topCategory, String sampleLine) {
+    public static JsonObject buildHintBundle(
+            String modId, String topCategory, String sampleLine, LimitResolver limits) {
         TechModLogClassifier.Hit techHit = sampleLine != null
                 ? TechModLogClassifier.classify(sampleLine)
                 : new TechModLogClassifier.Hit(TechModLogClassifier.TechCategory.NONE, null, null);
         if (techHit.category() != TechModLogClassifier.TechCategory.NONE) {
-            return techCardToBundle(techHit);
+            return techCardToBundle(techHit, limits);
         }
         return categoryBundle(modId, topCategory);
     }
 
-    public static List<String> buildHintStrings(String modId, String topCategory, String sampleLine) {
-        JsonObject bundle = buildHintBundle(modId, topCategory, sampleLine);
+    public static List<String> buildHintStrings(
+            String modId, String topCategory, String sampleLine, LimitResolver limits) {
+        JsonObject bundle = buildHintBundle(modId, topCategory, sampleLine, limits);
         List<String> hints = new ArrayList<>();
         if (bundle.has("hints")) {
             for (var el : bundle.getAsJsonArray("hints")) {
@@ -38,27 +41,22 @@ public final class ModHintEngine {
     public static JsonObject categoryBundle(String modId, String topCategory) {
         JsonObject out = new JsonObject();
         JsonArray hints = new JsonArray();
-        if ("recipe_compat".equals(topCategory) || "recipe_missing_item".equals(topCategory)) {
-            hints.add("Recipe errors often mean a missing dependency mod or version mismatch — compare with a known-good pack.");
-            hints.add("Open Mods → Log errors for sample lines and recipe/item ids.");
-        } else if ("mod_load_failed".equals(topCategory) || "mod_corrupt".equals(topCategory)) {
-            hints.add("Try removing and re-downloading the mod jar, or check NeoForge/mod version compatibility.");
-            hints.add("Open Mods → Log errors for the full sample lines.");
-        } else if ("registry_missing".equals(topCategory)) {
-            hints.add("Registry errors may clear after adding the mod that provides the missing block/item.");
-            hints.add("Open Mods → Log errors for sample lines naming the missing id.");
-        } else {
-            hints.add("Open Mods → Log errors for sample lines and any fix steps from the latest report.");
+        ModErrorCategory category = ModErrorCategory.LOGGER_ERROR;
+        for (ModErrorCategory c : ModErrorCategory.values()) {
+            if (c.id().equals(topCategory)) {
+                category = c;
+            }
         }
+        ModLogCause.issueSteps(modId, category, null, false).forEach(hints::add);
         out.add("hints", hints);
         return out;
     }
 
-    private static JsonObject techCardToBundle(TechModLogClassifier.Hit hit) {
+    private static JsonObject techCardToBundle(TechModLogClassifier.Hit hit, LimitResolver limits) {
         TechModHints.HintCard card = switch (hit.category()) {
-            case KUBEJS_SCRIPT -> TechModHints.kubejsScript();
-            case CREATE_CONTRAPTION -> TechModHints.createContraption();
-            case AE2_GRID -> TechModHints.ae2Grid();
+            case KUBEJS_SCRIPT -> TechModHints.kubejsScript(limits);
+            case CREATE_CONTRAPTION -> TechModHints.createContraption(limits);
+            case AE2_GRID -> TechModHints.ae2Grid(limits);
             case NONE -> null;
         };
         if (card == null) {

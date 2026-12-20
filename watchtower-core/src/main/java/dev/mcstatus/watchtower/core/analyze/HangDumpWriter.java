@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.util.Times;
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadInfo;
@@ -9,6 +10,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
@@ -20,7 +23,7 @@ public final class HangDumpWriter {
 
     public static final long MAX_BYTES = 2L * 1024L * 1024L;
     private static final DateTimeFormatter FILE_TS =
-            DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss").withZone(ZoneOffset.UTC);
+            Times.pattern("yyyyMMdd-HHmmss").withZone(ZoneOffset.UTC);
 
     private HangDumpWriter() {
     }
@@ -58,7 +61,7 @@ public final class HangDumpWriter {
                 System.arraycopy(bytes, 0, truncated, 0, truncated.length);
                 bytes = truncated;
             }
-            Files.write(file, bytes);
+            SafeFiles.write(file, bytes, Durability.SYNC);
             return Path.of(WatchtowerFiles.relativeHangDump(name));
         } catch (IOException | RuntimeException e) {
             return null;

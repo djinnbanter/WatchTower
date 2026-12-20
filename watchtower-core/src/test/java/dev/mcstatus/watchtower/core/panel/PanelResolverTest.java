@@ -1,9 +1,11 @@
 package dev.mcstatus.watchtower.core.panel;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.analyze.ReportPipeline;
-import dev.mcstatus.watchtower.core.collect.CraftyCollector;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.panel.CraftyCollector;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -92,6 +94,32 @@ class PanelResolverTest {
         PanelInfo info = resolve(Map.of("PANEL", "auto"), serverDir);
         assertEquals("amp", info.panelId());
         assertEquals(ampData.toString(), info.panelRoot());
+    }
+
+    /** AMP pack, 25 Nov 2026: the folder is lowercase "instances", the pack said Panel: none. */
+    @Test
+    void ampLowercaseInstancesPathIsDetected() {
+        Path ampData = temp.resolve("home/amp/.ampdata");
+        Path serverDir = ampData.resolve("instances/Minecraft02/Minecraft");
+        PanelInfo info = resolve(Map.of("PANEL", "auto"), serverDir);
+        assertEquals("amp", info.panelId());
+        assertEquals(ampData.toString(), info.panelRoot());
+    }
+
+    @Test
+    void ampCubecodersInstallPathIsDetected() {
+        Path root = temp.resolve("opt/cubecoders/amp");
+        Path serverDir = root.resolve("instances/Minecraft02/Minecraft");
+        PanelInfo info = resolve(Map.of("PANEL", "auto"), serverDir);
+        assertEquals("amp", info.panelId());
+        assertEquals(root.toString(), info.panelRoot());
+    }
+
+    @Test
+    void anInstancesFolderAloneIsNotAmp() {
+        Path serverDir = temp.resolve("home/someone/instances/Minecraft02/Minecraft");
+        PanelInfo info = resolve(Map.of("PANEL", "auto"), serverDir);
+        assertFalse("amp".equals(info.panelId()), info.panelId());
     }
 
     @Test
@@ -230,7 +258,7 @@ class PanelResolverTest {
     @Test
     void briefUnknownPanelDoesNotShowDown() {
         JsonObject staging = PanelBriefFixtures.baseStaging("unknown", false);
-        String brief = ReportPipeline.writeBrief(ReportPipeline.buildFacts(staging));
+        String brief = ReportPipeline.writeBrief(ReportPipeline.buildFacts(staging, limits()));
         assertTrue(brief.contains("Panel: unknown"));
         assertTrue(brief.contains("Panel: unknown") || brief.contains("AT A GLANCE"));
         int glanceIdx = brief.indexOf("AT A GLANCE");
@@ -240,9 +268,33 @@ class PanelResolverTest {
     }
 
     @Test
+    void unknownPanelRaisesNothing() {
+        JsonObject down = PanelBriefFixtures.baseStaging("crafty", false);
+        JsonObject downFacts = ReportPipeline.buildFacts(down, limits());
+        assertTrue(hasIssue(downFacts, "issue.panel.down"), "a known-down panel raises the row");
+
+        JsonObject unknown = PanelBriefFixtures.baseStaging("crafty", false);
+        unknown.getAsJsonObject("flags").remove("panel_running");
+        unknown.getAsJsonObject("flags").addProperty("panel_running_unknown", true);
+        JsonObject facts = ReportPipeline.buildFacts(unknown, limits());
+        assertFalse(hasIssue(facts, "issue.panel.down"), "an unprobed panel raises no panel-down row");
+        assertFalse(facts.getAsJsonObject("health").has("panel_running"),
+                "health.panel_running is left out when the panel state is unknown");
+    }
+
+    private static boolean hasIssue(JsonObject facts, String id) {
+        for (com.google.gson.JsonElement el : facts.getAsJsonArray("issues")) {
+            if (id.equals(el.getAsJsonObject().get("id").getAsString())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Test
     void briefNonePanelShowsNa() {
         JsonObject staging = PanelBriefFixtures.baseStaging("none", false);
-        String brief = ReportPipeline.writeBrief(ReportPipeline.buildFacts(staging));
+        String brief = ReportPipeline.writeBrief(ReportPipeline.buildFacts(staging, limits()));
         int glanceIdx = brief.indexOf("AT A GLANCE");
         String glanceSection = brief.substring(glanceIdx, Math.min(brief.length(), glanceIdx + 200));
         assertTrue(glanceSection.contains("n/a"));
@@ -252,15 +304,38 @@ class PanelResolverTest {
     @Test
     void briefPterodactylDownWhenDaemonBacked() {
         JsonObject staging = PanelBriefFixtures.baseStaging("pterodactyl", false);
-        String brief = ReportPipeline.writeBrief(ReportPipeline.buildFacts(staging));
+        String brief = ReportPipeline.writeBrief(ReportPipeline.buildFacts(staging, limits()));
         assertTrue(brief.contains("Panel process: NOT RUNNING"));
         int glanceIdx = brief.indexOf("AT A GLANCE");
         String glanceSection = brief.substring(glanceIdx, Math.min(brief.length(), glanceIdx + 200));
         assertTrue(glanceSection.contains("DOWN"));
     }
 
+    @Test
+    void unknownIsNotDown() throws Exception {
+        Path craftyRoot = temp.resolve("crafty-4");
+        Path serverDir = craftyRoot.resolve("servers/uuid-1");
+        Files.createDirectories(serverDir);
+        Files.createDirectories(craftyRoot.resolve("app"));
+        Files.writeString(craftyRoot.resolve("app/main.py"), "# crafty\n");
+        dev.mcstatus.watchtower.core.fs.ProcessRunner before = dev.mcstatus.watchtower.core.fs.ProcessRunner.shared();
+        try {
+            dev.mcstatus.watchtower.core.fs.ProcessRunner.useShared(
+                    new dev.mcstatus.watchtower.core.fs.ProcessRunner(null, ProcessChecksTest.missing()));
+            PanelInfo info = resolve(Map.of("PANEL", "auto"), serverDir);
+            assertFalse(info.panelRunning());
+            assertFalse(info.panelRunningKnown());
+        } finally {
+            dev.mcstatus.watchtower.core.fs.ProcessRunner.useShared(before);
+        }
+    }
+
     private static PanelInfo resolve(Map<String, String> conf, Path serverDir) {
         Map<String, String> map = new HashMap<>(conf);
         return PanelResolver.resolve(map, serverDir);
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

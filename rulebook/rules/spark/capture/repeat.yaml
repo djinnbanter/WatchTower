@@ -1,0 +1,18 @@
+# Every Spark profile gets the advice to capture the problem again later and compare the two.
+id: spark.capture.repeat
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.capture.is_allocation
+  present: true
+result:
+  verdict: capture_repeat
+  severity: info
+  data:
+    family: spark.rec-capture-repeat
+text:
+  title: Capture the problem again to compare
+  summary: "Takes a second profile later so the two can be compared."

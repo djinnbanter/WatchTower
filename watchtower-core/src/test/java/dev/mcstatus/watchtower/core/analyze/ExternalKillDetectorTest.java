@@ -3,7 +3,7 @@ package dev.mcstatus.watchtower.core.analyze;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import dev.mcstatus.watchtower.core.collect.KernelOomProbe;
+import dev.mcstatus.watchtower.core.collect.host.KernelOomProbe;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -107,6 +107,51 @@ class ExternalKillDetectorTest {
         assertEquals("high", verdict.get("confidence").getAsString());
     }
 
+    private static JsonObject panelEvent(String field, String value) {
+        JsonObject ev = new JsonObject();
+        ev.addProperty("type", "panel_command");
+        ev.addProperty("detail", "User ran kill_server");
+        if (field != null) {
+            ev.addProperty(field, value);
+        }
+        return ev;
+    }
+
+    private static JsonObject detectWithPanel(JsonObject event) {
+        JsonArray panel = new JsonArray();
+        panel.add(event);
+        return ExternalKillDetector.detect(
+                baseSession(), null, new KernelOomProbe.Result(true, new JsonArray()),
+                0, panel, "2026-07-28T21:20:00Z");
+    }
+
+    @Test
+    void untimedPanelEventDoesNotCount() {
+        JsonObject verdict = detectWithPanel(panelEvent(null, null));
+        assertTrue(ExternalKillDetector.isVerdict(verdict));
+        assertEquals("medium", verdict.get("confidence").getAsString());
+    }
+
+    @Test
+    void unparseableTimeDoesNotCount() {
+        JsonObject verdict = detectWithPanel(panelEvent("time", "not-a-time"));
+        assertTrue(ExternalKillDetector.isVerdict(verdict));
+        assertEquals("medium", verdict.get("confidence").getAsString());
+    }
+
+    @Test
+    void timedEventInWindowStillCounts() {
+        JsonObject verdict = detectWithPanel(panelEvent("time", "2026-07-28T21:14:30Z"));
+        assertEquals("panel_watchdog", verdict.get("subtype").getAsString());
+        assertEquals("high", verdict.get("confidence").getAsString());
+    }
+
+    @Test
+    void timedEventOutsideWindowDoesNotCount() {
+        JsonObject verdict = detectWithPanel(panelEvent("at", "2026-07-20T01:00:00Z"));
+        assertEquals("medium", verdict.get("confidence").getAsString());
+    }
+
     private static JsonObject baseSession() {
         JsonObject session = new JsonObject();
         session.addProperty("boot_at", "2026-07-28T18:00:00Z");
@@ -149,5 +194,23 @@ class ExternalKillDetectorTest {
             }
         }
         throw new IllegalStateException("Fixture not found: " + name + " (cwd=" + cwd + ")");
+    }
+
+    @Test
+    void wordsComeFromTextKeys() throws Exception {
+        CrashClassifierHintsTest.installMarkers();
+        try {
+            JsonObject oom = detectFromFixture(loadFixture("oom-journal.json"), null);
+            assertEquals("S:text.issue.external_kill_oom", oom.get("display_label").getAsString());
+            assertEquals("S:text.crash.external_kill.oom_plain", oom.get("plain_english").getAsString());
+            assertEquals("S:text.crash.external_kill.oom_cause", oom.get("likely_cause").getAsString());
+            JsonObject panel = detectFromFixture(loadFixture("panel-watchdog-no-evidence.json"), null);
+            assertEquals("S:text.issue.external_kill_panel", panel.get("display_label").getAsString());
+            assertEquals("S:text.crash.external_kill.panel_plain", panel.get("plain_english").getAsString());
+            assertEquals("S:text.crash.external_kill.panel_cause", panel.get("likely_cause").getAsString());
+        } finally {
+            dev.mcstatus.watchtower.core.rulebook.RulebookText.install(
+                    dev.mcstatus.watchtower.core.rulebook.RulebookService.builtin().current());
+        }
     }
 }

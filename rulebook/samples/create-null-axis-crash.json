@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.lang.NullPointerException: Cannot invoke \"Object.toString()\" because mf.axis is null\n\tat com.simibubi.create.content.contraptions.ContraptionCollider.collideEntities(ContraptionCollider.java:120)",
+    "mods.installed_ids": [
+      "create",
+      "flywheel"
+    ]
+  }
+}

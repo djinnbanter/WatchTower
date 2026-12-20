@@ -1,0 +1,311 @@
+:root {
+  --bg: #0A0A0B;
+  --s1: #121214;
+  --s2: #18181B;
+  --ink: #F4EFE4;
+  --body: #D9D3C6;
+  --mute: #A8A297;
+  --faint: #8C877D;
+  --hair: rgba(244,239,228,0.14);
+  --line: rgba(244,239,228,0.28);
+  --row-alt: rgba(244,239,228,0.03);
+  --amber: #F5A524;
+  --amber-hover: #FFC25C;
+  --needs: #F2D24B;
+  --needs-line: rgba(242,210,75,0.55);
+  --serious: #FF7A6B;
+  --good: #34D399;
+  --cream: #F2ECDF;
+  --scroll-thumb: rgba(244,239,228,0.28);
+  --scroll-thumb-hover: rgba(244,239,228,0.5);
+  --scroll-track: transparent;
+
+  --ch-tps: #4FB286;
+  --ch-players: #8C877D;
+  --ch-heap: #7A8470;
+  --ch-cpu: #B59A72;
+  --ch-disk: #3F96A6;
+  --ch-sand: #C9C2B2;
+
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'Archivo Variable', 'Inter Variable', sans-serif;
+  --font-wordmark: 'Bungee', sans-serif;
+
+  --rail-w: 248px;
+  --radius: 3px;
+
+  /* Spacing scale (P2). Pages and the kit read these; no one-off paddings. */
+  --sp-gutter: 40px;
+  --sp-panel-x: 24px;
+  --sp-head-top: 22px;
+  --sp-body-top: 18px;
+  --sp-body-bottom: 22px;
+  --sp-body-big: 24px;
+  --sp-row-dense: 8px;
+  /* Reading line height. Roomy spacing raises both (data-spacing on <html>). */
+  --lh-long: 1.55;
+  --lh-doc: 1.6;
+  --para-gap: 14px;
+  /* 1 while animations run, 0 when the account asks for less motion (data-motion on <html>). */
+  --motion: 1;
+  --sp-row: 14px;
+  --sp-row-link: 18px;
+  --sp-ctl-s: 12px;
+  --sp-ctl-m: 14px;
+  --sp-ctl-l: 20px;
+  --sp-gap-1: 6px;
+  --sp-gap-2: 8px;
+  --sp-gap-3: 12px;
+  --sp-gap-4: 16px;
+}
+
+:root {
+  --rail-bg: #0A0A0B;
+  --ink-rgb: 244 239 228;
+  --needs-rgb: 242 210 75;
+  --serious-rgb: 255 122 107;
+  --good-rgb: 52 211 153;
+  --needs-fill: #F2D24B;
+  --serious-fill: #FF7A6B;
+  --good-fill: #34D399;
+  --on-fill: #0A0A0B;
+  --on-ink: #0A0A0B;
+  --accent-ink: #F5A524;
+  --accent-rgb: 245 165 36;
+
+  --act-crash: #FF7A6B;
+  --act-problem: #F2D24B;
+  --act-change: #F4EFE4;
+  --act-server: #8C877D;
+  --act-player: #5E5A52;
+  --act-command: #46433D;
+  --act-backup: #33312D;
+  --act-border: #8C877D;
+  --ph-1: #4D7C72;
+  --ph-2: #7A8470;
+  --ph-3: #6B7785;
+  --ph-4: #8C7A5B;
+  --ph-5: #5A6F82;
+  --wash-disk-other: #4A4740;
+
+  --cube-serious-t: #FFB3A8;
+  --cube-serious-l: #FF7A6B;
+  --cube-serious-r: #C2493B;
+  --cube-needs-t: #FFD98A;
+  --cube-needs-l: #F2D24B;
+  --cube-needs-r: #C77F12;
+  --cube-neutral-t: #8C877D;
+  --cube-neutral-l: #6E6A62;
+  --cube-neutral-r: #4F4C46;
+  --cube-good-t: #7BE6BD;
+  --cube-good-l: #34D399;
+  --cube-good-r: #1F9D63;
+
+  --hazard-a: #F5A524;
+  --hazard-b: #0A0A0B;
+
+  --boot-glow: #151517;
+  --wm-watch: #EFE8D8;
+  --wm-watch-shadow: #7A7364;
+  --wm-off: #BDB4A2;
+  --wm-off-shadow: #7A7364;
+  --wm-mid: #D9AD63;
+  --wm-mid-shadow: #826135;
+  --wm-on: #F5A524;
+  --wm-on-shadow: #8A4F06;
+  --mk-1t: #E4DDCC;
+  --mk-1l: #CFC6B4;
+  --mk-1r: #9E9684;
+  --mk-2t: #F7F2E6;
+  --mk-2l: #EFE8D8;
+  --mk-2r: #BDB4A2;
+  --mk-3t: #FFD98A;
+  --mk-3l: #F5A524;
+  --mk-3r: #C77F12;
+
+  --radius-ctl: 2px;
+  --radius-panel: 4px;
+  color-scheme: dark;
+}
+
+[data-theme='black'] {
+  /* Pure black. Panels are told apart by outline, not fill. --s2 is the one lifted shade
+     for hover, raised rows, inputs and tooltips. Dark stays as above. */
+  --boot-glow: #000000;
+  --bg: #000000;
+  --rail-bg: #000000;
+  --s1: #000000;
+  --s2: #0E0E10;
+  --hair: rgba(244,239,228,0.26);
+  --line: rgba(244,239,228,0.42);
+  --row-alt: rgba(244,239,228,0.035);
+  --scroll-thumb: rgba(244,239,228,0.42);
+  --scroll-thumb-hover: rgba(244,239,228,0.62);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --boot-glow: #FBF8F1;
+  --scroll-thumb: rgba(43,40,34,0.32);
+  --scroll-thumb-hover: rgba(43,40,34,0.55);
+  --wm-watch: #2B2822;
+  --wm-watch-shadow: #BDB4A2;
+  --wm-off: #8A857A;
+  --wm-off-shadow: #C9C2B2;
+  --wm-mid: #A5691A;
+  --wm-mid-shadow: #D9C9A8;
+  --wm-on: #8A4F06;
+  --wm-on-shadow: #D9C9A8;
+  --mk-1t: #A39C8C;
+  --mk-1l: #857E70;
+  --mk-1r: #625C50;
+  --mk-2t: #6F695C;
+  --mk-2l: #4F4A40;
+  --mk-2r: #2B2822;
+  --mk-3t: #F0A22A;
+  --mk-3l: #D98A0C;
+  --mk-3r: #A85F08;
+  --bg: #F2ECDF;
+  --rail-bg: #E9E2D2;
+  --s1: #FBF8F1;
+  --s2: #FFFFFF;
+  --ink: #0A0A0B;
+  --body: #2B2822;
+  --mute: #46423B;
+  --faint: #625D53;
+  --hair: rgba(10,10,11,0.14);
+  --line: rgba(10,10,11,0.24);
+  --row-alt: rgba(10,10,11,0.035);
+  --ink-rgb: 10 10 11;
+  --on-ink: #F2ECDF;
+  --needs: #6F5300;
+  --serious: #B42318;
+  --good: #0B6B47;
+  --needs-rgb: 111 83 0;
+  --serious-rgb: 180 35 24;
+  --good-rgb: 11 107 71;
+  --needs-line: rgba(111,83,0,0.55);
+  --accent-ink: #7F4F00;
+  --accent-rgb: 127 79 0;
+  --ch-tps: #1F8A5C;
+  --ch-players: #6B665C;
+  --ch-heap: #5E6A52;
+  --ch-cpu: #8A6E3F;
+  --ch-disk: #1F7488;
+  --ch-sand: #7C766A;
+  --act-crash: #E06B5E;
+  --act-problem: #A28D32;
+  --act-change: #3B372E;
+  --act-server: #625D53;
+  --act-player: #8A857A;
+  --act-command: #A8A397;
+  --act-backup: #C5BFB2;
+  --act-border: #625D53;
+  --wash-disk-other: #C9C2B2;
+  color-scheme: light;
+}
+
+[data-accent='amber'] {
+  --amber: #F5A524;
+  --amber-hover: #FFC25C;
+  --accent-ink: #F5A524;
+  --accent-rgb: 245 165 36;
+}
+
+[data-accent='signal'] {
+  --amber: #4C8DFF;
+  --amber-hover: color-mix(in srgb, var(--amber) 80%, white);
+  --accent-ink: #4C8DFF;
+  --accent-rgb: 76 141 255;
+}
+
+[data-accent='teal'] {
+  --amber: #2DD4BF;
+  --amber-hover: color-mix(in srgb, var(--amber) 80%, white);
+  --accent-ink: #2DD4BF;
+  --accent-rgb: 45 212 191;
+}
+
+[data-accent='violet'] {
+  --amber: #A78BFA;
+  --amber-hover: color-mix(in srgb, var(--amber) 80%, white);
+  --accent-ink: #A78BFA;
+  --accent-rgb: 167 139 250;
+}
+
+[data-accent='rose'] {
+  --amber: #FB7185;
+  --amber-hover: color-mix(in srgb, var(--amber) 80%, white);
+  --accent-ink: #FB7185;
+  --accent-rgb: 251 113 133;
+}
+
+[data-accent='green'] {
+  --amber: #4ADE80;
+  --amber-hover: color-mix(in srgb, var(--amber) 80%, white);
+  --accent-ink: #4ADE80;
+  --accent-rgb: 74 222 128;
+}
+
+[data-accent='coral'] {
+  --amber: #FB923C;
+  --amber-hover: color-mix(in srgb, var(--amber) 80%, white);
+  --accent-ink: #FB923C;
+  --accent-rgb: 251 146 60;
+}
+
+[data-accent='slate'] {
+  --amber: #94A3B8;
+  --amber-hover: color-mix(in srgb, var(--amber) 80%, white);
+  --accent-ink: #94A3B8;
+  --accent-rgb: 148 163 184;
+}
+
+[data-theme='light'][data-accent='amber'] {
+  --amber: #F5A524;
+  --accent-ink: #7F4F00;
+  --accent-rgb: 127 79 0;
+}
+
+[data-theme='light'][data-accent='signal'] {
+  --amber: #4C8DFF;
+  --accent-ink: #1F5FD1;
+  --accent-rgb: 31 95 209;
+}
+
+[data-theme='light'][data-accent='teal'] {
+  --amber: #2DD4BF;
+  --accent-ink: #086D61;
+  --accent-rgb: 8 109 97;
+}
+
+[data-theme='light'][data-accent='violet'] {
+  --amber: #A78BFA;
+  --accent-ink: #6144CC;
+  --accent-rgb: 97 68 204;
+}
+
+[data-theme='light'][data-accent='rose'] {
+  --amber: #FB7185;
+  --accent-ink: #B42A44;
+  --accent-rgb: 180 42 68;
+}
+
+[data-theme='light'][data-accent='green'] {
+  --amber: #4ADE80;
+  --accent-ink: #176E33;
+  --accent-rgb: 23 110 51;
+}
+
+[data-theme='light'][data-accent='coral'] {
+  --amber: #FB923C;
+  --accent-ink: #A8400A;
+  --accent-rgb: 168 64 10;
+}
+
+[data-theme='light'][data-accent='slate'] {
+  --amber: #94A3B8;
+  --accent-ink: #475569;
+  --accent-rgb: 71 85 105;
+}

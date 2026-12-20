@@ -1,0 +1,34 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "ram_sizing",
+    "result": {
+      "advice": "Heap peaked around 8.0 GB of 12 GB — sizing looks about right for this window.",
+      "envelope": "unknown",
+      "gc_verdict": "healthy",
+      "gc_verdict_source": "window",
+      "headroom_gb": 4.0,
+      "heap_pressure_pct_avg": 54,
+      "heap_pressure_pct_p95": 60,
+      "heap_used_gb_avg": 7.2,
+      "heap_used_gb_p95": 8,
+      "heap_used_gb_peak": 8,
+      "ram_upgrade_blocked": false,
+      "sample_minutes": 10000,
+      "span_days": 7.5,
+      "sufficient_data": true,
+      "verdict": "right_sized",
+      "window": "7d",
+      "xmx_gb": 12.0,
+      "xmx_source": "live"
+    }
+  },
+  "case": "advice-ram-right-sized",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

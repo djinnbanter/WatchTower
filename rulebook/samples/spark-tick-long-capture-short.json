@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "spark.tick.tps_1m": 20,
+    "spark.tick.mspt_p95_1m": 20,
+    "spark.tick.mspt_max_5m": 5021.68,
+    "spark.timeline.worst_mspt": 4.89
+  }
+}

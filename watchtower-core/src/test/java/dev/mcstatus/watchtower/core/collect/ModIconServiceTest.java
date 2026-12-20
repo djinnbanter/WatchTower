@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader;
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReaderTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

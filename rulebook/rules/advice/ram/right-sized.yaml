@@ -1,0 +1,19 @@
+# Nothing above applies, so the heap size looks about right.
+id: advice.ram.right-sized
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: ram.envelope
+  present: true
+result:
+  verdict: right_sized
+  severity: info
+  data:
+    family: ram
+    upgrade_blocked: false
+text:
+  title: Heap size looks right
+  summary: The heap size looks about right for this window.

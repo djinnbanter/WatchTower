@@ -21,7 +21,7 @@ public final class TickMetrics {
     private static final int MAX_SAMPLES = 288;
 
     private static long tickStartNanos;
-    private static double smoothedMspt = 50.0;
+    private static double smoothedMspt = Double.NaN;
     private static boolean initialized;
     private static Instant sessionSince;
     private static final List<Double> sessionSamples = new ArrayList<>();
@@ -80,8 +80,9 @@ public final class TickMetrics {
         return new SoftHangDetector.TickStamp(lastTickAtMs, lastTickCount, phase);
     }
 
+    /** The smoothed tick time in ms, or NaN before the first tick has been measured. Never a made-up 50. */
     public static double smoothedMspt() {
-        return initialized ? smoothedMspt : 50.0;
+        return initialized ? smoothedMspt : Double.NaN;
     }
 
     public static WatchtowerSample.SessionMspt sessionMspt() {
@@ -106,7 +107,7 @@ public final class TickMetrics {
 
     public static void reset() {
         initialized = false;
-        smoothedMspt = 50.0;
+        smoothedMspt = Double.NaN;
         sessionSamples.clear();
         sessionSince = Instant.now();
         lastTickAtMs = System.currentTimeMillis();

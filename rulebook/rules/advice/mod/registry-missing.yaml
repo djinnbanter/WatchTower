@@ -1,0 +1,27 @@
+# Items, blocks or fluids are referenced but not registered. Rank 2.
+id: advice.mod.registry-missing
+shows_on: advice
+priority: 220
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: registry_missing
+result:
+  verdict: worth_a_look
+  severity: info
+  data:
+    family: mod
+    action: install
+    action_detail: text.dradvice.action_install
+    why: text.dradvice.mod_why_registry
+    fix: text.dradvice.mod_fix_registry
+    install_hint: text.dradvice.mod_hint_registry
+    worry_level: monitor
+    action_needed: false
+    should_worry: text.dradvice.mod_worry_harmless
+    explains: true
+text:
+  title: Some content names items this server does not have
+  summary: Some data names items, blocks or fluids that this server does not have. This is often optional content for a mod you did not install, and the world still loads. If the mod is installed, check that its version matches your pack.

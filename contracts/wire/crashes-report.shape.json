@@ -1,0 +1,9 @@
+{
+  "route": "/api/crashes/report",
+  "fields": {
+    "content": ["string"],
+    "file": ["string"],
+    "size": ["number"],
+    "truncated": ["boolean"]
+  }
+}

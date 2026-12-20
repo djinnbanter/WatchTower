@@ -16,6 +16,7 @@ public final class JsonMetricsStore implements MetricsStore {
     private final PerformanceRollupWriter rollups = new PerformanceRollupWriter();
     /** PerformanceRollupWriter has no getter for its path. */
     private volatile Path rollupsPath;
+    private int rawWindowHours = 24;
 
     public JsonMetricsStore() {
     }
@@ -29,6 +30,15 @@ public final class JsonMetricsStore implements MetricsStore {
     public void configureRollups(Path rollupsPath, int retentionDays, boolean enabled) {
         this.rollupsPath = rollupsPath;
         rollups.configure(rollupsPath, retentionDays, enabled);
+    }
+
+    @Override
+    public void configureRawWindow(int rawHours) {
+        rawWindowHours = LiveRawWindow.clampJson(rawHours);
+    }
+
+    int rawWindowHours() {
+        return rawWindowHours;
     }
 
     @Override

@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "quark",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "Caused by: ResourceLocationException - Non [a-z0-9/._-] character in path of location: quark:quark:example_option"
+    ]
+  }
+}

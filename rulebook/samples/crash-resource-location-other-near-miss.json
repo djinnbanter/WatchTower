@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "quark",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "net.minecraft.ResourceLocationException: Invalid namespace in location: Example Namespace:example_path"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+# The server could not bind its configured IP or port, stopping initialization.
+# Ranked in the host-reserved band (>= 965) so downstream mod rules cannot steal blame.
+id: crash.host.port-in-use
+shows_on: crashes
+priority: 966
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.text.scan
+      regex: '(?i)\*\*\*\* FAILED TO BIND TO PORT|java\.net\.BindException:'
+    - fact: crash.text.scan
+      regex: '(?i)Failed to initialize server'
+    - not: {fact: crash.text.scan, regex: '(?i)Cannot assign requested address'}
+result:
+  type: host_resource
+  confidence: high
+meta:
+  family: host
+  category: host_resource
+  blame: none
+text:
+  title: The server port is already in use
+  summary: The server could not bind to its configured IP or port because another process is already listening on it.
+  fix_steps:
+    - Check whether another Minecraft or Java process is already running on that port, and stop it. Wait for the old process to end before you start again.
+    - Before you edit server.properties, stop the server and copy the file somewhere safe.
+    - Leave server-ip empty in server.properties unless you must bind one local address.
+    - Only change server-port yourself if you run the server on your own machine. On a panel host, check the allocated port in the panel instead.
+tests:
+  - must_match: [crash-host-port-in-use]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-host-port-in-use-near-miss, crash-host-bind-address-bad]

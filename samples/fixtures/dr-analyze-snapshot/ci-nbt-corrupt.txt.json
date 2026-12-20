@@ -1,0 +1,128 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — World or chunk NBT data looks corrupt (ZLIB/EOF while loading). Restore the affected region from a backup.\n    → Stop the server and copy the whole world folder. Then find the file name in the lines around the error. If it is a region file (.mca), restore that file from a backup. If it is under playerdata, restore only that player's file. If it is level.dat, use level.dat_old.\n    → If you have no backup, removing a bad region file makes the game rebuild that area, and builds in it are lost.\n    → Check disk health; ZLIB/EOF errors often mean incomplete writes.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): nbt-corrupt.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "facts": {
+  "collection_warnings": [
+   "No log files found — add logs/latest.log for best results."
+  ],
+  "events": [
+   {
+    "detail": "java.io.EOFException: Unexpected end of ZLIB input stream",
+    "importance": 10,
+    "source": "upload",
+    "time": "2026-06-18T12:00:00.000Z",
+    "type": "crash_report"
+   }
+  ],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "critical",
+   "status_note": "Analyzed from uploaded export (server was not running)."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "NO_LOG_ACTIVITY",
+    "message": "No log activity found in the uploaded files.",
+    "severity": "warning"
+   },
+   {
+    "historical": false,
+    "id": "CRASH_REPORT",
+    "message": "New crash report(s): nbt-corrupt.txt",
+    "severity": "critical"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [
+    "No log files found — add logs/latest.log for best results."
+   ],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "log_had_activity_in_window": false,
+   "new_crash_reports": [
+    {
+     "description": "Loading NBT data",
+     "display_label": "java.io.EOFException: Unexpected end of ZLIB input stream",
+     "exception": "java.io.EOFException: Unexpected end of ZLIB input stream",
+     "file": "nbt-corrupt.txt",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.io.EOFException: Unexpected end of ZLIB input stream",
+     "summary": "Loading NBT data",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [
+    {
+     "category": "host_resource",
+     "confidence": "high",
+     "description": "Loading NBT data",
+     "display_label": "java.io.EOFException: Unexpected end of ZLIB input stream",
+     "exception": "java.io.EOFException: Unexpected end of ZLIB input stream",
+     "failure_kind": "world_nbt_corrupt",
+     "file": "nbt-corrupt.txt",
+     "fix_hints": [
+      "Stop the server and copy the whole world folder. Then find the file name in the lines around the error. If it is a region file (.mca), restore that file from a backup. If it is under playerdata, restore only that player's file. If it is level.dat, use level.dat_old.",
+      "If you have no backup, removing a bad region file makes the game rebuild that area, and builds in it are lost.",
+      "Check disk health; ZLIB/EOF errors often mean incomplete writes."
+     ],
+     "historical": false,
+     "likely_cause": "Corrupt world data",
+     "manual_review": false,
+     "matched_pack_id": "builtin",
+     "plain_english": "World or chunk NBT data looks corrupt (ZLIB/EOF while loading). Restore the affected region from a backup.",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.io.EOFException: Unexpected end of ZLIB input stream",
+     "rule_id": "crash.world.nbt-corrupt",
+     "summary": "Loading NBT data",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "mod_log_errors": [],
+   "mod_recommendations": [],
+   "startup_profile": {
+    "done_at": null,
+    "errors": [],
+    "phases": [],
+    "slowest": [],
+    "status": "incomplete",
+    "total_sec": null,
+    "warnings": []
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": [
+  "No log files found — add logs/latest.log for best results."
+ ]
+}

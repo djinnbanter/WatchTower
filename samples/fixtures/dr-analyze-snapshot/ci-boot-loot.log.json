@@ -1,0 +1,224 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: OK\n\nMod recommendations:\n  • pride: Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.\n  • create: If the server runs and nothing is missing in play, you do not have to do anything.\n  • example: If the server runs and nothing is missing in play, you do not have to do anything.\n\nIssues:\n  [critical] ABNORMAL_STOP: Logs stopped without a clean shutdown message.\n  [warning] MOD_LOAD_FAILED: Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+ "facts": {
+  "collection_warnings": [
+   "No crash reports found — diagnosis will rely on logs only."
+  ],
+  "events": [],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "ok",
+   "status_note": "Overall ok; current session status is critical."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "ABNORMAL_STOP",
+    "message": "Logs stopped without a clean shutdown message.",
+    "severity": "critical",
+    "title": "Server stopped without a clean shutdown"
+   },
+   {
+    "historical": false,
+    "id": "MOD_LOAD_FAILED",
+    "message": "Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "mod_id": "pride",
+    "severity": "warning"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [
+    "No crash reports found — diagnosis will rely on logs only."
+   ],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "done_duration_sec": 142.3,
+   "health_log_gap_minutes": 0,
+   "last_log_file": "logs/latest.log",
+   "last_log_line": "[20Jun2026 06:52:40.000] [Server thread/WARN] [squaremap]: [squaremap] FullRender still active — world render queue depth 128",
+   "last_log_line_no": 17,
+   "last_log_time": "2026-06-20T05:52:40.000Z",
+   "log_had_activity_in_window": true,
+   "new_crash_reports": [],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "server_started": "2026-06-19T23:37:12.000Z",
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [],
+   "map_render": {
+    "active": true,
+    "last_line": "[20Jun2026 06:52:40.000] [Server thread/WARN] [squaremap]: [squaremap] FullRender still active — world render queue depth 128",
+    "source": "squaremap",
+    "time": "2026-06-20T05:52:40.000Z"
+   },
+   "mod_log_errors": [
+    {
+     "by_category": {
+      "loot_parse": 1,
+      "mod_version_mismatch": 1
+     },
+     "mod_id": "pride",
+     "sample_line": "[20Jun2026 00:36:20.050] [Worker-Main-2/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:loot_table / pride:pride_chest]: Unexpected token",
+     "total": 2
+    },
+    {
+     "by_category": {
+      "loot_parse": 1
+     },
+     "mod_id": "create",
+     "sample_line": "[20Jun2026 00:36:20.000] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:loot_table / create:chests/warehouse]: Missing requi",
+     "total": 1
+    },
+    {
+     "by_category": {
+      "loot_parse": 1
+     },
+     "mod_id": "example",
+     "sample_line": "[20Jun2026 00:36:20.100] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:loot_table / example:broken_pool]: Invalid entry",
+     "total": 1
+    }
+   ],
+   "mod_recommendations": [
+    {
+     "action_needed": true,
+     "by_category": {
+      "loot_parse": 1,
+      "mod_version_mismatch": 1
+     },
+     "category": "mod_version_mismatch",
+     "count": 2,
+     "fix": "Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+     "fix_steps": [
+      "Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause.",
+      "Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+      "If something does not work, send the line and the lines under it to the author of pride."
+     ],
+     "mod_id": "pride",
+     "sample_line": "[20Jun2026 00:36:20.050] [Worker-Main-2/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:loot_table / pride:pride_chest]: Unexpected token",
+     "severity": "info",
+     "why": "The log says that a file which pride lists is not in its jar, and the log has other errors that name pride. WatchTower cannot tell from these lines if they belong together."
+    },
+    {
+     "by_category": {
+      "loot_parse": 1
+     },
+     "category": "loot_parse",
+     "count": 1,
+     "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+     "fix_steps": [
+      "Find the line in latest.log and read the lines under it. They may name the cause.",
+      "If the server runs and nothing is missing in play, you do not have to do anything.",
+      "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+     ],
+     "mod_id": "create",
+     "sample_line": "[20Jun2026 00:36:20.000] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:loot_table / create:chests/warehouse]: Missing requi",
+     "severity": "info",
+     "why": "The log has a line that names create. WatchTower cannot tell from this line if something is wrong."
+    },
+    {
+     "by_category": {
+      "loot_parse": 1
+     },
+     "category": "loot_parse",
+     "count": 1,
+     "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+     "fix_steps": [
+      "Find the line in latest.log and read the lines under it. They may name the cause.",
+      "If the server runs and nothing is missing in play, you do not have to do anything.",
+      "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+     ],
+     "mod_id": "example",
+     "sample_line": "[20Jun2026 00:36:20.100] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:loot_table / example:broken_pool]: Invalid entry",
+     "severity": "info",
+     "why": "The log has a line that names example. WatchTower cannot tell from this line if something is wrong."
+    }
+   ],
+   "startup_profile": {
+    "done_at": "2026-06-19T23:37:12.000Z",
+    "errors": [
+     {
+      "blocking": false,
+      "kind": "mod_corrupt",
+      "mod_id": "pride"
+     }
+    ],
+    "phases": [
+     {
+      "id": "construct",
+      "label": "Mod construct",
+      "sec": 20
+     },
+     {
+      "id": "registry",
+      "label": "Registry freeze",
+      "sec": 60
+     },
+     {
+      "id": "common_setup",
+      "label": "Common setup",
+      "sec": 10
+     },
+     {
+      "id": "datapack",
+      "label": "Datapack / loot load",
+      "sec": 52
+     }
+    ],
+    "slowest": [
+     {
+      "phase": "registry",
+      "sec": 60
+     },
+     {
+      "phase": "datapack",
+      "sec": 52
+     },
+     {
+      "phase": "construct",
+      "sec": 20
+     }
+    ],
+    "status": "warnings",
+    "total_sec": 142.3,
+    "warnings": [
+     {
+      "count": 3,
+      "id": "loot_parse"
+     }
+    ]
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": [
+  "No crash reports found — diagnosis will rely on logs only."
+ ]
+}

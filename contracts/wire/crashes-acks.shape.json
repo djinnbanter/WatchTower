@@ -1,0 +1,19 @@
+{
+  "route": "/api/crashes/acks",
+  "fields": {
+    "acknowledged_crashes": ["object"],
+    "acknowledged_crashes.{*}": {"types":["object"],"optional":true,"source":"live"},
+    "acknowledged_crashes.{*}.ackedAt": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_crashes.{*}.acked_at": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_crashes.{*}.by": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_crashes.{*}.category": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_crashes.{*}.plain_english": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_crashes.{*}.rule_id": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_groups": ["object"],
+    "acknowledged_groups.{*}": {"types":["object"],"optional":true,"source":"live"},
+    "acknowledged_groups.{*}.ackedAt": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_groups.{*}.acked_at": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_groups.{*}.by": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_groups.{*}.member_count": {"types":["number"],"optional":true,"source":"live"}
+  }
+}

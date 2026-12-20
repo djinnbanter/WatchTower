@@ -1,0 +1,18 @@
+# Mods that other mods ship compat files for. Each item is "namespace|name": the id that starts the compat ids and the
+# name an owner knows the mod by. A mod such as Create: Steam 'n' Rails ships tracks for these (railways:track_byg_embur
+# names BYG inside the id). When the namespace is not installed, the game skips those files. Used to name the mod that is
+# missing in a mod-log row (core/analyze/ModLogExplainer.java). Match is on whole words of the id, separated by underscores.
+# An id that is not here is still handled: the row then names the namespace itself.
+- name: list.mods.compat_namespaces
+  items:
+    - "byg|Oh The Biomes You'll Go"
+    - "tfc|TerraFirmaCraft"
+    - "twilightforest|The Twilight Forest"
+    - "natures_spirit|Nature's Spirit"
+    - "blue_skies|Blue Skies"
+    - "quark|Quark"
+    - "hexcasting|Hex Casting"
+    - "create_dd|Create: Dreams & Desires"
+    - "nethers_exoticism|Nether's Exoticism"
+    - "wildbackport|Wild Backport"
+    - "unusualend|Unusual End"

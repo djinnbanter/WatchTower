@@ -2,7 +2,7 @@ package dev.mcstatus.watchtower.core;
 
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.fs.FsBrowseService;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -55,6 +55,31 @@ class FsBrowseServiceTest {
                 () -> FsBrowseService.listDirectory(outside.toString(), List.of(allowed.toRealPath().toString())));
     }
 
+    /** D13 (AMP evidence): crumbs above the highest allowed root cannot be listed, so they are not sent. */
+    @Test
+    void breadcrumbsStartAtTheHighestAllowedRoot() throws Exception {
+        Path tmp = Files.createTempDirectory("wt-fs-crumbs");
+        Path server = tmp.resolve("instances").resolve("Minecraft02").resolve("Minecraft");
+        Path backups = server.resolve("backups").resolve("daily");
+        Files.createDirectories(backups);
+        Path realServer = server.toRealPath();
+        var out = FsBrowseService.listDirectory(backups.toString(), List.of(realServer.toString()));
+        var crumbs = out.getAsJsonArray("breadcrumbs");
+        assertEquals(realServer.toString(), crumbs.get(0).getAsString());
+        assertEquals(3, crumbs.size());
+        assertEquals(backups.toRealPath().toString(), crumbs.get(2).getAsString());
+    }
+
+    @Test
+    void breadcrumbsKeepTheWholeChainWhenBrowsingIsNotRestricted() throws Exception {
+        Path tmp = Files.createTempDirectory("wt-fs-crumbs-open");
+        Path dir = tmp.resolve("a").resolve("b");
+        Files.createDirectories(dir);
+        var crumbs = FsBrowseService.listDirectory(dir.toString()).getAsJsonArray("breadcrumbs");
+        assertTrue(crumbs.size() >= 3);
+        assertEquals(dir.toRealPath().toString(), crumbs.get(crumbs.size() - 1).getAsString());
+    }
+
     @Test
     void listRootsIncludesServerDir() throws Exception {
         Path tmp = Files.createTempDirectory("wt-fs-roots");
@@ -63,5 +88,21 @@ class FsBrowseServiceTest {
         ReportConfig config = ReportConfig.builder().serverDir(server.toString()).build();
         JsonObject roots = FsBrowseService.listRoots(server.toString(), config, null);
         assertTrue(roots.getAsJsonArray("roots").size() >= 1);
+    }
+
+    @Test
+    void listRootsLabelsTheWatchtowerFolder() throws Exception {
+        Path tmp = Files.createTempDirectory("wt-fs-roots-label");
+        Path server = tmp.resolve("server");
+        Files.createDirectories(server.resolve("watchtower"));
+        ReportConfig config = ReportConfig.builder().serverDir(server.toString()).build();
+        JsonObject roots = FsBrowseService.listRoots(server.toString(), config, null);
+        boolean found = false;
+        for (var el : roots.getAsJsonArray("roots")) {
+            if ("WatchTower folder".equals(el.getAsJsonObject().get("label").getAsString())) {
+                found = true;
+            }
+        }
+        assertTrue(found, "expected a root labelled WatchTower folder");
     }
 }

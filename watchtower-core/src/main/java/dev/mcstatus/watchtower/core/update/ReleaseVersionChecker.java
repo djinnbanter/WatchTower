@@ -4,15 +4,19 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.mcstatus.watchtower.core.net.Internet;
+import dev.mcstatus.watchtower.core.net.Outbound;
+import dev.mcstatus.watchtower.core.net.OutboundCalls;
+import dev.mcstatus.watchtower.core.net.OutboundRefused;
+import dev.mcstatus.watchtower.core.rulebook.VersionCompare;
 
 import java.io.IOException;
 import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
+import java.nio.charset.StandardCharsets;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -21,7 +25,7 @@ import java.util.regex.Pattern;
  */
 public final class ReleaseVersionChecker {
 
-    private static final Pattern TAG_VERSION = Pattern.compile("v?(\\d+(?:\\.\\d+)*[a-z]?)");
+    private static final Pattern TAG_VERSION = Pattern.compile("v?(\\d+(?:\\.\\d+)*[a-z]?(?:-[0-9A-Za-z]+(?:\\.[0-9A-Za-z]+)*)?)");
     private static final Pattern NEOFORGE_JAR = Pattern.compile(
             "watchtower-neoforge-(\\d+(?:\\.\\d+)*[a-z]?)\\+mc1\\.21\\.jar",
             Pattern.CASE_INSENSITIVE);
@@ -32,6 +36,11 @@ public final class ReleaseVersionChecker {
     private static volatile JsonObject cached;
     private static volatile Instant cachedAt;
     private static final Duration CACHE_TTL = Duration.ofHours(24);
+    private static final Duration FAILURE_TTL = Duration.ofMinutes(10);
+    private static volatile String failedError;
+    private static volatile Instant failedAt;
+    private static final Object LOOKUP_LOCK = new Object();
+    private static volatile Fetcher fetcher = () -> fetchLatestRelease(Internet.outbound());
 
     private ReleaseVersionChecker() {
     }
@@ -45,12 +54,41 @@ public final class ReleaseVersionChecker {
             out.addProperty("update_available", false);
             return out;
         }
+        JsonObject hit = cachedAnswer(out);
+        if (hit != null) {
+            return hit;
+        }
+        // One lookup at a time: on a cold start with no network, every tab's first poll would otherwise wait
+        // on its own timeout. The others wait for the first and then read what it stored.
+        synchronized (LOOKUP_LOCK) {
+            hit = cachedAnswer(out);
+            return hit != null ? hit : lookup(out, currentVersion);
+        }
+    }
+
+    /** The reusable answer (a fresh success or a recent failure), or null when a lookup is due. */
+    private static JsonObject cachedAnswer(JsonObject out) {
         if (cached != null && cachedAt != null && Instant.now().isBefore(cachedAt.plus(CACHE_TTL))) {
             return cached.deepCopy();
         }
+        // A failed lookup is not retried on every poll, because the failure window is 10 minutes and a
+        // success is reused for 24 hours.
+        String recentError = failedError;
+        Instant recentAt = failedAt;
+        if (recentError != null && recentAt != null && Instant.now().isBefore(recentAt.plus(FAILURE_TTL))) {
+            out.addProperty("update_available", false);
+            out.addProperty("error", recentError);
+            return out;
+        }
+        return null;
+    }
+
+    private static JsonObject lookup(JsonObject out, String currentVersion) {
         try {
-            JsonObject latest = fetchLatestRelease();
+            JsonObject latest = fetcher.fetch();
             if (latest == null) {
+                failedError = "no_release";
+                failedAt = Instant.now();
                 out.addProperty("update_available", false);
                 out.addProperty("error", "no_release");
                 return out;
@@ -64,49 +102,37 @@ public final class ReleaseVersionChecker {
             cached = out.deepCopy();
             cachedAt = Instant.now();
             return out;
-        } catch (Exception e) {
+        } catch (OutboundRefused e) {
+            String error = Internet.plainReason(e);
+            if (e.reason() != OutboundRefused.Reason.OFF) {
+                // Any refusal except "turned off" backs off like other errors, so each poll does not retry it.
+                failedError = error;
+                failedAt = Instant.now();
+            }
+            // "Turned off" is not remembered, so turning the switch on takes effect on the next poll.
             out.addProperty("update_available", false);
-            out.addProperty("error", e.getMessage() != null ? e.getMessage() : "check_failed");
+            out.addProperty("error", error);
+            return out;
+        } catch (Exception e) {
+            String error = e.getMessage() != null ? e.getMessage() : "check_failed";
+            failedError = error;
+            failedAt = Instant.now();
+            out.addProperty("update_available", false);
+            out.addProperty("error", error);
             return out;
         }
     }
 
+    /** Orders by {@link VersionCompare}: a pre-release is older than its release. Unknown reads as equal. */
     static int compareWatchtowerVersions(String a, String b) {
         if (a == null || b == null) {
             return 0;
         }
-        String na = normalizeVersion(a);
-        String nb = normalizeVersion(b);
-        int base = compareNumericVersions(stripSuffix(na), stripSuffix(nb));
-        if (base != 0) {
-            return base;
-        }
-        String sa = suffix(na);
-        String sb = suffix(nb);
-        if (sa.isEmpty() && sb.isEmpty()) {
-            return 0;
-        }
-        if (sa.isEmpty()) {
-            return -1;
-        }
-        if (sb.isEmpty()) {
-            return 1;
-        }
-        return sa.compareTo(sb);
-    }
-
-    private static int compareNumericVersions(String a, String b) {
-        String[] pa = a.split("[^0-9]+");
-        String[] pb = b.split("[^0-9]+");
-        int len = Math.max(pa.length, pb.length);
-        for (int i = 0; i < len; i++) {
-            int va = i < pa.length && !pa[i].isEmpty() ? Integer.parseInt(pa[i]) : 0;
-            int vb = i < pb.length && !pb[i].isEmpty() ? Integer.parseInt(pb[i]) : 0;
-            if (va != vb) {
-                return Integer.compare(va, vb);
-            }
-        }
-        return 0;
+        return switch (VersionCompare.compare(normalizeVersion(a), normalizeVersion(b))) {
+            case LESS -> -1;
+            case GREATER -> 1;
+            case EQUAL, INCOMPARABLE -> 0;
+        };
     }
 
     private static String normalizeVersion(String v) {
@@ -114,36 +140,14 @@ public final class ReleaseVersionChecker {
         return m.find() ? m.group(1) : v;
     }
 
-    private static String stripSuffix(String v) {
-        int i = 0;
-        while (i < v.length() && (Character.isDigit(v.charAt(i)) || v.charAt(i) == '.')) {
-            i++;
-        }
-        return v.substring(0, i);
-    }
-
-    private static String suffix(String v) {
-        int i = 0;
-        while (i < v.length() && (Character.isDigit(v.charAt(i)) || v.charAt(i) == '.')) {
-            i++;
-        }
-        return v.substring(i).toLowerCase(Locale.ROOT);
-    }
-
-    private static JsonObject fetchLatestRelease() throws IOException, InterruptedException {
-        HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(GITHUB_RELEASES))
-                .timeout(Duration.ofSeconds(15))
-                .header("Accept", "application/vnd.github+json")
-                .header("User-Agent", "Watchtower-UpdateChecker")
-                .GET()
-                .build();
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+    /** The newest release, read through {@code outbound} as the "update-check" call. */
+    static JsonObject fetchLatestRelease(Outbound outbound) throws IOException {
+        HttpResponse<byte[]> response = outbound.get(OutboundCalls.UPDATE_CHECK.name(), URI.create(GITHUB_RELEASES),
+                Map.of("Accept", "application/vnd.github+json", "User-Agent", "Watchtower-UpdateChecker"));
         if (response.statusCode() != 200) {
             throw new IOException("GitHub API HTTP " + response.statusCode());
         }
-        JsonArray releases = JsonParser.parseString(response.body()).getAsJsonArray();
+        JsonArray releases = JsonParser.parseString(new String(response.body(), StandardCharsets.UTF_8)).getAsJsonArray();
         for (JsonElement el : releases) {
             JsonObject release = el.getAsJsonObject();
             if (release.has("draft") && release.get("draft").getAsBoolean()) {
@@ -186,6 +190,17 @@ public final class ReleaseVersionChecker {
     public static void resetCacheForTests() {
         cached = null;
         cachedAt = null;
+        failedError = null;
+        failedAt = null;
+        fetcher = () -> fetchLatestRelease(Internet.outbound());
+    }
+
+    interface Fetcher {
+        JsonObject fetch() throws Exception;
+    }
+
+    static void setFetcherForTests(Fetcher f) {
+        fetcher = f;
     }
 
     public static void seedCacheForTests(JsonObject value) {

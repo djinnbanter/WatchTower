@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.live;
 
+
+import dev.mcstatus.watchtower.core.storage.StorageTestHooks;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.AfterAll;
@@ -8,9 +10,14 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import dev.mcstatus.watchtower.core.storage.SqliteSchema;
+import dev.mcstatus.watchtower.core.storage.SqliteTestSupport;
+import dev.mcstatus.watchtower.core.storage.SqliteWriter;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -38,9 +45,14 @@ class MetricsStoreContractTest {
 
     /** Every folder a provider call creates; removed after the class. */
     private static final List<Path> CREATED = new ArrayList<>();
+    private static final List<SqliteWriter> SQLITE_WRITERS = new ArrayList<>();
 
     @AfterAll
-    static void deleteCreatedFolders() throws IOException {
+    static void deleteCreatedFolders() throws Exception {
+        for (SqliteWriter writer : SQLITE_WRITERS) {
+            StorageTestHooks.closeWriter(writer);
+        }
+        SQLITE_WRITERS.clear();
         for (Path root : CREATED) {
             try (Stream<Path> walk = Files.walk(root)) {
                 for (Path p : walk.sorted(Comparator.reverseOrder()).toList()) {
@@ -51,7 +63,7 @@ class MetricsStoreContractTest {
         CREATED.clear();
     }
 
-    static synchronized Stream<Adapter> adapters() throws IOException {
+    static synchronized Stream<Adapter> adapters() throws Exception {
         Path jsonDir = Files.createTempDirectory("metrics-contract-json");
         CREATED.add(jsonDir);
         MetricsStore json = new JsonMetricsStore();
@@ -64,7 +76,24 @@ class MetricsStoreContractTest {
         MetricsStore mem = new InMemoryMetricsStore();
         mem.configureLive(1, 24, 30, null);
         mem.configureRollups(null, 90, true);
-        return Stream.of(new Adapter("json", json, jsonDir), new Adapter("in-memory", mem, memDir));
+
+        Path sqliteDir = Files.createTempDirectory("metrics-contract-sqlite");
+        CREATED.add(sqliteDir);
+        java.sql.Driver sqliteDriver = SqliteTestSupport.loadRealDriver();
+        Connection sqliteConn = SqliteTestSupport.openFile(sqliteDir.resolve("watchtower.db"));
+        SqliteSchema.createVersion1(sqliteConn);
+        SqliteWriter sqliteWriter = new SqliteWriter(sqliteConn, sqliteDriver);
+        sqliteWriter.start();
+        SQLITE_WRITERS.add(sqliteWriter);
+        MetricsStore sqlite = new SqliteMetricsStore(sqliteWriter);
+        sqlite.configureLive(1, 24, 30, sqliteDir.resolve("live-history.json"));
+        sqlite.configureRollups(sqliteDir.resolve("performance-rollups.json"), 90, true);
+        sqlite.setLiveFlushListener(new AtomicInteger()::incrementAndGet);
+
+        return Stream.of(
+                new Adapter("json", json, jsonDir),
+                new Adapter("in-memory", mem, memDir),
+                new Adapter("sqlite", sqlite, sqliteDir));
     }
 
     /** A rollup row for the minute that contains {@code agoSec} seconds before now. */
@@ -180,6 +209,29 @@ class MetricsStoreContractTest {
         assertEquals(0, samples.getAsJsonArray("host_cpu").size());
     }
 
+    /** R53 T4f: a snapshot with no MSPT adds no MSPT point. It is never drawn as 0 or 50. */
+    @ParameterizedTest
+    @MethodSource("adapters")
+    void missingMsptIsMissing(Adapter a) {
+        JsonObject absent = new JsonObject();
+        absent.addProperty("players_online", 3);
+        a.store().appendLive(absent);
+        JsonObject nulled = new JsonObject();
+        nulled.add("mspt", com.google.gson.JsonNull.INSTANCE);
+        nulled.addProperty("players_online", 3);
+        a.store().appendLive(nulled);
+
+        JsonObject samples = a.store().liveSamplesForMinutes(5, 2000);
+        assertEquals(0, samples.getAsJsonArray("mspt").size(), "no reading, no point");
+        // A series keeps one point per second, so two appends in the same second are one point; only "recorded at all" is pinned.
+        assertTrue(samples.getAsJsonArray("players").size() >= 1, "other series still record");
+
+        JsonObject real = new JsonObject();
+        real.addProperty("mspt", 12.5);
+        a.store().appendLive(real);
+        assertSinglePoint(a.store().liveSamplesForMinutes(5, 2000), "mspt", 12.5);
+    }
+
     private static void assertSinglePoint(JsonObject samples, String series, double value) {
         JsonArray arr = samples.getAsJsonArray(series);
         assertEquals(1, arr.size(), series);
@@ -225,6 +277,37 @@ class MetricsStoreContractTest {
         List<String> actual = new ArrayList<>(a.store().snapshotForFlush().series().keySet());
         assertEquals(17, actual.size());
         assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @MethodSource("adapters")
+    void thirtyDayLiveQueryReturnsAllSeventeenSeries(Adapter a) {
+        JsonObject snap = new JsonObject();
+        snap.addProperty("mspt", 12.5);
+        snap.addProperty("tps", 20.0);
+        snap.addProperty("host_cpu_pct", 35.0);
+        snap.addProperty("cpu_cores_used", 2.5);
+        snap.addProperty("players_online", 3);
+        JsonObject heap = new JsonObject();
+        heap.addProperty("used", 2048.0);
+        snap.add("heap_mb", heap);
+        snap.addProperty("gc_pause_pct", 1.5);
+        snap.addProperty("net_rx_mbps", 1.5);
+        snap.addProperty("net_tx_mbps", 2.5);
+        snap.addProperty("disk_read_mb_s", 3.5);
+        snap.addProperty("disk_write_mb_s", 4.5);
+        a.store().appendLive(snap);
+        long now = Instant.now().getEpochSecond();
+        a.store().appendSystemBasics(now - 5, 8.5, 7.5, 16.0, 41.0);
+        a.store().appendThermal(now - 5, 55.5, 24.0);
+
+        JsonObject month = a.store().liveSamplesForHours(30 * 24, 2000);
+        List<String> names = new ArrayList<>(new LiveHistoryStore().snapshotForFlush().series().keySet());
+        assertEquals(17, names.size());
+        for (String series : names) {
+            assertTrue(month.has(series), series);
+            assertEquals(1, month.getAsJsonArray(series).size(), series);
+        }
     }
 
     @ParameterizedTest
@@ -314,5 +397,24 @@ class MetricsStoreContractTest {
         JsonMetricsStore reloaded = jsonStoreIn(folder);
         reloaded.loadLive();
         assertEquals(json.snapshotForFlush().series(), reloaded.snapshotForFlush().series());
+    }
+
+    /** R53 T4 fix 1 (M4): the JSON store also keeps players, heap and cpu from a second with no MSPT, across a reload. */
+    @Test
+    void jsonReloadKeepsPointsFromASecondWithoutMspt(@TempDir Path folder) throws IOException {
+        JsonMetricsStore json = jsonStoreIn(folder);
+        JsonObject snap = new JsonObject();
+        snap.addProperty("players_online", 4);
+        JsonObject heap = new JsonObject();
+        heap.addProperty("used", 2048.0);
+        snap.add("heap_mb", heap);
+        json.appendLive(snap);
+        json.flushLive();
+        JsonMetricsStore reloaded = jsonStoreIn(folder);
+        reloaded.loadLive();
+        JsonObject samples = reloaded.liveSamplesForMinutes(5, 2000);
+        assertEquals(0, samples.getAsJsonArray("mspt").size());
+        assertSinglePoint(samples, "players", 4.0);
+        assertSinglePoint(samples, "heap_mb", 2048.0);
     }
 }

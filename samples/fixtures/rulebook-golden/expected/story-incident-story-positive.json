@@ -1,0 +1,58 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "stories": [
+      {
+        "domains": [
+          "lag",
+          "crash",
+          "backup",
+          "lifecycle"
+        ],
+        "ended_at": "2026-07-16T20:20:00Z",
+        "events": [
+          {
+            "at": "2026-07-16T20:14:00Z",
+            "detail": "MSPT 340ms · TPS 2.9",
+            "incident_id": "2026-07-16T20-14-00Z",
+            "tab_link": "issues",
+            "type": "lag_spike"
+          },
+          {
+            "at": "2026-07-16T20:15:30Z",
+            "detail": "Server stopped",
+            "tab_link": "activity",
+            "type": "server_down"
+          },
+          {
+            "at": "2026-07-16T20:16:00Z",
+            "detail": "Create NPE",
+            "file": "crash-2026-07-16_20.16.00-server.txt",
+            "tab_link": "crashes",
+            "type": "crash"
+          },
+          {
+            "at": "2026-07-16T20:20:00Z",
+            "detail": "Job aborted — server unreachable",
+            "tab_link": "backups",
+            "type": "backup_failed"
+          }
+        ],
+        "id": "story-2026-07-16T20-14-00Z",
+        "narrative": "Lag spike at 20:14 UTC (MSPT 340ms · TPS 2.9) preceded a Create NPE at 20:16 UTC; the scheduled backup at 20:20 UTC failed because the server was down.",
+        "rule_matches": [
+          "backup_after_downtime"
+        ],
+        "started_at": "2026-07-16T20:14:00Z"
+      }
+    ]
+  },
+  "case": "story-incident-story-positive",
+  "kind": "story",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-16T22:30:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

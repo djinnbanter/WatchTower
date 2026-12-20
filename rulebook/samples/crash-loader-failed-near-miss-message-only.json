@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.exception": "java.lang.LinkageError: loader constraint violation: loader 'TRANSFORMER' (instance of cpw.mods.modlauncher.TransformingClassLoader) wants to load class com.example.Foo",
+    "crash.text.combined": "java.lang.linkageerror: loader constraint violation: loader 'transformer' (instance of cpw.mods.modlauncher.transformingclassloader) wants to load class com.example.foo",
+    "crash.has_mod_frame": false,
+    "crash.text.scan": [
+      "java.lang.LinkageError: loader constraint violation"
+    ]
+  }
+}

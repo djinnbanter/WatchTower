@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.log.StartupProfileScanner;
 import java.util.List;
 import java.util.regex.Pattern;
 

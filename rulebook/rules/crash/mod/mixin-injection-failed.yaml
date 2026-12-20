@@ -1,0 +1,24 @@
+# A mixin could not attach to the code it expects: Sponge Mixin says "Critical injection failure", "failed injection check",
+# or "Mixin application of X from M (id) has failed". The text is the proof. Ranks below crash.mod.load-mixin (960) and
+# crash.mod.load-mixin-conflict (950), so a clearer mixin answer wins. The owner (from mod X, or the id in the brackets)
+# is read by the Java check of the same name. The sentence names that owner only, never a mod of the frames.
+# Source: Sponge Mixin's own injection error messages; LL4 audit item #4.
+id: crash.mod.mixin-injection-failed
+shows_on: crashes
+priority: 940
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.text.scan
+  regex: '(?i)Critical injection failure|failed injection check|Mixin application of \S+ from [^()\n]{1,100}\([a-z][a-z0-9_.-]*\) has failed'
+result:
+  type: mod_load_mixin
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A mixin could not attach to the code it expects.
+tests:
+  - must_match: [crash-mod-mixin-injection-failed, crash-mod-mixin-injection-application]
+  - must_not_match: [crash-mod-mixin-injection-near-miss, crash-other-unknown, crash-no-match-clean]

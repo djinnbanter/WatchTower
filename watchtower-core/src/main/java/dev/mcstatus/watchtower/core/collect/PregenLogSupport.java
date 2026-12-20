@@ -1,6 +1,7 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.collect.snapshot.CollectSupport;
 
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
@@ -16,8 +17,20 @@ public final class PregenLogSupport {
     }
 
     public static JsonObject buildEntryFromMatcher(Matcher pm, ZonedDateTime ts, String fileName, int lineNo) {
+        return buildEntryFromMatcher(pm, ts, fileName, lineNo, true);
+    }
+
+    /**
+     * {@code stripTrailingParen} false keeps a closing bracket on the ETA, as the old rotated-log
+     * scan did for lines read from a .gz file.
+     */
+    public static JsonObject buildEntryFromMatcher(
+            Matcher pm, ZonedDateTime ts, String fileName, int lineNo, boolean stripTrailingParen) {
         String pctRaw = pm.group(4);
-        String eta = pm.group(5) != null ? pm.group(5).strip().replaceAll("\\)+$", "") : "";
+        String eta = pm.group(5) != null ? pm.group(5).strip() : "";
+        if (stripTrailingParen) {
+            eta = eta.replaceAll("\\)+$", "");
+        }
         String quote = "Generated radius: " + pm.group(1) + " / " + pm.group(2) + " chunks ("
                 + pm.group(3) + " cps"
                 + (pctRaw != null ? ", " + pctRaw + "%)" : ")")
@@ -43,7 +56,7 @@ public final class PregenLogSupport {
         return entry;
     }
 
-    public static void applyEntry(PregenState state, JsonObject entry, ZonedDateTime ts) {
+    public static void applyEntry(DhState state, JsonObject entry, ZonedDateTime ts) {
         if (CollectSupport.pregenMeaningful(entry)) {
             if (state.pregenFirst == null
                     || ts.isBefore(CollectSupport.parseTime(state.pregenFirst.get("time").getAsString()))) {
@@ -113,7 +126,7 @@ public final class PregenLogSupport {
         return out;
     }
 
-    public static final class PregenState {
+    public static final class DhState {
         public JsonObject pregenFirst;
         public JsonObject pregenLast;
         public final List<Integer> cpsVals = new ArrayList<>();

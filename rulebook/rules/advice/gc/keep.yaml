@@ -1,0 +1,23 @@
+# The Aikar flags are complete for this heap, so keep them.
+id: advice.gc.keep
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: gc.flags_profile
+      equals: aikars
+    - fact: gc.large_heap_overrides_ok
+      equals: true
+    - fact: gc.xms_equals_xmx
+      equals: true
+result:
+  severity: info
+  data:
+    family: gc.action
+    action: keep
+text:
+  title: Keep the current flags
+  summary: The Aikar flags are complete for this heap, so keep them.

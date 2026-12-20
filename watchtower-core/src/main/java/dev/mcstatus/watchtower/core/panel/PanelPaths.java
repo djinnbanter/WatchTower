@@ -62,7 +62,9 @@ public final class PanelPaths {
             return null;
         }
         Path volParent = serverDir.getParent();
-        if (volParent == null || !"volumes".equalsIgnoreCase(volParent.getFileName().toString())) {
+        // A filesystem root has no file name (a server folder such as D:\mc-server).
+        if (volParent == null || volParent.getFileName() == null
+                || !"volumes".equalsIgnoreCase(volParent.getFileName().toString())) {
             return null;
         }
         Path root = volParent.getParent();

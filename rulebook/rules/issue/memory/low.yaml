@@ -1,0 +1,23 @@
+# The machine has less free RAM than the memory warning limit (2 GB by default) and less than 15% of its total.
+# Low when under the GB line and under the percent line, or when the total is unknown.
+# This is the old report check MEM_LOW. The report raises it; the live scan never runs this rule.
+id: issue.memory.low
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.memory.available_gb
+      below: {limit: limit.memory.warn_available_gb}
+    - any:
+        - fact: report.memory.available_pct
+          below: {limit: limit.memory.warn_available_pct}
+        - not: {fact: report.memory.available_pct, present: true}
+result:
+  severity: warning
+  window: report
+text:
+  title: Low free memory
+  summary: "Only ~{report.memory.available_gb} GB RAM available."

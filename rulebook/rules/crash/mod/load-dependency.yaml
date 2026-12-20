@@ -1,0 +1,39 @@
+# A mod needs another mod, or a game or loader version, that is missing or the wrong version, and the text says so:
+#   - the loader's own "Mod x requires y 1.0 or above" line (or "only supports", or another range form), in the report or
+#     in the part of the log that failed
+#   - the untranslated name of that line, which older loaders write with no words
+#   - the "needs language provider" line with the list of what was found (crash.mod.load-provider-mismatch, p910, takes it on a failed boot)
+# "Mod loading has failed" alone is no proof of a missing mod: crash.mod.load-error (p835) takes it.
+id: crash.mod.load-dependency
+shows_on: crashes
+priority: 840
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: crash.text.failure
+      regex: '(?i)Mod\s+\w+\s+(?:requires|only supports)\s+\w+\s+(?:any\b|between\s|above\s|below\s|\S+\s+or\s+(?:above|below)\b|\d\S*[ \t]*(?:[\r\n]|$))'
+    - fact: crash.failure_message
+      regex: '(?i)Mod\s+\w+\s+(?:requires|only supports)\s+\w+\s+(?:any\b|between\s|above\s|below\s|\S+\s+or\s+(?:above|below)\b|\d\S*[ \t]*(?:[\r\n]|$))'
+    - fact: crash.failure_message
+      regex: 'fml\.modloading(?:issue)?\.missingdependency'
+    - all:
+        - fact: crash.mod_load_signal
+          equals: true
+        - fact: crash.failure_message
+          regex: '(?i)Mod File\s+\S+\s+needs language provider'
+        - fact: crash.text.failure
+          regex: 'We have found'
+result:
+  type: mod_load_dependency
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A mod needs another mod that is missing or the wrong version.
+tests:
+  - must_match: [crash-mod-load-dependency-requires, crash-log-only-dependency-range, crash-mod-load-dependency-unstated]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-load-dependency-text, crash-log-only-recovered-near-miss]
+  - must_not_match_rule:
+      - { sample: crash-mod-load-dependency, rule: crash.mod.load-dependency }

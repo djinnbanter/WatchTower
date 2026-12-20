@@ -1,43 +1,10 @@
 # Downloads and Releases
 
-Watchtower ships **two files** per version: the mod (for your server) and a recovery tool (for when the server won't boot).
+This page moved. Which jar goes where, and the download links for GitHub Releases and Modrinth, are now part of [[Installation]].
 
 ---
 
-## Which file goes where
+## See also
 
-| File pattern | Where to put it |
-|--------------|-----------------|
-| `watchtower-neoforge-*+mc1.21.jar` | Server **`mods/`** — **required** |
-| `watchtower-cli-*.jar` | Same **`mods/`** — **recommended** (not loaded as a mod; `java -jar` over SSH) |
-
-Always take the **current release** from the links below — filenames include the version number.
-
----
-
-## Download
-
-| Source | Link |
-|--------|------|
-| **GitHub Releases** | https://github.com/djinnbanter/WatchTower/releases |
-| **Modrinth** | https://modrinth.com/mod/watchtower |
-
-JARs are not stored in the git repo — download from releases or build from source.
-
----
-
-## After download
-
-1. Install per [[Installation]]
-2. First login per [[Quick-Start-Checklist]]
-3. Keep the CLI jar for [[Disaster-Recovery]]
-
-Match CLI version to mod version when possible.
-
----
-
-## Related
-
-- [[Installation]]
-- [[Changelog]]
-- [[Roadmap]]
+- [[Installation]] for the files, where they go and the install steps.
+- [[Changelog]] for what changed in each release.

@@ -1,0 +1,21 @@
+# Unknown and native sources hold 40 percent or more of the profile, and the server thread was busy (idle under 50 percent).
+id: spark.attribution.unresolved
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.attribution.unresolved_pct
+      at_least: 40
+    - fact: spark.capacity.idle_pct
+      below: 50
+result:
+  verdict: unresolved_attribution
+  severity: info
+  data:
+    family: spark.attribution-unresolved
+text:
+  title: Much of the profile has no mod name
+  summary: "A large share of the work could not be tied to a mod."

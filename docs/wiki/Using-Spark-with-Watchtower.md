@@ -1,108 +1,59 @@
-# Using Spark with Watchtower
+# Using Spark with WatchTower
 
-Spark records **what is using server time** when lag happens. Watchtower reads Spark’s saved profile and turns it into plain advice on the **Spark** tab — which mods and code paths are slowing ticks down.
+This page shows an admin how to capture a lag profile with Spark and read it in WatchTower. Spark is a separate, optional mod that records what is using server time. WatchTower reads the profile it saves and explains it on the **Spark** page. The deeper Spark views are in alpha.
 
----
+## Before you start
 
-## What you need
+- Install [Spark](https://modrinth.com/mod/spark) on the server.
+- Have WatchTower running. See [[Installation]].
 
-- [Spark](https://modrinth.com/mod/spark) installed on the server
-- Current Watchtower release from [[Downloads-and-Releases]] (Spark tab + on-demand parse)
-- A saved `.sparkprofile` file (see below)
+Lag triage starts on [[Live-Charts]] and [[Issues]]. Capture a profile when you need proof.
 
----
+## Capture a profile while the server lags
 
-## Quick workflow (Spark tab)
+1. Run `/spark profiler start`.
+2. Wait 30 to 60 seconds while the lag is happening.
+3. Run `/spark profiler stop --save-to-file`.
 
-1. **Capture while lagging:** `/spark profiler start` → wait **30–60 seconds** → `/spark profiler stop --save-to-file`
-2. **Open the Spark tab** and click **Refresh** if you just saved a new profile, then use the **profile dropdown** to pick the file
-3. **Or** click **Import from URL** and paste a `https://spark.lucko.me/…` link (downloads once into `watchtower/spark-upload/`)
-4. **Read the evidence** — Overview, Findings, World, **Map** (chunk heat from this capture), Sources, Timeline, Call paths, Technical, Compare
+Spark saves a file such as `config/spark/profile-....sparkprofile`. WatchTower reads that folder.
 
-Day-to-day lag triage starts on [[Live-Charts]] and [[Issues]]. Spark is for proof when you need it — not a required daily “run report” step.
+Optionally, copy the file into `<server>/watchtower/spark-upload/`. It then appears in the profile menu.
 
----
+## Open the profile
 
-## Capture a profile while the server is lagging
+1. Open **Spark** in the **Triage** group.
+2. Select **Refresh** if you just saved the file.
+3. Pick the profile from the menu. The newest are first.
 
-1. `/spark profiler start`
-2. Wait **30–60 seconds** while lag is happening
-3. `/spark profiler stop --save-to-file`
+To add a file from your own computer, select **Upload** and choose the `.sparkprofile` file.
 
-Spark saves a file like `config/spark/profile-….sparkprofile`.
+To use a shared link, paste a `spark.lucko.me` address into the box and select **Import**. This is an internet call and it is off by default. If it is off, the page says so and links to **Settings → Internet use**. See [[Internet-Use]].
 
-**Optional:** copy the file to `<server>/watchtower/spark-upload/` so it appears first in the dropdown.
+A file WatchTower cannot read shows a short notice, not a silent failure.
 
----
+## Read the evidence
 
-## Pick a profile
+1. Start on **Overview**. It shows the capture health and the limits of the evidence.
+2. Go to **Findings** for the ranked evidence.
+3. Use **Mod Sources** to see which mod owns the time.
+4. Use **Call Tree** to follow a thread down to the slow call.
+5. Use **Compare** to check a capture against an earlier one.
 
-On the **Spark** tab:
+[[Spark]] explains every sub-tab.
 
-- Use the **Profile** dropdown (newest first)
-- Click **Refresh** to rescan `watchtower/spark-upload/` and `config/spark/`
-- Click **Import from URL** for a spark.lucko.me link or 10-character key
-- Unreadable files show a short notice instead of failing silently
-- Last selected path is remembered in this browser
+## Turn Spark reading off
 
-Watchtower lists up to **25** profiles. To turn Spark ingest off, set `SPARK_ENABLED=false` in `watchtower.conf` and restart.
+Set `SPARK_ENABLED=false` in `watchtower.conf` and restart. See [[Configuration]].
 
----
+## If the page is empty
 
-## Read the Spark tab
-
-| Sub-tab | What it shows |
-| -------- | ----------------- |
-| **Overview** | Capture health, findings, next actions, quality limits |
-| **Findings** | Ranked evidence |
-| **World** | Entity/chunk context when present |
-| **Map** | Pan/zoom chunk heat from this capture’s busy chunks |
-| **Sources** | **Profile** source/mod attribution (own-time vs stack involvement) |
-| **Timeline** | One-minute windows for TPS, MSPT, CPU, players, entities, chunks |
-| **Call paths** | Searchable thread trees |
-| **Technical** | Sampler settings, JVM metadata, provenance |
-| **Compare** | Baseline vs target deltas |
-
-> **Name clash:** Spark → **Sources** explains which mod owns time in a **profile**. Ops → [[Sources]] explains Watchtower **pollers**. They are different tabs.
-
-## Map
-
-**Map** shows busy chunks from the **selected Spark profile** on a pan/zoom grid (not a live world map, not terrain). Click a square for the same chunk details as World cards. Switch dimension when the capture includes more than one.
-
-### When Spark helps / when it doesn’t
-
-| Helps | Does not prove |
-|-------|----------------|
-| Which mods dominate tick time during a capture | That a mod is “bad” forever |
-| Call paths for a lag window | Network or client-only issues |
-| Compare two captures | Memory leaks from allocation mode alone |
-
----
-
-## How Watchtower interprets a profile
-
-- **Execution mode** — where CPU/wall time was spent (milliseconds)
-- **Allocation mode** — newly allocated memory (bytes); not CPU time; cannot alone prove a leak
-- **Inclusive** vs **Self / own** — whole stack vs this frame only
-- **Source involvement** — inclusive weight at each source’s entry points (not double-counted nested frames)
-- Timeline windows describe the capture; rolling TPS/MSPT metadata is labeled separately
-
-Watchtower labels jar-index attribution as a fallback when Spark’s class sources are missing. Unknown and native frames stay visible. Evidence limits are shown on Overview — trust the quality notes.
-
----
-
-## Overview teaser
-
-When a fresh profile exists, [[Dashboard-Overview]] may show a short Spark summary with **Open Spark**. That is a shortcut into this tab — not a separate “run report” button for day-to-day use.
-
-Optional Support compose can attach Spark context when you share a pack ([[Health-Reports]]).
-
----
+With no profiles, the page says **No profiles yet** or **Install and enable Spark, then capture**. Capture one as above, then select **Refresh**.
 
 ## Related
 
-- [[Issues]] — fix inbox during lag
-- [[Live-Charts]] — right-now TPS / tick lag
-- [[Mods]] — inventory and conflicts
-- [[Sources]] — Ops pollers (not Spark Sources)
+- [[Spark]]
+- [[Issues]]
+- [[Live-Charts]]
+- [[Mods]]
+- [[Sources]]
 - [[Troubleshooting]]

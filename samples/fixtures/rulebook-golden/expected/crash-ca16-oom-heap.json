@@ -1,0 +1,48 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "host_resource",
+      "details": {
+        "oom_kind": "heap"
+      },
+      "failureKind": "host_resource",
+      "fixHints": [
+        "Confirm the pack needs more heap before raising RAM — oversized packs and leaks look the same.",
+        "Increase Java heap (-Xmx) only if the host still has free RAM; otherwise find leaks or shrink the pack.",
+        "Check duplicate mods, oversized chunk loaders, or run Spark heap analysis."
+      ],
+      "primaryModId": null,
+      "stallModId": null,
+      "suspectModId": null
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Confirm the pack needs more heap before raising RAM — oversized packs and leaks look the same.",
+        "Increase Java heap (-Xmx) only if the host still has free RAM; otherwise find leaks or shrink the pack.",
+        "Check duplicate mods, oversized chunk loaders, or run Spark heap analysis."
+      ],
+      "likelyCause": "Out of memory",
+      "manualReview": false,
+      "plainEnglish": "Java ran out of heap memory during play."
+    }
+  },
+  "case": "crash-ca16-oom-heap",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": false,
+    "exception": "OutOfMemoryError"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

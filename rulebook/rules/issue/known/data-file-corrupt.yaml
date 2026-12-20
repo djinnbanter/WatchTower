@@ -1,0 +1,29 @@
+# Comes from the known-issue entry data-file-corrupt (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.data-file-corrupt
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.data-file-corrupt
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "A data file could not be read as GZIP"
+  summary: "Java read a data file that is not in GZIP format, in code that loads Minecraft data. That file may be damaged. The lines around this error show which file."
+  fix_steps:
+    - "Back up the server first."
+    - "Look for the file name in the lines around this error and restore that file from a backup. With no backup, move the damaged file aside; what it held is lost. Do not touch region files."
+tests:
+  - must_match: [known-data-file-corrupt]
+  - must_not_match: [known-data-file-corrupt-near-miss]

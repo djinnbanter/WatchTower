@@ -1,0 +1,19 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "restart_hygiene",
+    "result": {
+      "active": false,
+      "checked_at": "2026-07-28T19:00:00Z",
+      "suppressed_reason": "disabled"
+    }
+  },
+  "case": "advice-restart-disabled",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

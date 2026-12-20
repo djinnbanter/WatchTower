@@ -1,0 +1,21 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "issues": [
+      {
+        "mod_id": "bad",
+        "path": "world/serverconfig/bad-server.toml",
+        "reason": "parse_error",
+        "severity": "warning"
+      }
+    ]
+  },
+  "case": "forensics-serverconfig-bad",
+  "kind": "forensics_config",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

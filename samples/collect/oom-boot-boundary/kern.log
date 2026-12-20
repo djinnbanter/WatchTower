@@ -1,0 +1,4 @@
+Nov 15 22:15:00 mc kernel: [100.1] Out of memory: Killed process 101 (java) total-vm:9000kB
+Nov 16 09:59:59 mc kernel: [200.1] Out of memory: Killed process 111 (java) total-vm:9000kB
+Nov 16 10:00:00 mc kernel: [300.1] Out of memory: Killed process 222 (java) total-vm:9000kB
+Nov 16 11:40:00 mc kernel: [400.1] Out of memory: Killed process 333 (java) total-vm:9000kB

@@ -1,0 +1,66 @@
+{
+  "name": "missing-present-is-false",
+  "rule_yaml": "id: \"issue.conf.missing-present\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"crash.primary_mod_id\"\n  present: true\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "crash.primary_mod_id",
+        "type": "TEXT",
+        "unit": "mod id",
+        "drComputable": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/missing-present.yaml",
+        "rule": {
+          "id": "issue.conf.missing-present",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "crash.primary_mod_id",
+            "present": true
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {},
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

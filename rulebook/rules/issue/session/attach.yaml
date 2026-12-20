@@ -1,0 +1,22 @@
+# A user session closed around the time the server stopped. This is the old report check SESSION_ATTACH.
+# It needs the time of the last log line and a server that is known to be down.
+id: issue.session.attach
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.session.close_count
+      above: 0
+    - fact: report.log.last_time_seen
+      equals: true
+    - fact: report.server.java_down
+      equals: true
+result:
+  severity: warning
+  window: report
+text:
+  title: Server stopped when a user session closed
+  summary: A user session closed around the time the server stopped — common when the panel runs inside SSH/su.

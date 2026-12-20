@@ -1,18 +1,8 @@
 # Installation
 
-Install Watchtower on a **Linux** server running **NeoForge** for Minecraft **1.21.x**.
+This page covers getting WatchTower onto a NeoForge server: which files to download, where they go, and how to reach the dashboard. It is for server owners on Linux or Windows.
 
-**NeoForge** is the mod loader for your Minecraft server (the folder that already has `mods/`).
-
----
-
-## At a glance
-
-- **Download:** current NeoForge jar from [[Downloads-and-Releases]] (GitHub Releases or Modrinth)
-- **Where it goes:** server **`mods/`** folder
-- **Recovery tool (optional):** matching `watchtower-cli-*.jar` in the same folder
-- **After start:** a **`watchtower/`** folder appears on the server
-- **Next step:** [[Quick-Start-Checklist]]
+NeoForge is the mod loader for your Minecraft server, the folder that already has a `mods/` folder.
 
 ---
 
@@ -20,54 +10,68 @@ Install Watchtower on a **Linux** server running **NeoForge** for Minecraft **1.
 
 | Requirement | Notes |
 |-------------|-------|
-| **Linux server** | VPS, bare metal, or most hosting panels |
-| **NeoForge 1.21.x** | Minecraft **1.21.1** through the latest **1.21** patch |
-| **Java 21** | Comes with NeoForge — you usually do not install Java separately |
+| Linux or Windows server | A VPS, bare metal, a home machine or a hosting panel all work. |
+| NeoForge 1.21.x | Minecraft 1.21.1 through the latest 1.21 patch. |
+| Java 21 | NeoForge does not bring Java with it. Your host or launcher normally provides it. |
 
 ---
 
-## Install steps
+## Download the files
 
-1. Download the current **`watchtower-neoforge-*+mc1.21.jar`** from [[Downloads-and-Releases]]
-2. Copy it into your server's **`mods/`** folder
-3. Start (or restart) the server
-4. Confirm Watchtower messages in the console and a **`watchtower/`** folder
-5. Open **`http://<your-server-ip>:8787`** and sign in — [[Dashboard-Overview]]
+Each release has two files. Filenames carry the version number, so always take the current release.
 
-### You're done when
+| File pattern | Where it goes | Needed |
+|--------------|---------------|--------|
+| `watchtower-neoforge-<version>+mc1.21.jar` | Server `mods/` folder | Required |
+| `watchtower-cli-<version>.jar` | The same `mods/` folder | Recommended |
 
-- [ ] Mod jar is in `mods/`
-- [ ] Server started without Watchtower load errors
-- [ ] `watchtower/` exists
-- [ ] Dashboard sign-in page loads
+The CLI jar is not loaded as a mod. You run it with `java -jar` over SSH when the server will not start. See [[Disaster-Recovery]]. Match its version to the mod when you can.
 
----
+Get both files from one of these places:
 
-## What gets created
+| Source | Link |
+|--------|------|
+| GitHub Releases | https://github.com/djinnbanter/WatchTower/releases |
+| Modrinth | https://modrinth.com/mod/watchtower |
 
-On first start, Watchtower creates **`watchtower/`** with settings, history, and related files. You do not create this yourself. See [[On-disk-Files]].
-
----
-
-## Privacy (optional Modrinth lookup)
-
-By default Watchtower stays local — dashboard and day-to-day Scanning do not need Modrinth.
-
-If you enable **Modrinth lookup** (Welcome options or **Settings → Monitoring**):
-
-- Watchtower may send **SHA-512 hashes of jar files** to `api.modrinth.com` (capped; cached)
-- No world, logs, or player data are sent
-- Lookup alone does not change jars. Assisted swap / install / quarantine only runs when an account with **mods.mutate** confirms a job (WatchTower never auto-restarts)
-- Leave Modrinth lookup off for zero Modrinth network traffic
-
-More detail: [[Mods]].
+The jars are not stored in the git repository. Download them from a release or build from source.
 
 ---
 
-## Related
+## Install the mod
 
-- [[Quick-Start-Checklist]]
-- [[Security-and-Access]]
-- [[Downloads-and-Releases]]
-- [[Crash-Rule-Packs]]
-- [[Dashboard-Overview]]
+1. Copy both jars into your server's `mods/` folder. Replace any older WatchTower jars.
+2. Start or restart the server.
+3. Check the console for WatchTower lines. A `watchtower/` folder now exists in the server folder.
+4. Open `http://<your-server-ip>:8787` in a browser. The sign-in page loads.
+
+You are done when the jars are in `mods/`, the server started without load errors from WatchTower, the `watchtower/` folder exists and the sign-in page loads. WatchTower creates `watchtower/` itself. See [[On-disk-Files]] for what goes in it.
+
+Continue with [[Quick-Start-Checklist]].
+
+---
+
+## Keep port 8787 closed to the internet
+
+A new install makes the dashboard answer on the server only (`127.0.0.1`). Do not open port 8787 to the internet. Reach it through an SSH tunnel.
+
+1. On your own computer, open the tunnel: `ssh -L 8787:127.0.0.1:8787 you@your-server`.
+2. Open `http://127.0.0.1:8787` in your browser.
+
+If your server runs under a hosting panel such as Pterodactyl, the panel's port mapping usually needs the dashboard to listen on every network card. In `config/watchtower-server.toml`, set `dashboardBindHost = "0.0.0.0"` and restart the server. Then keep the port behind a tunnel or firewall. See [[Hosting-Panels]]. An existing `watchtower-server.toml` keeps the value it already has.
+
+[[Security-and-Access]] covers sign-in, two-factor login and host names. Every setting that has a default is listed on [[Configuration]].
+
+---
+
+## Internet use
+
+A fresh install makes no internet calls. Each call is off until you turn it on in the setup wizard or in **Settings → Internet use**. [[Internet-Use]] lists every address and what each call sends.
+
+---
+
+## See also
+
+- [[Quick-Start-Checklist]] for the first sign-in through a working dashboard.
+- [[Security-and-Access]] for the default login and the port advice.
+- [[Changelog]] for what changed.

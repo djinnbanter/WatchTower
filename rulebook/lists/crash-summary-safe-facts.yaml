@@ -1,0 +1,5 @@
+# Facts a crash rule's summary may use and still be shown on the crash row. Everything else counts as raw
+# crash or log text and the summary is left off the row (it can be seen by viewers). A name ending in .*
+# stands for every fact under that prefix. Facts whose catalogue type is a number or yes/no are always safe.
+- name: list.crash.summary_safe_facts
+  items: [crash.ticking.*, crash.primary_mod_id, crash.mod_file_id, crash.stall_mod_id, crash.failure_kind, mod.id, mod.jar_file]

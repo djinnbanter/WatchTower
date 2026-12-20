@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -7,20 +8,23 @@ import com.google.gson.JsonObject;
 import com.sun.net.httpserver.HttpExchange;
 import dev.mcstatus.watchtower.core.analyze.ModRestartNudge;
 import dev.mcstatus.watchtower.core.analyze.WorldRiskAnalyzer;
-import dev.mcstatus.watchtower.core.auth.AccountCapabilities;
-import dev.mcstatus.watchtower.core.auth.DashboardAuthRecord;
-import dev.mcstatus.watchtower.core.auth.DashboardAuthStore;
+import dev.mcstatus.watchtower.core.audit.AuditEvent;
+import dev.mcstatus.watchtower.core.mods.Mutations;
+import dev.mcstatus.watchtower.core.collect.mods.ModrinthScanJob;
 import dev.mcstatus.watchtower.core.auth.SessionManager;
+import dev.mcstatus.watchtower.core.collect.ModHistoryStore;
 import dev.mcstatus.watchtower.core.collect.ModJarDisable;
-import dev.mcstatus.watchtower.core.collect.ModJarMetadataReader;
-import dev.mcstatus.watchtower.core.collect.ModMutateBackupStore;
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader;
+import dev.mcstatus.watchtower.core.collect.mods.ModMutateBackupStore;
 import dev.mcstatus.watchtower.core.collect.ModsInventoryDiff;
 import dev.mcstatus.watchtower.core.collect.ModMutateImpactFingerprint;
 import dev.mcstatus.watchtower.core.collect.ModMutateJob;
+import dev.mcstatus.watchtower.core.collect.ModVersionRange;
 import dev.mcstatus.watchtower.core.config.ModConfigService;
 import dev.mcstatus.watchtower.core.ops.OpsCacheWriter;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 import dev.mcstatus.watchtower.runtime.ServerContext;
 
@@ -29,7 +33,14 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -53,7 +64,8 @@ public final class ModMutateHttp {
         JsonObject out = new JsonObject();
         boolean busy = state != null && state.isMutateBusy();
         out.addProperty("busy", busy);
-        ModMutateJob active = state != null ? state.getActiveMutateJob() : null;
+        ModMutateJob live = state != null ? state.getActiveMutateJob() : null;
+        ModMutateJob active = live != null ? live.snapshot() : null;
         if (active != null) {
             out.addProperty("job_id", active.id);
             out.addProperty("kind", active.kind);
@@ -71,8 +83,8 @@ public final class ModMutateHttp {
         boolean needsRestart = false;
         if (serverContext != null) {
             try {
-                JsonObject pending = StateManager.getModRestartPending(WatchtowerPaths.statePath(serverContext));
-                JsonObject nudge = ModRestartNudge.toMeta(pending, true);
+                long bootEpoch = java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime() / 1000L;
+                JsonObject nudge = ModRestartNudge.readAndClear(WatchtowerPaths.statePath(serverContext), bootEpoch);
                 needsRestart = nudge.has("active") && nudge.get("active").getAsBoolean();
                 out.add("needs_restart_detail", nudge);
             } catch (Exception ignored) {
@@ -84,17 +96,20 @@ public final class ModMutateHttp {
     }
 
     public static void handleDisable(
-            HttpExchange ex, ServerContext serverContext, WatchtowerRuntimeState state) throws IOException {
-        handleDisableEnable(ex, serverContext, state, true);
+            HttpExchange ex, byte[] bodyBytes, ServerContext serverContext, WatchtowerRuntimeState state)
+            throws IOException {
+        handleDisableEnable(ex, bodyBytes, serverContext, state, true);
     }
 
     public static void handleEnable(
-            HttpExchange ex, ServerContext serverContext, WatchtowerRuntimeState state) throws IOException {
-        handleDisableEnable(ex, serverContext, state, false);
+            HttpExchange ex, byte[] bodyBytes, ServerContext serverContext, WatchtowerRuntimeState state)
+            throws IOException {
+        handleDisableEnable(ex, bodyBytes, serverContext, state, false);
     }
 
     private static void handleDisableEnable(
             HttpExchange ex,
+            byte[] bodyBytes,
             ServerContext serverContext,
             WatchtowerRuntimeState mutateState,
             boolean disable) throws IOException {
@@ -107,16 +122,14 @@ public final class ModMutateHttp {
             return;
         }
         SessionManager.SessionState session = DashboardAuthHttp.sessionOf(ex);
-        if (!requireCapability(ex, session, AccountCapabilities.MODS_DISABLE)) {
-            return;
-        }
         if (mutateState.isMutateBusy()) {
             JsonObject err = new JsonObject();
             err.addProperty("ok", false);
             err.addProperty("error", "mutate_busy");
             err.addProperty("error_code", "mutate_busy");
             err.addProperty("message", "A mod jar change is running — wait for it to finish");
-            ModMutateJob active = mutateState.getActiveMutateJob();
+            ModMutateJob live = mutateState.getActiveMutateJob();
+            ModMutateJob active = live != null ? live.snapshot() : null;
             if (active != null) {
                 err.addProperty("job_id", active.id);
             }
@@ -133,7 +146,7 @@ public final class ModMutateHttp {
         }
         JsonObject body;
         try {
-            body = GSON.fromJson(new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8), JsonObject.class);
+            body = GSON.fromJson(bodyText(bodyBytes), JsonObject.class);
         } catch (Exception e) {
             DashboardAuthHttp.sendText(ex, 400, "Invalid JSON");
             return;
@@ -143,8 +156,12 @@ public final class ModMutateHttp {
             return;
         }
         String jar = body.get("jar").getAsString().trim();
+        if (jarBaseName(jar) == null) {
+            sendError(ex, 400, "invalid_jar", jarNameInvalidText());
+            return;
+        }
         Path modsDir = serverContext.serverDirectory().resolve("mods");
-        Path jarPath = modsDir.resolve(Path.of(jar).getFileName().toString());
+        Path jarPath = modsDir.resolve(jarBaseName(jar));
         String modId = null;
         try {
             for (var entry : ModJarMetadataReader.readFromModsDir(serverContext.serverDirectory().toString())) {
@@ -178,9 +195,8 @@ public final class ModMutateHttp {
             }
         }
 
-        ModJarDisable.Result result = disable
-                ? ModJarDisable.disable(modsDir, jar)
-                : ModJarDisable.enable(modsDir, jar);
+        ModJarDisable.Result result = changeJar(modsDir, jar, disable, session,
+                DashboardAuthHttp.clientIp(ex));
         if (!result.ok()) {
             JsonObject err = new JsonObject();
             err.addProperty("ok", false);
@@ -193,8 +209,6 @@ public final class ModMutateHttp {
 
         String event = disable ? "mod_disabled" : "mod_enabled";
         String detail = result.jarBefore() + " → " + result.jarAfter();
-        DashboardAudit.record(event, DashboardAuthHttp.sessionOf(ex), result.jarAfter(), detail,
-                DashboardAuthHttp.clientIp(ex));
 
         try {
             JsonObject ev = new JsonObject();
@@ -204,7 +218,7 @@ public final class ModMutateHttp {
             ev.addProperty("detail", detail);
             ev.addProperty("source", "dashboard");
             OpsCacheWriter.applyActivityBackfillChunk(
-                    WatchtowerStores.ops(serverContext),
+                    StorageHandles.opsStoreForServer(serverContext.serverDirectory()),
                     java.util.List.of(ev),
                     1);
         } catch (Exception ignored) {
@@ -221,10 +235,14 @@ public final class ModMutateHttp {
         }
 
         try {
+            Path statePath = WatchtowerPaths.statePath(serverContext);
+            JsonObject state = StateManager.loadStateObject(statePath);
+            JsonArray opsBaseline = ModsInventoryDiff.loadOpsBaseline(state);
             JsonArray snap = ModsInventoryDiff.buildSnapshot(
-                    serverContext.serverDirectory().toString(), null, config.modJarDriftEnabled());
+                    serverContext.serverDirectory().toString(), opsBaseline, config.modJarDriftEnabled());
             OpsScanService.applyModsLight(serverContext, snap);
             OpsScanService.scanRunningMods(serverContext);
+            recordDisableEnableHistory(serverContext, statePath, opsBaseline, snap, result, disable, session);
         } catch (Exception e) {
             ModRuntime.logger().debug("Post disable/enable rescan failed: {}", e.toString());
         }
@@ -237,7 +255,124 @@ public final class ModMutateHttp {
         DashboardAuthHttp.sendJson(ex, 200, out);
     }
 
-    public static void handleConfigs(HttpExchange ex, ServerContext serverContext) throws IOException {
+    /**
+     * Disable or enable one jar and write the audit row for either outcome: {@code mod_disabled} / {@code mod_enabled}
+     * on success, {@code mod_disable_failed} / {@code mod_enable_failed} on a refusal or failure with the reason in plain words.
+     * {@link Mutations#allowed} runs first, so a path outside mods/, a non-jar or WatchTower's own jar is refused
+     * before the disk is touched.
+     */
+    private static void recordDisableEnableHistory(
+            ServerContext serverContext,
+            Path statePath,
+            JsonArray opsBaseline,
+            JsonArray currentSnap,
+            ModJarDisable.Result result,
+            boolean disable,
+            SessionManager.SessionState session) {
+        try {
+            JsonObject item = new JsonObject();
+            item.addProperty("kind", disable ? "disabled" : "enabled");
+            item.addProperty("jar", result.jarAfter());
+            item.addProperty("prev_jar", result.jarBefore());
+            JsonObject match = findSnapRowByJar(currentSnap, result.jarAfter());
+            if (match == null) {
+                match = findSnapRowByJar(opsBaseline, result.jarBefore());
+            }
+            String label = result.jarAfter();
+            if (match != null) {
+                String modId = dev.mcstatus.watchtower.core.util.Json.str(match, "mod_id", "");
+                if (!modId.isBlank()) {
+                    item.addProperty("mod_id", modId);
+                }
+                String displayName = dev.mcstatus.watchtower.core.util.Json.str(match, "display_name", "");
+                if (!displayName.isBlank()) {
+                    item.addProperty("display_name", displayName);
+                    label = displayName;
+                } else if (!modId.isBlank()) {
+                    label = modId;
+                }
+                String version = dev.mcstatus.watchtower.core.util.Json.str(match, "version", "");
+                if (!version.isBlank()) {
+                    item.addProperty("version", version);
+                }
+                if (match.has("size")) {
+                    item.add("size", match.get("size"));
+                }
+                if (match.has("mtime")) {
+                    item.add("mtime", match.get("mtime"));
+                }
+            }
+            java.time.Instant now = java.time.Instant.now();
+            JsonObject entry = new JsonObject();
+            entry.addProperty("at", now.toString());
+            entry.addProperty("source", "watchtower");
+            entry.addProperty("action", disable ? "disable" : "enable");
+            if (session != null) {
+                if (session.username() != null && !session.username().isBlank()) {
+                    entry.addProperty("actor", session.username());
+                }
+                if (session.accountId() != null && !session.accountId().isBlank()) {
+                    entry.addProperty("actor_id", session.accountId());
+                }
+            }
+            entry.addProperty("summary", (disable ? "Disabled " : "Enabled ") + label);
+            JsonArray items = new JsonArray();
+            items.add(item);
+            entry.add("items", items);
+
+            int days = OpsScanService.modHistoryDays(serverContext);
+            int max = OpsScanService.modHistoryMaxEntries(serverContext);
+            ModHistoryStore.recordBatch(statePath, entry, currentSnap, now, days, max);
+        } catch (Exception e) {
+            ModRuntime.logger().debug("Failed to record disable/enable history: {}", e.toString());
+        }
+    }
+
+    private static JsonObject findSnapRowByJar(JsonArray snap, String jar) {
+        if (snap == null || jar == null || jar.isBlank()) {
+            return null;
+        }
+        for (JsonElement el : snap) {
+            if (!el.isJsonObject()) {
+                continue;
+            }
+            JsonObject row = el.getAsJsonObject();
+            if (jar.equalsIgnoreCase(dev.mcstatus.watchtower.core.util.Json.str(row, "jar", ""))) {
+                return row;
+            }
+        }
+        return null;
+    }
+
+    static ModJarDisable.Result changeJar(
+            Path modsDir, String jar, boolean disable, SessionManager.SessionState session, String ip) {
+        String baseName = jarBaseName(jar);
+        if (baseName == null) {
+            return ModJarDisable.Result.fail("invalid_jar", jarNameInvalidText());
+        }
+        Path jarPath = modsDir.resolve(baseName);
+        var allowed = Mutations.allowed(jarPath, modsDir);
+        ModJarDisable.Result result = !allowed.ok()
+                ? ModJarDisable.Result.fail("not_allowed", allowed.message())
+                : disable ? ModJarDisable.disable(modsDir, jar) : ModJarDisable.enable(modsDir, jar);
+        if (result.ok()) {
+            DashboardAudit.record(disable ? "mod_disabled" : "mod_enabled", session, result.jarAfter(),
+                    result.jarBefore() + " → " + result.jarAfter(), ip);
+        } else if (session != null) {
+            DashboardAudit.append(AuditEvent.of(
+                    disable ? "mod_disable_failed" : "mod_enable_failed",
+                    session.username(), session.accountId(), session.role(),
+                    jarPath.getFileName().toString(),
+                    result.message() != null ? result.message()
+                            : dev.mcstatus.watchtower.core.rulebook.RulebookText.say(
+                                    "text.mods.mutation.change_failed",
+                                    dev.mcstatus.watchtower.core.rulebook.RulebookText.values()), ip, AuditEvent.FAILED));
+        }
+        return result;
+    }
+
+    public static void handleConfigs(HttpExchange ex, byte[] bodyBytes, ServerContext serverContext)
+            throws IOException {
         String method = ex.getRequestMethod();
         if (!"GET".equalsIgnoreCase(method) && !"PUT".equalsIgnoreCase(method)) {
             DashboardAuthHttp.sendText(ex, 405, "Method not allowed");
@@ -245,10 +380,6 @@ public final class ModMutateHttp {
         }
         if (serverContext == null) {
             DashboardAuthHttp.sendText(ex, 503, "Server not ready");
-            return;
-        }
-        SessionManager.SessionState session = DashboardAuthHttp.sessionOf(ex);
-        if (!requireCapability(ex, session, AccountCapabilities.MODS_CONFIG)) {
             return;
         }
         ReportConfig config = ModReportConfig.forServer(serverContext);
@@ -271,7 +402,9 @@ public final class ModMutateHttp {
                 }
                 JsonObject out = new JsonObject();
                 JsonArray files = new JsonArray();
-                for (JsonObject row : ModConfigService.list(serverDir, watchtowerDir)) {
+                List<JsonObject> listed = ModConfigService.list(serverDir, watchtowerDir);
+                dev.mcstatus.watchtower.core.config.ConfigOwners.attach(listed);
+                for (JsonObject row : listed) {
                     files.add(row);
                 }
                 out.add("files", files);
@@ -280,8 +413,7 @@ public final class ModMutateHttp {
             }
             JsonObject body;
             try {
-                body = GSON.fromJson(new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8),
-                        JsonObject.class);
+                body = GSON.fromJson(bodyText(bodyBytes), JsonObject.class);
             } catch (Exception e) {
                 DashboardAuthHttp.sendText(ex, 400, "Invalid JSON");
                 return;
@@ -314,47 +446,45 @@ public final class ModMutateHttp {
             JsonObject err = new JsonObject();
             err.addProperty("ok", false);
             err.addProperty("error", "mtime_conflict");
-            err.addProperty("message", e.getMessage() != null ? e.getMessage() : "file changed on disk");
+            err.addProperty("message", "file changed on disk");
             DashboardAuthHttp.sendJson(ex, 409, err);
         } catch (ModConfigService.OversizeException e) {
             JsonObject err = new JsonObject();
             err.addProperty("ok", false);
             err.addProperty("error", "oversize");
-            err.addProperty("message", e.getMessage() != null ? e.getMessage() : "file too large");
+            err.addProperty("message", "file too large");
             DashboardAuthHttp.sendJson(ex, 413, err);
         } catch (IllegalArgumentException e) {
             JsonObject err = new JsonObject();
             err.addProperty("ok", false);
             err.addProperty("error", "bad_path");
-            err.addProperty("message", e.getMessage() != null ? e.getMessage() : "invalid path");
+            err.addProperty("message", "invalid path");
             DashboardAuthHttp.sendJson(ex, 400, err);
         } catch (IOException e) {
-            String msg = e.getMessage() != null ? e.getMessage() : "config io failed";
-            int code = msg.startsWith("not found") ? 404 : 500;
+            String text = String.valueOf(e.getMessage());
+            int code = text.startsWith("not found") ? 404 : 500;
+            ModRuntime.logger().warn("Mod config save failed: {}", e.toString());
             JsonObject err = new JsonObject();
             err.addProperty("ok", false);
             err.addProperty("error", code == 404 ? "not_found" : "io_error");
-            err.addProperty("message", msg);
+            err.addProperty("message", code == 404 ? "config not found" : "config save failed");
             DashboardAuthHttp.sendJson(ex, code, err);
         } catch (Exception e) {
             ModRuntime.logger().warn("Mods configs failed: {}", e.toString());
             JsonObject err = new JsonObject();
-            err.addProperty("error", e.getMessage() != null ? e.getMessage() : "configs failed");
+            err.addProperty("error", "configs failed");
             DashboardAuthHttp.sendJson(ex, 500, err);
         }
     }
 
-    public static void handleConfigsUndo(HttpExchange ex, ServerContext serverContext) throws IOException {
+    public static void handleConfigsUndo(HttpExchange ex, byte[] bodyBytes, ServerContext serverContext)
+            throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
             DashboardAuthHttp.sendText(ex, 405, "Method not allowed");
             return;
         }
         if (serverContext == null) {
             DashboardAuthHttp.sendText(ex, 503, "Server not ready");
-            return;
-        }
-        SessionManager.SessionState session = DashboardAuthHttp.sessionOf(ex);
-        if (!requireCapability(ex, session, AccountCapabilities.MODS_CONFIG)) {
             return;
         }
         ReportConfig config = ModReportConfig.forServer(serverContext);
@@ -368,8 +498,7 @@ public final class ModMutateHttp {
         }
         JsonObject body;
         try {
-            body = GSON.fromJson(new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8),
-                    JsonObject.class);
+            body = GSON.fromJson(bodyText(bodyBytes), JsonObject.class);
         } catch (Exception e) {
             DashboardAuthHttp.sendText(ex, 400, "Invalid JSON");
             return;
@@ -391,20 +520,21 @@ public final class ModMutateHttp {
             JsonObject err = new JsonObject();
             err.addProperty("ok", false);
             err.addProperty("error", "bad_path");
-            err.addProperty("message", e.getMessage() != null ? e.getMessage() : "invalid path");
+            err.addProperty("message", "invalid path");
             DashboardAuthHttp.sendJson(ex, 400, err);
         } catch (IOException e) {
-            String msg = e.getMessage() != null ? e.getMessage() : "undo failed";
-            int code = msg.startsWith("no backup") ? 404 : 500;
+            String text = String.valueOf(e.getMessage());
+            int code = text.startsWith("no backup") ? 404 : 500;
+            ModRuntime.logger().warn("Mod config undo failed: {}", e.toString());
             JsonObject err = new JsonObject();
             err.addProperty("ok", false);
             err.addProperty("error", code == 404 ? "no_backup" : "io_error");
-            err.addProperty("message", msg);
+            err.addProperty("message", code == 404 ? "no backup to undo" : "undo failed");
             DashboardAuthHttp.sendJson(ex, code, err);
         } catch (Exception e) {
             ModRuntime.logger().warn("Mods configs undo failed: {}", e.toString());
             JsonObject err = new JsonObject();
-            err.addProperty("error", e.getMessage() != null ? e.getMessage() : "undo failed");
+            err.addProperty("error", "undo failed");
             DashboardAuthHttp.sendJson(ex, 500, err);
         }
     }
@@ -422,6 +552,10 @@ public final class ModMutateHttp {
         }
         String modId = queryParam(ex, "mod_id");
         String projectId = queryParam(ex, "project_id");
+        // beta.6: all=1 lists every version for every loader and Minecraft version (the Versions table).
+        boolean all = "1".equals(queryParam(ex, "all")) || "true".equalsIgnoreCase(queryParam(ex, "all"));
+        ReportConfig config = ModReportConfig.forServer(serverContext);
+        JsonObject facts = null;
         if ((projectId == null || projectId.isBlank()) && modId != null && !modId.isBlank()) {
             projectId = ModMutateRunner.resolveProjectId(serverContext.serverDirectory(), modId);
         }
@@ -431,14 +565,35 @@ public final class ModMutateHttp {
             return;
         }
         try {
-            ReportConfig config = ModReportConfig.forServer(serverContext);
-            JsonArray versions = ModMutateRunner.fetchProjectVersions(
-                    projectId, config, serverContext.serverDirectory(),
-                    ModMutateRunner.defaultMetadataFetcher());
+            if (facts == null) {
+                facts = ModrinthScanJob.loadFactsForLookup(
+                        serverContext.serverDirectory().toString(), config,
+                        WatchtowerPaths.reportDir(serverContext.serverDirectory()), null);
+            }
+            JsonArray versions;
+            boolean truncated = false;
+            if (all) {
+                ModMutateRunner.AllVersions every =
+                        ModMutateRunner.fetchAllProjectVersions(projectId, ModMutateRunner.defaultMetadataFetcher());
+                versions = every.versions();
+                truncated = every.truncated();
+            } else {
+                versions = ModMutateRunner.fetchProjectVersions(
+                        projectId, config, serverContext.serverDirectory(), facts,
+                        ModMutateRunner.defaultMetadataFetcher());
+            }
             JsonObject out = new JsonObject();
             out.addProperty("project_id", projectId);
+            if (all) {
+                // Only on an all=1 answer: true when the project has more than ALL_VERSIONS_CAP versions.
+                out.addProperty("truncated", truncated);
+            }
             if (modId != null && !modId.isBlank()) {
                 out.addProperty("mod_id", modId);
+            }
+            if (modId != null && !modId.isBlank()) {
+                versions = withVersionFingerprints(
+                        versions, modId, loadImpactSnapshot(serverContext.serverDirectory(), modId));
             }
             out.add("versions", versions);
             DashboardAuthHttp.sendJson(ex, 200, out);
@@ -446,19 +601,21 @@ public final class ModMutateHttp {
             Thread.currentThread().interrupt();
             sendError(ex, 502, "modrinth_interrupted", "Interrupted while talking to Modrinth");
         } catch (Exception e) {
+            ModRuntime.logger().warn("Modrinth versions failed: {}", e.toString());
             sendError(ex, 502, "modrinth_error",
-                    e.getMessage() != null ? e.getMessage() : "Could not list Modrinth versions");
+                    "Could not list Modrinth versions");
         }
     }
 
     public static void handleSwap(
             HttpExchange ex,
+            byte[] bodyBytes,
             ServerContext serverContext,
             WatchtowerRuntimeState state) throws IOException {
         if (!requireMutatePost(ex, serverContext, state)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(bodyBytes);
         if (!requireConfirm(ex, body)) {
             return;
         }
@@ -480,25 +637,25 @@ public final class ModMutateHttp {
                 text(body, "project_id"),
                 versionId,
                 blankToNull(text(body, "expected_sha512")),
-                text(body, "impact_fingerprint"));
+                jobFingerprint(modId, versionId, loadImpactSnapshot(serverContext.serverDirectory(), modId)));
         startJob(ex, serverContext, state, job, "mod_swap");
     }
 
     public static void handleBatch(
             HttpExchange ex,
+            byte[] bodyBytes,
             ServerContext serverContext,
             WatchtowerRuntimeState state) throws IOException {
         if (!requireMutatePost(ex, serverContext, state)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(bodyBytes);
         if (!requireConfirm(ex, body)) {
             return;
         }
-        String fingerprint = text(body, "impact_fingerprint");
-        if (fingerprint.isBlank()) {
-            sendError(ex, 400, "impact_fingerprint_required",
-                    "Confirm again after reviewing impact — impact_fingerprint is required");
+        FingerprintRefusal missing = batchPreRefusal(body);
+        if (missing != null) {
+            sendError(ex, missing.status(), missing.code(), missing.message());
             return;
         }
         if (!body.has("steps") || !body.get("steps").isJsonArray() || body.getAsJsonArray("steps").isEmpty()) {
@@ -522,9 +679,12 @@ public final class ModMutateHttp {
         boolean allowNonSafe = body.has("allow_non_safe")
                 && !body.get("allow_non_safe").isJsonNull()
                 && body.get("allow_non_safe").getAsBoolean();
-        if (!verifyBatchFingerprint(ex, serverContext, fingerprint, steps, allowNonSafe)) {
+        if (!verifyBatchFingerprint(ex, serverContext, body, steps, allowNonSafe)) {
             return;
         }
+        // Stored from what the server worked out, not from the request text.
+        String fingerprint = batchJobFingerprint(
+                body, steps, modId -> loadImpactSnapshot(serverContext.serverDirectory(), modId));
         SessionManager.SessionState session = DashboardAuthHttp.sessionOf(ex);
         ModMutateJob job = ModMutateJob.newBatchSwap(
                 session.accountId(),
@@ -537,12 +697,13 @@ public final class ModMutateHttp {
 
     public static void handleInstall(
             HttpExchange ex,
+            byte[] bodyBytes,
             ServerContext serverContext,
             WatchtowerRuntimeState state) throws IOException {
         if (!requireMutatePost(ex, serverContext, state)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(bodyBytes);
         if (!requireConfirm(ex, body)) {
             return;
         }
@@ -564,18 +725,19 @@ public final class ModMutateHttp {
                 blankToNull(projectId),
                 versionId,
                 blankToNull(text(body, "expected_sha512")),
-                text(body, "impact_fingerprint"));
+                jobFingerprint(modId, versionId, loadImpactSnapshot(serverContext.serverDirectory(), modId)));
         startJob(ex, serverContext, state, job, "mod_install");
     }
 
     public static void handleQuarantine(
             HttpExchange ex,
+            byte[] bodyBytes,
             ServerContext serverContext,
             WatchtowerRuntimeState state) throws IOException {
         if (!requireMutatePost(ex, serverContext, state)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(bodyBytes);
         if (!requireConfirm(ex, body)) {
             return;
         }
@@ -583,6 +745,10 @@ public final class ModMutateHttp {
         String jar = firstText(body, "jar", "jar_basename");
         if (modId.isBlank() && (jar == null || jar.isBlank())) {
             sendError(ex, 400, "invalid_request", "mod_id or jar is required");
+            return;
+        }
+        if (jar != null && !jar.isBlank() && jarBaseName(jar) == null) {
+            sendError(ex, 400, "invalid_jar", jarNameInvalidText());
             return;
         }
         JsonObject worldRisk = emptyWorldRisk();
@@ -594,7 +760,7 @@ public final class ModMutateHttp {
                 Path jarPath = null;
                 String jarName = blankToNull(jar);
                 if (jarName != null) {
-                    jarPath = modsDir.resolve(Path.of(jarName).getFileName().toString());
+                    jarPath = modsDir.resolve(jarBaseName(jarName));
                 }
                 if (idForRisk == null && jarName != null) {
                     for (var entry : ModJarMetadataReader.readFromModsDir(
@@ -635,14 +801,50 @@ public final class ModMutateHttp {
         startJob(ex, serverContext, state, job, "mod_quarantine");
     }
 
+    /**
+     * The backup an undo request points at, read the way handleUndo reads it, or null when none matches.
+     * A backup_id wins; otherwise the newest backup of mod_id. The route gate and the job use this one answer.
+     */
+    public static ModMutateBackupStore.BackupRecord resolveUndoBackup(byte[] bodyBytes, ServerContext serverContext) {
+        JsonObject body = parseBody(bodyBytes);
+        String backupId = text(body, "backup_id");
+        String modId = text(body, "mod_id");
+        ModMutateBackupStore store = new ModMutateBackupStore(WatchtowerPaths.modBackupsDir(serverContext));
+        if (!backupId.isBlank()) {
+            return store.findById(backupId);
+        }
+        if (modId.isBlank()) {
+            return null;
+        }
+        ModMutateBackupStore.BackupRecord newest = null;
+        for (ModMutateBackupStore.BackupRecord r : store.listBackups(modId)) {
+            String at = r.created_at == null ? "" : r.created_at;
+            if (newest == null || at.compareTo(newest.created_at == null ? "" : newest.created_at) > 0) {
+                newest = r;
+            }
+        }
+        return newest;
+    }
+
     public static void handleUndo(
             HttpExchange ex,
+            byte[] bodyBytes,
             ServerContext serverContext,
             WatchtowerRuntimeState state) throws IOException {
+        handleUndo(ex, bodyBytes, serverContext, state, null);
+    }
+
+    /** resolvedBackupId, when set, is the backup the route already checked; the job undoes exactly that one. */
+    public static void handleUndo(
+            HttpExchange ex,
+            byte[] bodyBytes,
+            ServerContext serverContext,
+            WatchtowerRuntimeState state,
+            String resolvedBackupId) throws IOException {
         if (!requireMutatePost(ex, serverContext, state)) {
             return;
         }
-        JsonObject body = parseBody(ex);
+        JsonObject body = parseBody(bodyBytes);
         if (!requireConfirm(ex, body)) {
             return;
         }
@@ -651,6 +853,9 @@ public final class ModMutateHttp {
         if (backupId.isBlank() && modId.isBlank()) {
             sendError(ex, 400, "invalid_request", "Provide backup_id or mod_id");
             return;
+        }
+        if (resolvedBackupId != null && !resolvedBackupId.isBlank()) {
+            backupId = resolvedBackupId;
         }
         SessionManager.SessionState session = DashboardAuthHttp.sessionOf(ex);
         ModMutateJob job = ModMutateJob.newUndo(
@@ -685,7 +890,7 @@ public final class ModMutateHttp {
             sendError(ex, 404, "not_found", "No mutate job with that id");
             return;
         }
-        DashboardAuthHttp.sendJson(ex, 200, GSON.toJsonTree(job).getAsJsonObject());
+        DashboardAuthHttp.sendJson(ex, 200, GSON.toJsonTree(job.snapshot()).getAsJsonObject());
     }
 
     public static void handleBackups(
@@ -707,48 +912,6 @@ public final class ModMutateHttp {
         DashboardAuthHttp.sendJson(ex, 200, out);
     }
 
-    public static boolean requireCapability(
-            HttpExchange ex, SessionManager.SessionState session, String capability) throws IOException {
-        if (session == null) {
-            sendError(ex, 401, "unauthorized", "Unauthorized");
-            return false;
-        }
-        DashboardAuthStore store = DashboardAuthServices.store();
-        DashboardAuthRecord account = store != null ? store.findById(session.accountId()) : null;
-        if (!AccountCapabilities.has(account, capability)) {
-            JsonObject err = new JsonObject();
-            err.addProperty("error", "capability_required");
-            err.addProperty("capability", capability);
-            err.addProperty("message", "Owner must grant this permission (" + capability + ") for this account");
-            DashboardAuthHttp.sendJson(ex, 403, err);
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * Require {@code mods.mutate}. Returns false after sending 403.
-     */
-    public static boolean requireModsMutate(HttpExchange ex, SessionManager.SessionState session)
-            throws IOException {
-        if (session == null) {
-            sendError(ex, 401, "unauthorized", "Unauthorized");
-            return false;
-        }
-        DashboardAuthStore store = DashboardAuthServices.store();
-        DashboardAuthRecord account = store != null ? store.findById(session.accountId()) : null;
-        if (!AccountCapabilities.canMutateMods(account)) {
-            JsonObject err = new JsonObject();
-            err.addProperty("error", "capability_required");
-            err.addProperty("capability", AccountCapabilities.MODS_MUTATE);
-            err.addProperty("message",
-                    "Owner must grant mod jar change permission (mods.mutate) for this account");
-            DashboardAuthHttp.sendJson(ex, 403, err);
-            return false;
-        }
-        return true;
-    }
-
     private static boolean requireMutatePost(
             HttpExchange ex,
             ServerContext serverContext,
@@ -759,10 +922,6 @@ public final class ModMutateHttp {
         }
         if (serverContext == null) {
             DashboardAuthHttp.sendText(ex, 503, "Server not ready");
-            return false;
-        }
-        SessionManager.SessionState session = DashboardAuthHttp.sessionOf(ex);
-        if (!requireModsMutate(ex, session)) {
             return false;
         }
         try {
@@ -781,7 +940,8 @@ public final class ModMutateHttp {
             err.addProperty("error", "mutate_busy");
             err.addProperty("error_code", "mutate_busy");
             err.addProperty("message", "Another mod change is already running");
-            ModMutateJob active = state.getActiveMutateJob();
+            ModMutateJob live = state.getActiveMutateJob();
+            ModMutateJob active = live != null ? live.snapshot() : null;
             if (active != null) {
                 err.addProperty("job_id", active.id);
             }
@@ -809,8 +969,7 @@ public final class ModMutateHttp {
             String modId,
             String versionId) throws IOException {
         if (isBlankImpactFingerprint(body)) {
-            sendError(ex, 400, "impact_fingerprint_required",
-                    "Confirm again after reviewing impact — impact_fingerprint is required");
+            sendError(ex, 400, "impact_fingerprint_required", fingerprintRequiredWords());
             return false;
         }
         return verifySwapFingerprint(
@@ -823,37 +982,266 @@ public final class ModMutateHttp {
             String provided,
             String modId,
             String versionId) throws IOException {
-        ImpactSnapshot impact = loadImpactSnapshot(serverContext.serverDirectory(), modId);
-        String expected = ModMutateImpactFingerprint.compute(
-                modId,
-                versionId,
-                impact.verdict(),
-                impact.summary(),
-                impact.blockersCanonical());
-        if (!ModMutateImpactFingerprint.matches(provided, expected)) {
-            sendError(ex, 409, "impact_fingerprint_mismatch",
-                    "Impact changed or version does not match what you confirmed — review again and confirm");
+        FingerprintRefusal refusal = swapRefusal(
+                provided, modId, versionId, loadImpactSnapshot(serverContext.serverDirectory(), modId));
+        if (refusal != null) {
+            sendError(ex, refusal.status(), refusal.code(), refusal.message());
             return false;
         }
         return true;
     }
 
+    /** Why a confirmed fingerprint was turned away: the status, the error code and the words the Desk shows. */
+    record FingerprintRefusal(int status, String code, String message) {
+    }
+
+    /** The words for a confirm that carries no impact fingerprint; they come from the rulebook text. */
+    static String fingerprintRequiredWords() {
+        return RulebookText.say("text.mods.mutation.fingerprint_required", RulebookText.values());
+    }
+
+    private static String expectedFingerprint(String modId, String versionId, ImpactSnapshot impact) {
+        return ModMutateImpactFingerprint.compute(
+                modId, versionId, impact.verdict(), impact.summary(), impact.blockersCanonical());
+    }
+
+    /** Computes the expected impact fingerprint for a server-suggested mod update (Stage 1 S2). */
+    public static String expectedFingerprintFor(Path serverDir, String modId, String versionId) {
+        return expectedFingerprint(modId, versionId, loadImpactSnapshot(serverDir, modId));
+    }
+
+    /** What a swap or install job stores: the value the server worked out, never the client's text. */
+    static String jobFingerprint(String modId, String versionId, ImpactSnapshot impact) {
+        return expectedFingerprint(modId, versionId, impact);
+    }
+
+    /** Null when the confirmed fingerprint still matches what the server holds for this mod and version. */
+    static FingerprintRefusal swapRefusal(String provided, String modId, String versionId, ImpactSnapshot impact) {
+        if (!ModMutateImpactFingerprint.matches(provided, expectedFingerprint(modId, versionId, impact))) {
+            return new FingerprintRefusal(409, "impact_fingerprint_mismatch",
+                    RulebookText.say("text.mods.mutation.impact_changed", RulebookText.values()));
+        }
+        return null;
+    }
+
+    /** Each listed Modrinth version gets the fingerprint a swap of it would be checked against. */
+    static JsonArray withVersionFingerprints(JsonArray versions, String modId, ImpactSnapshot impact) {
+        for (JsonElement el : versions) {
+            if (el == null || !el.isJsonObject()) {
+                continue;
+            }
+            JsonObject v = el.getAsJsonObject();
+            String id = firstText(v, "id", "version_id");
+            if (!id.isBlank()) {
+                v.addProperty("impact_fingerprint", expectedFingerprint(modId, id, impact));
+            }
+        }
+        return versions;
+    }
+
     private static boolean verifyBatchFingerprint(
             HttpExchange ex,
             ServerContext serverContext,
-            String provided,
+            JsonObject body,
             List<ModMutateJob.Step> steps,
             boolean allowNonSafe) throws IOException {
         Path serverDir = serverContext.serverDirectory();
+        FingerprintRefusal refusal = batchRefusal(
+                body, steps, allowNonSafe, modId -> loadImpactSnapshot(serverDir, modId));
+        if (refusal != null) {
+            sendError(ex, refusal.status(), refusal.code(), refusal.message());
+            return false;
+        }
+        return true;
+    }
+
+    private static String perStepFingerprint(JsonArray perStep, String modId, String versionId) {
+        for (JsonElement el : perStep) {
+            if (el == null || !el.isJsonObject()) {
+                continue;
+            }
+            JsonObject e = el.getAsJsonObject();
+            if (modId.equals(text(e, "mod_id"))
+                    && versionId.equals(firstText(e, "version_id", "modrinth_version_id"))) {
+                return text(e, "fingerprint");
+            }
+        }
+        return "";
+    }
+
+    /**
+     * Null when the batch may go ahead. A body with impact_fingerprints is checked step by step;
+     * a body with only the old single impact_fingerprint is checked against the whole selection.
+     * Either way a Caution or Break step needs allow_non_safe.
+     */
+    static FingerprintRefusal batchRefusal(
+            JsonObject body,
+            List<ModMutateJob.Step> steps,
+            boolean allowNonSafe,
+            Function<String, ImpactSnapshot> impactFor) {
+        boolean needsNonSafe = requiresNonSafeConfirm(steps, impactFor);
+        if (needsNonSafe && !allowNonSafe) {
+            return new FingerprintRefusal(400, "non_safe_confirm_required",
+                    RulebookText.say("text.mods.mutation.non_safe_confirm_required", RulebookText.values()));
+        }
+
+        String batchWords = RulebookText.say("text.mods.mutation.batch_impact_changed", RulebookText.values());
+        JsonArray perStep = perStepFingerprints(body);
+        if (perStep != null) {
+            for (ModMutateJob.Step s : steps) {
+                String modId = s.mod_id != null ? s.mod_id.trim() : "";
+                String versionId = s.version_id != null ? s.version_id.trim() : "";
+                String given = perStepFingerprint(perStep, modId, versionId);
+                if (given.isBlank()) {
+                    return new FingerprintRefusal(400, "impact_fingerprint_required", fingerprintRequiredWords());
+                }
+                if (!ModMutateImpactFingerprint.matches(
+                        given, expectedFingerprint(modId, versionId, impactFor.apply(s.mod_id)))) {
+                    return new FingerprintRefusal(409, "impact_fingerprint_mismatch", batchWords);
+                }
+            }
+            return null;
+        }
+
+        String provided = text(body, "impact_fingerprint");
+        if (provided.isBlank()) {
+            return new FingerprintRefusal(400, "impact_fingerprint_required", fingerprintRequiredWords());
+        }
+        if (!ModMutateImpactFingerprint.matches(provided, oldBatchExpected(steps, impactFor))) {
+            return new FingerprintRefusal(409, "impact_fingerprint_mismatch", batchWords);
+        }
+        return null;
+    }
+
+    private static boolean requiresNonSafeConfirm(
+            List<ModMutateJob.Step> steps,
+            Function<String, ImpactSnapshot> impactFor) {
+        Map<String, String> batchVersionByMod = new HashMap<>();
+        Map<String, ImpactSnapshot> snapByMod = new LinkedHashMap<>();
+        for (ModMutateJob.Step s : steps) {
+            String key = s.mod_id != null ? s.mod_id.trim().toLowerCase(Locale.ROOT) : "";
+            String verId = s.version_id != null ? s.version_id.trim() : "";
+            if (!key.isEmpty()) {
+                batchVersionByMod.putIfAbsent(key, verId);
+            }
+            snapByMod.put(key, impactFor.apply(s.mod_id));
+        }
+
+        Set<String> satisfiedUpdateTogether = new HashSet<>();
+        Set<String> broughtAlongLibs = new HashSet<>();
+        for (Map.Entry<String, ImpactSnapshot> entry : snapByMod.entrySet()) {
+            String key = entry.getKey();
+            ImpactSnapshot snap = entry.getValue();
+            if (!"caution".equals(normalizeVerdict(snap.verdict()))
+                    || !"update_together".equals(snap.impactReason())) {
+                continue;
+            }
+            List<CoUpdateRequirement> needed = new ArrayList<>();
+            for (CoUpdateRequirement cu : snap.coUpdates()) {
+                if ("needed_by_new_version".equals(cu.reason())
+                        || "updated_with_plan".equals(cu.reason())
+                        || "needs_other".equals(cu.reason())) {
+                    needed.add(cu);
+                }
+            }
+            if (needed.isEmpty()) {
+                continue;
+            }
+            boolean allSatisfied = true;
+            for (CoUpdateRequirement cu : needed) {
+                String libKey = cu.modId() != null ? cu.modId().trim().toLowerCase(Locale.ROOT) : "";
+                String batchLibVerId = batchVersionByMod.get(libKey);
+                if (libKey.isEmpty() || batchLibVerId == null || batchLibVerId.isBlank()) {
+                    allSatisfied = false;
+                    break;
+                }
+                if (cu.targetVersionId() != null && !cu.targetVersionId().isBlank()
+                        && !cu.targetVersionId().equals(batchLibVerId)) {
+                    allSatisfied = false;
+                    break;
+                }
+                if ((cu.targetVersionId() == null || cu.targetVersionId().isBlank())
+                        && cu.requiredRange() != null && !cu.requiredRange().isBlank()
+                        && cu.targetVersion() != null && !cu.targetVersion().isBlank()
+                        && ModVersionRange.parse(cu.requiredRange()).contains(cu.targetVersion())
+                                != ModVersionRange.Match.SATISFIED) {
+                    allSatisfied = false;
+                    break;
+                }
+            }
+            if (allSatisfied) {
+                satisfiedUpdateTogether.add(key);
+                for (CoUpdateRequirement cu : needed) {
+                    if (cu.modId() != null && !cu.modId().isBlank()) {
+                        broughtAlongLibs.add(cu.modId().trim().toLowerCase(Locale.ROOT));
+                    }
+                }
+            }
+        }
+
+        for (ModMutateJob.Step s : steps) {
+            String key = s.mod_id != null ? s.mod_id.trim().toLowerCase(Locale.ROOT) : "";
+            ImpactSnapshot snap = snapByMod.get(key);
+            String verdict = normalizeVerdict(snap.verdict());
+            if (verdict.isEmpty() || "safe".equals(verdict)) {
+                continue;
+            }
+            if ("caution".equals(verdict)) {
+                if (satisfiedUpdateTogether.contains(key)) {
+                    continue;
+                }
+                if ("others_rely".equals(snap.impactReason()) && broughtAlongLibs.contains(key)) {
+                    continue;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    /** The impact_fingerprints list when the body has a non-empty one, else null. */
+    private static JsonArray perStepFingerprints(JsonObject body) {
+        if (body != null && body.has("impact_fingerprints") && body.get("impact_fingerprints").isJsonArray()
+                && !body.getAsJsonArray("impact_fingerprints").isEmpty()) {
+            return body.getAsJsonArray("impact_fingerprints");
+        }
+        return null;
+    }
+
+    /** Before the steps are read: 400 when the body carries no fingerprint of either kind, else null. */
+    static FingerprintRefusal batchPreRefusal(JsonObject body) {
+        if (perStepFingerprints(body) == null && text(body, "impact_fingerprint").isBlank()) {
+            return new FingerprintRefusal(400, "impact_fingerprint_required", fingerprintRequiredWords());
+        }
+        return null;
+    }
+
+    /**
+     * What the batch job stores as its fingerprint: values the server worked out itself, never the client's text.
+     * Per-step bodies store the expected value of each step in step order, others the old whole-batch value.
+     */
+    static String batchJobFingerprint(
+            JsonObject body, List<ModMutateJob.Step> steps, Function<String, ImpactSnapshot> impactFor) {
+        if (perStepFingerprints(body) == null) {
+            return oldBatchExpected(steps, impactFor);
+        }
+        return steps.stream()
+                .map(s -> expectedFingerprint(
+                        s.mod_id != null ? s.mod_id.trim() : "",
+                        s.version_id != null ? s.version_id.trim() : "",
+                        impactFor.apply(s.mod_id)))
+                .collect(Collectors.joining(","));
+    }
+
+    /** The old single-field value: sorted mod:version keys, the worst ops-cache verdict, the mod ids and the steps. */
+    static String oldBatchExpected(List<ModMutateJob.Step> steps, Function<String, ImpactSnapshot> impactFor) {
         String keys = steps.stream()
                 .map(s -> (s.mod_id != null ? s.mod_id.trim() : "")
                         + ":"
                         + (s.version_id != null ? s.version_id.trim() : ""))
                 .sorted(Comparator.naturalOrder())
                 .collect(Collectors.joining(","));
-
         String worstVerdict = "";
-        boolean needsNonSafe = false;
         JsonArray blockers = new JsonArray();
         List<String> modIdsSorted = steps.stream()
                 .map(s -> s.mod_id != null ? s.mod_id.trim() : "")
@@ -861,38 +1249,19 @@ public final class ModMutateHttp {
                 .sorted(Comparator.naturalOrder())
                 .distinct()
                 .collect(Collectors.toList());
-
         for (ModMutateJob.Step s : steps) {
-            ImpactSnapshot impact = loadImpactSnapshot(serverDir, s.mod_id);
-            worstVerdict = worseVerdict(worstVerdict, impact.verdict());
-            if (isNonSafeVerdict(impact.verdict())) {
-                needsNonSafe = true;
-            }
+            worstVerdict = worseVerdict(worstVerdict, impactFor.apply(s.mod_id).verdict());
             JsonObject row = new JsonObject();
             row.addProperty("mod_id", s.mod_id != null ? s.mod_id : "");
             row.addProperty("modrinth_version_id", s.version_id != null ? s.version_id : "");
             blockers.add(row);
         }
-
-        if (needsNonSafe && !allowNonSafe) {
-            sendError(ex, 400, "non_safe_confirm_required",
-                    "This batch includes Caution or Break updates — confirm allow_non_safe after reviewing impact");
-            return false;
-        }
-
-        String summary = "batch:" + String.join(",", modIdsSorted);
-        // Fingerprint verdict: worst ops-cache impact across selected mods (not client-supplied)
-        String expected = ModMutateImpactFingerprint.computeBatch(
+        // The verdict is the worst ops-cache impact across the selected mods, never client-supplied.
+        return ModMutateImpactFingerprint.computeBatch(
                 keys,
                 worstVerdict,
-                summary,
+                "batch:" + String.join(",", modIdsSorted),
                 ModMutateImpactFingerprint.blockersCanonical(blockers));
-        if (!ModMutateImpactFingerprint.matches(provided, expected)) {
-            sendError(ex, 409, "impact_fingerprint_mismatch",
-                    "Batch selection or impact changed — review again and confirm");
-            return false;
-        }
-        return true;
     }
 
     /**
@@ -999,28 +1368,51 @@ public final class ModMutateHttp {
         return verdict == null ? "" : verdict.trim().toLowerCase(java.util.Locale.ROOT);
     }
 
-    private record ImpactSnapshot(String verdict, String summary, String blockersCanonical) {
+    record CoUpdateRequirement(
+            String modId,
+            String reason,
+            String requiredRange,
+            String targetVersion,
+            String targetVersionId) {
+    }
+
+    record ImpactSnapshot(
+            String verdict,
+            String summary,
+            String blockersCanonical,
+            String impactReason,
+            List<CoUpdateRequirement> coUpdates) {
+        ImpactSnapshot(String verdict, String summary, String blockersCanonical) {
+            this(verdict, summary, blockersCanonical, "", List.of());
+        }
+
         static ImpactSnapshot empty() {
-            return new ImpactSnapshot("", "", "[]");
+            return new ImpactSnapshot("", "", "[]", "", List.of());
         }
     }
 
-    private static ImpactSnapshot loadImpactSnapshot(Path serverDir, String modId) {
+    /**
+     * The update rows the last Modrinth scan saved in the live store ({@code modrinth_scan.updates}), or null. The Desk
+     * reads the same rows, so the fingerprint it sends and the one worked out here come from one list.
+     */
+    static JsonArray liveUpdateRows(JsonObject root) {
+        if (root != null && root.has("modrinth_scan") && root.get("modrinth_scan").isJsonObject()) {
+            JsonObject scan = root.getAsJsonObject("modrinth_scan");
+            if (scan.has("updates") && scan.get("updates").isJsonArray()) {
+                return scan.getAsJsonArray("updates");
+            }
+        }
+        return null;
+    }
+
+
+    static ImpactSnapshot loadImpactSnapshot(Path serverDir, String modId) {
         if (serverDir == null || modId == null || modId.isBlank()) {
             return ImpactSnapshot.empty();
         }
         try {
-            JsonObject root = WatchtowerStores.ops(serverDir).readDocument();
-            JsonArray updates = null;
-            if (root.has("optional") && root.get("optional").isJsonObject()) {
-                JsonObject optional = root.getAsJsonObject("optional");
-                if (optional.has("modrinth_updates") && optional.get("modrinth_updates").isJsonArray()) {
-                    updates = optional.getAsJsonArray("modrinth_updates");
-                }
-            }
-            if (updates == null && root.has("modrinth_updates") && root.get("modrinth_updates").isJsonArray()) {
-                updates = root.getAsJsonArray("modrinth_updates");
-            }
+            JsonObject root = StorageHandles.opsStoreForServer(serverDir).readDocument();
+            JsonArray updates = liveUpdateRows(root);
             if (updates == null) {
                 return ImpactSnapshot.empty();
             }
@@ -1039,11 +1431,29 @@ public final class ModMutateHttp {
                 }
                 String verdict = text(u, "impact_verdict");
                 String summary = text(u, "impact_summary");
+                String reason = text(u, "impact_reason");
                 JsonElement blockers = u.has("blockers") ? u.get("blockers") : null;
+                List<CoUpdateRequirement> coUpdates = new ArrayList<>();
+                if (u.has("co_updates") && u.get("co_updates").isJsonArray()) {
+                    for (JsonElement cuEl : u.getAsJsonArray("co_updates")) {
+                        if (cuEl == null || !cuEl.isJsonObject()) {
+                            continue;
+                        }
+                        JsonObject cu = cuEl.getAsJsonObject();
+                        coUpdates.add(new CoUpdateRequirement(
+                                text(cu, "mod_id"),
+                                text(cu, "reason"),
+                                text(cu, "required_range"),
+                                firstText(cu, "target_version", "suggested"),
+                                firstText(cu, "target_version_id", "modrinth_version_id")));
+                    }
+                }
                 return new ImpactSnapshot(
                         verdict,
                         summary,
-                        ModMutateImpactFingerprint.blockersCanonical(blockers));
+                        ModMutateImpactFingerprint.blockersCanonical(blockers),
+                        reason,
+                        List.copyOf(coUpdates));
             }
         } catch (Exception ignored) {
         }
@@ -1061,6 +1471,14 @@ public final class ModMutateHttp {
         return true;
     }
 
+    /** The start row; the job id is its target, and the result row written when the job ends carries the same id. */
+    static void auditStart(String auditEvent, SessionManager.SessionState session, ModMutateJob job, String ip) {
+        String detail = job.kind + " " + (job.mod_id != null ? job.mod_id : "")
+                + (job.version_id != null ? " → " + job.version_id : "");
+        DashboardAudit.record(auditEvent, session, job.id, detail.trim(), ip);
+        ModMutateRunner.rememberOrigin(job.id, session != null ? session.role() : null, ip);
+    }
+
     private static void startJob(
             HttpExchange ex,
             ServerContext serverContext,
@@ -1072,18 +1490,15 @@ public final class ModMutateHttp {
             err.addProperty("error", "mutate_busy");
             err.addProperty("error_code", "mutate_busy");
             err.addProperty("message", "Another mod change is already running");
-            ModMutateJob active = state.getActiveMutateJob();
+            ModMutateJob live = state.getActiveMutateJob();
+            ModMutateJob active = live != null ? live.snapshot() : null;
             if (active != null) {
                 err.addProperty("job_id", active.id);
             }
             DashboardAuthHttp.sendJson(ex, 409, err);
             return;
         }
-        SessionManager.SessionState session = DashboardAuthHttp.sessionOf(ex);
-        String detail = job.kind + " " + (job.mod_id != null ? job.mod_id : "")
-                + (job.version_id != null ? " → " + job.version_id : "");
-        DashboardAudit.record(auditEvent, session, job.id, detail.trim(),
-                DashboardAuthHttp.clientIp(ex));
+        auditStart(auditEvent, DashboardAuthHttp.sessionOf(ex), job, DashboardAuthHttp.clientIp(ex));
 
         ModMutateRunner.continueAfterBegin(serverContext, state, job);
 
@@ -1091,12 +1506,16 @@ public final class ModMutateHttp {
         out.addProperty("ok", true);
         out.addProperty("job_id", job.id);
         out.addProperty("state", job.state);
-        out.add("job", GSON.toJsonTree(job));
+        out.add("job", GSON.toJsonTree(job.snapshot()));
         DashboardAuthHttp.sendJson(ex, 202, out);
     }
 
-    private static JsonObject parseBody(HttpExchange ex) throws IOException {
-        String raw = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+    private static String bodyText(byte[] bytes) {
+        return new String(bytes == null ? new byte[0] : bytes, java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    private static JsonObject parseBody(byte[] bodyBytes) {
+        String raw = bodyText(bodyBytes);
         if (raw.isBlank()) {
             return new JsonObject();
         }
@@ -1133,20 +1552,21 @@ public final class ModMutateHttp {
     }
 
     private static String queryParam(HttpExchange ex, String name) {
-        String q = ex.getRequestURI().getQuery();
-        if (q == null || q.isBlank()) {
+        return QueryParams.parse(ex).get(name);
+    }
+
+    /** The jar file name from a client value (any directory part dropped), or null when it is not a safe plain name. */
+    static String jarBaseName(String jar) {
+        if (jar == null) {
             return null;
         }
-        for (String part : q.split("&")) {
-            int eq = part.indexOf('=');
-            if (eq <= 0) {
-                continue;
-            }
-            if (name.equals(part.substring(0, eq))) {
-                return java.net.URLDecoder.decode(part.substring(eq + 1), StandardCharsets.UTF_8);
-            }
-        }
-        return null;
+        String bare = jar.substring(Math.max(jar.lastIndexOf('/'), jar.lastIndexOf('\\')) + 1);
+        return dev.mcstatus.watchtower.core.report.SupportSafePaths.isSafeBasename(bare) ? bare : null;
+    }
+
+    private static String jarNameInvalidText() {
+        return dev.mcstatus.watchtower.core.rulebook.RulebookText.say(
+                "text.mods.mutation.jar_name_invalid", dev.mcstatus.watchtower.core.rulebook.RulebookText.values());
     }
 
     private static void sendError(HttpExchange ex, int code, String error, String message)

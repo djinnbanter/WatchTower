@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.scan": [
+      "Errors in registry minecraft:worldgen/biome:\nFailed to get element examplemod:broken_biome\nLoading errors encountered:"
+    ]
+  }
+}

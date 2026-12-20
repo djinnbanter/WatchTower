@@ -199,7 +199,9 @@
       }
     ]
   },
-  "scorecard": {},
+  "scorecard": {
+    "sample_minutes_24h": 0
+  },
   "disk_jump": {
     "active": false,
     "disk_use_pct": 71,
@@ -418,7 +420,7 @@
     "jar_count": 2
   },
   "crashes": {
-    "scanned_at": "<TS>",
+    "updated_at": "<TS>",
     "count": 1,
     "unreviewed": 1,
     "latest": {
@@ -431,6 +433,7 @@
       "mtime": 1788256800,
       "acknowledged": false
     },
+    "unreviewed_groups": 1,
     "latest_unreviewed": {
       "file": "crash-a.txt",
       "source": "report",
@@ -550,29 +553,11 @@
     ],
     "updated_at": "<TS-SEED>"
   },
-  "report_reconcile_at": "<TS>",
+  "report_reconcile_at": "<TS-SEED>",
   "lag_issues": {
-    "updated_at": "<TS>",
-    "active_count": 2,
+    "updated_at": "<TS-SEED>",
+    "active_count": 3,
     "entries": [
-      {
-        "id": "LAG-inc-seed-c",
-        "incident_id": "inc-seed-c",
-        "severity": "warning",
-        "time": "<TS-SEED>",
-        "title": "Lag spike - MSPT 62ms - TPS 15.9",
-        "narrative": "A brief slowdown that looks over.",
-        "hints": [],
-        "findings": [],
-        "metrics": {
-          "tps": 15.9,
-          "mspt": 62.0,
-          "players_online": 2
-        },
-        "players": [],
-        "resolved": false,
-        "resolved_at_epoch": <EPOCH-SEED>
-      },
       {
         "id": "LAG-inc-seed-a",
         "incident_id": "inc-seed-a",
@@ -609,6 +594,41 @@
         "players": [],
         "resolved": true,
         "resolved_at_epoch": <EPOCH-SEED>
+      },
+      {
+        "id": "LAG-inc-seed-c",
+        "incident_id": "inc-seed-c",
+        "severity": "warning",
+        "time": "<TS-SEED>",
+        "title": "Lag spike - MSPT 62ms - TPS 15.9",
+        "narrative": "A brief slowdown that looks over.",
+        "hints": [],
+        "findings": [],
+        "metrics": {
+          "tps": 15.9,
+          "mspt": 62.0,
+          "players_online": 2
+        },
+        "players": [],
+        "resolved": false,
+        "resolved_at_epoch": <EPOCH-SEED>
+      },
+      {
+        "id": "LAG-inc-seed-old",
+        "incident_id": "inc-seed-old",
+        "severity": "warning",
+        "time": "<TS-SEED>",
+        "title": "Lag spike - MSPT 90ms - TPS 10.5",
+        "narrative": "An older slowdown from a few days ago.",
+        "hints": [],
+        "findings": [],
+        "metrics": {
+          "tps": 10.5,
+          "mspt": 90.0,
+          "players_online": 3
+        },
+        "players": [],
+        "resolved": false
       }
     ]
   },
@@ -661,5 +681,25 @@
   "last_support_compose_at": "<TS-SEED>",
   "zz_future_section": {
     "kept": true
+  },
+  "status": {
+    "status": "critical",
+    "grade": "critical",
+    "grade_word": "Critical",
+    "reasons": [
+      {
+        "code": "unreviewed_crashes",
+        "severity": "critical",
+        "message": "1 unreviewed crash report",
+        "tab": "crashes"
+      }
+    ],
+    "open_issue_count": 1,
+    "unreviewed_crashes": 1,
+    "needs_you_count": 2,
+    "issues_badge_count": 1,
+    "unreviewed_crash_groups": 1,
+    "worst_open_severity": "warning",
+    "computed_at": "<TS>"
   }
 }

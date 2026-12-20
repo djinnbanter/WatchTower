@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "Resource pack provided by mod examplemod: file assets/examplemod/lang/en_us.json does not exist in the jar"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "mod",
+      "details": {
+        "exception_class": "java.lang.NoClassDefFoundError"
+      },
+      "failureKind": "mod_runtime",
+      "fixHints": [
+        "Open the crash report and find the mod cited in the stack trace.",
+        "Back up the server first. Once the report names a mod, update it or take it out, then restart the server."
+      ],
+      "primaryModId": null,
+      "stallModId": null,
+      "suspectModId": null
+    },
+    "narrative": {
+      "confidence": "low",
+      "fixHints": [
+        "Open the full crash report under crash-reports/ and read the root exception",
+        "Search the mod id or exception online or in your pack issue tracker",
+        "Mark reviewed after you confirm the crash is resolved or historical"
+      ],
+      "likelyCause": "Unknown",
+      "manualReview": true,
+      "plainEnglish": "We could not determine a specific cause. The report mentions: ---- Minecraft Crash Report ----\n// AzureLib addon CNFE (synthetic CA-10)\n\njava.lang.NoClassDefFoundError: mod/azure/azurelib/common/api/AzureLib\n\tat com.exampl…."
+    }
+  },
+  "case": "crash-ca10-azurelib",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": false,
+    "exception": "NoClassDefFoundError"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

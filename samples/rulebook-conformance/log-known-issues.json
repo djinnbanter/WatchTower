@@ -1,0 +1,1770 @@
+{
+  "synthetic": true,
+  "note": "Hand-written log windows for the known-issue reader. list is the item array or \"builtin\" (the shipped rulebook list). A line is a string or {fill, text} where {i} counts 1..fill. scan: expect lists the hits in order (id, severity, mod; group only when given). takes: whether takesLine is true for line. problems: how many problems the list check reports. Java LogKnownIssuesTest and the DR logKnownIssues.test.mjs read this file. Mod names are invented. client_noise: the client_noise total of ModLogAnalyzer / aggregateModLogErrors over lines (one count per line the client-on-server item takes; sample is the first such line).",
+  "cases": [
+    {
+      "id": "hitWithNearFrame",
+      "type": "scan",
+      "list": [
+        "test-ecliptic warning line=Cannot get config value before config is loaded near=at com\\.teamtea\\.(eclipticseasons)\\.\\S*MapColorReplacer"
+      ],
+      "lines": [
+        "[12:00:01] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+        {
+          "fill": 4,
+          "text": "\tat net.neoforged.fml.Something.call{i}(Something.java:1)"
+        },
+        "\tat com.teamtea.eclipticseasons.client.MapColorReplacer.get(MapColorReplacer.java:40)"
+      ],
+      "expect": [
+        {
+          "id": "test-ecliptic",
+          "severity": "warning",
+          "mod": "eclipticseasons"
+        }
+      ]
+    },
+    {
+      "id": "similarLineOtherModNoHit",
+      "type": "scan",
+      "list": [
+        "test-ecliptic warning line=Cannot get config value before config is loaded near=at com\\.teamtea\\.(eclipticseasons)\\.\\S*MapColorReplacer"
+      ],
+      "lines": [
+        "[12:00:01] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+        {
+          "fill": 4,
+          "text": "\tat net.neoforged.fml.Something.call{i}(Something.java:1)"
+        },
+        "\tat com.example.othermod.Config.get(Config.java:9)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "nearTooFarNoHit",
+      "type": "scan",
+      "list": [
+        "test-ecliptic warning line=Cannot get config value before config is loaded near=at com\\.teamtea\\.(eclipticseasons)\\.\\S*MapColorReplacer"
+      ],
+      "lines": [
+        "[12:00:01] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+        {
+          "fill": 40,
+          "text": "\tat net.neoforged.fml.Something.call{i}(Something.java:1)"
+        },
+        "\tat com.teamtea.eclipticseasons.client.MapColorReplacer.get(MapColorReplacer.java:40)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "nearAtFortyLinesStillHits",
+      "type": "scan",
+      "list": [
+        "test-ecliptic warning line=Cannot get config value before config is loaded near=at com\\.teamtea\\.(eclipticseasons)\\.\\S*MapColorReplacer"
+      ],
+      "lines": [
+        "[12:00:01] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+        {
+          "fill": 39,
+          "text": "\tat net.neoforged.fml.Something.call{i}(Something.java:1)"
+        },
+        "\tat com.teamtea.eclipticseasons.client.MapColorReplacer.get(MapColorReplacer.java:40)"
+      ],
+      "expect": [
+        {
+          "id": "test-ecliptic",
+          "severity": "warning",
+          "mod": "eclipticseasons"
+        }
+      ]
+    },
+    {
+      "id": "badItemsReported",
+      "type": "problems",
+      "items": [
+        "x line=abc",
+        "dup warning line=a",
+        "dup warning line=b",
+        "Bad_Id warning line=a",
+        "long warning line=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "broken warning line=a(b",
+        "sev loud line=a"
+      ],
+      "expect": 6
+    },
+    {
+      "id": "eclipticItemHasNoProblems",
+      "type": "problems",
+      "items": [
+        "test-ecliptic warning line=Cannot get config value before config is loaded near=at com\\.teamtea\\.(eclipticseasons)\\.\\S*MapColorReplacer"
+      ],
+      "expect": 0
+    },
+    {
+      "id": "missingListHasNoProblems",
+      "type": "problems",
+      "items": null,
+      "expect": 0
+    },
+    {
+      "id": "modFromLineGroup",
+      "type": "scan",
+      "list": [
+        "test-payload warning line=Payload (\\S+):\\S+ may not be sent to the"
+      ],
+      "lines": [
+        "[12:00:00] [Netty Server IO #2/ERROR]: Payload carryon:sync may not be sent to the client!"
+      ],
+      "expect": [
+        {
+          "id": "test-payload",
+          "severity": "warning",
+          "mod": "carryon"
+        }
+      ]
+    },
+    {
+      "id": "firstEntryWinsSpecific",
+      "type": "scan",
+      "list": [
+        "specific warning line=invalid dist DEDICATED_SERVER near=mysticalagriculture\\.compat\\.TOPCompat",
+        "generic warning line=invalid dist DEDICATED_SERVER"
+      ],
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+        "\tat com.blakebr0.mysticalagriculture.compat.TOPCompat.init(TOPCompat.java:20)"
+      ],
+      "expect": [
+        {
+          "id": "specific",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "firstEntryWinsGeneric",
+      "type": "scan",
+      "list": [
+        "specific warning line=invalid dist DEDICATED_SERVER near=mysticalagriculture\\.compat\\.TOPCompat",
+        "generic warning line=invalid dist DEDICATED_SERVER"
+      ],
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+        "\tat com.example.other.Thing.run(Thing.java:1)"
+      ],
+      "expect": [
+        {
+          "id": "generic",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "sameIdAndModRaisedOnce",
+      "type": "scan",
+      "list": [
+        "test-once info line=boom"
+      ],
+      "lines": [
+        "boom",
+        "boom",
+        "boom"
+      ],
+      "expect": [
+        {
+          "id": "test-once",
+          "severity": "info",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "takesLineListed",
+      "type": "takes",
+      "list": [
+        "test-ecliptic warning line=Cannot get config value before config is loaded near=at com\\.teamtea\\.(eclipticseasons)\\.\\S*MapColorReplacer"
+      ],
+      "line": "[12:00:01] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+      "expect": true
+    },
+    {
+      "id": "takesLineUnlisted",
+      "type": "takes",
+      "list": [
+        "test-ecliptic warning line=Cannot get config value before config is loaded near=at com\\.teamtea\\.(eclipticseasons)\\.\\S*MapColorReplacer"
+      ],
+      "line": "[12:00:00] [Server thread/INFO]: Done (3.2s)!",
+      "expect": false
+    },
+    {
+      "id": "builtinClientOnServerOld",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+        "\tat net.neoforged.fml.loading.Something.load(Something.java:1)",
+        "\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)"
+      ],
+      "expect": [
+        {
+          "id": "client-on-server",
+          "severity": "warning",
+          "mod": "smithingtemplateviewer"
+        }
+      ]
+    },
+    {
+      "id": "builtinClientOnServerNew",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR]: Class net.minecraft.client.gui.screens.Screen is not present on the dedicated server",
+        "\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)"
+      ],
+      "expect": [
+        {
+          "id": "client-on-server",
+          "severity": "warning",
+          "mod": "smithingtemplateviewer"
+        }
+      ]
+    },
+    {
+      "id": "builtinMysticalAgTop",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+        "\tat com.blakebr0.mysticalagriculture.compat.TOPCompat.init(TOPCompat.java:20)"
+      ],
+      "expect": [
+        {
+          "id": "mysticalag-top-dist",
+          "severity": "warning",
+          "mod": "mysticalagriculture"
+        }
+      ]
+    },
+    {
+      "id": "mysticalAgTopWinsOverGeneric",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+        "\tat net.neoforged.fml.loading.Something.load(Something.java:1)",
+        "\tat com.blakebr0.mysticalagriculture.compat.TOPCompat.init(TOPCompat.java:20)"
+      ],
+      "expect": [
+        {
+          "id": "mysticalag-top-dist",
+          "severity": "warning",
+          "mod": "mysticalagriculture"
+        }
+      ]
+    },
+    {
+      "id": "mysticalAgOtherFrameStaysGeneric",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+        "\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)"
+      ],
+      "expect": [
+        {
+          "id": "client-on-server",
+          "severity": "warning",
+          "mod": "smithingtemplateviewer"
+        }
+      ]
+    },
+    {
+      "id": "builtinEcliptic",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:01] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+        {
+          "fill": 4,
+          "text": "\tat net.neoforged.fml.Something.call{i}(Something.java:1)"
+        },
+        "\tat com.teamtea.eclipticseasons.common.misc.MapColorReplacer.get(MapColorReplacer.java:40)"
+      ],
+      "expect": [
+        {
+          "id": "ecliptic-map-config",
+          "severity": "warning",
+          "mod": "eclipticseasons"
+        }
+      ]
+    },
+    {
+      "id": "builtinEclipticOtherModNoHit",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:01] [Server thread/ERROR] [minecraft/ServerGamePacketListenerImpl]: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+        {
+          "fill": 4,
+          "text": "\tat net.neoforged.fml.Something.call{i}(Something.java:1)"
+        },
+        "\tat com.example.othermod.Config.get(Config.java:9)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "builtinLuckPermsCapability",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: java.lang.IllegalStateException: Capability has not been initialised",
+        "\tat me.lucko.luckperms.neoforge.capabilities.UserCapabilityImpl.get(UserCapabilityImpl.java:30)"
+      ],
+      "expect": [
+        {
+          "id": "luckperms-capability",
+          "severity": "warning",
+          "mod": "luckperms"
+        }
+      ]
+    },
+    {
+      "id": "builtinOtherCapabilityNoHit",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: java.lang.IllegalStateException: Capability has not been initialised",
+        "\tat com.example.othermod.Caps.get(Caps.java:30)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "payloadModFromNamespace",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Netty Server IO #2/ERROR]: Payload carryon:sync may not be sent to the client!"
+      ],
+      "expect": [
+        {
+          "id": "payload-unregistered",
+          "severity": "warning",
+          "mod": "carryon"
+        }
+      ]
+    },
+    {
+      "id": "payloadOtherLineNoHit",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Netty Server IO #2/ERROR]: Payload carryon:sync was received from the client"
+      ],
+      "expect": []
+    },
+    {
+      "id": "realTopFrameWithModulePrefix",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[11Sep2024 00:47:25.944] [Server thread/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER",
+        "\tat MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60) ~[loader-4.0.24.jar%2360!/:4.0]",
+        "\tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[?:?]",
+        "\tat TRANSFORMER/mysticalagriculture@8.0.5/com.blakebr0.mysticalagriculture.compat.TOPCompat$1.addProbeInfo(TOPCompat.java:44) ~[MysticalAgriculture-1.21.1-8.0.5.jar%23537!/:?]"
+      ],
+      "expect": [
+        {
+          "id": "mysticalag-top-dist",
+          "severity": "warning",
+          "mod": "mysticalagriculture"
+        }
+      ]
+    },
+    {
+      "id": "realEclipticFrameWithModulePrefix",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "Caused by: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+        "\tat TRANSFORMER/eclipticseasons@0.9/com.teamtea.eclipticseasons.common.misc.MapColorReplacer.getTopSnowColor(MapColorReplacer.java:39) ~[x.jar%23324!/:?]"
+      ],
+      "expect": [
+        {
+          "id": "ecliptic-map-config",
+          "severity": "warning",
+          "mod": "eclipticseasons"
+        }
+      ]
+    },
+    {
+      "id": "realLuckPermsFrameWithModulePrefix",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: java.lang.IllegalStateException: Capability has not been initialised",
+        "\tat TRANSFORMER/luckperms@5.4.0/me.lucko.luckperms.neoforge.capabilities.UserCapabilityImpl.get(UserCapabilityImpl.java:30)"
+      ],
+      "expect": [
+        {
+          "id": "luckperms-capability",
+          "severity": "warning",
+          "mod": "luckperms"
+        }
+      ]
+    },
+    {
+      "id": "clientOnServerFromModuleFrame",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[11Sep2024 00:47:25.944] [Server thread/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER",
+        "\tat MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60) ~[loader-4.0.24.jar%2360!/:4.0]",
+        "\tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[?:?]",
+        "\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)"
+      ],
+      "expect": [
+        {
+          "id": "client-on-server",
+          "severity": "warning",
+          "mod": "smithingtemplateviewer"
+        }
+      ]
+    },
+    {
+      "id": "clientOnServerFromMixinTargetLine",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[26Dec2024 18:27:43.920] [main/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+        "[26Dec2024 18:27:43.921] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Minecraft (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER)",
+        "[26Dec2024 18:27:43.921] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.Minecraft was not found omega-config.mixins.json:ClientMixin from mod omegaconfig"
+      ],
+      "expect": [
+        {
+          "id": "client-class-skipped",
+          "severity": "info",
+          "mod": "omegaconfig"
+        }
+      ]
+    },
+    {
+      "id": "clientOnServerNoModNamedNoHit",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[11Sep2024 00:47:25.944] [Server thread/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER",
+        "\tat MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60) ~[loader-4.0.24.jar%2360!/:4.0]",
+        "\tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[?:?]"
+      ],
+      "expect": []
+    },
+    {
+      "id": "clientOnServerAuthorPackageFrameNamesNoMod",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[11Sep2024 00:47:25.944] [Server thread/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER",
+        "\tat MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60) ~[loader-4.0.24.jar%2360!/:4.0]",
+        "\tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[?:?]",
+        "\tat io.github.someauthor.coolmod.client.Viewer.<clinit>(Viewer.java:12)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "clientOnServerLibraryPackageFrameNamesNoMod",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[11Sep2024 00:47:25.944] [Server thread/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER",
+        "\tat MC-BOOTSTRAP/fml_loader@4.0.24/net.neoforged.fml.common.asm.RuntimeDistCleaner.processClassWithFlags(RuntimeDistCleaner.java:60) ~[loader-4.0.24.jar%2360!/:4.0]",
+        "\tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[?:?]",
+        "\tat com.google.common.base.Preconditions.check(Preconditions.java:9)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "clientOnServerTransformerIdBeatsPackage",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[11Sep2024 00:47:25.944] [Server thread/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER",
+        "\tat TRANSFORMER/coolmod@1.0/io.github.someauthor.coolmod.client.Viewer.<clinit>(Viewer.java:12)"
+      ],
+      "expect": [
+        {
+          "id": "client-on-server",
+          "severity": "warning",
+          "mod": "coolmod"
+        }
+      ]
+    },
+    {
+      "id": "payloadVanillaNamespaceNoHit",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Netty Server IO #2/ERROR]: Payload minecraft:brand may not be sent to the client!"
+      ],
+      "expect": []
+    },
+    {
+      "id": "kubejsPluginNotice",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR] [KubeJS/]: Failed to load plugin com.example.addon.FooPlugin from source examplemod: java.lang.NoClassDefFoundError"
+      ],
+      "expect": [
+        {
+          "id": "kubejs-plugin-notice",
+          "severity": "info",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "kubejsRecipeLoad",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN] [KubeJS Server/]: Skipping recipe examplemod:crushing/iron_dust, unknown type: examplemod:crusher"
+      ],
+      "expect": [
+        {
+          "id": "kubejs-recipe-load",
+          "severity": "warning",
+          "mod": "examplemod:crushing/iron_dust",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "kubejsTagLoad",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR] [KubeJS/]: Couldn't load tag examplemod:ores/iron as it is missing following references: examplemod:raw_iron"
+      ],
+      "expect": [
+        {
+          "id": "kubejs-tag-load",
+          "severity": "warning",
+          "mod": "examplemod:ores/iron",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "kubejsOtherWarnNoHit",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN] [KubeJS Server/]: Failed to parse recipe examplemod:x! Falling back to vanilla"
+      ],
+      "expect": []
+    },
+    {
+      "id": "clientNoiseFromKnownRow",
+      "type": "client_noise",
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+        {
+          "fill": 1,
+          "text": "\tat net.neoforged.fml.loading.Something.load(Something.java:1)"
+        },
+        "\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)"
+      ],
+      "expectTotal": 1,
+      "expectSample": "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER"
+    },
+    {
+      "id": "clientNoiseThreeLinesSameMod",
+      "type": "client_noise",
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+        "\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)",
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+        "\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)",
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+        "\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)"
+      ],
+      "expectTotal": 3,
+      "expectSample": "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER"
+    },
+    {
+      "id": "clientNoiseNoModFrame",
+      "type": "client_noise",
+      "lines": [
+        "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER"
+      ],
+      "expectTotal": 1,
+      "expectSample": "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER"
+    },
+    {
+      "id": "clientNoiseOtherLineNone",
+      "type": "client_noise",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: Done (3.2s)!"
+      ],
+      "expectTotal": 0
+    },
+    {
+      "id": "ll4t12-data-file-corrupt",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: Failed to load player data java.util.zip.ZipException: Not in GZIP format",
+        "\tat net.minecraft.nbt.NbtIo.readCompressed(NbtIo.java:81)"
+      ],
+      "expect": [
+        {
+          "id": "data-file-corrupt",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-data-file-corrupt-update-checker-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Update Checker/WARN]: java.util.zip.ZipException: Not in GZIP format"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-data-file-corrupt-zlib-skin-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/DEBUG]: caught java.io.EOFException: Unexpected end of ZLIB input stream while downloading skin"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-data-file-corrupt-no-nbt-frame-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: java.util.zip.ZipException: Not in GZIP format",
+        "\tat java.base/java.util.zip.GZIPInputStream.readHeader(GZIPInputStream.java:165)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-port-in-use",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: **** FAILED TO BIND TO PORT!"
+      ],
+      "expect": [
+        {
+          "id": "port-in-use",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-port-in-use-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: Query running on 0.0.0.0:25565"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-port-in-use-chat-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: <Bob> **** FAILED TO BIND TO PORT!"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-port-in-use-relay-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: [Discord] <Bob> **** FAILED TO BIND TO PORT!",
+        "[12:00:00] [DiscordBridge/WARN]: Bob: **** FAILED TO BIND TO PORT!"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-oom-metaspace-relay-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: <[Admin] Bob> java.lang.OutOfMemoryError: Metaspace",
+        "[12:00:00] [DiscordBridge/WARN]: Bob: java.lang.OutOfMemoryError: Metaspace"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-missing-system-library",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: Exception in thread \"main\" java.lang.UnsatisfiedLinkError: /opt/jre/lib/libawt_xawt.so: libXrender.so.1: cannot open shared object file: No such file or directory"
+      ],
+      "expect": [
+        {
+          "id": "missing-system-library",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-d2-missing-system-library-no-exception-prefix",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: java.lang.UnsatisfiedLinkError: /usr/lib/jvm/temurin-21/lib/libawt_xawt.so: libXtst.so.6: cannot open shared object file: No such file or directory"
+      ],
+      "expect": [
+        {
+          "id": "missing-system-library",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-missing-system-library-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: Loaded native library libawt_xawt.so"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-missing-system-library-fallback-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: java.lang.UnsatisfiedLinkError: /x/libnetty_epoll.so: libfoo.so.1: cannot open shared object file, falling back to NIO"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-glibc-too-old",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: Exception in thread \"main\" java.lang.UnsatisfiedLinkError: /tmp/lib.so: /lib64/libc.so.6: version `GLIBC_2.34' not found (required by /tmp/lib.so)"
+      ],
+      "expect": [
+        {
+          "id": "glibc-too-old",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-glibc-too-old-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: glibc 2.31 detected"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-glibc-too-old-optional-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: version `GLIBC_2.38' not found (optional lib skipped)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-proxy-forwarding",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: Invalid forwarding information received"
+      ],
+      "expect": [
+        {
+          "id": "proxy-forwarding",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-proxy-forwarding-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: Forwarding is enabled for the proxy"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-proxy-forwarding-debug-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/DEBUG]: Invalid forwarding information received"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-java-version",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: java.lang.UnsupportedClassVersionError: com/example/Main has been compiled by a more recent version of the Java Runtime (class file version 65.0)"
+      ],
+      "expect": [
+        {
+          "id": "java-version",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-java-version-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: Unsupported class file major version 65"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-java-version-info-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: UnsupportedClassVersionError class file version 69.0, skipping optional addon"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-jdbc-driver-missing",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: java.sql.SQLException: No suitable driver found for jdbc:mysql://localhost/db"
+      ],
+      "expect": [
+        {
+          "id": "jdbc-driver-missing",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-jdbc-driver-missing-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: Opened jdbc connection pool"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-oom-metaspace",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: java.lang.OutOfMemoryError: Metaspace"
+      ],
+      "expect": [
+        {
+          "id": "oom-metaspace",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-oom-metaspace-continuation",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: Encountered an unexpected exception",
+        "Caused by: java.lang.OutOfMemoryError: Metaspace"
+      ],
+      "expect": [
+        {
+          "id": "oom-metaspace",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-oom-metaspace-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/ERROR]: java.lang.OutOfMemoryError: Java heap space"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-oom-metaspace-chat-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/WARN]: <Bob> java.lang.OutOfMemoryError: Metaspace",
+        "[12:00:00] [Server thread/INFO]: The key is java.lang.OutOfMemoryError: Metaspace seen"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-oom-metaspace-after-info-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [Server thread/INFO]: note",
+        "Caused by: java.lang.OutOfMemoryError: Metaspace"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-crash-assistant-server",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12Jan2025 10:59:13.104] [main/WARN] [CrashAssistantJarInJarHelper/]: launchTarget: forgeserver. Crash Assistant is client only mod. Mod will do nothing!"
+      ],
+      "expect": [
+        {
+          "id": "crash-assistant-server",
+          "severity": "info",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-crash-assistant-server-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12Jan2025 10:59:13.104] [main/INFO] [CrashAssistantJarInJarHelper/]: launchTarget: client. Crash Assistant is starting"
+      ],
+      "expect": []
+    },
+    {
+      "id": "ll4t12-connector-transform-failed",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[22Oct2024 04:25:32.840] [pool-2-thread-3/ERROR] [org.sinytra.connector.transformer.jar.JarTransformInstance/]: Encountered error while transforming jar file /srv/mods/Example-Mod-1.0.jar"
+      ],
+      "expect": [
+        {
+          "id": "connector-transform-failed",
+          "severity": "warning",
+          "mod": "example-mod-1.0.jar"
+        }
+      ]
+    },
+    {
+      "id": "ll4t12-connector-transform-failed-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[22Oct2024 04:25:32.840] [pool-2-thread-3/INFO] [org.sinytra.connector.transformer.jar.JarTransformInstance/]: Transformed jar file /srv/mods/examplemod-1.0.jar"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-c8-missing-system-library-caused-by",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server",
+        "Caused by: java.lang.UnsatisfiedLinkError: /opt/java/openjdk/lib/libawt_xawt.so: libXrender.so.1: cannot open shared object file: No such file or directory"
+      ],
+      "expect": [
+        {
+          "id": "missing-system-library",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-c8-missing-system-library-caused-by-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server",
+        "Caused by: java.lang.UnsatisfiedLinkError: Can't load library: /usr/lib/libawt_xawt.so"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-c8-glibc-too-old-caused-by",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12:00:00] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server",
+        "Caused by: java.lang.UnsatisfiedLinkError: /tmp/lib.so: /lib64/libc.so.6: version `GLIBC_2.34' not found (required by /tmp/lib.so)"
+      ],
+      "expect": [
+        {
+          "id": "glibc-too-old",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-c8-connector-transform-failed-short-logger",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[22Oct2024 04:25:32.840] [pool-2-thread-3/ERROR] [or.si.co.tr.ja.JarTransformInstance/]: Encountered error while transforming jar file C:\\\\srv\\\\mods\\\\effective-2.3.2-1.jar"
+      ],
+      "expect": [
+        {
+          "id": "connector-transform-failed",
+          "severity": "warning",
+          "mod": "effective-2.3.2-1.jar"
+        }
+      ]
+    },
+    {
+      "id": "rfc-c8-connector-transform-failed-error-logger",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[22Oct2024 04:25:33.100] [pool-2-thread-3/ERROR] [org.sinytra.connector.transformer.jar.JarTransformInstance/ERROR]: Encountered error while transforming jar file C:\\\\srv\\\\mods\\\\FrozenLib-2.1.4-mc1.21.1.jar"
+      ],
+      "expect": [
+        {
+          "id": "connector-transform-failed",
+          "severity": "warning",
+          "mod": "frozenlib-2.1.4-mc1.21.1.jar"
+        }
+      ]
+    },
+    {
+      "id": "rfc-c8-connector-transform-failed-ok-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[22Oct2024 04:25:34.000] [main/INFO] [JarTransformInstance/]: Transforming jar file ok.jar"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-c8-crash-assistant-arclight",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12Jan2025 10:59:13.104] [main/WARN] [CrashAssistantJarInJarHelper/]: launchTarget: arclightserver. Crash Assistant is client only mod. Mod will do nothing!"
+      ],
+      "expect": [
+        {
+          "id": "crash-assistant-server",
+          "severity": "info",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-c8-crash-assistant-server-upper",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[12Jan2025 10:59:13.104] [main/WARN] [crash_assistant/]: launchTarget: SERVER. Crash Assistant is client only mod. Mod will do nothing!"
+      ],
+      "expect": [
+        {
+          "id": "crash-assistant-server",
+          "severity": "info",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-c8-kubejs-tag-load-empty-refs",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[02May2025 11:00:02.343] [Render thread/ERROR] [KubeJS/]: Couldn't load tag packingtape:blacklist/problematic as it is missing following references: "
+      ],
+      "expect": [
+        {
+          "id": "kubejs-tag-load",
+          "severity": "warning",
+          "mod": "packingtape:blacklist/problematic",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "rfc-c8-kubejs-tag-load-vanilla-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[02May2025 11:00:02.343] [Server thread/ERROR] [minecraft/TagLoader]: Couldn't load tag c:glass as it is missing following references: regions_unexplored:alpha_glass (from Regions Unexplored)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-c8-kubejs-recipe-load-info-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[02May2025 11:00:03.000] [Server thread/INFO] [KubeJS Server/]: Skipping recipe mysticalagriculture:seed/crafting/tin, conditions not met"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g3-eula",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[15:49:21] [main/INFO] [minecraft/Main]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info."
+      ],
+      "expect": [
+        {
+          "id": "eula-not-accepted",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g3-eula-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[24Aug2025 19:07:25.367] [main/WARN] [net.minecraft.server.Eula/]: Failed to load eula.txt",
+        "[24Aug2025 19:07:25.400] [main/INFO]: EULA accepted",
+        "[10:00:00 INFO]: You have used the Paper command line EULA agreement flag."
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g2-jvm-memory",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "Error occurred during initialization of VM",
+        "Could not reserve enough space for 3145728KB object heap"
+      ],
+      "expect": [
+        {
+          "id": "jvm-start-failed",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g2-jvm-flag",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "Unrecognized VM option 'UseCompactObjectHeaders'",
+        "Error: Could not create the Java Virtual Machine."
+      ],
+      "expect": [
+        {
+          "id": "jvm-start-failed",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g2-jvm-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "Starting minecraft server version 1.21.1"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g2-launch-jar",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "Error: Unable to access jarfile forge-26.2-65.1.3-shim.jar"
+      ],
+      "expect": [
+        {
+          "id": "launch-file-missing",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g2-launch-main-class",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "Error: Could not find or load main class @user_jvm_args.txt"
+      ],
+      "expect": [
+        {
+          "id": "launch-file-missing",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g2-launch-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "Error: A JNI error has occurred, please check your installation"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g1-fabric-incompatible",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[11:09:19] [main/ERROR]: Incompatible mods found!",
+        "net.fabricmc.loader.impl.FormattedException: Some of your mods are incompatible with the game or each other!"
+      ],
+      "expect": [
+        {
+          "id": "fabric-incompatible-mods",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g1-fabric-incompatible-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[10:00:01.100] [main/ERROR] [ModLoader/]: Some of your mods are incompatible with the game or each other!",
+        "[10:00:02] [main/ERROR]: Mod resolution failed"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-e9b-world-locked",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[05:05:50 ERROR]: Failed to start the minecraft server",
+        "net.minecraft.util.SessionLock$ExceptionWorldConflict: /mnt/ssd/minecraft_server/./world/session.lock: already locked (possibly by other Minecraft instance?)"
+      ],
+      "expect": [
+        {
+          "id": "world-locked",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-e9b-world-locked-spaces",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[05:05:50 ERROR]: Failed to start the minecraft server",
+        "net.minecraft.util.SessionLock$ExceptionWorldConflict: /home/mc/Vanilla Paper 1.16.5/./world/session.lock: already locked (possibly by other Minecraft instance?)"
+      ],
+      "expect": [
+        {
+          "id": "world-locked",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-e9b-world-locked-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "\tat net.minecraft.util.DirectoryLock$LockException.alreadyLocked(DirectoryLock.java:102)",
+        "Mixing common.DirectoryLockMixin from aether.mixins.json into net.minecraft.util.DirectoryLock"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g8-player-list",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[23Aug2025 21:32:17.987] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedPlayerList/]: Failed to load white-list: ",
+        "com.google.gson.JsonSyntaxException: Expected entry to be a JsonObject, was \"player2\""
+      ],
+      "expect": [
+        {
+          "id": "player-list-load-failed",
+          "severity": "warning",
+          "mod": "white-list",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "rfc-g8-player-list-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[20:17:12] [Server thread/WARN]: Failed to load ip banlist: ",
+        "java.io.FileNotFoundException: banned-ips.json (No such file or directory)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g11-level-dat",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[02:19:23] [Server thread/ERROR]: Exception reading ./TKM-MadCraft/DIM1/level.dat",
+        "java.io.EOFException: null"
+      ],
+      "expect": [
+        {
+          "id": "level-dat-unreadable",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g11-level-dat-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[10:00:00] [main/WARN]: DataFixLevelStorageSourceMixin failed to load ./world/level.dat, ./world/level.dat (No such file or directory)",
+        "chown: changing ownership of '/data/world/level.dat_old': Permission denied"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g7-outage",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[22:09:05] [User Authenticator #4/ERROR]: Couldn't verify username because servers are unavailable"
+      ],
+      "expect": [
+        {
+          "id": "login-servers-unavailable",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g7-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[22:09:06] [Server thread/INFO]: Disconnecting Herobrine (/203.0.113.1:48690): Failed to verify username!"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g7-invalid-session",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[15Sep2024 10:12:54.950] [User Authenticator #5/ERROR] [net.minecraft.server.network.ServerLoginPacketListenerImpl/]: Username 'Herobrine' tried to join with an invalid session",
+        "[15Sep2024 10:12:55.950] [User Authenticator #6/ERROR] [net.minecraft.server.network.ServerLoginPacketListenerImpl/]: Username 'Steve1' tried to join with an invalid session",
+        "[15Sep2024 10:12:56.950] [User Authenticator #7/ERROR] [net.minecraft.server.network.ServerLoginPacketListenerImpl/]: Username 'Alex2' tried to join with an invalid session"
+      ],
+      "expect": [
+        {
+          "id": "login-invalid-session",
+          "severity": "info",
+          "mod": "herobrine",
+          "group": true
+        },
+        {
+          "id": "login-invalid-session",
+          "severity": "info",
+          "mod": "steve1",
+          "group": true
+        },
+        {
+          "id": "login-invalid-session",
+          "severity": "info",
+          "mod": "alex2",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "rfc-g5-skipped-entity",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[26Nov2026 00:57:02.757] [Worker-Main-3/WARN] [net.minecraft.world.entity.EntityType/]: Skipping Entity with id guardvillagers:guard",
+        "[26Nov2026 00:57:03.100] [Server thread/WARN]: Skipping BlockEntity with id waystones:waystone",
+        "[26Nov2026 00:57:04.200] [Server thread/WARN]: Skipping Entity with id examplemod:thing"
+      ],
+      "expect": [
+        {
+          "id": "skipped-entity-mod-removed",
+          "severity": "warning",
+          "mod": "guardvillagers",
+          "group": true
+        },
+        {
+          "id": "skipped-entity-mod-removed",
+          "severity": "warning",
+          "mod": "waystones",
+          "group": true
+        },
+        {
+          "id": "skipped-entity-mod-removed",
+          "severity": "warning",
+          "mod": "examplemod",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "rfc-g5-skipped-entity-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[22:30:13] [Server thread/WARN]: Skipping Entity with id",
+        "[22:30:14] [Server thread/WARN]: Skipping BlockEntity with id minecraft:beehive"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g9-payload",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[10:00:00] [Server thread/ERROR]: Exception while sending packet",
+        "java.lang.IllegalArgumentException: Payload may not be larger than 1048576 bytes",
+        "\tat TRANSFORMER/minecraft@1.20.1/net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket.<init>(ClientboundCustomPayloadPacket.java:20)"
+      ],
+      "expect": [
+        {
+          "id": "payload-too-large",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g9-payload-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[15:30:00] [lpx-packet-logger/INFO]: b=Payload may not be larger than 32767 bytes d=[J@1a2b3c"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g10-direct-memory",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[10:00:00] [Netty Server IO #2/ERROR]: io.netty.handler.codec.EncoderException: java.lang.OutOfMemoryError: Cannot reserve 4194304 bytes of direct buffer memory (allocated: 267032807, limit: 268435456)",
+        "io.netty.util.internal.OutOfDirectMemoryError: failed to allocate 16777216 byte(s) of direct memory (used: 2566914055, max: 2572681216)"
+      ],
+      "expect": [
+        {
+          "id": "direct-memory-oom",
+          "severity": "warning",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g10-direct-memory-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[10:00:00] [main/INFO]: JVM Flags: 8 total; -XX:MaxDirectMemorySize=256M",
+        "[10:00:01] [Server thread/ERROR]: java.lang.OutOfMemoryError: Java heap space",
+        "Your platform does not provide complete low-level API for accessing direct buffers reliably"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g14-player-data",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[11:26:12] [Server thread/WARN]: Failed to save player data for Hori",
+        "[11:26:13] [Server thread/WARN] [net.minecraft.world.level.storage.PlayerDataStorage/]: Failed to save player data for player1",
+        "[11:26:14] [Server thread/WARN]: Failed to load player data for player2"
+      ],
+      "expect": [
+        {
+          "id": "player-data-failed",
+          "severity": "warning",
+          "mod": "hori",
+          "group": true
+        },
+        {
+          "id": "player-data-failed",
+          "severity": "warning",
+          "mod": "player1",
+          "group": true
+        },
+        {
+          "id": "player-data-failed",
+          "severity": "warning",
+          "mod": "player2",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "rfc-g14-player-data-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[03:58:13] [Server thread/WARN] [com.bergerkiller.bukkit.mw.MyWorlds]: [My_Worlds] Failed to save player data for player2"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g4-timeouts",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[07:30:06] [Server thread/INFO]: player29 (00000000-0000-0000-0000-000000000009) lost connection: Timed out",
+        "[07:30:07] [Server thread/INFO]: player1 lost connection: Timed out",
+        "[07:30:08] [Server thread/INFO]: player2 lost connection: Timed out"
+      ],
+      "expect": [
+        {
+          "id": "player-timeouts",
+          "severity": "info",
+          "mod": "player29",
+          "group": true
+        },
+        {
+          "id": "player-timeouts",
+          "severity": "info",
+          "mod": "player1",
+          "group": true
+        },
+        {
+          "id": "player-timeouts",
+          "severity": "info",
+          "mod": "player2",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "rfc-g4-timeouts-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[19:08:19] [Server thread/INFO]: player1 lost connection: Disconnected",
+        "io.netty.handler.timeout.ReadTimeoutException"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g16-newer-world",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[08:14:46] [Tuinity Chunk System Worker #0/WARN]: java.lang.RuntimeException: Server attempted to load chunk saved with newer version of minecraft! 3700 > 3578"
+      ],
+      "expect": [
+        {
+          "id": "newer-world-version",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g16-newer-world-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[08:14:47] [Server thread/WARN]: chunk saved with older version of minecraft"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g17-oversized-chunk",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[30Apr2026 02:20:19.498] [IO-Worker-6/WARN] [net.minecraft.world.level.chunk.storage.RegionFile/]: Saving oversized chunk [-27, 14] (1407310 bytes} to external file ./world/DIM-1/region/c.-27.14.mcc",
+        "[30Apr2026 02:20:20.100] [IO-Worker-6/WARN] [net.minecraft.world.level.chunk.storage.RegionFile/]: Saving oversized chunk [113, 12] (1093160 bytes} to external file ./world/entities/c.113.12.mcc",
+        "[30Apr2026 02:20:21.000] [IO-Worker-6/WARN] [net.minecraft.world.level.chunk.storage.RegionFile/]: Saving oversized chunk [4, 5] (1200000 bytes} to external file ./world/region/c.4.5.mcc"
+      ],
+      "expect": [
+        {
+          "id": "oversized-chunk",
+          "severity": "info",
+          "mod": "[-27, 14]",
+          "group": true
+        },
+        {
+          "id": "oversized-chunk",
+          "severity": "info",
+          "mod": "[113, 12]",
+          "group": true
+        },
+        {
+          "id": "oversized-chunk",
+          "severity": "info",
+          "mod": "[4, 5]",
+          "group": true
+        }
+      ]
+    },
+    {
+      "id": "rfc-g17-oversized-chunk-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[10:00:00] [Server thread/ERROR]: Integer is too big for 4 bytes",
+        "The number you have entered (99999999) is too big..."
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g15-huge-stall",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[26Jun2026 19:50:47.353] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 43999696ms or 879993 ticks behind"
+      ],
+      "expect": [
+        {
+          "id": "huge-stall",
+          "severity": "info",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g15-huge-stall-edge",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[26Jun2026 19:50:47.353] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 304621ms or 6092 ticks behind"
+      ],
+      "expect": [
+        {
+          "id": "huge-stall",
+          "severity": "info",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g15-huge-stall-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[26Jun2026 19:50:47.353] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2867ms or 57 ticks behind",
+        "[26Jun2026 19:50:48.353] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Did the system time change, or is the server overloaded? Running 2355ms behind, skipping 47 tick(s)",
+        "[26Jun2026 19:50:49.353] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 299999ms or 5999 ticks behind"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-g6-bind-address",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[21:31:35] [Server thread/WARN]: **** FAILED TO BIND TO PORT!",
+        "[21:31:35] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer]: The exception was: java.net.BindException: Cannot assign requested address: bind"
+      ],
+      "expect": [
+        {
+          "id": "bind-address-bad",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g6-port-really-in-use",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[21:31:35] [Server thread/WARN]: **** FAILED TO BIND TO PORT!",
+        "[21:31:35] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer]: The exception was: java.net.BindException: Address already in use: bind"
+      ],
+      "expect": [
+        {
+          "id": "port-in-use",
+          "severity": "critical",
+          "mod": null
+        }
+      ]
+    },
+    {
+      "id": "rfc-g6-bind-near-miss",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[21:31:36] [Server thread/WARN]: Unable to initialise rcon on 203.0.113.2:25604 : Cannot assign requested address (Bind failed)"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-rv-eula-chat",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[15:49:21] [Server thread/INFO] [minecraft/MinecraftServer]: <Steve> You need to agree to the EULA in order to run the server"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-rv-jvm-chat",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[15:49:21] [Server thread/INFO] [minecraft/MinecraftServer]: <Steve> Error: Could not create the Java Virtual Machine."
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-rv-launch-chat",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[15:49:21] [Server thread/INFO] [minecraft/MinecraftServer]: <Steve> Error: Unable to access jarfile server.jar"
+      ],
+      "expect": []
+    },
+    {
+      "id": "rfc-rv-timeouts-chat",
+      "type": "scan",
+      "list": "builtin",
+      "lines": [
+        "[15:49:21] [Server thread/INFO] [minecraft/MinecraftServer]: <Steve> lost connection: Timed out"
+      ],
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,1454 @@
+{
+  "spark_profile": {
+    "analysis_version": 2,
+    "captured_at": "2026-10-31T21:31:10Z",
+    "engine": "async-profiler",
+    "mode": "execution",
+    "fresh": true,
+    "source_file": "spark-homestead-latest.json",
+    "source_kind": "spark_upload",
+    "source_path": "watchtower/spark-upload/spark-homestead-latest.json",
+    "spark_viewer_url": "https://spark.lucko.me/wtSample2026",
+    "spark_raw_url": "https://spark.lucko.me/wtSample2026?raw=1",
+    "threads_analyzed": [
+      "Server thread"
+    ],
+    "platform": {
+      "type": "server",
+      "loader": "neoforge",
+      "loader_version": "21.1.233",
+      "minecraft": "1.21.1",
+      "spark_version": 10,
+      "brand": "neoforge",
+      "engine": "async-profiler",
+      "mode": "execution",
+      "extra": {
+        "datapacks": "vanilla, mod:create, mod:farmersdelight, mod:supplementaries"
+      }
+    },
+    "window": {
+      "duration_sec": 254,
+      "start_ms": 1793482270000,
+      "end_ms": 1793482524000,
+      "sample_interval_us": 4000,
+      "ticks": 4800
+    },
+    "capture": {
+      "creator": "ella",
+      "creator_type": "player",
+      "datapacks": [
+        {
+          "id": "vanilla",
+          "name": "Vanilla",
+          "source": "built-in"
+        },
+        {
+          "id": "mod:create",
+          "name": "Create",
+          "source": "mod"
+        }
+      ],
+      "profiler_settings": {
+        "aggregator": "simple",
+        "async_engine": true,
+        "engine": "async",
+        "included_ticks": 5640,
+        "interval_us": 4000,
+        "thread_filter": "Server thread",
+        "thread_grouper": "by-name",
+        "thread_id_count": 1,
+        "tick_length_threshold": 0
+      },
+      "selected_server_properties": {
+        "view-distance": 10,
+        "simulation-distance": 8,
+        "max-tick-time": 60000,
+        "sync-chunk-writes": true
+      },
+      "server_configurations": {
+        "server.properties": "{\"view-distance\":\"10\",\"simulation-distance\":\"8\",\"max-tick-time\":\"60000\",\"sync-chunk-writes\":\"true\"}"
+      }
+    },
+    "verdict": {
+      "grade": "degraded",
+      "headline": "Dropped items take 38% of every tick.",
+      "summary": "4 min 14 s sampled. Tick time averaged 52 ms, with 27 players on."
+    },
+    "evidence_summary": {
+      "what_happened": "ItemEntity.tick used 38% of Server thread samples, with Create contraptions adding 14%.",
+      "why_watchtower_says_this": "Overworld holds 9,720 entities including 4,050 dropped items while tick time averaged 52 ms.",
+      "what_this_cannot_prove": "Sampler stacks show which methods ran, not which block chest overflowed.",
+      "do_this_next": "Clear the dropped item pile near -340 70 1180 and fix the farm output chest."
+    },
+    "context": {
+      "players": 27,
+      "tps_1m": 18.9,
+      "tps_5m": 18.9,
+      "tps_15m": 19.2,
+      "mspt_mean_1m": 52,
+      "mspt_median_1m": 52,
+      "mspt_p95_1m": 58,
+      "mspt_max_1m": 67,
+      "mspt_mean_5m": 51,
+      "mspt_median_5m": 51,
+      "mspt_p95_5m": 57,
+      "mspt_max_5m": 67,
+      "uptime_ms": 136740000,
+      "world_entities": 10716,
+      "jvm_heap": {
+        "used_mb": 12390,
+        "committed_mb": 14336,
+        "init_mb": 14336,
+        "max_mb": 14336
+      },
+      "gc": {
+        "total_collections": 212,
+        "collectors": {
+          "G1 Young Generation": {
+            "collections": 212,
+            "avg_time_ms": 18,
+            "avg_frequency_seconds": 1.2
+          },
+          "G1 Old Generation": {
+            "collections": 0,
+            "avg_time_ms": 0,
+            "avg_frequency_seconds": 0
+          }
+        }
+      },
+      "datapacks": [
+        {
+          "id": "vanilla",
+          "name": "Vanilla",
+          "source": "built-in"
+        }
+      ],
+      "top_entities": [
+        {
+          "id": "minecraft:item",
+          "count": 4100
+        },
+        {
+          "id": "minecraft:cow",
+          "count": 680
+        },
+        {
+          "id": "minecraft:sheep",
+          "count": 510
+        },
+        {
+          "id": "minecraft:villager",
+          "count": 420
+        }
+      ],
+      "worlds": [
+        {
+          "id": "minecraft:overworld",
+          "entities": 9720,
+          "share_pct": 90.7,
+          "top_entities": [
+            {
+              "id": "minecraft:item",
+              "count": 4050
+            },
+            {
+              "id": "minecraft:cow",
+              "count": 680
+            }
+          ]
+        },
+        {
+          "id": "minecraft:the_nether",
+          "entities": 900,
+          "share_pct": 8.4,
+          "top_entities": [
+            {
+              "id": "minecraft:zombified_piglin",
+              "count": 410
+            }
+          ]
+        },
+        {
+          "id": "minecraft:the_end",
+          "entities": 96,
+          "share_pct": 0.9,
+          "top_entities": [
+            {
+              "id": "minecraft:enderman",
+              "count": 70
+            }
+          ]
+        }
+      ],
+      "entity_composition": {
+        "total_entities": 10716,
+        "items": 4100,
+        "item_share_pct": 38.3,
+        "xp_orbs": 95,
+        "xp_share_pct": 0.9,
+        "xp_items": 4195,
+        "xp_items_share_pct": 39.1,
+        "markers": 12,
+        "marker_share_pct": 0.2,
+        "automation_cluster": 38,
+        "automation_share_pct": 0.7,
+        "create_super_glue": 14,
+        "glue_family": 14,
+        "glue_share_pct": 0.2,
+        "simulated_honey_glue": 0,
+        "dominant_custom_id": "create:contraption",
+        "dominant_custom_count": 38,
+        "dominant_custom_share_pct": 0.7,
+        "notable_entities": [
+          {
+            "id": "minecraft:item",
+            "count": 4100,
+            "share_pct": 38.3
+          },
+          {
+            "id": "minecraft:cow",
+            "count": 680,
+            "share_pct": 6.3
+          }
+        ]
+      },
+      "entity_concentration": {
+        "chunks_with_entities": 418,
+        "top_n_share_pct": {
+          "1": 20.7,
+          "5": 31.4,
+          "10": 38.2
+        }
+      },
+      "entity_hotspots": [
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": -22,
+          "chunk_z": 73,
+          "block_x_min": -352,
+          "block_x_max": -337,
+          "block_z_min": 1168,
+          "block_z_max": 1183,
+          "total_entities": 2214,
+          "top_type": "minecraft:item",
+          "top_count": 2200,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 3,
+          "entity_counts": [
+            {
+              "id": "minecraft:item",
+              "count": 2200
+            },
+            {
+              "id": "minecraft:hopper_minecart",
+              "count": 14
+            }
+          ]
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": -22,
+          "chunk_z": 72,
+          "block_x_min": -352,
+          "block_x_max": -337,
+          "block_z_min": 1152,
+          "block_z_max": 1167,
+          "total_entities": 640,
+          "top_type": "minecraft:item",
+          "top_count": 610,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 3,
+          "entity_counts": [
+            {
+              "id": "minecraft:item",
+              "count": 610
+            },
+            {
+              "id": "minecraft:chicken",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": -21,
+          "chunk_z": 73,
+          "block_x_min": -336,
+          "block_x_max": -321,
+          "block_z_min": 1168,
+          "block_z_max": 1183,
+          "total_entities": 320,
+          "top_type": "minecraft:item",
+          "top_count": 300,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 3,
+          "entity_counts": [
+            {
+              "id": "minecraft:item",
+              "count": 300
+            }
+          ]
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": -23,
+          "chunk_z": 73,
+          "block_x_min": -368,
+          "block_x_max": -353,
+          "block_z_min": 1168,
+          "block_z_max": 1183,
+          "total_entities": 160,
+          "top_type": "minecraft:chicken",
+          "top_count": 140,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 4,
+          "entity_counts": [
+            {
+              "id": "minecraft:chicken",
+              "count": 140
+            }
+          ]
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": -21,
+          "chunk_z": 74,
+          "block_x_min": -336,
+          "block_x_max": -321,
+          "block_z_min": 1184,
+          "block_z_max": 1199,
+          "total_entities": 95,
+          "top_type": "minecraft:cow",
+          "top_count": 80,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 4,
+          "entity_counts": [
+            {
+              "id": "minecraft:cow",
+              "count": 80
+            }
+          ]
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": -24,
+          "chunk_z": 71,
+          "block_x_min": -384,
+          "block_x_max": -369,
+          "block_z_min": 1136,
+          "block_z_max": 1151,
+          "total_entities": 60,
+          "top_type": "create:contraption",
+          "top_count": 40,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 5,
+          "entity_counts": [
+            {
+              "id": "create:contraption",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": -20,
+          "chunk_z": 75,
+          "block_x_min": -320,
+          "block_x_max": -305,
+          "block_z_min": 1200,
+          "block_z_max": 1215,
+          "total_entities": 45,
+          "top_type": "minecraft:sheep",
+          "top_count": 45,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 5,
+          "entity_counts": [
+            {
+              "id": "minecraft:sheep",
+              "count": 45
+            }
+          ]
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": -23,
+          "chunk_z": 75,
+          "block_x_min": -368,
+          "block_x_max": -353,
+          "block_z_min": 1200,
+          "block_z_max": 1215,
+          "total_entities": 35,
+          "top_type": "minecraft:cow",
+          "top_count": 35,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 5,
+          "entity_counts": [
+            {
+              "id": "minecraft:cow",
+              "count": 35
+            }
+          ]
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "chunk_x": 50,
+          "chunk_z": -138,
+          "block_x_min": 800,
+          "block_x_max": 815,
+          "block_z_min": -2208,
+          "block_z_max": -2193,
+          "total_entities": 142,
+          "top_type": "minecraft:cow",
+          "top_count": 120,
+          "same_dimension_players": 24,
+          "nearest_player_chunk_distance": 6,
+          "entity_counts": [
+            {
+              "id": "minecraft:cow",
+              "count": 120
+            },
+            {
+              "id": "create:contraption",
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
+    "key_findings": [
+      {
+        "id": "finding-items-overworld",
+        "kind": "entity_hotspot",
+        "rule_id": "spark.world.item_hotspot",
+        "severity": "warning",
+        "confidence": "high",
+        "mod_id": "minecraft",
+        "title": "Dropped item pile at chunk -22,73 accounts for 20.7% of world entities",
+        "detail": "2,200 dropped items sit near -340 70 1180 while ItemEntity.tick uses 38% of server thread time.",
+        "evidence": [
+          {
+            "metric": "items",
+            "value": 2200,
+            "unit": "entities",
+            "source": "entity_hotspots",
+            "path": "context.entity_hotspots[0].top_count"
+          },
+          {
+            "metric": "own_pct",
+            "value": 38,
+            "unit": "%",
+            "source": "sampler",
+            "path": "source_rollups[0].own_pct"
+          }
+        ],
+        "limitations": [
+          "Does not identify which farm block produced the dropped items."
+        ]
+      },
+      {
+        "id": "finding-create-contraptions",
+        "kind": "mod_cost",
+        "rule_id": "spark.mod.create_tick",
+        "severity": "info",
+        "confidence": "medium",
+        "mod_id": "create",
+        "title": "Create contraption collision checks use 14% of server thread time",
+        "detail": "AbstractContraptionEntity physics and block checks run inside loaded chunks near active bases.",
+        "evidence": [
+          {
+            "metric": "own_pct",
+            "value": 14,
+            "unit": "%",
+            "source": "sampler",
+            "path": "source_rollups[1].own_pct"
+          }
+        ],
+        "limitations": [
+          "Includes normal Create factory ticks alongside stuck contraptions."
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "id": "rec-clear-items",
+        "rule_id": "spark.rec.clear_items",
+        "related_finding_id": "finding-items-overworld",
+        "category": "world",
+        "severity": "warning",
+        "confidence": "high",
+        "priority": 1,
+        "mod_id": "minecraft",
+        "title": "Clear the dropped item pile near -340 70 1180",
+        "detail": "Removing the 2,200 loose items immediately drops item entity tick overhead.",
+        "why": "ItemEntity physics runs every tick for each loose stack.",
+        "actions": [
+          "/kill @e[type=item,x=-340,y=70,z=1180,distance=..64]"
+        ],
+        "reversible_actions": [
+          "Expand the farm storage chest before clearing items."
+        ],
+        "evidence": [
+          {
+            "metric": "items",
+            "value": "2200",
+            "unit": "entities",
+            "source": "entity_hotspots",
+            "path": "context.entity_hotspots[0].top_count"
+          }
+        ],
+        "limitations": [
+          "Items will pile up again unless the overflow is fixed."
+        ]
+      }
+    ],
+    "mod_catalog": {
+      "minecraft": {
+        "name": "Minecraft",
+        "version": "1.21.1",
+        "builtin": true,
+        "attribution": "vanilla"
+      },
+      "create": {
+        "name": "Create",
+        "version": "6.0.6",
+        "builtin": false,
+        "attribution": "mod"
+      },
+      "ae2": {
+        "name": "Applied Energistics 2",
+        "version": "19.2.4",
+        "builtin": false,
+        "attribution": "mod"
+      },
+      "farmersdelight": {
+        "name": "Farmer's Delight",
+        "version": "1.2.6",
+        "builtin": false,
+        "attribution": "mod"
+      },
+      "supplementaries": {
+        "name": "Supplementaries",
+        "version": "3.1.10",
+        "builtin": false,
+        "attribution": "mod"
+      }
+    },
+    "mod_hints": [
+      {
+        "mod_id": "create",
+        "display_name": "Create",
+        "pct": 17.8,
+        "summary": "Contraption physics and kinetic updates."
+      }
+    ],
+    "mod_rollups": [
+      {
+        "mod_id": "minecraft",
+        "display_name": "Minecraft",
+        "attribution": "vanilla",
+        "pct": 62,
+        "own_pct": 62,
+        "involvement_pct": 88,
+        "method_count": 42,
+        "top_label": "minecraft · ItemEntity.tick"
+      },
+      {
+        "mod_id": "create",
+        "display_name": "Create",
+        "attribution": "mod",
+        "pct": 14,
+        "own_pct": 14,
+        "involvement_pct": 21,
+        "method_count": 18,
+        "top_label": "create · AbstractContraptionEntity.tick"
+      },
+      {
+        "mod_id": "ae2",
+        "display_name": "Applied Energistics 2",
+        "attribution": "mod",
+        "pct": 9,
+        "own_pct": 9,
+        "involvement_pct": 11,
+        "method_count": 11,
+        "top_label": "ae2 · GridNode.tick"
+      },
+      {
+        "mod_id": "farmersdelight",
+        "display_name": "Farmer's Delight",
+        "attribution": "mod",
+        "pct": 2,
+        "own_pct": 2,
+        "involvement_pct": 3,
+        "method_count": 7,
+        "top_label": "farmersdelight · CookingPotBlockEntity.tick"
+      },
+      {
+        "mod_id": "supplementaries",
+        "display_name": "Supplementaries",
+        "attribution": "mod",
+        "pct": 1,
+        "own_pct": 1,
+        "involvement_pct": 2,
+        "method_count": 4,
+        "top_label": "supplementaries · PulleyBlockTile.tick"
+      }
+    ],
+    "source_rollups": [
+      {
+        "mod_id": "minecraft",
+        "display_name": "Minecraft",
+        "attribution": "vanilla",
+        "pct": 62,
+        "own_pct": 62,
+        "own_weight": 620,
+        "involvement_pct": 88,
+        "involvement_weight": 880,
+        "method_count": 42,
+        "platform_or_infrastructure": false,
+        "top_label": "minecraft · ItemEntity.tick"
+      },
+      {
+        "mod_id": "create",
+        "display_name": "Create",
+        "attribution": "mod",
+        "pct": 14,
+        "own_pct": 14,
+        "own_weight": 140,
+        "involvement_pct": 21,
+        "involvement_weight": 210,
+        "method_count": 18,
+        "platform_or_infrastructure": false,
+        "top_label": "create · AbstractContraptionEntity.tick"
+      },
+      {
+        "mod_id": "ae2",
+        "display_name": "Applied Energistics 2",
+        "attribution": "mod",
+        "pct": 9,
+        "own_pct": 9,
+        "own_weight": 90,
+        "involvement_pct": 11,
+        "involvement_weight": 110,
+        "method_count": 11,
+        "platform_or_infrastructure": false,
+        "top_label": "ae2 · GridNode.tick"
+      },
+      {
+        "mod_id": "farmersdelight",
+        "display_name": "Farmer's Delight",
+        "attribution": "mod",
+        "pct": 2,
+        "own_pct": 2,
+        "own_weight": 20,
+        "involvement_pct": 3,
+        "involvement_weight": 30,
+        "method_count": 7,
+        "platform_or_infrastructure": false,
+        "top_label": "farmersdelight · CookingPotBlockEntity.tick"
+      },
+      {
+        "mod_id": "supplementaries",
+        "display_name": "Supplementaries",
+        "attribution": "mod",
+        "pct": 1,
+        "own_pct": 1,
+        "own_weight": 10,
+        "involvement_pct": 2,
+        "involvement_weight": 20,
+        "method_count": 4,
+        "platform_or_infrastructure": false,
+        "top_label": "supplementaries · PulleyBlockTile.tick"
+      }
+    ],
+    "settings_advice": [
+      {
+        "key": "sync-chunk-writes",
+        "title": "Sync chunk writes",
+        "value": "true",
+        "recommended": "true",
+        "band": "fine",
+        "verdict": "fine",
+        "detail": "sync-chunk-writes=true is the safe default: it protects the world if the server crashes. Turning it off can make saves faster on a slow disk, but a crash or power cut can then damage chunks. Only consider it if saves are lagging and you take regular backups.",
+        "drivers": []
+      }
+    ],
+    "timeline": [
+      {
+        "window": 1,
+        "start_at": "2026-10-31T21:31:10Z",
+        "end_at": "2026-10-31T21:31:20Z",
+        "ticks": 200,
+        "tps": 20,
+        "mspt_median": 49,
+        "mspt_max": 58,
+        "players": 27,
+        "entities": 10676,
+        "chunks": 7600,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 2,
+        "start_at": "2026-10-31T21:31:20Z",
+        "end_at": "2026-10-31T21:31:30Z",
+        "ticks": 196,
+        "tps": 19.61,
+        "mspt_median": 51,
+        "mspt_max": 61,
+        "players": 27,
+        "entities": 10679,
+        "chunks": 7601,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 3,
+        "start_at": "2026-10-31T21:31:30Z",
+        "end_at": "2026-10-31T21:31:40Z",
+        "ticks": 200,
+        "tps": 20,
+        "mspt_median": 50,
+        "mspt_max": 61,
+        "players": 27,
+        "entities": 10682,
+        "chunks": 7602,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 4,
+        "start_at": "2026-10-31T21:31:40Z",
+        "end_at": "2026-10-31T21:31:50Z",
+        "ticks": 189,
+        "tps": 18.87,
+        "mspt_median": 53,
+        "mspt_max": 65,
+        "players": 27,
+        "entities": 10685,
+        "chunks": 7603,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 5,
+        "start_at": "2026-10-31T21:31:50Z",
+        "end_at": "2026-10-31T21:32:00Z",
+        "ticks": 192,
+        "tps": 19.23,
+        "mspt_median": 52,
+        "mspt_max": 65,
+        "players": 27,
+        "entities": 10688,
+        "chunks": 7604,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 6,
+        "start_at": "2026-10-31T21:32:00Z",
+        "end_at": "2026-10-31T21:32:10Z",
+        "ticks": 185,
+        "tps": 18.52,
+        "mspt_median": 54,
+        "mspt_max": 63,
+        "players": 27,
+        "entities": 10691,
+        "chunks": 7605,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 7,
+        "start_at": "2026-10-31T21:32:10Z",
+        "end_at": "2026-10-31T21:32:20Z",
+        "ticks": 182,
+        "tps": 18.18,
+        "mspt_median": 55,
+        "mspt_max": 65,
+        "players": 27,
+        "entities": 10694,
+        "chunks": 7606,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 8,
+        "start_at": "2026-10-31T21:32:20Z",
+        "end_at": "2026-10-31T21:32:30Z",
+        "ticks": 192,
+        "tps": 19.23,
+        "mspt_median": 52,
+        "mspt_max": 63,
+        "players": 27,
+        "entities": 10697,
+        "chunks": 7607,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 9,
+        "start_at": "2026-10-31T21:32:30Z",
+        "end_at": "2026-10-31T21:32:40Z",
+        "ticks": 196,
+        "tps": 19.61,
+        "mspt_median": 51,
+        "mspt_max": 63,
+        "players": 27,
+        "entities": 10700,
+        "chunks": 7608,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 10,
+        "start_at": "2026-10-31T21:32:40Z",
+        "end_at": "2026-10-31T21:32:50Z",
+        "ticks": 200,
+        "tps": 20,
+        "mspt_median": 50,
+        "mspt_max": 63,
+        "players": 27,
+        "entities": 10703,
+        "chunks": 7609,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 11,
+        "start_at": "2026-10-31T21:32:50Z",
+        "end_at": "2026-10-31T21:33:00Z",
+        "ticks": 189,
+        "tps": 18.87,
+        "mspt_median": 53,
+        "mspt_max": 62,
+        "players": 27,
+        "entities": 10706,
+        "chunks": 7610,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 12,
+        "start_at": "2026-10-31T21:33:00Z",
+        "end_at": "2026-10-31T21:33:10Z",
+        "ticks": 179,
+        "tps": 17.86,
+        "mspt_median": 56,
+        "mspt_max": 66,
+        "players": 27,
+        "entities": 10709,
+        "chunks": 7611,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 13,
+        "start_at": "2026-10-31T21:33:10Z",
+        "end_at": "2026-10-31T21:33:20Z",
+        "ticks": 185,
+        "tps": 18.52,
+        "mspt_median": 54,
+        "mspt_max": 65,
+        "players": 27,
+        "entities": 10712,
+        "chunks": 7612,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 14,
+        "start_at": "2026-10-31T21:33:20Z",
+        "end_at": "2026-10-31T21:33:30Z",
+        "ticks": 192,
+        "tps": 19.23,
+        "mspt_median": 52,
+        "mspt_max": 64,
+        "players": 27,
+        "entities": 10715,
+        "chunks": 7613,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 15,
+        "start_at": "2026-10-31T21:33:30Z",
+        "end_at": "2026-10-31T21:33:40Z",
+        "ticks": 196,
+        "tps": 19.61,
+        "mspt_median": 51,
+        "mspt_max": 64,
+        "players": 27,
+        "entities": 10718,
+        "chunks": 7614,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 16,
+        "start_at": "2026-10-31T21:33:40Z",
+        "end_at": "2026-10-31T21:33:50Z",
+        "ticks": 189,
+        "tps": 18.87,
+        "mspt_median": 53,
+        "mspt_max": 62,
+        "players": 27,
+        "entities": 10721,
+        "chunks": 7615,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 17,
+        "start_at": "2026-10-31T21:33:50Z",
+        "end_at": "2026-10-31T21:34:00Z",
+        "ticks": 182,
+        "tps": 18.18,
+        "mspt_median": 55,
+        "mspt_max": 65,
+        "players": 27,
+        "entities": 10724,
+        "chunks": 7616,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 18,
+        "start_at": "2026-10-31T21:34:00Z",
+        "end_at": "2026-10-31T21:34:10Z",
+        "ticks": 175,
+        "tps": 17.54,
+        "mspt_median": 57,
+        "mspt_max": 68,
+        "players": 27,
+        "entities": 10727,
+        "chunks": 7617,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 19,
+        "start_at": "2026-10-31T21:34:10Z",
+        "end_at": "2026-10-31T21:34:20Z",
+        "ticks": 185,
+        "tps": 18.52,
+        "mspt_median": 54,
+        "mspt_max": 66,
+        "players": 27,
+        "entities": 10730,
+        "chunks": 7618,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 20,
+        "start_at": "2026-10-31T21:34:20Z",
+        "end_at": "2026-10-31T21:34:30Z",
+        "ticks": 192,
+        "tps": 19.23,
+        "mspt_median": 52,
+        "mspt_max": 65,
+        "players": 27,
+        "entities": 10733,
+        "chunks": 7619,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 21,
+        "start_at": "2026-10-31T21:34:30Z",
+        "end_at": "2026-10-31T21:34:40Z",
+        "ticks": 200,
+        "tps": 20,
+        "mspt_median": 50,
+        "mspt_max": 59,
+        "players": 27,
+        "entities": 10736,
+        "chunks": 7620,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 22,
+        "start_at": "2026-10-31T21:34:40Z",
+        "end_at": "2026-10-31T21:34:50Z",
+        "ticks": 196,
+        "tps": 19.61,
+        "mspt_median": 51,
+        "mspt_max": 61,
+        "players": 27,
+        "entities": 10739,
+        "chunks": 7621,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 23,
+        "start_at": "2026-10-31T21:34:50Z",
+        "end_at": "2026-10-31T21:35:00Z",
+        "ticks": 189,
+        "tps": 18.87,
+        "mspt_median": 53,
+        "mspt_max": 64,
+        "players": 27,
+        "entities": 10742,
+        "chunks": 7622,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 24,
+        "start_at": "2026-10-31T21:35:00Z",
+        "end_at": "2026-10-31T21:35:10Z",
+        "ticks": 192,
+        "tps": 19.23,
+        "mspt_median": 52,
+        "mspt_max": 64,
+        "players": 27,
+        "entities": 10745,
+        "chunks": 7623,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      },
+      {
+        "window": 25,
+        "start_at": "2026-10-31T21:35:10Z",
+        "end_at": "2026-10-31T21:35:24Z",
+        "ticks": 275,
+        "tps": 19.61,
+        "mspt_median": 51,
+        "mspt_max": 64,
+        "players": 27,
+        "entities": 10748,
+        "chunks": 7624,
+        "cpu_process": 61,
+        "cpu_unit": "%"
+      }
+    ],
+    "top_methods": [
+      {
+        "class": "net.minecraft.world.entity.item.ItemEntity",
+        "method": "tick",
+        "method_desc": "()V",
+        "mod_id": "minecraft",
+        "label": "minecraft · ItemEntity.tick",
+        "line": 148,
+        "pct": 28.4,
+        "own_pct": 28.4,
+        "involvement_pct": 28.4,
+        "self_weight": 284,
+        "inclusive_weight": 284,
+        "weight": 284,
+        "parent_chain": [
+          "MinecraftServer.tickServer",
+          "ServerLevel.tick"
+        ]
+      },
+      {
+        "class": "com.simibubi.create.content.contraptions.AbstractContraptionEntity",
+        "method": "tick",
+        "method_desc": "()V",
+        "mod_id": "create",
+        "label": "create · AbstractContraptionEntity.tick",
+        "line": 212,
+        "pct": 14.5,
+        "own_pct": 14.5,
+        "involvement_pct": 17.8,
+        "self_weight": 145,
+        "inclusive_weight": 178,
+        "weight": 178,
+        "parent_chain": [
+          "MinecraftServer.tickServer",
+          "ServerLevel.tick"
+        ]
+      }
+    ],
+    "deep": {
+      "top_methods": [
+        {
+          "class": "net.minecraft.world.entity.item.ItemEntity",
+          "method": "tick",
+          "method_desc": "()V",
+          "mod_id": "minecraft",
+          "label": "minecraft · ItemEntity.tick",
+          "line": 148,
+          "pct": 28.4,
+          "own_pct": 28.4,
+          "involvement_pct": 28.4,
+          "self_weight": 284,
+          "inclusive_weight": 284,
+          "weight": 284,
+          "parent_chain": [
+            "MinecraftServer.tickServer",
+            "ServerLevel.tick"
+          ]
+        }
+      ]
+    },
+    "call_tree": {
+      "bounded": true,
+      "max_children_per_node": 25,
+      "max_depth": 18,
+      "max_nodes": 5000,
+      "nodes_emitted": 10,
+      "normalization": "server_thread",
+      "normalization_value": 1000,
+      "preview": true,
+      "preview_max_nodes": 250,
+      "time_windows": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "truncated": false,
+      "value_unit": "ms",
+      "threads": [
+        {
+          "id": "t-server",
+          "name": "Server thread",
+          "selected": true,
+          "inclusive_weight": 1000,
+          "self_weight": 0,
+          "involvement_pct": 100,
+          "own_pct": 0,
+          "inclusive_by_window": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
+          ],
+          "self_by_window": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "id": "t-server.0",
+              "parent_id": "t-server",
+              "class": "net.minecraft.server.MinecraftServer",
+              "method": "tickServer",
+              "method_desc": "()V",
+              "mod_id": "minecraft",
+              "inclusive_weight": 880,
+              "self_weight": 60,
+              "involvement_pct": 88,
+              "own_pct": 6,
+              "inclusive_by_window": [
+                169,
+                172,
+                176,
+                180,
+                183
+              ],
+              "self_by_window": [
+                12,
+                12,
+                12,
+                12,
+                12
+              ],
+              "children": [
+                {
+                  "id": "t-server.0.0",
+                  "parent_id": "t-server.0",
+                  "class": "net.minecraft.server.level.ServerLevel",
+                  "method": "tick",
+                  "method_desc": "()V",
+                  "mod_id": "minecraft",
+                  "inclusive_weight": 720,
+                  "self_weight": 50,
+                  "involvement_pct": 72,
+                  "own_pct": 5,
+                  "inclusive_by_window": [
+                    138,
+                    141,
+                    144,
+                    147,
+                    150
+                  ],
+                  "self_by_window": [
+                    10,
+                    10,
+                    10,
+                    10,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "id": "t-server.0.0.0",
+                      "parent_id": "t-server.0.0",
+                      "class": "net.minecraft.world.level.entity.EntityTickList",
+                      "method": "forEach",
+                      "method_desc": "()V",
+                      "mod_id": "minecraft",
+                      "inclusive_weight": 550,
+                      "self_weight": 20,
+                      "involvement_pct": 55,
+                      "own_pct": 2,
+                      "inclusive_by_window": [
+                        106,
+                        108,
+                        110,
+                        112,
+                        114
+                      ],
+                      "self_by_window": [
+                        4,
+                        4,
+                        4,
+                        4,
+                        4
+                      ],
+                      "children": [
+                        {
+                          "id": "t-server.0.0.0.0",
+                          "parent_id": "t-server.0.0.0",
+                          "class": "net.minecraft.world.entity.item.ItemEntity",
+                          "method": "tick",
+                          "method_desc": "()V",
+                          "mod_id": "minecraft",
+                          "inclusive_weight": 380,
+                          "self_weight": 90,
+                          "involvement_pct": 38,
+                          "own_pct": 9,
+                          "inclusive_by_window": [
+                            73,
+                            74,
+                            76,
+                            78,
+                            79
+                          ],
+                          "self_by_window": [
+                            17,
+                            18,
+                            18,
+                            18,
+                            19
+                          ],
+                          "children": [
+                            {
+                              "id": "t-server.0.0.0.0.0",
+                              "parent_id": "t-server.0.0.0.0",
+                              "class": "net.minecraft.world.entity.item.ItemEntity",
+                              "method": "mergeWithNeighbours",
+                              "method_desc": "()V",
+                              "mod_id": "minecraft",
+                              "inclusive_weight": 290,
+                              "self_weight": 290,
+                              "involvement_pct": 29,
+                              "own_pct": 29,
+                              "inclusive_by_window": [
+                                56,
+                                57,
+                                58,
+                                59,
+                                60
+                              ],
+                              "self_by_window": [
+                                56,
+                                57,
+                                58,
+                                59,
+                                60
+                              ],
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "t-server.0.0.0.1",
+                          "parent_id": "t-server.0.0.0",
+                          "class": "com.simibubi.create.content.contraptions.AbstractContraptionEntity",
+                          "method": "tick",
+                          "method_desc": "()V",
+                          "mod_id": "create",
+                          "inclusive_weight": 140,
+                          "self_weight": 110,
+                          "involvement_pct": 14,
+                          "own_pct": 11,
+                          "inclusive_by_window": [
+                            27,
+                            27,
+                            28,
+                            29,
+                            29
+                          ],
+                          "self_by_window": [
+                            21,
+                            22,
+                            22,
+                            22,
+                            23
+                          ],
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "t-server.0.0.1",
+                      "parent_id": "t-server.0.0",
+                      "class": "net.minecraft.world.level.Level",
+                      "method": "tickBlockEntities",
+                      "method_desc": "()V",
+                      "mod_id": "minecraft",
+                      "inclusive_weight": 120,
+                      "self_weight": 30,
+                      "involvement_pct": 12,
+                      "own_pct": 3,
+                      "inclusive_by_window": [
+                        23,
+                        24,
+                        24,
+                        24,
+                        25
+                      ],
+                      "self_by_window": [
+                        6,
+                        6,
+                        6,
+                        6,
+                        6
+                      ],
+                      "children": [
+                        {
+                          "id": "t-server.0.0.1.0",
+                          "parent_id": "t-server.0.0.1",
+                          "class": "appeng.me.service.GridNode",
+                          "method": "tick",
+                          "method_desc": "()V",
+                          "mod_id": "ae2",
+                          "inclusive_weight": 90,
+                          "self_weight": 90,
+                          "involvement_pct": 9,
+                          "own_pct": 9,
+                          "inclusive_by_window": [
+                            17,
+                            18,
+                            18,
+                            18,
+                            19
+                          ],
+                          "self_by_window": [
+                            17,
+                            18,
+                            18,
+                            18,
+                            19
+                          ],
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "t-server.0.1",
+                  "parent_id": "t-server.0",
+                  "class": "net.minecraft.server.level.ServerChunkCache",
+                  "method": "tick",
+                  "method_desc": "()V",
+                  "mod_id": "minecraft",
+                  "inclusive_weight": 80,
+                  "self_weight": 80,
+                  "involvement_pct": 8,
+                  "own_pct": 8,
+                  "inclusive_by_window": [
+                    15,
+                    16,
+                    16,
+                    16,
+                    17
+                  ],
+                  "self_by_window": [
+                    15,
+                    16,
+                    16,
+                    16,
+                    17
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "system": {
+      "uptime_ms": 136740000,
+      "cpu": {
+        "model": "AMD Ryzen 7 7700X",
+        "threads": 8,
+        "process_1m": 61,
+        "process_15m": 42.1,
+        "system_1m": 68,
+        "system_15m": 58.4,
+        "usage_unit": "%"
+      },
+      "disk": {
+        "total_bytes": 1073741824000,
+        "total_gb": 1000,
+        "used_bytes": 658203738112,
+        "used_gb": 613,
+        "used_pct": 61.3
+      },
+      "gc": {
+        "total_collections": 212,
+        "collectors": {
+          "G1 Young Generation": {
+            "collections": 212,
+            "avg_time_ms": 18,
+            "avg_frequency_seconds": 1.2
+          },
+          "G1 Old Generation": {
+            "collections": 0,
+            "avg_time_ms": 0,
+            "avg_frequency_seconds": 0
+          }
+        }
+      },
+      "java": {
+        "vendor": "Eclipse Adoptium",
+        "vendor_version": "Temurin-21.0.5+11",
+        "version": "21.0.5",
+        "vm_args": "-Xms14G -Xmx14G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200"
+      },
+      "memory": {
+        "physical_total_gb": 24,
+        "physical_used_gb": 14.2,
+        "swap_total_gb": 4,
+        "swap_used_gb": 0.1
+      },
+      "network": {
+        "interface": "eth0",
+        "rx_bytes_per_sec": {
+          "min": 120000,
+          "median": 175000,
+          "mean": 180000,
+          "p95": 240000,
+          "max": 310000
+        },
+        "rx_kb_per_sec_mean": 175.8,
+        "tx_bytes_per_sec": {
+          "min": 310000,
+          "median": 440000,
+          "mean": 450000,
+          "p95": 620000,
+          "max": 780000
+        },
+        "tx_mb_per_sec_mean": 0.43,
+        "tx_mb_per_sec_max": 0.74
+      },
+      "os": {
+        "arch": "amd64",
+        "name": "Linux",
+        "version": "6.8.0-45-generic"
+      }
+    }
+  }
+}

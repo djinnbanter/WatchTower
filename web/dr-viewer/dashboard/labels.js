@@ -23,6 +23,10 @@ const Labels = {
       CHUNK_GEN_DURING_PREGEN: 'Chunk errors during pregen',
       PANEL_DOWN: 'Control panel offline',
       LOG_STALE: 'Logs look stale',
+      // Rule ids a Java bundle carries; the words match the rules' own titles.
+      'issue.server.crash-loop': 'Crash loop',
+      'issue.crash.report-missing': 'Failure with no crash report',
+      'issue.mod.set-changed': 'Mod set changed',
     };
     return m[id] || id.replace(/_/g, ' ').toLowerCase().replace(/^\w/, (c) => c.toUpperCase());
   },
@@ -43,7 +47,6 @@ const Labels = {
     const id = row.mod_id;
     const m = {
       client_noise: 'Client UI mods on server',
-      pride: 'Pride (cosmetic mod)',
     };
     return m[id] || id;
   },
@@ -58,7 +61,6 @@ const Labels = {
       xaerotrainmap: "Xaero's Train Map",
       veil: 'Veil (shaders)',
       ponder: 'Create Ponder',
-      pride: 'Pride',
       connectorextras_emi_bridge: 'Connector EMI bridge',
       connectorextras_jei_bridge: 'Connector JEI bridge',
       connectorextras_modmenu_bridge: 'Connector Mod Menu bridge',
@@ -72,7 +74,7 @@ const Labels = {
   },
 
   modAlertTitle(modId, category) {
-    if (category === 'mod_corrupt' || modId === 'pride') return 'Broken mod file';
+    if (category === 'mod_corrupt') return 'Broken mod file';
     if (modId === 'client_noise' || category === 'client_on_server') return 'Client UI mods on server (usually harmless)';
     return Labels.modLogName({ mod_id: modId });
   },
@@ -209,7 +211,7 @@ const Labels = {
 
   clientModVerdict(bucket) {
     const m = {
-      likely_removable: 'Safe to remove',
+      likely_removable: 'For the game client, can stay',
       client_library: 'Library — keep',
       uncertain: 'Review manually',
       test_remove: 'Test first',
@@ -695,7 +697,7 @@ const Labels = {
   clientModIntro(summary, warningCount) {
     const n = summary?.likely_removable_count ?? 0;
     const w = warningCount ?? summary?.client_warning_count ?? 0;
-    return `${w} client-class log warnings detected. ${n} mod${n === 1 ? '' : 's'} are likely safe to remove from the server pack (verify dependencies first). Usually harmless when TPS is healthy.`;
+    return `${w} client-class log warnings detected. ${n} mod${n === 1 ? '' : 's'} look like mods for the game client. One that loads fine can stay. Usually harmless when TPS is healthy.`;
   },
 
   fixHints(id) {
@@ -710,7 +712,7 @@ const Labels = {
       BACKUP_NOT_CONFIGURED: ['Set BACKUP_DIR in watchtower/watchtower.conf to your panel backup folder.', 'Enable scheduled backups in Crafty or your panel.'],
       BACKUP_NOT_FOUND: ['Configure automated world backups in your control panel.', 'Verify BACKUP_DIR points to where archives are stored.'],
       BACKUP_STALE: ['Run a manual backup now and verify the cron job.', 'Check disk space on the backup volume.'],
-      CLIENT_NOISE: ['Usually safe if TPS is healthy — remove client-only mods to reduce log noise.', 'See Mods tab for the removable list.'],
+      CLIENT_NOISE: ['No fix is needed if TPS is healthy. Optional, for less log noise: back up the server first, then remove client-only mods that no other mod needs.', 'The Mods tab lists them.'],
       MANUAL_REBOOT: ['Check host journal or panel logs around the boot time for cause (watchdog, OOM, power).', 'If uptime-only detection, cause may be unknown — verify backups before the next session.'],
     };
     return m[id] || [];

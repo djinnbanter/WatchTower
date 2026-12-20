@@ -1,0 +1,25 @@
+# A config file is empty or does not parse. This is the old report check CONFIG_CORRUPT, moved into the rulebook.
+# The report writes one row per file; the rule decides whether they show and how loud they are. While an
+# unreviewed runtime crash is open they are only info, so the crash stays the first thing to fix.
+id: issue.config.corrupt
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.forensics.corrupt_config_count
+  at_least: 1
+result:
+  link: insights.configs
+  window: report
+  severity:
+    cases:
+      - when:
+          fact: report.forensics.runtime_crash_active
+          equals: true
+        severity: info
+    else: warning
+text:
+  title: Broken config file
+  summary: "A config file is empty or does not parse. Stop the server and copy the file somewhere safe. Then fix it, or delete it so the mod makes a new one. WatchTower will not touch the file."

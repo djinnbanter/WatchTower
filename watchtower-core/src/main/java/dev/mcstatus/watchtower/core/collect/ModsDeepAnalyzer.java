@@ -2,7 +2,9 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.mods.JarClassIndex;
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

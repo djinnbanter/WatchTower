@@ -1,0 +1,31 @@
+# The server stopped ticking while a mod was busy. The watchdog named that mod.
+id: crash.watchdog.pregen
+shows_on: crashes
+priority: 980
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.text.combined
+      regex: 'serverhangwatchdog|single server tick took|watching server'
+    # A report whose own description is another crash, with a watchdog line later in the same file, is that crash.
+    - not:
+        all:
+          - fact: crash.text.description
+            regex: '\S'
+          - not:
+              fact: crash.text.description
+              regex: '(?i)watching server|watchdog'
+    - fact: crash.stall_mod_id
+      regex: '\S'
+result:
+  type: watchdog_pregen
+  confidence: high
+meta:
+  family: hang
+text:
+  summary: The server stopped ticking while one mod was busy, and the watchdog shut it down.
+tests:
+  - must_match: [crash-watchdog-pregen]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]

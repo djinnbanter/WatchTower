@@ -12,12 +12,16 @@ class PackChangeDisableArchitectureTest {
 
     @Test
     void disableRouteDelegatesAndConfirmStays() throws Exception {
-        String http = Files.readString(httpServer());
-        assertFalse(http.contains("private void handleModsDisableEnable"), http);
-        int disable = http.indexOf("private void handleModsDisable");
-        int enable = http.indexOf("private void handleModsEnable");
+        String http = Files.readString(modRoutes());
+        assertFalse(http.contains("handleModsDisableEnable"), http);
+        int disable = http.indexOf("private static void handleModsDisable");
+        int enable = http.indexOf("private static void handleModsEnable");
         String disableMethod = http.substring(disable, enable);
-        assertTrue(disableMethod.contains("requireApiAuth"), disableMethod);
+        assertFalse(disableMethod.contains("requireCapability"), disableMethod);
+        int row = http.indexOf("new Route(\"/api/mods/disable\"");
+        assertTrue(row >= 0, "disable row");
+        String disableRow = http.substring(row, http.indexOf("ModRoutes::handleModsDisable", row));
+        assertTrue(disableRow.contains("Access.CAPABILITY, AccountCapabilities.MODS_DISABLE"), disableRow);
         assertTrue(disableMethod.contains("ModMutateHttp.handleDisable("), disableMethod);
         assertFalse(disableMethod.contains("ModJarDisable.disable"), disableMethod);
 
@@ -27,8 +31,8 @@ class PackChangeDisableArchitectureTest {
         assertTrue(mutate.contains("public static void handleEnable("), mutate);
     }
 
-    private static Path httpServer() {
-        Path path = Path.of("src/main/java/dev/mcstatus/watchtower/DashboardHttpServer.java");
+    private static Path modRoutes() {
+        Path path = Path.of("src/main/java/dev/mcstatus/watchtower/http/routes/ModRoutes.java");
         if (!Files.isRegularFile(path)) {
             path = Path.of("watchtower-neoforge-common").resolve(path);
         }

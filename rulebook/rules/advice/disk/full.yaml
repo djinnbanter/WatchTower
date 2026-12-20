@@ -1,0 +1,22 @@
+# The disk has no free space left now, so the projection is zero days. This is decided before the stable check, so
+# a full disk that is not shrinking reads full, not stable (maintainer, 12 Nov). Zero days raises no issue: a full
+# disk is the disk-high check's job.
+id: advice.disk.full
+shows_on: advice
+priority: 750
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: disk_projection.free_now_gb
+  at_most: 0
+result:
+  verdict: filling
+  severity: warning
+  data:
+    family: disk
+    reason: full
+text_id: text.advice.disk.full
+text:
+  title: Disk is full
+  summary: The disk has no free space left.

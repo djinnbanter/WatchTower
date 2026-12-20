@@ -1,0 +1,38 @@
+# The server could not send a mod payload or a chat message to a player and dropped that player's connection. The server
+# keeps running. Info for a few lines, a warning from limit.known.payload_disconnect_flood lines. Comes from the grouped
+# known-issue entry netty-payload-disconnect.
+id: issue.known.netty-payload-disconnect
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.netty-payload-disconnect
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+result:
+  link: logs
+  severity:
+    cases:
+      - when:
+          fact: silent_fail.count
+          at_least: {limit: limit.known.payload_disconnect_flood}
+        severity: warning
+    else: info
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Players were disconnected when a packet could not be sent"
+  summary: "The server could not send a mod packet or a chat message and dropped the player ({silent_fail.count:plural:time:times}). The server itself kept running."
+  fix_steps:
+    - "Read the first line in latest.log. The id in parentheses after custom_payload (for example carryon:sync_carry_data) starts with the name of the mod that sends the packet. Read the \"Caused by\" line under it too."
+    - "Update that mod on the server and on the clients so both use the same version. If it still happens, check that mod's issue page for the same error."
+    - "If the line names system_chat, look for a chat or rank mod that formats messages and update it."
+tests:
+  - must_match: [known-netty-payload-disconnect]
+  - must_not_match: [known-netty-payload-disconnect-near-miss]

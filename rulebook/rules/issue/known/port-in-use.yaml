@@ -1,0 +1,30 @@
+# Comes from the known-issue entry port-in-use (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.port-in-use
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.port-in-use
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "The server port is already in use"
+  summary: "The server could not bind its port, so it cannot accept players."
+  fix_steps:
+    - "Another program, or a second copy of this server that did not stop, is using the port. Stop it first."
+    - "Stop the server and copy server.properties somewhere safe, then change server-port in server.properties."
+    - "On a hosting panel, use the port the host gave you."
+tests:
+  - must_match: [known-port-in-use]
+  - must_not_match: [known-port-in-use-near-miss]

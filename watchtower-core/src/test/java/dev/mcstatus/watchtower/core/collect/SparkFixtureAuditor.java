@@ -3,7 +3,7 @@ package dev.mcstatus.watchtower.core.collect;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import dev.mcstatus.watchtower.core.spark.proto.SparkSamplerProtos;
 
 import java.io.IOException;
@@ -129,7 +129,7 @@ public final class SparkFixtureAuditor {
                 "spark_upload",
                 capturedAt(data, fixture),
                 data);
-        return SparkProfileBuilder.build(result, null, config);
+        return SparkProfileBuilder.build(result, null, config, limits());
     }
 
     public static String fixtureKey(String fileName) {
@@ -223,5 +223,10 @@ public final class SparkFixtureAuditor {
         try (OutputStream out = new GZIPOutputStream(Files.newOutputStream(path))) {
             out.write(bytes);
         }
+    }
+
+    private static dev.mcstatus.watchtower.core.rulebook.LimitResolver limits() {
+        return dev.mcstatus.watchtower.core.rulebook.LimitResolver.bookOnly(
+                dev.mcstatus.watchtower.core.rulebook.RulebookService.builtinBook());
     }
 }

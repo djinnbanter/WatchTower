@@ -23,5 +23,7 @@ class LiveMetricsBackfillArchitectureTest {
         assertTrue(method.contains("snapshotForFlush()"), method);
         assertTrue(method.contains("LiveHistoryStore.toJson("), method);
         assertFalse(method.contains("Files.readString"), method);
+        assertTrue(method.contains("ServerThread.isCurrent()") && method.contains("launch("),
+                "on the Server thread the backfill check runs as a job: " + method);
     }
 }

@@ -1,6 +1,6 @@
 package dev.mcstatus.watchtower;
 
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import dev.mcstatus.watchtower.runtime.OnlinePlayerView;
 import dev.mcstatus.watchtower.runtime.ServerContext;
 import dev.mcstatus.watchtower.runtime.WatchtowerSample;
@@ -70,7 +70,7 @@ class ModReportConfigLookbackTest {
         }
 
         @Override
-        public boolean runConsoleCommand(String command) {
+        public boolean runSparkCommand(dev.mcstatus.watchtower.runtime.SparkCommand command) {
             return false;
         }
 

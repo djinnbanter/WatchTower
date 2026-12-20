@@ -1,0 +1,61 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "fml_issues": [
+      {
+        "banner": true,
+        "jar_names": [
+          "examplemod-1.0.jar"
+        ],
+        "kind": "mod_load_dependency",
+        "message": "Missing or unsupported mandatory dependencies: Mod ID: 'cloth_config', Requested by: 'examplemod', Actual version: '[MISSING]' Mod ID: 'architectury', Requested by: 'othermod', Actual version: '9.0.0' More details: examplemod-1.0.jar needs cloth_config",
+        "mod_id": "cloth_config",
+        "mod_ids": [
+          "cloth_config",
+          "examplemod",
+          "architectury",
+          "othermod"
+        ],
+        "priority": 100,
+        "rank": 1
+      }
+    ],
+    "fml_known_hits": [
+      {
+        "id": "fml_missing_unsupported_dependencies",
+        "jar_names": [
+          "examplemod-1.0.jar"
+        ],
+        "message_key": "fml.missing_unsupported_dependencies",
+        "mod_ids": [
+          "cloth_config",
+          "examplemod",
+          "architectury",
+          "othermod"
+        ],
+        "priority": 100
+      }
+    ],
+    "startup_profile": {
+      "errors": [],
+      "phases": [],
+      "slowest": [],
+      "status": "unknown",
+      "warnings": []
+    }
+  },
+  "case": "crash-log-fml-dependency-banner",
+  "kind": "crash_log",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

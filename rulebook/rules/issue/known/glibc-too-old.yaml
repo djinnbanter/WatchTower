@@ -1,0 +1,28 @@
+# Comes from the known-issue entry glibc-too-old (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.glibc-too-old
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.glibc-too-old
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "A native library needs a newer glibc"
+  summary: "The server stopped because a native library needs a newer C library (glibc) than this machine has."
+  fix_steps:
+    - "Update the operating system, or run the server on a system with a newer glibc. The log names the version that is needed."
+tests:
+  - must_match: [known-glibc-too-old]
+  - must_not_match: [known-glibc-too-old-near-miss]

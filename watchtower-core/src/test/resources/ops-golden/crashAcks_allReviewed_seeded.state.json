@@ -1,1 +1,1 @@
-{"ops_cache_seq":42,"acknowledged_crashes":{"crash-b.txt":{"at":"<TS-SEED>"},"crash-a.txt":{"ackedAt":"<TS>","by":"dashboard"},"crash-reports/crash-a.txt":{"ackedAt":"<TS>","by":"dashboard"}}}
+{"ops_cache_seq":42,"acknowledged_crashes":{"crash-b.txt":{"at":"<TS-SEED>"},"crash-a.txt":{"acked_at":"<TS>","ackedAt":"<TS>","by":"dashboard"},"crash-reports/crash-a.txt":{"acked_at":"<TS>","ackedAt":"<TS>","by":"dashboard"}}}

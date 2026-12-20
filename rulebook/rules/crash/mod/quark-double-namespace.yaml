@@ -1,0 +1,26 @@
+# Quark read an old config and doubled its own namespace in an id (quark:quark:...). Ranks above crash.mod.load-config (940).
+id: crash.mod.quark-double-namespace
+shows_on: crashes
+priority: 942
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-quark-double-namespace]
+  - must_not_match: [crash-resource-location-other-near-miss, crash-other-unknown, crash-no-match-clean]
+when:
+  fact: crash.text.scan
+  regex: 'Non \[a-z0-9/._-\] character in path of location: quark:quark:'
+result:
+  type: mod_load_config
+  confidence: high
+meta:
+  family: mod
+  primary_mod_id: quark
+text:
+  title: Quark config is from an older Minecraft version
+  summary: Quark's config was copied from an older Minecraft version, and Quark does not read old configs.
+  fix_steps:
+    - Stop the server and back up `config/`.
+    - Move `config/quark-common.toml` out of the folder so Quark writes a new one.
+    - Set your options again.

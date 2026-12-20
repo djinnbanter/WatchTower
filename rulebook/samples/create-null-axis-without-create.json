@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.lang.NullPointerException: because mf.axis is null\n\tat some.other.ContraptionCollider.collideEntities(Foo.java:10)",
+    "mods.installed_ids": [
+      "sodium"
+    ]
+  }
+}

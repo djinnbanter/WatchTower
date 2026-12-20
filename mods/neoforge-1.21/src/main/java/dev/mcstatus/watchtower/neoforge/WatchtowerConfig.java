@@ -10,7 +10,7 @@ public final class WatchtowerConfig {
             .defineInRange("sampleIntervalSeconds", 60, 10, 3600);
 
     public static final ModConfigSpec.IntValue REPORT_INTERVAL_MINUTES = BUILDER
-            .comment("Auto-run full report every N minutes (0 = disabled)")
+            .comment("Not used. Kept so your config file is not rewritten.")
             .defineInRange("reportIntervalMinutes", 0, 0, 10080);
 
     public static final ModConfigSpec.IntValue REPORT_TIMEOUT_MINUTES = BUILDER
@@ -18,11 +18,11 @@ public final class WatchtowerConfig {
             .defineInRange("reportTimeoutMinutes", 15, 1, 120);
 
     public static final ModConfigSpec.IntValue LOOKBACK_HOURS = BUILDER
-            .comment("Log/journal lookback cap (written to watchtower/watchtower.conf)")
+            .comment("Copied once into watchtower/watchtower.conf (LOOKBACK_HOURS) on first start, then ignored. Change it there or in Settings.")
             .defineInRange("lookbackHours", 24, 1, 720);
 
     public static final ModConfigSpec.BooleanValue INCREMENTAL = BUILDER
-            .comment("Incremental log scans since last report (written to watchtower/watchtower.conf)")
+            .comment("Copied once into watchtower/watchtower.conf (INCREMENTAL) on first start, then ignored. Change it there or in Settings.")
             .define("incremental", true);
 
     public static final ModConfigSpec.IntValue COMMAND_PERMISSION_LEVEL = BUILDER
@@ -38,7 +38,7 @@ public final class WatchtowerConfig {
             .defineInRange("liveSampleIntervalSeconds", 1, 1, 60);
 
     public static final ModConfigSpec.IntValue LIVE_RETENTION_HOURS = BUILDER
-            .comment("How long to retain live metric history (max 2160 = 90 days; older data is downsampled)")
+            .comment("This value was copied once into watchtower/watchtower.conf as LIVE_RETENTION_HOURS and is now ignored here.")
             .defineInRange("liveRetentionHours", 2160, 1, 2160);
 
     public static final ModConfigSpec.IntValue LIVE_PREGEN_TAIL_INTERVAL_SECONDS = BUILDER
@@ -66,15 +66,15 @@ public final class WatchtowerConfig {
             .define("dashboardEnabled", true);
 
     public static final ModConfigSpec.ConfigValue<String> DASHBOARD_BIND_HOST = BUILDER
-            .comment("Dashboard HTTP bind address (0.0.0.0 = all interfaces; use 127.0.0.1 to restrict to localhost)")
-            .define("dashboardBindHost", "0.0.0.0");
+            .comment("Dashboard HTTP bind address (127.0.0.1 = this machine only; use 0.0.0.0 for all interfaces, for example behind a panel port mapping, and keep the port behind a tunnel or firewall)")
+            .define("dashboardBindHost", "127.0.0.1");
 
     public static final ModConfigSpec.IntValue DASHBOARD_PORT = BUILDER
             .comment("Dashboard HTTP port")
             .defineInRange("dashboardPort", 8787, 1024, 65535);
 
     public static final ModConfigSpec.ConfigValue<String> DASHBOARD_AUTH_TOKEN = BUILDER
-            .comment("Deprecated since 1.0.0 — use username/password login instead (ignored at runtime)")
+            .comment("Not used for sign-in. WatchTower only logs a warning when it is set.")
             .define("dashboardAuthToken", "");
 
     public static final ModConfigSpec SPEC = BUILDER.build();

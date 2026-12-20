@@ -1,0 +1,31 @@
+# The ZGC gate passes and the flags are already tuned, so ZGC is the next thing to try.
+id: advice.gc.try-zgc
+shows_on: advice
+priority: 650
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: gc.zgc_eligible
+      equals: true
+    - any:
+        - fact: gc.flags_profile
+          equals: g1_bruce
+        - all:
+            - fact: gc.flags_profile
+              equals: aikars
+            - fact: gc.large_heap_overrides_ok
+              equals: true
+            - fact: gc.xms_equals_xmx
+              equals: true
+            - fact: gc.material_missing_flags
+              equals: false
+result:
+  severity: info
+  data:
+    family: gc.action
+    action: optional_zgc
+text:
+  title: Try ZGC
+  summary: The ZGC gate passes and the flags are already tuned, so ZGC is the next thing to try.

@@ -1,0 +1,25 @@
+# The WatchTower engine is missing from its own jar (log lines). Rank 5.
+id: advice.mod.engine-packaging
+shows_on: advice
+priority: 170
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: engine_packaging
+result:
+  verdict: needs_attention
+  severity: warning
+  data:
+    family: mod
+    why: text.common.engine_packaging_why
+    fix: text.dradvice.mod_fix_engine_packaging
+    install_hint: text.common.engine_packaging_install_hint
+    worry_level: critical
+    action_needed: true
+    should_worry: text.dradvice.mod_worry_blocked
+    explains: true
+text:
+  title: WatchTower engine is missing from its jar
+  summary: WatchTower engine classes are missing from the mod packaging, so replace the jar.

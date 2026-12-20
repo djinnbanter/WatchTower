@@ -1,0 +1,32 @@
+{
+  "route": "/api/settings/data-kept",
+  "fields": {
+    "categories": ["array"],
+    "categories[]": ["object"],
+    "categories[].bytes": ["number"],
+    "categories[].cap": {"types":["number"],"optional":true},
+    "categories[].cap_conf_key": {"types":["string"],"optional":true},
+    "categories[].cap_default": {"types":["number"],"optional":true},
+    "categories[].cap_key": {"types":["string"],"optional":true},
+    "categories[].cap_label": {"types":["string"],"optional":true},
+    "categories[].cap_max": {"types":["number"],"optional":true},
+    "categories[].cap_min": {"types":["number"],"optional":true},
+    "categories[].current_count": ["number"],
+    "categories[].days": {"types":["number"],"optional":true},
+    "categories[].days_conf_key": {"types":["string"],"optional":true},
+    "categories[].days_default": {"types":["number"],"optional":true},
+    "categories[].days_key": {"types":["string"],"optional":true},
+    "categories[].days_max": {"types":["number"],"optional":true},
+    "categories[].days_min": {"types":["number"],"optional":true},
+    "categories[].description": ["string"],
+    "categories[].editable": ["boolean"],
+    "categories[].id": ["string"],
+    "categories[].label": ["string"],
+    "categories[].owner_only": ["boolean"],
+    "categories[].restart_required": ["boolean"],
+    "categories[].supports_until_full": ["boolean"],
+    "categories[].unit": ["string"],
+    "storage_engine": ["string"],
+    "total_bytes": ["number"]
+  }
+}

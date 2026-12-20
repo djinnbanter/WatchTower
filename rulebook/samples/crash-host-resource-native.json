@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "Insufficient memory for the Java runtime: examplemod host box is out of RAM.\nNative memory allocation (mmap) failed to map 4096 bytes",
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.oom": true,
+    "crash.is_oom": true,
+    "crash.oom_kind": "native"
+  }
+}

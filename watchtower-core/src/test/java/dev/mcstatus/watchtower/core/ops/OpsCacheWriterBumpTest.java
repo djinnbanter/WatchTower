@@ -1,10 +1,17 @@
 package dev.mcstatus.watchtower.core.ops;
 
+
+import dev.mcstatus.watchtower.core.storage.StorageTestHooks;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.collect.CrashMtimeScanner;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 import dev.mcstatus.watchtower.core.rules.IssueSuppressionStore;
+import dev.mcstatus.watchtower.core.storage.SqliteSchema;
+import dev.mcstatus.watchtower.core.storage.SqliteTestSupport;
+import dev.mcstatus.watchtower.core.storage.SqliteWriter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -180,6 +187,40 @@ class OpsCacheWriterBumpTest {
                 List.of(), new JsonObject(), new JsonObject(), hadNewData);
     }
 
+    private static OpsLogTailScanner.ScanResult modErrorScan(int total, boolean fromStart) {
+        JsonObject row = new JsonObject();
+        row.addProperty("mod_id", "railways");
+        row.addProperty("top_category", "logger_error");
+        row.addProperty("total", total);
+        JsonArray rows = new JsonArray();
+        rows.add(row);
+        JsonObject ctx = new JsonObject();
+        if (fromStart) {
+            ctx.addProperty(OpsLogTailScanner.LOG_FROM_START, true);
+        }
+        return new OpsLogTailScanner.ScanResult(
+                Instant.now(), 0, List.of(), rows, List.of(), List.of(), List.of(),
+                List.of(), new JsonObject(), ctx, true);
+    }
+
+    private static int railwaysTotal(InMemoryOpsStore store) throws IOException {
+        JsonArray entries = store.readDocument().getAsJsonObject(OpsCacheSchema.MOD_LOG_ERRORS)
+                .getAsJsonArray(OpsCacheSchema.MOD_LOG_ENTRIES);
+        return entries.get(0).getAsJsonObject().get("total").getAsInt();
+    }
+
+    /** A restart rereads the same 492 lines: the count stays 492, while later lines in the same run still add. */
+    @Test
+    void modErrorCountsResetOnANewServerStart() throws IOException {
+        InMemoryOpsStore store = new InMemoryOpsStore();
+        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), modErrorScan(492, true), null, null, null, limits());
+        assertEquals(492, railwaysTotal(store));
+        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), modErrorScan(3, false), null, null, null, limits());
+        assertEquals(495, railwaysTotal(store));
+        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), modErrorScan(492, true), null, null, null, limits());
+        assertEquals(492, railwaysTotal(store));
+    }
+
     private static JsonObject event(String type, String detail) {
         JsonObject ev = new JsonObject();
         ev.addProperty(OpsCacheSchema.EVENT_TIME, Instant.now().toString());
@@ -237,17 +278,103 @@ class OpsCacheWriterBumpTest {
             s.document().add(OpsCacheSchema.MOD_LOG_ERRORS, new JsonObject());
             s.document().addProperty(OpsCacheSchema.UPDATED_AT, "2000-01-01T00:00:00Z");
         });
-        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), logScan(false), null, null, null);
+        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), logScan(false), null, null, null, limits());
         assertNeverBumps(store);
         assertEquals("2000-01-01T00:00:00Z",
                 store.readDocument().get(OpsCacheSchema.UPDATED_AT).getAsString());
         assertTrue(store.readDocument().has(OpsCacheSchema.ACTIVITY));
     }
 
+    /**
+     * RC A6 L459: a quiet pass (no new log lines) still read the log, so it stamps live_scanned_at. Without it a
+     * clean boot waits for the next noisy line before it may close a mod-load error.
+     */
+    @Test
+    void aQuietPassStillStampsLiveScannedAt() throws IOException {
+        InMemoryOpsStore store = new InMemoryOpsStore();
+        JsonObject block = new JsonObject();
+        block.add(OpsCacheSchema.MOD_LOG_ENTRIES, new JsonArray());
+        block.addProperty(OpsCacheSchema.MOD_LOG_LIVE_SCANNED_AT, "2000-01-01T00:00:00Z");
+        store.save(s -> s.document().add(OpsCacheSchema.MOD_LOG_ERRORS, block));
+        Instant before = Instant.now().minusSeconds(1);
+        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), logScan(false), null, null, null, limits());
+        JsonObject after = store.readDocument().getAsJsonObject(OpsCacheSchema.MOD_LOG_ERRORS);
+        Instant stamped = java.time.OffsetDateTime.parse(
+                after.get(OpsCacheSchema.MOD_LOG_LIVE_SCANNED_AT).getAsString()).toInstant();
+        assertTrue(stamped.isAfter(before), "quiet pass left live_scanned_at at " + stamped);
+        assertTrue(after.has(OpsCacheSchema.MOD_LOG_ENTRIES), "the quiet pass must keep the entries");
+        assertNeverBumps(store);
+    }
+
+    /** R11 T10: a mod error seen again on a later scan moves last_seen_epoch, so the clean-boot check can tell it is newer. */
+    @Test
+    void aRepeatedModErrorRefreshesItsLastSeen() throws IOException {
+        InMemoryOpsStore store = new InMemoryOpsStore();
+        JsonObject old = new JsonObject();
+        old.addProperty("mod_id", "create");
+        old.addProperty("total", 1);
+        old.addProperty("last_seen_epoch", Instant.now().getEpochSecond() - 3600);
+        JsonArray entries = new JsonArray();
+        entries.add(old);
+        JsonObject block = new JsonObject();
+        block.add(OpsCacheSchema.MOD_LOG_ENTRIES, entries);
+        store.save(s -> s.document().add(OpsCacheSchema.MOD_LOG_ERRORS, block));
+        JsonArray again = new JsonArray();
+        JsonObject row = new JsonObject();
+        row.addProperty("mod_id", "create");
+        row.addProperty("total", 1);
+        again.add(row);
+        OpsLogTailScanner.ScanResult scan = new OpsLogTailScanner.ScanResult(
+                Instant.now(), 0, List.of(), again, List.of(), List.of(), List.of(),
+                List.of(), new JsonObject(), new JsonObject(), true);
+        long before = Instant.now().getEpochSecond();
+        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), scan, null, null, null, limits());
+        JsonObject after = store.readDocument().getAsJsonObject(OpsCacheSchema.MOD_LOG_ERRORS)
+                .getAsJsonArray(OpsCacheSchema.MOD_LOG_ENTRIES).get(0).getAsJsonObject();
+        assertEquals(2, after.get("total").getAsInt());
+        assertTrue(after.get("last_seen_epoch").getAsLong() >= before);
+        assertTrue(store.readDocument().getAsJsonObject(OpsCacheSchema.MOD_LOG_ERRORS)
+                .has(OpsCacheSchema.MOD_LOG_LIVE_SCANNED_AT));
+    }
+
+    /** A report never merges its mod errors into the live rows: total, last-seen stamp and live stamp stay as they were. */
+    @Test
+    void reportLeavesLiveModErrorsAlone() throws IOException {
+        InMemoryOpsStore store = new InMemoryOpsStore();
+        long old = Instant.now().getEpochSecond() - 3600;
+        JsonObject seed = new JsonObject();
+        seed.addProperty("mod_id", "create");
+        seed.addProperty("total", 1);
+        seed.addProperty("last_seen_epoch", old);
+        JsonArray entries = new JsonArray();
+        entries.add(seed);
+        JsonObject block = new JsonObject();
+        block.add(OpsCacheSchema.MOD_LOG_ENTRIES, entries);
+        block.addProperty(OpsCacheSchema.MOD_LOG_LIVE_SCANNED_AT, "2026-11-09T10:00:00Z");
+        store.save(s -> s.document().add(OpsCacheSchema.MOD_LOG_ERRORS, block));
+        JsonObject facts = factsWithServerDir(Files.createDirectories(tmp.resolve("server-merge")));
+        JsonArray reportErrors = new JsonArray();
+        JsonObject again = new JsonObject();
+        again.addProperty("mod_id", "create");
+        again.addProperty("total", 1);
+        reportErrors.add(again);
+        JsonObject optional = new JsonObject();
+        optional.add("mod_log_errors", reportErrors);
+        facts.add("optional", optional);
+        OpsCacheWriter.reconcileFromFacts(store, stateFile(), missingRollups(), facts, 72);
+        JsonObject after = store.readDocument().getAsJsonObject(OpsCacheSchema.MOD_LOG_ERRORS)
+                .getAsJsonArray(OpsCacheSchema.MOD_LOG_ENTRIES).get(0).getAsJsonObject();
+        assertEquals(1, after.get("total").getAsInt());
+        assertEquals(old, after.get("last_seen_epoch").getAsLong());
+        // The live stamp is untouched too.
+        assertEquals("2026-11-09T10:00:00Z", store.readDocument().getAsJsonObject(OpsCacheSchema.MOD_LOG_ERRORS)
+                .get(OpsCacheSchema.MOD_LOG_LIVE_SCANNED_AT).getAsString());
+    }
+
     @Test
     void logScanWithoutModLogErrorsBumpsEvenWhenQuiet() throws IOException {
         InMemoryOpsStore store = new InMemoryOpsStore();
-        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), logScan(false), null, null, null);
+        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), logScan(false), null, null, null, limits());
         assertBumpedOnce(store);
     }
 
@@ -294,7 +421,7 @@ class OpsCacheWriterBumpTest {
         assertBumpedOnce(store);
 
         store = new InMemoryOpsStore();
-        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), logScan(true), null, null, null);
+        OpsCacheWriter.applyOpsLogScanResult(store, missingRollups(), logScan(true), null, null, null, limits());
         assertBumpedOnce(store);
 
         store = new InMemoryOpsStore();
@@ -349,5 +476,57 @@ class OpsCacheWriterBumpTest {
         if (Files.exists(state)) {
             assertFalse(StateManager.loadStateObject(state).has(OpsCacheSchema.OPS_CACHE_SEQ));
         }
+    }
+
+    private interface OpsWrite {
+        void run(OpsStore store) throws IOException;
+    }
+
+    private static int seqIn(Path state) throws IOException {
+        if (!Files.exists(state)) {
+            return 0;
+        }
+        JsonObject s = StateManager.loadStateObject(state);
+        return s.has(OpsCacheSchema.OPS_CACHE_SEQ) ? s.get(OpsCacheSchema.OPS_CACHE_SEQ).getAsInt() : 0;
+    }
+
+    @Test
+    void sqliteStoreBumpsTheStateFileCounterLikeTheJsonStore() throws Exception {
+        Path jsonDir = Files.createDirectories(tmp.resolve("json"));
+        Path sqlDir = Files.createDirectories(tmp.resolve("sql"));
+        Path jsonState = jsonDir.resolve("state.json");
+        Path sqlState = sqlDir.resolve("state.json");
+        java.sql.Connection c = SqliteTestSupport.openFile(sqlDir.resolve("ops.db"));
+        SqliteSchema.createVersion1(c);
+        SqliteWriter writer = new SqliteWriter(c, SqliteTestSupport.loadRealDriver());
+        writer.start();
+        try {
+            OpsStore json = new JsonOpsStore(jsonDir.resolve("ops-cache.json"), jsonState);
+            OpsStore sql = SqliteOpsStore.open(writer, sqlState);
+            List<OpsWrite> writes = List.of(
+                    store -> OpsCacheWriter.mutate(store, doc -> doc.addProperty("probe", 1)),
+                    store -> OpsCacheWriter.applyModsDeep(store, obj("a", "b")),
+                    store -> OpsCacheWriter.applyRunningMods(store, new JsonArray()),
+                    store -> OpsCacheWriter.applyIssuesLive(store, List.of()),
+                    store -> OpsCacheWriter.applyDiskJump(store, obj("a", "b")),
+                    store -> OpsCacheWriter.applyBackupVerify(store, "/b/world.zip", obj("ok", "yes")),
+                    store -> OpsCacheWriter.applyIssueReview(store, "SOME_ISSUE", true),
+                    store -> OpsCacheWriter.applyIssueReview(store, "   ", false),
+                    store -> OpsCacheWriter.applyWorldPressure(store, obj("a", "b")));
+            for (OpsWrite write : writes) {
+                write.run(json);
+                write.run(sql);
+                assertEquals(seqIn(jsonState), seqIn(sqlState));
+                assertEquals(json.readDocument().get(OpsCacheSchema.OPS_CACHE_SEQ),
+                        sql.readDocument().get(OpsCacheSchema.OPS_CACHE_SEQ));
+            }
+            assertTrue(seqIn(sqlState) > 0);
+        } finally {
+            StorageTestHooks.closeWriter(writer);
+        }
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

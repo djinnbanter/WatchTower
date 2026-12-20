@@ -1,0 +1,17 @@
+{
+  "route": "/api/mods/log-lines",
+  "fields": {
+    "lines": ["array"],
+    "lines[]": ["object"],
+    "lines[].file": {"types":["string"],"optional":true},
+    "lines[].level": ["string"],
+    "lines[].missing": {"types":["string"],"optional":true},
+    "lines[].text": ["string"],
+    "lines[].time": ["string"],
+    "log_missing": ["boolean"],
+    "mod": ["string"],
+    "points_at": {"types":["string"],"optional":true},
+    "total": ["number"],
+    "truncated": ["boolean"]
+  }
+}

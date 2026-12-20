@@ -1,0 +1,36 @@
+# A grouped item keyed by chunk (x, z). The game saves the chunk to a .mcc file, so this is info. Neighbour: crash.world.nbt-too-big (a different limit).
+id: issue.known.oversized-chunk
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.oversized-chunk
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: info
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Very large chunks are saved to side files"
+  summary: "Some chunks hold more data than a region file allows ({silent_fail.count:plural:chunk:chunks} in this log), so the game saved them to .mcc files, for example {silent_fail.examples}."
+  fix_steps:
+    - "Stop the server and copy the world folder first."
+    - "The line names the chunk as [x, z]. Chunk coordinates times 16 give the block position. Go there on the copy, or ask the owner of the build there."
+    - "If the file path contains /entities/, the chunk holds too many entities (a mob farm, animals, item frames, dropped items). Cut the number: kill extra mobs, clear item entities, or remove the farm."
+    - "If the path is under /region/, the chunk holds too much stored data (full chests, shulker boxes, book stacks, storage-mod blocks). Empty or split the storage."
+    - "Once the chunk is small again the game may remove the .mcc file on a later save. If it stays, restore that region from a backup made before the build grew."
+tests:
+  - must_match: [known-oversized-chunk]
+  - must_not_match: [known-oversized-chunk-near-miss]

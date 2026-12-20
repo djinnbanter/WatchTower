@@ -1,0 +1,10 @@
+# Lines in a crash report's failure detail that name a client class, such as "examplemod: ... net/minecraft/client/...": a class of a
+# client package of the game or the loader, or a class the loader refused to load on a dedicated server.
+# A mod that shows up on such a line is a client-only mod on a server. The crash scan and the disaster-recovery
+# viewer read this item.
+# Each item: regex-exact <pattern>
+#   The pattern is case-sensitive and read one line at a time (^ and $ are the ends of a line). Group 1 is the mod id.
+#   A pattern is at most 200 characters.
+- name: list.crash.client_class_lines
+  items:
+    - 'regex-exact ^([a-z][a-z0-9_-]*): .*(?:net[/.]minecraft[/.]client|com[/.]mojang[/.]blaze3d|net[/.]neoforged[/.]neoforge[/.]client|for invalid dist DEDICATED_SERVER|not present on the dedicated server)'

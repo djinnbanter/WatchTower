@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.NoClassDefFoundError: com/mojang/blaze3d/vertex/ExampleConsumer"
+    ],
+    "crash.text.failure": [
+      "java.lang.NoClassDefFoundError: com/mojang/blaze3d/vertex/ExampleConsumer"
+    ]
+  }
+}

@@ -2,7 +2,9 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.spark.SparkParser;
+import dev.mcstatus.watchtower.core.collect.spark.SparkRecommendationBuilder;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import dev.mcstatus.watchtower.core.spark.proto.SparkProtos;
 import dev.mcstatus.watchtower.core.spark.proto.SparkSamplerProtos;
 import org.junit.jupiter.api.Test;
@@ -29,9 +31,9 @@ class SparkParserTest {
                 FIXTURE, FIXTURE.getFileName().toString(), FIXTURE.getFileName().toString(),
                 "config_spark", Instant.now(), data);
         ReportConfig config = ReportConfig.builder().sparkFreshHours(24).build();
-        JsonObject profile = SparkParser.toFacts(result, config);
+        JsonObject profile = SparkParser.toFacts(result, config, limits());
         assertNotNull(profile);
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits());
 
         JsonArray methods = profile.getAsJsonArray("top_methods");
         assertTrue(methods.size() >= 3);
@@ -123,14 +125,22 @@ class SparkParserTest {
         SparkCollectResult result = new SparkCollectResult(
                 HEALTHY, HEALTHY.getFileName().toString(), HEALTHY.getFileName().toString(),
                 "config_spark", Instant.now(), data);
-        JsonObject profile = SparkParser.toFacts(result, ReportConfig.builder().build());
+        JsonObject profile = SparkParser.toFacts(result, ReportConfig.builder().build(), limits());
         assertNotNull(profile);
         assertTrue(profile.getAsJsonArray("top_methods").size() >= 3);
         JsonObject ctx = profile.getAsJsonObject("context");
         String grade = profile.getAsJsonObject("verdict").get("grade").getAsString();
-        double msptMax5m = ctx.has("mspt_max_5m") ? ctx.get("mspt_max_5m").getAsDouble() : 0;
+        // B3: the grade follows the worst tick inside the capture (the 5 minute max can predate the capture).
+        double worstTick = 0;
+        if (profile.has("timeline") && profile.get("timeline").isJsonArray()) {
+            for (var row : profile.getAsJsonArray("timeline")) {
+                if (row.isJsonObject() && row.getAsJsonObject().has("mspt_max")) {
+                    worstTick = Math.max(worstTick, row.getAsJsonObject().get("mspt_max").getAsDouble());
+                }
+            }
+        }
         // Average TPS can look fine while a multi-second stall still warrants critical.
-        if (msptMax5m >= 1000) {
+        if (worstTick >= 1000) {
             assertEquals("critical", grade);
         } else {
             assertTrue(grade.equals("healthy") || grade.equals("degraded"));
@@ -221,7 +231,7 @@ class SparkParserTest {
         SparkCollectResult result = new SparkCollectResult(
                 FIXTURE, FIXTURE.getFileName().toString(), FIXTURE.getFileName().toString(),
                 "config_spark", Instant.now(), data);
-        JsonObject profile = SparkParser.toFacts(result, ReportConfig.builder().build());
+        JsonObject profile = SparkParser.toFacts(result, ReportConfig.builder().build(), limits());
         assertNotNull(profile);
         JsonArray hints = profile.getAsJsonArray("mod_hints");
         assertTrue(hints.size() > 0);
@@ -265,7 +275,7 @@ class SparkParserTest {
                 Path.of("profile.sparkprofile"), "profile.sparkprofile", "profile.sparkprofile",
                 "test", Instant.now(), data);
 
-        JsonObject profile = SparkParser.toFacts(result, ReportConfig.builder().build());
+        JsonObject profile = SparkParser.toFacts(result, ReportConfig.builder().build(), limits());
         assertNotNull(profile);
         assertEquals(2, profile.get("analysis_version").getAsInt());
         JsonObject tree = profile.getAsJsonObject("call_tree");
@@ -339,7 +349,7 @@ class SparkParserTest {
         SparkCollectResult result = new SparkCollectResult(
                 Path.of("nested.sparkprofile"), "nested.sparkprofile", "nested.sparkprofile",
                 "test", Instant.now(), data);
-        JsonObject profile = SparkParser.toFacts(result, ReportConfig.builder().build());
+        JsonObject profile = SparkParser.toFacts(result, ReportConfig.builder().build(), limits());
         assertNotNull(profile);
         JsonObject testmod = findByMod(profile.getAsJsonArray("source_rollups"), "testmod");
         assertEquals(100.0, testmod.get("own_pct").getAsDouble(), 0.01);
@@ -416,5 +426,10 @@ class SparkParserTest {
     private static void assumeFixture(Path path) {
         org.junit.jupiter.api.Assumptions.assumeTrue(Files.isRegularFile(path),
                 "fixture missing: " + path);
+    }
+
+    private static dev.mcstatus.watchtower.core.rulebook.LimitResolver limits() {
+        return dev.mcstatus.watchtower.core.rulebook.LimitResolver.bookOnly(
+                dev.mcstatus.watchtower.core.rulebook.RulebookService.builtinBook());
     }
 }

@@ -1,0 +1,18 @@
+# Every profile says how it was captured, as CPU time or as memory allocation.
+id: spark.capture.mode
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.capture.is_allocation
+  present: true
+result:
+  verdict: capture_mode
+  severity: info
+  data:
+    family: spark.capture-mode
+text:
+  title: How this profile was captured
+  summary: "Says whether the capture measured CPU time or memory allocation."

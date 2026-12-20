@@ -162,6 +162,156 @@ class IncidentStoryBuilderTest {
         assertEquals(0, IncidentStoryBuilder.build(cache, null, SETTINGS, FIXTURE_NOW).size());
     }
 
+    /** Positive fixture with the backup failure moved to the given time (crash is at 20:16:00Z). */
+    private static JsonObject storyWithBackupAt(String backupAt) throws Exception {
+        JsonObject cache = stripExpected(loadFixture("incident-story-positive.json"));
+        cache.getAsJsonObject("backup_external").addProperty("updated_at", backupAt);
+        JsonArray stories = IncidentStoryBuilder.build(cache, null, SETTINGS, FIXTURE_NOW);
+        assertEquals(1, stories.size(), "one story for backupAt=" + backupAt);
+        return stories.get(0).getAsJsonObject();
+    }
+
+    @Test
+    void backupBeforeDownHasNoBecause() throws Exception {
+        // backup fails 20:10, before the lag spike (20:14), stop (20:15:30) and crash (20:16)
+        JsonObject story = storyWithBackupAt("2026-07-16T20:10:00Z");
+        String narrative = story.get("narrative").getAsString();
+        assertFalse(narrative.contains("because the server was down"), narrative);
+        assertEquals(0, story.getAsJsonArray("rule_matches").size());
+    }
+
+    @Test
+    void downBeforeBackupHasBecause() throws Exception {
+        JsonObject story = storyWithBackupAt("2026-07-16T20:18:00Z");
+        assertTrue(story.get("narrative").getAsString().contains("failed because the server was down"));
+        assertEquals(IncidentStoryBuilder.RULE_BACKUP_AFTER_DOWNTIME,
+                story.getAsJsonArray("rule_matches").get(0).getAsString());
+    }
+
+    /** Q6 says "at or before": a backup that fails the same second the server went down still gets "because". */
+    @Test
+    void backupAtTheStopKeepsBecause() throws Exception {
+        // the stop is logged at 20:15:30, the first down event in the story
+        JsonObject story = storyWithBackupAt("2026-07-16T20:15:30Z");
+        assertTrue(story.get("narrative").getAsString().contains("failed because the server was down"),
+                story.get("narrative").getAsString());
+        assertEquals(IncidentStoryBuilder.RULE_BACKUP_AFTER_DOWNTIME,
+                story.getAsJsonArray("rule_matches").get(0).getAsString());
+    }
+
+    @Test
+    void positiveGoldenKeepsBecause() throws Exception {
+        JsonObject story = IncidentStoryBuilder.build(
+                stripExpected(loadFixture("incident-story-positive.json")), null, SETTINGS, FIXTURE_NOW)
+                .get(0).getAsJsonObject();
+        assertTrue(story.get("narrative").getAsString().contains("failed because the server was down"));
+    }
+
+
+    private static String narrativeIn(String zone) throws Exception {
+        java.util.TimeZone saved = java.util.TimeZone.getDefault();
+        try {
+            java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(zone));
+            JsonObject cache = stripExpected(loadFixture("incident-story-positive.json"));
+            return IncidentStoryBuilder.build(cache, null, SETTINGS, FIXTURE_NOW)
+                    .get(0).getAsJsonObject().get("narrative").getAsString();
+        } finally {
+            java.util.TimeZone.setDefault(saved);
+        }
+    }
+
+    @Test
+    void clockIsInDisplayZone() throws Exception {
+        // lag spike at 20:14Z is 08:14 NZST the next morning
+        String narrative = narrativeIn("Pacific/Auckland");
+        assertTrue(narrative.contains("08:14 NZST"), narrative);
+    }
+
+    @Test
+    void utcZoneLabelled() throws Exception {
+        String narrative = narrativeIn("UTC");
+        assertTrue(narrative.contains("20:14 UTC"), narrative);
+    }
+
+
+    private static final Instant MISS_NOW = Instant.parse("2026-07-16T22:30:00Z");
+    private static final IncidentStoryBuilder.Settings MISS_SETTINGS =
+            new IncidentStoryBuilder.Settings(true, 30, 72, 10, 24);
+
+    /** A stale backup whose last good copy is 36 h old, so it was expected 12 h ago (10:30Z), plus a crash at 10:35Z. */
+    private static JsonObject staleBackupCache(String stopAt, String startAt) {
+        JsonObject cache = new JsonObject();
+        JsonObject live = new JsonObject();
+        JsonObject lb = new JsonObject();
+        lb.addProperty("status", "stale");
+        lb.addProperty("stale", true);
+        lb.addProperty("mtime", MISS_NOW.minusSeconds(36 * 3600L).getEpochSecond());
+        live.add("last_backup", lb);
+        cache.add(OpsCacheSchema.BACKUPS_LIVE, live);
+        JsonObject crashes = new JsonObject();
+        JsonArray ce = new JsonArray();
+        JsonObject crash = new JsonObject();
+        crash.addProperty("file", "crash-1.txt");
+        crash.addProperty("mtime", Instant.parse("2026-07-16T10:35:00Z").getEpochSecond());
+        crash.addProperty("display_label", "Create NPE");
+        ce.add(crash);
+        crashes.add("entries", ce);
+        cache.add(OpsCacheSchema.CRASHES, crashes);
+        JsonObject activity = new JsonObject();
+        JsonArray ev = new JsonArray();
+        if (stopAt != null) {
+            JsonObject e = new JsonObject();
+            e.addProperty("type", "clean_stop");
+            e.addProperty("time", stopAt);
+            ev.add(e);
+        }
+        if (startAt != null) {
+            JsonObject e = new JsonObject();
+            e.addProperty("type", "server_start");
+            e.addProperty("time", startAt);
+            ev.add(e);
+        }
+        activity.add("events", ev);
+        cache.add(OpsCacheSchema.ACTIVITY, activity);
+        return cache;
+    }
+
+    private static JsonObject missStory(JsonObject cache) {
+        java.util.TimeZone saved = java.util.TimeZone.getDefault();
+        try {
+            java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"));
+            JsonArray stories = IncidentStoryBuilder.build(cache, null, MISS_SETTINGS, MISS_NOW);
+            assertEquals(1, stories.size());
+            return stories.get(0).getAsJsonObject();
+        } finally {
+            java.util.TimeZone.setDefault(saved);
+        }
+    }
+
+    @Test
+    void missDatedByExpectedTime() {
+        JsonObject story = missStory(staleBackupCache(null, null));
+        assertEquals(MISS_NOW.minusSeconds(12 * 3600L),
+                Instant.parse(story.get("started_at").getAsString()));
+        assertTrue(story.get("narrative").getAsString().contains("Backup expected by 10:30 UTC"),
+                story.get("narrative").getAsString());
+    }
+
+    @Test
+    void downOnlyWhenWindowCovers() {
+        String withStop = missStory(staleBackupCache("2026-07-16T10:20:00Z", null)).get("narrative").getAsString();
+        assertTrue(withStop.contains("the server was down then"), withStop);
+        String noStop = missStory(staleBackupCache(null, null)).get("narrative").getAsString();
+        assertFalse(noStop.contains("the server was down"), noStop);
+    }
+
+    @Test
+    void startAfterStopEndsTheWindow() {
+        String narrative = missStory(staleBackupCache("2026-07-16T10:10:00Z", "2026-07-16T10:20:00Z"))
+                .get("narrative").getAsString();
+        assertFalse(narrative.contains("the server was down"), narrative);
+    }
+
     private static JsonObject loadFixture(String name) throws Exception {
         Path path = Path.of("..", "samples", "fixtures", "ops-cache", name);
         if (!Files.isRegularFile(path)) {
@@ -175,5 +325,12 @@ class IncidentStoryBuilderTest {
         JsonObject cache = root.deepCopy();
         cache.remove("expected");
         return cache;
+    }
+
+    @Test
+    void shortSettingsUseTheConfigKeyDefault() {
+        int real = Integer.parseInt(dev.mcstatus.watchtower.core.config.ConfKeys.BACKUP_STALE_HOURS.defaultValue());
+        assertEquals(real, new IncidentStoryBuilder.Settings(true, 30, 48, 10).backupStaleHours());
+        assertEquals(real, IncidentStoryBuilder.Settings.defaults().backupStaleHours());
     }
 }

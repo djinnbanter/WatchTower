@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.live;
 
+
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -10,6 +11,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Host memory and disk are read every 15 seconds; chart history gets one point per reading. */
 class SlowSeriesOnReadTest {
@@ -63,7 +65,10 @@ class SlowSeriesOnReadTest {
         for (String name : SLOW) {
             assertEquals(40, samples.getAsJsonArray(name).size(), name);
         }
-        assertEquals(600, samples.getAsJsonArray("mspt").size());
+        // 600 one-second readings in 5 second buckets: 120, or 121 when the run straddles a bucket edge.
+        int msptBuckets = samples.getAsJsonArray("mspt").size();
+        assertTrue(msptBuckets == 120 || msptBuckets == 121, "mspt buckets: " + msptBuckets);
+        assertEquals(5, samples.get("bucket_sec").getAsInt());
     }
 
     @Test
@@ -97,6 +102,7 @@ class SlowSeriesOnReadTest {
         for (String name : SLOW) {
             assertEquals(0, samples.getAsJsonArray(name).size(), name);
         }
-        assertEquals(600, samples.getAsJsonArray("mspt").size());
+        int msptBuckets = samples.getAsJsonArray("mspt").size();
+        assertTrue(msptBuckets == 120 || msptBuckets == 121, "mspt buckets: " + msptBuckets);
     }
 }

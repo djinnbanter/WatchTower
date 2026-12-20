@@ -1,0 +1,18 @@
+# The server log has lines that name a mod that Spark also flags.
+id: spark.logs.observed
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.source.log_hits
+  above: 0
+result:
+  verdict: mod_logs
+  severity: warning
+  data:
+    family: spark.logs-observed
+text:
+  title: The log names this mod
+  summary: "Log lines name a mod that the profile also points at."

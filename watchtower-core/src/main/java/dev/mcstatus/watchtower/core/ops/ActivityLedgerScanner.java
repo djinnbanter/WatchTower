@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.ops;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 
 import java.io.IOException;
 import java.nio.file.Path;

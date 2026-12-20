@@ -1,74 +1,73 @@
 # Sources
 
-**Sources** is Watchtower’s self-health page — pollers, feed freshness, and when the next data pull is due.
+The **Sources** page, in the **Ops** group, shows how fresh WatchTower's data is and which background jobs feed each part of the dashboard. It is for an owner who sees a stale number and wants to know why.
 
-> Theory of Watching / Scanning / Support lives on [[Understanding-Data-Sources]]. This page is the how-to for the Ops **Sources** tab.
-
-> **Name clash:** Ops **Sources** (this page) ≠ Spark → **Sources** (profile mod attribution). See [[Using-Spark-with-Watchtower]].
-
----
+This is not the Spark profile view. For lag proof from a profile, see [[Spark]].
 
 ## When to open it
 
-- “Is Watchtower working?”
-- Overview / Issues look empty or stale
-- After changing **Settings → Monitoring**
+- A chart or card looks old.
+- You want to know when a scan last ran and when the next one is due.
+- You want to change how often a job runs.
 
----
+## What the page shows
 
-## What you’ll see
+The page title is **Telemetry Sources & Collectors**. Four plates sit at the top.
 
-### Hero verdict
+| Plate | Meaning |
+|-------|---------|
+| **Active Collectors** | How many jobs are running. |
+| **Pipeline Freshness** | How recent the newest data is. |
+| **Main-Thread Overhead** | Always shows a dash. The server does not report it. |
+| **Ops Cache Storage** | The size of `watchtower/ops-cache.json` and when it last changed. |
 
-A short status for overall freshness (healthy, waiting, stale, degraded — as shown on your build).
+The **3-Layer Telemetry Architecture** plate groups jobs into **Ingestion**, **Analysis** and **Presentation**. The chips **All Layers**, **Ingestion**, **Analysis** and **Presentation** filter the job cards.
 
-### Layers
+### Job cards
 
-| Layer | Plain English |
-|-------|----------------|
-| **Watching** | Live charts / vitals |
-| **Scanning** | ~60s ops (logs, crashes, Issues, mods, …) |
-| **Support compose** | On-demand zip — not a continuous poller |
+Each card shows its layer, how often it runs, a status badge, the last success and what is due next. A job can read **Waiting**, **On request** or **Due now**. The **Cadence** button on a card opens the matching setting.
 
-### Job grid
+| Job | Layer | Runs |
+|-----|-------|------|
+| Live telemetry | Ingestion | Continuously. |
+| Ops cache | Analysis | On the ops scan cadence. |
+| Activity / log scan | Ingestion | On the ops scan cadence. |
+| Mod scan | Analysis | On boot and on change. |
+| Backup scan | Analysis | Every `BACKUP_POLL_MIN` minutes, or on a file watcher. |
+| Modrinth lookup | Analysis | On request. |
+| Issues live | Analysis | On the ops scan cadence. |
+| Support compose | Presentation | On request. |
 
-| Job | What it feeds |
-|-----|----------------|
-| **Live telemetry** | Watching / charts |
-| **Ops cache** | Core Scanning store |
-| **Activity / log scan** | [[Activity]] / log-derived events |
-| **Mod scan** | [[Mods]] deltas |
-| **Backup scan** | [[Backups]] freshness |
-| **Modrinth lookup** | Optional online metadata |
-| **Issues live** | [[Issues]] continuous ledger |
-| **Support compose** | On-request pack build |
+## Which tabs use which layer
 
-Cards show idle vs active, last success, and **next pull** / **Due now**.
+WatchTower reads data in two ways. Watching takes live samples every second. Scanning makes a pass about once a minute over logs, crashes, mods, backups and issues. Support compose builds a support pack only when you ask. See [[Understanding-Data-Sources]] for the longer version.
 
----
+| Tab | Reads |
+|-----|-------|
+| **Live** charts, **Overview** vitals | Watching only. |
+| **Issues** | Watching peeks, plus the Scanning ledger. |
+| **Crashes**, **Activity**, **Mods**, **Backups** | Scanning. |
+| **Players** | A live poll, with Scanning adding playtime. |
+| Share zip with host | Support compose only. |
 
-## What to do next
+The support pack is redacted and is built from the top-bar **Support Pack** button. It is not the disaster-recovery zip, which comes from the command-line tool. That zip keeps player names, and on a database server it holds unredacted database copies. See [[Build-a-Support-Pack]].
 
-1. Confirm Watching + Scanning are fresh (or Waiting on first tick after boot)
-2. If a job is stale, wait one interval or check server console errors
-3. Open **Monitoring settings** (Sources CTA → **Settings → Monitoring**) to review cadence
-4. For sharing with a host, use rail **Build support pack** — not this job grid alone ([[Health-Reports]])
-
----
-
-## Healthy vs problem
+## Healthy and problem
 
 | Healthy | Problem |
 |---------|---------|
-| Watching Just now / recent; Scanning within ~1–2 min | Stale / Degraded while the server is online |
-| Jobs Idle between pulls | Stuck Due now with no progress |
+| Jobs show recent success and the next due time is near. | A job shows an old success time, or **Due now** stays on. |
 
----
+## What to do next
+
+1. Find the job that feeds the stale tab.
+2. Check its last success.
+3. If it is a cadence you want faster, select **Cadence**.
+4. If a job is stuck, see [[Troubleshooting]].
 
 ## Related
 
 - [[Understanding-Data-Sources]]
+- [[Dashboard-Tabs]]
+- [[Build-a-Support-Pack]]
 - [[Troubleshooting]]
-- [[Configuration]]
-- [[Dashboard-Overview]]
-- [[Backups]]

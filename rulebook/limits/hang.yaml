@@ -1,0 +1,4 @@
+- name: limit.hang.floor_seconds
+  value: 30
+- name: limit.hang.watchdog_lead_seconds
+  value: 15

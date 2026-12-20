@@ -1,0 +1,18 @@
+# The newest backup is older than the warn window.
+id: advice.restart.backup-aging
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.backup_over_warn
+  equals: true
+result:
+  verdict: backup_aging
+  severity: warning
+  data:
+    family: restart.backup
+text:
+  title: The last backup is getting old
+  summary: "The newest backup is older than the warn window but not yet stale."

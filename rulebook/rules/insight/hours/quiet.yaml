@@ -1,0 +1,20 @@
+# Quiet hours only count when the window also has busy hours.
+id: insight.hours.quiet
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: insights.quiet.hour_count
+      above: 0
+    - fact: insights.busy.hour_count
+      above: 0
+    - fact: insights.quiet.bottom_avg_players
+      below: 0.5
+result:
+  severity: info
+text:
+  title: Quietest hour
+  summary: "Some hours of the week are nearly empty."

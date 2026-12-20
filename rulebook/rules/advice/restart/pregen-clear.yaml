@@ -1,0 +1,21 @@
+# A pass row: safe verdict and no active pre-generation. The pregen_active check is redundant with safe and kept from the old code.
+id: advice.restart.pregen-clear
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: safe_restart.fold
+      equals: safe
+    - fact: restart.pregen_active
+      equals: false
+result:
+  verdict: pregen_clear
+  severity: info
+  data:
+    family: restart.pregen_clear
+text:
+  title: No pre-generation is running
+  summary: "The verdict is safe and no pre-generation task is active."

@@ -1,0 +1,9 @@
+{
+  "optional": {
+    "crafty_commands": [
+      { "time": "2026-11-16 09:58:10,120", "cmd": "User ran start_server skillpack" },
+      { "time": "2026-11-16 10:41:03,552", "cmd": "User ran kill_server" }
+    ],
+    "panel_command_counts": { "start": 1, "stop": 0, "restart": 0, "kill": 1 }
+  }
+}

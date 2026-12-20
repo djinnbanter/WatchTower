@@ -1,0 +1,60 @@
+{
+  "spark_enabled": true,
+  "enabled": true,
+  "refreshing": false,
+  "search_dirs": [
+    "watchtower/spark-upload/",
+    "config/spark/"
+  ],
+  "auto_profile_path": "watchtower/spark-upload/spark-homestead-latest.json",
+  "auto_capture": {
+    "enabled": true,
+    "in_flight": false,
+    "reason": "tick_lag",
+    "captured_at": "2026-10-31T21:31:10Z",
+    "source_path": "watchtower/spark-upload/spark-homestead-latest.json"
+  },
+  "profiles": [
+    {
+      "source_path": "watchtower/spark-upload/spark-homestead-latest.json",
+      "source_file": "spark-homestead-latest.json",
+      "source_kind": "spark_upload",
+      "captured_at": "2026-10-31T21:31:10Z",
+      "mtime": "2026-10-31T21:31:10Z",
+      "size_bytes": 412800,
+      "fresh": true,
+      "auto_captured": true
+    },
+    {
+      "source_path": "watchtower/spark-upload/spark-homestead-baseline.json",
+      "source_file": "spark-homestead-baseline.json",
+      "source_kind": "spark_upload",
+      "captured_at": "2026-10-29T20:14:00Z",
+      "mtime": "2026-10-29T20:14:00Z",
+      "size_bytes": 389120,
+      "fresh": false,
+      "auto_captured": false
+    },
+    {
+      "source_path": "watchtower/spark-upload/spark-homestead-weekend.json",
+      "source_file": "spark-homestead-weekend.json",
+      "source_kind": "spark_upload",
+      "captured_at": "2026-10-25T19:50:00Z",
+      "mtime": "2026-10-25T19:50:00Z",
+      "size_bytes": 371200,
+      "fresh": false,
+      "auto_captured": false
+    }
+  ],
+  "heap_artifacts": [
+    {
+      "source_path": "config/spark/heap-2026-10-31_19.20.sparkheap",
+      "source_file": "heap-2026-10-31_19.20.sparkheap",
+      "source_kind": "spark_heap",
+      "captured_at": "2026-10-31T19:20:00Z",
+      "size_bytes": 184320,
+      "pairing": "separate_artifact"
+    }
+  ],
+  "skipped": []
+}

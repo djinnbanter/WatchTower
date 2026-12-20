@@ -1,0 +1,31 @@
+# Chunky pregen is running and not stalled (its last progress line is known and inside the stall limit) while the
+# CPU is over the throttle limit (95% by default) or the worst tick lag is over the lag limit (5000 ms by default).
+# This is the old report check CHUNKY_PREGEN_THROTTLE. The report raises it while the game runs; the live scan never
+# runs this rule. Nobody online (0 players) means no row; an unknown player count (-1) still raises it.
+id: issue.pregen.chunky-throttle
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.players.online
+      not_equals: 0
+    - fact: report.pregen.chunky_active
+      equals: true
+    - fact: report.pregen.chunky_has_last
+      equals: true
+    - fact: report.pregen.chunky_minutes_since
+      at_most: {limit: limit.pregen.chunky_stall_minutes}
+    - any:
+        - fact: report.host.cpu_pct
+          above: {limit: limit.cpu.throttle_pct}
+        - fact: report.lag.worst_ms
+          above: {limit: limit.tick.lag_throttle_ms}
+result:
+  severity: warning
+  window: report
+text:
+  title: Chunky pregen under heavy load
+  summary: Chunky pregen is running while the server is under heavy load. Think about pausing it.

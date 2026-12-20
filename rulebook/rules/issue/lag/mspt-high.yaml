@@ -1,0 +1,22 @@
+# An open lag incident that is not critical. This is the old live check MSPT_HIGH. See issue.lag.tick for how the
+# two lag rows hand over.
+id: issue.lag.mspt-high
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: lag.open
+      above: 0
+    - fact: lag.critical
+      equals: false
+    - fact: lag.summary
+      present: true
+result:
+  severity: warning
+  link: live
+text:
+  title: Tick lag detected (warning)
+  summary: "{lag.summary}"

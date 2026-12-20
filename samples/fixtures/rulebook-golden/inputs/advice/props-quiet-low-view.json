@@ -1,0 +1,18 @@
+{
+  "advisor": "server_properties",
+  "properties": {
+    "view-distance": "6",
+    "simulation-distance": "5",
+    "sync-chunk-writes": "false"
+  },
+  "host": {
+    "cpuPct": 10,
+    "heapPct": 30,
+    "ramPct": 30,
+    "swapPct": 0,
+    "ramTotalGb": 64,
+    "players": 1,
+    "msptP95": 10,
+    "tps": 20
+  }
+}

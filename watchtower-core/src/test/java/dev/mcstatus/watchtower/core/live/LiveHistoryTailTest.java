@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.live;
 
+
+import dev.mcstatus.watchtower.core.TestFolderFault;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -182,11 +184,14 @@ class LiveHistoryTailTest {
         LiveHistoryStore s = store();
         appendRound(s, 1.5);
         // The rewrite cannot create its temp file, so the first full rewrite fails after the tail append.
-        Files.createDirectories(main().resolveSibling(main().getFileName() + ".tmp"));
-
-        assertThrows(IOException.class, s::persist);
+        // The tail file already exists, so the folder can refuse new files without refusing the append.
+        Files.createFile(tail());
+        try (TestFolderFault fault = TestFolderFault.denyNewFiles(dir)) {
+            assertThrows(IOException.class, s::persist);
+        }
         assertFalse(Files.exists(main()));
         assertTrue(Files.isRegularFile(tail()));
+        assertTrue(Files.size(tail()) > 0, "the pending points are in the tail");
 
         LiveHistoryStore fresh = reload();
         assertEquals(series(s), series(fresh));
@@ -318,11 +323,13 @@ class LiveHistoryTailTest {
         assertFalse(Files.exists(tail()));
         appendRound(s, 2.5);
         assertEquals(8, s.pendingCountForTest());
-        // The stop rewrite cannot create its temp file.
-        Files.createDirectories(main().resolveSibling(main().getFileName() + ".tmp"));
-
-        assertThrows(IOException.class, s::persistFull);
+        // The stop rewrite cannot create its temp file. The tail file exists first, so the append still works.
+        Files.createFile(tail());
+        try (TestFolderFault fault = TestFolderFault.denyNewFiles(dir)) {
+            assertThrows(IOException.class, s::persistFull);
+        }
         assertTrue(Files.isRegularFile(tail()), "the stop write appends pending points before it rewrites");
+        assertTrue(Files.size(tail()) > 0, "the pending points are in the tail");
 
         LiveHistoryStore fresh = reload();
         assertEquals(series(s), series(fresh));
@@ -369,14 +376,13 @@ class LiveHistoryTailTest {
 
         // The retry is a full rewrite. Its own rewrite fails here, so the lines it appended stay to be read.
         s.setTailLineHookForTest(null);
-        Path tmp = main().resolveSibling(main().getFileName() + ".tmp");
-        Files.createDirectories(tmp);
-        assertThrows(IOException.class, s::persist);
+        try (TestFolderFault fault = TestFolderFault.denyNewFiles(dir)) {
+            assertThrows(IOException.class, s::persist);
+        }
         List<String> lines = Files.readAllLines(tail(), StandardCharsets.UTF_8);
         assertEquals(16, lines.size());
         assertEquals(16, new HashSet<>(lines).size(), "each point is in the tail once");
 
-        Files.delete(tmp);
         LiveHistoryStore fresh = reload();
         assertEquals(series(s), series(fresh));
         assertEquals(24, totalPoints(fresh));

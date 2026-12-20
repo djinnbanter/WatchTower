@@ -1,0 +1,302 @@
+{
+  "name": "r17-backup-48h",
+  "rule_yaml": "# The newest backup is older than the stale-hours limit, or the check itself says it is stale. This is the old\n# check BACKUP_STALE, in both windows. A missing, not-found or unconfigured backup is never stale here.\n# The live branch reads the live backup check. The report branches read the report's own facts, with tracking on:\n# an old external backup with no fresh local one (when neither not-found branch took it), a local backup flagged\n# stale with no fresh external one, or a local backup over 24 hours old (no limit key, ruling D25) with no fresh\n# external one. The report keeps one row per id, the first branch's.\nid: issue.backup.stale\nshows_on: issues\npriority: 90\napplies_to:\n  minecraft: [all versions]\n  loader: [all loaders]\nwhen:\n  any:\n    - all:\n        - any:\n            - fact: backup.status\n              present: false\n            - not:\n                fact: backup.status\n                in: [missing, not_found, unconfigured]\n        - any:\n            - fact: backup.age_hours\n              above: {limit: limit.backup.stale_hours}\n            - fact: backup.status\n              in: [stale]\n            - fact: backup.stale\n              equals: true\n        - fact: backup.stale_summary\n          present: true\n    - all:\n        - fact: report.backup.tracking\n          equals: true\n        - any:\n            - all:\n                - fact: report.backup.external_stale\n                  equals: true\n                - fact: report.backup.local_fresh\n                  equals: false\n                - any:\n                    - fact: report.backup.external_status\n                      present: false\n                    - fact: report.backup.external_status\n                      not_equals: failed\n                - any:\n                    - fact: report.backup.external_status\n                      present: false\n                    - fact: report.backup.external_status\n                      not_equals: missing\n                    - fact: report.backup.mode\n                      present: false\n                    - fact: report.backup.mode\n                      not_equals: external_only\n            - all:\n                - fact: report.backup.local_stale\n                  equals: true\n                - fact: report.backup.external_fresh\n                  equals: false\n            - all:\n                - fact: report.backup.local_stale\n                  equals: false\n                - fact: report.backup.local_age_hours\n                  above: 24\n                - fact: report.backup.external_fresh\n                  equals: false\n                - any:\n                    - fact: report.backup.local_status\n                      present: false\n                    - not:\n                        fact: report.backup.local_status\n                        in: [not_found, unconfigured]\nresult:\n  severity: warning\n  window: both\ntext:\n  title: Backup is out of date\n  summary: \"{backup.stale_summary}\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {
+      "limit.backup.stale_hours": 24.0
+    },
+    "lists": {},
+    "text": {},
+    "limitMeta": {
+      "limit.backup.stale_hours": {
+        "conf": "BACKUP_STALE_HOURS",
+        "int": true,
+        "min": 1.0,
+        "max": 720.0
+      }
+    },
+    "facts": [
+      {
+        "name": "backup.age_hours",
+        "type": "NUMBER",
+        "unit": "hours",
+        "drComputable": false
+      },
+      {
+        "name": "backup.stale",
+        "type": "YES_NO",
+        "unit": "",
+        "drComputable": false
+      },
+      {
+        "name": "backup.stale_summary",
+        "type": "TEXT",
+        "unit": "",
+        "drComputable": false
+      },
+      {
+        "name": "backup.status",
+        "type": "TEXT",
+        "unit": "ok/stale/missing/failed",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.external_fresh",
+        "type": "YES_NO",
+        "unit": "",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.external_stale",
+        "type": "YES_NO",
+        "unit": "",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.external_status",
+        "type": "TEXT",
+        "unit": "success/running/stale/missing/failed",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.local_age_hours",
+        "type": "NUMBER",
+        "unit": "hours",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.local_fresh",
+        "type": "YES_NO",
+        "unit": "",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.local_stale",
+        "type": "YES_NO",
+        "unit": "",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.local_status",
+        "type": "TEXT",
+        "unit": "success/stale/not_found/unconfigured",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.mode",
+        "type": "TEXT",
+        "unit": "none/local_only/external_only/hybrid",
+        "drComputable": false
+      },
+      {
+        "name": "report.backup.tracking",
+        "type": "YES_NO",
+        "unit": "",
+        "drComputable": false
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/backup/stale.yaml",
+        "rule": {
+          "id": "issue.backup.stale",
+          "shows_on": "issues",
+          "priority": 90,
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "fact": "backup.status",
+                        "present": false
+                      },
+                      {
+                        "not": {
+                          "fact": "backup.status",
+                          "in": [
+                            "missing",
+                            "not_found",
+                            "unconfigured"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "fact": "backup.age_hours",
+                        "above": {
+                          "limit": "limit.backup.stale_hours"
+                        }
+                      },
+                      {
+                        "fact": "backup.status",
+                        "in": [
+                          "stale"
+                        ]
+                      },
+                      {
+                        "fact": "backup.stale",
+                        "equals": true
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "backup.stale_summary",
+                    "present": true
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "fact": "report.backup.tracking",
+                    "equals": true
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "fact": "report.backup.external_stale",
+                            "equals": true
+                          },
+                          {
+                            "fact": "report.backup.local_fresh",
+                            "equals": false
+                          },
+                          {
+                            "any": [
+                              {
+                                "fact": "report.backup.external_status",
+                                "present": false
+                              },
+                              {
+                                "fact": "report.backup.external_status",
+                                "not_equals": "failed"
+                              }
+                            ]
+                          },
+                          {
+                            "any": [
+                              {
+                                "fact": "report.backup.external_status",
+                                "present": false
+                              },
+                              {
+                                "fact": "report.backup.external_status",
+                                "not_equals": "missing"
+                              },
+                              {
+                                "fact": "report.backup.mode",
+                                "present": false
+                              },
+                              {
+                                "fact": "report.backup.mode",
+                                "not_equals": "external_only"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "fact": "report.backup.local_stale",
+                            "equals": true
+                          },
+                          {
+                            "fact": "report.backup.external_fresh",
+                            "equals": false
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "fact": "report.backup.local_stale",
+                            "equals": false
+                          },
+                          {
+                            "fact": "report.backup.local_age_hours",
+                            "above": 24
+                          },
+                          {
+                            "fact": "report.backup.external_fresh",
+                            "equals": false
+                          },
+                          {
+                            "any": [
+                              {
+                                "fact": "report.backup.local_status",
+                                "present": false
+                              },
+                              {
+                                "not": {
+                                  "fact": "report.backup.local_status",
+                                  "in": [
+                                    "not_found",
+                                    "unconfigured"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "result": {
+            "severity": "warning",
+            "window": "both"
+          },
+          "text": {
+            "title": "Backup is out of date",
+            "summary": "{backup.stale_summary}"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {
+      "limit.backup.stale_hours": 24
+    },
+    "lists": {}
+  },
+  "facts": {
+    "backup.status": "ok",
+    "backup.age_hours": 48,
+    "backup.stale_summary": "Newest backup is 2.0 days old."
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"backup.age_hours\":\"48\",\"backup.stale_summary\":\"Newest backup is 2.0 days old.\"},\"priority\":90,\"result\":{\"severity\":\"warning\",\"window\":\"both\"},\"ruleId\":\"issue.backup.stale\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"Newest backup is 2.0 days old.\",\"title\":\"Backup is out of date\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
@@ -14,7 +16,7 @@ class RestartHygieneAdvisorTest {
 
     @Test
     void lowUptimeIsSuppressed() {
-        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(20 * 3600, risingGcStats(), priorGcStats(), quietHours()));
+        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(20 * 3600, risingGcStats(), priorGcStats(), quietHours()), limits());
         assertFalse(out.get("active").getAsBoolean());
         assertEquals("low_uptime", out.get("suppressed_reason").getAsString());
     }
@@ -23,7 +25,7 @@ class RestartHygieneAdvisorTest {
     void healthyLongUptimeIsSuppressed() {
         JsonObject cur = stats(720, 2.0, 60.0);
         JsonObject prior = stats(720, 2.1, 59.0);
-        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()));
+        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()), limits());
         assertFalse(out.get("active").getAsBoolean());
         assertEquals("healthy_metrics", out.get("suppressed_reason").getAsString());
     }
@@ -31,7 +33,7 @@ class RestartHygieneAdvisorTest {
     @Test
     void risingGcSuggestsRestart() {
         JsonObject out = RestartHygieneAdvisor.evaluate(
-                baseInput(38 * 3600, risingGcStats(), priorGcStats(), quietHours()));
+                baseInput(38 * 3600, risingGcStats(), priorGcStats(), quietHours()), limits());
         assertTrue(out.get("active").getAsBoolean());
         assertEquals("info", out.get("severity").getAsString());
         assertEquals("Consider a maintenance restart", out.get("headline").getAsString());
@@ -46,7 +48,7 @@ class RestartHygieneAdvisorTest {
     void highHeapSuggestsRestart() {
         JsonObject cur = stats(720, 2.0, 88.0);
         JsonObject prior = stats(720, 2.0, 70.0);
-        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()));
+        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()), limits());
         assertTrue(out.get("active").getAsBoolean());
         assertEquals("info", out.get("severity").getAsString());
     }
@@ -55,7 +57,7 @@ class RestartHygieneAdvisorTest {
     void risingHeapWithoutSoftThresholdSuggests() {
         JsonObject cur = stats(720, 2.0, 75.0);
         JsonObject prior = stats(720, 2.0, 60.0);
-        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()));
+        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()), limits());
         assertTrue(out.get("active").getAsBoolean());
     }
 
@@ -63,9 +65,20 @@ class RestartHygieneAdvisorTest {
     void warningWhenGcOrHeapSevere() {
         JsonObject cur = stats(720, 12.0, 70.0);
         JsonObject prior = stats(720, 5.0, 68.0);
-        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()));
+        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()), limits());
         assertTrue(out.get("active").getAsBoolean());
         assertEquals("warning", out.get("severity").getAsString());
+    }
+
+    @Test
+    void heapWarningNeedsHeapStrictlyAboveDanger() {
+        JsonObject prior = stats(720, 2.0, 60.0);
+        JsonObject atDanger = RestartHygieneAdvisor.evaluate(
+                baseInput(40 * 3600, stats(720, 2.0, 90.0), prior, quietHours()), limits());
+        assertEquals("info", atDanger.get("severity").getAsString());
+        JsonObject aboveDanger = RestartHygieneAdvisor.evaluate(
+                baseInput(40 * 3600, stats(720, 2.0, 90.5), prior, quietHours()), limits());
+        assertEquals("warning", aboveDanger.get("severity").getAsString());
     }
 
     @Test
@@ -107,7 +120,7 @@ class RestartHygieneAdvisorTest {
     void insufficientSamplesSuppress() {
         JsonObject cur = stats(50, 5.0, 90.0);
         JsonObject prior = stats(50, 2.0, 60.0);
-        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()));
+        JsonObject out = RestartHygieneAdvisor.evaluate(baseInput(40 * 3600, cur, prior, quietHours()), limits());
         assertFalse(out.get("active").getAsBoolean());
         assertEquals("insufficient_metrics", out.get("suppressed_reason").getAsString());
     }
@@ -116,7 +129,7 @@ class RestartHygieneAdvisorTest {
     void disabledSuppress() {
         JsonObject in = baseInput(40 * 3600, risingGcStats(), priorGcStats(), quietHours());
         in.addProperty("enabled", false);
-        JsonObject out = RestartHygieneAdvisor.evaluate(in);
+        JsonObject out = RestartHygieneAdvisor.evaluate(in, limits());
         assertEquals("disabled", out.get("suppressed_reason").getAsString());
     }
 
@@ -162,5 +175,9 @@ class RestartHygieneAdvisorTest {
         o.addProperty("avg_mspt", mspt);
         o.addProperty("sample_minutes", samples);
         return o;
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

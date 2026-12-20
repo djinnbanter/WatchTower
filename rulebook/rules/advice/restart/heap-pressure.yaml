@@ -1,0 +1,21 @@
+# Heap use is at the warn band, or it climbed against the prior window.
+id: advice.restart.heap-pressure
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: restart.heap_pct
+      at_least: {limit: limit.band.heap_pct.warn}
+    - fact: restart.heap_rise
+      at_least: {limit: limit.restart.heap_rise_abs}
+result:
+  verdict: heap_pressure
+  severity: warning
+  data:
+    family: restart.heap
+text:
+  title: Heap use is high or climbing
+  summary: "Heap use is at the warn band or rose against the prior window."

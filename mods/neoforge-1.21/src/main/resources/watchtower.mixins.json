@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.mcstatus.watchtower.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "server": [
+    "MinecraftServerCrashMixin",
+    "ServerWatchdogMixin"
+  ]
+}

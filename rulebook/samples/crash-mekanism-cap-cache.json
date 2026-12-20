@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "mekanism",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.IllegalStateException: Do not call getCapability on an invalid cache!\n\tat mekanism.common.lib.transmitter.TransmitterExample.tick(ExampleTransmitter.java:40)"
+    ]
+  }
+}

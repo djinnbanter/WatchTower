@@ -1,0 +1,28 @@
+# The light check of the newest backup file found it broken or suspicious.
+# This is the old live check BACKUP_VERIFY_FAILED. The row's fingerprint carries the status, so a file that
+# goes from suspicious to broken reopens a reviewed row.
+id: issue.backup.verify-failed
+shows_on: issues
+priority: 80
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: backup.status
+          present: false
+        - not:
+            fact: backup.status
+            in: [missing, not_found, unconfigured]
+    - fact: backup.verify_status
+      in: [broken, suspicious]
+    - fact: backup.verify_summary
+      present: true
+result:
+  severity: warning
+  link: backups
+  fingerprint: [backup.verify_status]
+text:
+  title: Backup file failed its check
+  summary: "{backup.verify_summary}"

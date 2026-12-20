@@ -27,6 +27,8 @@ public final class PerformanceContext {
     private final double diskIoLatencyWarnMs;
     private final Double hostMemGb;
     private final String ramSource;
+    /** The running server's meta ({@code minecraft_version}, {@code loader}, ...), or null when unknown. */
+    private final JsonObject meta;
 
     public PerformanceContext(
             JsonObject opsCache,
@@ -46,7 +48,7 @@ public final class PerformanceContext {
             Double xmxGb,
             String xmxSource
     ) {
-        this(opsCache, incidents, scorecardPerf, windowStartEpochSec, xmxGb, xmxSource, null, 10.0,
+        this(opsCache, incidents, scorecardPerf, windowStartEpochSec, xmxGb, xmxSource, null, 0.0,
                 null, null, null, 14, 24, 6, 5.0, 50.0, null, null);
     }
 
@@ -115,7 +117,7 @@ public final class PerformanceContext {
         this.xmxGb = xmxGb;
         this.xmxSource = xmxSource;
         this.perfBaseline = perfBaseline;
-        this.baselineThresholdPct = baselineThresholdPct > 0 ? baselineThresholdPct : 10.0;
+        this.baselineThresholdPct = baselineThresholdPct > 0 ? baselineThresholdPct : 0.0;
         this.diskFreeGb = diskFreeGb;
         this.diskUsePct = diskUsePct;
         this.storageOptional = storageOptional;
@@ -126,6 +128,37 @@ public final class PerformanceContext {
         this.diskIoLatencyWarnMs = diskIoLatencyWarnMs > 0 ? diskIoLatencyWarnMs : 50.0;
         this.hostMemGb = hostMemGb;
         this.ramSource = ramSource;
+        this.meta = null;
+    }
+
+    private PerformanceContext(PerformanceContext base, JsonObject meta) {
+        this.opsCache = base.opsCache;
+        this.incidents = base.incidents;
+        this.scorecardPerf = base.scorecardPerf;
+        this.windowStartEpochSec = base.windowStartEpochSec;
+        this.xmxGb = base.xmxGb;
+        this.xmxSource = base.xmxSource;
+        this.perfBaseline = base.perfBaseline;
+        this.baselineThresholdPct = base.baselineThresholdPct;
+        this.diskFreeGb = base.diskFreeGb;
+        this.diskUsePct = base.diskUsePct;
+        this.storageOptional = base.storageOptional;
+        this.diskFillWarnDays = base.diskFillWarnDays;
+        this.diskFillLookbackHours = base.diskFillLookbackHours;
+        this.diskFillMinSpanHours = base.diskFillMinSpanHours;
+        this.diskFillOutlierGb = base.diskFillOutlierGb;
+        this.diskIoLatencyWarnMs = base.diskIoLatencyWarnMs;
+        this.hostMemGb = base.hostMemGb;
+        this.ramSource = base.ramSource;
+        this.meta = meta;
+    }
+
+    /**
+     * This context for the server {@code meta} describes, so the insight rules see its Minecraft version and loader
+     * (R15b spec 5.9). A null meta means no server scope.
+     */
+    public PerformanceContext withMeta(JsonObject meta) {
+        return new PerformanceContext(this, meta);
     }
 
     public JsonObject opsCache() {
@@ -156,6 +189,7 @@ public final class PerformanceContext {
         return perfBaseline;
     }
 
+    /** The caller's own threshold, or 0 when it gave none; the dashboard builder then reads the limit. */
     public double baselineThresholdPct() {
         return baselineThresholdPct;
     }
@@ -198,5 +232,10 @@ public final class PerformanceContext {
 
     public String ramSource() {
         return ramSource;
+    }
+
+    /** The running server's meta, or null. */
+    public JsonObject meta() {
+        return meta;
     }
 }

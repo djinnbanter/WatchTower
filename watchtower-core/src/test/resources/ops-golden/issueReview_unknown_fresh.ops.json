@@ -17,5 +17,24 @@
   ],
   "issues_live_updated_at": "<TS>",
   "updated_at": "<TS>",
-  "ops_cache_seq": 1
+  "ops_cache_seq": 1,
+  "status": {
+    "status": "warning",
+    "grade": "degraded",
+    "grade_word": "Degraded",
+    "reasons": [
+      {
+        "code": "no_rollup_history",
+        "severity": "warning",
+        "message": "No performance history yet. The grade settles after the server has run for a while.",
+        "tab": "insights"
+      }
+    ],
+    "open_issue_count": 1,
+    "unreviewed_crashes": 0,
+    "needs_you_count": 1,
+    "issues_badge_count": 1,
+    "worst_open_severity": "warning",
+    "computed_at": "<TS>"
+  }
 }

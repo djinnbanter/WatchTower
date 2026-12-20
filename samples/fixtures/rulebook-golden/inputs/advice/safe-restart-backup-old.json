@@ -1,0 +1,17 @@
+{
+  "advisor": "safe_restart",
+  "input": {
+    "now": "2026-07-20T12:00:00Z",
+    "backup_warn_days": 7,
+    "disk_warn_pct": 85,
+    "lookback_hours": 24,
+    "backup_tracking_enabled": true,
+    "backups_live": {
+      "last_backup": {
+        "age_hours": 400
+      }
+    },
+    "players_online": 0,
+    "disk_use_pct": 40
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod"
+    ],
+    "crash.text.scan": [
+      "java.net.BindException: Synthetic secondary socket error without initialization abort"
+    ]
+  }
+}

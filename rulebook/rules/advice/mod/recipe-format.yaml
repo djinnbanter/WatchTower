@@ -1,0 +1,27 @@
+# Recipe JSON does not match the loader version. Rank 2.
+id: advice.mod.recipe-format
+shows_on: advice
+priority: 230
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: recipe_format
+result:
+  verdict: worth_a_look
+  severity: info
+  data:
+    family: mod
+    action: update
+    action_detail: text.dradvice.action_format
+    why: text.dradvice.mod_why_format
+    fix: text.dradvice.action_format
+    install_hint: text.dradvice.mod_hint_format
+    worry_level: monitor
+    action_needed: false
+    should_worry: text.dradvice.mod_worry_harmless
+    explains: true
+text:
+  title: Recipe format does not match
+  summary: Recipe files for a mod do not match the NeoForge and Minecraft version. Update the mod, or fix the datapack or script that adds the recipe.

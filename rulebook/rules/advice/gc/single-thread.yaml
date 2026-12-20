@@ -1,0 +1,34 @@
+# One core is the limit. Step 3 of the GC verdict tree: the tick is slow (MSPT at or over the danger line, or the
+# live tick-lag flag) while the heap and the GC pause are both calm. A missing heap or pause number counts as calm.
+# Heap at the single-thread heap limit, or a pause at the single-thread pause limit, rules a GC cause back in.
+id: advice.gc.single-thread
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: gc.mspt
+          at_least: {limit: limit.band.mspt.danger}
+        - fact: gc.tick_lag
+          equals: true
+    - any:
+        - fact: jvm.heap_after_gc_pct
+          present: false
+        - fact: jvm.heap_after_gc_pct
+          below: {limit: limit.gc.single_thread_heap}
+    - any:
+        - fact: gc.pause_pct
+          present: false
+        - fact: gc.pause_pct
+          below: {limit: limit.gc.single_thread_pause}
+result:
+  verdict: single_thread_bound
+  severity: info
+  data:
+    family: gc.verdict
+text:
+  title: One core is the limit
+  summary: The tick is slow while the heap and garbage collection are calm, so one busy thread is the likely limit.

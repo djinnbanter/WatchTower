@@ -3,20 +3,24 @@ package dev.mcstatus.watchtower.core.collect;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.snapshot.CollectSupport;
+import dev.mcstatus.watchtower.core.fs.HostProbes;
+import dev.mcstatus.watchtower.core.fs.ProcessResult;
+import dev.mcstatus.watchtower.core.fs.ProcessRunner;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 
-import java.io.BufferedReader;
+import dev.mcstatus.watchtower.core.util.Json;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -30,6 +34,27 @@ public final class HostMetricsCollector {
     private static final Path PROC_UPTIME = Path.of("/proc/uptime");
     private static final Path PROC_LOADAVG = Path.of("/proc/loadavg");
     private static final Path PROC_MEMINFO = Path.of("/proc/meminfo");
+
+    private static final long DISK_CACHE_NANOS = 60_000_000_000L;
+    private static final java.util.Map<String, DiskCacheEntry> DISK_CACHE =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    /** A reading older than this is never served: the request reads again. */
+    private static final long DISK_MAX_AGE_NANOS = 300_000_000_000L;
+    private static final java.util.Map<String, Object> DISK_INLINE_LOCKS =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    /** Paths with a background read in flight, so queueing is per path (the refresh thread itself is single, so a hung read still delays the next). */
+    private static final java.util.Set<String> DISK_REFRESHING =
+            java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static final java.util.concurrent.Executor DISK_REFRESH_EXECUTOR =
+            java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+                Thread t = new Thread(r, "watchtower-disk-refresh");
+                t.setDaemon(true);
+                return t;
+            });
+    private static volatile java.util.function.Function<String, JsonObject> diskReader =
+            HostMetricsCollector::readDiskSpaceGb;
+    private static volatile java.util.function.LongSupplier diskClock = System::nanoTime;
+    private static volatile java.util.concurrent.Executor diskRefreshExecutor = DISK_REFRESH_EXECUTOR;
 
     private HostMetricsCollector() {
     }
@@ -64,7 +89,7 @@ public final class HostMetricsCollector {
     }
 
     private static void applyDiskMetrics(JsonObject system, String serverDir) {
-        JsonObject disk = readDiskSpaceGb(serverDir);
+        JsonObject disk = cachedDiskSpace(serverDir);
         if (disk.has("disk_available") && disk.get("disk_available").getAsBoolean()) {
             if (disk.has("disk_use_pct")) {
                 system.addProperty("disk_use_pct", disk.get("disk_use_pct").getAsInt());
@@ -76,6 +101,104 @@ public final class HostMetricsCollector {
                 system.addProperty("disk_total_gb", disk.get("disk_total_gb").getAsDouble());
             }
         }
+        if (disk.has("disk_mount") && disk.get("disk_mount").isJsonPrimitive()) {
+            system.addProperty("disk_mount", disk.get("disk_mount").getAsString());
+        }
+    }
+
+    /**
+     * The volume the server folder is on, as a drive letter ({@code D:}) or a mount root ({@code /srv}). Never a
+     * full path or a folder name. A folder that does not exist yet takes the volume of its nearest parent. Null
+     * when it cannot be told.
+     */
+    public static String diskMountLabel(String serverDir) {
+        if (serverDir == null || serverDir.isBlank()) {
+            return null;
+        }
+        try {
+            Path probe = Path.of(serverDir).toAbsolutePath().normalize();
+            while (probe != null && !Files.exists(probe)) {
+                probe = probe.getParent();
+            }
+            if (probe == null) {
+                return null;
+            }
+            Path root = probe.getRoot();
+            String rootText = root == null ? "" : root.toString();
+            if (rootText.length() >= 2 && rootText.charAt(1) == ':') {
+                return rootText.substring(0, 2).toUpperCase(java.util.Locale.ROOT);
+            }
+            // A Linux file store reads "/srv (/dev/sda1)": the mount point comes first.
+            String store = Files.getFileStore(probe).toString();
+            int paren = store.indexOf(" (");
+            String mount = (paren > 0 ? store.substring(0, paren) : store).strip();
+            return mount.startsWith("/") ? mount : "/";
+        } catch (java.io.IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Disk numbers for the dashboard polls. Starting {@code df} from a large JVM is occasionally slow, and
+     * the Overview polls every few seconds, so the request thread reads the last numbers and a background
+     * thread refreshes them. The very first call for a path, and a call that finds numbers older than five
+     * minutes, run {@code df} inline.
+     */
+    private static JsonObject cachedDiskSpace(String serverDir) {
+        String key = serverDir == null ? "" : serverDir;
+        long now = diskClock.getAsLong();
+        DiskCacheEntry entry = DISK_CACHE.get(key);
+        if (entry == null || now - entry.readNanos >= DISK_MAX_AGE_NANOS) {
+            // One inline read per path: concurrent requests wait for it and share its numbers.
+            synchronized (DISK_INLINE_LOCKS.computeIfAbsent(key, k -> new Object())) {
+                DiskCacheEntry again = DISK_CACHE.get(key);
+                if (again != null && diskClock.getAsLong() - again.readNanos < DISK_MAX_AGE_NANOS) {
+                    return again.disk.deepCopy();
+                }
+                JsonObject fresh = diskReader.apply(serverDir);
+                DISK_CACHE.put(key, new DiskCacheEntry(fresh, diskClock.getAsLong()));
+                return fresh.deepCopy();
+            }
+        }
+        if (now - entry.readNanos >= DISK_CACHE_NANOS && DISK_REFRESHING.add(key)) {
+            try {
+                diskRefreshExecutor.execute(() -> {
+                    try {
+                        DISK_CACHE.put(key, new DiskCacheEntry(diskReader.apply(serverDir), diskClock.getAsLong()));
+                    } catch (RuntimeException ignored) {
+                        // keep the older numbers
+                    } finally {
+                        DISK_REFRESHING.remove(key);
+                    }
+                });
+            } catch (RuntimeException e) {
+                DISK_REFRESHING.remove(key);
+            }
+        }
+        return entry.disk.deepCopy();
+    }
+
+    private record DiskCacheEntry(JsonObject disk, long readNanos) {
+    }
+
+    static void useDiskCacheHooksForTests(
+            java.util.function.Function<String, JsonObject> reader,
+            java.util.function.LongSupplier clock,
+            java.util.concurrent.Executor executor) {
+        diskReader = reader;
+        diskClock = clock;
+        diskRefreshExecutor = executor;
+        DISK_CACHE.clear();
+        DISK_REFRESHING.clear();
+        DISK_INLINE_LOCKS.clear();
+    }
+
+    static void resetDiskCacheHooksForTests() {
+        useDiskCacheHooksForTests(HostMetricsCollector::readDiskSpaceGb, System::nanoTime, DISK_REFRESH_EXECUTOR);
+    }
+
+    static JsonObject cachedDiskSpaceForTests(String serverDir) {
+        return cachedDiskSpace(serverDir);
     }
 
     /**
@@ -83,7 +206,11 @@ public final class HostMetricsCollector {
      */
     public static JsonObject readDiskSpaceGb(String serverDir) {
         JsonObject disk = new JsonObject();
-        DfParseResult parsed = parseDf(serverDir);
+        String mount = diskMountLabel(serverDir);
+        if (mount != null) {
+            disk.addProperty("disk_mount", mount);
+        }
+        HostProbes.Df parsed = new HostProbes(ProcessRunner.shared()).df(serverDir);
         if (parsed == null) {
             disk.addProperty("disk_available", false);
             return disk;
@@ -128,14 +255,9 @@ public final class HostMetricsCollector {
         if (stateFile == null || stateFile.isBlank()) {
             return new JsonObject();
         }
-        Path path = Path.of(stateFile);
-        if (!Files.isRegularFile(path)) {
-            return new JsonObject();
-        }
         try {
-            String text = Files.readString(path, StandardCharsets.UTF_8);
-            return GSON.fromJson(text, JsonObject.class);
-        } catch (IOException | com.google.gson.JsonSyntaxException e) {
+            return StorageHandles.stateStore(Path.of(stateFile)).read();
+        } catch (IOException | RuntimeException e) {
             return new JsonObject();
         }
     }
@@ -146,13 +268,11 @@ public final class HostMetricsCollector {
             return n;
         }
         try {
-            Process proc = new ProcessBuilder("nproc").redirectErrorStream(true).start();
-            if (!proc.waitFor(5, TimeUnit.SECONDS)) {
-                proc.destroyForcibly();
+            ProcessResult r = ProcessRunner.shared().run(List.of("nproc"), Duration.ofSeconds(5), true);
+            if (r.unavailable() || r.timedOut() || r.exit() == -1) {
                 return null;
             }
-            String out = new String(proc.getInputStream().readAllBytes(), StandardCharsets.UTF_8).strip();
-            return Integer.parseInt(out);
+            return Integer.parseInt(r.stdout().strip());
         } catch (Exception e) {
             return null;
         }
@@ -263,42 +383,6 @@ public final class HostMetricsCollector {
         }
     }
 
-    private record DfParseResult(int usePct, double freeGb, double totalGb) {
-    }
-
-    private static DfParseResult parseDf(String serverDir) {
-        String target = serverDir == null || serverDir.isBlank() ? "/" : serverDir;
-        try {
-            Process proc = new ProcessBuilder("df", "-P", target)
-                    .redirectErrorStream(true)
-                    .start();
-            if (!proc.waitFor(15, TimeUnit.SECONDS)) {
-                proc.destroyForcibly();
-                return null;
-            }
-            try (var reader = new BufferedReader(new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
-                reader.readLine();
-                String data = reader.readLine();
-                if (data == null) {
-                    return null;
-                }
-                String[] cols = data.trim().split("\\s+");
-                if (cols.length < 5) {
-                    return null;
-                }
-                long totalKb = Long.parseLong(cols[1]);
-                long availKb = Long.parseLong(cols[3]);
-                int usePct = Integer.parseInt(cols[4].replace("%", ""));
-                double freeGb = Math.round(availKb / 1024.0 / 1024.0 * 100.0) / 100.0;
-                double totalGb = Math.round(totalKb / 1024.0 / 1024.0 * 100.0) / 100.0;
-                return new DfParseResult(usePct, freeGb, totalGb);
-            }
-        } catch (Exception ignored) {
-            // Windows / missing df
-        }
-        return null;
-    }
-
     public static JsonObject javaProcessInfo(ReportConfig config) {
         JsonObject info = new JsonObject();
         String javaPat = config.javaPattern();
@@ -332,23 +416,7 @@ public final class HostMetricsCollector {
     }
 
     private static Integer findJavaPid(String pattern) {
-        try {
-            Process proc = new ProcessBuilder("pgrep", "-f", pattern)
-                    .redirectErrorStream(false)
-                    .start();
-            proc.getErrorStream().close();
-            if (!proc.waitFor(5, TimeUnit.SECONDS)) {
-                proc.destroyForcibly();
-                return null;
-            }
-            String out = new String(proc.getInputStream().readAllBytes(), StandardCharsets.UTF_8).strip();
-            if (out.isBlank()) {
-                return null;
-            }
-            return Integer.parseInt(out.split("\\s+")[0]);
-        } catch (Exception e) {
-            return null;
-        }
+        return new HostProbes(ProcessRunner.shared()).javaPid(pattern);
     }
 
     private static void readJavaRss(int pid, JsonObject info) {
@@ -400,42 +468,7 @@ public final class HostMetricsCollector {
     }
 
     private static Double parseSarCpuAvg(String since) {
-        try {
-            Process proc = new ProcessBuilder("sar", "-u", "-s", since, "-e", "now")
-                    .redirectErrorStream(true)
-                    .start();
-            if (!proc.waitFor(30, TimeUnit.SECONDS)) {
-                proc.destroyForcibly();
-                return null;
-            }
-            String out = new String(proc.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-            List<Double> idleVals = new ArrayList<>();
-            for (String line : out.split("\\R")) {
-                String trimmed = line.strip();
-                if (trimmed.isEmpty() || trimmed.startsWith("Linux") || trimmed.startsWith("Average")) {
-                    continue;
-                }
-                if (trimmed.startsWith("%") || trimmed.contains("CPU")) {
-                    continue;
-                }
-                String[] parts = trimmed.split("\\s+");
-                if (parts.length < 8) {
-                    continue;
-                }
-                try {
-                    idleVals.add(Double.parseDouble(parts[7]));
-                } catch (NumberFormatException ignored) {
-                    // skip line
-                }
-            }
-            if (idleVals.isEmpty()) {
-                return null;
-            }
-            double avgIdle = idleVals.stream().mapToDouble(Double::doubleValue).average().orElse(0);
-            return Math.round((100.0 - avgIdle) * 10.0) / 10.0;
-        } catch (Exception e) {
-            return null;
-        }
+        return new HostProbes(ProcessRunner.shared()).sarCpuBusySince(since);
     }
 
     private static void mergeCpuStateSamples(JsonObject system, ReportConfig config) {
@@ -446,17 +479,10 @@ public final class HostMetricsCollector {
             }
             return;
         }
-        Path path = Path.of(stateFile);
-        if (!Files.isRegularFile(path)) {
-            if (!system.has("host_cpu_avg_source")) {
-                system.addProperty("host_cpu_avg_source", "unavailable");
-            }
-            return;
-        }
         JsonObject state;
         try {
-            state = GSON.fromJson(Files.readString(path, StandardCharsets.UTF_8), JsonObject.class);
-        } catch (IOException | com.google.gson.JsonSyntaxException e) {
+            state = StorageHandles.stateStore(Path.of(stateFile)).read();
+        } catch (IOException | RuntimeException e) {
             if (!system.has("host_cpu_avg_source")) {
                 system.addProperty("host_cpu_avg_source", "unavailable");
             }
@@ -468,7 +494,7 @@ public final class HostMetricsCollector {
         List<JsonObject> pruned = new ArrayList<>();
         for (var el : samples) {
             JsonObject s = el.getAsJsonObject();
-            ZonedDateTime ts = CollectSupport.parseTime(CollectSupport.getString(s, "time"));
+            ZonedDateTime ts = CollectSupport.parseTime(Json.str(s, "time", ""));
             if (ts != null && CollectSupport.epochSeconds(ts) >= cutoff) {
                 pruned.add(s);
             }
@@ -510,10 +536,9 @@ public final class HostMetricsCollector {
 
         private static long readClkTck() {
             try {
-                Process proc = new ProcessBuilder("getconf", "CLK_TCK").redirectErrorStream(true).start();
-                if (proc.waitFor(2, TimeUnit.SECONDS)) {
-                    String out = new String(proc.getInputStream().readAllBytes(), StandardCharsets.UTF_8).strip();
-                    return Long.parseLong(out);
+                ProcessResult r = ProcessRunner.shared().run(List.of("getconf", "CLK_TCK"), Duration.ofSeconds(2), true);
+                if (!r.unavailable() && !r.timedOut() && r.exit() != -1) {
+                    return Long.parseLong(r.stdout().strip());
                 }
             } catch (Exception ignored) {
                 // fall through

@@ -2,7 +2,17 @@
  * Port of ModListGate.java — early-return gate for mod-list–dependent crash rules (CA-17).
  */
 
-const CONNECTOR_IDS = new Set(['connector', 'connectormod']);
+// Fallback for a bundle without lists; useConnectorList gives the gate the rulebook's list.mods.connector.
+// modLists.test.mjs pins this equal to rulebook/lists/mods-connector.yaml.
+export const CONNECTOR_IDS = new Set(['connector', 'connectormod']);
+
+let activeConnectorIds = CONNECTOR_IDS;
+
+/** Use the bundle's `lists` block for the connector ids; no argument or no such list restores the literal. */
+export function useConnectorList(lists) {
+  const items = lists && Array.isArray(lists['list.mods.connector']) ? lists['list.mods.connector'] : null;
+  activeConnectorIds = items ? new Set(items.map((x) => String(x).toLowerCase())) : CONNECTOR_IDS;
+}
 
 function str(o, key) {
   if (o == null || o[key] == null) return null;
@@ -72,7 +82,7 @@ function createGate(modIds) {
       return true;
     },
     hasConnector() {
-      for (const id of CONNECTOR_IDS) {
+      for (const id of activeConnectorIds) {
         if (modIds.has(id)) return true;
       }
       return false;

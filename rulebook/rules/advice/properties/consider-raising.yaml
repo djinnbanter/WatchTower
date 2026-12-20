@@ -1,0 +1,38 @@
+# The value is at or below the very-low line, max-tick-time is a positive number under its minimum, or compression threshold is 0 (every packet is compressed).
+id: advice.properties.consider-raising
+shows_on: advice
+priority: 650
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+      - fact: properties.row.key
+        equals: view-distance
+      - fact: properties.row.value_num
+        at_most: {limit: limit.properties.view_distance.raise_max}
+    - all:
+      - fact: properties.row.key
+        equals: simulation-distance
+      - fact: properties.row.value_num
+        at_most: {limit: limit.properties.simulation_distance.raise_max}
+    - all:
+      - fact: properties.row.key
+        equals: max-tick-time
+      - fact: properties.row.value_num
+        above: 0
+    - all:
+      - fact: properties.row.key
+        equals: network-compression-threshold
+      - fact: properties.row.value_num
+        equals: 0
+result:
+  verdict: consider_raising
+  severity: info
+  data:
+    family: properties.audit
+    branch: low
+text:
+  title: Consider raising
+  summary: The value is low, so raising it may help.

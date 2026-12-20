@@ -1,0 +1,20 @@
+# The Crafty panel's su session closed earlier in the window, and the server is running again.
+# This is the old report check SESSION_ATTACH_HISTORICAL. The row is historical.
+id: issue.session.attach-historical
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.session.su_crafty_count
+      above: 0
+    - fact: report.server.java_running
+      equals: true
+result:
+  severity: warning
+  window: report
+text:
+  title: Crafty su session closed earlier
+  summary: "Crafty su session closed ({report.session.su_crafty_count} in window) — server has since recovered."

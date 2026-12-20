@@ -1,0 +1,23 @@
+# The minute with the most loaded chunks is the minute with the worst tick, and the chunk count rose by 100 or 10 percent of its low.
+id: spark.timeline.chunks-aligned
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.timeline.total_windows
+      at_least: 5
+    - fact: spark.timeline.chunks_at_worst
+      equals: true
+    - fact: spark.timeline.chunks_rise_excess
+      at_least: 0
+result:
+  verdict: chunks_aligned
+  severity: info
+  data:
+    family: spark.timeline-chunks-aligned
+text:
+  title: Loaded chunks peaked with the worst tick
+  summary: "The loaded chunk count was highest in the worst minute."

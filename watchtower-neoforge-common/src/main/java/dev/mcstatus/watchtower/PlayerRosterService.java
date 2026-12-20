@@ -1,13 +1,11 @@
 package dev.mcstatus.watchtower;
 
-import dev.mcstatus.watchtower.runtime.ModRuntime;
-
-import dev.mcstatus.watchtower.runtime.ServerContext;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.collect.PlayerDirectoryCollector;
+import dev.mcstatus.watchtower.core.collect.world.PlayerDirectoryCollector;
+import dev.mcstatus.watchtower.core.util.ServerThread;
+import dev.mcstatus.watchtower.runtime.ServerContext;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,11 +21,8 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 public final class PlayerRosterService {
     private static final PlayerRosterService INSTANCE = new PlayerRosterService();
-    private static final long SCAN_INTERVAL_SEC = 120;
 
     private final AtomicReference<JsonObject> cached = new AtomicReference<>(new JsonObject());
-    private volatile long lastScanEpoch;
-    private volatile boolean scanRunning;
 
     private PlayerRosterService() {
     }
@@ -36,52 +31,35 @@ public final class PlayerRosterService {
         return INSTANCE;
     }
 
+    /** Poll-scheduler hook: keeps the scanned directory. */
+    public void publish(JsonObject directory) {
+        cached.set(directory.deepCopy());
+    }
+
+    /** Answers from the directory the poll published. It never scans: the poll scheduler owns that. */
     public JsonObject getRoster(ServerContext server) {
-        if (server == null) {
-            JsonObject empty = cached.get();
-            return empty != null ? empty.deepCopy() : new JsonObject();
-        }
         JsonObject base = cached.get();
-        if (base == null || !base.has("players") || base.getAsJsonArray("players").isEmpty()) {
-            JsonObject fresh = scan(server);
-            cached.set(fresh);
-            lastScanEpoch = System.currentTimeMillis() / 1000L;
-            return fresh.deepCopy();
+        JsonObject copy = base != null ? base.deepCopy() : new JsonObject();
+        if (server == null) {
+            return copy;
         }
-        maybeRefreshCache(server);
-        return overlayOnline(base.deepCopy(), sampleOnline(server));
+        // Before the first poll the directory is empty; the answer still carries the scan header fields.
+        if (!copy.has("scanned_at")) {
+            copy.addProperty("scanned_at", java.time.format.DateTimeFormatter.ISO_INSTANT.format(java.time.Instant.now()));
+        }
+        if (!copy.has("world_name")) {
+            copy.addProperty("world_name", PlayerDirectoryCollector.resolveWorldName(server.serverDirectory()));
+        }
+        return overlayOnline(copy, sampleOnline(server));
     }
 
-    private void maybeRefreshCache(ServerContext server) {
-        long now = System.currentTimeMillis() / 1000L;
-        if (now - lastScanEpoch < SCAN_INTERVAL_SEC || scanRunning) {
-            return;
-        }
-        scanRunning = true;
-        Thread.ofVirtual().name("watchtower-player-roster").start(() -> {
-            try {
-                JsonObject roster = scan(server);
-                cached.set(roster);
-                lastScanEpoch = System.currentTimeMillis() / 1000L;
-            } catch (Exception e) {
-                ModRuntime.logger().debug("Player roster scan failed: {}", e.toString());
-            } finally {
-                scanRunning = false;
-            }
-        });
-    }
-
-    private static JsonObject scan(ServerContext server) {
+    /** Shared roster scan for ops-cache poll and dashboard API. */
+    public static JsonObject scanRoster(ServerContext server) {
         String serverDir = server.serverDirectory().toAbsolutePath().toString();
         return PlayerDirectoryCollector.collect(
                 serverDir,
                 sampleOnline(server),
                 WatchtowerPaths.statePath(server));
-    }
-
-    /** Shared roster scan for ops-cache poll and dashboard API. */
-    public static JsonObject scanRoster(ServerContext server) {
-        return scan(server);
     }
 
     static JsonObject overlayOnline(JsonObject roster, List<PlayerDirectoryCollector.OnlinePlayer> onlinePlayers) {
@@ -94,7 +72,10 @@ public final class PlayerRosterService {
             }
             JsonObject p = el.getAsJsonObject();
             if (p.has("uuid")) {
-                byUuid.put(p.get("uuid").getAsString().toLowerCase(Locale.ROOT), p);
+                String storedKey = PlayerDirectoryCollector.normalizeUuid(p.get("uuid").getAsString());
+                if (storedKey != null) {
+                    byUuid.put(storedKey, p);
+                }
             }
             if (p.has("name")) {
                 byName.put(p.get("name").getAsString().toLowerCase(Locale.ROOT), p);
@@ -109,9 +90,16 @@ public final class PlayerRosterService {
             if (op.name() == null || op.name().isBlank()) {
                 continue;
             }
-            String uuid = op.uuid() != null ? op.uuid().toLowerCase(Locale.ROOT) : null;
+            String uuid = PlayerDirectoryCollector.normalizeUuid(op.uuid());
             JsonObject row = uuid != null ? byUuid.get(uuid) : null;
-            if (row == null) {
+            if (row != null) {
+                String oldName = row.has("name") ? row.get("name").getAsString().toLowerCase(Locale.ROOT) : null;
+                row.addProperty("name", op.name());
+                if (oldName != null && byName.get(oldName) == row) {
+                    byName.remove(oldName);
+                }
+                byName.put(op.name().toLowerCase(Locale.ROOT), row);
+            } else {
                 row = byName.get(op.name().toLowerCase(Locale.ROOT));
             }
             if (row == null) {
@@ -141,7 +129,95 @@ public final class PlayerRosterService {
         return roster;
     }
 
+    /** The last list the server thread read. Other threads answer from it and never touch the live player list. */
+    private static volatile List<PlayerDirectoryCollector.OnlinePlayer> tickOnline = List.of();
+
+    /** A world stop: the next server start must not show this world's players. */
+    public static void resetForStop() {
+        tickOnline = List.of();
+        INSTANCE.cached.set(new JsonObject());
+    }
+
+    /** Reads the online players on the tick and keeps the list for the other threads. */
+    public static void recordOnline(ServerContext server) {
+        if (server != null && ServerThread.isCurrent()) {
+            List<PlayerDirectoryCollector.OnlinePlayer> fresh = readOnline(server);
+            tickOnline = fresh;
+            INSTANCE.cached.updateAndGet(base -> mergeNewlySeen(base, fresh));
+        }
+    }
+
+    /**
+     * Adds players seen online who are not in the published directory yet, shaped like a fresh scan row
+     * (name, uuid, online false; no ping, dimension or playtime). The next poll replaces the directory.
+     */
+    static JsonObject mergeNewlySeen(JsonObject base, List<PlayerDirectoryCollector.OnlinePlayer> online) {
+        if (online.isEmpty()) {
+            return base;
+        }
+        JsonArray players = base != null && base.has("players") && base.get("players").isJsonArray()
+                ? base.getAsJsonArray("players") : new JsonArray();
+        Set<String> uuids = new HashSet<>();
+        Set<String> names = new HashSet<>();
+        for (JsonElement el : players) {
+            if (!el.isJsonObject()) {
+                continue;
+            }
+            JsonObject p = el.getAsJsonObject();
+            if (p.has("uuid")) {
+                String key = PlayerDirectoryCollector.normalizeUuid(p.get("uuid").getAsString());
+                uuids.add(key != null ? key : p.get("uuid").getAsString());
+            }
+            if (p.has("name")) {
+                names.add(p.get("name").getAsString().toLowerCase(Locale.ROOT));
+            }
+        }
+        // Read-only pass first: the directory is copied only when someone new turns up, so the usual tick copies nothing.
+        List<JsonObject> added = new ArrayList<>();
+        for (PlayerDirectoryCollector.OnlinePlayer op : online) {
+            if (op == null || op.name() == null || op.name().isBlank()) {
+                continue;
+            }
+            String lower = op.name().toLowerCase(Locale.ROOT);
+            String uuid = PlayerDirectoryCollector.normalizeUuid(op.uuid());
+            if (uuid == null) {
+                uuid = "online:" + lower;
+            }
+            if (uuids.contains(uuid) || names.contains(lower)) {
+                continue;
+            }
+            JsonObject row = new JsonObject();
+            row.addProperty("name", op.name());
+            row.addProperty("uuid", uuid);
+            row.addProperty("online", false);
+            added.add(row);
+            uuids.add(uuid);
+            names.add(lower);
+        }
+        if (added.isEmpty()) {
+            return base;
+        }
+        JsonObject copy = base != null ? base.deepCopy() : new JsonObject();
+        JsonArray out = copy.has("players") && copy.get("players").isJsonArray()
+                ? copy.getAsJsonArray("players") : new JsonArray();
+        for (JsonObject row : added) {
+            out.add(row);
+        }
+        copy.add("players", out);
+        copy.addProperty("known_count", out.size());
+        return copy;
+    }
+
     private static List<PlayerDirectoryCollector.OnlinePlayer> sampleOnline(ServerContext server) {
+        if (ServerThread.isCurrent()) {
+            List<PlayerDirectoryCollector.OnlinePlayer> fresh = readOnline(server);
+            tickOnline = fresh;
+            return fresh;
+        }
+        return tickOnline;
+    }
+
+    private static List<PlayerDirectoryCollector.OnlinePlayer> readOnline(ServerContext server) {
         List<PlayerDirectoryCollector.OnlinePlayer> out = new ArrayList<>();
         for (var player : server.onlinePlayers()) {
             out.add(new PlayerDirectoryCollector.OnlinePlayer(
@@ -150,6 +226,12 @@ public final class PlayerRosterService {
                     player.ping(),
                     player.dimension()));
         }
-        return out;
+        return List.copyOf(out);
+    }
+
+    /** Test hook: forget the kept list and the scanned roster. */
+    static void clearForTest() {
+        tickOnline = List.of();
+        INSTANCE.cached.set(new JsonObject());
     }
 }

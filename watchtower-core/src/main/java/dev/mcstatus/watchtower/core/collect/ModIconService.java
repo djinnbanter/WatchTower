@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;

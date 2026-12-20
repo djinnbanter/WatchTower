@@ -4,6 +4,8 @@ import dev.mcstatus.watchtower.core.collect.CrashDetails;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.util.Json;
 import dev.mcstatus.watchtower.core.util.TimeParse;
 
 import java.util.ArrayList;
@@ -17,68 +19,77 @@ public final class TldrBuilder {
     private TldrBuilder() {
     }
 
+    /** True only when the player count is known and is 0 (an unknown count keeps the hung line). */
+    private static boolean emptyServer(JsonObject mc) {
+        Double n = Json.numOrNull(mc, "players_online_now");
+        return n != null && n == 0;
+    }
+
     public static String buildTldr(JsonObject facts) {
         JsonObject health = obj(facts, "health");
         JsonObject mc = obj(facts, "minecraft");
         JsonArray issues = array(facts, "issues");
         JsonObject optional = obj(facts, "optional");
         JsonObject dh = optional != null ? obj(optional, "dh_pregen") : null;
-        boolean javaUp = bool(health, "java_running", false);
-        Double gap = dbl(health, "log_gap_minutes");
+        boolean javaUp = Json.bool(health, "java_running", false);
+        boolean javaUnknown = !javaUp && Json.bool(health, "java_running_unknown", false);
+        Double gap = Json.numOrNull(health, "log_gap_minutes");
         JsonObject thresholds = obj(facts, "thresholds");
-        double logStaleMin = dbl(thresholds, "log_stale_minutes") != null
-                ? dbl(thresholds, "log_stale_minutes") : 15.0;
+        double logStaleMin = Json.numOrNull(thresholds, "log_stale_minutes") != null
+                ? Json.numOrNull(thresholds, "log_stale_minutes") : 15.0;
 
         List<String> parts = new ArrayList<>();
 
-        if (!javaUp) {
-            parts.add("Server is down.");
-        } else if (gap != null && gap > logStaleMin) {
-            parts.add("Server may be hung — logs are stale while Java is still running.");
+        if (javaUnknown) {
+            parts.add(RulebookText.say("text.brief.java_unknown", RulebookText.values()));
+        } else if (!javaUp) {
+            parts.add(RulebookText.say("text.brief.java_down", RulebookText.values()));
+        } else if (gap != null && gap > logStaleMin && !emptyServer(mc)) {
+            parts.add(RulebookText.say("text.brief.java_hung", RulebookText.values()));
         } else {
-            parts.add("Server is up and logging normally.");
+            parts.add(RulebookText.say("text.brief.java_up", RulebookText.values()));
         }
 
         List<JsonObject> active = activeIssues(issues);
         for (JsonObject i : active) {
-            String iid = str(i, "id");
-            if ("OOM".equals(iid)) {
-                parts.add("Out-of-memory detected — review heap and loaders.");
+            String iid = Json.str(i, "id", null);
+            if ("issue.memory.oom".equals(iid)) {
+                parts.add(RulebookText.say("text.brief.oom", RulebookText.values()));
                 break;
             }
-            if ("LOG_STALE".equals(iid)) {
-                parts.add("Log output has stalled — check if the process is hung.");
+            if ("issue.log.stale".equals(iid)) {
+                parts.add(RulebookText.say("text.brief.log_stale", RulebookText.values()));
                 break;
             }
-            if ("PANEL_DOWN".equals(iid)) {
-                String msg = str(i, "message");
-                parts.add(msg != null && !msg.isEmpty() ? msg : "Management panel is not running.");
+            if ("issue.panel.down".equals(iid)) {
+                String msg = Json.str(i, "message", null);
+                parts.add(msg != null && !msg.isEmpty() ? msg : RulebookText.say("text.brief.panel_down", RulebookText.values()));
                 break;
             }
-            if ("DH_PREGEN_STALL".equals(iid)) {
-                parts.add("DH pregen appears paused or stalled.");
+            if ("issue.pregen.dh-stall".equals(iid)) {
+                parts.add(RulebookText.say("text.brief.dh_pregen_stall", RulebookText.values()));
                 break;
             }
-            if ("CHUNKY_PREGEN_STALL".equals(iid)) {
-                parts.add("Chunky pregen appears paused or stalled.");
+            if ("issue.pregen.chunky-stall".equals(iid)) {
+                parts.add(RulebookText.say("text.brief.chunky_pregen_stall", RulebookText.values()));
                 break;
             }
-            if ("CHUNK_GEN_DURING_PREGEN".equals(iid)) {
-                parts.add("Chunk generation is failing during pregen — pause and inspect logs.");
+            if ("issue.pregen.chunk-errors".equals(iid)) {
+                parts.add(RulebookText.say("text.brief.chunk_gen_failing", RulebookText.values()));
                 break;
             }
         }
 
         JsonObject hostEnv = optional != null ? obj(optional, "host_environment") : null;
-        if (hostEnv != null && "container".equals(str(hostEnv, "deployment")) && parts.size() <= 1) {
-            parts.add("Hosted container — trust Java heap over host RAM metrics.");
+        if (hostEnv != null && "container".equals(Json.str(hostEnv, "deployment", null)) && parts.size() <= 1) {
+            parts.add(RulebookText.say("text.brief.container", RulebookText.values()));
         }
 
         List<JsonObject> histCrashes = new ArrayList<>();
         if (issues != null) {
             for (JsonElement el : issues) {
                 JsonObject i = el.getAsJsonObject();
-                if ("CRASH_REPORT".equals(str(i, "id")) && bool(i, "historical", false)) {
+                if ("issue.crash.report-waiting".equals(Json.str(i, "id", null)) && Json.bool(i, "historical", false)) {
                     histCrashes.add(i);
                 }
             }
@@ -89,37 +100,37 @@ public final class TldrBuilder {
             if (!summaries.isEmpty()) {
                 JsonObject first = summaries.get(0).getAsJsonObject();
                 crashSummary = CrashDetails.formatLabel(
-                        str(first, "exception"), str(first, "mod_file"), str(first, "summary"));
+                        Json.str(first, "exception", null), Json.str(first, "mod_file", null), Json.str(first, "summary", null));
             }
         }
         if (crashSummary == null) {
-            crashSummary = mc != null ? str(mc, "crash_summary") : null;
+            crashSummary = mc != null ? Json.str(mc, "crash_summary", null) : null;
         }
         if (!histCrashes.isEmpty()) {
-            int n = 0;
-            JsonArray crashReports = mc != null ? array(mc, "new_crash_reports") : null;
-            if (crashReports != null) {
-                n = crashReports.size();
-            }
-            String msg = n + " crash report(s) from earlier in the 24h window remain on disk; "
-                    + "the server has since restarted cleanly.";
+            int n = dev.mcstatus.watchtower.core.collect.CrashReportScanner.countForFacts(facts);
+            String msg = RulebookText.say("text.brief.crash_earlier", RulebookText.values("count", n));
             if (crashSummary != null) {
                 String cs = crashSummary.length() > 120 ? crashSummary.substring(0, 120) : crashSummary;
-                msg += " Latest: " + cs + ".";
+                msg += " " + RulebookText.say("text.brief.crash_latest", RulebookText.values("summary", cs));
             }
             parts.add(msg);
-        } else if (hasIssueId(issues, "CRASH_REPORT")) {
-            parts.add("New crash report(s) need review.");
+        } else if (hasIssueId(issues, "issue.crash.report-waiting")) {
+            parts.add(RulebookText.say("text.brief.crash_new", RulebookText.values()));
+        } else {
+            int waiting = unreviewedCrashReason(facts);
+            if (waiting > 0) {
+                parts.add(RulebookText.say("text.brief.crashes_waiting", RulebookText.values("count", waiting)));
+            }
         }
 
-        if (hasIssueId(issues, "MANUAL_REBOOT")) {
+        if (hasIssueId(issues, "issue.host.manual-reboot")) {
             JsonArray events = array(facts, "events");
             if (events != null && !events.isEmpty()) {
                 for (JsonElement el : events) {
                     JsonObject e = el.getAsJsonObject();
-                    if ("reboot".equals(str(e, "type"))) {
-                        parts.add("Machine rebooted during this window ("
-                                + TimeParse.fmtTime(str(e, "time")) + ").");
+                    if ("reboot".equals(Json.str(e, "type", null))) {
+                        parts.add(RulebookText.say("text.brief.reboot",
+                                RulebookText.values("time", TimeParse.fmtTime(Json.str(e, "time", null)))));
                         break;
                     }
                 }
@@ -130,11 +141,12 @@ public final class TldrBuilder {
             JsonObject last = obj(dh, "last");
             String radius = BriefFormatters.fmtDhRadius(last);
             String pctSuffix = BriefFormatters.fmtDhProgressSuffix(last);
-            if (bool(dh, "pregen_paused", false)) {
-                parts.add("DH pregen reached " + radius + pctSuffix
-                        + " but has not resumed since the last restart.");
-            } else if (bool(dh, "pregen_active", false)) {
-                parts.add("DH pregen active at " + radius + pctSuffix + ".");
+            if (Json.bool(dh, "pregen_paused", false)) {
+                parts.add(RulebookText.say("text.brief.dh_pregen_paused",
+                        RulebookText.values("radius", radius, "suffix", pctSuffix)));
+            } else if (Json.bool(dh, "pregen_active", false)) {
+                parts.add(RulebookText.say("text.brief.dh_pregen_active",
+                        RulebookText.values("radius", radius, "suffix", pctSuffix)));
             }
         }
 
@@ -142,19 +154,19 @@ public final class TldrBuilder {
         if (sparkProfile != null && dev.mcstatus.watchtower.core.collect.SparkProfileFacts.isFresh(sparkProfile, 24)) {
             String sparkLine = BriefFormatters.formatSparkOneLiner(sparkProfile);
             if (sparkLine != null) {
-                parts.add("Spark profile: " + sparkLine + " — see Spark tab for full report.");
+                parts.add(RulebookText.say("text.brief.spark_profile", RulebookText.values("line", sparkLine)));
             }
         }
 
-        if (hasIssueId(issues, "SESSION_ATTACH_HISTORICAL")) {
-            JsonObject suIssue = findIssue(issues, "SESSION_ATTACH_HISTORICAL");
+        if (hasIssueId(issues, "issue.session.attach-historical")) {
+            JsonObject suIssue = findIssue(issues, "issue.session.attach-historical");
             if (suIssue != null) {
-                String message = strOr(suIssue, "message", "A Crafty su session kill was recorded earlier.");
+                String message = strOr(suIssue, "message", RulebookText.say("text.brief.crafty_default", RulebookText.values()));
                 int dashIdx = message.indexOf(" —");
                 if (dashIdx >= 0) {
                     message = message.substring(0, dashIdx);
                 }
-                parts.add(message + " — run Crafty as a systemd service.");
+                parts.add(RulebookText.say("text.brief.crafty_service", RulebookText.values("message", message)));
             }
         }
 
@@ -164,27 +176,55 @@ public final class TldrBuilder {
                 && !playerStats.get("concurrent_at_worst_lag").isJsonNull()) {
             int n = playerStats.get("concurrent_at_worst_lag").getAsInt();
             if (n > 0) {
-                parts.add("Worst tick lag occurred with up to " + n + " player(s) online.");
+                parts.add(RulebookText.say("text.brief.lag_players", RulebookText.values("players", n)));
             } else {
-                parts.add("Worst tick lag occurred with no players online (likely background load).");
+                parts.add(RulebookText.say("text.brief.lag_no_players", RulebookText.values()));
             }
         }
 
         List<JsonObject> activeCritical = new ArrayList<>();
         for (JsonObject i : active) {
-            if ("critical".equals(str(i, "severity"))) {
+            if ("critical".equals(Json.str(i, "severity", null))) {
                 activeCritical.add(i);
             }
         }
         if (!activeCritical.isEmpty()) {
-            parts.add("Address active critical issues above.");
+            parts.add(RulebookText.say("text.brief.act_critical", RulebookText.values()));
         } else if (!histCrashes.isEmpty()) {
-            parts.add("Review crash reports when convenient; no urgent action for the current session.");
+            parts.add(RulebookText.say("text.brief.act_review_crashes", RulebookText.values()));
         } else if (active.isEmpty()) {
-            parts.add("No immediate action required.");
+            parts.add(RulebookText.say("text.brief.act_none", RulebookText.values()));
         }
 
         return String.join(" ", parts);
+    }
+
+    /**
+     * How many crash reports the status names as the reason for Critical (status reason code
+     * {@code unreviewed_crashes}); 0 when that reason is not there. Reads the status only, never sets it.
+     */
+    static int unreviewedCrashReason(JsonObject facts) {
+        JsonObject status = obj(facts, "status");
+        JsonArray reasons = status != null ? array(status, "reasons") : null;
+        if (reasons == null) {
+            return 0;
+        }
+        boolean found = false;
+        for (JsonElement el : reasons) {
+            if (el.isJsonObject() && "unreviewed_crashes".equals(Json.str(el.getAsJsonObject(), "code", null))) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            return 0;
+        }
+        Double n = Json.numOrNull(status, "unreviewed_crashes");
+        if (n == null) {
+            JsonObject mc = obj(facts, "minecraft");
+            n = mc != null ? Json.numOrNull(mc, "unreviewed_crashes") : null;
+        }
+        return n != null ? n.intValue() : 0;
     }
 
     private static List<JsonObject> activeIssues(JsonArray issues) {
@@ -194,7 +234,8 @@ public final class TldrBuilder {
         }
         for (JsonElement el : issues) {
             JsonObject i = el.getAsJsonObject();
-            if (!bool(i, "historical", false)) {
+            if (!Json.bool(i, "historical", false)
+                    && !dev.mcstatus.watchtower.core.rulebook.RuleFindingsSink.isRulebookNotice(Json.str(i, "id", null))) {
                 active.add(i);
             }
         }
@@ -211,7 +252,7 @@ public final class TldrBuilder {
         }
         for (JsonElement el : issues) {
             JsonObject i = el.getAsJsonObject();
-            if (id.equals(str(i, "id"))) {
+            if (id.equals(Json.str(i, "id", null))) {
                 return i;
             }
         }
@@ -232,23 +273,9 @@ public final class TldrBuilder {
         return o.getAsJsonArray(key);
     }
 
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsString();
-    }
-
     private static String strOr(JsonObject o, String key, String def) {
-        String s = str(o, key);
+        String s = Json.str(o, key, null);
         return s != null ? s : def;
-    }
-
-    private static Double dbl(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsDouble();
     }
 
     private static int integer(JsonObject o, String key, int def) {
@@ -258,10 +285,4 @@ public final class TldrBuilder {
         return o.get(key).getAsInt();
     }
 
-    private static boolean bool(JsonObject o, String key, boolean def) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return def;
-        }
-        return o.get(key).getAsBoolean();
-    }
 }

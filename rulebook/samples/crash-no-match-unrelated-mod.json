@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "Chat message too long for othermod example",
+    "mods.installed_ids": [
+      "othermod"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+# Heap use is known and shows no pressure. The row sits beside a rising GC signal.
+id: advice.restart.heap-stable
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.heap_pct
+  present: true
+result:
+  verdict: heap_stable
+  severity: info
+  data:
+    family: restart.heap
+text:
+  title: Heap use looks steady
+  summary: "Heap use is not at the warn band and did not climb."

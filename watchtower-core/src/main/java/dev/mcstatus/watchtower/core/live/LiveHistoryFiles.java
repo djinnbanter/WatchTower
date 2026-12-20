@@ -49,6 +49,14 @@ public final class LiveHistoryFiles {
         return liveHistoryPath.resolveSibling(WatchtowerFiles.LIVE_HISTORY_TAIL_FILENAME);
     }
 
+    /** Combined byte size of the live history main + tail files for {@code serverDir}, or 0 when absent. */
+    public static long totalBytes(Path serverDir) {
+        if (serverDir == null) {
+            return 0L;
+        }
+        return sizeOf(WatchtowerFiles.liveHistory(serverDir)) + sizeOf(WatchtowerFiles.liveHistoryTail(serverDir));
+    }
+
     /** One tail line, without the trailing newline. */
     static String tailLine(TailPoint p) {
         JsonObject o = new JsonObject();

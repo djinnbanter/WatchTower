@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "kotlinforforge",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics",
+      "at thedarkcolour.kotlinforforge.neoforge.KotlinLanguageLoader.loadMod(KotlinLanguageLoader.java:20)"
+    ]
+  }
+}

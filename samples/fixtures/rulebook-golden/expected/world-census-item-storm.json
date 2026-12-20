@@ -1,0 +1,303 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "analyze_no_rollups": {
+      "census_at": "2026-07-29T00:11:58Z",
+      "classifiers": [],
+      "correlated_with_mspt": false,
+      "correlation": {
+        "correlated": false,
+        "minutes": 0
+      },
+      "dimensions": [
+        {
+          "baseline": {
+            "chunks_p95": 0.0,
+            "entities_p50": 0.0,
+            "entities_p95": 0.0,
+            "sample_minutes": 0
+          },
+          "entities": 4210,
+          "forced_chunks": 24,
+          "id": "minecraft:overworld",
+          "items": 1840,
+          "items_baseline": null,
+          "label": "Overworld",
+          "living": 2100,
+          "loaded_chunks": 1180,
+          "players": 0,
+          "top_types": [
+            {
+              "count": 1840,
+              "type": "minecraft:item"
+            },
+            {
+              "count": 812,
+              "type": "minecraft:cow"
+            }
+          ],
+          "unattended": true
+        }
+      ],
+      "learning": true,
+      "streaks": {
+        "item_storm:minecraft:overworld": 1
+      }
+    },
+    "rich_baseline_scans": [
+      {
+        "classifiers": [],
+        "scan": 1,
+        "streaks": {
+          "item_storm:minecraft:overworld": 1,
+          "mob_spike:minecraft:overworld": 1
+        }
+      },
+      {
+        "classifiers": [],
+        "scan": 2,
+        "streaks": {
+          "item_storm:minecraft:overworld": 2,
+          "mob_spike:minecraft:overworld": 2
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "1,840 item entities in Overworld — 44% of entities there; total load is 2.2x quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Item storm in Overworld",
+            "kind": "item_storm",
+            "next_steps": [
+              "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+              "Look for broken item vacuum or overflow near forced chunks",
+              "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+            ],
+            "sustained_scans": 3
+          },
+          {
+            "detail": "2,100 living entities in Overworld — total load is 2.2x the quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Mob spike in Overworld",
+            "kind": "mob_spike",
+            "next_steps": [
+              "Check spawners, farms, and mob grinders in Overworld",
+              "Confirm entity cramming / despawn settings are intentional",
+              "Capture a Spark profile for entity type hotspots"
+            ],
+            "sustained_scans": 3
+          }
+        ],
+        "scan": 3,
+        "streaks": {
+          "item_storm:minecraft:overworld": 3,
+          "mob_spike:minecraft:overworld": 3
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "1,840 item entities in Overworld — 44% of entities there; total load is 2.2x quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Item storm in Overworld",
+            "kind": "item_storm",
+            "next_steps": [
+              "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+              "Look for broken item vacuum or overflow near forced chunks",
+              "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+            ],
+            "sustained_scans": 4
+          },
+          {
+            "detail": "2,100 living entities in Overworld — total load is 2.2x the quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Mob spike in Overworld",
+            "kind": "mob_spike",
+            "next_steps": [
+              "Check spawners, farms, and mob grinders in Overworld",
+              "Confirm entity cramming / despawn settings are intentional",
+              "Capture a Spark profile for entity type hotspots"
+            ],
+            "sustained_scans": 4
+          }
+        ],
+        "scan": 4,
+        "streaks": {
+          "item_storm:minecraft:overworld": 4,
+          "mob_spike:minecraft:overworld": 4
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "1,840 item entities in Overworld — 44% of entities there; total load is 2.2x quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Item storm in Overworld",
+            "kind": "item_storm",
+            "next_steps": [
+              "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+              "Look for broken item vacuum or overflow near forced chunks",
+              "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+            ],
+            "sustained_scans": 5
+          },
+          {
+            "detail": "2,100 living entities in Overworld — total load is 2.2x the quiet-hours normal.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Mob spike in Overworld",
+            "kind": "mob_spike",
+            "next_steps": [
+              "Check spawners, farms, and mob grinders in Overworld",
+              "Confirm entity cramming / despawn settings are intentional",
+              "Capture a Spark profile for entity type hotspots"
+            ],
+            "sustained_scans": 5
+          }
+        ],
+        "scan": 5,
+        "streaks": {
+          "item_storm:minecraft:overworld": 5,
+          "mob_spike:minecraft:overworld": 5
+        }
+      }
+    ],
+    "thin_baseline_learning_scans": [
+      {
+        "classifiers": [],
+        "scan": 1,
+        "streaks": {
+          "item_storm:minecraft:overworld": 1
+        }
+      },
+      {
+        "classifiers": [],
+        "scan": 2,
+        "streaks": {
+          "item_storm:minecraft:overworld": 2
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "1,840 item entities in Overworld — 44% of entities there.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Item storm in Overworld",
+            "kind": "item_storm",
+            "next_steps": [
+              "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+              "Look for broken item vacuum or overflow near forced chunks",
+              "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+            ],
+            "sustained_scans": 3
+          }
+        ],
+        "scan": 3,
+        "streaks": {
+          "item_storm:minecraft:overworld": 3
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "1,840 item entities in Overworld — 44% of entities there.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Item storm in Overworld",
+            "kind": "item_storm",
+            "next_steps": [
+              "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+              "Look for broken item vacuum or overflow near forced chunks",
+              "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+            ],
+            "sustained_scans": 4
+          }
+        ],
+        "scan": 4,
+        "streaks": {
+          "item_storm:minecraft:overworld": 4
+        }
+      },
+      {
+        "classifiers": [
+          {
+            "detail": "1,840 item entities in Overworld — 44% of entities there.",
+            "dimension": "minecraft:overworld",
+            "evidence": {
+              "entities": 4210,
+              "forced_chunks": 24,
+              "items": 1840,
+              "loaded_chunks": 1180
+            },
+            "headline": "Item storm in Overworld",
+            "kind": "item_storm",
+            "next_steps": [
+              "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+              "Look for broken item vacuum or overflow near forced chunks",
+              "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+            ],
+            "sustained_scans": 5
+          }
+        ],
+        "scan": 5,
+        "streaks": {
+          "item_storm:minecraft:overworld": 5
+        }
+      }
+    ]
+  },
+  "case": "world-census-item-storm",
+  "kind": "world_census",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

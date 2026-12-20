@@ -1,0 +1,15 @@
+# Three or more slow minutes with nobody online.
+id: insight.lag.idle
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: insights.idle_outliers.count
+  at_least: 3
+result:
+  severity: warning
+text:
+  title: Repeated idle lag
+  summary: "Slow minutes kept happening with an empty server."

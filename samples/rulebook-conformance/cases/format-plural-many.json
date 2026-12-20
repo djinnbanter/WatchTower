@@ -1,0 +1,80 @@
+{
+  "name": "format-plural-many",
+  "rule_yaml": "id: \"issue.conf.fmt-plural\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"mc.tps.overworld.mspt\"\n  above: 1\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Seen {crash.group.count:plural:crash:crashes}\"\n  fix_steps:\n    - \"Read the {crash.group.count:plural:report:reports} first\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "crash.group.count",
+        "type": "NUMBER",
+        "unit": "crashes",
+        "drComputable": true,
+        "planned": true
+      },
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/fmt-plural.yaml",
+        "rule": {
+          "id": "issue.conf.fmt-plural",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "mc.tps.overworld.mspt",
+            "above": 1
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Seen {crash.group.count:plural:crash:crashes}",
+            "fix_steps": [
+              "Read the {crash.group.count:plural:report:reports} first"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "mc.tps.overworld.mspt": 80,
+    "crash.group.count": 3
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"mc.tps.overworld.mspt\":\"80\"},\"priority\":50,\"result\":{\"severity\":\"warning\"},\"ruleId\":\"issue.conf.fmt-plural\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[\"Read the 3 reports first\"],\"summary\":\"Seen 3 crashes\",\"title\":\"Conformance title\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

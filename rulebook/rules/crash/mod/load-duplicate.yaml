@@ -1,0 +1,26 @@
+# The same mod is installed twice.
+# The duplicate-mods report only counts once the server failed to boot.
+id: crash.mod.load-duplicate
+shows_on: crashes
+priority: 920
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.boot_failed
+      equals: true
+    - fact: crash.text.scan
+      regex: '(?i)found duplicate mods:'
+    - fact: crash.text.scan
+      regex: '(?i)earlyloadingexception|modloadingexception'
+result:
+  type: mod_load_duplicate
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: One mod is installed twice.
+tests:
+  - must_match: [crash-mod-load-duplicate]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-load-duplicate-text]

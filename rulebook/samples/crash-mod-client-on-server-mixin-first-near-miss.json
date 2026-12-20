@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "Mixin failure while loading examplemod: MixinInitialisationError: Error initialising mixin config examplemod.mixins.json",
+      "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER"
+    ],
+    "crash.text.failure": [
+      "Mixin failure while loading examplemod: MixinInitialisationError: Error initialising mixin config examplemod.mixins.json",
+      "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER"
+    ]
+  }
+}

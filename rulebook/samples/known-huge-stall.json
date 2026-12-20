@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "silent_fail.kind": "known.huge-stall",
+    "silent_fail.severity": "info"
+  }
+}

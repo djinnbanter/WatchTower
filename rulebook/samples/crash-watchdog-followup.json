@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.is_watchdog": true,
+    "crash.group.incident_id": "inc-crash-2026-01-01_00.00.00-server.txt"
+  }
+}

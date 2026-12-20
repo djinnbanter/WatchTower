@@ -80,6 +80,14 @@ class JvmFlagsClassifierTest {
     }
 
     @Test
+    void largeHeapLineFollowsTheLimit() {
+        assertTrue(JvmFlagsClassifier.classify(AIKARS_STANDARD, 14.0, 20.0)
+                .get("large_heap_overrides_ok").getAsBoolean());
+        assertFalse(JvmFlagsClassifier.classify(AIKARS_STANDARD, 14.0, 12.0)
+                .get("large_heap_overrides_ok").getAsBoolean());
+    }
+
+    @Test
     void classifiesBruceG1() {
         JsonObject r = JvmFlagsClassifier.classify(BRUCE_G1);
         assertEquals(JvmFlagsClassifier.PROFILE_G1_BRUCE, r.get("flags_profile").getAsString());
@@ -160,8 +168,8 @@ class JvmFlagsClassifierTest {
     @Test
     void missingFlagsPasteMapsKeysToTokens() {
         assertEquals("-XX:+UseG1GC", JvmFlagsClassifier.pasteTokenForMissingKey("UseG1GC"));
-        assertEquals("-XX:MaxGCPauseMillis=200",
-                JvmFlagsClassifier.pasteTokenForMissingKey("MaxGCPauseMillis=200"));
+        assertNull(JvmFlagsClassifier.pasteTokenForMissingKey("MaxGCPauseMillis=200"));
+        assertNull(JvmFlagsClassifier.pasteTokenForMissingKey("ParallelRefProcEnabled"));
         assertNull(JvmFlagsClassifier.pasteTokenForMissingKey("Xms=Xmx"));
 
         JsonObject r = JvmFlagsClassifier.classify(List.of("-Xmx8G"));
@@ -178,11 +186,11 @@ class JvmFlagsClassifierTest {
     @Test
     void largeHeapFlagsSmallReserveAsMissing() {
         JsonObject gaps = JvmFlagsClassifier.aikarBaselineGaps(
-                List.of("-Xms16G", "-Xmx16G", "-XX:+UseG1GC", "-XX:MaxGCPauseMillis=200",
+                List.of("-Xms16G", "-Xmx16G", "-XX:+UseG1GC",
                         "-XX:G1NewSizePercent=40", "-XX:G1MaxNewSizePercent=50",
                         "-XX:G1HeapRegionSize=16M", "-XX:G1ReservePercent=20",
                         "-XX:InitiatingHeapOccupancyPercent=20",
-                        "-XX:+ParallelRefProcEnabled", "-XX:+DisableExplicitGC", "-XX:+AlwaysPreTouch",
+                        "-XX:+DisableExplicitGC", "-XX:+AlwaysPreTouch",
                         "-XX:+UnlockExperimentalVMOptions", "-XX:G1MixedGCLiveThresholdPercent=90",
                         "-XX:G1RSetUpdatingPauseTimePercent=5", "-XX:SurvivorRatio=32",
                         "-XX:+PerfDisableSharedMem", "-XX:MaxTenuringThreshold=1",

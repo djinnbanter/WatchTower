@@ -1,0 +1,18 @@
+# Slow minutes grew against a prior period that had some.
+id: insight.lag.outliers-up
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: insights.outliers.delta
+      above: 0
+    - fact: insights.outliers.prior
+      above: 0
+result:
+  severity: warning
+text:
+  title: More slow minutes than the last period
+  summary: "Slow minutes are up on the prior window."

@@ -12,6 +12,7 @@ import {
   loadExample,
 } from './analyze/ingest.js';
 import { runAnalysis } from './analyze/run.js';
+import { chooseRulebook, loadBuiltinBundle } from './analyze/rulebook/bundleSource.js';
 import { renderModForensicsPanel } from './analyze/modForensicsPanel.js';
 
 window.WatchtowerModForensics = { renderModForensicsPanel };
@@ -23,11 +24,11 @@ const CLI_CMD = `# go to your server mods folder
 cd /path/to/your/server/mods
 
 # build the recovery zip (one file)
-java -jar watchtower-cli-1.0.0.jar dr`;
+java -jar watchtower-cli-1.0.0-beta.24.jar dr`;
 
 const CLI_CMD_TMP = `# panel blocks writes? use host /tmp instead
 cd /path/to/your/server/mods
-java -jar watchtower-cli-1.0.0.jar dr --out /tmp`;
+java -jar watchtower-cli-1.0.0-beta.24.jar dr --out /tmp`;
 
 let pendingBundle = null;
 let pendingBriefText = null;
@@ -125,6 +126,16 @@ async function setBundle(bundle) {
     : 'Select files or load an example in Other options.');
 }
 
+/** The rulebook line for a pack that was not analysed here: which book applies, and whether its signature was checked. */
+async function rulebookInfo(packCopy) {
+  try {
+    const chosen = chooseRulebook(await loadBuiltinBundle(), packCopy || null);
+    return { version: chosen.bundle.version, source: chosen.source, signature: chosen.signature };
+  } catch {
+    return null;
+  }
+}
+
 async function showResults(facts, brief, warnings, options = {}) {
   const opts = typeof options === 'string' ? { ingestSource: options } : options;
   await saveLastRun(facts, brief);
@@ -160,6 +171,7 @@ async function loadDrBundle(file) {
       manifest: result.manifest,
       correlation: result.correlation,
       gunzipSync: result.gunzipSync,
+      rulebook: await rulebookInfo(result.rulebook),
     });
     if (result.warnings?.length) {
       DrApp.showToast(result.warnings[0]);
@@ -218,6 +230,7 @@ async function handleZip(file) {
       manifest: result.manifest,
       correlation: result.correlation,
       gunzipSync: result.gunzipSync,
+      rulebook: await rulebookInfo(result.rulebook),
     });
   } catch {
     showView('ingest');
@@ -233,10 +246,13 @@ async function runLocalAnalysis() {
   if (!pendingBundle) return;
   setLoadingScreen('Analyzing logs…', 'Scanning crash reports and latest.log…');
   try {
-    const { facts, brief, warnings } = await runAnalysis(pendingBundle, {
+    const { facts, brief, warnings, rulebook } = await runAnalysis(pendingBundle, {
       loader: els.inputLoader?.value || 'neoforge',
     });
-    await showResults(facts, brief, warnings, { ingestSource: 'local' });
+    await showResults(facts, brief, warnings, {
+      ingestSource: 'local',
+      rulebook: rulebook?.version ? rulebook : null,
+    });
   } catch (e) {
     console.error(e);
     showView('ingest');

@@ -1,0 +1,34 @@
+# The JVM heap is the limit. This is step 1 of the GC verdict tree, the one that wins over every other step:
+# heap at or over the danger line; heap at or over the warn line while the pressure has been sustained; or
+# heap at or over the warn line with the pause at its line (spec 9.4, the gap that read "healthy").
+# The heap is the reading after the last collection (jvm.heap_after_gc_pct), never the peak before it.
+# A missing heap number matches no branch. The word is read by the JVM health card, the RAM sizing check
+# and the GC pressure issue. It is advice only: it never makes an Overview card.
+id: advice.gc.heap-bound
+shows_on: advice
+priority: 400
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: jvm.heap_after_gc_pct
+      above: {limit: limit.band.heap_pct.danger}
+    - all:
+        - fact: gc.sustained_heap_pressure
+          equals: true
+        - fact: jvm.heap_after_gc_pct
+          at_least: {limit: limit.band.heap_pct.warn}
+    - all:
+        - fact: jvm.heap_after_gc_pct
+          at_least: {limit: limit.band.heap_pct.warn}
+        - fact: gc.pause_pct
+          at_least: {limit: limit.gc.pause_pct}
+result:
+  verdict: heap_bound
+  severity: warning
+  data:
+    family: gc.verdict
+text:
+  title: Heap is the limit
+  summary: The heap is close to full, so the game spends its time making room instead of ticking.

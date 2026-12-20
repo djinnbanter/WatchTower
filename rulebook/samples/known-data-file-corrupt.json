@@ -1,0 +1,5 @@
+{
+  "synthetic": true,
+  "scope": { "minecraft": "1.21.1", "loader": "neoforge" },
+  "facts": { "silent_fail.kind": "known.data-file-corrupt", "silent_fail.severity": "warning" }
+}

@@ -1,0 +1,31 @@
+# The mods loaded by the latest failed start differ from the last successful start. This is the old DR check
+# MOD_SET_CHANGED, moved into the rulebook under a new id (R15b call 5). It is critical when an added or updated
+# mod is already named in another issue of the same report. Only the DR command raises it; the live scan never
+# runs this rule.
+id: issue.mod.set-changed
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: report.dr.mods_added
+      above: 0
+    - fact: report.dr.mods_removed
+      above: 0
+    - fact: report.dr.mods_updated
+      above: 0
+result:
+  link: mods
+  window: report
+  severity:
+    cases:
+      - when:
+          fact: report.dr.changed_mod_in_issue
+          equals: true
+        severity: critical
+    else: warning
+text:
+  title: Mod set changed
+  summary: "Mods were added, removed or updated since the last successful start. Review the changes first."

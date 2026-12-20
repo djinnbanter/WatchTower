@@ -1,15 +1,16 @@
 package dev.mcstatus.watchtower;
 
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import dev.mcstatus.watchtower.core.ops.OpsCacheWriter;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.runtime.JobFailures;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
+import dev.mcstatus.watchtower.runtime.JobHandle;
+import dev.mcstatus.watchtower.runtime.Owner;
 import dev.mcstatus.watchtower.runtime.ServerContext;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -18,12 +19,15 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class PlayerDirectoryPollScheduler {
 
     private static final PlayerDirectoryPollScheduler INSTANCE = new PlayerDirectoryPollScheduler();
-    private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(r -> {
-        Thread t = new Thread(r, "watchtower-player-directory");
-        t.setDaemon(true);
-        return t;
-    });
-    private final AtomicReference<ScheduledFuture<?>> future = new AtomicReference<>();
+    static final String JOB = "player-directory";
+
+    /** First tick after bind, so the player list fills soon after boot. Tests shorten it. */
+    static volatile Duration firstTickDelay = Duration.ofSeconds(5);
+    /** Test hook: runs after the scan and before the publish. */
+    static volatile Runnable afterScanForTest;
+
+    /** The live schedule, a periodic world job on {@link CurrentJobs}; cancelling it ends its thread. */
+    private final AtomicReference<JobHandle> future = new AtomicReference<>();
     private volatile ServerContext server;
 
     private PlayerDirectoryPollScheduler() {
@@ -33,17 +37,17 @@ public final class PlayerDirectoryPollScheduler {
         return INSTANCE;
     }
 
-    public void bind(ServerContext server) {
+    public synchronized void bind(ServerContext server) {
         this.server = server;
         refreshSchedule();
     }
 
-    public void unbind() {
+    public synchronized void unbind() {
         stop();
         server = null;
     }
 
-    public void refreshSchedule() {
+    public synchronized void refreshSchedule() {
         stop();
         ServerContext s = server;
         if (s == null) {
@@ -55,32 +59,52 @@ public final class PlayerDirectoryPollScheduler {
             sec = config.playerDirectoryPollSec();
         } catch (Exception ignored) {
         }
-        future.set(executor.scheduleWithFixedDelay(() -> {
-            try {
-                tick();
-            } catch (Exception e) {
-                ModRuntime.logger().debug("Player directory poll failed: {}", e.toString());
-            }
-        }, Math.min(120, sec), sec, TimeUnit.SECONDS));
-    }
-
-    private void stop() {
-        ScheduledFuture<?> f = future.getAndSet(null);
-        if (f != null) {
-            f.cancel(false);
+        try {
+            future.set(CurrentJobs.get().periodic(JOB, Owner.WORLD,
+                    Duration.ofSeconds(sec), firstDelay(sec), () -> {
+                        try {
+                            tick();
+                        } catch (Exception e) {
+                            ModRuntime.logger().debug("Player directory poll failed: {}", e.toString());
+                            throw JobFailures.unchecked(e);
+                        }
+                    }));
+        } catch (RuntimeException refused) {
+            ModRuntime.logger().debug("Player directory poll not scheduled: {}", refused.toString());
         }
     }
 
-    private void tick() throws Exception {
+    private static Duration firstDelay(int sec) {
+        Duration every = Duration.ofSeconds(sec);
+        Duration first = firstTickDelay;
+        return first.compareTo(every) < 0 ? first : every;
+    }
+
+    private void stop() {
+        JobHandle f = future.getAndSet(null);
+        if (f != null) {
+            f.cancel();
+        }
+    }
+
+    void tick() throws Exception {
         ServerContext s = server;
         if (s == null) {
             return;
         }
-        String serverDir = s.serverDirectory().toAbsolutePath().toString();
         JsonObject directory = PlayerRosterService.scanRoster(s);
+        // collect() always adds the header fields today; an empty answer is never published over a good list.
         if (directory == null || directory.size() == 0) {
             return;
         }
-        OpsCacheWriter.mutate(WatchtowerStores.ops(s), cache -> cache.add("player_directory", directory));
+        Runnable hook = afterScanForTest;
+        if (hook != null) {
+            hook.run();
+        }
+        if (server != s) {
+            return;
+        }
+        PlayerRosterService.get().publish(directory);
+        OpsCacheWriter.mutate(StorageHandles.opsStoreForServer(s.serverDirectory()), cache -> cache.add("player_directory", directory));
     }
 }

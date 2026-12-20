@@ -1,0 +1,53 @@
+# Settings advice: the value is too low or switched off. max-tick-time raises for 0 and for any negative number other than -1, as the settings advice always has (the startup audit calls those odd).
+id: advice.properties.settings-raising
+shows_on: advice
+priority: 650
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+      - fact: properties.row.key
+        equals: view-distance
+      - fact: properties.row.value_num
+        at_least: 0
+      - fact: properties.row.value_num
+        at_most: {limit: limit.properties.view_distance.raise_max}
+    - all:
+      - fact: properties.row.key
+        equals: simulation-distance
+      - fact: properties.row.value_num
+        at_least: 0
+      - fact: properties.row.value_num
+        at_most: {limit: limit.properties.simulation_distance.raise_max}
+    - all:
+      - fact: properties.row.key
+        in: [player-idle-timeout, pause-when-empty-seconds, network-compression-threshold]
+      - fact: properties.row.value_num
+        equals: 0
+    - all:
+      - fact: properties.row.key
+        equals: max-tick-time
+      - fact: properties.row.value_num
+        below: -1
+    - all:
+      - fact: properties.row.key
+        equals: max-tick-time
+      - fact: properties.row.value_num
+        at_least: 0
+      - fact: properties.row.value_num
+        below: {limit: limit.properties.max_tick_time.fine_min}
+    - all:
+      - fact: properties.row.key
+        equals: use-native-transport
+      - fact: properties.row.value_bool
+        equals: false
+result:
+  verdict: consider_raising
+  severity: info
+  data:
+    family: properties.settings
+text:
+  title: Consider raising
+  summary: The value is lower than usual or switched off, so raising it may help.

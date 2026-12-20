@@ -1,0 +1,9 @@
+{
+  "route": "/api/onboarding/wizard",
+  "fields": {
+    "damaged": {"types":["boolean"],"optional":true,"source":"live"},
+    "message": {"types":["string"],"optional":true,"source":"live"},
+    "saved": ["boolean"],
+    "state": {"types":["object"],"optional":true,"source":"live"}
+  }
+}

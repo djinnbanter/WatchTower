@@ -1,0 +1,76 @@
+# Where memory and startup flags are set on the setup the owner runs on (a panel or a hosting provider). HostMemorySteps picks the ids.
+# These lines say WHERE a setting lives, never which way to move it: the card's own steps give the direction.
+# Only setups whose menu names were checked against the panel's source or the host's help page get their own lines.
+# Every other setup reads the generic lines for its kind, or the unknown line when the setup is not known.
+# A rented host's first line says memory comes with the plan, because the owner cannot change it from inside the server.
+# A server on the owner's own machine (the "self" choice) has no lines here: the card already names user_jvm_args.txt.
+- name: text.host.memory.pterodactyl_1
+  text: "In Pterodactyl, the server's memory limit is Allocated Memory, under Build Configuration on the server's admin page."
+- name: text.host.memory.pterodactyl_2
+  text: "If you use the stock Forge egg, the Java heap follows Allocated Memory, so no -Xmx flag is needed there."
+- name: text.host.memory.pterodactyl_3
+  text: "Other startup settings are on the server's Startup page."
+- name: text.host.memory.pelican_1
+  text: "In Pelican, the server's memory limit is Memory Limit, under Resource Limits."
+- name: text.host.memory.pelican_2
+  text: "Wings adds overhead to that value when it creates the container, and Java also uses memory outside the heap."
+- name: text.host.memory.pelican_3
+  text: "The startup command, where Java flags go, is the setting labelled Startup Command."
+- name: text.host.memory.amp_1
+  text: "In AMP, open the instance, then Configuration, Minecraft, Java and Memory. The memory limit there is the Java maximum heap."
+- name: text.host.memory.amp_2
+  text: "Extra flags go in Additional Java Options. Leave -Xms and -Xmx out of it, because AMP adds those itself."
+- name: text.host.memory.docker_1
+  text: "With the itzg Minecraft image, the Java heap is the MEMORY environment variable."
+- name: text.host.memory.docker_2
+  text: "The container's own memory limit is a separate setting and needs about 25 percent more than the heap, because Java also uses memory outside the heap."
+- name: text.host.memory.docker_3
+  text: "Extra flags go in JVM_OPTS, or in JVM_XX_OPTS for -XX flags."
+- name: text.host.memory.multicraft_1
+  text: "In Multicraft, the server's memory is the Memory setting in the server settings."
+- name: text.host.memory.multicraft_2
+  text: "If you cannot change it, Owner set Server Memory is switched off for your account, so ask your host."
+- name: text.host.memory.crafty_1
+  text: "In Crafty Controller, the heap is the -Xmx flag in the server's Server Execution Command."
+- name: text.host.memory.crafty_2
+  text: "On NeoForge and Forge the heap can also be set in user_jvm_args.txt in the server folder."
+- name: text.host.memory.shockbyte_1
+  text: "Memory comes with your Shockbyte plan, so a bigger plan or Shockbyte support is how to get more."
+- name: text.host.memory.shockbyte_2
+  text: "Shockbyte locks memory flags on standard plans, so adding -Xmx in Startup Parameters will not change it."
+- name: text.host.memory.shockbyte_3
+  text: "Other flags go in Startup Parameters on the Config tab, separated by spaces. Stop the server first, then save and restart."
+- name: text.host.memory.exaroton_1
+  text: "Ask exaroton support how the server gets more memory, since WatchTower has not checked that on their site."
+- name: text.host.memory.exaroton_2
+  text: "Extra flags go in Startup arguments on the server's Options page, separated by spaces. That field is not on the free trial."
+- name: text.host.memory.winternode_1
+  text: "Memory comes with your WinterNode plan, so a bigger plan or WinterNode support is how to get more."
+- name: text.host.memory.winternode_2
+  text: "Under Server Options, Max Heap Size Percentage sets how much of that memory Java may use for its heap, and JVM Flags holds extra flags."
+- name: text.host.memory.winternode_3
+  text: "The Startup Command is generated and cannot be edited."
+- name: text.host.memory.berrybyte_1
+  text: "Memory comes with your BerryByte plan, so a bigger plan or BerryByte support is how to get more."
+- name: text.host.memory.berrybyte_2
+  text: "Settings, Startup shows the command read-only and BerryByte applies its own flags, so open a support ticket if you need a custom startup command."
+- name: text.host.memory.panel_generic_1
+  text: "Find the memory limit for this server in your panel, if the panel sets one."
+- name: text.host.memory.panel_generic_2
+  text: "The Java heap is -Xmx in the startup command or in user_jvm_args.txt, and the panel's limit needs room above it, because Java also uses memory outside the heap."
+- name: text.host.memory.panel_generic_3
+  text: "Check the panel's startup settings for where extra Java flags go, since WatchTower has not confirmed that path for this panel."
+- name: text.host.memory.host_generic_1
+  args: [name]
+  text: "Memory comes with your plan at {name}, so a bigger plan or {name} support is how to get more."
+- name: text.host.memory.host_generic_2
+  args: [name]
+  text: "Ask {name} support where startup flags such as -Xmx are set, since WatchTower has not checked their panel."
+- name: text.host.memory.other_host_1
+  text: "Memory comes with your hosting plan, so a bigger plan or your host's support is how to get more."
+- name: text.host.memory.other_host_2
+  text: "Ask your host's support where startup flags such as -Xmx are set, since WatchTower has not checked their panel."
+- name: text.host.memory.unknown_1
+  text: "WatchTower could not tell where this server runs. Pick your panel or host in Settings to get steps that fit."
+- name: text.host.choice_refused
+  text: "That is not a setup WatchTower knows. Pick one from the list, or choose auto."

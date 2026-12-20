@@ -1,0 +1,17 @@
+# A crash report in the lookback window has not been reviewed yet. This is the old report check CRASH_REPORT.
+# The row is historical when every unreviewed crash is older than the current server start; Java decides that.
+id: issue.crash.report-waiting
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.crash.unreviewed_count
+  above: 0
+result:
+  severity: critical
+  window: report
+text:
+  title: Crash files on disk
+  summary: "New crash report(s) in lookback window: {report.crash.unreviewed_count} not reviewed yet."

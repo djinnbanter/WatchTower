@@ -1,0 +1,2 @@
+- name: list.mods.hint_infrastructure
+  items: [forgeconfigapiport, architectury, mixinextras, fabric-api, fabric-api-base, fabric-lifecycle-events-v1, fabric-resource-loader-v0, fabric-registry-sync-v0, fabric-networking-api-v1, fabric-command-api-v2, fabric-entity-events-v1, cloth_config, cloth-config, modmenu]

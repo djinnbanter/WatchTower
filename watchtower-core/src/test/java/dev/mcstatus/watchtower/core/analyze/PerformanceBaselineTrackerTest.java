@@ -54,6 +54,14 @@ class PerformanceBaselineTrackerTest {
     }
 
     @Test
+    void evaluate_noBaselineYetSaysWhatHappensNext() {
+        JsonObject eval = PerformanceBaselineTracker.evaluate(null, healthyRows(10, 20.0, 40.0, 50.0), 10.0, null);
+        assertEquals("No performance baseline yet", eval.get("label").getAsString());
+        assertEquals("WatchTower will capture one after a healthy stretch, or set one manually.",
+                eval.get("detail").getAsString());
+    }
+
+    @Test
     void evaluate_quietBelowThreshold() {
         JsonObject baseline = PerformanceBaselineTracker.buildBaselineBlob(
                 healthyRows(120, 20.0, 40.0, 50.0), "auto", 24);

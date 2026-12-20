@@ -1,0 +1,107 @@
+{
+  "name": "severity-cases",
+  "rule_yaml": "id: \"issue.conf.severity-cases\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"mc.tps.overworld.mspt\"\n  above: 50\nresult:\n  severity:\n    cases:\n      - when:\n          fact: \"system.disk_use_pct\"\n          at_least: 90\n        severity: \"critical\"\n      - when:\n          fact: \"mc.tps.overworld.mspt\"\n          at_least: 200\n        severity: \"critical\"\n      - when:\n          fact: \"mc.tps.overworld.mspt\"\n          at_least: 100\n        severity: \"warning\"\n      - when:\n          fact: \"mc.tps.overworld.mspt\"\n          at_least: 60\n        severity: \"info\"\n    else: \"info\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      },
+      {
+        "name": "system.disk_use_pct",
+        "type": "NUMBER",
+        "unit": "%",
+        "drComputable": false
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/severity-cases.yaml",
+        "rule": {
+          "id": "issue.conf.severity-cases",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "mc.tps.overworld.mspt",
+            "above": 50
+          },
+          "result": {
+            "severity": {
+              "cases": [
+                {
+                  "when": {
+                    "fact": "system.disk_use_pct",
+                    "at_least": 90
+                  },
+                  "severity": "critical"
+                },
+                {
+                  "when": {
+                    "fact": "mc.tps.overworld.mspt",
+                    "at_least": 200
+                  },
+                  "severity": "critical"
+                },
+                {
+                  "when": {
+                    "fact": "mc.tps.overworld.mspt",
+                    "at_least": 100
+                  },
+                  "severity": "warning"
+                },
+                {
+                  "when": {
+                    "fact": "mc.tps.overworld.mspt",
+                    "at_least": 60
+                  },
+                  "severity": "info"
+                }
+              ],
+              "else": "info"
+            }
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "mc.tps.overworld.mspt": 150.5
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"mc.tps.overworld.mspt\":\"150.5\"},\"priority\":50,\"result\":{\"severity\":\"warning\"},\"ruleId\":\"issue.conf.severity-cases\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"Conformance summary\",\"title\":\"Conformance title\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

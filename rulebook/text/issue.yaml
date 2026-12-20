@@ -1,0 +1,289 @@
+# Sentences of the live issue list (IssuesLiveEvaluators): the fallback message when the ops cache gives none, and the fix steps the evaluator adds itself. Issue ids stay in Java until R11.
+- name: text.issue.lag_default
+  text: "Tick lag detected"
+- name: text.issue.log_stale_default
+  text: "Server log looks stale — the process may have stopped writing."
+- name: text.issue.disk_fill_default
+  text: "Disk may fill at the current growth rate."
+- name: text.issue.disk_jump_default
+  text: "Sudden disk free-space drop detected."
+- name: text.issue.backup_stale_days
+  args: [days]
+  text: "No backup in the last {days:plural:day:days}."
+- name: text.issue.backup_stale_hours
+  args: [hours]
+  text: "No backup in the last {hours:plural:hour:hours}."
+- name: text.issue.backup_stale_hours_part
+  args: [hours]
+  text: "No backup in the last {hours} hours."
+- name: text.issue.backup_verify_failed
+  args: [status]
+  text: "Newest backup failed integrity check ({status})."
+- name: text.issue.backup_verify_failed_file
+  args: [status, file]
+  text: "Newest backup failed integrity check ({status}): {file}"
+- name: text.issue.data_files_one
+  args: [names]
+  text: "{names} has data files the game could not load. The world still loads, but some of its items may drop nothing or have no recipe."
+- name: text.issue.data_files_many
+  args: [count, names]
+  text: "{count} mods have data files the game could not load: {names}. The world still loads, but some of their items may drop nothing or have no recipe."
+- name: text.issue.data_files_line
+  args: [mod, count, kind, file]
+  text: "{mod}: {count} log lines. First one: the {kind} {file}."
+- name: text.issue.data_files_line_bare
+  args: [mod, count]
+  text: "{mod}: {count} log lines."
+- name: text.issue.names_and
+  args: [head, last]
+  text: "{head} and {last}"
+- name: text.issue.names_more
+  args: [names, more]
+  text: "{names} and {more} more"
+- name: text.issue.mod_issue_default
+  text: "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it."
+- name: text.issue.forensics_corrupt_jar_path
+  args: [path, reason]
+  text: "Corrupt mod jar detected: {path} ({reason}). Stop the server, download it again from the mod's page, replace the file in mods/, and keep the old copy until the server starts."
+- name: text.issue.forensics_corrupt_jar
+  args: [reason]
+  text: "Corrupt mod jar detected ({reason}). Stop the server, download it again from the mod's page, replace the file in mods/, and keep the old copy until the server starts."
+- name: text.issue.forensics_index_stale
+  text: "WatchTower's list of mod classes is older than your mods folder, so class-name lookups may miss new mods. Nothing is wrong with the server."
+- name: text.issue.dr_crash_loop_attempts
+  args: [attempts]
+  text: "{attempts} restart attempts since last successful start — server appears stuck in a crash loop."
+- name: text.issue.dr_crash_loop_signals
+  text: "Multiple failure signals detected since last successful start."
+- name: text.issue.dr_crash_loop_mod
+  args: [mod]
+  text: "Repeated mod signal: {mod}."
+- name: text.issue.dr_crash_loop_fix
+  text: "Fix the root cause (often a mod or config from the latest crash/log), then restart once."
+- name: text.issue.dr_report_missing
+  args: [count]
+  text: "{count} restart attempt(s) show failure in logs but no crash report was written."
+- name: text.issue.dr_report_missing_fix
+  text: "Check panel/OOM killer logs; crash-reports/ may be empty for hard kills — use bundled regular/debug logs."
+- name: text.issue.dr_server_rules_failed
+  args: [reason]
+  text: "The server checks could not run, so this report may be missing a 'server stopped' or 'server not running' row: {reason}"
+- name: text.issue.dr_mod_set_changed
+  args: [changes]
+  text: "Mod set changed since last successful start: {changes}"
+- name: text.issue.dr_mods_added
+  args: [count]
+  text: "+{count} added"
+- name: text.issue.dr_mods_removed
+  args: [count]
+  text: "-{count} removed"
+- name: text.issue.dr_mods_updated
+  args: [count]
+  text: "~{count} updated"
+- name: text.issue.dr_mod_set_fix_review
+  text: "Review added/removed/updated mods since the last successful boot."
+- name: text.issue.dr_mod_set_fix_revert
+  text: "Revert recent mod changes and restart the server."
+- name: text.issue.client_on_server_default
+  args: [label]
+  text: "{label} looks like a mod for the game client. WatchTower found no failure of it on this server."
+- name: text.issue.client_on_server_reason
+  args: [label, reason]
+  text: "{label} looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: {reason}"
+- name: text.issue.client_on_server_advice
+  text: "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+- name: text.issue.external_kill_oom
+  text: "Killed by the OS out-of-memory killer"
+- name: text.issue.external_kill_panel
+  text: "Force-killed from outside the server"
+- name: text.issue.external_kill_other
+  args: [subtype]
+  text: "External kill ({subtype})"
+- name: text.issue.external_kill_fix
+  text: "Open Crashes for the full external-kill fix plan."
+- name: text.issue.world_risk_disabled
+  args: [mod]
+  text: "Disabled mod {mod} still looks tied to the world"
+- name: text.issue.world_risk_disabled_jar
+  args: [mod, jar]
+  text: "Disabled mod {mod} still looks tied to the world ({jar})"
+- name: text.issue.world_risk_evidence
+  args: [reason]
+  text: "Evidence: {reason}"
+- name: text.issue.soft_hang_stall
+  args: [seconds, phase]
+  text: "Server tick frozen for {seconds}s (phase: {phase})"
+- name: text.issue.soft_hang_nostall
+  args: [phase]
+  text: "Server tick frozen (phase: {phase})"
+- name: text.issue.soft_hang_with_cause
+  args: [message, cause]
+  text: "{message} — {cause}"
+- name: text.issue.soft_hang_with_dump
+  args: [message]
+  text: "{message} — hang dump saved"
+- name: text.issue.soft_hang_step_saving
+  text: "Check whether a world save or disk I/O is stuck."
+- name: text.issue.soft_hang_step_world_gen
+  text: "Check pregen / chunk loading / worldgen mods."
+- name: text.issue.soft_hang_step_entity_tick
+  text: "Check dense entity farms, mob caps, or entity-heavy mods."
+- name: text.issue.soft_hang_step_network
+  text: "Check connection handling / proxy / network mods."
+- name: text.issue.soft_hang_step_deadlock
+  text: "Capture a Support pack; a careful restart may be needed — WatchTower will not restart for you."
+- name: text.issue.soft_hang_step_default
+  text: "Check whether a world save or pregen is stuck."
+- name: text.issue.soft_hang_step_suspect
+  args: [mod]
+  text: "Hang dump hint points at {mod} — treat as a lead, not proof."
+- name: text.issue.soft_hang_step_dump
+  text: "Open the hang dump under watchtower/hangs/."
+- name: text.issue.soft_hang_step_dump_maybe
+  text: "If hang dumps are enabled, open the file under watchtower/hangs/."
+- name: text.issue.script_default_title
+  text: "Silent script/datapack failure"
+- name: text.issue.script_with_path
+  args: [title, path]
+  text: "{title} — `{path}`"
+- name: text.issue.join_rejected
+  args: [names, kind]
+  text: "Join rejected — {names} ({kind})"
+- name: text.issue.join_one
+  args: [player, names, kind]
+  text: "{player} can't join — {names} ({kind})"
+- name: text.issue.join_other
+  args: [player, names, kind]
+  text: "{player} and 1 other can't join — {names} ({kind})"
+- name: text.issue.join_others
+  args: [player, count, names, kind]
+  text: "{player} and {count} others can't join — {names} ({kind})"
+# No mod is named (an "Incompatible client!" line): the label would only repeat itself.
+- name: text.issue.join_unnamed_rejected
+  text: "Join rejected: the player's mods do not match the server"
+- name: text.issue.join_unnamed_one
+  args: [player]
+  text: "{player} can't join: their mods do not match the server"
+- name: text.issue.join_unnamed_other
+  args: [player]
+  text: "{player} and 1 other can't join: their mods do not match the server"
+- name: text.issue.join_unnamed_others
+  args: [player, count]
+  text: "{player} and {count} others can't join: their mods do not match the server"
+- name: text.issue.join_kind_mismatched_channel
+  text: "mismatched channels"
+- name: text.issue.join_kind_missing_mod
+  text: "missing mods"
+- name: text.issue.join_kind_wrong_version
+  text: "wrong mod versions"
+- name: text.issue.join_kind_registry
+  text: "registry mismatch"
+- name: text.issue.join_kind_default
+  text: "pack sync mismatch"
+# The one issue list the server sends (IssueListBuilder): rows the Desk used to build itself.
+- name: text.issue.list.lag_title
+  text: "Lag incident"
+- name: text.issue.list.mod_title
+  text: "Mod issue"
+- name: text.issue.list.log_stale_title
+  text: "Log output stale"
+- name: text.issue.list.log_stale_summary
+  text: "Server log has not been written recently."
+- name: text.issue.list.log_stale_reviewed
+  text: "Marked reviewed."
+- name: text.issue.list.log_stale_gap
+  args: [minutes]
+  text: "{minutes:int} minutes since latest.log was last written"
+- name: text.issue.list.log_stale_step_1
+  text: "Confirm the server is still writing latest.log"
+- name: text.issue.list.log_stale_step_2
+  text: "Check disk space and file permissions on the logs folder"
+- name: text.issue.list.log_stale_step_3
+  text: "Restart only if players confirm the server is frozen and the Java process is not using CPU."
+- name: text.issue.list.boot_warn_title
+  args: [title, mod]
+  text: "{title} · {mod}"
+- name: text.issue.list.boot_warn_count
+  args: [title, n]
+  text: "{title}, {n:plural:line:lines} in the startup log"
+- name: text.issue.list.boot_err_title
+  args: [mod, title]
+  text: "{mod} — {title}"
+- name: text.issue.list.boot_sample
+  args: [sample]
+  text: "Sample: {sample}"
+- name: text.issue.list.boot_step_mods
+  text: "Open Mods to inspect the jar / load order."
+- name: text.issue.list.boot_step_configs
+  text: "Open Insights → Configs for related settings."
+- name: text.issue.list.boot_step_logs
+  text: "Check latest.log around Done! for the full stack."
+- name: text.issue.list.boot_err_blocking
+  text: "This blocked a clean boot — remove or replace the jar, then restart."
+- name: text.issue.list.boot_err_nonblocking
+  text: "Non-blocking — server reached Done!, but fix or remove the jar before the next restart."
+- name: text.issue.list.boot_err_open_mods
+  text: "Open Mods for jar metadata and recent log errors."
+- name: text.issue.list.crash_groups_title
+  args: [n]
+  text: "{n:plural:crash needs:crashes need} review"
+- name: text.issue.list.crash_report_title_one
+  args: [n]
+  text: "{n} crash report needs review"
+- name: text.issue.list.crash_reports_title
+  args: [n]
+  text: "{n} crash reports need review"
+- name: text.issue.list.crash_groups_label
+  text: "Crashes need review"
+- name: text.issue.list.crash_reports_label
+  text: "Crash reports need review"
+- name: text.issue.list.crash_detail
+  text: "Open Crashes for the numbered fix plan — Issues only tracks open review."
+- name: text.issue.list.crash_hint
+  text: "Crash forensics and Fix/Evidence live on the Crashes tab."
+- name: text.issue.list.soft_hang_stalled
+  args: [seconds]
+  text: "Stalled about {seconds}s"
+- name: text.issue.list.soft_hang_phase
+  args: [phase]
+  text: "Phase: {phase}"
+- name: text.issue.list.soft_hang_dump
+  args: [path]
+  text: "Hang dump: {path}"
+- name: text.issue.list.soft_hang_no_dump
+  text: "No hang dump on disk (enable SOFT_HANG_THREAD_DUMP to capture one)."
+# World pressure words that WorldPressureAnalyzer wrote as Java literals (R64 task 7). Counts and shares come in already written out, with thousands separators, as the Java did.
+- name: text.issue.world.method
+  text: "quiet=p95 during Schedule quiet hours; busy=p95 during busy hours; peak=max minute in window"
+- name: text.issue.world.item_storm_headline
+  args: [label]
+  text: "Item storm in {label}"
+- name: text.issue.world.item_storm_step_1
+  args: [label]
+  text: "Fly to the busiest chunks in {label} and check hoppers/void filters on item farms"
+- name: text.issue.world.item_storm_step_2
+  text: "Look for broken item vacuum or overflow near forced chunks"
+- name: text.issue.world.item_storm_step_3
+  text: "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+- name: text.issue.world.item_storm_detail_learning
+  args: [items, label, share]
+  text: "{items} item entities in {label} — {share}% of entities there."
+- name: text.issue.world.item_storm_detail
+  args: [items, label, share, load]
+  text: "{items} item entities in {label} — {share}% of entities there; total load is {load}x quiet-hours normal."
+- name: text.issue.world.item_storm_pile
+  args: [count, chunk_x, chunk_z, x, y, z]
+  text: "Biggest pile: {count} items in chunk {chunk_x},{chunk_z}, near {x} {y} {z}."
+- name: text.issue.world.mob_spike_headline
+  args: [label]
+  text: "Mob spike in {label}"
+- name: text.issue.world.mob_spike_detail
+  args: [living, label, load]
+  text: "{living} living entities in {label} — total load is {load}x the quiet-hours normal."
+- name: text.issue.world.mob_spike_step_1
+  args: [label]
+  text: "Check spawners, farms, and mob grinders in {label}"
+- name: text.issue.world.mob_spike_step_2
+  text: "Confirm entity cramming / despawn settings are intentional"
+- name: text.issue.world.mob_spike_step_3
+  text: "Capture a Spark profile for entity type hotspots"

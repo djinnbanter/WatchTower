@@ -1,0 +1,50 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "server_properties",
+    "result": [
+      {
+        "band": "6–10",
+        "detail": "View distance 6 matches the adaptive target for this capture.",
+        "drivers": [
+          "players"
+        ],
+        "key": "view-distance",
+        "recommended": "6",
+        "title": "View distance",
+        "value": "6",
+        "verdict": "fine"
+      },
+      {
+        "band": "4–8",
+        "detail": "Simulation distance 5 matches the adaptive target for this capture.",
+        "drivers": [
+          "players"
+        ],
+        "key": "simulation-distance",
+        "recommended": "5",
+        "title": "Simulation distance",
+        "value": "5",
+        "verdict": "fine"
+      },
+      {
+        "band": "true",
+        "detail": "sync-chunk-writes is false. Saves are faster, but a crash or power cut can damage chunks. Keep regular backups, and set it back to true if you see damaged chunks.",
+        "drivers": [],
+        "key": "sync-chunk-writes",
+        "recommended": "true",
+        "title": "Sync chunk writes",
+        "value": "false",
+        "verdict": "fine"
+      }
+    ]
+  },
+  "case": "advice-props-quiet-low-view",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

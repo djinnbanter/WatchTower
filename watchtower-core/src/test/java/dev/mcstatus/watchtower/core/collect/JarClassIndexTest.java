@@ -2,6 +2,7 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.collect.mods.JarClassIndex;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -95,8 +96,10 @@ class JarClassIndexTest {
         mod.addProperty("jar_file", "example-1.jar");
         modsJson.add(mod);
         JarClassIndex index = JarClassIndex.build(mods, modsJson, null);
-        assertFalse(index.findPackage("com.example", "prefix").isEmpty());
-        assertFalse(index.findPackage("com/example/mod", "exact_package").isEmpty());
+        JarClassIndex.Match expected = new JarClassIndex.Match("example", "example-1.jar", "com/example/mod",
+                "jar_entry_scan");
+        assertEquals(java.util.List.of(expected), index.findPackage("com.example", "prefix"));
+        assertEquals(java.util.List.of(expected), index.findPackage("com/example/mod", "exact_package"));
     }
 
     @Test
@@ -135,6 +138,67 @@ class JarClassIndexTest {
         assertTrue(second.findClass("com.beta.B", true).isEmpty());
     }
 
+    /**
+     * R53 T4e: reading the cache header or the class list never builds a tree of one JSON object per class. With
+     * 2,000 classes, peeking at the header allocates less than the file is long.
+     */
+    @Test
+    void jarIndexNoTreePerClass() throws Exception {
+        Path mods = tmp.resolve("mods");
+        Files.createDirectories(mods);
+        Path jar = mods.resolve("big-1.jar");
+        try (JarOutputStream jos = new JarOutputStream(Files.newOutputStream(jar))) {
+            for (int i = 0; i < 2000; i++) {
+                jos.putNextEntry(new ZipEntry("com/example/big/pkg" + (i % 20) + "/Class" + i + ".class"));
+                jos.write(new byte[] {(byte) 0xCA, (byte) 0xFE, (byte) 0xBA, (byte) 0xBE});
+                jos.closeEntry();
+            }
+        }
+        JsonArray modsJson = new JsonArray();
+        JsonObject big = new JsonObject();
+        big.addProperty("id", "big");
+        big.addProperty("jar_file", "big-1.jar");
+        modsJson.add(big);
+        Path cache = tmp.resolve("watchtower").resolve("forensics-cache.json");
+        JarClassIndex built = JarClassIndex.build(mods, modsJson, cache);
+        assertEquals(2000, built.stats().entryCount());
+        long fileBytes = Files.size(cache);
+
+        com.sun.management.ThreadMXBean mx = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory
+                .getThreadMXBean();
+        long id = Thread.currentThread().getId();
+        JarClassIndex.peekCacheStats(cache);
+        long before = mx.getThreadAllocatedBytes(id);
+        JarClassIndex.BuildStats stats = JarClassIndex.peekCacheStats(cache);
+        long peekAllocated = mx.getThreadAllocatedBytes(id) - before;
+        assertEquals(2000, stats.entryCount());
+        assertTrue(peekAllocated < fileBytes, "peek allocated " + peekAllocated + " for a " + fileBytes + " byte file");
+
+        JarClassIndex reloaded = JarClassIndex.loadCached(mods, cache);
+        assertNotNull(reloaded);
+        assertEquals(2000, reloaded.stats().entryCount());
+        assertEquals(1, reloaded.findClass("com.example.big.pkg3.Class1503", true).size());
+    }
+
+    @Test
+    void brokenCacheIsRebuiltNotThrown() throws Exception {
+        Path mods = tmp.resolve("mods");
+        Files.createDirectories(mods);
+        writeJarWithClass(mods.resolve("a-1.jar"), "com/a/A.class");
+        JsonArray modsJson = new JsonArray();
+        JsonObject a = new JsonObject();
+        a.addProperty("id", "a");
+        a.addProperty("jar_file", "a-1.jar");
+        modsJson.add(a);
+        Path cache = tmp.resolve("watchtower").resolve("forensics-cache.json");
+        Files.createDirectories(cache.getParent());
+        Files.writeString(cache, "{\"fingerprints\": {\"a-1.jar\": {\"size\":", java.nio.charset.StandardCharsets.UTF_8);
+        assertNull(JarClassIndex.loadCached(mods, cache));
+        assertNull(JarClassIndex.peekCacheStats(cache));
+        JarClassIndex index = JarClassIndex.build(mods, modsJson, cache);
+        assertFalse(index.findClass("com.a.A", true).isEmpty());
+    }
+
     private static void writeJarWithClass(Path jar, String classEntry) throws Exception {
         try (JarOutputStream jos = new JarOutputStream(Files.newOutputStream(jar))) {
             jos.putNextEntry(new ZipEntry(classEntry));
@@ -151,5 +215,56 @@ class JarClassIndexTest {
         } finally {
             Files.deleteIfExists(nested);
         }
+    }
+
+    @Test
+    void modsOwningPackageUsesLongestPrefix() throws Exception {
+        Path mods = tmp.resolve("mods");
+        Files.createDirectories(mods);
+        writeJarWithClass(mods.resolve("moda-1.jar"), "com/examplevendor/a/X.class");
+        writeJarWithClass(mods.resolve("modb-1.jar"), "com/examplevendor/Y.class");
+        JsonArray modsJson = new JsonArray();
+        for (String[] m : new String[][] {{"moda", "moda-1.jar"}, {"modb", "modb-1.jar"}}) {
+            JsonObject o = new JsonObject();
+            o.addProperty("id", m[0]);
+            o.addProperty("jar_file", m[1]);
+            modsJson.add(o);
+        }
+        JarClassIndex index = JarClassIndex.build(mods, modsJson, tmp.resolve("c.json"));
+        assertEquals(java.util.Set.of("moda"), index.modsOwningPackage("com/examplevendor/a/x"));
+        assertEquals(java.util.Set.of("modb"), index.modsOwningPackage("com.examplevendor"));
+        // com/examplevendor is only 2 segments, so it is never answered for a deeper unindexed package.
+        assertEquals(java.util.Set.of(), index.modsOwningPackage("com.examplevendor.other"));
+        assertEquals(java.util.Set.of(), index.modsOwningPackage("org/unrelated"));
+        assertEquals(java.util.Set.of(), index.modsOwningPackage(""));
+    }
+
+    private JarClassIndex indexOfPackages(String[][] mods) throws Exception {
+        Path dir = tmp.resolve("mods");
+        Files.createDirectories(dir);
+        JsonArray arr = new JsonArray();
+        for (String[] m : mods) {
+            writeJarWithClass(dir.resolve(m[0] + "-1.jar"), m[1]);
+            JsonObject o = new JsonObject();
+            o.addProperty("id", m[0]);
+            o.addProperty("jar_file", m[0] + "-1.jar");
+            arr.add(o);
+        }
+        return JarClassIndex.build(dir, arr, tmp.resolve("c2.json"));
+    }
+
+    @Test
+    void modsOwningPackageNeverAnswersAtAShallowParent() throws Exception {
+        JarClassIndex one = indexOfPackages(new String[][] {{"moda", "com/vendor/X.class"}});
+        assertEquals(java.util.Set.of("moda"), one.modsOwningPackage("com/vendor"));
+        assertEquals(java.util.Set.of(), one.modsOwningPackage("com/vendor/unindexed/deep"));
+        JarClassIndex alpha = indexOfPackages(new String[][] {{"moda", "com/alpha/core/X.class"}});
+        assertEquals(java.util.Set.of(), alpha.modsOwningPackage("com/beta/x"));
+    }
+
+    @Test
+    void modsOwningPackageStillWalksUpFromAnUnindexedSubpackage() throws Exception {
+        JarClassIndex alpha = indexOfPackages(new String[][] {{"moda", "com/alpha/core/X.class"}});
+        assertEquals(java.util.Set.of("moda"), alpha.modsOwningPackage("com.alpha.core.sub"));
     }
 }

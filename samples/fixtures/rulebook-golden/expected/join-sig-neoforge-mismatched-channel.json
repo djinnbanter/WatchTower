@@ -1,0 +1,30 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "lines": [
+      {
+        "hit": {
+          "confidence": "high",
+          "kind": "mismatched_channel",
+          "modIds": [
+            "create",
+            "flywheel"
+          ],
+          "platform": "neoforge",
+          "player": "Player123",
+          "reason": "Failed to connect to server: Incompatible mod set: mismatched channels: [create:main, flywheel:network]",
+          "sampleLine": "﻿[29Jul2026 20:15:01.123] [Server thread/INFO]: com.example.Player123 lost connection: Failed to connect to server: Incompatible mod set: mismatched channels: [create:main, flywheel:network]"
+        },
+        "line": "﻿[29Jul2026 20:15:01.123] [Server thread/INFO]: com.example.Player123 lost connection: Failed to connect to server: Incompatible mod set: mismatched channels: [create:main, flywheel:network]"
+      }
+    ]
+  },
+  "case": "join-sig-neoforge-mismatched-channel",
+  "kind": "join_signature",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

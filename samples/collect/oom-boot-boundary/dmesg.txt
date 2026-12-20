@@ -1,0 +1,4 @@
+[Mon Nov 16 09:59:59 2026] Out of memory: Killed process 111 (java) total-vm:9000kB
+[Mon Nov 16 10:00:00 2026] Out of memory: Killed process 222 (java) total-vm:9000kB
+[Mon Nov 16 11:40:00 2026] Out of memory: Killed process 333 (java) total-vm:9000kB
+[no time here] Out of memory: Killed process 444 (java) total-vm:9000kB

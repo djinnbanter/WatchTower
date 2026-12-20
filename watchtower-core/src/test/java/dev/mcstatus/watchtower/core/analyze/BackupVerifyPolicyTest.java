@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 
 import java.util.List;
 
@@ -49,5 +49,40 @@ class BackupVerifyPolicyTest {
         List<String> need = BackupVerifyPolicy.pathsNeedingVerify(live);
         assertEquals(1, need.size());
         assertTrue(need.get(0).contains("b.zip"));
+    }
+
+    private static JsonObject live(String path, String verifyStatus) {
+        JsonObject live = new JsonObject();
+        JsonArray inv = new JsonArray();
+        JsonObject row = new JsonObject();
+        row.addProperty("path", path);
+        if (verifyStatus != null) {
+            JsonObject v = new JsonObject();
+            v.addProperty("status", verifyStatus);
+            row.add("verify", v);
+        }
+        inv.add(row);
+        live.add("inventory", inv);
+        return live;
+    }
+
+    @Test
+    void pendingNotRequeuedAfterScan() {
+        assertTrue(BackupVerifyPolicy.pathsNeedingVerify(live("/b/a.zip", "pending")).isEmpty());
+    }
+
+    @Test
+    void finalStatusNotRequeued() {
+        for (String status : List.of("verified", "suspicious", "broken", "not_checked")) {
+            assertTrue(BackupVerifyPolicy.pathsNeedingVerify(live("/b/a.zip", status)).isEmpty(), status);
+        }
+    }
+
+    @Test
+    void newBackupQueuedOnce() {
+        JsonObject inv = live("/b/new.zip", null);
+        inv.getAsJsonArray("inventory").add(inv.getAsJsonArray("inventory").get(0).deepCopy());
+        assertEquals(1, BackupVerifyPolicy.pathsNeedingVerify(inv).size());
+        assertTrue(BackupVerifyPolicy.pathsNeedingVerify(live("/b/new.zip", "verified")).isEmpty());
     }
 }

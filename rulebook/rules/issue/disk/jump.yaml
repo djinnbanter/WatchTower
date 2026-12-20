@@ -1,0 +1,20 @@
+# Free disk space dropped suddenly. This is the old live check DISK_HIGH (its report twin issue.disk.high stays
+# in Java for now). It reads the disk jump check's own verdict and needs no percent.
+id: issue.disk.jump
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: disk.jump_active
+      equals: true
+    - fact: disk.jump_summary
+      present: true
+result:
+  severity: warning
+  link: backups
+text:
+  title: Free disk space dropped suddenly
+  summary: "{disk.jump_summary}"

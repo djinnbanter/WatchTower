@@ -1,0 +1,109 @@
+{
+  "name": "number-format-extremes",
+  "rule_yaml": "id: \"issue.conf.number-extremes\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  all:\n    - fact: \"mc.tps.overworld.mspt\"\n      present: true\n    - fact: \"system.disk_free_gb\"\n      present: true\n    - fact: \"mc.health_log_gap_minutes\"\n      present: true\n    - fact: \"mc.cant_keep_up_count\"\n      present: true\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"tiny {mc.tps.overworld.mspt}, huge {system.disk_free_gb}, zero {mc.health_log_gap_minutes}, sum {mc.cant_keep_up_count}\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "mc.cant_keep_up_count",
+        "type": "NUMBER",
+        "unit": "events",
+        "drComputable": true,
+        "planned": true
+      },
+      {
+        "name": "mc.health_log_gap_minutes",
+        "type": "NUMBER",
+        "unit": "minutes",
+        "drComputable": true,
+        "planned": true
+      },
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      },
+      {
+        "name": "system.disk_free_gb",
+        "type": "NUMBER",
+        "unit": "GB",
+        "drComputable": false,
+        "planned": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/number-extremes.yaml",
+        "rule": {
+          "id": "issue.conf.number-extremes",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "all": [
+              {
+                "fact": "mc.tps.overworld.mspt",
+                "present": true
+              },
+              {
+                "fact": "system.disk_free_gb",
+                "present": true
+              },
+              {
+                "fact": "mc.health_log_gap_minutes",
+                "present": true
+              },
+              {
+                "fact": "mc.cant_keep_up_count",
+                "present": true
+              }
+            ]
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "tiny {mc.tps.overworld.mspt}, huge {system.disk_free_gb}, zero {mc.health_log_gap_minutes}, sum {mc.cant_keep_up_count}"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "mc.tps.overworld.mspt": 1e-7,
+    "system.disk_free_gb": 1e22,
+    "mc.health_log_gap_minutes": -0.0,
+    "mc.cant_keep_up_count": 0.30000000000000004
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"mc.cant_keep_up_count\":\"0.30000000000000004\",\"mc.health_log_gap_minutes\":\"0\",\"mc.tps.overworld.mspt\":\"0.0000001\",\"system.disk_free_gb\":\"10000000000000000000000\"},\"priority\":50,\"result\":{\"severity\":\"warning\"},\"ruleId\":\"issue.conf.number-extremes\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"tiny 0.0000001, huge 10000000000000000000000, zero 0, sum 0.30000000000000004\",\"title\":\"Conformance title\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

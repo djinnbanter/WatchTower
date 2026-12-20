@@ -14,3 +14,49 @@ https://github.com/xerial/sqlite-jdbc), used under the Apache License 2.0.
 It is shipped unmodified inside the mod jar as
 META-INF/watchtower-private/sqlite-jdbc.bin. Its own licence files are
 inside that file.
+
+This product includes three JavaScript libraries in the recovery viewer
+(web/dr-viewer/vendor/), shipped unmodified, each with its licence file
+beside it:
+re2js 2.9.0 (https://github.com/le0pard/re2js, MIT licence, Copyright (c)
+2023 Oleksii Vasyliev), fflate 0.8.2 (https://github.com/101arrowz/fflate,
+MIT licence, Copyright (c) 2023 Arjun Barrett) and lucide 0.469.0
+(https://github.com/lucide-icons/lucide, ISC licence, Copyright (c) Lucide
+Contributors 2022; portions derived from Feather under the MIT licence,
+Copyright (c) Cole Bemis 2013-2022). The lucide licence file is
+vendor/lucide.LICENSE, the text from the lucide repository at tag 0.469.0.
+
+This product includes five Java libraries inside the core jar, relocated
+under dev.mcstatus.watchtower.core.internal and otherwise unmodified. Their
+licence texts ship in the jar under META-INF/watchtower-licenses/:
+- protobuf-javalite 3.25.5 (https://github.com/protocolbuffers/protobuf),
+  BSD 3-Clause licence, Copyright 2008 Google Inc.
+- SnakeYAML 2.2 (https://bitbucket.org/snakeyaml/snakeyaml), Apache
+  License 2.0, Copyright (c) 2008, SnakeYAML.
+- tomlj 1.1.1 (https://github.com/tomlj/tomlj), Apache License 2.0.
+- ANTLR 4 runtime 4.11.1 (https://github.com/antlr/antlr4), BSD 3-Clause
+  licence, Copyright (c) 2012-2022 The ANTLR Project.
+- RE2/J 1.8 (https://github.com/google/re2j), BSD 3-Clause style licence
+  of the Go project, Copyright (c) 2009 The Go Authors.
+
+This product includes four more Java libraries as nested jars inside the mod jar
+(META-INF/jarjar/), unmodified. Their licence texts ship in the mod jar under
+META-INF/watchtower-licenses/:
+- totp 1.7.1 (https://github.com/samdjstevens/java-totp), MIT licence,
+  Copyright (c) 2019 Sam Stevens.
+- ZXing core 3.4.0 and ZXing javase 3.4.0 (https://github.com/zxing/zxing),
+  Apache License 2.0. The project's NOTICE file is shipped beside the licence.
+- Apache Commons Codec 1.13 (https://commons.apache.org/proper/commons-codec/),
+  Apache License 2.0, Copyright 2002-2019 The Apache Software Foundation. Its
+  LICENSE.txt and NOTICE.txt are also inside its own jar, and copied beside the
+  others.
+
+The dashboard's optional fonts are bundled from the @fontsource packages and loaded only
+when picked under Settings > Appearance, both under the SIL Open Font License 1.1:
+Atkinson Hyperlegible (Copyright 2020 Braille Institute of America, Inc.,
+https://github.com/googlefonts/atkinson-hyperlegible) and OpenDyslexic (Copyright (c)
+2019-07-29 Abbie Gonzalez, https://opendyslexic.org, Reserved Font Name OpenDyslexic).
+
+The dashboard's JavaScript libraries and fonts are listed with their licence
+texts in third-party-licenses.txt. It is served with the dashboard and is inside
+the jar's web assets.

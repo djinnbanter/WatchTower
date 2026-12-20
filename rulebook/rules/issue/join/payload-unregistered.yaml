@@ -1,0 +1,31 @@
+# A mod tried to send data to a player who does not have its network channel.
+# Comes from the known-issue entry payload-unregistered (rulebook/lists/log-known-issues.yaml). One row per mod.
+id: issue.join.payload-unregistered
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.payload-unregistered
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.mod]
+text:
+  title: "A mod sent data to a player who lacks its network channel"
+  summary: "A mod tried to send data to a player who does not have its network channel."
+  fix_steps:
+    - "Mod {silent_fail.mod} tried to send data to a player who does not have it. Update {silent_fail.mod} on the server first. A newer build often fixes this. If the player is meant to have the mod, give them the same version as the server. If the log also says a backup or other task failed, report it to the mod's author."
+tests:
+  - must_match: [join-payload-unregistered]
+  - must_not_match: [join-payload-unregistered-near-miss]

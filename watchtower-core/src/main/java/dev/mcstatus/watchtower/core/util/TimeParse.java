@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.util;
 
+import java.util.Locale;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
@@ -14,11 +15,14 @@ import java.time.format.DateTimeParseException;
 public final class TimeParse {
 
     private static final DateTimeFormatter FMT_TZ_NO_FRAC =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssX");
+            Times.pattern("yyyy-MM-dd'T'HH:mm:ssX");
     private static final DateTimeFormatter FMT_TZ_FRAC =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss[.SSSSSSSSS][.SSSSSS][.SSS]X");
+            Times.pattern("yyyy-MM-dd'T'HH:mm:ss[.SSSSSSSSS][.SSSSSS][.SSS]X");
     private static final DateTimeFormatter FMT_OUT =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            Times.pattern("yyyy-MM-dd HH:mm:ss");
+
+    /** A file mtime above this is milliseconds, not seconds (1e12 s is year 33658; 1e12 ms is 2001). */
+    public static final long MILLIS_FLOOR = 1_000_000_000_000L;
 
     private TimeParse() {
     }
@@ -77,7 +81,7 @@ public final class TimeParse {
         }
         Instant dt = parseTime(s);
         if (dt != null) {
-            return FMT_OUT.format(dt.atZone(ZoneId.systemDefault()));
+            return FMT_OUT.format(dt.atZone(Times.displayZone()));
         }
         return s.length() > 19 ? s.substring(0, 19) : s;
     }
@@ -93,6 +97,6 @@ public final class TimeParse {
         if (m < 1) {
             return " (just now)";
         }
-        return String.format(" (%.0f min ago)", m);
+        return String.format(Locale.ROOT, " (%.0f min ago)", m);
     }
 }

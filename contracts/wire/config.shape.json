@@ -1,0 +1,14 @@
+{
+  "route": "/api/config",
+  "fields": {
+    "auth_required": ["boolean"],
+    "bind_exposed": ["boolean"],
+    "dashboard_bind_host": ["string"],
+    "embedded": ["boolean"],
+    "hostname": ["string"],
+    "live_retention_hours": ["number"],
+    "live_sample_interval_sec": ["number"],
+    "mod_version": ["string"],
+    "report_timeout_minutes": ["number"]
+  }
+}

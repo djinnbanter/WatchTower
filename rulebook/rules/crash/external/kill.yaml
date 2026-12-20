@@ -1,0 +1,22 @@
+# The operating system or a host panel stopped the process, so no crash report exists.
+# The row comes from the external-kill detector, not from crash text. The rule is here so the catalogue names it.
+id: crash.external.kill
+shows_on: crashes
+priority: 960
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.failure_kind
+  equals: external_kill
+result:
+  type: external_kill
+  confidence: high
+meta:
+  family: killed
+text:
+  title: The server was stopped from outside
+  summary: Something outside the game ended the server process, so there is no crash report.
+tests:
+  - must_match: [crash-external-kill]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]

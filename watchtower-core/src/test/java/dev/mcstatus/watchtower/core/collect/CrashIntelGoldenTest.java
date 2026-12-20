@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.mcstatus.watchtower.core.analyze.CrashClassifier;
+import dev.mcstatus.watchtower.core.collect.log.StartupProfileScanner;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;

@@ -1,0 +1,18 @@
+# The capture ran under 30 seconds, too short to trust.
+id: spark.quality.short-capture
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.quality.duration_sec
+  below: 30
+result:
+  verdict: short_capture
+  severity: warning
+  data:
+    family: spark.quality-short-capture
+text:
+  title: The capture was short
+  summary: "A capture under 30 seconds shows little."

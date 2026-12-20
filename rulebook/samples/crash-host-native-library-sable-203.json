@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "sable",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.nio.file.NoSuchFileException: .sable/natives/sable_rapier_aarch64_macos.dylib\n\tat dev.ryanhcode.sable.physics.impl.rapier.Rapier3D.loadLibrary(Rapier3D.java:90)"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+# Some minutes missed the tick target, not enough to be sustained. The sustained rule wins over this one.
+id: spark.timeline.isolated-lag
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.timeline.breached_windows
+      above: 0
+    - fact: spark.timeline.total_windows
+      above: 1
+result:
+  verdict: isolated_lag
+  severity: info
+  data:
+    family: spark.timeline-lag
+text:
+  title: Lag showed up in a few minutes
+  summary: "A few minutes of the capture missed the tick target."

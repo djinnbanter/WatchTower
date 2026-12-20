@@ -1,0 +1,25 @@
+# A mod's mixin config failed to start during loading.
+# Clear mixin error text decides it here. One case needs code: a single mixin config file named with no error text.
+# The rule language cannot count matches, so that case comes from the crash.mixin.single-config signal.
+id: crash.mod.load-mixin
+shows_on: crashes
+priority: 960
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: crash.text.scan
+      regex: '(?i)mixininitialisationerror|error initialising mixin config|Mixin apply failed|Mixin .* failed to apply'
+    - fact: crash.signals
+      contains: crash.mixin.single-config
+result:
+  type: mod_load_mixin
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A mixin config failed to start while a mod was loading.
+tests:
+  - must_match: [crash-mod-load-mixin, crash-mod-load-mixin-single-config, crash-log-only-mixin-apply, crash-mod-client-on-server-mixin-first-near-miss, crash-mod-client-on-server-mixin-apply-near-miss]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-log-only-recovered-near-miss]

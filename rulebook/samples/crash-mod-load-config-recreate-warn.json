@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "supplementaries"
+    ],
+    "crash.text.scan": [
+      "[22Sep2026 15:52:01.227] [modloading-worker-0/WARN] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Failed to load config supplementaries-common.toml: ParsingException: Invalid bare key: =. Attempting to recreate"
+    ]
+  }
+}

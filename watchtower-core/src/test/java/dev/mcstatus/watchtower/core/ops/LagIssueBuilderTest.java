@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.ops;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -34,7 +36,7 @@ class LagIssueBuilderTest {
         ctx.add("recent_commands", cmds);
         incident.add("context", ctx);
 
-        JsonObject entry = LagIssueBuilder.buildPeekEntry(incident);
+        JsonObject entry = LagIssueBuilder.buildPeekEntry(incident, limits());
         assertEquals("LAG-2026-06-22T14-03-12Z", entry.get("id").getAsString());
         assertFalse(entry.get("resolved").getAsBoolean());
         assertTrue(entry.get("title").getAsString().contains("MSPT"));
@@ -43,6 +45,50 @@ class LagIssueBuilderTest {
         assertTrue(entry.has("findings"));
         assertTrue(entry.getAsJsonArray("findings").size() >= 2);
         assertEquals("World pregen was running — overworld 42%", entry.get("primary_suspect").getAsString());
+    }
+
+    /** R53 T4 fix 1 (I1): an incident with no tick reading shows no numbers, never "MSPT 0ms - TPS 20.0". */
+    @Test
+    void noTickReadingShowsNoNumbers() {
+        JsonObject incident = new JsonObject();
+        incident.addProperty("id", "2026-06-22T14-03-12Z");
+        incident.addProperty("pinned_at", "2026-06-22T14:03:12+00:00");
+        incident.addProperty("severity", "warning");
+        incident.addProperty("players_online", 2);
+
+        JsonObject entry = LagIssueBuilder.buildPeekEntry(incident, limits());
+        String title = entry.get("title").getAsString();
+        String narrative = entry.get("narrative").getAsString();
+        assertFalse(title.contains("MSPT") || title.contains("TPS") || title.contains("20.0"), title);
+        assertFalse(narrative.contains("MSPT") || narrative.contains("TPS") || narrative.contains("20.0"), narrative);
+        assertTrue(narrative.contains("2 players online"), narrative);
+        JsonObject metrics = entry.getAsJsonObject("metrics");
+        assertFalse(metrics.has("tps"), metrics.toString());
+        assertFalse(metrics.has("mspt"), metrics.toString());
+        assertEquals(2, metrics.get("players_online").getAsInt());
+    }
+
+    @Test
+    void oneMissingNumberIsLeftOut() {
+        JsonObject incident = new JsonObject();
+        incident.addProperty("id", "x");
+        incident.addProperty("mspt", 88.0);
+        JsonObject entry = LagIssueBuilder.buildPeekEntry(incident, limits());
+        assertTrue(entry.get("title").getAsString().contains("MSPT 88ms"));
+        assertFalse(entry.get("title").getAsString().contains("TPS"));
+        assertTrue(entry.getAsJsonObject("metrics").has("mspt"));
+        assertFalse(entry.getAsJsonObject("metrics").has("tps"));
+    }
+
+    /** The lag entry id still starts LAG-, so a lag row's incident:<id> evidence and old ledger ids keep matching. */
+    @Test
+    void lagEventIdStays() {
+        JsonObject incident = new JsonObject();
+        incident.addProperty("id", "2026-06-22T14-03-12Z");
+        incident.addProperty("severity", "warning");
+        JsonObject entry = LagIssueBuilder.buildPeekEntry(incident, limits());
+        assertTrue(entry.get("id").getAsString().startsWith("LAG-"));
+        assertEquals("2026-06-22T14-03-12Z", entry.get("incident_id").getAsString());
     }
 
     @Test
@@ -55,7 +101,7 @@ class LagIssueBuilderTest {
         ctx.addProperty("host_cpu_pct", 7.0);
         incident.add("context", ctx);
 
-        JsonArray findings = LagIssueBuilder.buildFindings(incident);
+        JsonArray findings = LagIssueBuilder.buildFindings(incident, limits());
         boolean hasCpu = false;
         for (JsonElement el : findings) {
             JsonObject f = el.getAsJsonObject();
@@ -78,7 +124,7 @@ class LagIssueBuilderTest {
         ctx.addProperty("host_cpu_pct", 90.0);
         incident.add("context", ctx);
 
-        JsonArray findings = LagIssueBuilder.buildFindings(incident);
+        JsonArray findings = LagIssueBuilder.buildFindings(incident, limits());
         for (JsonElement el : findings) {
             assertNotEquals("host_cpu", el.getAsJsonObject().get("category").getAsString());
         }
@@ -92,7 +138,7 @@ class LagIssueBuilderTest {
         ctx.addProperty("host_cpu_pct", 90.0);
         incident.add("context", ctx);
 
-        JsonArray findings = LagIssueBuilder.buildFindings(incident);
+        JsonArray findings = LagIssueBuilder.buildFindings(incident, limits());
         boolean hasCpu = false;
         for (JsonElement el : findings) {
             JsonObject f = el.getAsJsonObject();
@@ -109,7 +155,7 @@ class LagIssueBuilderTest {
         JsonObject incident = new JsonObject();
         incident.addProperty("players_online", 1);
         incident.addProperty("entities", 9000);
-        JsonArray findings = LagIssueBuilder.buildFindings(incident);
+        JsonArray findings = LagIssueBuilder.buildFindings(incident, limits());
         boolean hasManual = false;
         boolean hasEntities = false;
         for (JsonElement el : findings) {
@@ -140,7 +186,7 @@ class LagIssueBuilderTest {
         hints.add(hint);
         spark.add("mod_hints", hints);
 
-        JsonArray findings = LagIssueBuilder.buildFindings(incident, spark);
+        JsonArray findings = LagIssueBuilder.buildFindings(incident, spark, limits());
         boolean hasSpark = false;
         for (JsonElement el : findings) {
             JsonObject f = el.getAsJsonObject();
@@ -150,7 +196,7 @@ class LagIssueBuilderTest {
             }
         }
         assertTrue(hasSpark);
-        assertTrue(LagIssueBuilder.buildPeekEntry(incident, spark).get("primary_suspect").getAsString()
+        assertTrue(LagIssueBuilder.buildPeekEntry(incident, spark, limits()).get("primary_suspect").getAsString()
                 .contains("sable"));
     }
 
@@ -193,7 +239,7 @@ class LagIssueBuilderTest {
         hints.add(other);
         spark.add("mod_hints", hints);
 
-        JsonObject entry = LagIssueBuilder.buildPeekEntry(incident, spark);
+        JsonObject entry = LagIssueBuilder.buildPeekEntry(incident, spark, limits());
         assertEquals("create", entry.getAsJsonArray("top_mods").get(0).getAsJsonObject()
                 .get("mod_id").getAsString());
         assertEquals("watchtower/spark-upload/auto-2026-07-19T18-15-12Z.sparkprofile",
@@ -228,7 +274,7 @@ class LagIssueBuilderTest {
         hints.add(mod);
         spark.add("mod_hints", hints);
 
-        String suspect = LagIssueBuilder.primarySuspect(incident, spark);
+        String suspect = LagIssueBuilder.primarySuspect(incident, spark, limits());
         assertNotNull(suspect);
         assertTrue(suspect.contains("create"));
         assertFalse(suspect.toLowerCase().contains("neoforge"));
@@ -245,7 +291,7 @@ class LagIssueBuilderTest {
         spark.addProperty("captured_at", pin.plusMinutes(20)
                 .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
 
-        assertTrue(LagIssueBuilder.sparkCorrelates(incident, spark));
+        assertTrue(LagIssueBuilder.sparkCorrelates(incident, spark, limits()));
     }
 
     @Test
@@ -259,7 +305,7 @@ class LagIssueBuilderTest {
         spark.addProperty("captured_at", pin.plusMinutes(90)
                 .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
 
-        assertFalse(LagIssueBuilder.sparkCorrelates(incident, spark));
+        assertFalse(LagIssueBuilder.sparkCorrelates(incident, spark, limits()));
     }
 
     @Test
@@ -272,17 +318,40 @@ class LagIssueBuilderTest {
         stale.addProperty("fresh", false);
         stale.addProperty("captured_at", java.time.ZonedDateTime.now()
                 .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
-        assertFalse(LagIssueBuilder.sparkCorrelates(incident, stale));
+        assertFalse(LagIssueBuilder.sparkCorrelates(incident, stale, limits()));
 
         JsonObject missingCapture = new JsonObject();
         missingCapture.addProperty("fresh", true);
-        assertFalse(LagIssueBuilder.sparkCorrelates(incident, missingCapture));
+        assertFalse(LagIssueBuilder.sparkCorrelates(incident, missingCapture, limits()));
 
         JsonObject noPin = new JsonObject();
         JsonObject spark = new JsonObject();
         spark.addProperty("fresh", true);
         spark.addProperty("captured_at", java.time.ZonedDateTime.now()
                 .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
-        assertFalse(LagIssueBuilder.sparkCorrelates(noPin, spark));
+        assertFalse(LagIssueBuilder.sparkCorrelates(noPin, spark, limits()));
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
+    }
+
+    @Test
+    void peekEntryStartsAtTheIncidentStartWhenItHasOne() {
+        JsonObject incident = new JsonObject();
+        incident.addProperty("id", "x1");
+        incident.addProperty("pinned_at", "2026-11-02T21:01:00+00:00");
+        incident.addProperty("started_at", "2026-11-02T20:58:00+00:00");
+        assertEquals("2026-11-02T20:58:00+00:00",
+                LagIssueBuilder.buildPeekEntry(incident, limits()).get("started_at").getAsString());
+    }
+
+    @Test
+    void peekEntryStartsAtTheCaptureTimeWhenTheIncidentHasNoStart() {
+        JsonObject incident = new JsonObject();
+        incident.addProperty("id", "x2");
+        incident.addProperty("pinned_at", "2026-11-02T21:01:00+00:00");
+        assertEquals("2026-11-02T21:01:00+00:00",
+                LagIssueBuilder.buildPeekEntry(incident, limits()).get("started_at").getAsString());
     }
 }

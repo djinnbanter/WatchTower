@@ -1,0 +1,39 @@
+# A native library is missing or built for another system. Ranked in the host-reserved band (>= 965) so
+# downstream mod rules cannot steal blame from a missing OS library.
+# Sable's own errors (see crash.host.native-library-sable) are excluded; another mod's error on a server that also runs Sable stays here.
+id: crash.host.native-library
+shows_on: crashes
+priority: 968
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.text.scan
+      regex: 'java\.lang\.UnsatisfiedLinkError\b'
+    - not:
+        all:
+          - fact: crash.text.scan
+            regex: 'sable_rapier|Rapier3D\.(?:initialize|loadLibrary)'
+          - fact: crash.text.scan
+            regex: 'java\.lang\.UnsatisfiedLinkError:[^\n]*(?:Rapier3D|sable_rapier)|NoSuchFileException:[^\n]*sable_rapier|Sable has failed to (?:load|link)'
+    - not:
+        fact: crash.text.scan
+        regex: 'libflite\.so'
+result:
+  type: host_resource
+  confidence: high
+meta:
+  family: host
+  category: host_resource
+  blame: none
+text:
+  title: Missing or incompatible system native library
+  summary: A required operating-system native library (such as X11/AWT GUI libraries or an architecture-specific binary) could not be loaded on this server.
+  fix_steps:
+    - "Look at the mod named in the lines under this error. If that mod is client-only (a graphics, sound or menu mod), remove it from the server's mods folder; players keep it. If it is a normal content mod, the server needs the missing system library: install the package that provides it (on Debian and Ubuntu, libXrender.so.1 is in libxrender1 and libXtst.so.6 is in libxtst6), or use a full Java runtime instead of the headless one. Stop the server before you change the mods folder, and keep a copy of any file you remove."
+    - Check that the failing library matches your server's operating system and CPU architecture.
+    - If only an optional mod needs desktop graphics or audio libraries on a headless server, check whether it has a server-only config or remove it after backing up the world.
+tests:
+  - must_match: [crash-host-native-library, crash-host-native-library-sable-powergrid]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-host-native-library-near-miss]

@@ -1,0 +1,39 @@
+# A Java version the server cannot use, in the exact words the JVM or the loader uses:
+# - the JVM: a class file needs a newer Java than the one running;
+# - the loader's class reader (ASM): "Unsupported class file major version 66" or higher (Java 22+). Major 65 is
+#   Java 21 and is not matched: an older ASM that cannot read Java 21 is another problem;
+# - the module system: "InvalidModuleDescriptorException: Unsupported major.minor version 65" or higher. This branch
+#   includes 65 because a module built for Java 21 on an older Java is the runtime-too-old case, while the ASM branch
+#   leaves 65 out;
+# - the loader refusing an older Java: "Current Java is 17 but we require at least 21".
+# A class from the game itself (net/minecraft, com/mojang) is not a mod problem, so the not clause leaves it out.
+id: crash.platform.mismatch
+shows_on: crashes
+priority: 860
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: crash.text.scan
+          regex: '(?i)java\.lang\.UnsupportedClassVersionError:\s*[\w$/]+ has been compiled by a more recent version of the Java Runtime \(class file version \d+(?:\.\d+)?\), this version of the Java Runtime only recognizes class file versions up to \d+'
+        - fact: crash.text.scan
+          regex: 'Unsupported class file major version (?:6[6-9]|7\d)\b'
+        - fact: crash.text.scan
+          regex: '(?i)InvalidModuleDescriptorException:\s*Unsupported major\.minor version (?:6[5-9]|7\d)\.\d'
+        - fact: crash.text.scan
+          regex: 'Current Java is \d+ but we require at least \d+'
+    - not:
+        fact: crash.text.scan
+        regex: '(?i)java\.lang\.UnsupportedClassVersionError:\s*(?:(?:net/minecraft|com/mojang)[\w$/]*|minecraft) has been compiled by a more recent version'
+result:
+  type: platform_mismatch
+  confidence: high
+meta:
+  family: host
+text:
+  summary: The server's Java does not match what the game or a mod needs.
+tests:
+  - must_match: [crash-platform-mismatch, crash-platform-mismatch-asm-66, crash-platform-mismatch-requires-java, crash-platform-mismatch-module-descriptor]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-platform-mismatch-vanilla, crash-platform-mismatch-text, crash-platform-mismatch-loose, crash-platform-mismatch-asm-65, crash-platform-mismatch-module-near-miss]

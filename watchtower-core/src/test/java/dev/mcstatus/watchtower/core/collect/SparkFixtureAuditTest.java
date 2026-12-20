@@ -2,7 +2,7 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -116,7 +116,7 @@ class SparkFixtureAuditTest {
                 JsonObject ctx = profile.getAsJsonObject("context");
                 assertTrue(hasWorld(ctx, "otherside"), key + " otherside world");
                 assertTrue(hasModHint(hints, "create"), key + " create hint preferred over infra");
-                assertFalse(hasModHint(hints, "pehkui"), key + " pehkui demoted from hints");
+                assertTrue(hasModHint(hints, "pehkui"), key + " pehkui is no longer an infrastructure mod (C6), so it may be a hint");
                 JsonObject composition = ctx.getAsJsonObject("entity_composition");
                 assertTrue(composition.has("dominant_custom_id"), key + " dominant custom");
                 assertTrue(composition.get("dominant_custom_id").getAsString().contains("mushling"),
@@ -139,7 +139,7 @@ class SparkFixtureAuditTest {
                 assertEquals(0, ctx.get("players").getAsInt(), key + " empty players");
                 JsonObject composition = ctx.getAsJsonObject("entity_composition");
                 assertTrue(composition.get("marker_share_pct").getAsDouble() >= 40, key + " marker share");
-                assertFalse(hasFinding(profile, "spark.entity.unattended_hotspots"),
+                assertFalse(hasFinding(profile, "spark.entity.unattended-hotspots"),
                         key + " suppress unattended on healthy empty");
                 String next = profile.getAsJsonObject("evidence_summary").get("do_this_next").getAsString();
                 assertFalse(next.toLowerCase(Locale.ROOT).contains("unattended"),

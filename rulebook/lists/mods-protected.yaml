@@ -1,0 +1,6 @@
+- name: list.mods.server_required
+  items: [create, flywheel, registrate]
+- name: list.mods.create_ecosystem
+  items: [ponder, flywheel, registrate]
+- name: list.mods.hybrid
+  items: [xaerominimap, xaeroworldmap, xaerotrainmap]

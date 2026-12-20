@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "sable",
+      "powergrid"
+    ],
+    "crash.text.scan": [
+      "java.lang.UnsatisfiedLinkError: /srv/mc/.pg-native/libpowergridNative7.so: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found\nLoaded native module sable_rapier_x86_64_linux"
+    ]
+  }
+}

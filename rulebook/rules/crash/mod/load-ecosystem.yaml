@@ -1,0 +1,41 @@
+# Create, Epic Fight or Azure family parts that do not match.
+# Missing classes are read from the text. Create against Railways compares mod versions, so that case comes from
+# the crash.ecosystem.create-railways-mismatch signal.
+id: crash.mod.load-ecosystem
+shows_on: crashes
+priority: 880
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+        - mod.installed: create
+        - any:
+            # A missing Create class, except foundation/ponder/PonderWorld, which the old check skipped. Only that
+            # one match is skipped, as the old lookahead did. The rule regex has no lookahead, so the nested part
+            # spells out "any path that is not exactly PonderWorld" one letter at a time.
+            - fact: crash.text.scan
+              regex: '(?i)(?:ClassNotFoundException|NoClassDefFoundError):\s*com[./]simibubi[./]create[./](?:$|[^fF]|f(?:$|[^oO]|o(?:$|[^uU]|u(?:$|[^nN]|n(?:$|[^dD]|d(?:$|[^aA]|a(?:$|[^tT]|t(?:$|[^iI]|i(?:$|[^oO]|o(?:$|[^nN]|n(?:$|[^./]|[./](?:$|[^pP]|p(?:$|[^oO]|o(?:$|[^nN]|n(?:$|[^dD]|d(?:$|[^eE]|e(?:$|[^rR]|r(?:$|[^./]|[./](?:$|[^pP]|p(?:$|[^oO]|o(?:$|[^nN]|n(?:$|[^dD]|d(?:$|[^eE]|e(?:$|[^rR]|r(?:$|[^wW]|w(?:$|[^oO]|o(?:$|[^rR]|r(?:$|[^lL]|l(?:$|[^dD]|d\w)))))))))))))))))))))))))))))'
+            - fact: crash.text.scan
+              regex: '(?i)(?:ClassNotFoundException|NoClassDefFoundError):\s*(?:com[./]jozufozu[./]flywheel|dev[./]engine_room[./]flywheel|net[./]createmod)'
+    - all:
+        - mod.installed: epicfight
+        - fact: crash.text.scan
+          regex: '(?i)(?:ClassNotFoundException|NoClassDefFoundError):\s*yesman[./]epicfight'
+    - all:
+        - mod.installed: azurelib
+        - fact: crash.text.scan
+          regex: '(?i)(?:ClassNotFoundException|NoClassDefFoundError):\s*mod[./]azure[./]azurelib'
+    - fact: crash.signals
+      contains: crash.ecosystem.create-railways-mismatch
+result:
+  type: mod_load_ecosystem
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A mod in a bigger mod family is out of step with the rest.
+tests:
+  - must_match: [crash-mod-load-ecosystem, crash-mod-load-ecosystem-epicfight, crash-mod-load-ecosystem-versions, crash-mod-load-ecosystem-ponder-and-flywheel]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-load-ecosystem-ponder]

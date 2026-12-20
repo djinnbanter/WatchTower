@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "Failed to read chunk: unexpected end of NBT data in r.0.0.mca",
+    "mods.installed_ids": [],
+    "crash.text.description": "Loading NBT data",
+    "crash.text.combined": "java.lang.runtimeexception loading nbt data failed to read chunk: unexpected end of nbt data in r.0.0.mca eofexception",
+    "crash.exception": "java.lang.RuntimeException",
+    "crash.root_exception": "java.io.EOFException: unexpected end of zlib input stream"
+  }
+}

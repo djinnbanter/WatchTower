@@ -1,0 +1,30 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "phase": "ticking",
+    "phase_only": {
+      "likelyCause": "entity_tick",
+      "likelyCauseConfidence": "low",
+      "likelyCauseSummary": "Looks stuck while ticking entities",
+      "suspectMod": null,
+      "suspectModNote": null
+    },
+    "with_dump": {
+      "likelyCause": "entity_tick",
+      "likelyCauseConfidence": "low",
+      "likelyCauseSummary": "Looks stuck while ticking entities",
+      "suspectMod": null,
+      "suspectModNote": null
+    }
+  },
+  "case": "hang-dump-no-server-thread",
+  "kind": "soft_hang_dump",
+  "limits": {
+    "phase": "ticking"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

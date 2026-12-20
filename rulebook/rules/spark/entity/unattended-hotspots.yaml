@@ -1,0 +1,36 @@
+# At least one busy chunk is in a dimension with no player, and the world is not quiet.
+id: spark.entity.unattended-hotspots
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.entity.unattended_count
+      above: 0
+    - any:
+        - fact: spark.entity.world_grade
+          present: false
+        - fact: spark.entity.world_grade
+          not_equals: healthy
+        - fact: spark.context.players
+          present: false
+        - fact: spark.context.players
+          above: 0
+        - fact: spark.entity.mspt_typical
+          present: false
+        - fact: spark.entity.mspt_typical
+          above: 10
+        - fact: spark.entity.mspt_p95
+          present: false
+        - fact: spark.entity.mspt_p95
+          above: 20
+result:
+  verdict: unattended_hotspots
+  severity: info
+  data:
+    family: spark.entity-unattended-hotspots
+text:
+  title: Busy chunks were in dimensions with no players
+  summary: "Busy chunks sit in a dimension nobody is in."

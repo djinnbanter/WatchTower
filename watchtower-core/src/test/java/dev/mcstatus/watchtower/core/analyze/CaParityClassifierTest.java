@@ -1,10 +1,12 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import dev.mcstatus.watchtower.core.collect.JarClassIndex;
-import dev.mcstatus.watchtower.core.collect.MixinConfigIndex;
+import dev.mcstatus.watchtower.core.collect.mods.JarClassIndex;
+import dev.mcstatus.watchtower.core.collect.mods.MixinConfigIndex;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -97,13 +99,13 @@ class CaParityClassifierTest {
     }
 
     @Test
-    void ca04_clientConfigDoesNotFire() {
+    void ca04_clientConfigIsReadToo() {
         JsonObject crash = new JsonObject();
         crash.addProperty("exception", "ConfigLoadingException");
         crash.addProperty("description",
                 "ConfigLoadingException: Failed loading config file create-client.toml of type CLIENT for modid create\n"
                         + "ParsingException: Invalid TOML");
-        assertNotEquals(CrashClassifier.FK_MOD_LOAD_CONFIG, CrashClassifier.classify(crash).failureKind());
+        assertEquals(CrashClassifier.FK_MOD_LOAD_CONFIG, CrashClassifier.classify(crash).failureKind());
     }
 
     @Test
@@ -113,6 +115,18 @@ class CaParityClassifierTest {
         CrashClassifier.Classification c = CrashClassifier.classify(crash);
         assertEquals(CrashClassifier.FK_MOD_LOAD_ASSET, c.failureKind());
         assertTrue(c.details().get("invalid_location").getAsString().contains("coolmod:"));
+    }
+
+    // RFC E1: the namespace form of the same error, with the location in quotes.
+    @Test
+    void ca05_invalidResourceLocationNamespaceForm() {
+        JsonObject crash = new JsonObject();
+        crash.addProperty("exception", "ResourceLocationException");
+        crash.addProperty("description", "net.minecraft.util.ResourceLocationException: "
+                + "Non [a-z0-9_.-] character in namespace of location: 'thermal:silver_nugget'");
+        CrashClassifier.Classification c = CrashClassifier.classify(crash);
+        assertEquals(CrashClassifier.FK_MOD_LOAD_ASSET, c.failureKind());
+        assertEquals("thermal:silver_nugget", c.details().get("invalid_location").getAsString());
     }
 
     @Test
@@ -151,6 +165,9 @@ class CaParityClassifierTest {
         CrashClassifier.Classification c = CrashClassifier.classify(crash);
         assertEquals(CrashClassifier.FK_MOD_LOAD_COMPAT, c.failureKind());
         assertEquals("ferritecore", c.primaryModId());
+        assertEquals(2, c.fixHints().size());
+        assertEquals("A mod read a block table that FerriteCore removes to save memory. Back up config/ferritecore-mixin.toml, set populateNeighborTable = true, and restart. This uses a little more memory.", c.fixHints().get(0).getAsString());
+        assertEquals("Report the crash to FerriteCore as its message asks.", c.fixHints().get(1).getAsString());
     }
 
     @Test
@@ -170,10 +187,28 @@ class CaParityClassifierTest {
         JsonObject crash = new JsonObject();
         crash.addProperty("exception", "java.lang.RuntimeException: boot");
         crash.addProperty("summary", "Mod loading has failed");
+        // Versions alone never set the verdict (AMP findings, defect 1): the crash must name Create or Railways code.
+        assertNotEquals(CrashClassifier.FK_MOD_LOAD_ECOSYSTEM,
+                CrashClassifier.classify(crash, ctx(mods, true)).failureKind());
+        crash.addProperty("description", "at com.railwayteam.railways.mixin.MixinSomething.redirect(MixinSomething.java:40)");
         CrashClassifier.Classification c = CrashClassifier.classify(crash, ctx(mods, true));
         assertEquals(CrashClassifier.FK_MOD_LOAD_ECOSYSTEM, c.failureKind());
         assertEquals("create6", c.details().get("ecosystem").getAsString());
         assertEquals("railways", c.details().get("related_mod_id").getAsString());
+    }
+
+    @Test
+    void ca09_unparseableRailwaysBaseIsNoMismatch() {
+        // an unparseable Railways version cannot be ordered: no mismatch card, for Create 5 and Create 6
+        for (String create : new String[] {"5.1.0", "6.0.4"}) {
+            JsonArray mods = modsOf(mod("create", create), mod("railways", "weird"));
+            JsonObject crash = new JsonObject();
+            crash.addProperty("exception", "java.lang.RuntimeException: boot");
+            crash.addProperty("summary", "Mod loading has failed");
+            CrashClassifier.Classification c = CrashClassifier.classify(crash, ctx(mods, true));
+            assertNotEquals(CrashClassifier.FK_MOD_LOAD_ECOSYSTEM, c.failureKind(), "create " + create);
+        }
+        assertEquals(0, ModIssueAdvisor.compareVersions("weird", "1.6.10"), "INCOMPARABLE maps to 0");
     }
 
     @Test
@@ -249,6 +284,18 @@ class CaParityClassifierTest {
     }
 
     @Test
+    void moduleDescriptorVersionIsJavaTooOld() {
+        CrashClassifier.Classification c = CrashClassifier.classifyUnsupportedClassVersion(
+                "Caused by: java.lang.module.InvalidModuleDescriptorException: Unsupported major.minor version 65.0", null, null);
+        assertNotNull(c);
+        assertEquals(CrashClassifier.FK_PLATFORM_MISMATCH, c.failureKind());
+        assertEquals(21, c.details().getAsJsonObject("java_mismatch").get("compiled_java").getAsInt());
+        assertTrue(c.fixHints().toString().contains("Java 21"), c.fixHints().toString());
+        assertNull(CrashClassifier.classifyUnsupportedClassVersion(
+                "Caused by: java.lang.module.InvalidModuleDescriptorException: Unsupported major.minor version 52.0", null, null));
+    }
+
+    @Test
     void ca14_ucveAttributesOwningJarWhenClassIndexPresent() throws Exception {
         Path tmp = Files.createTempDirectory("wt-ucve-index");
         try {
@@ -319,6 +366,31 @@ class CaParityClassifierTest {
     }
 
     @Test
+    void ca15_sessionLockAlreadyLockedFires() {
+        String path = "/workspaces/asucar/servidor_minecraft/./world_nether/session.lock";
+        JsonObject crash = new JsonObject();
+        crash.addProperty("exception", "RuntimeException");
+        crash.addProperty("description", "java.lang.RuntimeException: net.minecraft.util.DirectoryLock$LockException: "
+                + path + ": already locked (possibly by other Minecraft instance?)");
+        CrashClassifier.Classification c = CrashClassifier.classify(crash);
+        assertEquals(CrashClassifier.FK_ENV_LOCK, c.failureKind());
+        assertEquals(path, c.details().get("locked_path").getAsString());
+    }
+
+    // RFC review fix: the Paper form of the same lock line (SessionLock$ExceptionWorldConflict).
+    @Test
+    void ca15_paperSessionLockFormFires() {
+        String path = "/mnt/server/world/session.lock";
+        JsonObject crash = new JsonObject();
+        crash.addProperty("exception", "IllegalStateException");
+        crash.addProperty("description", "java.lang.IllegalStateException: net.minecraft.util.SessionLock$ExceptionWorldConflict: "
+                + path + ": already locked (possibly by other Minecraft instance?)");
+        CrashClassifier.Classification c = CrashClassifier.classify(crash);
+        assertEquals(CrashClassifier.FK_ENV_LOCK, c.failureKind());
+        assertEquals(path, c.details().get("locked_path").getAsString());
+    }
+
+    @Test
     void ca15_linuxFileSystemExceptionNoFire() {
         JsonObject crash = new JsonObject();
         crash.addProperty("exception", "FileSystemException");
@@ -351,7 +423,7 @@ class CaParityClassifierTest {
         crashes.add(crash);
         mc.add("new_crash_reports", crashes);
 
-        JsonObject facts = ReportPipeline.buildFacts(staging);
+        JsonObject facts = ReportPipeline.buildFacts(staging, limits());
         JsonObject mem = facts.getAsJsonObject("optional").getAsJsonObject("memory_diagnostics");
         assertNotNull(mem);
         assertEquals("native", mem.get("oom_kind").getAsString());
@@ -369,7 +441,7 @@ class CaParityClassifierTest {
         JsonArray mods = modsOf(mod("connector", "1.0"), mod("sodium", "0.5"), mod("create", "6.0.4"));
         CrashClassifier.Classification c = CrashClassifier.classify(crash, ctx(mods, false));
         assertEquals(CrashClassifier.FK_WATCHDOG, c.failureKind());
-        JsonArray warnings = ConnectorHygieneScanner.scan(mods);
+        JsonArray warnings = ConnectorHygieneScanner.scan(mods, limits());
         assertFalse(warnings.isEmpty());
         // Hygiene is parallel optional — does not change crash kind
         assertEquals(CrashClassifier.FK_WATCHDOG, c.failureKind());
@@ -449,5 +521,9 @@ class CaParityClassifierTest {
             p = Path.of("samples", "fixtures", "ca-parity", name);
         }
         return p;
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.lang.OutOfMemoryError: Java heap space",
+    "mods.installed_ids": [],
+    "crash.oom": true,
+    "crash.is_oom": true,
+    "crash.oom_kind": "heap"
+  }
+}

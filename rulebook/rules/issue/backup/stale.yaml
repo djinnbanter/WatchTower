@@ -1,0 +1,78 @@
+# The newest backup is older than the stale-hours limit, or the check itself says it is stale. This is the old
+# check BACKUP_STALE, in both windows. A missing, not-found or unconfigured backup is never stale here.
+# The live branch reads the live backup check. The report branches read the report's own facts, with tracking on:
+# an old external backup with no fresh local one (when neither not-found branch took it), a local backup flagged
+# stale with no fresh external one, or a local backup older than the stale-hours limit (limit.backup.stale_hours) with no fresh
+# external one. The report keeps one row per id, the first branch's.
+id: issue.backup.stale
+shows_on: issues
+priority: 90
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+        - any:
+            - fact: backup.status
+              present: false
+            - not:
+                fact: backup.status
+                in: [missing, not_found, unconfigured]
+        - any:
+            - fact: backup.age_hours
+              above: {limit: limit.backup.stale_hours}
+            - fact: backup.status
+              in: [stale]
+            - fact: backup.stale
+              equals: true
+        - fact: backup.stale_summary
+          present: true
+    - all:
+        - fact: report.backup.tracking
+          equals: true
+        - any:
+            - all:
+                - fact: report.backup.external_stale
+                  equals: true
+                - fact: report.backup.local_fresh
+                  equals: false
+                - any:
+                    - fact: report.backup.external_status
+                      present: false
+                    - fact: report.backup.external_status
+                      not_equals: failed
+                - any:
+                    - fact: report.backup.external_status
+                      present: false
+                    - fact: report.backup.external_status
+                      not_equals: missing
+                    - fact: report.backup.mode
+                      present: false
+                    - fact: report.backup.mode
+                      not_equals: external_only
+            - all:
+                - fact: report.backup.local_stale
+                  equals: true
+                - fact: report.backup.external_fresh
+                  equals: false
+            - all:
+                - fact: report.backup.local_stale
+                  equals: false
+                - fact: report.backup.local_age_hours
+                  above: {limit: limit.backup.stale_hours}
+                - fact: report.backup.external_fresh
+                  equals: false
+                - any:
+                    - fact: report.backup.local_status
+                      present: false
+                    - not:
+                        fact: report.backup.local_status
+                        in: [not_found, unconfigured]
+result:
+  severity: warning
+  link: backups
+  window: both
+text:
+  title: Backup is out of date
+  summary: "{backup.stale_summary}"

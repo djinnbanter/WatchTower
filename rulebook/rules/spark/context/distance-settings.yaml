@@ -1,0 +1,21 @@
+# The view distance is 16 or more, or the simulation distance is 12 or more.
+id: spark.context.distance-settings
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: spark.context.view_distance
+      at_least: 16
+    - fact: spark.context.simulation_distance
+      at_least: 12
+result:
+  verdict: distance_settings
+  severity: info
+  data:
+    family: spark.context-distance-settings
+text:
+  title: Distance settings are high
+  summary: "View or simulation distance is set high."

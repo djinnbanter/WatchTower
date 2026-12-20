@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.exception": "cpw.mods.modlauncher.api.IncompatibleEnvironmentException: Error loading transformer",
+    "crash.text.combined": "cpw.mods.modlauncher.api.incompatibleenvironmentexception: error loading transformer",
+    "crash.has_mod_frame": true,
+    "crash.text.scan": [
+      "cpw.mods.modlauncher.api.IncompatibleEnvironmentException: Error loading transformer\n\tat com.example.examplemod.Tick.run(Tick.java:12)"
+    ]
+  }
+}

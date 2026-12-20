@@ -1,0 +1,348 @@
+# The mod advice the DR viewer writes from a log (web/dr-viewer/analyze/modIssueAdvisor.js). The DR viewer reads these by id,
+# so each sentence is the one DR showed before it moved here. {mod} is the mod id; {need} is "<dep> <version> or newer" or just the dep.
+- name: text.dradvice.why_version_mismatch_alone
+  args: [mod]
+  text: "{mod} lists an access transformer file that its jar does not include. NeoForge skips that entry and keeps loading."
+- name: text.dradvice.fix_version_mismatch_alone
+  args: [mod]
+  text: "If {mod} fails later, tell its author."
+- name: text.dradvice.version_parent_step
+  args: [mod, parent, version]
+  text: "The id {mod} starts with the id of {parent} (installed: {version}). If {mod} adds to {parent}, check that it is made for that version."
+- name: text.dradvice.why_missing_item
+  args: [mod]
+  text: "Recipes or tags reference items from {mod} that are not registered."
+- name: text.dradvice.fix_missing_item
+  args: [mod]
+  text: "Install or update mod '{mod}', or remove datapacks referencing {mod}:*."
+- name: text.dradvice.hint_missing_item
+  args: [mod]
+  text: "Add or update '{mod}' only if you want its recipes."
+- name: text.dradvice.why_compat
+  args: [mod, partner]
+  text: "Integration recipes involve {mod} and {partner}."
+- name: text.dradvice.fix_compat
+  text: "Update both mods to versions tested together."
+- name: text.dradvice.hint_compat
+  text: "Check mod issue trackers for compat fixes."
+- name: text.dradvice.why_default
+  args: [mod, total]
+  text: "{mod} logged {total} error(s) in the lookback window."
+- name: text.dradvice.fix_default
+  text: "Review sample lines in latest.log."
+- name: text.dradvice.hint_default
+  args: [mod]
+  text: "If something does not work, send these lines to the author of {mod}."
+- name: text.dradvice.partner_other
+  text: "another mod"
+- name: text.dradvice.partner_paired
+  text: "the paired mod"
+- name: text.dradvice.action_pair_update
+  args: [mod, partner]
+  text: "Update both {mod} and {partner} to versions tested on your Minecraft version."
+- name: text.dradvice.action_install
+  args: [mod]
+  text: "Only if you want {mod}'s content: install it, or update it to match your pack. Otherwise leave it."
+- name: text.dradvice.action_format
+  args: [mod]
+  text: "Update {mod} to a build for your Minecraft/NeoForge version. If the file comes from a datapack or a KubeJS script, fix that file instead. Back up the file before you change it."
+- name: text.dradvice.dep_label_min
+  args: [dep, min]
+  text: "{dep} {min} or newer"
+- name: text.dradvice.dep_why_missing
+  args: [mod, need, dep]
+  text: "{mod} needs {need}, and {dep} is not installed."
+- name: text.dradvice.dep_why_older
+  args: [mod, need, dep, installed]
+  text: "{mod} needs {need}, but the server has {dep} {installed}."
+- name: text.dradvice.dep_why_needs
+  args: [mod, need]
+  text: "{mod} needs {need}."
+- name: text.dradvice.dep_fix_update
+  args: [dep, target, mod]
+  text: "Update {dep} to {target} or newer, or go back to the {mod} version that worked."
+- name: text.dradvice.dep_fix_install
+  args: [need, mod]
+  text: "Install {need} in mods/, or go back to the {mod} version that worked."
+- name: text.dradvice.dep_target_asked
+  args: [mod]
+  text: "the version {mod} asks for"
+- name: text.dradvice.dep_target_newer
+  text: "a newer version"
+- name: text.dradvice.dep_step_backup
+  text: "Back up the server first."
+- name: text.dradvice.dep_step_download
+  args: [need]
+  text: "Download {need} for your Minecraft and NeoForge version (Modrinth/CurseForge)."
+- name: text.dradvice.dep_step_put_old
+  args: [dep, installed]
+  text: "Put it in your server mods/ folder and remove the old {dep} {installed} jar."
+- name: text.dradvice.dep_step_put
+  text: "Put the jar in your server mods/ folder."
+- name: text.dradvice.dep_step_start
+  text: 'Start the server and wait for "Done!".'
+- name: text.dradvice.dep_step_also
+  args: [mod, others]
+  text: "{mod} also needs: {others}."
+- name: text.dradvice.dep_step_rather_update
+  args: [dep, mod]
+  text: "If you would rather not update {dep}, put back the {mod} version that worked before, or remove {mod}."
+- name: text.dradvice.dep_step_rather_add
+  args: [dep, mod]
+  text: "If you would rather not add {dep}, put back the {mod} version that worked before, or remove {mod}."
+- name: text.dradvice.dep_action_update
+  args: [dep, target]
+  text: "Update {dep} to {target} or newer."
+- name: text.dradvice.dep_action_install
+  args: [need]
+  text: "Install {need}."
+# The words the game writes for mod log advice (core/analyze/ModIssueAdvisor.java). Where a viewer sentence above says
+# something different, the game sentence has its own id here, so the viewer words do not move (R15b task 18, D22).
+# {mod} is the mod id; {partner} is the second mod of a compat pair.
+- name: text.dradvice.mod_why_missing_item
+  args: [mod]
+  text: "Recipes or tags reference items/blocks from {mod} that are not registered at load time."
+- name: text.dradvice.mod_fix_missing_item
+  args: [mod]
+  text: "If {mod} is meant to be on this server, add it or update it to the version your other mods expect. If not, ignore this: only players will notice a missing recipe."
+- name: text.dradvice.mod_why_compat
+  args: [mod, partner]
+  text: "Integration recipes between {mod} and {partner} reference missing items or serializers."
+- name: text.dradvice.mod_fix_compat
+  args: [mod, partner]
+  text: "Update both {mod} and {partner} to versions tested together, or ignore if the server runs normally."
+- name: text.dradvice.mod_hint_compat
+  text: "Check mod issue trackers for compat fixes between these mods."
+- name: text.dradvice.mod_partner_default
+  text: "the integration mod"
+- name: text.dradvice.mod_why_format
+  args: [mod]
+  text: "Recipe JSON or ingredient serializers for {mod} do not match the NeoForge/Minecraft version."
+- name: text.dradvice.mod_hint_format
+  text: "Recipe format errors are usually fixed in a mod update."
+- name: text.dradvice.mod_why_registry
+  args: [mod]
+  text: "Items, blocks, or fluids from {mod} are referenced but not registered."
+- name: text.dradvice.mod_fix_registry
+  args: [mod]
+  text: "If {mod} is meant to be here, add it or update it. If not, ignore this. If the name starts with minecraft:, a datapack was made for another game version: update or remove that datapack."
+- name: text.dradvice.mod_hint_registry
+  args: [mod]
+  text: "Add '{mod}' only if this pack should have it."
+- name: text.dradvice.mod_why_loot
+  args: [mod]
+  text: "Loot tables referencing {mod} resources failed to parse."
+- name: text.dradvice.mod_fix_loot
+  args: [mod]
+  text: "Update {mod} or remove broken loot/datapack overrides."
+- name: text.dradvice.mod_hint_loot
+  text: "Loot parse errors are usually harmless if the server runs."
+- name: text.advice.mod.missing_migration_fix
+  text: "Back up the world. If you removed a mod on purpose, nothing to do. If not, put the mod back before the next save."
+- name: text.dradvice.mod_fix_default
+  text: "Read the sample lines under the error in latest.log to see which mod failed."
+- name: text.dradvice.mod_client_display
+  text: "Client-only classes on server"
+- name: text.dradvice.mod_client_what
+  text: "Some mods reference Minecraft client code; NeoForge blocks it on a dedicated server and logs ERROR."
+- name: text.dradvice.mod_client_worry
+  text: "Usually safe if TPS is healthy and there are no related crashes. Update the mod if crashes occur. Optional, for less log noise: back up the server first, then remove client-only mods that no other mod needs."
+- name: text.dradvice.mod_hint_client
+  text: "Update the mod if it crashes. Optional: back up the server first, then remove client-only mods that no other mod needs (see CLIENT-ONLY MODS ON SERVER)."
+- name: text.dradvice.mod_fix_engine_packaging
+  text: "Install WatchTower 1.0 or newer."
+- name: text.dradvice.mod_fix_engine_missing
+  text: "Install WatchTower 1.0 or newer and restart the server."
+- name: text.dradvice.mod_severe_engine_missing
+  text: "Install WatchTower 1.0 or newer."
+- name: text.dradvice.mod_worry_blocked
+  text: "Server may not start reliably or players may be blocked — fix before opening."
+- name: text.dradvice.mod_worry_listed_file
+  text: "The mod may not work until the file is there."
+- name: text.dradvice.mod_worry_config
+  text: "The mod may not work as you set it until the file can be read."
+- name: text.dradvice.mod_worry_gaps
+  text: "Missing recipes or items may affect gameplay; fix if players notice gaps."
+- name: text.dradvice.mod_worry_harmless
+  text: "Often harmless if the server runs; fix if players report missing items or recipes."
+- name: text.dradvice.mod_worry_noise
+  text: "Log noise unless you see crashes or missing content."
+# What a mod-log row says about recipes, loot tables and other data files (core/analyze/ModLogCause.java, DR modLogCause.js).
+# {file} is the id of the file, {missing} the id that the server does not have, {part} the missing part of the file. A namespace
+# is the front of an id and proves no mod: a mod or its author is named only when the id is in the list of installed mods.
+- name: text.dradvice.data_why_missing
+  args: [kind, file, missing_kind, missing]
+  text: "The game could not load the {kind} {file}. The log says that the server had no {missing_kind} with the id {missing}."
+- name: text.dradvice.data_why_part
+  args: [kind, file, part]
+  text: "The game could not load the {kind} {file}. The log says that the file had no part named {part}."
+- name: text.dradvice.data_why_form
+  args: [kind, file]
+  text: "The game could not load the {kind} {file}. The log says that the file was not in the form that the game or the mod reads."
+- name: text.dradvice.data_why_exception
+  args: [kind, file]
+  text: "The game could not load the {kind} {file}. An error happened while the game read the file, and the line does not say what caused it."
+- name: text.dradvice.data_why_none
+  args: [kind, file]
+  text: "The game could not load the {kind} {file}. WatchTower cannot tell from this log what is wrong with the file."
+# Several files. {names} is up to three file ids.
+- name: text.dradvice.data_day
+  args: [day]
+  text: "The line is from {day}."
+- name: text.dradvice.data_day_many
+  args: [day]
+  text: "The newest of these lines is from {day}."
+- name: text.dradvice.data_names_more
+  args: [names, more]
+  text: "{names} and {more} more"
+- name: text.dradvice.data_many_missing
+  args: [count, missing_kind, missing]
+  text: "The game could not load {count} data files. The log says that the server had no {missing_kind} with the id {missing}."
+- name: text.dradvice.data_many_part
+  args: [count, part]
+  text: "The game could not load {count} data files. The log says that none of them had the part named {part}."
+- name: text.dradvice.data_many_form
+  args: [count]
+  text: "The game could not load {count} data files. The log says that none of them was in the form that the game or the mod reads."
+- name: text.dradvice.data_many_exception
+  args: [count]
+  text: "The game could not load {count} data files. An error happened while the game read each of them, and the lines do not say what caused it."
+- name: text.dradvice.data_many_none
+  args: [count]
+  text: "The game could not load {count} data files. WatchTower cannot tell from this log what is wrong with them."
+- name: text.dradvice.data_many_mixed
+  args: [count]
+  text: "The game could not load {count} data files. The log gives different reasons for them."
+- name: text.dradvice.data_many_over
+  args: [count]
+  text: "The game could not load {count} data files."
+- name: text.dradvice.data_each_missing
+  args: [file, missing_kind, missing]
+  text: "{file}: the server had no {missing_kind} with the id {missing}."
+- name: text.dradvice.data_each_part
+  args: [file, part]
+  text: "{file}: the file had no part named {part}."
+- name: text.dradvice.data_each_form
+  args: [file]
+  text: "{file}: the file was not in the form that the game or the mod reads."
+- name: text.dradvice.data_each_exception
+  args: [file]
+  text: "{file}: an error happened while the game read the file."
+- name: text.dradvice.data_each_none
+  args: [file]
+  text: "{file}: WatchTower cannot tell what is wrong."
+- name: text.dradvice.data_each_rest
+  text: "Find the reasons of the other files in latest.log."
+- name: text.dradvice.data_step_ok
+  args: [kind]
+  text: "The game left this {kind} out and loaded the rest. If nothing is missing in play, you do not have to do anything."
+- name: text.dradvice.data_step_ok_many
+  text: "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything."
+- name: text.dradvice.data_step_add
+  args: [missing_mod, missing]
+  text: "WatchTower found no mod with the id {missing_mod}. Check whether the mod or data pack that gives {missing} is installed."
+- name: text.dradvice.data_step_match
+  args: [missing_mod, missing_kind, missing]
+  text: "The mod {missing_mod} is installed, but the server had no {missing_kind} with the id {missing}. The file may be made for another version of {missing_mod}, or a setting turned it off."
+- name: text.dradvice.data_step_check
+  args: [missing]
+  text: "Check whether the mod or data pack that gives {missing} is installed."
+- name: text.dradvice.data_step_script
+  args: [missing_mod, missing]
+  text: "The id {missing} has the namespace {missing_mod}, so a script may have to add it. Read the scripts for that id."
+- name: text.dradvice.data_step_game
+  args: [missing, file]
+  text: "The id {missing} has a namespace that the game and mods share. Search latest.log for {file} to read the whole line."
+- name: text.dradvice.data_step_form
+  args: [file]
+  text: "The file may be made for another version of the game or of a mod. Search latest.log for {file} to read the whole line."
+- name: text.dradvice.data_step_line
+  args: [file]
+  text: "Search latest.log for {file} to read the whole line."
+- name: text.dradvice.data_step_lines
+  text: "The files are listed under Technical details. To read the whole line for one, search latest.log for its name."
+- name: text.dradvice.data_step_mixed
+  text: "The files are listed under Technical details. To read the reason for one, search latest.log for its name."
+- name: text.dradvice.data_step_from
+  args: [file_mod]
+  text: "The file has the namespace {file_mod}, and a mod with that id is installed. The file can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the file. If not, send the line to the author of {file_mod}."
+- name: text.dradvice.data_step_from_any
+  args: [file_mod]
+  text: "The file has the namespace {file_mod}. It can come from a mod, a data pack or a script. If you made or changed it, back up the server first, then correct it."
+- name: text.dradvice.data_step_from_script
+  args: [file_mod]
+  text: "The file has the namespace {file_mod}, so it can come from a script. If you made or changed that script, back up the server first, then correct it."
+- name: text.dradvice.data_step_from_game
+  args: [file_mod]
+  text: "The file has the namespace {file_mod}, which the game and mods share. A mod, a data pack or a script can add such a file. If you made or changed it, back up the server first, then correct it."
+- name: text.dradvice.data_step_from_many
+  args: [file_mod]
+  text: "These files have the namespace {file_mod}, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of {file_mod}."
+- name: text.dradvice.data_step_from_many_any
+  text: "These files can come from a mod, a data pack or a script. If you made or changed one of them, back up the server first, then correct it."
+# The sentence and the steps of any other mod-log row (core/analyze/ModLogCause.java, DR modLogCause.js).
+- name: text.dradvice.log_why_error
+  args: [mod]
+  text: "The log has an error line that names {mod}. WatchTower cannot tell from this line what caused it."
+- name: text.dradvice.log_why_line
+  args: [mod]
+  text: "The log has a line that names {mod}. WatchTower cannot tell from this line if something is wrong."
+- name: text.dradvice.log_why_kubejs
+  text: "The log has an error line that names KubeJS. WatchTower cannot tell from this line which script or mod caused it."
+- name: text.dradvice.log_why_load
+  args: [mod]
+  text: "The log says that mod loading failed, and the line names {mod}. WatchTower cannot tell from this line why."
+- name: text.dradvice.log_why_version
+  args: [mod]
+  text: "The log says that a file which {mod} lists is not in its jar, and the log has other errors that name {mod}. WatchTower cannot tell from these lines if they belong together."
+- name: text.dradvice.log_why_corrupt
+  args: [mod]
+  text: "The log says that a file which {mod} lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way."
+- name: text.dradvice.log_why_config
+  args: [mod]
+  text: "The server could not read a config file. The line names {mod}."
+- name: text.dradvice.log_why_config_file
+  args: [file]
+  text: "The server could not read the config file {file}."
+- name: text.dradvice.log_step_look
+  text: "Find the line in latest.log and read the lines under it. They may name the cause."
+- name: text.dradvice.log_step_look_backup
+  text: "Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause."
+- name: text.dradvice.log_step_ok
+  text: "If the server runs and nothing is missing in play, you do not have to do anything."
+- name: text.dradvice.log_step_author
+  args: [mod]
+  text: "If something does not work, send the line and the lines under it to the author of {mod}."
+- name: text.dradvice.log_step_ask
+  text: "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+- name: text.dradvice.log_step_kubejs
+  text: "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there."
+- name: text.dradvice.log_step_load
+  text: "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit."
+- name: text.dradvice.log_step_match
+  args: [mod]
+  text: "Check the page of {mod} for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it."
+- name: text.dradvice.log_step_match_any
+  text: "Check that each mod is made for your Minecraft and NeoForge versions."
+- name: text.dradvice.log_step_corrupt
+  text: "Back up the server first. Then find the line in latest.log. It names the file."
+- name: text.dradvice.log_step_start
+  text: "Start the server and look if the line comes back."
+- name: text.dradvice.log_step_config
+  args: [file]
+  text: "Back up the server first. Then look for {file} in the folder config and in the folder serverconfig of the world."
+- name: text.dradvice.log_step_config_move
+  text: "Move that file out of its folder. A new file with the default settings is written at the next start."
+- name: text.dradvice.log_step_config_again
+  text: "Read your own settings from the old file and set them again in the new one."
+- name: text.dradvice.log_step_config_read
+  text: "Back up the server first. Then read the line and the lines under it in latest.log."
+- name: text.dradvice.log_step_config_none
+  text: "WatchTower found no file name in the line. Config files are in the folder config."
+- name: text.dradvice.log_step_config_fix
+  text: "If you changed a config file, correct it, or put back the copy from before the change."
+- name: text.dradvice.log_step_backup
+  text: "Back up the server first."
+- name: text.dradvice.log_step_keep
+  args: [mod]
+  text: "Do not remove {mod} because of this line."

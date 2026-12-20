@@ -1,0 +1,24 @@
+# The loader says some mods do not fit the game version or each other (fml_preload_incompatible).
+# Same gate the loader log parser used: the banner sits on a log line ("]: ") and an indented detail line follows.
+# A banner alone, as in a healthy boot, is not a finding.
+# Fabric only: this is Fabric Loader's text. The regex still needs a log-line prefix Fabric's line does not have; fixed in the Fabric sprint.
+id: crash.fml.preload-incompatible
+replaces: fml_preload_incompatible
+shows_on: crashes
+priority: 85
+applies_to:
+  minecraft: [all versions]
+  loader: [fabric]
+when:
+  fact: crash.text.scan
+  regex: '(?im)^[^\n]*\]: [^\n]*some of your mods are incompatible with the game or each other[^\n]*\r?\n(?:[ \t]|more details:[ \t\r]*$|a potential solution has been determined, this may resolve your problem:[ \t\r]*$)'
+result:
+  type: mod_load_dependency
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: The loader says some mods do not fit this game version or each other.
+tests:
+  - must_match: [crash-fml-preload-incompatible]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-fml-banner-no-continuation, crash-fml-optional-warning-healthy]

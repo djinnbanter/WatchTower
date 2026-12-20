@@ -1,10 +1,13 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import java.util.Locale;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 import dev.mcstatus.watchtower.core.status.CrashReviewProjection;
+import dev.mcstatus.watchtower.core.util.Json;
 import dev.mcstatus.watchtower.core.util.TimeParse;
 
 import java.time.Instant;
@@ -15,12 +18,14 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Fingerprint: {@code {failure_kind}|{stall_or_primary_or_-}|{exception_class_or_-}|{top_transformer_mods_csv}}
+ * Fingerprint: {@code {rule_id_or_failure_kind}|{stall_or_primary_or_-}|{by}|{top_transformer_mods_csv}}.
+ * The third part, {@code by}, is the first of the listed mods (the top suspect) when there are any, and the
+ * exception class only when the row names no mod.
+ * The first part is the row's {@code rule_id} when it has one, else its {@code failure_kind} (rows saved before R10).
  *
  * <p>Groups crash summaries for the Crashes inbox (G-12). Cap: merge to ≤12 groups when possible;
  * if still &gt;15 after same-kind merges, fold across kinds into {@code other|other|-|-}.
@@ -51,7 +56,8 @@ public final class CrashFingerprintGrouper {
                 if (!el.isJsonObject()) {
                     continue;
                 }
-                JsonObject row = el.getAsJsonObject();
+                // Map an old failure kind to its new name for grouping only; the stored row is left as it was.
+                JsonObject row = LegacyKindMap.mapRow(el.getAsJsonObject());
                 String fingerprint = fingerprintOf(row);
                 MutableGroup g = byFp.computeIfAbsent(fingerprint, fp -> new MutableGroup(fp, row));
                 g.addMember(row, acks);
@@ -91,16 +97,33 @@ public final class CrashFingerprintGrouper {
     }
 
     static String fingerprintOf(JsonObject row) {
-        String kind = strOr(row, "failure_kind", "unknown");
+        String ruleId = ruleIdOf(row);
+        String kind = ruleId != null ? ruleId : strOr(row, "failure_kind", "unknown");
         String stallOrPrimary = stallOrPrimary(row);
-        String exceptionClass = exceptionClass(str(row, "exception"));
         String transformers = topTransformerMods(row);
-        String base = kind + "|" + stallOrPrimary + "|" + exceptionClass + "|" + transformers;
+        String by = "-".equals(transformers) ? exceptionClass(Json.str(row, "exception", null))
+                : transformers.substring(0, transformers.indexOf(',') < 0 ? transformers.length() : transformers.indexOf(','));
+        String base = kind + "|" + stallOrPrimary + "|" + by + "|" + transformers;
         String subtype = externalKillSubtype(row);
         if (subtype != null && !subtype.isBlank()) {
             return base + "|" + subtype;
         }
         return base;
+    }
+
+    /**
+     * The id of the rule that decided this crash: {@code rule_id}, or {@code matched_rule_id} on a row saved
+     * before R10. Null when neither is set. The old key is only read here; no writer produces it.
+     */
+    static String ruleIdOf(JsonObject row) {
+        if (row == null) {
+            return null;
+        }
+        String id = Json.str(row, "rule_id", null);
+        if (id == null || id.isBlank()) {
+            id = Json.str(row, "matched_rule_id", null);
+        }
+        return id == null || id.isBlank() ? null : id.trim();
     }
 
     /** Optional external_kill subtype segment — only appended when present so existing FPs stay identical. */
@@ -110,20 +133,20 @@ public final class CrashFingerprintGrouper {
         }
         if (row.has("details") && row.get("details").isJsonObject()) {
             JsonObject details = row.getAsJsonObject("details");
-            String sub = str(details, "external_kill_subtype");
+            String sub = Json.str(details, "external_kill_subtype", null);
             if (sub != null && !sub.isBlank()) {
                 return sub;
             }
         }
-        return str(row, "subtype");
+        return Json.str(row, "subtype", null);
     }
 
     static String stallOrPrimary(JsonObject row) {
-        String stall = str(row, "stall_mod_id");
+        String stall = Json.str(row, "stall_mod_id", null);
         if (stall != null && !stall.isBlank()) {
             return stall;
         }
-        String primary = str(row, "primary_mod_id");
+        String primary = Json.str(row, "primary_mod_id", null);
         if (primary != null && !primary.isBlank()) {
             return primary;
         }
@@ -150,16 +173,17 @@ public final class CrashFingerprintGrouper {
         return "-";
     }
 
+    /** The top three suspect mods in rank order (stack frame order), not alphabetical. */
     static String topTransformerMods(JsonObject row) {
         if (row == null || !row.has("stack_frames") || !row.get("stack_frames").isJsonArray()) {
             return "-";
         }
-        Set<String> unique = new TreeSet<>();
+        Set<String> unique = new LinkedHashSet<>();
         for (JsonElement el : row.getAsJsonArray("stack_frames")) {
             if (!el.isJsonObject()) {
                 continue;
             }
-            String modId = str(el.getAsJsonObject(), "mod_id");
+            String modId = Json.str(el.getAsJsonObject(), "mod_id", null);
             if (modId != null && !modId.isBlank()) {
                 unique.add(modId);
             }
@@ -174,6 +198,34 @@ public final class CrashFingerprintGrouper {
         return String.join(",", list);
     }
 
+    /** Rulebook text id for each failure kind's group name. Literal ids, so the text report can see them. */
+    private static String crashText(String name) { return "text.crash." + name; }
+
+    static final Map<String, String> GROUP_TEXT_IDS = Map.ofEntries(
+            Map.entry(CrashClassifier.FK_MOD_RUNTIME, crashText("group.mod_runtime")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_DEPENDENCY, crashText("group.mod_load_dependency")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_FAILED, crashText("group.mod_load_failed")),
+            Map.entry("mod_client_on_server", crashText("group.mod_client_on_server")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_SCRIPT, crashText("group.mod_load_script")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_MIXIN, crashText("group.mod_load_mixin")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_MIXIN_CONFLICT, crashText("group.mod_load_mixin_conflict")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_DUPLICATE, crashText("group.mod_load_duplicate")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_CONFIG, crashText("group.mod_load_config")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_ASSET, crashText("group.mod_load_asset")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_WORLDGEN, crashText("group.mod_load_worldgen")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_COMPAT, crashText("group.mod_load_compat")),
+            Map.entry(CrashClassifier.FK_MOD_LOAD_ECOSYSTEM, crashText("group.mod_load_ecosystem")),
+            Map.entry(CrashClassifier.FK_PLATFORM_MISMATCH, crashText("group.platform_mismatch")),
+            Map.entry(CrashClassifier.FK_ENV_LOCK, crashText("group.env_lock")),
+            Map.entry(CrashClassifier.FK_WORLD_NBT_CORRUPT, crashText("group.world_nbt_corrupt")),
+            Map.entry(CrashClassifier.FK_WATCHDOG, crashText("group.watchdog")),
+            Map.entry(CrashClassifier.FK_WATCHDOG_FOLLOWUP, crashText("group.watchdog_followup")),
+            Map.entry(CrashClassifier.FK_WATCHDOG_PREGEN, crashText("group.watchdog_pregen")),
+            Map.entry(CrashClassifier.FK_HOST_RESOURCE, crashText("group.host_resource")),
+            Map.entry(CrashClassifier.FK_EXTERNAL_KILL, crashText("group.external_kill")),
+            Map.entry(CrashClassifier.FK_LOADER, crashText("group.loader")),
+            Map.entry(CrashClassifier.FK_UNKNOWN, crashText("group.unknown")));
+
     static String labelFor(String failureKind, String stallOrPrimary, String fingerprint) {
         return labelFor(failureKind, stallOrPrimary, fingerprint, null);
     }
@@ -181,32 +233,21 @@ public final class CrashFingerprintGrouper {
     static String labelFor(String failureKind, String stallOrPrimary, String fingerprint, JsonObject seed) {
         if (fingerprint != null && ("other|other|-|-".equals(fingerprint) || fingerprint.endsWith("|other|-|-"))) {
             if ("other|other|-|-".equals(fingerprint)) {
-                return "Other crashes";
+                return otherLabel();
             }
             String kind = failureKind != null ? failureKind : fingerprint.split("\\|", 2)[0];
-            return "Other " + humanize(kind);
+            return otherKindLabel(kind);
         }
-        if (CrashClassifier.FK_WATCHDOG.equals(failureKind)
-                || CrashClassifier.FK_WATCHDOG_FOLLOWUP.equals(failureKind)) {
-            return "Generic tick stall";
+        // The row's own title is the words for this crash. Then the rulebook words for its kind.
+        String title = seed == null ? null : Json.str(seed, "title", null);
+        if (title != null && !title.isBlank()) {
+            return title.length() > 100 ? title.substring(0, 99) + "…" : title;
         }
-        if (CrashClassifier.FK_WATCHDOG_PREGEN.equals(failureKind)) {
-            if (stallOrPrimary != null && !stallOrPrimary.isBlank() && !"-".equals(stallOrPrimary)) {
-                return "Pregen / map stall (" + stallOrPrimary + ")";
+        if (failureKind != null && !failureKind.isBlank()) {
+            String key = GROUP_TEXT_IDS.get(failureKind);
+            if (key != null && RulebookText.template(key) != null) {
+                return RulebookText.say(key, RulebookText.values());
             }
-            return "Pregen / map stall";
-        }
-        if (CrashClassifier.FK_MOD_RUNTIME.equals(failureKind)) {
-            if (stallOrPrimary != null && !stallOrPrimary.isBlank() && !"-".equals(stallOrPrimary)) {
-                return "Mod crash (" + stallOrPrimary + ")";
-            }
-            return "Mod crash";
-        }
-        if (CrashClassifier.FK_WORLD_NBT_CORRUPT.equals(failureKind)) {
-            return "Corrupt world NBT";
-        }
-        if (CrashClassifier.FK_LOADER.equals(failureKind)) {
-            return "Loader / bootstrap failure";
         }
         if (failureKind == null || failureKind.isBlank()
                 || CrashClassifier.FK_UNKNOWN.equalsIgnoreCase(failureKind)) {
@@ -218,15 +259,33 @@ public final class CrashFingerprintGrouper {
         return humanize(failureKind != null ? failureKind : "unknown");
     }
 
+    /** Cross-kind catch-all bucket. An old book without the key falls back to the humanized kind. */
+    private static String otherLabel() {
+        return RulebookText.template("text.crash.group.other") != null
+                ? RulebookText.say("text.crash.group.other", RulebookText.values())
+                : humanize("other");
+    }
+
+    private static String otherKindLabel(String kind) {
+        if (kind == null || kind.isBlank() || CrashClassifier.FK_UNKNOWN.equalsIgnoreCase(kind)) {
+            return otherLabel();
+        }
+        if (RulebookText.template("text.crash.group.other_kind") == null) {
+            return humanize(kind);
+        }
+        return RulebookText.say("text.crash.group.other_kind",
+                RulebookText.values("kind", humanize(kind).toLowerCase(Locale.ROOT)));
+    }
+
     private static String seedDisplayFallback(JsonObject seed) {
         if (seed == null) {
             return null;
         }
-        String display = str(seed, "display_label");
+        String display = Json.str(seed, "display_label", null);
         if (display != null && !display.isBlank() && !"unknown".equalsIgnoreCase(display)) {
             return display.length() > 100 ? display.substring(0, 99) + "…" : display;
         }
-        String exception = str(seed, "exception");
+        String exception = Json.str(seed, "exception", null);
         if (exception != null && !exception.isBlank()) {
             String shortEx = exceptionClass(exception);
             if (shortEx != null && !"-".equals(shortEx)) {
@@ -234,8 +293,8 @@ public final class CrashFingerprintGrouper {
                 return dot >= 0 ? shortEx.substring(dot + 1) : shortEx;
             }
         }
-        String plain = str(seed, "plain_english");
-        if (plain != null && !plain.isBlank() && !plain.toLowerCase().startsWith("we could not determine")) {
+        String plain = Json.str(seed, "plain_english", null);
+        if (plain != null && !plain.isBlank() && !plain.toLowerCase(Locale.ROOT).startsWith("we could not determine")) {
             return plain.length() > 100 ? plain.substring(0, 99) + "…" : plain;
         }
         return null;
@@ -351,12 +410,7 @@ public final class CrashFingerprintGrouper {
             if (m.incidentId != null && !m.incidentId.isBlank()) {
                 target.incidentIds.add(m.incidentId);
             }
-            if (target.firstAt == null || compareTime(m.time, target.firstAt) < 0) {
-                target.firstAt = m.time;
-            }
-            if (target.lastAt == null || compareTime(m.time, target.lastAt) > 0) {
-                target.lastAt = m.time;
-            }
+            target.widenTimes(m.time);
         }
     }
 
@@ -369,19 +423,8 @@ public final class CrashFingerprintGrouper {
         return inst != null ? inst.getEpochSecond() : 0L;
     }
 
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        JsonElement el = o.get(key);
-        if (el.isJsonPrimitive()) {
-            return el.getAsString();
-        }
-        return null;
-    }
-
     private static String strOr(JsonObject o, String key, String def) {
-        String s = str(o, key);
+        String s = Json.str(o, key, null);
         return s != null && !s.isBlank() ? s : def;
     }
 
@@ -400,7 +443,7 @@ public final class CrashFingerprintGrouper {
         MutableGroup(String fingerprint, JsonObject seed) {
             this.fingerprint = fingerprint;
             this.failureKind = strOr(seed, "failure_kind", "unknown");
-            this.stallModId = str(seed, "stall_mod_id");
+            this.stallModId = Json.str(seed, "stall_mod_id", null);
             this.label = labelFor(failureKind, stallOrPrimary(seed), fingerprint, seed);
         }
 
@@ -408,7 +451,7 @@ public final class CrashFingerprintGrouper {
             MutableGroup g = new MutableGroup();
             g.failureKind = failureKind;
             g.fingerprint = failureKind + "|other|-|-";
-            g.label = "Other " + humanize(failureKind);
+            g.label = otherKindLabel(failureKind);
             return g;
         }
 
@@ -416,18 +459,31 @@ public final class CrashFingerprintGrouper {
             MutableGroup g = new MutableGroup();
             g.failureKind = "other";
             g.fingerprint = "other|other|-|-";
-            g.label = "Other crashes";
+            g.label = otherLabel();
             return g;
         }
 
         private MutableGroup() {
         }
 
+        /** A member with no (or a blank) time never clears or moves first_at / last_at; only non-null times count. */
+        void widenTimes(String time) {
+            if (time == null || time.isBlank()) {
+                return;
+            }
+            if (firstAt == null || compareTime(time, firstAt) < 0) {
+                firstAt = time;
+            }
+            if (lastAt == null || compareTime(time, lastAt) > 0) {
+                lastAt = time;
+            }
+        }
+
         void addMember(JsonObject row, JsonObject acks) {
             String file = strOr(row, "file", "");
             boolean acked = CrashReviewProjection.reviewed(acks, file);
-            String time = str(row, "time");
-            String incidentId = str(row, "incident_id");
+            String time = Json.str(row, "time", null);
+            String incidentId = Json.str(row, "incident_id", null);
             Member m = Member.from(row, file, time, incidentId, acked);
             members.add(m);
             count++;
@@ -437,14 +493,9 @@ public final class CrashFingerprintGrouper {
             if (incidentId != null && !incidentId.isBlank()) {
                 incidentIds.add(incidentId);
             }
-            if (firstAt == null || compareTime(time, firstAt) < 0) {
-                firstAt = time;
-            }
-            if (lastAt == null || compareTime(time, lastAt) > 0) {
-                lastAt = time;
-            }
+            widenTimes(time);
             if (stallModId == null) {
-                stallModId = str(row, "stall_mod_id");
+                stallModId = Json.str(row, "stall_mod_id", null);
             }
         }
 
@@ -510,10 +561,22 @@ public final class CrashFingerprintGrouper {
             copyOpt(row, extras, "watchdog_tick_ms");
             copyOpt(row, extras, "suspect_mod_id");
             copyOpt(row, extras, "stall_mod_id");
-            copyOpt(row, extras, "matched_rule_id");
+            String ruleId = ruleIdOf(row);
+            if (ruleId != null) {
+                extras.addProperty("rule_id", ruleId);
+            }
             copyOpt(row, extras, "matched_pack_id");
+            copyOpt(row, extras, "rule_source");
             copyOpt(row, extras, "paired_primary_file");
-            return new Member(file, time, incidentId, acked, str(row, "display_label"), extras);
+            copyOpt(row, extras, "title");
+            copyOpt(row, extras, "fix_headline");
+            copyOpt(row, extras, "fix_headline_first");
+            copyOpt(row, extras, "fix_steps");
+            copyOpt(row, extras, "fix_plan");
+            copyOpt(row, extras, "confidence_label");
+            copyOpt(row, extras, "rule_summary");
+            copyOpt(row, extras, "ticking");
+            return new Member(file, time, incidentId, acked, Json.str(row, "display_label", null), extras);
         }
 
         JsonObject toJson() {

@@ -1,14 +1,16 @@
 package dev.mcstatus.watchtower.core;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.analyze.ReportPipeline;
 import dev.mcstatus.watchtower.core.collect.CrashDetails;
 import dev.mcstatus.watchtower.core.collect.ModChangeDetector;
 import dev.mcstatus.watchtower.core.collect.RconTpsParser;
-import dev.mcstatus.watchtower.core.collect.StartupWarnings;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
-import dev.mcstatus.watchtower.core.report.ReportEngine;
+import dev.mcstatus.watchtower.core.collect.log.StartupWarnings;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportEngine;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -33,7 +35,7 @@ class ReportEnrichmentTest {
         crashes.add(crash);
         mc.add("new_crash_reports", crashes);
 
-        JsonObject facts = ReportPipeline.buildFacts(staging);
+        JsonObject facts = ReportPipeline.buildFacts(staging, limits());
         JsonArray summaries = facts.getAsJsonObject("optional").getAsJsonArray("crash_summaries");
         assertEquals(1, summaries.size());
         assertEquals("particle_effects", summaries.get(0).getAsJsonObject().get("mod_file").getAsString());
@@ -52,7 +54,7 @@ class ReportEnrichmentTest {
         names.add("Bob");
         mc.add("players_online_names", names);
 
-        String brief = ReportPipeline.writeBrief(ReportPipeline.buildFacts(staging));
+        String brief = ReportPipeline.writeBrief(ReportPipeline.buildFacts(staging, limits()));
         assertTrue(brief.contains("Players: 2 online (Alice, Bob)"));
     }
 
@@ -99,12 +101,12 @@ class ReportEnrichmentTest {
         crashes.add(crash);
         mc.add("new_crash_reports", crashes);
 
-        JsonObject facts = ReportPipeline.buildFacts(staging);
+        JsonObject facts = ReportPipeline.buildFacts(staging, limits());
         JsonArray issues = facts.getAsJsonArray("issues");
         boolean found = false;
         for (var el : issues) {
             JsonObject issue = el.getAsJsonObject();
-            if ("CRASH_REPORT".equals(issue.get("id").getAsString())) {
+            if ("issue.crash.report-waiting".equals(issue.get("id").getAsString())) {
                 JsonArray evidence = issue.getAsJsonArray("evidence");
                 String quote = evidence.get(0).getAsJsonObject().get("quote").getAsString();
                 assertTrue(quote.contains("ServerHangWatchdog"));
@@ -146,7 +148,7 @@ class ReportEnrichmentTest {
         JsonArray warnings = new JsonArray();
         warnings.add("Crafty audit.log not readable");
         staging.add("collection_warnings", warnings);
-        JsonObject facts = ReportPipeline.buildFacts(staging);
+        JsonObject facts = ReportPipeline.buildFacts(staging, limits());
         assertTrue(facts.getAsJsonObject("meta").has("collection_warnings"));
         String brief = ReportPipeline.writeBrief(facts);
         assertTrue(brief.contains("collection warning"));
@@ -177,5 +179,9 @@ class ReportEnrichmentTest {
         assertEquals("particle_effects", details.modFile());
         assertTrue(details.exception().contains("ClassCastException"));
         assertTrue(details.displayLabel().contains("particle_effects"));
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

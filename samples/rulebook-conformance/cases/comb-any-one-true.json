@@ -1,0 +1,84 @@
+{
+  "name": "comb-any-one-true",
+  "rule_yaml": "id: \"issue.conf.any-true\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  any:\n    - fact: \"crash.primary_mod_id\"\n      equals: \"create\"\n    - fact: \"mc.tps.overworld.mspt\"\n      above: 50\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "crash.primary_mod_id",
+        "type": "TEXT",
+        "unit": "mod id",
+        "drComputable": true
+      },
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/any-true.yaml",
+        "rule": {
+          "id": "issue.conf.any-true",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "any": [
+              {
+                "fact": "crash.primary_mod_id",
+                "equals": "create"
+              },
+              {
+                "fact": "mc.tps.overworld.mspt",
+                "above": 50
+              }
+            ]
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "crash.primary_mod_id": "ae2",
+    "mc.tps.overworld.mspt": 60
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"mc.tps.overworld.mspt\":\"60\"},\"priority\":50,\"result\":{\"severity\":\"warning\"},\"ruleId\":\"issue.conf.any-true\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"Conformance summary\",\"title\":\"Conformance title\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

@@ -3,10 +3,11 @@ package dev.mcstatus.watchtower.core.fs;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
-import dev.mcstatus.watchtower.core.collect.CraftyCollector;
+import dev.mcstatus.watchtower.core.collect.panel.CraftyCollector;
 import dev.mcstatus.watchtower.core.collect.LogPatterns;
 import dev.mcstatus.watchtower.core.panel.PanelPaths;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -37,7 +38,7 @@ public final class FsBrowseService {
         if (serverDir != null && !serverDir.isBlank()) {
             Path sd = Path.of(serverDir);
             Path watchtower = WatchtowerFiles.root(sd);
-            addRoot(roots, seen, watchtower.toString(), "Watchtower folder");
+            addRoot(roots, seen, watchtower.toString(), RulebookText.say("text.common.browse_root_watchtower_folder", RulebookText.values()));
             Path craftyRoot = PanelPaths.craftyRootFromServerDir(sd);
             if (craftyRoot != null) {
                 Path craftyBackups = craftyRoot.resolve("backups");
@@ -51,6 +52,9 @@ public final class FsBrowseService {
                     addRoot(roots, seen, craftyBackups.resolve(folder).toString(), "Crafty backups (server folder)");
                 }
             }
+            boolean knownAmp = "amp".equalsIgnoreCase(config.panelDetected());
+            dev.mcstatus.watchtower.core.panel.AmpDetector.localBackupsDir(java.util.Map.of(), sd, knownAmp)
+                    .ifPresent(amp -> addRoot(roots, seen, amp.toString(), "AMP backups"));
         }
 
         String backupDir = config.backupDir();
@@ -69,6 +73,15 @@ public final class FsBrowseService {
             }
         }
 
+        JsonObject out = new JsonObject();
+        out.add("roots", roots);
+        return out;
+    }
+
+    /** The server folder alone. Used when the full list of roots could not be read at boot. */
+    public static JsonObject listServerFolderOnly(String serverDir) {
+        JsonArray roots = new JsonArray();
+        addRoot(roots, new HashSet<>(), serverDir, "Server directory");
         JsonObject out = new JsonObject();
         out.add("roots", roots);
         return out;
@@ -98,9 +111,15 @@ public final class FsBrowseService {
         try {
             realDir = dir.toRealPath();
         } catch (IOException e) {
+            if (allowedRootPaths != null) {
+                throw new IOException("Path cannot be resolved");
+            }
             realDir = dir.toAbsolutePath().normalize();
         }
 
+        // The crumbs start at the highest allowed root that holds this folder. Folders above it cannot be listed, so
+        // they are not offered.
+        Path anchor = null;
         if (allowedRootPaths != null) {
             boolean allowed = false;
             for (String rootStr : allowedRootPaths) {
@@ -116,7 +135,9 @@ public final class FsBrowseService {
                 }
                 if (realDir.equals(realRoot) || realDir.startsWith(realRoot)) {
                     allowed = true;
-                    break;
+                    if (anchor == null || realRoot.getNameCount() < anchor.getNameCount()) {
+                        anchor = realRoot;
+                    }
                 }
             }
             if (!allowed) {
@@ -132,6 +153,9 @@ public final class FsBrowseService {
         List<Path> chain = new ArrayList<>();
         while (walk != null) {
             chain.add(walk);
+            if (anchor != null && walk.equals(anchor)) {
+                break;
+            }
             walk = walk.getParent();
         }
         for (int i = chain.size() - 1; i >= 0; i--) {

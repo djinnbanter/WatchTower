@@ -54,13 +54,10 @@
     }
   },
   "expected_side_scores": {
-    "create": "server_required",
-    "flywheel": "server_required",
-    "ponder": "server_required",
-    "railways": "server_required",
     "modmenu": "likely_removable",
     "xaerominimap": "uncertain"
   },
+  "expected_keep_on_server": ["create", "flywheel", "ponder", "railways"],
   "expected_client_only_mod_ids": ["modmenu", "xaerominimap"],
   "expected_excluded_from_client_only": ["create", "flywheel", "ponder", "railways", "appleskin"]
 }

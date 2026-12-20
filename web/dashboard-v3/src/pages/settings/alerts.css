@@ -1,0 +1,35 @@
+/* Settings > Alerts: every alert by area, one switch each. Spacing from the --sp-* tokens. */
+.al-body { padding: var(--sp-body-top) var(--sp-panel-x) var(--sp-body-bottom); display: flex; flex-direction: column; gap: var(--sp-gap-3); }
+.al-intro { margin: 0; max-width: 46em; }
+.al-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-gap-3) var(--sp-gap-4); }
+.al-filters .en-field { flex: 1 1 260px; max-width: 420px; }
+.al-check { display: inline-flex; align-items: center; gap: var(--sp-gap-2); min-height: 44px; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.al-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--amber); }
+.al-count { margin: 0; }
+
+.al-area { border-top: 1px solid var(--hair); }
+.al-area > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-gap-2) var(--sp-gap-4); min-height: 52px; padding: var(--sp-row-dense) 0; box-sizing: border-box; cursor: pointer; list-style: none; }
+.al-area > summary::-webkit-details-marker { display: none; }
+.al-area > summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.al-area-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+.al-chev { flex: none; transition: transform 120ms ease-out; }
+.al-area[open] .al-chev { transform: rotate(90deg); }
+
+.al-list { list-style: none; margin: 0; padding: 0 0 var(--sp-gap-2) 22px; }
+.al-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-gap-2) var(--sp-ctl-l); padding: var(--sp-row-dense) 0; border-top: 1px solid var(--hair); }
+.al-main { flex: 1 1 320px; min-width: 0; }
+.al-title { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+.al-note { display: block; margin-top: 2px; font-size: 14px; color: var(--mute); }
+.al-note-warn { font-weight: 600; color: var(--needs); }
+.al-row .en-sw { min-height: 40px; }
+
+@media (max-width: 640px) {
+  .al-body { padding-left: var(--sp-gap-4); padding-right: var(--sp-gap-4); }
+  .al-list { padding-left: 0; }
+}
+@media (pointer: coarse) {
+  .al-row .en-sw { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-chev { transition: none; }
+}

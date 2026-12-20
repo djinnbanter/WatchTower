@@ -2,6 +2,8 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
 
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -70,7 +72,9 @@ public final class CgroupProbe {
                 Long currentBytes = readLong(path.dir().resolve("memory.current"));
                 if (maxBytes != null && currentBytes != null && maxBytes > 0) {
                     double totalGb = maxBytes / (1024.0 * 1024.0 * 1024.0);
-                    double usedGb = currentBytes / (1024.0 * 1024.0 * 1024.0);
+                    double usedGb = usedWithoutCache(currentBytes,
+                            statValue(path.dir().resolve("memory.stat"), "inactive_file"))
+                            / (1024.0 * 1024.0 * 1024.0);
                     return new MemoryReading(totalGb, usedGb, "cgroup_v2");
                 }
             } else if ("v1".equals(path.version())) {
@@ -78,7 +82,9 @@ public final class CgroupProbe {
                 Long usageBytes = readLong(path.dir().resolve("memory.usage_in_bytes"));
                 if (limitBytes != null && usageBytes != null && limitBytes > 0 && limitBytes < Long.MAX_VALUE / 2) {
                     double totalGb = limitBytes / (1024.0 * 1024.0 * 1024.0);
-                    double usedGb = usageBytes / (1024.0 * 1024.0 * 1024.0);
+                    double usedGb = usedWithoutCache(usageBytes,
+                            statValue(path.dir().resolve("memory.stat"), "total_inactive_file"))
+                            / (1024.0 * 1024.0 * 1024.0);
                     return new MemoryReading(totalGb, usedGb, "cgroup_v1");
                 }
             }
@@ -305,6 +311,33 @@ public final class CgroupProbe {
         }
     }
 
+    /** Usage less the reclaimable file cache, never below 0; the raw value when the stat is missing. */
+    private static long usedWithoutCache(long usage, Long inactiveFile) {
+        if (inactiveFile == null) {
+            return usage;
+        }
+        return Math.max(0L, usage - inactiveFile);
+    }
+
+    /** Value of one key in a memory.stat file, or null. */
+    private static Long statValue(Path statFile, String key) {
+        String text = readText(statFile);
+        if (text == null) {
+            return null;
+        }
+        for (String line : text.split("\\R")) {
+            String[] parts = line.strip().split("\\s+");
+            if (parts.length == 2 && parts[0].equals(key)) {
+                try {
+                    return Long.parseLong(parts[1]);
+                } catch (NumberFormatException e) {
+                    return null;
+                }
+            }
+        }
+        return null;
+    }
+
     private static Long readLongOrMax(Path path) {
         String text = readText(path);
         if (text == null || text.isBlank() || "max".equalsIgnoreCase(text.strip())) {
@@ -383,12 +416,12 @@ public final class CgroupProbe {
         Path dir = root.resolve(relativePath.startsWith("/") ? relativePath.substring(1) : relativePath);
         Files.createDirectories(dir);
         for (String[] kv : files) {
-            Files.writeString(dir.resolve(kv[0]), kv[1], StandardCharsets.UTF_8);
+            SafeFiles.writeString(dir.resolve(kv[0]), kv[1], Durability.NO_SYNC);
         }
         String selfLine = "v2".equals(version)
                 ? "0::" + (relativePath.startsWith("/") ? relativePath : "/" + relativePath)
                 : "12:memory:" + (relativePath.startsWith("/") ? relativePath : "/" + relativePath);
-        Files.writeString(root.resolve("self.cgroup"), selfLine + System.lineSeparator(), StandardCharsets.UTF_8);
+        SafeFiles.writeString(root.resolve("self.cgroup"), selfLine + System.lineSeparator(), Durability.NO_SYNC);
         return root;
     }
 }

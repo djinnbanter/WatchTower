@@ -1,0 +1,99 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "audit": {
+      "jvm": {
+        "advice": "Worth adding missing flags.",
+        "flags_profile": "g1_basic",
+        "tab_link": "insights",
+        "tab_params": {
+          "view": "configs"
+        }
+      },
+      "path": "server.properties",
+      "properties": [
+        {
+          "detail": "16 is above the usual 6–10 range for modded dedicated servers. Higher view-distance loads more chunks per player — often the first place modded servers cut lag.",
+          "key": "view-distance",
+          "recommended": "6–10",
+          "tab_link": "startup",
+          "title": "View distance",
+          "value": "16",
+          "value_num": 16,
+          "verdict": "consider_lowering"
+        },
+        {
+          "detail": "12 is above the usual 4–8 range for modded dedicated servers. Higher simulation-distance keeps more chunks ticking — consider lowering on busy modded servers.",
+          "key": "simulation-distance",
+          "recommended": "4–8",
+          "tab_link": "startup",
+          "title": "Simulation distance",
+          "value": "12",
+          "value_num": 12,
+          "verdict": "consider_lowering"
+        },
+        {
+          "detail": "20000ms is below 60000 — the watchdog can kill a modded server during heavy ticks. Consider raising it toward 60000.",
+          "key": "max-tick-time",
+          "recommended": "60000 or -1",
+          "tab_link": "startup",
+          "title": "Max tick time",
+          "value": "20000",
+          "value_num": 20000,
+          "verdict": "consider_raising"
+        },
+        {
+          "detail": "Compression threshold is 0, so every packet is compressed. That costs CPU. The default is 256.",
+          "key": "network-compression-threshold",
+          "recommended": "256",
+          "tab_link": "startup",
+          "title": "Network compression",
+          "value": "0",
+          "value_num": 0,
+          "verdict": "consider_raising"
+        },
+        {
+          "detail": "sync-chunk-writes=true is the safe default: it protects the world if the server crashes. Turning it off can make saves faster on a slow disk, but a crash or power cut can then damage chunks. Only consider it if saves are lagging and you take regular backups.",
+          "key": "sync-chunk-writes",
+          "recommended": "true",
+          "tab_link": "startup",
+          "title": "Sync chunk writes",
+          "value": "true",
+          "verdict": "fine"
+        },
+        {
+          "detail": "150% sends entity updates farther than default. Consider lowering toward 100 or below on busy servers.",
+          "key": "entity-broadcast-range-percentage",
+          "recommended": "100",
+          "tab_link": "startup",
+          "title": "Entity broadcast range",
+          "value": "150",
+          "value_num": 150,
+          "verdict": "consider_lowering"
+        }
+      ],
+      "read_only": true,
+      "source": "server.properties",
+      "status": "ok",
+      "summary": {
+        "consider": 5,
+        "fine": 1,
+        "missing": 0
+      },
+      "updated_at": "2026-07-28T15:00:00Z"
+    }
+  },
+  "case": "config-audit-hot",
+  "kind": "config_audit",
+  "limits": {
+    "jvm": {
+      "advice": "Worth adding missing flags.",
+      "flags_profile": "g1_basic"
+    }
+  },
+  "normalised": [],
+  "now": "2026-07-28T15:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

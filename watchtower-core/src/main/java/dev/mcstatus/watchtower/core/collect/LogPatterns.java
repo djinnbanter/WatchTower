@@ -11,12 +11,32 @@ public final class LogPatterns {
     public static final Pattern ERROR_LINE = Pattern.compile("\\[(ERROR|FATAL)\\]", Pattern.CASE_INSENSITIVE);
     public static final Pattern LOG_TS = Pattern.compile(
             "^\\[(\\d{1,2}[A-Za-z]{3}\\d{4} \\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)\\]");
+    /** A record that starts with a time only: [12:00:05] [main/ERROR]. Twin of RECORD_START_TIME_ONLY_RE in the DR viewer. */
+    public static final Pattern RECORD_START_TIME_ONLY = Pattern.compile(
+            "^\\s*\\[\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?\\]\\s*\\[");
     public static final Pattern PREGEN = Pattern.compile(
             "Generated radius:\\s*([\\d.]+)\\s*/\\s*(\\d+)\\s*chunks\\s*\\((\\d+)\\s*cps(?:,\\s*([\\d.]+)%)?\\)"
                     + "(?:,\\s*ETA:\\s*(.+))?",
             Pattern.CASE_INSENSITIVE);
-    public static final Pattern TICK_LAG_MS = Pattern.compile("Running (\\d+)ms or (\\d+) ticks behind");
-    public static final Pattern OOM_LOG = Pattern.compile("OutOfMemoryError|Java heap space", Pattern.CASE_INSENSITIVE);
+    public static final Pattern TICK_LAG_MS = Pattern.compile("Running (\\d+)ms (?:or (\\d+) ticks )?behind");
+    /**
+     * A "Can't keep up" line that says 5 minutes or more behind is a frozen machine (a suspended VM, a stopped
+     * process), not a slow server. It is counted nowhere; issue.known.huge-stall reports it instead.
+     */
+    public static final long HUGE_STALL_MS = 300_000L;
+
+    /** The milliseconds a "Running Nms or M ticks behind" line says, 0 when it has none. A number too long for a long is clamped. */
+    public static long tickLagMs(String line) {
+        if (line == null) {
+            return 0L;
+        }
+        java.util.regex.Matcher m = TICK_LAG_MS.matcher(line);
+        if (!m.find()) {
+            return 0L;
+        }
+        String digits = m.group(1);
+        return digits.length() >= 15 ? Long.MAX_VALUE : Long.parseLong(digits);
+    }
     public static final Pattern KERNEL_OOM = Pattern.compile(
             "oom-killer|out of memory|invoked oom|killed process .*java|"
                     + "Killed process .*java|Memory cgroup out of memory",
@@ -36,6 +56,9 @@ public final class LogPatterns {
             "(\\S+)\\s+logged in with entity id", Pattern.CASE_INSENSITIVE);
     public static final Pattern PLAYER_LEAVE = Pattern.compile("\\]:\\s+(\\S+)\\s+left the game\\s*$");
     public static final Pattern PLAYER_LEAVE_BRACKET = Pattern.compile("\\[-\\]\\s+(\\S+)\\s*$");
+    /** "Alice lost connection: Timed out": the name (without any address) and the reason text. */
+    public static final Pattern PLAYER_LOST_CONNECTION = Pattern.compile(
+            "\\]:\\s+(\\S+?)(?:\\[/[^\\]]*\\])?\\s+lost connection:\\s*(.*?)\\s*$");
     public static final Pattern COMMAND_ISSUED = Pattern.compile(
             "(?:\\]:\\s+)?(?:\\S+\\s+)?issued server command:\\s*(/.+)$", Pattern.CASE_INSENSITIVE);
     public static final Pattern CONSOLE_COMMAND = Pattern.compile(
@@ -57,9 +80,6 @@ public final class LogPatterns {
             Pattern.CASE_INSENSITIVE);
     public static final Pattern SSH_FAIL = Pattern.compile("Failed password|Invalid user", Pattern.CASE_INSENSITIVE);
     public static final Pattern IPV4 = Pattern.compile("\\b(\\d{1,3}(?:\\.\\d{1,3}){3})\\b");
-    public static final Pattern KUBEJS_ERROR = Pattern.compile(
-            "\\[KubeJS(?:\\s+Server)?/\\].*(?:ERROR|Exception|Error|failed)",
-            Pattern.CASE_INSENSITIVE);
     public static final Pattern BACKUP_JOB_START = Pattern.compile(
             "(?:backup (?:started|starting|running)|Starting backup|Backup job|"
                     + "FTB Backups.*(?:start|creat)|\\[Crafty\\].*backup)",
@@ -79,13 +99,6 @@ public final class LogPatterns {
     public static final Pattern BLUEMAP_RUNTIME = Pattern.compile(
             "bluemap.*(?:render|update|FullRender|task)"
                     + "|(?:render|update|FullRender).*bluemap",
-            Pattern.CASE_INSENSITIVE);
-    public static final Pattern SHTREIMEL_LAG = Pattern.compile(
-            "shtreimel\\.lag", Pattern.CASE_INSENSITIVE);
-    public static final Pattern TABTPS_MSPT = Pattern.compile(
-            "TabTPS.*MSPT|\\bMSPT\\b.*TabTPS", Pattern.CASE_INSENSITIVE);
-    public static final Pattern WATCHDOG_FATAL_LOG = Pattern.compile(
-            "ServerHangWatchdog|\\bwatchdog\\b.*\\bFATAL\\b|\\bFATAL\\b.*\\bwatchdog\\b",
             Pattern.CASE_INSENSITIVE);
     public static final Pattern DONE_BOOT = Pattern.compile(
             "Done \\(([\\d.]+)s\\)!", Pattern.CASE_INSENSITIVE);

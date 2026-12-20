@@ -81,9 +81,6 @@
           "mod_corrupt": 1
         },
         "sample_line": "[16Jun2026 12:00:06.012] [main/ERROR] [net.neoforged.fml.ModLoader/]: File provided by mod pride does not exist!",
-        "related_mods": [
-          "mod_corrupt"
-        ],
         "why": "Mod jar for pride appears corrupt or incomplete on disk.",
         "fix": "pride may be a bad download — confirm by removing it and testing startup.",
         "fix_steps": [

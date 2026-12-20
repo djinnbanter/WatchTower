@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.live;
 
+
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
@@ -100,10 +101,10 @@ class MetricsSizeProbeTest {
                 .append(Runtime.getRuntime().availableProcessors()).append(" cpus, os ")
                 .append(System.getProperty("os.name")).append('\n');
         sb.append("CAVEATS\n");
-        sb.append(" - Live \"upper\": all 17 series get a sample every second. An upper bound; no real server fills them all.\n");
+        sb.append(" - Live \"upper\": all 17 series get a sample every second. An upper bound for size: the other two scenarios fill fewer series, or fill them less often.\n");
         sb.append(" - Live \"lower\": the 6 series a Windows server fills (mspt, tps, players, heap_mb, gc_pause_pct at 1 point/s;\n");
         sb.append("   disk_use_pct at 2 points per 3 s); the other 11 series present and empty.\n");
-        sb.append(" - Live \"linux\": what the server really writes: mspt, tps, host_cpu, cpu_cores, players, heap_mb, gc_pause_pct every second;\n");
+        sb.append(" - Live \"linux\": what a Linux server was seen to write: mspt, tps, host_cpu, cpu_cores, players, heap_mb, gc_pause_pct every second;\n");
         sb.append("   mem_available/used/total and disk_use every 15 s; net_rx/tx and disk_read/write every 30 s; thermal package/ambient every 15 s.\n");
         sb.append(" - Live history is fed through the real LiveHistoryStore (append, appendSystemBasics, appendIoMetrics, appendThermal)\n");
         sb.append("   with a driven clock, oldest first. Then persistFull() is timed 3 times (median) for the main file,\n");

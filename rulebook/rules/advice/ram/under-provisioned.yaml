@@ -1,0 +1,21 @@
+# The heap stayed full over the window, so a larger -Xmx may help.
+id: advice.ram.under-provisioned
+shows_on: advice
+priority: 600
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: gc.verdict
+      equals: heap_bound
+    - fact: ram.pressure_p95_pct
+      at_least: {limit: limit.ram.under_pressure_p95_min}
+result:
+  verdict: under_provisioned
+  severity: info
+  data:
+    family: ram
+text:
+  title: Heap is too small
+  summary: The heap stayed full over the window, so a larger -Xmx may help.

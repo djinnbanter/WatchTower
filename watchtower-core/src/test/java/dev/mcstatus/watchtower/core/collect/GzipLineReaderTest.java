@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.log.GzipLineReader;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;

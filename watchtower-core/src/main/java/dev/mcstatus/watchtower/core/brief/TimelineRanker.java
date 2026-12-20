@@ -3,6 +3,7 @@ package dev.mcstatus.watchtower.core.brief;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.util.Json;
 import dev.mcstatus.watchtower.core.util.TimeParse;
 
 import java.util.ArrayList;
@@ -38,7 +39,7 @@ public final class TimelineRanker {
         if (e.has("importance") && !e.get("importance").isJsonNull()) {
             return e.get("importance").getAsInt();
         }
-        String type = str(e, "type");
+        String type = Json.str(e, "type", null);
         return EVENT_IMPORTANCE.getOrDefault(type != null ? type : "", 1);
     }
 
@@ -49,7 +50,7 @@ public final class TimelineRanker {
         List<JsonObject> filtered = new ArrayList<>();
         for (JsonElement el : events) {
             JsonObject e = el.getAsJsonObject();
-            if (!"cron_noise".equals(str(e, "type"))) {
+            if (!"cron_noise".equals(Json.str(e, "type", null))) {
                 filtered.add(e);
             }
         }
@@ -58,7 +59,7 @@ public final class TimelineRanker {
         List<JsonObject> sessions = new ArrayList<>();
         List<JsonObject> others = new ArrayList<>();
         for (JsonObject e : filtered) {
-            String type = str(e, "type");
+            String type = Json.str(e, "type", null);
             if ("crash_report".equals(type)) {
                 crashes.add(e);
             } else if ("session_close".equals(type)) {
@@ -69,8 +70,8 @@ public final class TimelineRanker {
         }
 
         sessions.sort(Comparator
-                .comparingInt((JsonObject e) -> "su_crafty".equals(str(e, "subtype")) ? 0 : 1)
-                .thenComparingDouble(e -> -TimeParse.timeSortKey(str(e, "time"))));
+                .comparingInt((JsonObject e) -> "su_crafty".equals(Json.str(e, "subtype", null)) ? 0 : 1)
+                .thenComparingDouble(e -> -TimeParse.timeSortKey(Json.str(e, "time", null))));
 
         List<JsonObject> keptSessions = new ArrayList<>();
         for (int i = 0; i < Math.min(3, sessions.size()); i++) {
@@ -79,15 +80,15 @@ public final class TimelineRanker {
 
         List<JsonObject> merged = new ArrayList<>(others);
         merged.addAll(keptSessions);
-        merged.sort(Comparator.comparingDouble(e -> -TimeParse.timeSortKey(str(e, "time"))));
+        merged.sort(Comparator.comparingDouble(e -> -TimeParse.timeSortKey(Json.str(e, "time", null))));
 
         int otherLimit = Math.max(0, limit - crashes.size());
         List<JsonObject> outOthers = new ArrayList<>();
         Set<Integer> seenReboot = new HashSet<>();
 
         for (JsonObject e : merged) {
-            if ("reboot".equals(str(e, "type"))) {
-                int sig = (int) TimeParse.timeSortKey(str(e, "time"));
+            if ("reboot".equals(Json.str(e, "type", null))) {
+                int sig = (int) TimeParse.timeSortKey(Json.str(e, "time", null));
                 if (seenReboot.contains(sig)) {
                     continue;
                 }
@@ -101,7 +102,7 @@ public final class TimelineRanker {
 
         List<JsonObject> result = new ArrayList<>(crashes);
         result.addAll(outOthers);
-        result.sort(Comparator.comparingDouble(e -> -TimeParse.timeSortKey(str(e, "time"))));
+        result.sort(Comparator.comparingDouble(e -> -TimeParse.timeSortKey(Json.str(e, "time", null))));
         if (result.size() > limit) {
             return new ArrayList<>(result.subList(0, limit));
         }
@@ -124,11 +125,11 @@ public final class TimelineRanker {
 
     public static String eventLabel(JsonObject e) {
         String etype = strOr(e, "type", "event");
-        String detail = str(e, "detail");
+        String detail = Json.str(e, "detail", null);
         if (detail != null && detail.length() > 120) {
             detail = detail.substring(0, 120);
         }
-        String subtype = str(e, "subtype");
+        String subtype = Json.str(e, "subtype", null);
         String prefix;
         if ("session_close".equals(etype)) {
             if ("su_crafty".equals(subtype)) {
@@ -165,15 +166,8 @@ public final class TimelineRanker {
         return sb.toString();
     }
 
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsString();
-    }
-
     private static String strOr(JsonObject o, String key, String def) {
-        String s = str(o, key);
+        String s = Json.str(o, key, null);
         return s != null ? s : def;
     }
 }

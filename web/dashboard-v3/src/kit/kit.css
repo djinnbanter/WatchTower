@@ -1,0 +1,332 @@
+/* Buttons: DeskBackups, DeskErrors, DeskMods (primSt, ghost). 46px, 40px small, 2px corners. */
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-gap-2);
+  min-height: 46px;
+  padding: 0 var(--sp-ctl-l);
+  border-radius: var(--radius-ctl);
+  text-decoration: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.k-btn-small { min-height: 40px; padding: 0 var(--sp-ctl-m); font-size: 14px; }
+.k-btn-primary { background: var(--amber); color: var(--on-fill); border: none; }
+.k-btn-primary:hover { background: var(--amber-hover); }
+.k-btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.k-btn-ghost:hover { background: rgb(var(--ink-rgb) / 0.07); border-color: rgb(var(--ink-rgb) / 0.5); }
+.k-btn-danger { background: transparent; color: var(--serious); border: 1px solid rgb(var(--serious-rgb) / 0.55); }
+.k-btn-danger:hover { background: rgb(var(--serious-rgb) / 0.1); border-color: var(--serious); }
+.k-btn:disabled { cursor: not-allowed; }
+.k-btn-primary:disabled { background: var(--s2); color: var(--faint); box-shadow: inset 0 0 0 1px var(--hair); }
+.k-btn-ghost:disabled, .k-btn-danger:disabled { background: transparent; color: var(--faint); border-color: var(--hair); }
+
+/* Tags: DeskMods tagSt, DeskOverview. Outlined, sentence case, 2px corners, always a word. */
+.k-tag {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  padding: 2px 8px;
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: var(--mute);
+}
+.k-tag-needs { color: var(--needs); border-color: var(--needs-line); }
+.k-tag-serious { color: var(--serious); border-color: rgb(var(--serious-rgb) / 0.55); }
+.k-tag-good { color: var(--good); border-color: rgb(var(--good-rgb) / 0.5); }
+.k-tag-ink { color: var(--ink); border-color: rgb(var(--ink-rgb) / 0.4); }
+/* Fixed width list tag: DeskMods and DeskIssues rows use 2px 9px at a set width. */
+.k-tag-fixed { width: var(--tag-w, 138px); padding: 2px 9px; text-align: center; }
+
+/* Panels: kit.py panel() and plate_head(). 4px corners, hairline, 18px head. */
+.k-panel {
+  min-width: 0;
+  background: var(--s1);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+.k-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-gap-1) var(--sp-gap-4);
+  padding: var(--sp-head-top) var(--sp-panel-x) 0;
+}
+.k-panel-title { font-size: 18px; font-weight: 600; color: var(--ink); }
+.k-panel-note { font-size: 14px; color: var(--mute); }
+.k-panel-body { padding: var(--sp-body-big) var(--sp-panel-x); }
+.k-panel-body-headed { padding: var(--sp-body-top) var(--sp-panel-x) var(--sp-body-bottom); }
+
+/* Tabs: TAB_JS. 44px, amber underline marks the selected one. */
+.k-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--hair); }
+.k-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  margin-right: 26px;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mute);
+  cursor: pointer;
+}
+.k-tab:hover { color: var(--ink); }
+.k-tab[aria-selected='true'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--amber); }
+
+/* Segmented: DeskLive windows group. Hairline box, mono labels, accent underline on the pick. */
+.k-seg { display: inline-flex; padding: 3px; border: 1px solid var(--hair); border-radius: var(--radius-ctl); }
+.k-seg-btn {
+  min-height: 40px;
+  min-width: 46px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+  cursor: pointer;
+}
+.k-seg-btn:hover { color: var(--ink); }
+.k-seg-btn[aria-checked='true'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent-ink); }
+
+/* Table: kit.py chart_table(). */
+.k-table-wrap { overflow-x: auto; }
+.k-table-wrap:focus-visible { outline-offset: -2px; }
+.k-table { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--body); font-variant-numeric: tabular-nums; }
+.k-table caption { caption-side: top; padding: 4px 0 8px; text-align: left; font-size: 13px; color: var(--mute); }
+.k-table th { padding: 8px 12px 8px 0; text-align: left; font-weight: 600; color: var(--mute); }
+.k-table td { padding: 9px 10px 9px 0; border-top: 1px solid var(--hair); text-align: left; }
+.k-table .k-num { text-align: right; }
+.k-mono { font-family: var(--font-mono); font-size: 13px; }
+
+/* Toggle: checkbox in a 44px label, 20px box, amber accent. */
+.k-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.k-toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--amber); cursor: pointer; }
+.k-toggle input:disabled { cursor: not-allowed; }
+
+/* Confirm dialog. */
+.k-dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 24px;
+  background: var(--s1);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.k-dialog::backdrop { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+.k-dialog-title { font-size: 18px; font-weight: 600; }
+.k-dialog-body { margin-top: 10px; font-size: 16px; color: var(--body); }
+.k-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+
+/* Empty, loading and error states. */
+.k-state { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; }
+.k-state-flush { padding: 0; }
+.k-state-title { font-size: 17px; font-weight: 600; color: var(--ink); }
+.k-state-detail { max-width: 46em; font-size: 15px; color: var(--mute); }
+.k-state-serious .k-state-title { color: var(--serious); }
+
+/* Vital: a board vitals tile. Label, big number, one line of context. */
+.k-vital { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 18px; background: var(--s1); border: 1px solid var(--hair); border-radius: 4px; color: var(--ink); text-decoration: none; }
+.k-vital-link { min-height: 44px; }
+.k-vital-link:hover { border-color: var(--line); }
+.k-vital-label { font-size: 13px; color: var(--mute); }
+.k-vital-value { display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+.k-vital-needs { color: var(--needs); }
+.k-vital-serious { color: var(--serious); }
+.k-vital-good { color: var(--good); }
+.k-vital-unit { font-size: 15px; font-weight: 500; color: var(--mute); }
+.k-vital-note { font-size: 13px; color: var(--mute); }
+
+/* Meter: DeskBackups age bar. Flat 8px track, 2px corners, ink fill that grows from the left. */
+.k-meter { display: flex; flex-direction: column; gap: 6px; }
+.k-meter-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.k-meter-label { color: var(--body); }
+.k-meter-text { font-family: var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.k-meter-track { display: flex; height: 8px; overflow: hidden; background: rgb(var(--ink-rgb) / 0.1); border-radius: 2px; }
+.k-meter-thin .k-meter-track { height: 6px; }
+.k-meter-fill { display: block; height: 100%; border-radius: 2px; background: var(--ink); transform-origin: left; animation: k-growx 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transition: width 500ms ease-out; }
+.k-meter-axis { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+.k-meter-axis-on { color: var(--ink); }
+.k-meter-needs { background: var(--needs-fill); }
+.k-meter-serious { background: var(--serious-fill); }
+.k-meter-good { background: var(--good-fill); }
+@keyframes k-growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Toast: bottom left, calm, never takes focus. */
+.k-toasts { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; gap: 8px; width: min(420px, calc(100vw - 32px)); }
+.k-toast { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; background: var(--s2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; animation: k-toast-in 180ms ease-out; }
+.k-toast-text { flex: 1; min-width: 0; font-size: 15px; }
+.k-toast-close { min-width: 44px; min-height: 44px; background: none; border: none; border-radius: var(--radius); font-size: 20px; line-height: 1; color: var(--mute); cursor: pointer; }
+.k-toast-close:hover { color: var(--ink); }
+@keyframes k-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Disclosure: a button that folds a block. */
+.k-disc-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; background: none; border: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--body); cursor: pointer; }
+.k-disc-btn:hover { color: var(--ink); }
+.k-disc-mark { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 160ms ease; }
+.k-disc-btn[aria-expanded='true'] .k-disc-mark { transform: rotate(45deg); }
+.k-disc-body { padding: 4px 0 8px 17px; }
+.k-disc-body[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-meter-fill, .k-disc-mark { transition: none; animation: none; }
+  .k-sk { animation: none; background: rgb(var(--ink-rgb) / 0.08); }
+  .k-toast { animation: none; }
+}
+.k-meter-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--mute); }
+.k-meter-key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--ink); }
+.k-meter-legend .k-meter-needs { background: var(--needs-fill); }
+.k-meter-legend .k-meter-serious { background: var(--serious-fill); }
+.k-meter-legend .k-meter-good { background: var(--good-fill); }
+
+/* Chips: DeskMods chipSt. Selected is a faint ink fill with an ink border, so it reads in both themes. */
+.k-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-gap-2);
+  min-height: 40px;
+  padding: 0 var(--sp-ctl-m);
+  box-sizing: border-box;
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.k-chip:hover { background: rgb(var(--ink-rgb) / 0.05); }
+.k-chip[aria-pressed='true'] { background: rgb(var(--ink-rgb) / 0.08); border-color: var(--ink); }
+/* Choice chip: DeskAccount chip(on). Selected is a solid ink fill. */
+.k-chip-choice[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--s1); }
+
+/* Loading skeleton: DeskLoading .d-sk. */
+.k-sk-wrap { display: flex; flex-direction: column; gap: 12px; padding: 8px 0 4px; }
+.k-sk-plate { padding: 32px 32px 26px; }
+.k-sk {
+  display: block;
+  max-width: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--ink-rgb) / 0.055) 0%, rgb(var(--ink-rgb) / 0.11) 50%, rgb(var(--ink-rgb) / 0.055) 100%);
+  background-size: 200% 100%;
+  animation: k-shim 1.8s ease-in-out infinite;
+}
+@keyframes k-shim { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Couldn't load panel: DeskErrors. */
+.k-errpanel-title { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; color: var(--ink); }
+.k-errpanel-body { padding: 30px 32px 32px; }
+.k-errpanel-body .t-sub { color: var(--body); }
+.k-errpanel-status { margin: 16px 0 0; font-family: var(--font-mono); font-size: 14px; color: var(--mute); }
+.k-errpanel-actions { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.k-errpanel-fold { margin-top: 24px; }
+.k-errpanel-pre { margin: 0; padding: 14px 16px; background: var(--bg); border: 1px solid var(--hair); border-radius: 4px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--body); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Page loading screens: DeskLoading. The page title stays real, everything under it is these shapes. */
+.k-skp { display: flex; flex-direction: column; gap: 32px; }
+.k-skp-h2 { margin: 0 0 14px; color: var(--mute); }
+.k-skp-fix { flex: none; }
+.k-skp-row { display: flex; align-items: center; gap: 18px; padding: 0 24px; box-sizing: content-box; }
+.k-skp-row + .k-skp-row { border-top: 1px solid var(--hair); }
+.k-skp-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.k-skp-vitals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; margin: 0 32px 26px; border-top: 1px solid var(--hair); }
+.k-skp-vital { padding: 18px 24px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.k-skp-tabs { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+.k-skp-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.k-skp-grid { display: grid; gap: 16px; }
+.k-skp-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.k-skp-grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.k-skp-card { padding: 20px; background: var(--s1); border: 1px solid var(--hair); border-radius: var(--radius-panel); display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
+.k-skp-chart { padding: 24px; }
+.k-skp-pbody { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.k-skp-toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 700px) {
+  .k-skp-grid2, .k-skp-grid4 { grid-template-columns: minmax(0, 1fr); }
+  .k-skp-vitals { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 20px 20px; }
+  .k-skp .k-sk { max-width: 100%; }
+}
+
+/* General dialog (Dialog.tsx): title row, scrolling body, optional footer. */
+.k-dialog-wide {
+  width: min(960px, 92vw);
+  max-height: 88vh;
+  padding: 0;
+  overflow: hidden;
+}
+.k-dialog-wide[open] { display: flex; flex-direction: column; }
+.k-dialog-narrow { padding: 0; overflow: hidden; }
+.k-dialog-narrow[open] { display: flex; flex-direction: column; max-height: 88vh; }
+.k-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--hair);
+}
+.k-dialog-headtext { min-width: 0; }
+.k-dialog-head .k-dialog-title { overflow-wrap: anywhere; }
+.k-dialog-sub { margin: 4px 0 0; font-size: 14px; color: var(--muted, var(--body)); }
+.k-dialog-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.k-dialog-foot { padding: 12px 24px; border-top: 1px solid var(--hair); }
+.k-copy-body { padding: 16px 24px; }
+.k-copy-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.k-copy-textarea:focus { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+/* Tip: hover and focus label, fixed so the rail's scroll area cannot clip it. */
+.k-tip-wrap { display: block; }
+.k-tip {
+  position: fixed;
+  z-index: 60;
+  transform: translateY(-50%);
+  max-width: 280px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.k-tip[data-open='true'] { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .k-tip { transition: none; }
+}

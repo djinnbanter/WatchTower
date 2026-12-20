@@ -1,0 +1,148 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — Server tick hang: squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.\n    → Pause Chunky / map pregen or reduce radius before changing RAM or other settings.\n    → Defer squaremap full render until pregen completes.\n    → Restart the server and watch MSPT before re-enabling pregen.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): watchdog-squaremap-head.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "facts": {
+  "collection_warnings": [
+   "No log files found — add logs/latest.log for best results."
+  ],
+  "events": [
+   {
+    "detail": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60004128.00 seconds (should be max 0.05)",
+    "importance": 10,
+    "source": "upload",
+    "time": "2026-06-18T12:00:00.000Z",
+    "type": "crash_report"
+   }
+  ],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "critical",
+   "status_note": "Analyzed from uploaded export (server was not running)."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "NO_LOG_ACTIVITY",
+    "message": "No log activity found in the uploaded files.",
+    "severity": "warning"
+   },
+   {
+    "historical": false,
+    "id": "CRASH_REPORT",
+    "message": "New crash report(s): watchdog-squaremap-head.txt",
+    "severity": "critical"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [
+    "No log files found — add logs/latest.log for best results."
+   ],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "log_had_activity_in_window": false,
+   "new_crash_reports": [
+    {
+     "description": "Watching Server",
+     "display_label": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60004128.00 seconds (should be max 0.05)",
+     "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60004128.00 seconds (should be max 0.05)",
+     "file": "watchdog-squaremap-head.txt",
+     "primary_mod_id": "squaremap",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60004128.00 seconds (should be max 0.05)",
+     "stack_frames": [
+      {
+       "location": "VanillaChunkSnapshotProvider.java:97",
+       "method": "TRANSFORMER/squaremap@1.3.2/xyz.jpenilla.squaremap.common.util.chunksnapshot.VanillaChunkSnapshotProvider.chunkIfGenerated",
+       "mod_id": "squaremap"
+      }
+     ],
+     "summary": "Watching Server",
+     "time": "2026-06-18T12:00:00.000Z",
+     "watchdog_tick_ms": 60000
+    }
+   ],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [
+    {
+     "category": "host_resource",
+     "confidence": "high",
+     "description": "Watching Server",
+     "display_label": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60004128.00 seconds (should be max 0.05)",
+     "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60004128.00 seconds (should be max 0.05)",
+     "failure_kind": "watchdog_pregen",
+     "file": "watchdog-squaremap-head.txt",
+     "fix_hints": [
+      "Pause Chunky / map pregen or reduce radius before changing RAM or other settings.",
+      "Defer squaremap full render until pregen completes.",
+      "Restart the server and watch MSPT before re-enabling pregen."
+     ],
+     "historical": false,
+     "likely_cause": "Tick hang / pregen contention",
+     "manual_review": false,
+     "matched_pack_id": "builtin",
+     "plain_english": "Server tick hang: squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.",
+     "primary_mod_id": "squaremap",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60004128.00 seconds (should be max 0.05)",
+     "rule_id": "crash.watchdog.pregen",
+     "stack_frames": [
+      {
+       "location": "VanillaChunkSnapshotProvider.java:97",
+       "method": "TRANSFORMER/squaremap@1.3.2/xyz.jpenilla.squaremap.common.util.chunksnapshot.VanillaChunkSnapshotProvider.chunkIfGenerated",
+       "mod_id": "squaremap"
+      }
+     ],
+     "stall_mod_id": "squaremap",
+     "summary": "Watching Server",
+     "suspect_mod_id": "squaremap",
+     "time": "2026-06-18T12:00:00.000Z",
+     "watchdog_tick_ms": 60000
+    }
+   ],
+   "mod_log_errors": [],
+   "mod_recommendations": [],
+   "startup_profile": {
+    "done_at": null,
+    "errors": [],
+    "phases": [],
+    "slowest": [],
+    "status": "incomplete",
+    "total_sec": null,
+    "warnings": []
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": [
+  "No log files found — add logs/latest.log for best results."
+ ]
+}

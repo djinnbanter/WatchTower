@@ -1,0 +1,25 @@
+# The mod log advice found at least one severe mod problem: a mod that failed to load, a corrupt jar or a broken
+# config. This is the old report check MOD_LOAD_FAILED. It is critical when the first problem's category rank is 5
+# (the mod blocks start), else a warning; the 5 has no limit key. The live scan never runs this rule.
+id: issue.mod.load-failed
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.mod.severe_count
+  at_least: 1
+result:
+  link: mods
+  window: report
+  severity:
+    cases:
+      - when:
+          fact: report.mod.first_severe_rank
+          at_least: 5
+        severity: critical
+    else: warning
+text:
+  title: Mod failed to load
+  summary: "Mod issue(s) detected: {report.mod.severe_count} severe."

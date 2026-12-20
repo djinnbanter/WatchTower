@@ -1,0 +1,30 @@
+# The server process uses 80 percent of the CPU or more, or the host uses 90 percent or more, and the host is less than 25 points above the process.
+id: spark.system.cpu-pressure
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - all:
+        - fact: spark.system.cpu_process_pct
+          present: true
+        - fact: spark.system.cpu_host_pct
+          present: true
+        - any:
+            - fact: spark.system.cpu_process_pct
+              at_least: 80
+            - fact: spark.system.cpu_host_pct
+              at_least: 90
+    - fact: spark.system.cpu_gap_pct
+      below: 25
+result:
+  verdict: cpu_pressure
+  severity: warning
+  data:
+    family: spark.system-cpu-pressure
+    variant: observed
+text:
+  title: The CPU is under heavy load
+  summary: "The server process or the host is using most of the CPU."

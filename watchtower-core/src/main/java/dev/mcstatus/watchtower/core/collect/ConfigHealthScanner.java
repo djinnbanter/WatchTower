@@ -3,6 +3,7 @@ package dev.mcstatus.watchtower.core.collect;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.mcstatus.watchtower.core.collect.world.ServerPropertiesReader;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

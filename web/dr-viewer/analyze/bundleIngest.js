@@ -2,6 +2,56 @@
  * Ingest Watchtower DR bundle zip (manifest + facts + brief + logs).
  */
 import { parseFactsJson } from './ingest.js';
+import { PACK_COPY_PATH, readPackCopy } from './rulebook/bundleSource.js';
+
+// R11: the Java side names report issues by their rule id (issue.server.down). The viewer's own pages still look
+// issues up by the old names, so the ids go back to the old names as the bundle comes in. Words are not touched.
+export const REPORT_ID_TO_VIEWER_ID = {
+  'issue.server.down': 'SERVER_DOWN',
+  'issue.server.abnormal-stop': 'ABNORMAL_STOP',
+  'issue.session.attach': 'SESSION_ATTACH',
+  'issue.session.attach-historical': 'SESSION_ATTACH_HISTORICAL',
+  'issue.memory.oom': 'OOM',
+  'issue.memory.oom-heap': 'OOM_HEAP',
+  'issue.memory.oom-native': 'OOM_NATIVE',
+  'issue.security.backdoor-mod': 'SECURITY_BACKDOOR_MOD',
+  'issue.mod.load-failed': 'MOD_LOAD_FAILED',
+  'issue.mod.update-conflict': 'MOD_UPDATE_CONFLICT',
+  'issue.crash.report-waiting': 'CRASH_REPORT',
+  'issue.log.stale': 'LOG_STALE',
+  'issue.panel.down': 'PANEL_DOWN',
+  'issue.host.manual-reboot': 'MANUAL_REBOOT',
+  'issue.backup.not-found': 'BACKUP_NOT_FOUND',
+  'issue.backup.not-configured': 'BACKUP_NOT_CONFIGURED',
+  'issue.backup.stale': 'BACKUP_STALE',
+  'issue.disk.high': 'DISK_HIGH',
+  'issue.disk.fill-projected': 'DISK_FILL_PROJECTED',
+  'issue.memory.low': 'MEM_LOW',
+  'issue.gc.pressure': 'GC_PRESSURE',
+  'issue.lag.cant-keep-up': 'TICK_LAG',
+  'issue.lag.mspt-now': 'MSPT_HIGH',
+  'issue.lag.tps-low': 'TPS_LOW',
+  'issue.pregen.dh-stall': 'DH_PREGEN_STALL',
+  'issue.pregen.dh-throttle': 'DH_PREGEN_THROTTLE',
+  'issue.pregen.chunky-stall': 'CHUNKY_PREGEN_STALL',
+  'issue.pregen.chunky-degraded': 'CHUNKY_PREGEN_DEGRADED',
+  'issue.pregen.chunky-throttle': 'CHUNKY_PREGEN_THROTTLE',
+  'issue.pregen.chunk-errors': 'CHUNK_GEN_DURING_PREGEN',
+  'issue.mod.corrupt-jar': 'CORRUPTED_MOD_JAR',
+  'issue.config.corrupt': 'CONFIG_CORRUPT',
+  'issue.mod.index-stale': 'FORENSICS_INDEX_STALE',
+};
+
+export function viewerIssueIds(facts) {
+  if (facts && Array.isArray(facts.issues)) {
+    for (const issue of facts.issues) {
+      if (issue && typeof issue.id === 'string' && REPORT_ID_TO_VIEWER_ID[issue.id]) {
+        issue.id = REPORT_ID_TO_VIEWER_ID[issue.id];
+      }
+    }
+  }
+  return facts;
+}
 
 const MANIFEST_NAMES = ['manifest.json', './manifest.json'];
 
@@ -33,11 +83,7 @@ function yieldUi() {
 }
 
 async function loadFflate() {
-  try {
-    return await import('fflate');
-  } catch {
-    return import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');
-  }
+  return import('../vendor/fflate/fflate.esm.js');
 }
 
 function collectByPrefix(files, prefix) {
@@ -147,7 +193,7 @@ export async function ingestDrBundle(zipBuffer, onProgress) {
   if (!factsName) throw new Error('DR bundle missing facts JSON');
   const factsEntry = findEntry(files, factsName.split('/').pop()) || findEntry(files, factsName);
   if (!factsEntry) throw new Error(`Facts file not found in bundle: ${factsName}`);
-  const facts = parseFactsJson(decodeEntry(factsEntry.data));
+  const facts = viewerIssueIds(parseFactsJson(decodeEntry(factsEntry.data)));
 
   let brief = '';
   const briefName = manifest.brief;
@@ -177,6 +223,18 @@ export async function ingestDrBundle(zipBuffer, onProgress) {
     warnings.push('Bundle contains no log files under logs/ or crash-reports/.');
   }
 
+  // The server's saved official rulebook copy, when the pack carries one. It is read here and used by
+  // runAnalysis only when its version is higher than the shipped one. The .sig file is not checked.
+  let rulebook = null;
+  const copyEntry = findEntry(files, PACK_COPY_PATH);
+  if (copyEntry) {
+    try {
+      rulebook = readPackCopy(copyEntry.data, gunzipSync);
+    } catch (e) {
+      warnings.push(`The rulebook copy in this pack was ignored: ${e.message}`);
+    }
+  }
+
   const correlation = manifest.sessions
     || facts.optional?.dr_log_correlation
     || [];
@@ -191,7 +249,7 @@ export async function ingestDrBundle(zipBuffer, onProgress) {
   report('Building analysis…');
   await yieldUi();
 
-  return { facts, brief, bundleLogs, manifest, warnings, correlation, gunzipSync };
+  return { facts, brief, bundleLogs, manifest, warnings, correlation, gunzipSync, rulebook };
 }
 
 function findFactsName(files) {

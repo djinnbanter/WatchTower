@@ -1,0 +1,38 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "ram_sizing",
+    "result": {
+      "advice": "Host memory ~8 GB (cgroup). Java heap (-Xmx) 7 GB leaves little room outside Java — risk of an external OOM kill. Try -Xmx5G–6G on this host, or a larger plan.",
+      "envelope": "critical",
+      "gc_verdict": "healthy",
+      "gc_verdict_source": "window",
+      "heap_pressure_pct_avg": 54,
+      "heap_pressure_pct_p95": 60,
+      "heap_used_gb_avg": 5.4,
+      "heap_used_gb_p95": 6,
+      "heap_used_gb_peak": 6,
+      "host_mem_gb": 8.0,
+      "outside_headroom_gb": 1.0,
+      "ram_source": "cgroup_v2",
+      "ram_upgrade_blocked": true,
+      "sample_minutes": 10000,
+      "span_days": 7.5,
+      "sufficient_data": true,
+      "suggested_xmx_gb_max": 6,
+      "suggested_xmx_gb_min": 5,
+      "verdict": "envelope_tight",
+      "window": "7d",
+      "xmx_gb": 7.0,
+      "xmx_source": "live"
+    }
+  },
+  "case": "advice-ram-envelope-tight",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

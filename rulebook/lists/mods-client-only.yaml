@@ -1,0 +1,4 @@
+- name: list.mods.client_only
+  items: [modmenu, lambdynlights, spruceui, yeetusexperimentus, sound_physics_remastered, statuemenus, sodium, embeddium, iris, oculus, flerovium, sodiumextra, reeses_sodium_options, sodiumdynamiclights, bocchud, smithingtemplateviewer, irisflw, entityculling, immediatelyfast, dynamic_fps]
+- name: list.mods.client_uncertain
+  items: [emi, jade, jei, rei, veil]

@@ -1,0 +1,16 @@
+- name: limit.backup.stale_hours
+  value: 24
+  conf: BACKUP_STALE_HOURS
+  min: 1
+  max: 720
+- name: limit.backup.running_max_hours
+  value: 12
+  conf: BACKUP_RUNNING_MAX_HOURS
+  min: 1
+  max: 720
+- name: limit.backup.verify_warn_files
+  value: 50000
+  conf: BACKUP_VERIFY_WARN_FILES
+  min: 1000
+  max: 10000000
+  display: true

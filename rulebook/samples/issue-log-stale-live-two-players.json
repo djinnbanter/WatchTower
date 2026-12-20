@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "log.stale": true,
+    "log.stale_summary": "The server log has not been written to for 20 minutes.",
+    "live.players": 2
+  }
+}

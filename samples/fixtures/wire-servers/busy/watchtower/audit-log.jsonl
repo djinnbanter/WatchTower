@@ -1,0 +1,8 @@
+{"at":"2026-06-18T07:02:11.418Z","event":"login_ok","actor":"watchtower","actorId":"acc_0f3a9c2e7b1d4a56","role":"owner","ip":"127.0.0.1","result":"ok"}
+{"at":"2026-06-18T07:05:40.902Z","event":"account_created","actor":"watchtower","actorId":"acc_0f3a9c2e7b1d4a56","role":"owner","target":"helper","detail":"role=admin","ip":"127.0.0.1","result":"ok"}
+{"at":"2026-06-18T07:06:02.117Z","event":"account_capabilities_changed","actor":"watchtower","actorId":"acc_0f3a9c2e7b1d4a56","role":"owner","target":"helper","detail":"mods.config,crashes.review","ip":"127.0.0.1","result":"ok"}
+{"at":"2026-06-19T14:40:15.230Z","event":"login_ok","actor":"helper","actorId":"acc_7d24b0e91c5f3a08","role":"admin","ip":"127.0.0.1","result":"ok"}
+{"at":"2026-06-19T14:41:30.664Z","event":"crash_acked","actor":"helper","actorId":"acc_7d24b0e91c5f3a08","role":"admin","detail":"6 crash reports","ip":"127.0.0.1","result":"ok"}
+{"at":"2026-06-19T23:10:02.551Z","event":"login_ok","actor":"watchtower","actorId":"acc_0f3a9c2e7b1d4a56","role":"owner","detail":"remember=true","ip":"127.0.0.1","result":"ok"}
+{"at":"2026-06-20T05:50:40.073Z","event":"api_write","actor":"watchtower","actorId":"acc_0f3a9c2e7b1d4a56","role":"owner","target":"POST /api/mods/mutate/quarantine","ip":"127.0.0.1","result":"ok"}
+{"at":"2026-06-20T05:58:12.310Z","event":"login_failed","actor":"watchtower","detail":"password, count=5","ip":"203.0.113.24","result":"failed"}

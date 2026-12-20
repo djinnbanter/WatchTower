@@ -23,8 +23,8 @@ class LagSpikeDetectorStreakTest {
     @Test
     void streaksAreHeldInMemoryAndSeededOnce() throws Exception {
         String text = source();
-        assertTrue(text.contains("private static int breachStreak"),
-                "breach streak must be an in-memory counter");
+        assertTrue(text.contains("private static volatile int breachStreak"),
+                "breach streak must be an in-memory counter, volatile because the ops scan reads it");
         assertTrue(text.contains("private static int healthyStreak"),
                 "healthy streak must be an in-memory counter");
         assertTrue(text.contains("public static void reset()"),

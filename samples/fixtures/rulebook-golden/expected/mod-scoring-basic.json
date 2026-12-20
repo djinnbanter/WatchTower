@@ -1,0 +1,141 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "optional": {
+      "client_class_warnings_by_mod": [],
+      "client_only_mods": [
+        {
+          "bucket": "likely_removable",
+          "confidence": "medium",
+          "display_name": "Mod Menu",
+          "mod_id": "modmenu",
+          "reason": "Mod list menu — client UI only",
+          "removal_advice": "A client-only mod that loads fine can stay. Optional: if no other mod needs it, back up the server first, then remove its jar from the server mods/ folder.",
+          "signals": [
+            "heuristic"
+          ],
+          "version": "11.0.0"
+        },
+        {
+          "bucket": "uncertain",
+          "confidence": "medium",
+          "display_name": "Xaero's Minimap",
+          "mod_id": "xaerominimap",
+          "reason": "Client map UI — some packs sync waypoints via an optional server component. Verify before removing.",
+          "removal_advice": "Check mod documentation; some features may run on dedicated servers.",
+          "signals": [
+            "heuristic"
+          ],
+          "version": "24.0.0"
+        }
+      ],
+      "client_only_mods_summary": {
+        "client_warning_count": 0,
+        "detected": 2,
+        "likely_removable_count": 1,
+        "test_remove_count": 0
+      },
+      "ignored_client_mods": {
+        "appleskin": true
+      },
+      "mods": [
+        {
+          "dependencies": [
+            {
+              "mandatory": true,
+              "modId": "somecorelib"
+            }
+          ],
+          "dependents_count": 1,
+          "display_name": "Create",
+          "id": "create",
+          "keep_on_server": true,
+          "side_signals": [
+            "SERVER_REQUIRED_IDS"
+          ],
+          "version": "6.0.0"
+        },
+        {
+          "dependents_count": 0,
+          "display_name": "Flywheel",
+          "id": "flywheel",
+          "keep_on_server": true,
+          "side_signals": [
+            "SERVER_REQUIRED_IDS"
+          ],
+          "version": "1.0.0"
+        },
+        {
+          "dependents_count": 0,
+          "display_name": "Ponder",
+          "id": "ponder",
+          "keep_on_server": true,
+          "side_signals": [
+            "ecosystem:create"
+          ],
+          "version": "1.0.0"
+        },
+        {
+          "dependencies": [
+            {
+              "mandatory": true,
+              "modId": "create"
+            }
+          ],
+          "dependents_count": 0,
+          "display_name": "Create: Steam 'n' Rails",
+          "id": "railways",
+          "keep_on_server": true,
+          "side_signals": [
+            "dependent_of:create"
+          ],
+          "version": "1.6.0"
+        },
+        {
+          "dependents_count": 1,
+          "display_name": "Some Core Lib",
+          "id": "somecorelib",
+          "keep_on_server": true,
+          "side_signals": [
+            "dependent_of:create"
+          ],
+          "version": "1.0.0"
+        },
+        {
+          "dependents_count": 0,
+          "display_name": "Mod Menu",
+          "id": "modmenu",
+          "side_score": "likely_removable",
+          "side_signals": [
+            "heuristic"
+          ],
+          "version": "11.0.0"
+        },
+        {
+          "dependents_count": 0,
+          "display_name": "Xaero's Minimap",
+          "id": "xaerominimap",
+          "side_score": "uncertain",
+          "side_signals": [
+            "heuristic"
+          ],
+          "version": "24.0.0"
+        },
+        {
+          "dependents_count": 0,
+          "display_name": "AppleSkin",
+          "id": "appleskin",
+          "version": "3.0.0"
+        }
+      ]
+    }
+  },
+  "case": "mod-scoring-basic",
+  "kind": "mod_scoring",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

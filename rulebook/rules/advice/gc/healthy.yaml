@@ -1,0 +1,21 @@
+# Nothing above fits, so the JVM reads healthy. Step 4 of the GC verdict tree, and the lowest rank. The GC advisor
+# always puts the sustained-pressure flag in its bag (a missing heap, pause or MSPT number is left out, but this
+# flag is always there), so this rule always answers a GC question. It does not match a bag with no GC facts,
+# such as a crash or an issue run.
+id: advice.gc.healthy
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: gc.sustained_heap_pressure
+  present: true
+result:
+  verdict: healthy
+  severity: info
+  data:
+    family: gc.verdict
+text:
+  title: JVM looks healthy
+  summary: Heap and garbage collection show no sign of being the limit.

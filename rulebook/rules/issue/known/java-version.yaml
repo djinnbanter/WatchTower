@@ -1,0 +1,29 @@
+# Comes from the known-issue entry java-version (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.java-version
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.java-version
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "A jar needs a newer Java than the server runs"
+  summary: "A jar was built for a newer Java version than the one running the server."
+  fix_steps:
+    - "Back up the server first."
+    - "Run the server on the Java version its Minecraft version needs (Java 21 for 1.21.1). If a jar was built for a newer Java (class file 65 is Java 21, 69 is Java 25), it is for a different Minecraft version: replace or remove that jar."
+tests:
+  - must_match: [known-java-version]
+  - must_not_match: [known-java-version-near-miss]

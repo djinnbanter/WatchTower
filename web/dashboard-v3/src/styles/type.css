@@ -1,0 +1,84 @@
+/* Shared type classes. Values from the Concept 9 desktop boards (inline styles). */
+
+/* Page title: first h1 of every Desk board, e.g. DeskOverview. */
+.t-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* Title row: first child of main in DeskOverview. */
+.t-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+/* Line under the title: DeskBackups p after the answer. */
+.t-sub {
+  margin: 12px 0 0;
+  max-width: 46em;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+/* Answer line: DeskBackups and DeskOverview. Pages set --answer-size to the board's size. */
+.t-answer {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: var(--answer-size, 38px);
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* Section heading outside a panel: DeskBackups h2 #bk-week. */
+.t-section {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* Card headline: DeskIssues and DeskCrashes. */
+.t-card {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 28px;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* Answer line set in the body face: DeskActivity, DeskLogs and DeskStartup p[data-answer]. */
+.t-lead {
+  margin: 0;
+  max-width: 40em;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+  color: var(--ink);
+}

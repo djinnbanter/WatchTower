@@ -146,8 +146,12 @@ public final class FmlIssueParser {
             }
             Matcher file = MOD_FILE.matcher(line);
             if (file.matches()) {
-                current.file = file.group(1).strip();
-                current.jarNames.addAll(jarNamesFromLine(current.file));
+                // NO FILE INFO and <No mod information provided> are placeholders, not files.
+                String value = file.group(1).strip();
+                if (CrashReportParser.usableModFile(value)) {
+                    current.file = value;
+                    current.jarNames.addAll(jarNamesFromLine(current.file));
+                }
                 continue;
             }
             Matcher fail = FAILURE.matcher(line);

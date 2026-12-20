@@ -1,0 +1,35 @@
+# A grouped item keyed by player name (lower case). A plugin-tagged line ([My_Worlds] Failed to save ...) is skipped because the pattern needs the text right after the log header.
+id: issue.known.player-data-failed
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.player-data-failed
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Player data could not be saved or loaded"
+  summary: "The server could not save or load the data of {silent_fail.count:plural:player:players}, for example {silent_fail.examples}."
+  fix_steps:
+    - "Read the lines right under the warning. A mod, plugin or \"Saving entity NBT\" line means bad item or entity data, not a disk problem. Update or remove the mod named there. If the lines above show \"Failed to encode packet\", see the oversized packet advice."
+    - "Check free disk space and write permission on world/playerdata."
+    - "Stop the server and copy the world first. Only for a load failure, move that player's .dat file out of world/playerdata and restart. The player loses inventory and position. Keep the moved file."
+    - "If the player must keep their items, restore the file from a backup instead."
+tests:
+  - must_match: [known-player-data-failed]
+  - must_not_match: [known-player-data-failed-near-miss]

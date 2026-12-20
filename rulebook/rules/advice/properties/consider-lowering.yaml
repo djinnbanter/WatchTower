@@ -1,0 +1,38 @@
+# The value is above the top of the usual range.
+id: advice.properties.consider-lowering
+shows_on: advice
+priority: 700
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+      - fact: properties.row.key
+        equals: view-distance
+      - fact: properties.row.value_num
+        above: {limit: limit.properties.view_distance.lower_above}
+    - all:
+      - fact: properties.row.key
+        equals: simulation-distance
+      - fact: properties.row.value_num
+        above: {limit: limit.properties.simulation_distance.lower_above}
+    - all:
+      - fact: properties.row.key
+        equals: network-compression-threshold
+      - fact: properties.row.value_num
+        above: {limit: limit.properties.compression.lower_above}
+    - all:
+      - fact: properties.row.key
+        equals: entity-broadcast-range-percentage
+      - fact: properties.row.value_num
+        above: {limit: limit.properties.entity_broadcast.lower_above}
+result:
+  verdict: consider_lowering
+  severity: info
+  data:
+    family: properties.audit
+    branch: high
+text:
+  title: Consider lowering
+  summary: The value is above the usual range, so lowering it may help.

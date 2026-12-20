@@ -1,0 +1,31 @@
+# Ecliptic Seasons reads a client setting on the server when it colours maps.
+# Comes from the known-issue entry ecliptic-map-config (rulebook/lists/log-known-issues.yaml). One row per mod.
+id: issue.known.ecliptic-map-config
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.ecliptic-map-config
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.mod]
+text:
+  title: "Ecliptic Seasons reads a client setting on the server"
+  summary: "Ecliptic Seasons reads a client setting on the server when it colours maps."
+  fix_steps:
+    - "Ecliptic Seasons 0.9 reads a client setting on the server when it colours maps, so a player holding a filled map gets disconnected. Version 0.10 and newer fix it. Stop the server and back up before you swap the jar."
+tests:
+  - must_match: [known-ecliptic-map-config]
+  - must_not_match: [known-ecliptic-map-config-near-miss]

@@ -1,0 +1,184 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — pride failed to load. The log says: \"File provided by mod pride does not exist!\"\n    → Back up the server first. Then update or temporarily remove mod 'pride', and restart.\n\nMod recommendations:\n  • pride: Back up the server first. Then find the line in latest.log. It names the file. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.\n\nIssues:\n  [critical] ABNORMAL_STOP: The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup.\n  [critical] CRASH_REPORT: New crash report(s): crash-2026-06-16_12.00.00-server.txt\n  [warning] MOD_LOAD_FAILED: Back up the server first. Then find the line in latest.log. It names the file. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+ "facts": {
+  "collection_warnings": [],
+  "events": [
+   {
+    "detail": "net.neoforged.fml.ModLoadingException: Mod File pride failed to load (pride-1.0.0.jar)",
+    "importance": 10,
+    "source": "upload",
+    "time": "2026-06-18T12:00:00.000Z",
+    "type": "crash_report"
+   }
+  ],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "critical",
+   "status_note": "Analyzed from uploaded export (server was not running)."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "ABNORMAL_STOP",
+    "message": "The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup.",
+    "severity": "critical",
+    "title": "Server stopped without a clean shutdown"
+   },
+   {
+    "historical": false,
+    "id": "MOD_LOAD_FAILED",
+    "message": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "mod_id": "pride",
+    "severity": "warning"
+   },
+   {
+    "historical": false,
+    "id": "CRASH_REPORT",
+    "message": "New crash report(s): crash-2026-06-16_12.00.00-server.txt",
+    "severity": "critical"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "health_log_gap_minutes": 2939.8983333333335,
+   "last_log_file": "logs/latest.log",
+   "last_log_line": "[16Jun2026 12:00:06.100] [main/ERROR] [net.minecraft.server.Main/]: Failed to start the minecraft server",
+   "last_log_line_no": 8,
+   "last_log_time": "2026-06-16T11:00:06.100Z",
+   "log_had_activity_in_window": true,
+   "new_crash_reports": [
+    {
+     "caused_by": "net.neoforged.fml.ModLoadingException: Mod File pride failed to load",
+     "description": "Mod loading error has occurred",
+     "display_label": "net.neoforged.fml.ModLoadingException: Mod File pride failed to load (pride-1.0.0.jar)",
+     "exception": "net.neoforged.fml.ModLoadingException: Mod File pride failed to load",
+     "failure_message": "File provided by mod pride does not exist!",
+     "file": "crash-2026-06-16_12.00.00-server.txt",
+     "mod_file": "pride-1.0.0.jar",
+     "primary_mod_id": "pride",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.RuntimeException: Mod loading has failed",
+     "summary": "Mod loading error has occurred",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [
+    {
+     "category": "mod",
+     "caused_by": "net.neoforged.fml.ModLoadingException: Mod File pride failed to load",
+     "confidence": "high",
+     "description": "Mod loading error has occurred",
+     "display_label": "net.neoforged.fml.ModLoadingException: Mod File pride failed to load (pride-1.0.0.jar)",
+     "exception": "net.neoforged.fml.ModLoadingException: Mod File pride failed to load",
+     "failure_kind": "mod_load_failed",
+     "failure_message": "File provided by mod pride does not exist!",
+     "file": "crash-2026-06-16_12.00.00-server.txt",
+     "fix_hints": [
+      "Back up the server first. Then update or temporarily remove mod 'pride', and restart."
+     ],
+     "historical": false,
+     "likely_cause": "Mod failed to load",
+     "linked_mod_id": "pride",
+     "manual_review": false,
+     "matched_pack_id": "builtin",
+     "mod_file": "pride-1.0.0.jar",
+     "mod_fix": {
+      "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it."
+     },
+     "plain_english": "pride failed to load. The log says: \"File provided by mod pride does not exist!\"",
+     "primary_mod_id": "pride",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.RuntimeException: Mod loading has failed",
+     "rule_id": "crash.mod.load-error",
+     "summary": "Mod loading error has occurred",
+     "suspect_mod_id": "pride",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "mod_log_errors": [
+    {
+     "by_category": {
+      "mod_corrupt": 1
+     },
+     "mod_id": "pride",
+     "sample_line": "[16Jun2026 12:00:06.012] [main/ERROR] [net.neoforged.fml.ModLoader/]: File provided by mod pride does not exist!",
+     "total": 1
+    }
+   ],
+   "mod_recommendations": [
+    {
+     "by_category": {
+      "mod_corrupt": 1
+     },
+     "category": "mod_corrupt",
+     "count": 1,
+     "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+     "fix_steps": [
+      "Back up the server first. Then find the line in latest.log. It names the file.",
+      "Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+      "If something does not work, send the line and the lines under it to the author of pride."
+     ],
+     "mod_id": "pride",
+     "sample_line": "[16Jun2026 12:00:06.012] [main/ERROR] [net.neoforged.fml.ModLoader/]: File provided by mod pride does not exist!",
+     "severity": "warning",
+     "why": "The log says that a file which pride lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way."
+    }
+   ],
+   "startup_profile": {
+    "done_at": null,
+    "errors": [
+     {
+      "blocking": true,
+      "kind": "mod_corrupt",
+      "mod_id": "pride"
+     },
+     {
+      "blocking": true,
+      "kind": "mod_load_failed",
+      "mod_id": "unknown"
+     }
+    ],
+    "phases": [],
+    "slowest": [],
+    "status": "errors",
+    "total_sec": null,
+    "warnings": []
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": []
+}

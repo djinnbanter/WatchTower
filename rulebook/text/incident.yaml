@@ -1,0 +1,10 @@
+# Words for the incident story. The story's other phrases are still Java literals.
+- name: text.incident.clock
+  args: [time, zone]
+  text: "{time} {zone}"
+- name: text.incident.backup_missed
+  args: [time]
+  text: "Backup expected by {time}"
+- name: text.incident.backup_missed_down
+  args: [time]
+  text: "Backup expected by {time}; the server was down then"

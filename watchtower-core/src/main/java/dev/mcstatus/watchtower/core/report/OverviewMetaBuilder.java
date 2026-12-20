@@ -1,19 +1,23 @@
 package dev.mcstatus.watchtower.core.report;
 
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.status.StatusLimits;
+import dev.mcstatus.watchtower.core.status.StatusStamp;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 import dev.mcstatus.watchtower.core.analyze.BackupStatusResolver;
 import dev.mcstatus.watchtower.core.analyze.DiskNudgeEvaluator;
 import dev.mcstatus.watchtower.core.analyze.PerformanceBaselineTracker;
 import dev.mcstatus.watchtower.core.analyze.PerformanceInsightEngine;
-import dev.mcstatus.watchtower.core.live.MetricsStores;
 import dev.mcstatus.watchtower.core.analyze.RestartHygieneAdvisor;
 import dev.mcstatus.watchtower.core.analyze.SafeRestartAdvisor;
+import dev.mcstatus.watchtower.core.analyze.SafeRestartInputs;
 import dev.mcstatus.watchtower.core.analyze.ScorecardBuilder;
 import dev.mcstatus.watchtower.core.collect.HostEnvironmentDetector;
-import dev.mcstatus.watchtower.core.collect.ReportArtifactFinder;
-import dev.mcstatus.watchtower.core.collect.SparkCollector;
-import dev.mcstatus.watchtower.core.collect.SparkProfileBuilder;
-import dev.mcstatus.watchtower.core.collect.UptimeSummaryBuilder;
+import dev.mcstatus.watchtower.core.collect.SparkResultCache;
+import dev.mcstatus.watchtower.core.collect.log.UptimeSummaryBuilder;
 import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
 import dev.mcstatus.watchtower.core.update.ReleaseVersionChecker;
 
@@ -71,6 +75,164 @@ public final class OverviewMetaBuilder {
         return meta;
     }
 
+    /**
+     * The fast crash scan writes no per-row review flag, so the scorecard cannot tell which crash is the newest
+     * one still waiting. Read the review map and set the newest unreviewed crash's time, file and label on the
+     * scorecard's crash block, so the restart card and the crash teaser agree with the count. With no review
+     * map or no scanned rows the scorecard is left as it is.
+     */
+    private static void nameNewestUnreviewedCrash(JsonObject scorecard, JsonObject opsCache, Path statePath) {
+        if (statePath == null || scorecard == null || opsCache == null
+                || !scorecard.has("crashes") || !scorecard.get("crashes").isJsonObject()
+                || !opsCache.has(OpsCacheSchema.CRASHES) || !opsCache.get(OpsCacheSchema.CRASHES).isJsonObject()) {
+            return;
+        }
+        JsonObject block = opsCache.getAsJsonObject(OpsCacheSchema.CRASHES);
+        if (!block.has(OpsCacheSchema.CRASHES_ENTRIES) || !block.get(OpsCacheSchema.CRASHES_ENTRIES).isJsonArray()) {
+            return;
+        }
+        JsonObject acks;
+        try {
+            acks = StateManager.getAcknowledgedCrashes(statePath);
+        } catch (IOException | RuntimeException e) {
+            // A broken state store must not take the overview down; the scorecard keeps the newest-overall crash.
+            java.util.logging.Logger.getLogger(OverviewMetaBuilder.class.getName())
+                    .warning("Could not read crash review state to name the newest unreviewed crash: " + e);
+            return;
+        }
+        JsonObject best = null;
+        long bestAt = Long.MIN_VALUE;
+        for (com.google.gson.JsonElement el : block.getAsJsonArray(OpsCacheSchema.CRASHES_ENTRIES)) {
+            if (!el.isJsonObject()) {
+                continue;
+            }
+            JsonObject row = el.getAsJsonObject();
+            String file = row.has(OpsCacheSchema.ENTRY_FILE) && !row.get(OpsCacheSchema.ENTRY_FILE).isJsonNull()
+                    ? row.get(OpsCacheSchema.ENTRY_FILE).getAsString() : "";
+            if (file.isBlank() || dev.mcstatus.watchtower.core.status.CrashReviewProjection.reviewed(acks, file)) {
+                continue;
+            }
+            long at = mtimeOf(row);
+            if (best == null || at > bestAt) {
+                best = row;
+                bestAt = at;
+            }
+        }
+        JsonObject crashes = scorecard.getAsJsonObject("crashes");
+        crashes.remove("latest_unreviewed_at");
+        crashes.remove("latest_unreviewed_file");
+        crashes.remove("latest_unreviewed_label");
+        if (best == null) {
+            return;
+        }
+        // File, label and time all come from this one crash. A crash with no label is named by its file.
+        // Same format as /api/crashes: UTC with Z. A millisecond mtime is read as milliseconds.
+        if (bestAt > 0) {
+            long seconds = bestAt > dev.mcstatus.watchtower.core.util.TimeParse.MILLIS_FLOOR ? bestAt / 1000L : bestAt;
+            crashes.addProperty("latest_unreviewed_at", java.time.Instant.ofEpochSecond(seconds).toString());
+        }
+        String bestFile = best.get(OpsCacheSchema.ENTRY_FILE).getAsString();
+        crashes.addProperty("latest_unreviewed_file", bestFile);
+        String label = bestFile;
+        for (String key : new String[] {OpsCacheSchema.ENTRY_DISPLAY_LABEL, "plain_english", "summary", "exception"}) {
+            if (best.has(key) && !best.get(key).isJsonNull() && !best.get(key).getAsString().isBlank()) {
+                label = best.get(key).getAsString();
+                break;
+            }
+        }
+        crashes.addProperty("latest_unreviewed_label", label);
+    }
+
+    /** The MSPT warn line (limit.band.mspt.danger): conf first, then the live book. Falls back to the report config. */
+    public static double msptBand(LimitResolver limits, ReportConfig config) {
+        double v = limits == null ? Double.NaN : limits.value("limit.band.mspt.danger");
+        return Double.isNaN(v) ? config.msptWarn() : v;
+    }
+
+    /** The TPS warn line (limit.band.tps.warn): conf first, then the live book. Falls back to the report config. */
+    public static double tpsBand(LimitResolver limits, ReportConfig config) {
+        double v = limits == null ? Double.NaN : limits.value("limit.band.tps.warn");
+        return Double.isNaN(v) ? config.tpsWarn() : v;
+    }
+
+    /** The baseline regression percent: conf first, then the book (limit.baseline.regression_pct). */
+    public static double baselineRegressionPct(LimitResolver limits) {
+        return limits.value("limit.baseline.regression_pct");
+    }
+
+    /**
+     * A meta answer a cache kept, brought up to the stored status block as it is now: the same block the Issues peek
+     * and the status route read. Status and scorecard grade then agree and are never older than those readers.
+     * With no stored block the answer comes back as it was. The input is not changed, but the returned object shares
+     * its other members with the cached answer: do not mutate it.
+     */
+    public static JsonObject withCurrentStatus(JsonObject meta, JsonObject storedStatus) {
+        if (meta == null || storedStatus == null) {
+            return meta;
+        }
+        JsonObject status = storedStatus.deepCopy();
+        JsonObject out = new JsonObject();
+        for (String key : meta.keySet()) {
+            out.add(key, meta.get(key));
+        }
+        out.add("status", status);
+        if (meta.has("scorecard") && meta.get("scorecard").isJsonObject()) {
+            JsonObject scorecard = meta.getAsJsonObject("scorecard").deepCopy();
+            adoptStatus(scorecard, status);
+            out.add("scorecard", scorecard);
+        }
+        return out;
+    }
+
+    /** True when the stored status differs from the one in a cached answer in grade, crash counts or open issue counts. */
+    public static boolean statusMoved(JsonObject meta, JsonObject storedStatus) {
+        if (meta == null || storedStatus == null) {
+            return false;
+        }
+        JsonObject cached = meta.has("status") && meta.get("status").isJsonObject() ? meta.getAsJsonObject("status") : null;
+        if (cached == null) {
+            return true;
+        }
+        for (String key : new String[] {"grade", "unreviewed_crashes", "unreviewed_crash_groups", "open_issue_count",
+                "needs_you_count", "issues_badge_count"}) {
+            if (!sameField(cached, storedStatus, key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean sameField(JsonObject a, JsonObject b, String key) {
+        String x = a.has(key) && !a.get(key).isJsonNull() ? a.get(key).getAsString() : "";
+        String y = b.has(key) && !b.get(key).isJsonNull() ? b.get(key).getAsString() : "";
+        return x.equals(y);
+    }
+
+    /** The scorecard takes the stored status block's grade, word and reasons, when the document has one. */
+    public static void adoptStoredStatus(JsonObject scorecard, JsonObject opsCache) {
+        if (scorecard != null && opsCache != null && opsCache.has(OpsCacheSchema.STATUS)
+                && opsCache.get(OpsCacheSchema.STATUS).isJsonObject()) {
+            adoptStatus(scorecard, opsCache.getAsJsonObject(OpsCacheSchema.STATUS));
+        }
+    }
+
+    /** The scorecard shows the status block's grade, word and reasons: one projection, not two. */
+    private static void adoptStatus(JsonObject scorecard, JsonObject status) {
+        for (String key : new String[] {"grade", "grade_word"}) {
+            if (status.has(key) && !status.get(key).isJsonNull()) {
+                scorecard.add(key, status.get(key).deepCopy());
+            }
+        }
+        if (status.has("reasons") && status.get("reasons").isJsonArray()) {
+            scorecard.add("grade_reasons", status.getAsJsonArray("reasons").deepCopy());
+        }
+    }
+
+    /** Low-TPS minutes in 24h that turn the scorecard degraded (limit.scorecard.low_tps_minutes_24h). */
+    public static int scorecardLowTpsMinutes(LimitResolver limits) {
+        return (int) limits.value("limit.scorecard.low_tps_minutes_24h");
+    }
+
     public static void applyOpsMeta(
             JsonObject meta,
             JsonObject facts,
@@ -82,23 +244,33 @@ public final class OverviewMetaBuilder {
             boolean opsPollActive,
             boolean opsLogScanActive,
             boolean backupPollActive,
-            JsonObject liveLatest) {
-        double tpsWarn = config.tpsWarn();
-        double msptWarn = config.msptWarn();
+            JsonObject liveLatest,
+            LimitResolver limits) {
+        double tpsWarn = tpsBand(limits, config);
+        double msptWarn = msptBand(limits, config);
         JsonObject optional = facts != null && facts.has("optional") && facts.get("optional").isJsonObject()
                 ? facts.getAsJsonObject("optional") : null;
         JsonObject systemBasics = facts != null && facts.has("system") && facts.get("system").isJsonObject()
                 ? facts.getAsJsonObject("system") : null;
         JsonObject scorecard = ScorecardBuilder.build(
-                facts, opsCache, rollupsPath, tpsWarn, msptWarn, lowTpsThreshold);
+                opsCache, rollupsPath, tpsWarn, msptWarn, lowTpsThreshold);
+        nameNewestUnreviewedCrash(scorecard, opsCache, statePath);
         meta.add("scorecard", scorecard);
+        // The stored status block, or one worked out now for an old cache; nothing is written back (R46).
+        JsonObject statusBlock = StatusStamp.readOrCompute(opsCache, facts,
+                limits == null ? StatusLimits.live() : StatusLimits.of(limits), Instant.now());
+        meta.add("status", statusBlock);
+        adoptStatus(scorecard, statusBlock);
         if (config.l1RollupEnabled()) {
             try {
                 int hours = PerformanceInsightEngine.windowToHours("7d");
-                List<JsonObject> rows = MetricsStores.rollupsAt(rollupsPath).rollupsForHours(hours);
+                List<JsonObject> rows = StorageHandles.rollupSource(rollupsPath).rollupsForHours(hours);
                 if (rows.size() >= 60) {
+                    // The report's meta is the running server's, so the insight rules see its scope (R15b 5.9).
+                    JsonObject serverMeta = facts != null && facts.has("meta") && facts.get("meta").isJsonObject()
+                            ? facts.getAsJsonObject("meta") : null;
                     JsonObject insights = PerformanceInsightEngine.analyze(
-                            rows, "7d", config.msptWarn(), config.tpsWarn());
+                            rows, "7d", msptWarn, tpsWarn, Instant.now(), limits, serverMeta);
                     if (insights.has("insights") && !insights.getAsJsonArray("insights").isEmpty()) {
                         JsonObject top = insights.getAsJsonArray("insights").get(0).getAsJsonObject();
                         JsonObject tldr = new JsonObject();
@@ -120,7 +292,7 @@ public final class OverviewMetaBuilder {
                                 && opsCache.get(OpsCacheSchema.MODS_INVENTORY).isJsonObject()
                                 ? opsCache.getAsJsonObject(OpsCacheSchema.MODS_INVENTORY) : null;
                         JsonObject eval = PerformanceBaselineTracker.evaluate(
-                                baseline, rows, config.baselineRegressionThresholdPct(), modsInv);
+                                baseline, rows, baselineRegressionPct(limits), modsInv);
                         if (eval.has("active") && eval.get("active").getAsBoolean()) {
                             JsonObject baseTldr = new JsonObject();
                             if (eval.has("label")) {
@@ -141,14 +313,28 @@ public final class OverviewMetaBuilder {
             }
         }
         JsonObject crashes = scorecard.has("crashes") ? scorecard.getAsJsonObject("crashes") : new JsonObject();
-        if (crashes.has("latest_label")) {
+        // While crashes wait for review, the teaser names the newest one that waits (file, label and time from
+        // that one crash), even when the newest crash overall has no label.
+        boolean waiting = crashes.has("unreviewed") && crashes.get("unreviewed").getAsInt() > 0
+                && crashes.has("latest_unreviewed_file");
+        if (waiting || crashes.has("latest_label")) {
             JsonObject tldr = new JsonObject();
-            tldr.addProperty("label", crashes.get("latest_label").getAsString());
-            if (crashes.has("latest_file")) {
-                tldr.addProperty("file", crashes.get("latest_file").getAsString());
-            }
-            if (crashes.has("latest_at")) {
-                tldr.addProperty("at", crashes.get("latest_at").getAsString());
+            if (waiting) {
+                String file = crashes.get("latest_unreviewed_file").getAsString();
+                tldr.addProperty("label", crashes.has("latest_unreviewed_label")
+                        ? crashes.get("latest_unreviewed_label").getAsString() : file);
+                tldr.addProperty("file", file);
+                if (crashes.has("latest_unreviewed_at")) {
+                    tldr.addProperty("at", crashes.get("latest_unreviewed_at").getAsString());
+                }
+            } else {
+                tldr.addProperty("label", crashes.get("latest_label").getAsString());
+                if (crashes.has("latest_file")) {
+                    tldr.addProperty("file", crashes.get("latest_file").getAsString());
+                }
+                if (crashes.has("latest_at")) {
+                    tldr.addProperty("at", crashes.get("latest_at").getAsString());
+                }
             }
             if (crashes.has("unreviewed")) {
                 tldr.addProperty("unreviewed", crashes.get("unreviewed").getAsInt());
@@ -175,6 +361,11 @@ public final class OverviewMetaBuilder {
                 if (latest.has("severity")) {
                     lagTldr.addProperty("severity", latest.get("severity").getAsString());
                 }
+                String startedAt = latest.has("started_at") ? latest.get("started_at").getAsString()
+                        : latest.has("time") ? latest.get("time").getAsString() : null;
+                if (startedAt != null && !startedAt.isBlank()) {
+                    lagTldr.addProperty("started_at", startedAt);
+                }
                 meta.add("lag_tldr", lagTldr);
             }
         }
@@ -190,17 +381,14 @@ public final class OverviewMetaBuilder {
         // Continuous path: fresh on-disk / auto-capture Spark without a report embed
         if (!meta.has("spark_tldr") && config.sparkEnabled()) {
             try {
-                var collected = SparkCollector.collect(config.serverDir(), config);
-                if (collected.isPresent()) {
-                    JsonObject diskProfile = SparkProfileBuilder.build(
-                            collected.get(), config.serverDir(), config);
-                    if (diskProfile != null
-                            && diskProfile.has("fresh")
-                            && diskProfile.get("fresh").getAsBoolean()) {
-                        JsonObject sparkTldr = sparkTldrFromProfile(diskProfile);
-                        if (sparkTldr != null) {
-                            meta.add("spark_tldr", sparkTldr);
-                        }
+                // Built once per profile file, limits and book; later polls read the cached profile.
+                JsonObject diskProfile = SparkResultCache.shared().profile(config.serverDir(), config, limits);
+                if (diskProfile != null
+                        && diskProfile.has("fresh")
+                        && diskProfile.get("fresh").getAsBoolean()) {
+                    JsonObject sparkTldr = sparkTldrFromProfile(diskProfile);
+                    if (sparkTldr != null) {
+                        meta.add("spark_tldr", sparkTldr);
                     }
                 }
             } catch (Exception | LinkageError ignored) {
@@ -212,8 +400,8 @@ public final class OverviewMetaBuilder {
         meta.addProperty("backup_poll_active", backupPollActive);
         if (opsCache.has(OpsCacheSchema.BACKUPS_LIVE)) {
             JsonObject backupsLive = opsCache.getAsJsonObject(OpsCacheSchema.BACKUPS_LIVE);
-            if (backupsLive.has("scanned_at")) {
-                meta.addProperty("backups_scanned_at", backupsLive.get("scanned_at").getAsString());
+            if (backupsLive.has(OpsCacheSchema.BACKUPS_LIVE_UPDATED_AT)) {
+                meta.addProperty("backups_scanned_at", backupsLive.get(OpsCacheSchema.BACKUPS_LIVE_UPDATED_AT).getAsString());
             }
         }
         if (opsCache.has(OpsCacheSchema.LOG_STALE)) {
@@ -232,8 +420,8 @@ public final class OverviewMetaBuilder {
         }
         if (opsCache.has(OpsCacheSchema.ACTIVITY)) {
             JsonObject activity = opsCache.getAsJsonObject(OpsCacheSchema.ACTIVITY);
-            if (activity.has(OpsCacheSchema.ACTIVITY_SCANNED_AT)) {
-                meta.addProperty("activity_scanned_at", activity.get(OpsCacheSchema.ACTIVITY_SCANNED_AT).getAsString());
+            if (activity.has(OpsCacheSchema.ACTIVITY_UPDATED_AT)) {
+                meta.addProperty("activity_scanned_at", activity.get(OpsCacheSchema.ACTIVITY_UPDATED_AT).getAsString());
             }
         }
         if (opsCache.has(OpsCacheSchema.MOD_LOG_ERRORS)) {
@@ -360,8 +548,8 @@ public final class OverviewMetaBuilder {
             meta.add("backup_external_tldr", extTldr);
         }
 
-        attachSafeRestart(meta, opsCache, optional, systemBasics, config, liveLatest);
-        attachRestartHygiene(meta, rollupsPath, systemBasics, config, liveLatest);
+        attachSafeRestart(meta, opsCache, optional, systemBasics, config, liveLatest, limits);
+        attachRestartHygiene(meta, rollupsPath, systemBasics, config, liveLatest, limits);
     }
 
     private static void attachRestartHygiene(
@@ -369,7 +557,8 @@ public final class OverviewMetaBuilder {
             Path rollupsPath,
             JsonObject systemBasics,
             ReportConfig config,
-            JsonObject liveLatest) {
+            JsonObject liveLatest,
+            LimitResolver limits) {
         try {
             JsonObject input = new JsonObject();
             input.addProperty("enabled", config.restartHygieneEnabled());
@@ -392,7 +581,7 @@ public final class OverviewMetaBuilder {
 
             if (config.l1RollupEnabled() && rollupsPath != null) {
                 int hours = PerformanceInsightEngine.windowToHours("7d");
-                List<JsonObject> rows = MetricsStores.rollupsAt(rollupsPath).rollupsForHours(hours);
+                List<JsonObject> rows = StorageHandles.rollupSource(rollupsPath).rollupsForHours(hours);
                 long nowEpoch = now.getEpochSecond();
                 long currentStart = nowEpoch - 12L * 3600L;
                 long priorStart = nowEpoch - 24L * 3600L;
@@ -406,12 +595,12 @@ public final class OverviewMetaBuilder {
                         prior.add(row);
                     }
                 }
-                input.add("current_stats", PerformanceInsightEngine.buildRamSizingStats(current));
-                input.add("prior_stats", PerformanceInsightEngine.buildRamSizingStats(prior));
+                input.add("current_stats", PerformanceInsightEngine.buildRamSizingStats(current, limits));
+                input.add("prior_stats", PerformanceInsightEngine.buildRamSizingStats(prior, limits));
                 input.add("hour_of_week", PerformanceInsightEngine.buildHourOfWeek(rows));
             }
 
-            meta.add("restart_hygiene", RestartHygieneAdvisor.evaluate(input));
+            meta.add("restart_hygiene", RestartHygieneAdvisor.evaluate(input, limits));
         } catch (Exception ignored) {
             // Non-fatal: Overview hides inactive/missing advice
         }
@@ -423,78 +612,56 @@ public final class OverviewMetaBuilder {
             JsonObject optional,
             JsonObject systemBasics,
             ReportConfig config,
-            JsonObject liveLatest) {
+            JsonObject liveLatest,
+            LimitResolver limits) {
         try {
-            JsonObject input = new JsonObject();
-            input.addProperty("backup_warn_days", config.backupWarnDays());
-            input.addProperty("disk_warn_pct", config.diskWarnPct());
-            input.addProperty("lookback_hours", config.lookbackHours());
-            input.addProperty("backup_tracking_enabled", config.backupTrackingEnabled());
-
-            if (optional != null) {
-                if (optional.has("last_backup") && optional.get("last_backup").isJsonObject()) {
-                    input.add("last_backup", optional.getAsJsonObject("last_backup").deepCopy());
-                }
-                if (optional.has("backup_external") && optional.get("backup_external").isJsonObject()) {
-                    input.add("backup_external", optional.getAsJsonObject("backup_external").deepCopy());
-                }
-                if (optional.has("chunky_pregen") && optional.get("chunky_pregen").isJsonObject()) {
-                    input.add("chunky_pregen", optional.getAsJsonObject("chunky_pregen").deepCopy());
-                }
-                if (optional.has("dh_pregen") && optional.get("dh_pregen").isJsonObject()) {
-                    input.add("dh_pregen", optional.getAsJsonObject("dh_pregen").deepCopy());
-                }
-            }
-            if (opsCache != null) {
-                if (opsCache.has(OpsCacheSchema.BACKUPS_LIVE) && opsCache.get(OpsCacheSchema.BACKUPS_LIVE).isJsonObject()) {
-                    input.add("backups_live", opsCache.getAsJsonObject(OpsCacheSchema.BACKUPS_LIVE).deepCopy());
-                }
-                if (opsCache.has(OpsCacheSchema.BACKUP_EXTERNAL)
-                        && opsCache.get(OpsCacheSchema.BACKUP_EXTERNAL).isJsonObject()) {
-                    input.add("backup_external", opsCache.getAsJsonObject(OpsCacheSchema.BACKUP_EXTERNAL).deepCopy());
-                }
-            }
-            if (meta.has("disk_nudge") && meta.get("disk_nudge").isJsonObject()) {
-                input.add("disk_nudge", meta.getAsJsonObject("disk_nudge").deepCopy());
-            }
-            if (meta.has("scorecard") && meta.get("scorecard").isJsonObject()) {
-                JsonObject sc = meta.getAsJsonObject("scorecard");
-                if (sc.has("grade")) {
-                    input.addProperty("scorecard_grade", sc.get("grade").getAsString());
-                }
-                if (sc.has("crashes") && sc.get("crashes").isJsonObject()) {
-                    input.add("crashes", sc.getAsJsonObject("crashes").deepCopy());
-                }
-            }
-
-            if (liveLatest != null) {
-                if (liveLatest.has("players_online") && !liveLatest.get("players_online").isJsonNull()) {
-                    input.addProperty("players_online", liveLatest.get("players_online").getAsInt());
-                }
-                if (liveLatest.has("disk_use_pct") && !liveLatest.get("disk_use_pct").isJsonNull()) {
-                    input.addProperty("disk_use_pct", liveLatest.get("disk_use_pct").getAsDouble());
-                }
-                if (liveLatest.has("chunky_pregen") && liveLatest.get("chunky_pregen").isJsonObject()) {
-                    input.add("chunky_pregen", liveLatest.getAsJsonObject("chunky_pregen").deepCopy());
-                }
-                if (liveLatest.has("dh_pregen") && liveLatest.get("dh_pregen").isJsonObject()) {
-                    input.add("dh_pregen", liveLatest.getAsJsonObject("dh_pregen").deepCopy());
-                }
-            }
-
-            if (!input.has("disk_use_pct") && systemBasics != null
-                    && systemBasics.has("disk_use_pct") && !systemBasics.get("disk_use_pct").isJsonNull()) {
-                input.addProperty("disk_use_pct", systemBasics.get("disk_use_pct").getAsDouble());
-            }
-
-            if (meta.has("safe_restart") && meta.get("safe_restart").isJsonObject()) {
-                input.add("previous", meta.getAsJsonObject("safe_restart").deepCopy());
-            }
-
-            meta.add("safe_restart", SafeRestartAdvisor.evaluate(input));
+            JsonObject previous = meta.has("safe_restart") && meta.get("safe_restart").isJsonObject()
+                    ? meta.getAsJsonObject("safe_restart") : null;
+            JsonObject input = safeRestartInput(meta, opsCache, optional, systemBasics, config, liveLatest, previous);
+            meta.add("safe_restart", SafeRestartAdvisor.evaluate(input, limits));
         } catch (Exception ignored) {
             // Non-fatal: Overview card hides when absent
         }
+    }
+
+    /**
+     * What the Overview card hands the safe-restart advisor. {@code meta} must already hold the {@code status}
+     * block and the {@code scorecard}; the health word, grade and unreviewed count come from the status block.
+     * The facts card builds the same keys through {@link SafeRestartInputs#from}.
+     */
+    public static JsonObject safeRestartInput(
+            JsonObject meta,
+            JsonObject opsCache,
+            JsonObject optional,
+            JsonObject systemBasics,
+            ReportConfig config,
+            JsonObject liveLatest,
+            JsonObject previous) {
+        JsonObject statusBlock = meta.has("status") && meta.get("status").isJsonObject()
+                ? meta.getAsJsonObject("status") : null;
+        JsonObject scorecard = meta.has("scorecard") && meta.get("scorecard").isJsonObject()
+                ? meta.getAsJsonObject("scorecard") : null;
+        JsonObject diskNudge = meta.has("disk_nudge") && meta.get("disk_nudge").isJsonObject()
+                ? meta.getAsJsonObject("disk_nudge") : null;
+        Integer players = null;
+        Double diskUse = null;
+        if (liveLatest != null) {
+            if (liveLatest.has("players_online") && !liveLatest.get("players_online").isJsonNull()) {
+                players = liveLatest.get("players_online").getAsInt();
+            }
+            if (liveLatest.has("disk_use_pct") && !liveLatest.get("disk_use_pct").isJsonNull()) {
+                diskUse = liveLatest.get("disk_use_pct").getAsDouble();
+            }
+        }
+        if (diskUse == null && systemBasics != null
+                && systemBasics.has("disk_use_pct") && !systemBasics.get("disk_use_pct").isJsonNull()) {
+            diskUse = systemBasics.get("disk_use_pct").getAsDouble();
+        }
+        return SafeRestartInputs.from(new SafeRestartInputs.Parts(
+                new SafeRestartInputs.Settings(config.backupWarnDays(), config.diskWarnPct(),
+                        config.lookbackHours(), config.backupTrackingEnabled()),
+                optional, opsCache, liveLatest, players, diskUse, diskNudge, statusBlock, scorecard,
+                null, previous, null));
     }
 
     private static JsonObject sparkTldrFromProfile(JsonObject sparkProfile) {
@@ -535,21 +702,26 @@ public final class OverviewMetaBuilder {
 
     private static void applyReportFreshness(JsonObject meta, Path reportDir) {
         try {
-            Path latestFacts = ReportArtifactFinder.findLatestFacts(reportDir);
-            if (latestFacts == null) {
+            ReportStore reports = StorageHandles.reportStore(reportDir);
+            List<ReportRef> listed = reports.listReports();
+            if (listed.isEmpty()) {
                 // No legacy BAU facts: neutral for schedule Off — do not force stale / "run a report" homework.
                 // Scan/support freshness (ops_cache_updated_at, last_support_compose_at) is layered on by the HTTP handler.
                 meta.addProperty("stale", false);
                 return;
             }
-            Instant mtime = Files.getLastModifiedTime(latestFacts).toInstant();
+            ReportRef latest = listed.get(0);
+            Instant mtime = Instant.ofEpochMilli(latest.modifiedAtMs());
             ZonedDateTime at = mtime.atZone(ZoneId.systemDefault());
             meta.addProperty("last_report_at", at.toString());
             double ageHours = Duration.between(mtime, Instant.now()).toMinutes() / 60.0;
             meta.addProperty("age_hours", Math.round(ageHours * 10.0) / 10.0);
             meta.addProperty("stale", ageHours >= STALE_HOURS);
-            meta.addProperty("last_report_file", latestFacts.getFileName().toString());
+            meta.addProperty("last_report_file", latest.factsName());
         } catch (IOException ignored) {
+            meta.addProperty("stale", false);
+        } catch (IllegalStateException stopped) { // a stopped world (D34) reads as no report yet
+            dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(stopped);
             meta.addProperty("stale", false);
         }
     }
@@ -563,5 +735,15 @@ public final class OverviewMetaBuilder {
             return placeholder;
         }
         return ReleaseVersionChecker.check(modVersion, true);
+    }
+
+    /** The row's mtime in whole numbers, or 0 when it is missing or not a number. Never throws. */
+    private static long mtimeOf(JsonObject row) {
+        try {
+            return row.has(OpsCacheSchema.ENTRY_MTIME) && !row.get(OpsCacheSchema.ENTRY_MTIME).isJsonNull()
+                    ? row.get(OpsCacheSchema.ENTRY_MTIME).getAsLong() : 0L;
+        } catch (RuntimeException e) {
+            return 0L;
+        }
     }
 }

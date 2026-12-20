@@ -1,0 +1,32 @@
+# Data sent between the server and a player went over Minecraft's size limit for one NBT tag. This is not corruption,
+# so crash.world.nbt-corrupt (990) does not take it.
+id: crash.world.nbt-too-big
+shows_on: crashes
+priority: 985
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-nbt-too-big]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]
+  - must_not_match_rule:
+      - { sample: crash-world-nbt-corrupt, rule: crash.world.nbt-too-big }
+when:
+  all:
+    - fact: crash.text.scan
+      regex: 'NbtAccounterException'
+    - fact: crash.text.scan
+      regex: 'Tried to read NBT tag that was too big'
+result:
+  type: host_resource
+  confidence: medium
+meta:
+  family: host
+text:
+  title: A mod sent too much NBT data
+  summary: Some data sent between the server and a player was over Minecraft's 2 MB limit for one NBT tag.
+  fix_steps:
+    - Back up the world before changing anything.
+    - Usually a mod is sending a huge item, container or saved-data entry. The payload or class in the error names the mod; ask its author.
+    - Common causes are a very full ender chest or container, or a mod saving huge data in an item.
+    - Packet Fixer can raise the limit. Pick the build made for your exact Minecraft version, and install it on the server and on every client.

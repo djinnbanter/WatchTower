@@ -1,0 +1,28 @@
+# A Mekanism transporter ticked after the cache of a neighbouring block was cleared.
+# Ranks just above crash.mod.runtime (820) so the fix keeps the mod installed.
+id: crash.mod.mekanism-cap-cache
+shows_on: crashes
+priority: 825
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-mekanism-cap-cache]
+  - must_not_match: [crash-mekanism-other-near-miss, crash-other-unknown, crash-no-match-clean]
+when:
+  fact: crash.text.scan
+  regex: '(?s)Do not call getCapability on an invalid cache.*?\bmekanism\.'
+result:
+  type: mod_runtime
+  confidence: medium
+meta:
+  family: mod
+  primary_mod_id: mekanism
+text:
+  title: A Mekanism block ticked on a cleared cache
+  summary: A Mekanism block ticked after the cache of a neighbouring block was cleared. Seen on 10.7.8 to 10.7.14, most often a logistical transporter next to an AE2 ME Interface.
+  fix_steps:
+    - Back up the world first.
+    - Update Mekanism. 10.7.14 added a change meant to help with transporters, but the authors never confirmed it, and a Logistical Sorter crash was reported on 10.7.14 too.
+    - If you are on 10.7.14 and it still crashes, disconnect the transporter or sorter at the position in the crash report.
+    - Keep the mod installed.

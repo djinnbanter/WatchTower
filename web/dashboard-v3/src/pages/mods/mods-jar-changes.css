@@ -1,0 +1,52 @@
+/* Mods > Changes: Jar changes card. */
+.jc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-gap-2) var(--sp-ctl-l);
+  padding: var(--sp-body-top) var(--sp-panel-x) var(--sp-ctl-m);
+}
+.jc-chips { display: flex; flex-wrap: wrap; gap: var(--sp-gap-2); }
+.jc-table { padding: 0 var(--sp-panel-x); }
+.jc-table .k-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.jc-note { margin: var(--sp-gap-2) 0 0; padding: 0 var(--sp-panel-x); font-size: 13px; color: var(--mute); }
+.jc-group + .jc-group { border-top: 1px solid var(--hair); }
+.jc-group-title {
+  margin: 0;
+  padding: var(--sp-ctl-m) var(--sp-panel-x) var(--sp-gap-1);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.jc-group-count { font-family: var(--font-mono); font-weight: 500; }
+.jc-rows { list-style: none; margin: 0; padding: 0; }
+.jc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--sp-gap-1) var(--sp-gap-4);
+  padding: var(--sp-row-dense) var(--sp-panel-x);
+}
+.jc-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-gap-1) var(--sp-gap-3); min-width: 0; }
+.jc-version { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
+.jc-detail { font-size: 13px; color: var(--mute); text-align: right; }
+.jc-files { grid-column: 1 / -1; font-size: 13px; color: var(--mute); }
+.jc-files summary { cursor: pointer; width: max-content; }
+.jc-files summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.jc-files ul { list-style: none; margin: var(--sp-gap-1) 0 0; padding: 0; }
+@media (max-width: 700px) {
+  .jc-row { grid-template-columns: minmax(0, 1fr); }
+  .jc-detail { text-align: left; }
+}
+.jc-drift .k-tag { opacity: 0.7; }
+.mh-mod-cell { display: grid; gap: 2px; min-width: 0; }
+.mh-jar { font-family: var(--font-mono); font-size: 12px; color: var(--mute); overflow-wrap: anywhere; }
+.mh-ver { font-family: var(--font-mono); font-size: 13px; color: var(--ink); white-space: nowrap; }
+.mh-when { font-size: 13px; color: var(--mute); white-space: nowrap; }
+.mh-more { padding: var(--sp-ctl-m) var(--sp-panel-x) 0; }
+.mh-foot-link { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+
+.jc-head-note { display: inline-flex; align-items: center; gap: 12px; }
+.jc-data-kept-link { text-decoration: none; }
+
+.jc-actions { display: inline-flex; gap: var(--sp-gap-2, 4px); }

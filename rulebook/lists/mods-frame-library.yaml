@@ -1,0 +1,6 @@
+# Ids whose frames never name the mod that broke a crash, because they are code other mods call into (a library, or a
+# mod whose classes sit in other mods' stacks). A frame guess drops them when another mod is in the stack, and a
+# namespace hint never picks them. The loader naming one as failed ("X (id) has failed to load correctly") still names
+# it. Unlike list.mods.library this list does not feed the client-side scorer, so no mod here is called a client library.
+- name: list.mods.frame_library
+  items: [sodium, lithium, zeta, curios, blueprint, lithostitched, libjf, azurelib, c2me_base, geckolib, mixinextras, forgeconfigapiport, kotlinforforge, balm, cloth_config]

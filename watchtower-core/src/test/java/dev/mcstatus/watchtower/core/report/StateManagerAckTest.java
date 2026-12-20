@@ -2,6 +2,8 @@ package dev.mcstatus.watchtower.core.report;
 
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

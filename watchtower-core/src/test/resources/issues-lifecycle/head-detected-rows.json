@@ -1,0 +1,2237 @@
+{
+  "samples/fixtures/issues-live/client-on-server-band.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/issues-live/join-sync-positive.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "FriendName"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "FriendName"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/issues-live/missed-pass-open.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "samples/fixtures/issues-live/mod-jar-drift.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.mod.jar-drift",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Open Mods → Changes and confirm the jar swap was intentional.",
+          "If unexpected, restore the jar from a known-good backup and re-check."
+        ],
+        "id": "issue.mod.jar-drift.swap-jar",
+        "key": "issue.mod.jar-drift.swap-jar",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD_JAR_DRIFT:swap.jar",
+        "message": "`swap.jar` changed without a version bump — verify this was intentional.",
+        "rule_id": "issue.mod.jar-drift",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.mod.jar-drift",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Open Mods → Changes and confirm the jar swap was intentional.",
+          "If unexpected, restore the jar from a known-good backup and re-check."
+        ],
+        "id": "issue.mod.jar-drift.swap-jar",
+        "key": "issue.mod.jar-drift.swap-jar",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD_JAR_DRIFT:swap.jar",
+        "message": "`swap.jar` changed without a version bump — verify this was intentional.",
+        "rule_id": "issue.mod.jar-drift",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/issues-live/open-log-stale.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "samples/fixtures/issues-live/overlap-ack.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "samples/fixtures/issues-live/reviewed-tick-lag.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "samples/fixtures/issues-live/silent-fail.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.script.kubejs",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Back up the server first. Then open the script at the reported path and fix the line it names.",
+          "Run /kubejs reload server-scripts (or /reload, which also reloads recipes and tags) after fixing it. On 1.20.1 and older the command is /kubejs reload server_scripts. Errors in startup scripts need /kubejs reload startup-scripts or a server restart. Then open logs/kubejs/server.log to confirm the error is gone."
+        ],
+        "id": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "key": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:kubejs|kubejs/server_scripts/machines.js:42",
+        "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+        "rule_id": "issue.script.kubejs",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.script.reload-failed",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Check the log lines immediately above this one for the underlying error.",
+          "Back up the server first. Then fix the reported file and re-run /reload."
+        ],
+        "id": "issue.script.reload-failed.abcdef01",
+        "key": "issue.script.reload-failed.abcdef01",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:reload_failed|abcdef01",
+        "message": "/reload command failed",
+        "rule_id": "issue.script.reload-failed",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.script.kubejs",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Back up the server first. Then open the script at the reported path and fix the line it names.",
+          "Run /kubejs reload server-scripts (or /reload, which also reloads recipes and tags) after fixing it. On 1.20.1 and older the command is /kubejs reload server_scripts. Errors in startup scripts need /kubejs reload startup-scripts or a server restart. Then open logs/kubejs/server.log to confirm the error is gone."
+        ],
+        "id": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "key": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:kubejs|kubejs/server_scripts/machines.js:42",
+        "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+        "rule_id": "issue.script.kubejs",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.script.reload-failed",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Check the log lines immediately above this one for the underlying error.",
+          "Back up the server first. Then fix the reported file and re-run /reload."
+        ],
+        "id": "issue.script.reload-failed.abcdef01",
+        "key": "issue.script.reload-failed.abcdef01",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:reload_failed|abcdef01",
+        "message": "/reload command failed",
+        "rule_id": "issue.script.reload-failed",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/ops-cache/activity-ledger-basic.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 120ms · TPS 8.2",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 120ms · TPS 8.2",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/ops-cache/crash-scan-basic.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "samples/fixtures/ops-cache/incident-story-negative.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "samples/fixtures/ops-cache/incident-story-positive.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 340ms · TPS 2.9",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 340ms · TPS 2.9",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/ops-cache/mod-jar-drift-positive.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.mod.jar-drift",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Open Mods → Changes and confirm the jar swap was intentional.",
+          "If unexpected, restore the jar from a known-good backup and re-check."
+        ],
+        "id": "issue.mod.jar-drift.create-6-0-0-jar",
+        "key": "issue.mod.jar-drift.create-6-0-0-jar",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD_JAR_DRIFT:create-6.0.0.jar",
+        "message": "`create-6.0.0.jar` changed without a version bump — verify this was intentional.",
+        "rule_id": "issue.mod.jar-drift",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.mod.jar-drift",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Open Mods → Changes and confirm the jar swap was intentional.",
+          "If unexpected, restore the jar from a known-good backup and re-check."
+        ],
+        "id": "issue.mod.jar-drift.create-6-0-0-jar",
+        "key": "issue.mod.jar-drift.create-6-0-0-jar",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD_JAR_DRIFT:create-6.0.0.jar",
+        "message": "`create-6.0.0.jar` changed without a version bump — verify this was intentional.",
+        "rule_id": "issue.mod.jar-drift",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/ops-cache/weekly-digest-positive.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "samples/fixtures/ops-cache/weekly-digest-sparse.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "samples/fixtures/soft-hang/active.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.server.soft-hang|2026-08-02T00:00:00Z",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Check dense entity farms, mob caps, or entity-heavy mods.",
+          "If hang dumps are enabled, open the file under watchtower/hangs/.",
+          "Build a Support pack for Discord or a bug report.",
+          "WatchTower will not restart the server for you."
+        ],
+        "id": "issue.server.soft-hang",
+        "key": "issue.server.soft-hang",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "SOFT_HANG",
+        "message": "Server tick frozen for 48s (phase: ticking) — Looks stuck while ticking entities",
+        "rule_id": "issue.server.soft-hang",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.server.soft-hang|2026-08-02T00:00:00Z",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Check dense entity farms, mob caps, or entity-heavy mods.",
+          "If hang dumps are enabled, open the file under watchtower/hangs/.",
+          "Build a Support pack for Discord or a bug report.",
+          "WatchTower will not restart the server for you."
+        ],
+        "id": "issue.server.soft-hang",
+        "key": "issue.server.soft-hang",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "SOFT_HANG",
+        "message": "Server tick frozen for 48s (phase: ticking) — Looks stuck while ticking entities",
+        "rule_id": "issue.server.soft-hang",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/soft-hang/recovered.json": {
+    "fresh": [],
+    "loaded": []
+  },
+  "watchtower-core/src/test/resources/rulebook-findings/ops-cache.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.backup.verify-failed|suspicious",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.backup.verify-failed",
+        "key": "issue.backup.verify-failed",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "BACKUP_VERIFY_FAILED",
+        "message": "Newest backup failed integrity check (suspicious): /srv/backups/minecraft/2026-06-23_08-00-00.zip",
+        "rule_id": "issue.backup.verify-failed",
+        "rule_priority": 80,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.disk.jump",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.disk.jump",
+        "key": "issue.disk.jump",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "DISK_HIGH",
+        "message": "Disk use rose 6.2% since last check (12.4 GB less free)",
+        "rule_id": "issue.disk.jump",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.external.oom|2026-10-19T17:16:46.002Z",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+          "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
+          "Open Insights → Configs for the RAM sizing advisor before changing flags.",
+          "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
+        ],
+        "id": "issue.external.oom",
+        "key": "issue.external.oom",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "EXTERNAL_KILL:oom",
+        "message": "Killed by the OS out-of-memory killer",
+        "rule_id": "issue.external.oom",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "NotchFan42"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.9b7c68a918b1",
+        "key": "issue.join.mismatched-channel.9b7c68a918b1",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|9b7c68a918b1",
+        "message": "Alex can't join — create (mismatched channels)",
+        "players": [
+          "Alex"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.4ba049a2b70c",
+        "key": "issue.join.missing-mod.4ba049a2b70c",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|4ba049a2b70c",
+        "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+        "players": [
+          "BuilderBob"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.ec194f3b8728",
+        "key": "issue.join.missing-mod.ec194f3b8728",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|ec194f3b8728",
+        "message": "Steve can't join — jei (missing mods)",
+        "players": [
+          "Steve"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.wrong-version",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "The player's mods do not match the server. Any mod that sends data between client and server counts, and so does a different NeoForge build. The player's own disconnect screen lists the mods. Give them the exact same pack the server runs.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.wrong-version.32c6a2ff82d9",
+        "key": "issue.join.wrong-version.32c6a2ff82d9",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:wrong_version|32c6a2ff82d9",
+        "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+        "players": [
+          "FridayGuest"
+        ],
+        "rule_id": "issue.join.wrong-version",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 118ms · TPS 8.4",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.log.stale",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Nothing has been written to latest.log for a while. If nobody is online this is normal. If players say the server is frozen, check whether the Java process uses CPU, and try /spark tps or a console command."
+        ],
+        "id": "issue.log.stale",
+        "key": "issue.log.stale",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "LOG_STALE",
+        "message": "Server log looks stale — the process may have stopped writing.",
+        "rule_id": "issue.log.stale",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.oculus",
+        "key": "issue.mod.client-on-server.oculus",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:oculus",
+        "message": "Oculus looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Client rendering / shaders — not needed on a dedicated server",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.jar-drift",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Open Mods → Changes and confirm the jar swap was intentional.",
+          "If unexpected, restore the jar from a known-good backup and re-check."
+        ],
+        "id": "issue.mod.jar-drift.create-addons-extra-1-0-0-jar",
+        "key": "issue.mod.jar-drift.create-addons-extra-1-0-0-jar",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD_JAR_DRIFT:create-addons-extra-1.0.0.jar",
+        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+        "rule_id": "issue.mod.jar-drift",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.ae2",
+        "key": "issue.mod.log.ae2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-ae2",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.create",
+        "key": "issue.mod.log.create",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-create",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.kubejs",
+        "key": "issue.mod.log.kubejs",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-kubejs",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.sable",
+        "key": "issue.mod.log.sable",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-sable",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.world.item-storm-critical",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+          "Look for broken item vacuum or overflow near forced chunks",
+          "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+        ],
+        "id": "issue.world.item-storm-critical.minecraft-overworld",
+        "key": "issue.world.item-storm-critical.minecraft-overworld",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "WORLD_PRESSURE:item_storm:minecraft:overworld",
+        "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "rule_id": "issue.world.item-storm-critical",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.backup.verify-failed|suspicious",
+        "evidence_refs": [
+          "ops:backups_live"
+        ],
+        "first_seen": "2026-10-19T17:45:46.002Z",
+        "fix_steps": [
+          "Open Backups and check the integrity chip on the newest archive.",
+          "Run Verify now — if it still fails, take a fresh backup before relying on restore.",
+          "Do not treat a suspicious archive as a recovery plan until a light verify (or test restore) passes."
+        ],
+        "id": "issue.backup.verify-failed",
+        "key": "issue.backup.verify-failed",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "BACKUP_VERIFY_FAILED",
+        "message": "Newest backup failed integrity check (suspicious): /srv/backups/minecraft/2026-06-23_08-00-00.zip",
+        "rule_id": "issue.backup.verify-failed",
+        "rule_priority": 80,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.disk.jump",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.disk.jump",
+        "key": "issue.disk.jump",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "DISK_HIGH",
+        "message": "Disk use rose 6.2% since last check (12.4 GB less free)",
+        "rule_id": "issue.disk.jump",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.external.oom|2026-10-19T17:16:46.002Z",
+        "evidence_refs": [
+          "ops:external_kill"
+        ],
+        "first_seen": "2026-10-19T17:46:46.002Z",
+        "fix_steps": [
+          "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+          "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
+          "Open Insights → Configs for the RAM sizing advisor before changing flags.",
+          "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
+        ],
+        "id": "issue.external.oom",
+        "key": "issue.external.oom",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "EXTERNAL_KILL:oom",
+        "message": "Killed by the OS out-of-memory killer",
+        "rule_id": "issue.external.oom",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "NotchFan42"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.9b7c68a918b1",
+        "key": "issue.join.mismatched-channel.9b7c68a918b1",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|9b7c68a918b1",
+        "message": "Alex can't join — create (mismatched channels)",
+        "players": [
+          "Alex"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.4ba049a2b70c",
+        "key": "issue.join.missing-mod.4ba049a2b70c",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|4ba049a2b70c",
+        "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+        "players": [
+          "BuilderBob"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.ec194f3b8728",
+        "key": "issue.join.missing-mod.ec194f3b8728",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|ec194f3b8728",
+        "message": "Steve can't join — jei (missing mods)",
+        "players": [
+          "Steve"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.wrong-version",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "The player's mods do not match the server. Any mod that sends data between client and server counts, and so does a different NeoForge build. The player's own disconnect screen lists the mods. Give them the exact same pack the server runs.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.wrong-version.32c6a2ff82d9",
+        "key": "issue.join.wrong-version.32c6a2ff82d9",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:wrong_version|32c6a2ff82d9",
+        "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+        "players": [
+          "FridayGuest"
+        ],
+        "rule_id": "issue.join.wrong-version",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 118ms · TPS 8.4",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.log.stale",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Nothing has been written to latest.log for a while. If nobody is online this is normal. If players say the server is frozen, check whether the Java process uses CPU, and try /spark tps or a console command."
+        ],
+        "id": "issue.log.stale",
+        "key": "issue.log.stale",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "LOG_STALE",
+        "message": "Server log looks stale — the process may have stopped writing.",
+        "rule_id": "issue.log.stale",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [
+          "ops:mods_light"
+        ],
+        "first_seen": "2026-10-19T17:49:46.002Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [
+          "ops:mods_light"
+        ],
+        "first_seen": "2026-10-19T17:49:46.002Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.oculus",
+        "key": "issue.mod.client-on-server.oculus",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:oculus",
+        "message": "Oculus looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Client rendering / shaders — not needed on a dedicated server",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.mod.jar-drift",
+        "evidence_refs": [
+          "ops:mods_inventory"
+        ],
+        "first_seen": "2026-10-19T17:49:46.002Z",
+        "fix_steps": [
+          "Open Mods → Changes and confirm the jar swap was intentional.",
+          "If unexpected, restore the jar from a known-good backup and re-check."
+        ],
+        "id": "issue.mod.jar-drift.create-addons-extra-1-0-0-jar",
+        "key": "issue.mod.jar-drift.create-addons-extra-1-0-0-jar",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD_JAR_DRIFT:create-addons-extra-1.0.0.jar",
+        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+        "rule_id": "issue.mod.jar-drift",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.ae2",
+        "key": "issue.mod.log.ae2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-ae2",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.create",
+        "key": "issue.mod.log.create",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-create",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.kubejs",
+        "key": "issue.mod.log.kubejs",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-kubejs",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.sable",
+        "key": "issue.mod.log.sable",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-sable",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.world.item-storm-critical",
+        "evidence_refs": [
+          "ops:world_pressure"
+        ],
+        "first_seen": "2026-10-19T17:45:46.002Z",
+        "fix_steps": [
+          "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+          "Look for broken item vacuum or overflow near forced chunks",
+          "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+        ],
+        "id": "issue.world.item-storm-critical.minecraft-overworld",
+        "key": "issue.world.item-storm-critical.minecraft-overworld",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "WORLD_PRESSURE:item_storm:minecraft:overworld",
+        "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "rule_id": "issue.world.item-storm-critical",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  },
+  "samples/fixtures/ops-cache/desk-preview-frozen.json": {
+    "fresh": [
+      {
+        "evidence_fingerprint": "issue.backup.verify-failed|suspicious",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.backup.verify-failed",
+        "key": "issue.backup.verify-failed",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "BACKUP_VERIFY_FAILED",
+        "message": "Newest backup failed integrity check (suspicious): /srv/backups/minecraft/2026-06-23_08-00-00.zip",
+        "rule_id": "issue.backup.verify-failed",
+        "rule_priority": 80,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.disk.jump",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.disk.jump",
+        "key": "issue.disk.jump",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "DISK_HIGH",
+        "message": "Disk use rose 6.2% since last check (12.4 GB less free)",
+        "rule_id": "issue.disk.jump",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.external.oom|2026-11-14T21:21:32.832Z",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+          "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
+          "Open Insights → Configs for the RAM sizing advisor before changing flags.",
+          "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
+        ],
+        "id": "issue.external.oom",
+        "key": "issue.external.oom",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "EXTERNAL_KILL:oom",
+        "message": "Killed by the OS out-of-memory killer",
+        "rule_id": "issue.external.oom",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "NotchFan42"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.9b7c68a918b1",
+        "key": "issue.join.mismatched-channel.9b7c68a918b1",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|9b7c68a918b1",
+        "message": "Alex can't join — create (mismatched channels)",
+        "players": [
+          "Alex"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.32c6a2ff82d9",
+        "key": "issue.join.missing-mod.32c6a2ff82d9",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|32c6a2ff82d9",
+        "message": "FridayGuest can't join — supplementaries (missing mods)",
+        "players": [
+          "FridayGuest"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.4ba049a2b70c",
+        "key": "issue.join.missing-mod.4ba049a2b70c",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|4ba049a2b70c",
+        "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+        "players": [
+          "BuilderBob"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.ec194f3b8728",
+        "key": "issue.join.missing-mod.ec194f3b8728",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|ec194f3b8728",
+        "message": "Steve and 1 other can't join — jei (missing mods)",
+        "players": [
+          "Steve",
+          "Alex"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.wrong-version",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "The player's mods do not match the server. Any mod that sends data between client and server counts, and so does a different NeoForge build. The player's own disconnect screen lists the mods. Give them the exact same pack the server runs.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.wrong-version.32c6a2ff82d9",
+        "key": "issue.join.wrong-version.32c6a2ff82d9",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:wrong_version|32c6a2ff82d9",
+        "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+        "players": [
+          "FridayGuest"
+        ],
+        "rule_id": "issue.join.wrong-version",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 118ms · TPS 8.4",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.log.stale",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Nothing has been written to latest.log for a while. If nobody is online this is normal. If players say the server is frozen, check whether the Java process uses CPU, and try /spark tps or a console command."
+        ],
+        "id": "issue.log.stale",
+        "key": "issue.log.stale",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "LOG_STALE",
+        "message": "Server log looks stale — the process may have stopped writing.",
+        "rule_id": "issue.log.stale",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.oculus",
+        "key": "issue.mod.client-on-server.oculus",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:oculus",
+        "message": "Oculus looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Client rendering / shaders — not needed on a dedicated server",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.jar-drift",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Open Mods → Changes and confirm the jar swap was intentional.",
+          "If unexpected, restore the jar from a known-good backup and re-check."
+        ],
+        "id": "issue.mod.jar-drift.create-addons-extra-1-0-0-jar",
+        "key": "issue.mod.jar-drift.create-addons-extra-1-0-0-jar",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD_JAR_DRIFT:create-addons-extra-1.0.0.jar",
+        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+        "rule_id": "issue.mod.jar-drift",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.ae2",
+        "key": "issue.mod.log.ae2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-ae2",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.create",
+        "key": "issue.mod.log.create",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-create",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.kubejs",
+        "key": "issue.mod.log.kubejs",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-kubejs",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.sable",
+        "key": "issue.mod.log.sable",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-sable",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.world.item-storm-critical",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+          "Look for broken item vacuum or overflow near forced chunks",
+          "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+        ],
+        "id": "issue.world.item-storm-critical.minecraft-overworld",
+        "key": "issue.world.item-storm-critical.minecraft-overworld",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "WORLD_PRESSURE:item_storm:minecraft:overworld",
+        "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "rule_id": "issue.world.item-storm-critical",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ],
+    "loaded": [
+      {
+        "evidence_fingerprint": "issue.backup.verify-failed|suspicious",
+        "evidence_refs": [
+          "ops:backups_live"
+        ],
+        "first_seen": "2026-11-14T21:50:32.832Z",
+        "fix_steps": [
+          "Open Backups and check the integrity chip on the newest archive.",
+          "Run Verify now — if it still fails, take a fresh backup before relying on restore.",
+          "Do not treat a suspicious archive as a recovery plan until a light verify (or test restore) passes."
+        ],
+        "id": "issue.backup.verify-failed",
+        "key": "issue.backup.verify-failed",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "BACKUP_VERIFY_FAILED",
+        "message": "Newest backup failed integrity check (suspicious): /srv/backups/minecraft/2026-06-23_08-00-00.zip",
+        "rule_id": "issue.backup.verify-failed",
+        "rule_priority": 80,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.disk.jump",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.disk.jump",
+        "key": "issue.disk.jump",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "DISK_HIGH",
+        "message": "Disk use rose 6.2% since last check (12.4 GB less free)",
+        "rule_id": "issue.disk.jump",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.external.oom|2026-11-14T21:21:32.832Z",
+        "evidence_refs": [
+          "ops:external_kill"
+        ],
+        "first_seen": "2026-11-14T21:51:32.832Z",
+        "fix_steps": [
+          "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+          "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
+          "Open Insights → Configs for the RAM sizing advisor before changing flags.",
+          "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
+        ],
+        "id": "issue.external.oom",
+        "key": "issue.external.oom",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "EXTERNAL_KILL:oom",
+        "message": "Killed by the OS out-of-memory killer",
+        "rule_id": "issue.external.oom",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [
+          "ops:join_clinic"
+        ],
+        "first_seen": "2026-11-14T21:38:32.832Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "NotchFan42"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.9b7c68a918b1",
+        "key": "issue.join.mismatched-channel.9b7c68a918b1",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|9b7c68a918b1",
+        "message": "Alex can't join — create (mismatched channels)",
+        "players": [
+          "Alex"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.32c6a2ff82d9",
+        "key": "issue.join.missing-mod.32c6a2ff82d9",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|32c6a2ff82d9",
+        "message": "FridayGuest can't join — supplementaries (missing mods)",
+        "players": [
+          "FridayGuest"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [
+          "ops:join_clinic"
+        ],
+        "first_seen": "2026-11-14T21:11:32.832Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.4ba049a2b70c",
+        "key": "issue.join.missing-mod.4ba049a2b70c",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|4ba049a2b70c",
+        "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+        "players": [
+          "BuilderBob"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.join.missing-mod",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.missing-mod.ec194f3b8728",
+        "key": "issue.join.missing-mod.ec194f3b8728",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:missing_mod|ec194f3b8728",
+        "message": "Steve and 1 other can't join — jei (missing mods)",
+        "players": [
+          "Steve",
+          "Alex"
+        ],
+        "rule_id": "issue.join.missing-mod",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.join.wrong-version",
+        "evidence_refs": [
+          "ops:join_clinic"
+        ],
+        "first_seen": "2026-11-14T20:21:32.832Z",
+        "fix_steps": [
+          "The player's mods do not match the server. Any mod that sends data between client and server counts, and so does a different NeoForge build. The player's own disconnect screen lists the mods. Give them the exact same pack the server runs.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.wrong-version.32c6a2ff82d9",
+        "key": "issue.join.wrong-version.32c6a2ff82d9",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:wrong_version|32c6a2ff82d9",
+        "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+        "players": [
+          "FridayGuest"
+        ],
+        "rule_id": "issue.join.wrong-version",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 118ms · TPS 8.4",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.log.stale",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Nothing has been written to latest.log for a while. If nobody is online this is normal. If players say the server is frozen, check whether the Java process uses CPU, and try /spark tps or a console command."
+        ],
+        "id": "issue.log.stale",
+        "key": "issue.log.stale",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "LOG_STALE",
+        "message": "Server log looks stale — the process may have stopped writing.",
+        "rule_id": "issue.log.stale",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [
+          "ops:mods_light"
+        ],
+        "first_seen": "2026-11-14T21:54:32.832Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [
+          "ops:mods_light"
+        ],
+        "first_seen": "2026-11-14T21:54:32.832Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.oculus",
+        "key": "issue.mod.client-on-server.oculus",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:oculus",
+        "message": "Oculus looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Client rendering / shaders — not needed on a dedicated server",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.mod.jar-drift",
+        "evidence_refs": [
+          "ops:mods_inventory"
+        ],
+        "first_seen": "2026-11-14T21:54:32.832Z",
+        "fix_steps": [
+          "Open Mods → Changes and confirm the jar swap was intentional.",
+          "If unexpected, restore the jar from a known-good backup and re-check."
+        ],
+        "id": "issue.mod.jar-drift.create-addons-extra-1-0-0-jar",
+        "key": "issue.mod.jar-drift.create-addons-extra-1-0-0-jar",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD_JAR_DRIFT:create-addons-extra-1.0.0.jar",
+        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+        "rule_id": "issue.mod.jar-drift",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.ae2",
+        "key": "issue.mod.log.ae2",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-ae2",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.create",
+        "key": "issue.mod.log.create",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-create",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.kubejs",
+        "key": "issue.mod.log.kubejs",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-kubejs",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "evidence_fingerprint": "issue.mod.log",
+        "evidence_refs": [],
+        "first_seen": "2026-11-08T12:00:00Z",
+        "fix_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
+        "id": "issue.mod.log.sable",
+        "key": "issue.mod.log.sable",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "MOD-sable",
+        "message": "The log has an error line that names this mod. WatchTower cannot tell from this line what caused it.",
+        "rule_id": "issue.mod.log",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open"
+      },
+      {
+        "enriched_at": "2026-11-08T12:00:00Z",
+        "evidence_fingerprint": "issue.world.item-storm-critical",
+        "evidence_refs": [
+          "ops:world_pressure"
+        ],
+        "first_seen": "2026-11-14T21:50:32.832Z",
+        "fix_steps": [
+          "Fly to the busiest chunks in Overworld and check hoppers/void filters on item farms",
+          "Look for broken item vacuum or overflow near forced chunks",
+          "Capture a Spark profile and open World → busy chunks for a precise hotspot"
+        ],
+        "id": "issue.world.item-storm-critical.minecraft-overworld",
+        "key": "issue.world.item-storm-critical.minecraft-overworld",
+        "last_evidence_at": "2026-11-08T12:00:00Z",
+        "last_seen": "2026-11-08T12:00:00Z",
+        "legacy_key": "WORLD_PRESSURE:item_storm:minecraft:overworld",
+        "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "rule_id": "issue.world.item-storm-critical",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open"
+      }
+    ]
+  }
+}

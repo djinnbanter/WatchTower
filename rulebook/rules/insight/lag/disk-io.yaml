@@ -1,0 +1,15 @@
+# Five or more slow minutes that also showed slow disk writes.
+id: insight.lag.disk-io
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: insights.disk_io.co_occur_minutes
+  at_least: 5
+result:
+  severity: warning
+text:
+  title: Lag lined up with slow disk writes
+  summary: "Slow minutes happened while disk writes were slow. Check backup and autosave times."

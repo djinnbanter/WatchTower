@@ -1,0 +1,18 @@
+# One mod uses a large share of the profile. Every such mod gets its own row (Q1).
+id: spark.source.own-share
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.source.own_pct
+  at_least: {limit: limit.spark.own_share_pct}
+result:
+  verdict: own_share
+  severity: info
+  data:
+    family: spark.own-share
+text:
+  title: A mod uses a large share of server time
+  summary: "The mod's own code takes a large share of server time. The row turns to a warning at a higher share."

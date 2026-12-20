@@ -1,0 +1,20 @@
+{
+  "route": "/api/storage/browse",
+  "fields": {
+    "breadcrumbs": ["array"],
+    "breadcrumbs[]": ["object"],
+    "breadcrumbs[].label": ["string"],
+    "breadcrumbs[].path": ["string"],
+    "entries": ["array"],
+    "entries[]": ["object"],
+    "entries[].bytes": ["number"],
+    "entries[].files": ["number"],
+    "entries[].has_children": ["boolean"],
+    "entries[].kind": ["string"],
+    "entries[].name": ["string"],
+    "entries[].path": ["string"],
+    "path": ["string"],
+    "total_bytes": ["number"],
+    "truncated": ["boolean"]
+  }
+}

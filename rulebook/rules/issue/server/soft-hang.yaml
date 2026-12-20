@@ -1,0 +1,33 @@
+# The server's tick has frozen and the hang watch says so. This is the old live check SOFT_HANG. Each freeze has its
+# own start time, so a new freeze after a recovery is a new row.
+id: issue.server.soft-hang
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: soft_hang.active
+      equals: true
+    - fact: soft_hang.summary
+      present: true
+    - fact: soft_hang.first_step
+      present: true
+    - fact: soft_hang.suspect_step
+      present: true
+    - fact: soft_hang.dump_step
+      present: true
+result:
+  severity: critical
+  link: none
+  fingerprint: [soft_hang.started_at]
+text:
+  title: Server tick frozen
+  summary: "{soft_hang.summary}"
+  fix_steps:
+    - "{soft_hang.first_step}"
+    - "{soft_hang.suspect_step}"
+    - "{soft_hang.dump_step}"
+    - "Build a Support pack for Discord or a bug report."
+    - "WatchTower will not restart the server for you."

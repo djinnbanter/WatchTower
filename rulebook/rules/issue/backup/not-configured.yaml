@@ -1,0 +1,23 @@
+# Backup tracking is on, the report knows how backups are set up, and there is no backup folder and no external
+# heartbeat. This is the old report check BACKUP_NOT_CONFIGURED.
+id: issue.backup.not-configured
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.backup.tracking
+      equals: true
+    - fact: report.backup.configured
+      equals: true
+    - fact: report.backup.mode
+      equals: none
+result:
+  severity: warning
+  link: backups
+  window: report
+text:
+  title: No backups set up
+  summary: WatchTower cannot see any backups. Set up regular backups with your host or a backup tool, then tell WatchTower where they go.

@@ -1,0 +1,8 @@
+[20Jun2026 06:24:07.511] [Server thread/ERROR] [KubeJS Server/]: Error running event handler (kubejs/server_scripts/machines.js:42): thermal:machine_furnace is not a valid recipe
+[20Jun2026 06:34:07.100] [Server thread/INFO] [net.minecraft.server.network.ServerLoginPacketListenerImpl/]: SampleVisitor lost connection: Mod Rejection: Missing required mods: [create, jei]
+[20Jun2026 06:39:07.223] [Server thread/INFO] [net.minecraft.server.network.ServerLoginPacketListenerImpl/]: SampleVisitor2 lost connection: mismatched channels: [create:main, flywheel:network]
+[20Jun2026 06:44:07.511] [Server thread/ERROR] [KubeJS Server/]: Error running event handler (kubejs/server_scripts/machines.js:42): thermal:machine_furnace is not a valid recipe
+[20Jun2026 06:53:22.313] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Chunky] Task running for minecraft:overworld. Processed: 6126564 chunks (43.54%), ETA: 176:55:11, Rate: 12.5 cps, Current: 1277, -474
+[20Jun2026 06:53:26.526] [Server Watchdog/ERROR] [net.minecraft.server.dedicated.ServerWatchdog/]: This crash report has been saved to: crash-reports/crash-2026-06-20_06.53.26-server.txt
+[20Jun2026 06:53:30.104] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:createcasing:blocks/railway_slicer - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create:railway_casing_slicer
+[20Jun2026 06:53:30.106] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:createcasing:blocks/brass_slicer - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create:brass_casing_slicer

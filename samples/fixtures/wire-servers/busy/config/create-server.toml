@@ -1,0 +1,8 @@
+#Server settings for Create
+[infrastructure]
+	#The amount of ticks a contraption can stay idle before it stops
+	ticksUntilContraptionIdle = 600
+
+[kinetics]
+	#Maximum stress capacity multiplier
+	maxStress = 1.0

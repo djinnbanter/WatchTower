@@ -1,0 +1,24 @@
+# The capture knows the player count and a tick figure.
+id: spark.context.players
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.context.players
+      at_least: 1
+    - any:
+        - fact: spark.system.tps_1m
+          present: true
+        - fact: spark.system.mspt_p95_1m
+          present: true
+result:
+  verdict: player_context
+  severity: info
+  data:
+    family: spark.context-players
+text:
+  title: Players were online
+  summary: "The capture knows how many players were on."

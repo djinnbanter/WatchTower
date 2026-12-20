@@ -1,0 +1,48 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "mod",
+      "details": {
+        "config_file": "create-server.toml",
+        "config_path": "create-server.toml",
+        "config_type": "SERVER"
+      },
+      "failureKind": "mod_load_config",
+      "fixHints": [
+        "Back up the server first. The server could not read the config file create-server.toml of mod 'create'.",
+        "Correct that file, or move it out of its folder. A new file with the default settings is written at the next start."
+      ],
+      "primaryModId": "create",
+      "stallModId": null,
+      "suspectModId": "create"
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Back up the server first. The server could not read the config file create-server.toml of mod 'create'.",
+        "Correct that file, or move it out of its folder. A new file with the default settings is written at the next start."
+      ],
+      "likelyCause": "Corrupt server config",
+      "manualReview": false,
+      "plainEnglish": "A mod SERVER config (.toml) failed to parse. Back up the server, then correct the file."
+    }
+  },
+  "case": "crash-ca04-server-config",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": false,
+    "exception": "ConfigLoadingException"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

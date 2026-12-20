@@ -1,0 +1,31 @@
+# Some mods ship loot tables, recipes or other data files the game could not load. The log says "Couldn't parse" or
+# "Unknown registry key". One row names every such mod, worst first (EntityFacts.dataFilesGroup). The mods list is the row's
+# evidence. A mod with any other kind of error line keeps its own issue.mod.log row.
+id: issue.mod.data-files
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: data_files.count
+      present: true
+    - fact: data_files.mods
+      present: true
+    - fact: data_files.summary
+      present: true
+    - fact: data_files.severity
+      present: true
+result:
+  link: mods
+  severity:
+    from: data_files.severity
+    fallback: warning
+text:
+  title: Data files the game could not load
+  summary: "{data_files.summary}"
+  fix_steps:
+    - "Check for an update of {data_files.mods}. These mods often ship data for a version of another mod that you do not have."
+    - "If nobody misses those items, you can leave this as it is."
+    - "Back up the server before you change any mods."

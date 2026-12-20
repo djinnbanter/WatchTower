@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "[28Nov2026 10:00:02.200] [main/INFO] [mixin/]: Mixin config examplemod.mixins.json applied, 0 warnings\n[28Nov2026 10:00:03.100] [main/INFO] [FMLLoader/]: Mod examplemod found azurelib 2.3.1, needs 2.3.0\n[28Nov2026 10:00:20.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.3s)! For help, type \"help\""
+    ],
+    "crash.text.failure": [
+      "[28Nov2026 10:00:02.200] [main/INFO] [mixin/]: Mixin config examplemod.mixins.json applied, 0 warnings\n[28Nov2026 10:00:03.100] [main/INFO] [FMLLoader/]: Mod examplemod found azurelib 2.3.1, needs 2.3.0\n[28Nov2026 10:00:20.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.3s)! For help, type \"help\""
+    ]
+  }
+}

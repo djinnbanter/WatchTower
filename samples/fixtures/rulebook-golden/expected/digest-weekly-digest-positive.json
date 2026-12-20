@@ -1,0 +1,408 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "auto": {
+      "crashes": {
+        "count": 2,
+        "top_mod_count": 2,
+        "top_mod_id": "create"
+      },
+      "days": [
+        {
+          "crashes": 0,
+          "date": "2026-07-22",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-23",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-24",
+          "low_tps_minutes": 3,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 1,
+          "date": "2026-07-25",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 1,
+          "date": "2026-07-26",
+          "low_tps_minutes": 3,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-27",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-28",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        }
+      ],
+      "disk": {
+        "days_until_full": 173.5,
+        "growth_gb_7d_est": 14.7,
+        "use_pct": 57.0
+      },
+      "generated_at": "2026-07-28T15:00:00Z",
+      "grade": "degraded",
+      "grade_prev": "healthy",
+      "grade_trend": "worse",
+      "grade_word": "Degraded",
+      "headline": "2 crash reports from 25 Jul to 26 Jul still need a look, so the server grade is Degraded. 2 new crashes this week.",
+      "id": "digest-2026-07-28",
+      "lines": [
+        {
+          "area": "crashes",
+          "number": 2,
+          "text": "2 not reviewed yet, 2 new this week, most often blamed on create"
+        },
+        {
+          "area": "performance",
+          "number": 45.2,
+          "text": "Tick time averaged 45.2 ms, up 19% on last week, 17 slow minutes"
+        },
+        {
+          "area": "disk",
+          "number": 57.0,
+          "text": "57% full, grew about 14.7 GB this week, about 174 days until full"
+        },
+        {
+          "area": "mods",
+          "number": 9,
+          "text": "3 added, 2 removed, 4 updated"
+        }
+      ],
+      "mods": {
+        "added": 3,
+        "changed": 4,
+        "removed": 2
+      },
+      "performance": {
+        "low_tps_minutes": 17,
+        "low_tps_minutes_prior": 0,
+        "mspt_avg": 45.2,
+        "mspt_avg_prior": 38.1,
+        "mspt_delta_pct": 18.5,
+        "sample_minutes": 169,
+        "sample_minutes_prior": 168,
+        "trend": "worse"
+      },
+      "period_end": "2026-07-28T15:00:00Z",
+      "period_start": "2026-07-21T15:00:00Z",
+      "summary": "2 crash reports from 25 Jul to 26 Jul still need a look, so the server grade is Degraded. 2 new crashes this week.",
+      "top_action": {
+        "code": "crash.unreviewed",
+        "message": "Review the 2 crash reports on the Crashes page.",
+        "severity": "warning",
+        "tab_link": "crashes"
+      },
+      "trigger": "auto",
+      "window_days": 7
+    },
+    "manual": {
+      "crashes": {
+        "count": 2,
+        "top_mod_count": 2,
+        "top_mod_id": "create"
+      },
+      "days": [
+        {
+          "crashes": 0,
+          "date": "2026-07-22",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-23",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-24",
+          "low_tps_minutes": 3,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 1,
+          "date": "2026-07-25",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 1,
+          "date": "2026-07-26",
+          "low_tps_minutes": 3,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-27",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-28",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        }
+      ],
+      "disk": {
+        "days_until_full": 173.5,
+        "growth_gb_7d_est": 14.7,
+        "use_pct": 57.0
+      },
+      "generated_at": "2026-07-28T15:00:00Z",
+      "grade": "degraded",
+      "grade_prev": "healthy",
+      "grade_trend": "worse",
+      "grade_word": "Degraded",
+      "headline": "2 crash reports from 25 Jul to 26 Jul still need a look, so the server grade is Degraded. 2 new crashes this week.",
+      "id": "digest-2026-07-28",
+      "lines": [
+        {
+          "area": "crashes",
+          "number": 2,
+          "text": "2 not reviewed yet, 2 new this week, most often blamed on create"
+        },
+        {
+          "area": "performance",
+          "number": 45.2,
+          "text": "Tick time averaged 45.2 ms, up 19% on last week, 17 slow minutes"
+        },
+        {
+          "area": "disk",
+          "number": 57.0,
+          "text": "57% full, grew about 14.7 GB this week, about 174 days until full"
+        },
+        {
+          "area": "mods",
+          "number": 9,
+          "text": "3 added, 2 removed, 4 updated"
+        }
+      ],
+      "mods": {
+        "added": 3,
+        "changed": 4,
+        "removed": 2
+      },
+      "performance": {
+        "low_tps_minutes": 17,
+        "low_tps_minutes_prior": 0,
+        "mspt_avg": 45.2,
+        "mspt_avg_prior": 38.1,
+        "mspt_delta_pct": 18.5,
+        "sample_minutes": 169,
+        "sample_minutes_prior": 168,
+        "trend": "worse"
+      },
+      "period_end": "2026-07-28T15:00:00Z",
+      "period_start": "2026-07-21T15:00:00Z",
+      "summary": "2 crash reports from 25 Jul to 26 Jul still need a look, so the server grade is Degraded. 2 new crashes this week.",
+      "top_action": {
+        "code": "crash.unreviewed",
+        "message": "Review the 2 crash reports on the Crashes page.",
+        "severity": "warning",
+        "tab_link": "crashes"
+      },
+      "trigger": "manual",
+      "window_days": 7
+    },
+    "no_history": {
+      "crashes": {
+        "count": 2,
+        "top_mod_count": 2,
+        "top_mod_id": "create"
+      },
+      "days": [
+        {
+          "crashes": 0,
+          "date": "2026-07-22",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-23",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-24",
+          "low_tps_minutes": 3,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 1,
+          "date": "2026-07-25",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 1,
+          "date": "2026-07-26",
+          "low_tps_minutes": 3,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-27",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-28",
+          "low_tps_minutes": 2,
+          "mspt_avg": 45.2,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        }
+      ],
+      "disk": {
+        "days_until_full": 173.5,
+        "growth_gb_7d_est": 14.7,
+        "use_pct": 57.0
+      },
+      "generated_at": "2026-07-28T15:00:00Z",
+      "grade": "degraded",
+      "grade_trend": "unknown",
+      "grade_word": "Degraded",
+      "headline": "2 crash reports from 25 Jul to 26 Jul still need a look, so the server grade is Degraded. 2 new crashes this week.",
+      "id": "digest-2026-07-28",
+      "lines": [
+        {
+          "area": "crashes",
+          "number": 2,
+          "text": "2 not reviewed yet, 2 new this week, most often blamed on create"
+        },
+        {
+          "area": "performance",
+          "number": 45.2,
+          "text": "Tick time averaged 45.2 ms, up 19% on last week, 17 slow minutes"
+        },
+        {
+          "area": "disk",
+          "number": 57.0,
+          "text": "57% full, grew about 14.7 GB this week, about 174 days until full"
+        },
+        {
+          "area": "mods",
+          "number": 9,
+          "text": "3 added, 2 removed, 4 updated"
+        }
+      ],
+      "mods": {
+        "added": 3,
+        "changed": 4,
+        "removed": 2
+      },
+      "performance": {
+        "low_tps_minutes": 17,
+        "low_tps_minutes_prior": 0,
+        "mspt_avg": 45.2,
+        "mspt_avg_prior": 38.1,
+        "mspt_delta_pct": 18.5,
+        "sample_minutes": 169,
+        "sample_minutes_prior": 168,
+        "trend": "worse"
+      },
+      "period_end": "2026-07-28T15:00:00Z",
+      "period_start": "2026-07-21T15:00:00Z",
+      "summary": "2 crash reports from 25 Jul to 26 Jul still need a look, so the server grade is Degraded. 2 new crashes this week.",
+      "top_action": {
+        "code": "crash.unreviewed",
+        "message": "Review the 2 crash reports on the Crashes page.",
+        "severity": "warning",
+        "tab_link": "crashes"
+      },
+      "trigger": "auto",
+      "window_days": 7
+    }
+  },
+  "case": "digest-weekly-digest-positive",
+  "kind": "digest",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-28T15:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

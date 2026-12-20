@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.primary_mod_id": "examplemod",
+    "crash.mod_file_id": "examplemod",
+    "crash.text.scan": [
+      "java.lang.IllegalStateException: examplemod broke\n\tat TRANSFORMER/examplemod@1.0/com.example.examplemod.Tick.run(ExampleClass.java:12)"
+    ]
+  }
+}

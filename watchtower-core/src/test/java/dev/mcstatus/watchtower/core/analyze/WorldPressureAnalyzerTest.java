@@ -10,6 +10,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.Rulebook;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,6 +41,45 @@ class WorldPressureAnalyzerTest {
         assertTrue(r3.classifiers().size() >= 1);
         assertTrue(hasKind(r3.classifiers(), "item_storm"));
         assertFalse(detailMentionsModId(r3.classifiers()));
+    }
+
+    /** R15b T17: the world rules own severity, so no classifier carries the field (spec 5.11). */
+    @Test
+    void classifierHasNoSeverity() throws Exception {
+        JsonObject census = load("item-storm.json").getAsJsonObject("census");
+        JsonObject baseline = richBaseline();
+        JsonObject streaks = new JsonObject();
+        WorldPressureAnalyzer.ClassifyResult r = null;
+        for (int i = 0; i < 3; i++) {
+            r = WorldPressureAnalyzer.classify(census, baseline, streaks, false, false);
+            streaks = r.streaks();
+        }
+        assertTrue(r.classifiers().size() >= 1, "the fixture must raise a classifier");
+        for (JsonElement el : r.classifiers()) {
+            assertFalse(el.getAsJsonObject().has("severity"), "classifier still has severity: " + el);
+        }
+    }
+
+    /** A limits book that lacks every world limit, so each read answers NaN. */
+    static LimitResolver noWorldLimits() {
+        return LimitResolver.bookOnly(new Rulebook("b", "1", List.of(), Map.of(), Map.of(), Map.of(),
+                java.util.Set.of(), null, null, Map.of(), Map.of(), Map.of(), Map.of()));
+    }
+
+    /** R11 final M5: a missing world limit falls back to its shipped number; it does not switch the check off. */
+    @Test
+    void missingWorldLimitsFallBackToTheShippedNumbers() throws Exception {
+        JsonObject fixture = load("item-storm.json");
+        JsonObject census = fixture.getAsJsonObject("census");
+        JsonObject baseline = richBaseline();
+        LimitResolver none = noWorldLimits();
+        JsonObject streaks = new JsonObject();
+        WorldPressureAnalyzer.ClassifyResult r = null;
+        for (int i = 0; i < 3; i++) {
+            r = WorldPressureAnalyzer.classify(census, baseline, streaks, false, false, none);
+            streaks = r.streaks();
+        }
+        assertTrue(hasKind(r.classifiers(), "item_storm"));
     }
 
     @Test
@@ -242,5 +285,154 @@ class WorldPressureAnalyzerTest {
             }
         }
         throw new IllegalStateException("Fixture not found: " + name + " (cwd=" + cwd + ")");
+    }
+
+    private static JsonObject pile(String dim, String kind, String type, int cx, int cz, int x, int y, int z, int count) {
+        JsonObject p = new JsonObject();
+        p.addProperty("dimension", dim);
+        p.addProperty("kind", kind);
+        p.addProperty("type", type);
+        p.addProperty("chunk_x", cx);
+        p.addProperty("chunk_z", cz);
+        p.addProperty("x", x);
+        p.addProperty("y", y);
+        p.addProperty("z", z);
+        p.addProperty("count", count);
+        return p;
+    }
+
+    private static String detailOf(JsonArray classifiers, String kind) {
+        for (JsonElement el : classifiers) {
+            JsonObject c = el.getAsJsonObject();
+            if (kind.equals(c.get("kind").getAsString())) {
+                return c.get("detail").getAsString();
+            }
+        }
+        throw new AssertionError("no " + kind + " classifier in " + classifiers);
+    }
+
+    private static JsonObject stormCensusWithPiles() throws Exception {
+        JsonObject census = load("item-storm.json").getAsJsonObject("census").deepCopy();
+        JsonArray piles = new JsonArray();
+        piles.add(pile("minecraft:overworld", "items", "minecraft:wheat", 4, 9, 70, 64, 150, 120));
+        piles.add(pile("minecraft:overworld", "items", "minecraft:cobblestone", -22, 73, -340, 70, 1180, 812));
+        piles.add(pile("minecraft:the_nether", "items", null, 1, 1, 20, 60, 20, 5000));
+        census.add("piles", piles);
+        census.addProperty("piles_at", "2026-07-29T00:11:58Z");
+        census.addProperty("piles_truncated", false);
+        return census;
+    }
+
+    @Test
+    void itemStormAlertNamesTheBiggestPileOfThatDimension() throws Exception {
+        JsonObject census = stormCensusWithPiles();
+        JsonObject baseline = richBaseline();
+        JsonObject streaks = new JsonObject();
+        WorldPressureAnalyzer.ClassifyResult r = null;
+        for (int i = 0; i < 3; i++) {
+            r = WorldPressureAnalyzer.classify(census, baseline, streaks, false, false);
+            streaks = r.streaks();
+        }
+        String detail = detailOf(r.classifiers(), "item_storm");
+        assertTrue(detail.contains("812"), detail);
+        assertTrue(detail.contains("chunk -22,73"), detail);
+        assertTrue(detail.contains("near -340 70 1180"), detail);
+        assertFalse(detail.contains("5,000"), "a pile from another dimension must not be named: " + detail);
+    }
+
+    @Test
+    void itemStormAlertWithoutPilesReadsAsBefore() throws Exception {
+        JsonObject census = load("item-storm.json").getAsJsonObject("census");
+        JsonObject baseline = richBaseline();
+        JsonObject streaks = new JsonObject();
+        WorldPressureAnalyzer.ClassifyResult r = null;
+        for (int i = 0; i < 3; i++) {
+            r = WorldPressureAnalyzer.classify(census, baseline, streaks, false, false);
+            streaks = r.streaks();
+        }
+        String detail = detailOf(r.classifiers(), "item_storm");
+        assertFalse(detail.contains("chunk"), detail);
+    }
+
+    @Test
+    void analyzeCarriesThePileTableAndItsFlags() throws Exception {
+        JsonObject census = stormCensusWithPiles();
+        census.addProperty("piles_truncated", true);
+        JsonObject out = WorldPressureAnalyzer.analyze(census, List.of(), null, 40.0);
+        assertEquals(3, out.getAsJsonArray("piles").size());
+        assertEquals("2026-07-29T00:11:58Z", out.get("piles_at").getAsString());
+        assertTrue(out.get("piles_truncated").getAsBoolean());
+        assertEquals(812, out.getAsJsonArray("piles").get(1).getAsJsonObject().get("count").getAsInt());
+    }
+
+    @Test
+    void analyzeLeavesPileFieldsOutWhenTheCensusSkippedThem() throws Exception {
+        JsonObject out = WorldPressureAnalyzer.analyze(
+                load("item-storm.json").getAsJsonObject("census"), List.of(), null, 40.0);
+        assertFalse(out.has("piles"));
+        assertFalse(out.has("piles_at"));
+        assertFalse(out.has("piles_truncated"));
+    }
+
+    private static JsonObject censusWithItems(long items) {
+        JsonObject census = new JsonObject();
+        census.addProperty("census_at", "2026-07-29T00:11:58Z");
+        JsonArray dims = new JsonArray();
+        JsonObject d = new JsonObject();
+        d.addProperty("id", "minecraft:overworld");
+        d.addProperty("entities", 4000);
+        d.addProperty("items", items);
+        d.addProperty("living", 900);
+        d.addProperty("loaded_chunks", 800);
+        d.addProperty("forced_chunks", 0);
+        d.addProperty("players", 3);
+        dims.add(d);
+        census.add("dimensions", dims);
+        return census;
+    }
+
+    private static JsonElement itemsBaseline(JsonObject block) {
+        return block.getAsJsonArray("dimensions").get(0).getAsJsonObject().get("items_baseline");
+    }
+
+    @Test
+    void itemsBaselineIsNullBeforeAnyCalmScanAndStartsAtTheFirstCalmCount() {
+        JsonObject storm = WorldPressureAnalyzer.analyze(censusWithItems(2200), List.of(), null, 40.0);
+        assertTrue(itemsBaseline(storm).isJsonNull(), "no calm scan yet, so no baseline");
+        JsonObject calm = WorldPressureAnalyzer.analyze(censusWithItems(300), List.of(), null, 40.0);
+        assertEquals(300.0, itemsBaseline(calm).getAsDouble(), 0.01);
+    }
+
+    @Test
+    void itemsBaselineMovesSlowlyOnCalmScansAndHoldsDuringAStorm() {
+        JsonObject first = WorldPressureAnalyzer.analyze(censusWithItems(300), List.of(), null, 40.0);
+        JsonObject prev = new JsonObject();
+        prev.add("world_pressure", first);
+        JsonObject second = WorldPressureAnalyzer.analyze(censusWithItems(400), List.of(), prev, 40.0);
+        double moved = itemsBaseline(second).getAsDouble();
+        assertTrue(moved > 300.0 && moved < 320.0, "one calm scan moves the baseline a little: " + moved);
+        prev = new JsonObject();
+        prev.add("world_pressure", second);
+        JsonObject storm = WorldPressureAnalyzer.analyze(censusWithItems(2500), List.of(), prev, 40.0);
+        assertEquals(moved, itemsBaseline(storm).getAsDouble(), 0.01, "a storm must not drag the baseline up");
+    }
+
+    @Test
+    void headlinesComeFromTextKeys() {
+        CrashClassifierHintsTest.installMarkers();
+        try {
+            assertEquals("S:text.issue.world.item_storm_headline", WorldPressureAnalyzer.itemHeadline("x"));
+            assertEquals("S:text.issue.world.mob_spike_headline", WorldPressureAnalyzer.mobHeadline("x"));
+            assertEquals("S:text.issue.world.mob_spike_detail", WorldPressureAnalyzer.mobDetail(10, 100, "x", 50));
+            assertEquals("S:text.issue.world.item_storm_detail", WorldPressureAnalyzer.itemStormDetail(10, 100, "x", 50, false));
+            assertEquals("S:text.issue.world.item_storm_detail_learning", WorldPressureAnalyzer.itemStormDetail(10, 100, "x", 50, true));
+            assertEquals(List.of("S:text.issue.world.item_storm_step_1", "S:text.issue.world.item_storm_step_2",
+                    "S:text.issue.world.item_storm_step_3"), WorldPressureAnalyzer.itemSteps("x"));
+            assertEquals(List.of("S:text.issue.world.mob_spike_step_1", "S:text.issue.world.mob_spike_step_2",
+                    "S:text.issue.world.mob_spike_step_3"), WorldPressureAnalyzer.mobSteps("x"));
+        } finally {
+            dev.mcstatus.watchtower.core.rulebook.RulebookText.install(
+                    dev.mcstatus.watchtower.core.rulebook.RulebookService.builtin().current());
+        }
     }
 }

@@ -2,6 +2,8 @@ package dev.mcstatus.watchtower.core.report;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.mcstatus.watchtower.core.report.support.SupportBundlePackager;
+import dev.mcstatus.watchtower.core.report.support.SupportComposeOptions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -20,13 +22,11 @@ class SupportBundlePrivacyTest {
 
     @Test
     void manifestSaysRedactedAndKeepsRedactionTrue() throws Exception {
-        Path facts = dir.resolve("facts.json");
-        Path brief = dir.resolve("brief.txt");
-        Files.writeString(facts, "{}\n", StandardCharsets.UTF_8);
-        Files.writeString(brief, "brief\n", StandardCharsets.UTF_8);
-
-        SupportBundlePackager.BundleResult result =
-                SupportBundlePackager.packageSupportBundle(dir, facts, brief);
+        SupportBundlePackager.BundleResult result = SupportBundlePackager.packageSupportBundle(
+                new SupportBundlePackager.PackageRequest(
+                        dir, "{}\n", "brief\n", null, null, null, java.util.List.of(), false,
+                        SupportComposeOptions.quickDefaults(), null,
+                        new com.google.gson.JsonArray(), new com.google.gson.JsonArray(), null, null, "files"));
 
         try (ZipFile zip = new ZipFile(result.zipPath().toFile())) {
             String manifestText = new String(

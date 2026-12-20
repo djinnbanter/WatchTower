@@ -1,0 +1,105 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "loaded": [],
+    "missed_pass": [],
+    "pass1": [
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "FriendName"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "pass2_evidence_gone": [
+      {
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "FriendName"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "pass3_inputs_cleared": [
+      {
+        "clear_passes": 1,
+        "clear_since": "2026-07-22T12:10:00Z",
+        "evidence_fingerprint": "issue.join.mismatched-channel",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Install/update the listed mods on the client to match the server.",
+          "Remove client mods that register network channels the server does not have.",
+          "Open Session → Join clinic and Copy fix for a player-safe list."
+        ],
+        "id": "issue.join.mismatched-channel.301e1d05aaa2",
+        "key": "issue.join.mismatched-channel.301e1d05aaa2",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
+        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "players": [
+          "FriendName"
+        ],
+        "rule_id": "issue.join.mismatched-channel",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "soft_hang_detected": []
+  },
+  "case": "ledger-join-sync-positive",
+  "kind": "ledger",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-21T12:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

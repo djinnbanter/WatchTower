@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "[08Nov2026 10:00:02.100] [main/WARN] [ModLoader/]: Missing or unsupported mandatory dependencies:\n[08Nov2026 10:00:02.200] [main/WARN] [ModLoader/]: Conflicts between mods:\n[08Nov2026 10:00:02.300] [main/WARN] [ModLoader/]: Some of your mods are incompatible with the game or each other!\n[08Nov2026 10:00:02.400] [main/WARN] [ModLoader/]: Unsupported installed optional dependencies:\n[08Nov2026 10:00:02.500] [main/INFO] [ModLoader/]: Loading 12 mods"
+    ]
+  }
+}

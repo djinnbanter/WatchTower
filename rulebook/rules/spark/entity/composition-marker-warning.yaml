@@ -1,0 +1,37 @@
+# Same as the marker rule, with glue entities and one custom type both high. A marker-heavy world is only info.
+id: spark.entity.composition-marker-warning
+shows_on: advice
+priority: 130
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.entity.marker_pct
+      at_least: 20
+    - any:
+        - fact: spark.entity.xp_items_pct
+          below: 40
+        - fact: spark.entity.xp_items_pct
+          present: false
+    - any:
+        - fact: spark.entity.automation_pct
+          below: 50
+        - fact: spark.entity.automation_pct
+          present: false
+    - all:
+        - fact: spark.entity.custom_pct
+          at_least: 8
+        - fact: spark.entity.custom_count
+          at_least: 80
+    - fact: spark.entity.glue_pct
+      at_least: 15
+result:
+  verdict: entity_composition
+  severity: info
+  data:
+    family: spark.entity-composition
+    variant: marker
+text:
+  title: Markers make up a large share
+  summary: "Marker entities are a large share of the entities."

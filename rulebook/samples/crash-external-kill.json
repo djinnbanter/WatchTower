@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "Server process ended without a crash report",
+    "mods.installed_ids": [],
+    "crash.failure_kind": "external_kill"
+  }
+}

@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.report.SupportRedactor;
+import dev.mcstatus.watchtower.core.util.Json;
 import dev.mcstatus.watchtower.core.util.TimeParse;
 
 import java.time.Instant;
@@ -43,6 +44,11 @@ public final class JoinClinicAnalyzer {
      * @param prev    previous join_clinic block (may be null) for merge/retention
      */
     public static JsonObject analyze(List<JsonObject> rawRows, JsonObject cache, JsonObject prev) {
+        return analyze(rawRows, cache, prev, Instant.now());
+    }
+
+    /** Same as the three-argument form, with the clock passed in. */
+    public static JsonObject analyze(List<JsonObject> rawRows, JsonObject cache, JsonObject prev, Instant now) {
         if (cache == null) {
             cache = new JsonObject();
         }
@@ -57,7 +63,7 @@ public final class JoinClinicAnalyzer {
                     continue;
                 }
                 JsonObject e = el.getAsJsonObject();
-                String key = str(e, "key");
+                String key = Json.str(e, "key", "");
                 if (!key.isBlank()) {
                     byKey.put(key, e.deepCopy());
                 }
@@ -71,7 +77,7 @@ public final class JoinClinicAnalyzer {
                 continue;
             }
             JsonObject entry = enrich(raw, serverMods, clientOnlyBuckets, vsKnownGood);
-            String key = str(entry, "key");
+            String key = Json.str(entry, "key", "");
             if (key.isBlank()) {
                 continue;
             }
@@ -79,27 +85,27 @@ public final class JoinClinicAnalyzer {
             newCount++;
         }
 
-        long cutoff = Instant.now().getEpochSecond() - (long) RETENTION_DAYS * 86400L;
+        long cutoff = now.getEpochSecond() - (long) RETENTION_DAYS * 86400L;
         List<JsonObject> sorted = new ArrayList<>(byKey.values());
-        sorted.sort((a, b) -> str(b, "time").compareTo(str(a, "time")));
+        sorted.sort((a, b) -> Json.str(b, "time", "").compareTo(Json.str(a, "time", "")));
 
         JsonArray entries = new JsonArray();
         for (JsonObject e : sorted) {
             if (entries.size() >= MAX_ENTRIES) {
                 break;
             }
-            Instant t = TimeParse.parseTime(str(e, "time"));
+            Instant t = TimeParse.parseTime(Json.str(e, "time", ""));
             if (t != null && t.getEpochSecond() < cutoff) {
                 continue;
             }
-            if (!e.has("fix_copy") || str(e, "fix_copy").isBlank()) {
+            if (!e.has("fix_copy") || Json.str(e, "fix_copy", "").isBlank()) {
                 e.addProperty("fix_copy", buildPlayerSafeCopy(e));
             }
             entries.add(e);
         }
 
         JsonObject block = new JsonObject();
-        block.addProperty("scanned_at", Instant.now().atOffset(ZoneOffset.UTC).format(ISO));
+        block.addProperty("scanned_at", now.atOffset(ZoneOffset.UTC).format(ISO));
         block.addProperty("new_count", newCount);
         block.add("entries", entries);
         return block;
@@ -110,8 +116,8 @@ public final class JoinClinicAnalyzer {
         if (entry == null) {
             return "";
         }
-        String player = str(entry, "player");
-        String kind = str(entry, "kind");
+        String player = Json.str(entry, "player", "");
+        String kind = Json.str(entry, "kind", "");
         String kindLabel = switch (kind) {
             case "mismatched_channel" -> "mismatched channels";
             case "missing_mod" -> "missing mods";
@@ -138,8 +144,8 @@ public final class JoinClinicAnalyzer {
                     continue;
                 }
                 JsonObject m = el.getAsJsonObject();
-                String id = str(m, "mod_id");
-                String ver = str(m, "server_version");
+                String id = Json.str(m, "mod_id", "");
+                String ver = Json.str(m, "server_version", "");
                 if (id.isBlank()) {
                     continue;
                 }
@@ -154,9 +160,9 @@ public final class JoinClinicAnalyzer {
                     continue;
                 }
                 JsonObject m = el.getAsJsonObject();
-                String id = str(m, "mod_id");
-                String want = str(m, "server_version");
-                String have = str(m, "client_version");
+                String id = Json.str(m, "mod_id", "");
+                String want = Json.str(m, "server_version", "");
+                String have = Json.str(m, "client_version", "");
                 if (id.isBlank()) {
                     continue;
                 }
@@ -177,7 +183,7 @@ public final class JoinClinicAnalyzer {
                 if (!el.isJsonObject()) {
                     continue;
                 }
-                String id = str(el.getAsJsonObject(), "mod_id");
+                String id = Json.str(el.getAsJsonObject(), "mod_id", "");
                 if (!id.isBlank()) {
                     sb.append("- ").append(id).append('\n');
                 }
@@ -197,8 +203,8 @@ public final class JoinClinicAnalyzer {
             Map<String, String> clientOnlyBuckets,
             boolean vsKnownGood
     ) {
-        String kind = str(raw, "kind");
-        String player = str(raw, "player");
+        String kind = Json.str(raw, "kind", "");
+        String player = Json.str(raw, "player", "");
         List<String> modIds = new ArrayList<>();
         if (raw.has("mod_ids") && raw.get("mod_ids").isJsonArray()) {
             for (JsonElement el : raw.getAsJsonArray("mod_ids")) {
@@ -216,7 +222,7 @@ public final class JoinClinicAnalyzer {
         JsonArray wrongVersion = new JsonArray();
         JsonArray suppressed = new JsonArray();
 
-        Map<String, String[]> versionHints = parseVersionHints(str(raw, "reason") + " " + str(raw, "sample_line"));
+        Map<String, String[]> versionHints = parseVersionHints(Json.str(raw, "reason", "") + " " + Json.str(raw, "sample_line", ""));
 
         for (String id : modIds) {
             if (versionHints.containsKey(id)) {
@@ -262,14 +268,14 @@ public final class JoinClinicAnalyzer {
         JsonObject entry = new JsonObject();
         entry.addProperty("key", key);
         entry.addProperty("kind", kind);
-        entry.addProperty("platform", str(raw, "platform"));
+        entry.addProperty("platform", Json.str(raw, "platform", ""));
         if (!player.isBlank()) {
             entry.addProperty("player", player);
         }
-        entry.addProperty("time", str(raw, "time"));
-        entry.addProperty("confidence", str(raw, "confidence"));
-        entry.addProperty("reason", str(raw, "reason"));
-        entry.addProperty("sample_line", str(raw, "sample_line"));
+        entry.addProperty("time", Json.str(raw, "time", ""));
+        entry.addProperty("confidence", Json.str(raw, "confidence", ""));
+        entry.addProperty("reason", Json.str(raw, "reason", ""));
+        entry.addProperty("sample_line", Json.str(raw, "sample_line", ""));
         entry.add("missing", missing);
         entry.add("extra", extra);
         entry.add("wrong_version", wrongVersion);
@@ -302,17 +308,17 @@ public final class JoinClinicAnalyzer {
                         continue;
                     }
                     JsonObject m = el.getAsJsonObject();
-                    String id = str(m, "id");
+                    String id = Json.str(m, "id", "");
                     if (id.isBlank()) {
-                        id = str(m, "mod_id");
+                        id = Json.str(m, "mod_id", "");
                     }
                     if (id.isBlank()) {
                         continue;
                     }
                     out.put(id.toLowerCase(Locale.ROOT), new ServerMod(
                             id.toLowerCase(Locale.ROOT),
-                            str(m, "version"),
-                            str(m, "display_name")));
+                            Json.str(m, "version", ""),
+                            Json.str(m, "display_name", "")));
                 }
             }
         }
@@ -335,17 +341,17 @@ public final class JoinClinicAnalyzer {
                         continue;
                     }
                     JsonObject m = el.getAsJsonObject();
-                    String id = str(m, "mod_id");
+                    String id = Json.str(m, "mod_id", "");
                     if (id.isBlank()) {
-                        id = str(m, "id");
+                        id = Json.str(m, "id", "");
                     }
                     if (id.isBlank()) {
                         continue;
                     }
                     out.put(id.toLowerCase(Locale.ROOT), new ServerMod(
                             id.toLowerCase(Locale.ROOT),
-                            str(m, "version"),
-                            str(m, "display_name")));
+                            Json.str(m, "version", ""),
+                            Json.str(m, "display_name", "")));
                 }
             }
         }
@@ -380,16 +386,16 @@ public final class JoinClinicAnalyzer {
                 continue;
             }
             JsonObject e = el.getAsJsonObject();
-            String bucket = str(e, "bucket");
+            String bucket = Json.str(e, "bucket", "");
             if (bucket.isBlank()) {
-                bucket = str(e, "side_score");
+                bucket = Json.str(e, "side_score", "");
             }
             if (!"likely_removable".equals(bucket) && !"client_library".equals(bucket)) {
                 continue;
             }
-            String modId = str(e, "mod_id");
+            String modId = Json.str(e, "mod_id", "");
             if (modId.isBlank()) {
-                modId = str(e, "id");
+                modId = Json.str(e, "id", "");
             }
             if (!modId.isBlank()) {
                 out.put(modId.toLowerCase(Locale.ROOT), bucket);
@@ -418,17 +424,6 @@ public final class JoinClinicAnalyzer {
     }
 
     private record ServerMod(String id, String version, String displayName) {
-    }
-
-    private static String str(JsonObject o, String k) {
-        if (o == null || !o.has(k) || o.get(k).isJsonNull()) {
-            return "";
-        }
-        try {
-            return o.get(k).getAsString();
-        } catch (Exception e) {
-            return "";
-        }
     }
 
     private static String strObj(String s) {

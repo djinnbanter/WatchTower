@@ -1,0 +1,31 @@
+# LuckPerms on NeoForge 1.21.1 reports a capability that was never initialised, and players cannot join.
+# Comes from the known-issue entry luckperms-capability (rulebook/lists/log-known-issues.yaml). One row per mod.
+id: issue.join.luckperms-capability
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.luckperms-capability
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.mod]
+text:
+  title: "Players cannot join: LuckPerms hit a known NeoForge 1.21.1 bug"
+  summary: "LuckPerms on NeoForge 1.21.1 reports a capability that was never initialised, and players cannot join."
+  fix_steps:
+    - "Players cannot join because LuckPerms on NeoForge 1.21.1 hit a known bug (seen in 5.4.139 to 5.4.141). LuckPerms has not named a fixed 1.21.1 build. Users report the 5.4.150 build works on 1.21.1, but that is not official. Back up `mods/` and the LuckPerms data, then test with one player before you open the server."
+tests:
+  - must_match: [join-luckperms-capability, join-luckperms-capability-with-unknown]
+  - must_not_match: [join-luckperms-capability-near-miss]

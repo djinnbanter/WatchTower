@@ -50,7 +50,6 @@
   "ops_cache_seq": 42,
   "ledger_seq": 8,
   "activity": {
-    "scanned_at": "<TS>",
     "new_count": 2,
     "events": [
       {
@@ -85,7 +84,8 @@
         "source": "scan",
         "path": "examplecore-1.4.2.jar"
       }
-    ]
+    ],
+    "updated_at": "<TS>"
   },
   "mod_log_errors": {
     "scanned_at": "<TS-SEED>",
@@ -743,5 +743,24 @@
   "last_support_compose_at": "<TS-SEED>",
   "zz_future_section": {
     "kept": true
+  },
+  "status": {
+    "status": "critical",
+    "grade": "critical",
+    "grade_word": "Critical",
+    "reasons": [
+      {
+        "code": "unreviewed_crashes",
+        "severity": "critical",
+        "message": "2 unreviewed crash reports",
+        "tab": "crashes"
+      }
+    ],
+    "open_issue_count": 1,
+    "unreviewed_crashes": 2,
+    "needs_you_count": 2,
+    "issues_badge_count": 1,
+    "worst_open_severity": "warning",
+    "computed_at": "<TS>"
   }
 }

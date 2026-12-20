@@ -1,24 +1,22 @@
 package dev.mcstatus.watchtower.neoforge;
 
+import dev.mcstatus.watchtower.core.util.Times;
+import java.util.Locale;
+import dev.mcstatus.watchtower.core.storage.EngineAvailability;
 import dev.mcstatus.watchtower.DashboardAuthServices;
-import dev.mcstatus.watchtower.core.report.ForensicsZipUtil;
-import dev.mcstatus.watchtower.EngineProbe;
 import dev.mcstatus.watchtower.FactsReader;
 import dev.mcstatus.watchtower.OpsScanService;
-import dev.mcstatus.watchtower.SupportComposeService;
-import dev.mcstatus.watchtower.SnapshotWriter;
+import dev.mcstatus.watchtower.SupportComposeRunner;
 import dev.mcstatus.watchtower.WatchtowerConfWriter;
 import dev.mcstatus.watchtower.WatchtowerDiskWriter;
 import dev.mcstatus.watchtower.WatchtowerPaths;
 import dev.mcstatus.watchtower.WatchtowerRuntimeState;
-import dev.mcstatus.watchtower.WatchtowerStores;
 import dev.mcstatus.watchtower.WatchtowerScheduler;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 import dev.mcstatus.watchtower.runtime.ServerContext;
 import dev.mcstatus.watchtower.runtime.WatchtowerSample;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -29,24 +27,20 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
-import dev.mcstatus.watchtower.core.auth.GeneratedCredentials;
-import dev.mcstatus.watchtower.core.status.StatusProjection;
-import dev.mcstatus.watchtower.core.collect.ReportArtifactFinder;
-import dev.mcstatus.watchtower.core.report.ReportSchedule;
+import dev.mcstatus.watchtower.core.WatchtowerFiles;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.report.engine.ReportSchedule;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public final class WatchtowerCommands {
     private static final DateTimeFormatter TIME_FMT =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(ZoneId.systemDefault());
+            Times.pattern("yyyy-MM-dd HH:mm:ss").withZone(Times.displayZone());
 
     private WatchtowerCommands() {
     }
@@ -59,11 +53,18 @@ public final class WatchtowerCommands {
         return new NeoForgeServerContext(server);
     }
 
+    /** The name lookup runs once on a job thread, never on the server thread. */
+    private static volatile PublicHostResolver publicHost;
+
     public static void register(
             CommandDispatcher<CommandSourceStack> dispatcher,
             WatchtowerRuntimeState state,
             WatchtowerScheduler scheduler
     ) {
+        PublicHostResolver resolver = PublicHostResolver.forWorker(task ->
+                WatchtowerRuntimeState.jobsOf(state).once("public-host", dev.mcstatus.watchtower.runtime.Owner.WORLD, task));
+        publicHost = resolver;
+        resolver.warm();
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("watchtower")
                 .requires(src -> src.hasPermission(commandPermissionLevel()));
 
@@ -74,12 +75,19 @@ public final class WatchtowerCommands {
                                 ctx, state, scheduler,
                                 IntegerArgumentType.getInteger(ctx, "lookbackHours")))));
 
-        root.then(Commands.literal("status").executes(ctx -> {
+        root.then(Commands.literal("status").executes(timed("status", ctx -> {
             MinecraftServer server = ctx.getSource().getServer();
             WatchtowerSample.Sample sample = WatchtowerSampler.collect(server);
             StringBuilder sb = new StringBuilder();
-            sb.append(String.format("TPS %.2f | MSPT %.1f ms | Players %d",
-                    sample.tps(), sample.mspt(), sample.playersOnline()));
+            if (Double.isNaN(sample.mspt())) {
+                sb.append(String.format(Locale.ROOT, "TPS %s | MSPT %s | Players %d",
+                        dev.mcstatus.watchtower.core.rulebook.RulebookText.say("text.common.no_tick_reading", java.util.Map.of()),
+                        dev.mcstatus.watchtower.core.rulebook.RulebookText.say("text.common.no_tick_reading", java.util.Map.of()),
+                        sample.playersOnline()));
+            } else {
+                sb.append(String.format(Locale.ROOT, "TPS %.2f | MSPT %.1f ms | Players %d",
+                        sample.tps(), sample.mspt(), sample.playersOnline()));
+            }
             List<String> onlineNames = sample.players().stream()
                     .map(WatchtowerSample.PlayerSample::name)
                     .toList();
@@ -88,80 +96,27 @@ public final class WatchtowerCommands {
             }
             WatchtowerSample.SessionMspt session = sample.sessionMspt();
             if (session != null && session.since() != null) {
-                sb.append(String.format(" | Session max MSPT %.0f", session.max()));
+                sb.append(String.format(Locale.ROOT, " | Session max MSPT %.0f", session.max()));
             }
             if (sample.entities() >= 0) {
-                sb.append(String.format(" | Entities %,d | Chunks %,d", sample.entities(), sample.chunks()));
+                sb.append(String.format(Locale.ROOT, " | Entities %,d | Chunks %,d", sample.entities(), sample.chunks()));
             }
             if (sample.modCount() >= 0) {
-                sb.append(String.format(" | Mods %d", sample.modCount()));
+                sb.append(String.format(Locale.ROOT, " | Mods %d", sample.modCount()));
             }
-            String gradeWord = gradeWordFromFacts(state.getLastFactsPath());
-            if (gradeWord != null) {
-                sb.append(" | ").append(gradeWord);
-            }
-
-            Path snapshot = SnapshotWriter.snapshotPath(contextFor(server));
-            try {
-                if (Files.isRegularFile(snapshot)) {
-                    long ageSec = (System.currentTimeMillis() - Files.getLastModifiedTime(snapshot).toMillis()) / 1000;
-                    sb.append(String.format(" | Snapshot %ds ago", ageSec));
-                }
-            } catch (Exception ignored) {
-            }
-
-            Path statePath = WatchtowerPaths.statePath(contextFor(server));
-            try {
-                if (Files.isRegularFile(statePath)) {
-                    String stateText = Files.readString(statePath, StandardCharsets.UTF_8);
-                    int tpsSamples = countJsonArrayEntries(stateText, "tps_samples");
-                    sb.append(String.format(" | Trend samples %d", tpsSamples));
-                }
-            } catch (Exception ignored) {
-            }
-
-            state.getLastReportFinished().ifPresentOrElse(
-                    finished -> sb.append(" | Last Support compose ")
-                            .append(TIME_FMT.format(finished))
-                            .append(state.isLastReportSuccess() ? " OK" : " FAILED")
-                            .append(String.format(" (%d active, %d historical issues)",
-                                    state.getLastActiveIssueCount(), state.getLastHistoricalIssueCount())),
-                    () -> sb.append(" | No Support compose yet")
-            );
-
-            if (state.isReportRunning()) {
-                sb.append(" | Support compose running...");
-            }
-
-            String briefPath = state.getLastBriefPath();
-            if (briefPath != null && !briefPath.isBlank()
-                    && !ReportArtifactFinder.isSupportArtifact(Path.of(briefPath).getFileName().toString())) {
-                sb.append(" | Brief: ").append(briefPath);
-            }
+            sb.append(CommandStatusCache.statusTail(
+                    state, CommandStatusCache.current(), System.currentTimeMillis(), TIME_FMT));
 
             ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
             return 1;
-        }));
+        })));
 
-        root.then(Commands.literal("issues").executes(ctx -> {
+        root.then(Commands.literal("issues").executes(timed("issues", ctx -> {
             MinecraftServer server = ctx.getSource().getServer();
-            List<FactsReader.IssueSummary> issues = state.getLastActiveIssues();
-            // Prefer continuous issues_live when no/legacy facts cache is empty
-            if (issues.isEmpty()) {
-                try {
-                    JsonObject opsCache = WatchtowerStores.ops(contextFor(server)).readDocument();
-                    issues = FactsReader.readActiveIssuesLive(opsCache);
-                } catch (Exception ignored) {
-                }
-            }
-            if (issues.isEmpty()) {
-                String facts = state.getLastFactsPath();
-                if (facts != null && !facts.isBlank()
-                        && !ReportArtifactFinder.isSupportArtifact(Path.of(facts).getFileName().toString())) {
-                    issues = FactsReader.readIssueCounts(Path.of(facts)).activeIssues();
-                }
-            }
-            String gradeWord = gradeWordFromFacts(state.getLastFactsPath());
+            // Memory and the copy the writer thread keeps: the tick never reads a file here (R49 T5).
+            CommandStatusCache.Snapshot cache = CommandStatusCache.current();
+            List<FactsReader.IssueSummary> issues = CommandStatusCache.issues(state, cache);
+            String gradeWord = cache.gradeWord();
             if (gradeWord != null) {
                 final String statusLine = "Status: " + gradeWord;
                 ctx.getSource().sendSuccess(() -> Component.literal(statusLine), false);
@@ -177,9 +132,9 @@ public final class WatchtowerCommands {
             for (int i = 0; i < max; i++) {
                 FactsReader.IssueSummary issue = issues.get(i);
                 final String line = String.format("[%s] %s",
-                        issue.severity().toUpperCase(), issue.message());
+                        issue.severity().toUpperCase(Locale.ROOT), issue.message());
                 ctx.getSource().sendSuccess(() -> Component.literal(line), false);
-                if ("CRASH_REPORT".equals(issue.id()) && issue.detailLine() != null
+                if ("issue.crash.report-waiting".equals(issue.id()) && issue.detailLine() != null
                         && !issue.detailLine().isBlank()) {
                     final String detail = "  → " + issue.detailLine();
                     ctx.getSource().sendSuccess(() -> Component.literal(detail), false);
@@ -193,32 +148,24 @@ public final class WatchtowerCommands {
                 );
             }
             return 1;
-        }));
+        })));
 
         root.then(Commands.literal("brief").executes(ctx -> {
             MinecraftServer server = ctx.getSource().getServer();
-            Path brief = resolveBriefPath(server, state);
-            if (brief == null || !Files.isRegularFile(brief)) {
-                ctx.getSource().sendFailure(Component.literal(
-                        "No legacy brief on disk. Day-to-day tabs use Scanning; "
-                                + "compose a Support zip with /watchtower run if you need a shareable brief."));
-                return 0;
-            }
             try {
-                List<String> lines = Files.readAllLines(brief, StandardCharsets.UTF_8);
-                int max = Math.min(lines.size(), 24);
-                for (int i = 0; i < max; i++) {
-                    final String line = lines.get(i);
+                WatchtowerCommandText.BriefText brief = WatchtowerCommandText.resolveBrief(
+                        WatchtowerPaths.reportDir(contextFor(server)), state.getLastBriefPath());
+                if (brief == null) {
+                    ctx.getSource().sendFailure(Component.literal(
+                            "No legacy brief on disk. Day-to-day tabs use Scanning; "
+                                    + "compose a Support zip with /watchtower run if you need a shareable brief."));
+                    return 0;
+                }
+                for (String line : WatchtowerCommandText.briefMessages(brief)) {
                     ctx.getSource().sendSuccess(() -> Component.literal(line), false);
                 }
-                if (lines.size() > max) {
-                    ctx.getSource().sendSuccess(
-                            () -> Component.literal("... (" + brief + ")"),
-                            false
-                    );
-                }
             } catch (Exception e) {
-                ctx.getSource().sendFailure(Component.literal("Failed to read brief: " + e.getMessage()));
+                ctx.getSource().sendFailure(Component.literal(WatchtowerCommandText.briefReadFailure(e)));
                 return 0;
             }
             return 1;
@@ -233,7 +180,7 @@ public final class WatchtowerCommands {
             MinecraftServer server = ctx.getSource().getServer();
             String host = WatchtowerConfig.DASHBOARD_BIND_HOST.get();
             int port = WatchtowerConfig.DASHBOARD_PORT.get();
-            String displayHost = "0.0.0.0".equals(host) ? resolvePublicHost(server) : host;
+            String displayHost = "0.0.0.0".equals(host) ? resolvePublicHost() : host;
             String url = "http://" + displayHost + ":" + port;
             ctx.getSource().sendSuccess(() -> Component.literal("Dashboard: " + url), false);
             if ("0.0.0.0".equals(host)) {
@@ -246,28 +193,16 @@ public final class WatchtowerCommands {
         root.then(Commands.literal("diagnostics").executes(ctx -> {
             MinecraftServer server = ctx.getSource().getServer();
             ServerPlayer player = ctx.getSource().getPlayer();
-            if (!EngineProbe.isAvailable()) {
-                ctx.getSource().sendFailure(Component.literal("[Watchtower] " + EngineProbe.getFailureReason()));
+            if (!EngineAvailability.isAvailable()) {
+                ctx.getSource().sendFailure(Component.literal("[WatchTower] " + EngineAvailability.getFailureReason()));
                 return 0;
             }
-            ctx.getSource().sendSuccess(() -> Component.literal("Building support bundle (continuous compose)..."), false);
-            CompletableFuture.supplyAsync(() -> {
-                try {
-                    var result = SupportComposeService.compose(contextFor(server));
-                    return "Support: " + result.zipPath() + " ("
-                            + ForensicsZipUtil.formatSize(result.sizeBytes()) + ")";
-                } catch (Exception e) {
-                    WatchtowerMod.LOGGER.warn("[Watchtower] Support compose failed", e);
-                    return "Support compose failed: " + (e.getMessage() != null ? e.getMessage() : "unknown error");
-                }
-            }).thenAccept(msg -> server.execute(() -> {
-                if (msg.startsWith("Support:")) {
-                    ctx.getSource().sendSuccess(() -> Component.literal("[Watchtower] " + msg), false);
-                    WatchtowerCommands.sendFeedback(server, player, msg);
-                } else {
-                    ctx.getSource().sendFailure(Component.literal("[Watchtower] " + msg));
-                }
-            }));
+            if (state.isReportRunning()) {
+                ctx.getSource().sendFailure(Component.literal(
+                        "[WatchTower] " + RulebookText.say("text.common.report_already_running", java.util.Map.of())));
+                return 0;
+            }
+            startCompose(contextFor(server), server, ctx.getSource(), player, state);
             return 1;
         }));
 
@@ -347,38 +282,46 @@ public final class WatchtowerCommands {
         }
     }
 
+    /** Who typed the command: "console", or "player:<uuid> <name>". The audit row cuts it to 64 characters. */
+    private static String commandActor(CommandSourceStack source) {
+        var player = source.getPlayer();
+        return player == null ? "console" : "player:" + player.getUUID() + " " + player.getGameProfile().getName();
+    }
+
     private static int executeDashboardResetPassword(
             com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx,
             boolean clear2fa
     ) {
-        var store = DashboardAuthServices.store();
-        if (store == null) {
-            ctx.getSource().sendFailure(Component.literal("[Watchtower] Dashboard auth is not initialized."));
-            return 0;
-        }
         try {
-            var owner = store.ownerAccount();
-            if (owner == null) {
-                ctx.getSource().sendFailure(Component.literal("[Watchtower] No owner account found."));
-                return 0;
-            }
-            GeneratedCredentials creds = store.resetAccountPassword(owner.id, clear2fa);
-            DashboardAuthServices.invalidateAllSessions();
-            WatchtowerMod.LOGGER.info(
-                    "[Watchtower] Dashboard login — user: {} password: {} (change on first login)",
-                    creds.username(),
-                    creds.password()
-            );
+            // The new password is only in watchtower/first-password.txt, never in a log or chat line.
+            DashboardAuthServices.resetOwnerPassword(clear2fa, commandActor(ctx.getSource()));
             String extra = clear2fa ? " 2FA cleared." : "";
             ctx.getSource().sendSuccess(() -> Component.literal(
-                    "[Watchtower] Dashboard password reset. New credentials logged once to latest.log."
+                    "[WatchTower] Dashboard password reset. The new password is in watchtower/first-password.txt."
                             + extra + " (owner account)"
             ), false);
             return 1;
+        } catch (IllegalStateException e) {
+            ctx.getSource().sendFailure(Component.literal("[WatchTower] " + e.getMessage()));
+            return 0;
         } catch (Exception e) {
-            ctx.getSource().sendFailure(Component.literal("[Watchtower] Password reset failed: " + e.getMessage()));
+            ctx.getSource().sendFailure(Component.literal("[WatchTower] Password reset failed: " + e.getMessage()));
             return 0;
         }
+    }
+
+    /** Logs how long a command took to build its answer, in microseconds, at debug (R49: the tick stays short). */
+    private static com.mojang.brigadier.Command<CommandSourceStack> timed(
+            String name, com.mojang.brigadier.Command<CommandSourceStack> body) {
+        return ctx -> {
+            long started = System.nanoTime();
+            try {
+                return body.run(ctx);
+            } finally {
+                WatchtowerMod.LOGGER.debug("[command] /watchtower {} built in {} us", name,
+                        (System.nanoTime() - started) / 1000L);
+            }
+        };
     }
 
     private static int executeRun(
@@ -390,29 +333,16 @@ public final class WatchtowerCommands {
         MinecraftServer server = ctx.getSource().getServer();
         ServerPlayer player = ctx.getSource().getPlayer();
         scheduler.sampleNow(contextFor(server));
-        if (!EngineProbe.isAvailable()) {
-            ctx.getSource().sendFailure(Component.literal("[Watchtower] " + EngineProbe.getFailureReason()));
+        if (!EngineAvailability.isAvailable()) {
+            ctx.getSource().sendFailure(Component.literal("[WatchTower] " + EngineAvailability.getFailureReason()));
             return 0;
         }
-        ctx.getSource().sendSuccess(() -> Component.literal(
-                "Composing support bundle from continuous data (not a BAU deep audit)."), false);
-        CompletableFuture.supplyAsync(() -> {
-            try {
-                var result = SupportComposeService.compose(contextFor(server));
-                return "Support bundle: " + result.zipPath() + " ("
-                        + ForensicsZipUtil.formatSize(result.sizeBytes()) + ")";
-            } catch (Exception e) {
-                WatchtowerMod.LOGGER.error("[Watchtower] Support compose failed", e);
-                return "Support compose failed: " + (e.getMessage() != null ? e.getMessage() : "unknown error");
-            }
-        }).thenAccept(msg -> server.execute(() -> {
-            if (msg.startsWith("Support bundle:")) {
-                ctx.getSource().sendSuccess(() -> Component.literal("[Watchtower] " + msg), false);
-                WatchtowerCommands.sendFeedback(server, player, msg);
-            } else {
-                ctx.getSource().sendFailure(Component.literal("[Watchtower] " + msg));
-            }
-        }));
+        if (state.isReportRunning()) {
+            ctx.getSource().sendFailure(Component.literal(
+                    "[WatchTower] " + RulebookText.say("text.common.report_already_running", java.util.Map.of())));
+            return 0;
+        }
+        startCompose(contextFor(server), server, ctx.getSource(), player, state);
         if (lookbackHours != null) {
             ctx.getSource().sendSuccess(() -> Component.literal(
                     "Note: lookback hours apply to legacy deep audits only; compose uses live Scanning data."), false);
@@ -420,81 +350,23 @@ public final class WatchtowerCommands {
         return 1;
     }
 
-    private static Path resolveBriefPath(MinecraftServer server, WatchtowerRuntimeState state) {
-        String last = state.getLastBriefPath();
-        if (last != null && !last.isBlank()) {
-            Path p = Path.of(last);
-            String name = p.getFileName() != null ? p.getFileName().toString() : "";
-            if (Files.isRegularFile(p) && !ReportArtifactFinder.isSupportArtifact(name)) {
-                return p;
+    /**
+     * Runs the compose as the support-compose job (single flight, on Jobs), not on the common pool. The runner
+     * ends the report lock and reports the result and any failure through {@code feedback}.
+     */
+    private static void startCompose(ServerContext context, MinecraftServer server, CommandSourceStack source,
+                                     ServerPlayer player, WatchtowerRuntimeState state) {
+        SupportComposeRunner.runAsync(context, state, msg -> server.execute(() -> {
+            if (msg.startsWith("Support bundle:")) {
+                source.sendSuccess(() -> Component.literal("[WatchTower] " + msg), false);
+                WatchtowerCommands.sendFeedback(server, player, msg);
+            } else if (msg.startsWith("Composing support bundle")) {
+                source.sendSuccess(() -> Component.literal("[WatchTower] " + msg), false);
+            } else {
+                // A refusal or a failure from the runner: red, not the success colour.
+                source.sendFailure(Component.literal("[WatchTower] " + msg));
             }
-        }
-
-        Path reportsDir = WatchtowerPaths.reportDir(contextFor(server));
-        try {
-            return ReportArtifactFinder.findLatestBrief(reportsDir);
-        } catch (Exception e) {
-            WatchtowerMod.LOGGER.warn("Failed to locate brief report: {}", e.toString());
-            return null;
-        }
-    }
-
-    private static String gradeWordFromFacts(String factsPath) {
-        if (factsPath == null || factsPath.isBlank()) {
-            return null;
-        }
-        Path path = Path.of(factsPath);
-        if (!Files.isRegularFile(path)) {
-            return null;
-        }
-        try {
-            JsonObject facts = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject();
-            if (facts.has("scorecard") && facts.get("scorecard").isJsonObject()) {
-                JsonObject scorecard = facts.getAsJsonObject("scorecard");
-                if (scorecard.has("grade_word") && !scorecard.get("grade_word").isJsonNull()) {
-                    String word = scorecard.get("grade_word").getAsString();
-                    if (!word.isBlank()) {
-                        return word;
-                    }
-                }
-            }
-            if (facts.has("health") && facts.get("health").isJsonObject()) {
-                JsonObject health = facts.getAsJsonObject("health");
-                if (health.has("status") && !health.get("status").isJsonNull()) {
-                    return StatusProjection.wordForStatus(health.get("status").getAsString());
-                }
-            }
-        } catch (Exception ignored) {
-            return null;
-        }
-        return null;
-    }
-
-    private static int countJsonArrayEntries(String json, String key) {
-        int idx = json.indexOf("\"" + key + "\"");
-        if (idx < 0) {
-            return 0;
-        }
-        int start = json.indexOf('[', idx);
-        if (start < 0) {
-            return 0;
-        }
-        int depth = 0;
-        int count = 0;
-        for (int i = start; i < json.length(); i++) {
-            char c = json.charAt(i);
-            if (c == '[') {
-                depth++;
-            } else if (c == ']') {
-                depth--;
-                if (depth == 0) {
-                    break;
-                }
-            } else if (c == '{' && depth == 1) {
-                count++;
-            }
-        }
-        return count;
+        }), false);
     }
 
     private static int executePin(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx, String note) {
@@ -529,22 +401,16 @@ public final class WatchtowerCommands {
         }
     }
 
-    private static String resolvePublicHost(MinecraftServer server) {
-        try {
-            String env = System.getenv("SERVER_IP");
-            if (env != null && !env.isBlank()) {
-                return env.strip();
-            }
-            return java.net.InetAddress.getLocalHost().getHostAddress();
-        } catch (Exception e) {
-            return "localhost";
-        }
+    private static String resolvePublicHost() {
+        PublicHostResolver resolver = publicHost;
+        String host = resolver == null ? "" : resolver.current();
+        return host.isEmpty() ? "localhost" : host;
     }
 
     public static void sendFeedback(MinecraftServer server, ServerPlayer player, String message) {
         WatchtowerMod.LOGGER.info("[Watchtower] {}", message);
         if (player != null) {
-            player.sendSystemMessage(Component.literal("[Watchtower] " + message));
+            player.sendSystemMessage(Component.literal("[WatchTower] " + message));
         }
     }
 }

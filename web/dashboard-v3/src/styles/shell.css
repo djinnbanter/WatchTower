@@ -1,0 +1,392 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.shell-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-content {
+  flex: 1 1 auto;
+  padding: 44px 40px 64px;
+  box-sizing: border-box;
+}
+
+.rail {
+  flex: none;
+  width: var(--rail-w);
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  z-index: 3;
+  border-right: 1px solid var(--hair);
+  background: var(--rail-bg);
+  transition: width 200ms ease;
+}
+
+/* DeskOverview inner column: one screen tall, never shorter than 640 px. The board fixes the height; here it is a minimum,
+   so the 19 rows here (the board draws 15) push the footer down and the rail scrolls instead of the footer overlapping. */
+.rail-col {
+  min-height: 100vh;
+  min-height: max(640px, 100dvh);
+  padding: 22px 16px var(--sp-gap-3);
+  display: flex;
+  flex-direction: column;
+}
+
+.rail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rail-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 0 8px;
+  text-decoration: none;
+}
+
+.rail-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rail-host {
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--mute);
+}
+
+.wordmark {
+  font-family: var(--font-wordmark);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wordmark-watch {
+  color: var(--wm-watch);
+  text-shadow: 0.09em 0.09em 0 var(--wm-watch-shadow);
+}
+.wordmark-tower {
+  color: var(--wm-on);
+  text-shadow: 0.09em 0.09em 0 var(--wm-on-shadow);
+}
+
+.rail-mark g { transition: transform 260ms cubic-bezier(.2, .8, .2, 1), filter 260ms ease; }
+.rail-logo:hover .mark-b3 {
+  transform: translateY(-2.5px);
+  filter: drop-shadow(0 0 3px rgb(var(--accent-rgb) / 0.75));
+}
+.rail-logo:hover .mark-b2 { transform: translateY(-1.2px); }
+
+.rail-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-ctl);
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.rail-btn:hover {
+  background: rgb(var(--ink-rgb) / 0.06);
+  color: var(--ink);
+}
+.rail-chevron { transition: transform 200ms ease; }
+.rail[data-collapsed='true'] .rail-chevron { transform: rotate(180deg); }
+
+.rail-group { margin-top: 22px; }
+.rail-group-name {
+  padding: 0 12px 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--faint);
+}
+.rail-list { list-style: none; margin: 0; padding: 0; }
+
+.rail-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-ctl);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--mute);
+  transition: background 160ms ease, color 160ms ease;
+}
+.rail-link:hover {
+  background: rgb(var(--ink-rgb) / 0.06);
+  color: var(--ink);
+}
+.rail-link[aria-current="page"] {
+  background: rgb(var(--ink-rgb) / 0.08);
+  color: var(--ink);
+  font-weight: 600;
+}
+.rail-label { flex: 1 1 auto; }
+
+.rail-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  margin-top: var(--sp-gap-3);
+  padding: 0 12px;
+  box-sizing: border-box;
+  background: transparent;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-ctl);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--mute);
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.rail-search:hover { background: rgb(var(--ink-rgb) / 0.06); color: var(--ink); }
+.rail-kbd { flex: none; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--faint); }
+.rail-search:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+.rail-badge {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: var(--radius-ctl);
+  background: var(--needs-fill);
+  color: var(--on-fill);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rail-badge-dot {
+  display: block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--needs-fill);
+}
+
+/* Footer: DeskOverview and the other desktop boards. Pinned to the bottom of the rail. */
+.rail-foot {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rail-foot-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-ctl);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--body);
+  transition: background 160ms ease, color 160ms ease;
+}
+.rail-foot-link:hover {
+  background: rgb(var(--ink-rgb) / 0.06);
+  color: var(--ink);
+}
+.rail-foot-link[aria-current="page"] {
+  background: rgb(var(--ink-rgb) / 0.08);
+  color: var(--ink);
+  font-weight: 600;
+}
+.rail-user {
+  margin-top: var(--sp-gap-3);
+  gap: var(--sp-gap-3);
+  min-height: 52px;
+  border-top: 1px solid var(--hair);
+  border-radius: 0;
+  font-size: 14px;
+  color: var(--body);
+}
+.rail-user-initial {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-ctl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--s2);
+  border: 1px solid var(--hair);
+  font-weight: 600;
+  color: var(--ink);
+}
+.rail-user-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.rail-user-name { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.rail-user-role { font-size: 13px; color: var(--mute); }
+.rail-chev { color: var(--mute); }
+
+/* Sign out: same weight and colour as Support pack. A button, so it drops the browser chrome. */
+.rail-signout {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--body);
+  text-align: left;
+  cursor: pointer;
+}
+.rail-signout:disabled { cursor: default; opacity: 0.6; }
+
+@media (pointer: coarse) {
+  .rail-link { min-height: 44px; }
+  .rail-search { min-height: 44px; }
+  .rail-foot-link { min-height: 44px; }
+  .rail-user { min-height: 52px; }
+  .rail-btn { min-width: 44px; min-height: 44px; }
+}
+
+/* Collapsed rail (DeskOverview .d-root:has(.d-railc:checked)). Phones keep the stacked rail and ignore it. */
+@media (min-width: 821px) {
+  .rail[data-collapsed='true'] { width: 76px; }
+  .rail[data-collapsed='true'] .rail-label,
+  .rail[data-collapsed='true'] .rail-group-name,
+  .rail[data-collapsed='true'] .rail-logo-text,
+  .rail[data-collapsed='true'] .rail-chev { display: none; }
+  .rail[data-collapsed='true'] .rail-top { flex-direction: column; gap: 10px; }
+  .rail[data-collapsed='true'] .rail-logo { padding: 0; }
+  .rail[data-collapsed='true'] .rail-link,
+  .rail[data-collapsed='true'] .rail-search,
+  .rail[data-collapsed='true'] .rail-foot-link { justify-content: center; padding: 0; }
+  .rail[data-collapsed='true'] .rail-badge {
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    min-width: 18px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .rail[data-collapsed='true'] .rail-badge-dot {
+    top: 8px;
+    right: 14px;
+    width: 10px;
+    height: 10px;
+    min-width: 0;
+    padding: 0;
+  }
+}
+
+@media (min-width: 3200px) {
+  .rail { height: calc(100vh / 1.5); }
+  .rail-col { min-height: max(640px, calc(100vh / 1.5)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail, .rail-chevron, .rail-mark g, .rail-link, .rail-foot-link, .rail-btn { transition: none; }
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 64px;
+  padding: 10px 40px;
+  border-bottom: 1px solid var(--hair);
+}
+.topbar-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.topbar-state { color: var(--ink); font-weight: 600; }
+.topbar-uptime {
+  padding-left: 10px;
+  border-left: 1px solid var(--hair);
+}
+.topbar-uptime span { font-family: var(--font-mono); color: var(--ink); }
+.topbar-user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.3;
+  font-size: 14px;
+}
+.topbar-user-name { font-weight: 600; color: var(--ink); }
+.topbar-user-role { font-size: 13px; color: var(--mute); }
+
+@media (max-width: 820px) {
+  .shell { flex-direction: column; }
+  .rail {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .rail-col { min-height: 0; padding: 12px 16px; }
+  .rail-btn { display: none; }
+  .rail-groups { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .rail-group { margin-top: 12px; }
+  .rail-foot { padding-top: 12px; flex-direction: row; flex-wrap: wrap; gap: 0 20px; }
+  .rail-signout { width: auto; }
+  .rail-user { margin-top: 0; border-top: 0; }
+  .topbar { padding: 10px 16px; }
+  .shell-content { padding: 24px 16px; }
+}
+
+.shell-content:focus { outline: none; }
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 10;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--s2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus-visible { top: 8px; }

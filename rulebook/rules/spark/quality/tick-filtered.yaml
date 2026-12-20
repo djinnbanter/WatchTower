@@ -1,0 +1,18 @@
+# The profiler only kept ticks over a length threshold.
+id: spark.quality.tick-filtered
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.quality.tick_threshold_ms
+  above: 0
+result:
+  verdict: tick_filtered
+  severity: info
+  data:
+    family: spark.quality-tick-filtered
+text:
+  title: The capture kept only slow ticks
+  summary: "Spark was set to keep only ticks over a threshold, so the profile skips normal ticks."

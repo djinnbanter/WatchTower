@@ -1,0 +1,43 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "block": {
+      "entries": [
+        {
+          "confidence": "high",
+          "extra": [],
+          "fix_copy": "Hey FriendName — the server rejected your join (mismatched channels).\n\nAsk the admin if you need the pack download.",
+          "key": "mismatched_channel|FriendName|modmenu",
+          "kind": "mismatched_channel",
+          "missing": [],
+          "platform": "neoforge",
+          "player": "FriendName",
+          "reason": "mismatched channels",
+          "sample_line": "FriendName lost connection: mismatched channels: [modmenu:main]",
+          "suppressed_client_only": [
+            {
+              "bucket": "likely_removable",
+              "mod_id": "modmenu"
+            }
+          ],
+          "time": "2026-07-21T11:00:00Z",
+          "vs_known_good": false,
+          "wrong_version": []
+        }
+      ],
+      "new_count": 1,
+      "scanned_at": "2026-07-21T12:00:00Z"
+    },
+    "player_safe_copy": "Hey FriendName — the server rejected your join (mismatched channels).\n\nAsk the admin if you need the pack download."
+  },
+  "case": "join-analyze-client-only-suppressed",
+  "kind": "join_analyze",
+  "limits": {
+    "raw_time": "2026-07-21T11:00:00Z"
+  },
+  "normalised": [],
+  "now": "2026-07-21T12:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

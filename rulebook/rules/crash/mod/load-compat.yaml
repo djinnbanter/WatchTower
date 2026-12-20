@@ -1,0 +1,23 @@
+# A known compatibility clash: a mod touches the block state neighbour table that FerriteCore replaced.
+id: crash.mod.load-compat
+shows_on: crashes
+priority: 890
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.text.scan
+      regex: 'populateNeighborTable|state neighbor table directly'
+    - fact: crash.text.scan
+      regex: '(?i)ferritecore'
+result:
+  type: mod_load_compat
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: Two mods do not work together.
+tests:
+  - must_match: [crash-mod-load-compat]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]

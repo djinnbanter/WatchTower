@@ -1,0 +1,7 @@
+[12:00:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--nogui]
+[12:00:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.5+11-LTS
+[12:00:03] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModListHandler/LOADING]: Found 18 mod files
+[12:00:07] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[12:00:08] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[12:00:09] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[12:00:14] [Server thread/INFO] [minecraft/DedicatedServer]: Done (5.120s)! For help, type "help"

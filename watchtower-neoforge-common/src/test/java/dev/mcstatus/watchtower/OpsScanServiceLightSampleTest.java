@@ -82,6 +82,46 @@ class OpsScanServiceLightSampleTest {
         assertEquals(7, incident.get("chunks").getAsLong());
     }
 
+    @Test
+    void lagCapturePathReadsTailOnce() throws Exception {
+        String lag = Files.readString(
+                Path.of("src/main/java/dev/mcstatus/watchtower/LagSpikeDetector.java"),
+                StandardCharsets.UTF_8);
+        int from = lag.indexOf("OpsScanService.buildManualIncident(");
+        int to = lag.indexOf("LagIssueBuilder.buildNarrative");
+        assertTrue(from >= 0 && to > from);
+        assertFalse(lag.substring(from, to).contains("scanTail("),
+                "the capture path must reuse the context the incident build already read");
+
+        String ops = Files.readString(
+                Path.of("src/main/java/dev/mcstatus/watchtower/OpsScanService.java"),
+                StandardCharsets.UTF_8);
+        int start = ops.indexOf("Reads nothing live from the server");
+        int end = ops.indexOf("public static JsonObject writeIncident");
+        assertTrue(start >= 0 && end > start);
+        String body = ops.substring(start, end);
+        int reads = 0;
+        for (int at = body.indexOf("scanTail("); at >= 0; at = body.indexOf("scanTail(", at + 1)) {
+            reads++;
+        }
+        assertEquals(1, reads);
+    }
+
+    @Test
+    void configuredThrottleIncidentCarriesLogContext() throws Exception {
+        Path logs = serverDir.resolve("logs");
+        Files.createDirectories(logs);
+        Files.writeString(logs.resolve("latest.log"),
+                "[12Jun2024 10:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game\n",
+                StandardCharsets.UTF_8);
+        JsonObject incident = OpsScanService.buildManualIncident(
+                new StubContext(serverDir), null, "auto_mspt",
+                new LiveMetricsService.EntitySnapshot(-1, -1, null, -1), 0, List.of(), 80.0, 50.0, RulebookRuntime.limits(), 1000);
+        assertTrue(incident.has("context"));
+        assertTrue(incident.getAsJsonObject("context").has("log_tail"));
+        assertTrue(incident.getAsJsonObject("context").getAsJsonArray("log_tail").toString().contains("Saved the game"));
+    }
+
     private static WatchtowerSample.Sample emptySample() {
         return new WatchtowerSample.Sample(
                 50, 20, 0, -1, -1, 0, List.of(),
@@ -109,7 +149,7 @@ class OpsScanServiceLightSampleTest {
         }
 
         @Override
-        public boolean runConsoleCommand(String command) {
+        public boolean runSparkCommand(dev.mcstatus.watchtower.runtime.SparkCommand command) {
             return false;
         }
 

@@ -1,47 +1,42 @@
-# Script failed silently
+# Script Failed Silently
 
-**Script / datapack / KubeJS errors that never crash the server** often scroll off `latest.log` within minutes. Watchtower watches the log on the usual Scanning cadence and raises them as continuous [[Issues]] so they stay visible.
+Some script, datapack and KubeJS errors never crash the server. They print once and scroll out of `latest.log`. This page is for an admin who runs scripts or datapacks and wants those errors to stay visible. WatchTower reads the log on each scan and raises them as issues.
 
----
+WatchTower does not edit scripts or datapacks.
 
-## What gets detected
+## What it detects
 
 | Kind | Typical trigger | Severity |
 |------|-----------------|----------|
-| **KubeJS** | `[KubeJS…/]` ERROR / Exception / failed | warning |
-| **CraftTweaker** | `[CraftTweaker…]` ERROR lines | warning |
-| **Datapack JSON** | `Couldn't parse data file` / `Couldn't parse element` | warning |
-| **/reload failed** | `Failed to execute reload` / `Reload failed` | info |
+| KubeJS | A `[KubeJS...]` line with ERROR, Exception or failed. | Warning |
+| CraftTweaker | A `[CraftTweaker...]` ERROR line, often naming a `scripts/*.zs` file and a line. | Warning |
+| Datapack JSON | `Couldn't parse data file` or `Couldn't parse element`. | Warning |
+| Reload failed | `Failed to execute reload` or `Reload failed`. | Info |
 
-When the failing **path** (and optional **line**) appears on the **same log line** as the trigger, the Issue message includes it — for example:
-
-> KubeJS script error — `kubejs/server_scripts/machines.js:42`
-
-Path capture is best-effort and same-line only. If the script path only appears on a later stack-trace line, the Issue is still raised, but without a path.
-
-Watchtower does **not** edit scripts or datapacks for you.
-
----
+When the failing file and line sit on the same log line as the error, the issue message includes them. For example: KubeJS script error, `kubejs/server_scripts/machines.js:42`. If the path appears only on a later stack-trace line, the issue is still raised, without a path.
 
 ## Where you see it
 
-- [[Issues]] → Active → **Warning** (script & datapack failures land here by severity)
-- Primary action opens [[Logs]]
-- Issue id shape: `SILENT_FAIL:{kind}:{path-or-hash}`
+- **Issues**, in the Active list. The titles are KubeJS script error, CraftTweaker script error, Datapack JSON failed to parse and /reload command failed.
+- The issue's action, **Open Logs**, takes you to [[Logs]].
+- The issue id has the form `issue.script.<kind>`. Older ids that began `SILENT_FAIL:` are moved to the new form automatically.
 
-Entries age out of ops-cache after about **7 days** without a re-hit, then the continuous Issue resolves.
+An entry ages out after 7 days without a repeat. The issue then resolves. The seven days are fixed and have no setting.
 
----
+## Fix a silent failure
 
-## What to do
+1. Open the reported file, if one is named, and fix the syntax, the missing item or the bad JSON.
+2. Run `/reload`, or the mod's own reload command. For KubeJS on 1.21.1 use `/kubejs reload server-scripts`, then read `logs/kubejs/server.log`.
+3. Check [[Logs]] to confirm the error is gone.
+4. Mark the issue **Reviewed** or hide it once you have dealt with it.
 
-1. Open the reported path (when present) and fix the syntax / missing item / bad JSON
-2. Run `/reload` (or the mod’s reload command) and confirm the error is gone from Logs
-3. Mark the Issue **Reviewed** or **Hide** if you already handled it
+## Turn it off
 
-Kill-switch: `SILENT_FAIL_DETECT_ENABLED` (default `true`) — see [[Configuration]].
+| Key | Default | Effect |
+|-----|---------|--------|
+| `SILENT_FAIL_DETECT_ENABLED` | `true` | When false, these errors are not raised as issues. |
 
----
+See [[Configuration]].
 
 ## Related
 
@@ -49,3 +44,4 @@ Kill-switch: `SILENT_FAIL_DETECT_ENABLED` (default `true`) — see [[Configurati
 - [[Logs]]
 - [[Mods]]
 - [[Configuration]]
+- [[Join-Clinic]]

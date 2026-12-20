@@ -1,0 +1,15 @@
+# At least one sticky-lag episode after players left.
+id: insight.lag.sticky-sessions
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: insights.sticky.episode_count
+  above: 0
+result:
+  severity: warning
+text:
+  title: Post-session sticky lag detected
+  summary: "The server stayed slow after players left."

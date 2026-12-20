@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "silent_fail.kind": "known.ecliptic-map-config",
+    "silent_fail.mod": "eclipticseasons",
+    "silent_fail.severity": "warning",
+    "silent_fail.location": "eclipticseasons"
+  }
+}

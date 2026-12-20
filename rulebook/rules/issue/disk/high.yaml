@@ -1,0 +1,21 @@
+# The server volume is at or over the disk warning limit (85 percent by default).
+# This is the old report check DISK_HIGH. The report raises it; the live scan never runs this rule.
+id: issue.disk.high
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.disk.use_pct
+      above: 0
+    - fact: report.disk.use_pct
+      at_least: {limit: limit.band.disk_pct.danger}
+result:
+  severity: warning
+  link: backups
+  window: report
+text:
+  title: Disk almost full
+  summary: "Disk usage is {report.disk.use_pct}% on the server volume."

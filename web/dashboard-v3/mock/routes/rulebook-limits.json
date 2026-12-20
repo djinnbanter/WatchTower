@@ -1,0 +1,14 @@
+{
+  "limits": [
+    { "name": "limit.band.tps.warn", "value": 18, "source": "built-in" },
+    { "name": "limit.band.tps.danger", "value": 16, "source": "built-in" },
+    { "name": "limit.band.mspt.warn", "value": 40, "source": "built-in" },
+    { "name": "limit.band.mspt.danger", "value": 50, "source": "built-in" },
+    { "name": "limit.band.heap_pct.warn", "value": 85, "source": "built-in" },
+    { "name": "limit.band.heap_pct.danger", "value": 90, "source": "built-in" },
+    { "name": "limit.band.disk_pct.warn", "value": 75, "source": "built-in" },
+    { "name": "limit.band.disk_pct.danger", "value": 85, "source": "built-in" },
+    { "name": "limit.band.thermal_c.warn", "value": 85, "source": "built-in" },
+    { "name": "limit.band.thermal_c.danger", "value": 95, "source": "built-in" }
+  ]
+}

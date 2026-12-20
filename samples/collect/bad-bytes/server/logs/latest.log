@@ -1,0 +1,6 @@
+[26Jul2026 16:40:11.870] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21
+[26Jul2026 16:40:36.537] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[26Jul2026 16:41:06.849] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (30.183s)!€ For help, type "help"
+[26Jul2026 16:42:00.000] [Serverÿ thread/INFO] [minecraft/MinecraftServer]: Steve joined the game
+[26Jul2026 16:43:00.000] [Server thread/ERROR] [minecraft/]: Failed to start something
+[26Jul2026 16:44:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: ÃStopping server

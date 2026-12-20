@@ -1,0 +1,123 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "scans": [
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 0,
+            "players": 2,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 100.0,
+            "write_mb_s": 8.0,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {
+            "chunk_save_backlog:minecraft:overworld": 1
+          },
+          "classifiers": [],
+          "meters": {
+            "chunk_growth_label": "Steady",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 600,
+            "write_await_ms": 100.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 1
+      },
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 0,
+            "players": 2,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 100.0,
+            "write_mb_s": 8.0,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {
+            "chunk_save_backlog:minecraft:overworld": 2
+          },
+          "classifiers": [],
+          "meters": {
+            "chunk_growth_label": "Steady",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 600,
+            "write_await_ms": 100.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 2
+      },
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 0,
+            "players": 2,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 100.0,
+            "write_mb_s": 8.0,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {
+            "chunk_save_backlog:minecraft:overworld": 3
+          },
+          "classifiers": [
+            {
+              "detail": "Disk write latency is 100 ms (about 8.0 MB/s) — chunk saves look backed up.",
+              "dimension": "minecraft:overworld",
+              "evidence": {
+                "write_await_ms": 100.0,
+                "write_mb_s": 8.0,
+                "write_warn_ms": 50.0
+              },
+              "headline": "Chunk save backlog (writes slow)",
+              "kind": "chunk_save_backlog",
+              "next_steps": [
+                "Wait for world saves to finish before restarting.",
+                "Avoid restarting mid-flush when the disk is this busy.",
+                "If this keeps happening, pause heavy worldgen."
+              ],
+              "sustained_scans": 3
+            }
+          ],
+          "meters": {
+            "chunk_growth_label": "Steady",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 600,
+            "write_await_ms": 100.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 3
+      }
+    ]
+  },
+  "case": "world-signals-chunk-save-backlog",
+  "kind": "world_signals",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

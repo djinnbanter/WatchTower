@@ -1,0 +1,9 @@
+{
+  "route": "/api/mods/modrinth-text",
+  "fields": {
+    "body": ["string","null"],
+    "mod": ["string"],
+    "url": ["string","null"],
+    "why": {"types":["string"],"optional":true}
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schema": "crash-shared-checks-v1",
+  "note": "Input text is lower-case, as both sides pass it. Java: CrashSharedChecksTest. DR: tools/test-crash-shared-checks.mjs.",
+  "oom": [
+    {
+      "text": "java.lang.outofmemoryerror: java heap space",
+      "expect": true
+    },
+    {
+      "text": "gc overhead limit exceeded",
+      "expect": true
+    },
+    {
+      "text": "outofmemoryerror: direct buffer memory",
+      "expect": true
+    },
+    {
+      "text": "unable to create new native thread",
+      "expect": true
+    },
+    {
+      "text": "native memory allocation (mmap) failed to map 4096 bytes",
+      "expect": true
+    },
+    {
+      "text": "there is insufficient memory for the java runtime environment to continue",
+      "expect": true
+    },
+    {
+      "text": "direct buffer pool is busy",
+      "expect": false
+    },
+    {
+      "text": "a plain null pointer exception",
+      "expect": false
+    }
+  ],
+  "nativeOom": [
+    {
+      "text": "native memory allocation (mmap) failed",
+      "expect": true
+    },
+    {
+      "text": "insufficient memory for the java runtime environment",
+      "expect": true
+    },
+    {
+      "text": "unable to create new native thread",
+      "expect": false
+    },
+    {
+      "text": "java heap space",
+      "expect": false
+    }
+  ],
+  "modLoad": [
+    {
+      "combined": "modloadingcrash in examplemod",
+      "failure": null,
+      "exception": null,
+      "expect": true
+    },
+    {
+      "combined": "mod loading has failed",
+      "failure": null,
+      "exception": null,
+      "expect": true
+    },
+    {
+      "combined": "something modloadingexception something",
+      "failure": null,
+      "exception": null,
+      "expect": true
+    },
+    {
+      "combined": "fmlmodloading went wrong",
+      "failure": null,
+      "exception": null,
+      "expect": true
+    },
+    {
+      "combined": "mod loading error",
+      "failure": null,
+      "exception": null,
+      "expect": true
+    },
+    {
+      "combined": "plain text",
+      "failure": "Mod examplemod has failed to load",
+      "exception": null,
+      "expect": true
+    },
+    {
+      "combined": "plain text",
+      "failure": null,
+      "exception": "net.neoforged.fml.ModLoadingException",
+      "expect": true
+    },
+    {
+      "combined": "plain text",
+      "failure": null,
+      "exception": "net.neoforged.fml.ModException",
+      "expect": true
+    },
+    {
+      "combined": "plain text",
+      "failure": "Something unrelated broke",
+      "exception": null,
+      "expect": false
+    },
+    {
+      "combined": "plain text",
+      "failure": "   ",
+      "exception": null,
+      "expect": false
+    },
+    {
+      "combined": "plain text",
+      "failure": null,
+      "exception": "java.lang.NullPointerException",
+      "expect": false
+    }
+  ],
+  "narrator": [
+    {
+      "name": "fml banner failure message",
+      "row": {
+        "failure_message": "Missing or unsupported mandatory dependencies: create >=6.0"
+      },
+      "expectCause": "Unknown"
+    },
+    {
+      "name": "duplicate registry entry",
+      "row": {
+        "failure_message": "Duplicate registry entry minecraft:stone",
+        "exception": "java.lang.IllegalStateException"
+      },
+      "expectCause": "Unknown"
+    },
+    {
+      "name": "class file version",
+      "row": {
+        "failure_message": "Unsupported class file major version 69",
+        "summary": "Exception in server tick loop"
+      },
+      "expectCause": "Java version too new"
+    },
+    {
+      "name": "modloadingexception with message",
+      "row": {
+        "exception": "net.neoforged.fml.ModLoadingException",
+        "failure_message": "x"
+      },
+      "expectCause": "Mod failed to load"
+    },
+    {
+      "name": "24a: failure message alone is not mod-load",
+      "row": {
+        "file": "crash-odd.txt",
+        "summary": "Something odd happened",
+        "failure_message": "See stack below",
+        "exception": "java.lang.IllegalStateException: odd"
+      },
+      "expectCause": "Unknown"
+    }
+  ]
+}

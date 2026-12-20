@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+      "\tat com.example.examplemod.client.ExampleScreen.<clinit>(ExampleScreen.java:12)"
+    ],
+    "crash.text.failure": [
+      "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+      "\tat com.example.examplemod.client.ExampleScreen.<clinit>(ExampleScreen.java:12)"
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+/* Storage page: the space map and its details. The disk bar, free-space card and folder list reuse the in- classes from insights.css. */
+
+.st-space {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gap-3);
+}
+
+/* Map on the left, details on the right once the card is wide enough; below the map otherwise. */
+.st-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-gap-4);
+  align-items: start;
+}
+.st-split > .st-details { margin-top: 0; }
+@media (min-width: 1180px) {
+  .st-split { grid-template-columns: minmax(0, 1fr) 280px; }
+  .st-split > .st-details { position: sticky; top: var(--sp-gap-4); }
+}
+
+.st-map-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gap-2);
+  min-width: 0;
+}
+
+.st-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-gap-1) var(--sp-gap-4);
+  font-size: 13px;
+  color: var(--body);
+}
+.st-legend li { display: inline-flex; align-items: center; gap: var(--sp-gap-1); }
+.st-legend-note { color: var(--mute); }
+.st-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.25); }
+
+.st-map-host { min-width: 0; }
+.st-map {
+  position: relative;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.st-tile-slot { position: absolute; }
+.st-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 2px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+}
+.st-tile:hover { box-shadow: inset 0 0 0 2px rgb(var(--ink-rgb) / 0.55); }
+.st-tile-on { box-shadow: inset 0 0 0 2px var(--ink); }
+.st-tile:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -4px; }
+.st-tile-name {
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-tile-size {
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-tip {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: 220px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-gap-2) var(--sp-gap-3);
+  background: var(--s2);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 13px;
+  pointer-events: none;
+}
+.st-tip span { color: var(--body); }
+.st-tip .st-tip-hint { color: var(--mute); }
+
+.st-details { margin-top: var(--sp-gap-3); min-width: 0; }
+.st-details-kind { margin: 0; display: flex; align-items: center; gap: var(--sp-gap-1); font-size: 13px; color: var(--mute); }
+.st-details-name { margin: var(--sp-gap-1) 0 0; font-size: 18px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.st-details-facts { margin: var(--sp-gap-3) 0 0; display: grid; gap: var(--sp-gap-2); }
+.st-details-facts div { display: flex; justify-content: space-between; gap: var(--sp-gap-3); font-size: 14px; }
+.st-details-facts dt { color: var(--mute); }
+.st-details-facts dd { margin: 0; font-family: var(--font-mono); color: var(--ink); }
+.st-details-path { margin: var(--sp-gap-3) 0 0; overflow-wrap: anywhere; }
+.st-details .in-actions { margin-top: var(--sp-gap-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-tile { transition: none; }
+}

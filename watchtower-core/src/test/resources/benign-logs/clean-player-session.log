@@ -1,0 +1,7 @@
+[12:00:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--nogui]
+[12:00:10] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[12:00:14] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.210s)! For help, type "help"
+[12:01:05] [Server thread/INFO] [minecraft/MinecraftServer]: ExamplePlayer joined the game
+[12:05:42] [Server thread/INFO] [minecraft/MinecraftServer]: <ExamplePlayer> hello world
+[12:08:19] [Server thread/INFO] [minecraft/MinecraftServer]: ExamplePlayer lost connection: Disconnected
+[12:08:19] [Server thread/INFO] [minecraft/MinecraftServer]: ExamplePlayer left the game

@@ -1,5 +1,8 @@
 package dev.mcstatus.watchtower.core.auth;
 
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
+
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.io.IOException;
@@ -28,7 +31,7 @@ public final class AuthKeyStore {
             Files.createDirectories(keyPath.getParent());
             byte[] generated = new byte[KEY_BYTES];
             RANDOM.nextBytes(generated);
-            Files.write(keyPath, generated);
+            SafeFiles.write(keyPath, generated, Durability.SYNC, true);
             AuthFilePermissions.restrictToOwner(keyPath);
             this.masterKey = generated;
         }

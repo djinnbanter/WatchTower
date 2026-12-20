@@ -1,0 +1,21 @@
+# At least one busy chunk is farther from every player than the distance cut.
+id: spark.entity.distant-hotspots
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.entity.distant_count
+      above: 0
+    - fact: spark.entity.worst_distance
+      present: true
+result:
+  verdict: distant_hotspots
+  severity: info
+  data:
+    family: spark.entity-distant-hotspots
+text:
+  title: Busy chunks were far from online players
+  summary: "Busy chunks sit far from every player."

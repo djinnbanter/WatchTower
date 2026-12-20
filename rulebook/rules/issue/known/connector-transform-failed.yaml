@@ -1,0 +1,36 @@
+# Comes from the known-issue entry connector-transform-failed (rulebook/lists/log-known-issues.yaml). One row for the whole log, with a count and the first three jar names.
+id: issue.known.connector-transform-failed
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.connector-transform-failed
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Connector could not convert {silent_fail.count:plural:Fabric jar:Fabric jars}"
+  summary: "Sinytra Connector hit an error converting {silent_fail.count:plural:Fabric jar:Fabric jars}. For example {silent_fail.examples}."
+  fix_steps:
+    - "Back up the server first."
+    - "Check each named mod page for a NeoForge version, or take the jar out of the server mods folder."
+    - "If it is a client-only mod, remove it from the server."
+tests:
+  - must_match: [known-connector-transform-failed]
+  - must_not_match: [known-connector-transform-failed-near-miss]

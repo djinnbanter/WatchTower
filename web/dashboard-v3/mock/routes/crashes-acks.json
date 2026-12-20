@@ -1,0 +1,52 @@
+{
+  "acknowledged_crashes": {
+    "crash-2026-10-20_21.12.37-server.txt": {
+      "acked_at": "2026-10-22T18:10:00Z",
+      "ackedAt": "2026-10-22T18:10:00Z",
+      "by": "ella",
+      "category": "memory",
+      "plain_english": "Raised heap from 10 GB to 14 GB."
+    },
+    "crash-2026-10-12_20.31.14-server.txt": {
+      "acked_at": "2026-10-22T18:10:00Z",
+      "ackedAt": "2026-10-22T18:10:00Z",
+      "by": "ella",
+      "category": "memory",
+      "plain_english": "Raised heap from 10 GB to 14 GB."
+    },
+    "crash-2026-10-10_04.12.18-server.txt": {
+      "acked_at": "2026-10-11T09:15:00Z",
+      "ackedAt": "2026-10-11T09:15:00Z",
+      "by": "ella",
+      "category": "watchdog",
+      "plain_english": "Chunky pregen hang; scheduled outside peak hours."
+    },
+    "crash-2026-09-26_20.41.55-server.txt": {
+      "acked_at": "2026-09-27T10:00:00Z",
+      "ackedAt": "2026-09-27T10:00:00Z",
+      "by": "ella",
+      "category": "watchdog",
+      "plain_english": "AE2 network rebuild hang; stable since."
+    }
+  },
+  "acknowledged_groups": {
+    "host_resource|-|java.lang.OutOfMemoryError|-": {
+      "acked_at": "2026-10-22T18:10:00Z",
+      "ackedAt": "2026-10-22T18:10:00Z",
+      "by": "ella",
+      "member_count": 2
+    },
+    "watchdog_pregen|chunky|org.popcraft.chunky.GenerationTask|chunky": {
+      "acked_at": "2026-10-11T09:15:00Z",
+      "ackedAt": "2026-10-11T09:15:00Z",
+      "by": "ella",
+      "member_count": 1
+    },
+    "watchdog|ae2|appeng.me.service.PathingService|ae2": {
+      "acked_at": "2026-09-27T10:00:00Z",
+      "ackedAt": "2026-09-27T10:00:00Z",
+      "by": "ella",
+      "member_count": 1
+    }
+  }
+}

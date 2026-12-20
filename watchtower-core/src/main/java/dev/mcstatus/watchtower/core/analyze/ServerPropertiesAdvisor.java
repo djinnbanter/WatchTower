@@ -4,6 +4,14 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import dev.mcstatus.watchtower.core.findings.AdviceDecision;
+import dev.mcstatus.watchtower.core.findings.AdviceFallback;
+import dev.mcstatus.watchtower.core.findings.AdviceRules;
+import dev.mcstatus.watchtower.core.rulebook.FactCatalogue;
+import dev.mcstatus.watchtower.core.rulebook.Facts;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -23,7 +31,8 @@ public final class ServerPropertiesAdvisor {
     public static final String VERDICT_CONSIDER_RAISING = "consider_raising";
     public static final String VERDICT_UNKNOWN = "unknown";
 
-    private static final Set<String> ADVISED_KEYS = Set.of(
+    /** Listed order is the display order. Set.of would reshuffle rows on every JVM start. */
+    private static final Set<String> ADVISED_KEYS = java.util.Collections.unmodifiableSet(new java.util.LinkedHashSet<>(java.util.List.of(
             "view-distance",
             "simulation-distance",
             "player-idle-timeout",
@@ -36,7 +45,7 @@ public final class ServerPropertiesAdvisor {
             "use-native-transport",
             "spawn-protection",
             "pause-when-empty-seconds",
-            "rate-limit");
+            "rate-limit")));
 
     private ServerPropertiesAdvisor() {
     }
@@ -88,15 +97,37 @@ public final class ServerPropertiesAdvisor {
 
     /**
      * Advise on selected (or full) properties. Only emits rows for keys present in {@code props}
-     * that are in the advised performance set.
+     * that are in the advised performance set. Each row's verdict is decided by the
+     * {@code advice.properties.settings-*} rules; a row whose rules give no usable answer keeps the frozen verdict.
+     * Tests only: this reads the built-in book alone. Production passes the live limits.
      */
     public static JsonArray advise(JsonObject props, HostSignals host) {
+        return advise(props, host, LimitResolver.bookOnly(RulebookService.builtinBook()));
+    }
+
+    /** Same, with the bands read from {@code limits} (the caller's resolver) instead of the built-in book. */
+    public static JsonArray advise(JsonObject props, HostSignals host, LimitResolver limits) {
+        return assemble(props, host, limits);
+    }
+
+    /**
+     * Today's advice, frozen. It is the answer of last resort for each row, and the reference a test compares the
+     * rules against. It goes with the Java advisor (R15).
+     */
+    static JsonArray frozenAdvise(JsonObject props, HostSignals host) {
+        return assemble(props, host, null);
+    }
+
+    private static JsonArray assemble(JsonObject props, HostSignals host, LimitResolver limits) {
         JsonArray out = new JsonArray();
         if (props == null || props.entrySet().isEmpty()) {
             return out;
         }
         HostSignals signals = host != null ? host : HostSignals.empty();
-        DistancePlan distances = planDistances(props, signals);
+        DistancePlan distances = planDistances(props, signals, limits);
+        int simLowerAbove = simLowerAbove(limits);
+        int simRaiseMax = band(limits, "simulation_distance.raise_max", 3);
+        int viewRaiseMax = band(limits, "view_distance.raise_max", 3);
 
         for (String key : orderedKeys(props)) {
             if (!ADVISED_KEYS.contains(key) || !props.has(key) || props.get(key).isJsonNull()) {
@@ -104,8 +135,8 @@ public final class ServerPropertiesAdvisor {
             }
             String current = primitiveString(props.get(key));
             JsonObject row = switch (key) {
-                case "view-distance" -> adviseViewDistance(current, distances, signals);
-                case "simulation-distance" -> adviseSimulationDistance(current, distances, signals);
+                case "view-distance" -> adviseViewDistance(current, distances, signals, viewRaiseMax);
+                case "simulation-distance" -> adviseSimulationDistance(current, distances, simLowerAbove, simRaiseMax);
                 case "sync-chunk-writes" -> adviseSyncChunkWrites(current);
                 case "entity-broadcast-range-percentage" -> adviseEntityBroadcast(current, props, signals);
                 case "player-idle-timeout" -> adviseIdleTimeout(current, signals);
@@ -120,14 +151,118 @@ public final class ServerPropertiesAdvisor {
                 default -> null;
             };
             if (row != null) {
+                if (limits != null) {
+                    row.addProperty("verdict", ruledVerdict(key, row.get("verdict").getAsString(),
+                            rowBag(props, signals, distances, key, simLowerAbove), limits));
+                }
                 out.add(row);
             }
         }
         return out;
     }
 
-    /** Convenience: read selected props + host from a Spark profile and attach advice. */
+    // ---- the settings-advice verdicts, decided by advice.properties.settings-* rules ----------------
+
+    /** The advice family of the settings-advice rows. The startup-audit rows use their own. */
+    static final String FAMILY = "properties.settings";
+
+    private static final Set<String> CAN_LOWER = Set.of("view-distance", "simulation-distance",
+            "entity-broadcast-range-percentage", "max-chained-neighbor-updates", "network-compression-threshold",
+            "spawn-protection");
+    private static final Set<String> CAN_RAISE = Set.of("view-distance", "simulation-distance", "player-idle-timeout",
+            "network-compression-threshold", "max-tick-time", "use-native-transport", "pause-when-empty-seconds");
+
+    /** The facts {@link #rowBag} puts in the advice bag. A test checks this list against the bags. */
+    public static Set<String> factNames() {
+        return Set.of("properties.row.key", "properties.row.source", "properties.row.value_num",
+                "properties.row.value_bool", "properties.row.over_plan");
+    }
+
+    /** What the rules decide for one row. A fallback decision means the frozen verdict stands. */
+    static AdviceDecision decision(JsonObject props, HostSignals host, String key, LimitResolver limits) {
+        return AdviceRules.decide(FAMILY, rowBag(props, host, key), AdviceFallback.nothing(), limits);
+    }
+
+    static Facts rowBag(JsonObject props, HostSignals host, String key) {
+        HostSignals signals = host != null ? host : HostSignals.empty();
+        LimitResolver limits = LimitResolver.bookOnly(RulebookService.builtinBook());
+        return rowBag(props, signals, planDistances(props, signals, limits), key, simLowerAbove(limits));
+    }
+
+    /**
+     * The bag the rules read for one row: its key, the number or yes/no it holds (after the same per-key fallback
+     * the frozen code uses for a value that cannot be read), and, for the distances and the entity range, whether
+     * it is over the host-planned number. {@link #planDistances} stays Java: it is a sensor of the host.
+     */
+    private static Facts rowBag(JsonObject props, HostSignals host, DistancePlan plan, String key, int simLowerAbove) {
+        String current = primitiveString(props.get(key));
+        Facts.Builder bag = Facts.builder(FactCatalogue.builtin())
+                .put("properties.row.key", key)
+                .put("properties.row.source", "settings_advice");
+        String num = "properties.row.value_num";
+        switch (key) {
+            case "view-distance" -> {
+                int cur = parseInt(current, -1);
+                AdviceBags.putFinite(bag, num, cur).put("properties.row.over_plan", cur > plan.view());
+            }
+            case "simulation-distance" -> {
+                int cur = parseInt(current, -1);
+                AdviceBags.putFinite(bag, num, cur).put("properties.row.over_plan", simOverPlan(cur, plan, simLowerAbove));
+            }
+            case "entity-broadcast-range-percentage" -> {
+                int cur = parseInt(current, 100);
+                AdviceBags.putFinite(bag, num, cur)
+                        .put("properties.row.over_plan", cur > entityTarget(cur, props, host));
+            }
+            case "sync-chunk-writes", "use-native-transport" ->
+                    bag.put("properties.row.value_bool", parseBool(current, true));
+            case "player-idle-timeout", "pause-when-empty-seconds" ->
+                    AdviceBags.putFinite(bag, num, parseInt(current, -1));
+            case "max-chained-neighbor-updates" -> AdviceBags.putFinite(bag, num, parseLong(current, 1_000_000L));
+            case "network-compression-threshold" -> AdviceBags.putFinite(bag, num, parseInt(current, 256));
+            case "rate-limit" -> AdviceBags.putFinite(bag, num, parseInt(current, 0));
+            case "max-tick-time" -> AdviceBags.putFinite(bag, num, parseInt(current, 60000));
+            case "spawn-protection" -> AdviceBags.putFinite(bag, num, parseInt(current, 16));
+            default -> {
+            }
+        }
+        return bag.build();
+    }
+
+    /**
+     * The verdict the rules give, or {@code frozen} when they give no usable one: no rule answered, or the answer
+     * is a word this key cannot say.
+     */
+    private static String ruledVerdict(String key, String frozen, Facts bag, LimitResolver limits) {
+        AdviceDecision d = AdviceRules.decide(FAMILY, bag, AdviceFallback.nothing(), limits);
+        if (d.fromFallback()) {
+            return frozen;
+        }
+        String v = d.verdict();
+        boolean ok = VERDICT_FINE.equals(v)
+                || VERDICT_CONSIDER_LOWERING.equals(v) && CAN_LOWER.contains(key)
+                || VERDICT_CONSIDER_RAISING.equals(v) && CAN_RAISE.contains(key);
+        return ok ? v : frozen;
+    }
+
+    /** The entity range the plan keeps or cuts to. The frozen row and the bag both read it from here. */
+    private static int entityTarget(int cur, JsonObject props, HostSignals host) {
+        int view = parseInt(primitiveString(props.get("view-distance")), 10);
+        boolean pressure = host.cpuPct() >= 70 || host.msptP95() >= 40 || view >= 12;
+        int target = pressure && cur >= 100 ? (view >= 16 ? 50 : 75) : Math.min(cur, 100);
+        if (cur <= 100 && !pressure) {
+            target = cur;
+        }
+        return target;
+    }
+
+    /** Tests only: read selected props + host from a Spark profile and attach advice, with the built-in limits. */
     public static void attachToProfile(JsonObject profile) {
+        attachToProfile(profile, LimitResolver.bookOnly(RulebookService.builtinBook()));
+    }
+
+    /** Same, with the bands read from {@code limits} (the caller's resolver). */
+    public static void attachToProfile(JsonObject profile, LimitResolver limits) {
         if (profile == null) {
             return;
         }
@@ -137,7 +272,7 @@ public final class ServerPropertiesAdvisor {
             // Fall back to parsing full server.properties blob when selected is empty.
             selected = parseServerPropertiesBlob(object(capture, "server_configurations"));
         }
-        JsonArray advice = advise(selected, hostSignalsFromProfile(profile));
+        JsonArray advice = advise(selected, hostSignalsFromProfile(profile), limits);
         if (!advice.isEmpty()) {
             profile.add("settings_advice", advice);
         }
@@ -162,10 +297,35 @@ public final class ServerPropertiesAdvisor {
         return out;
     }
 
-    private record DistancePlan(int view, int sim, String bandView, String bandSim, List<String> drivers, String reason) {
+    private record DistancePlan(int view, int sim, String bandView, String bandSim, List<String> drivers, String reason,
+                                boolean pressure, int currentView) {
     }
 
-    private static DistancePlan planDistances(JsonObject props, HostSignals host) {
+    /** One band number: the live limit, or the built-in value when the frozen path runs without limits. */
+    private static int band(LimitResolver limits, String name, int builtin) {
+        return limits == null ? builtin : (int) Math.round(limits.value("limit.properties." + name));
+    }
+
+    private static int simLowerAbove(LimitResolver limits) {
+        return band(limits, "simulation_distance.lower_above", 10);
+    }
+
+    /**
+     * The simulation distance is over the plan when it is above the planned number and either the host is under
+     * pressure or it is past the usual line the startup audit uses, or it is above the view distance. A calm host with 9 or 10 is fine, as the audit says.
+     */
+    private static boolean simOverPlan(int cur, DistancePlan plan, int lowerAbove) {
+        return cur > plan.sim() && (plan.pressure() || cur > lowerAbove || cur > plan.currentView());
+    }
+
+    private static DistancePlan planDistances(JsonObject props, HostSignals host, LimitResolver limits) {
+        int viewFineMin = band(limits, "view_distance.fine_min", 6);
+        int viewFineMax = band(limits, "view_distance.fine_max", 10);
+        int simFineMin = band(limits, "simulation_distance.fine_min", 4);
+        int simFineMax = band(limits, "simulation_distance.fine_max", 8);
+        int viewCalmMin = band(limits, "view_distance.raise_max", 3) + 1;
+        int simCalmMin = band(limits, "simulation_distance.raise_max", 3) + 1;
+        int viewLowerAbove = band(limits, "view_distance.lower_above", 10);
         int currentView = parseInt(primitiveString(props.get("view-distance")), 10);
         int currentSim = parseInt(primitiveString(props.get("simulation-distance")), Math.min(10, currentView));
 
@@ -207,12 +367,12 @@ public final class ServerPropertiesAdvisor {
                 drivers.add("tps");
             }
             if (cpuHot) {
-                reason.append(String.format(Locale.US, "CPU %.0f%% — prefer lowering simulation-distance first. ", host.cpuPct()));
+                reason.append(RulebookText.say("text.advice.reason_cpu", RulebookText.values("cpu", String.format(Locale.US, "%.0f", host.cpuPct()))));
             }
             if (host.msptP95() >= 40) {
-                reason.append(String.format(Locale.US, "MSPT p95 %.0fms — prefer lowering simulation-distance first. ", host.msptP95()));
+                reason.append(RulebookText.say("text.advice.reason_mspt", RulebookText.values("mspt", String.format(Locale.US, "%.0f", host.msptP95()))));
             } else if (host.tps() < 18 && !cpuHot) {
-                reason.append(String.format(Locale.US, "TPS %.1f — prefer lowering simulation-distance first. ", host.tps()));
+                reason.append(RulebookText.say("text.advice.reason_tps", RulebookText.values("tps", String.format(Locale.US, "%.1f", host.tps()))));
             }
         }
         if (memPressure) {
@@ -223,16 +383,14 @@ public final class ServerPropertiesAdvisor {
             if (host.ramPct() >= 85) {
                 drivers.add("ram");
             }
-            reason.append(String.format(Locale.US,
-                    "Memory pressure (heap %.0f%%, RAM %.0f%%) — lower view-distance. ",
-                    host.heapPct(), host.ramPct()));
+            reason.append(RulebookText.say("text.advice.reason_memory", RulebookText.values("heap", String.format(Locale.US, "%.0f", host.heapPct()),
+                    "ram", String.format(Locale.US, "%.0f", host.ramPct()))));
         }
         if (swapPressure) {
             view = Math.max(4, view - 2);
             sim = Math.max(3, sim - 1);
             drivers.add("swap");
-            reason.append(String.format(Locale.US,
-                    "Swap %.0f%% in use — cut distances more aggressively. ", host.swapPct()));
+            reason.append(RulebookText.say("text.advice.reason_swap", RulebookText.values("swap", String.format(Locale.US, "%.0f", host.swapPct()))));
         }
         if (host.players() > 0) {
             drivers.add("players");
@@ -245,16 +403,16 @@ public final class ServerPropertiesAdvisor {
         } else {
             // Calm: recommend current if already in a healthy band, else gently suggest the tier target
             // but never above current (we don't push people to raise without evidence).
-            if (currentView >= 4 && currentView <= 10) {
+            if (currentView >= viewCalmMin && currentView <= viewLowerAbove) {
                 view = currentView;
-            } else if (currentView > 10) {
+            } else if (currentView > viewLowerAbove) {
                 view = Math.min(view, currentView);
             } else {
                 view = Math.max(view, currentView);
             }
-            if (currentSim >= 3 && currentSim <= 8) {
+            if (currentSim >= simCalmMin && currentSim <= simFineMax) {
                 sim = Math.min(currentSim, view);
-            } else if (currentSim > 8) {
+            } else if (currentSim > simFineMax) {
                 sim = Math.min(sim, currentSim);
             }
         }
@@ -264,59 +422,85 @@ public final class ServerPropertiesAdvisor {
         sim = Math.max(3, Math.min(view, sim));
 
         if (reason.isEmpty()) {
-            reason.append("Based on player count and host memory for a modded dedicated server.");
+            reason.append(RulebookText.say("text.advice.reason_default", RulebookText.values()));
         }
 
         LinkedHashSet<String> unique = new LinkedHashSet<>(drivers);
         return new DistancePlan(
                 view,
                 sim,
-                "6–10",
-                "4–8",
+                viewFineMin + "–" + viewFineMax,
+                simFineMin + "–" + simFineMax,
                 List.copyOf(unique),
-                reason.toString().trim());
+                reason.toString().trim(),
+                cpuPressure || memPressure || swapPressure,
+                currentView);
     }
 
-    private static JsonObject adviseViewDistance(String current, DistancePlan plan, HostSignals host) {
+    private static JsonObject adviseViewDistance(String current, DistancePlan plan, HostSignals host, int raiseMax) {
         int cur = parseInt(current, -1);
-        String recommended = String.valueOf(plan.view());
         String verdict = VERDICT_FINE;
         if (cur > plan.view()) {
             verdict = VERDICT_CONSIDER_LOWERING;
-        } else if (cur >= 0 && cur < 4) {
+        } else if (cur >= 0 && cur <= raiseMax) {
             verdict = VERDICT_CONSIDER_RAISING;
         }
-        String detail = cur == plan.view()
-                ? "View distance " + current + " matches the adaptive target for this capture."
-                : plan.reason() + " Suggested view-distance=" + recommended + " (band " + plan.bandView() + ").";
-        return row("view-distance", "View distance", current, recommended, plan.bandView(), verdict, detail, plan.drivers());
+        // A fine row recommends what it already has. A raise row recommends a number above the current one.
+        String recommended = recommendedFor(verdict, current, plan.view(), cur, raiseMax);
+        String detail = detailFor(verdict, cur == plan.view(), "view", current, plan.reason(), recommended, plan.bandView());
+        return row("view-distance", RulebookText.say("text.advice.title_view_distance", RulebookText.values()), current, recommended, plan.bandView(), verdict, detail, plan.drivers());
     }
 
-    private static JsonObject adviseSimulationDistance(String current, DistancePlan plan, HostSignals host) {
+    private static JsonObject adviseSimulationDistance(String current, DistancePlan plan, int lowerAbove, int raiseMax) {
         int cur = parseInt(current, -1);
-        String recommended = String.valueOf(plan.sim());
         String verdict = VERDICT_FINE;
-        if (cur > plan.sim()) {
+        if (simOverPlan(cur, plan, lowerAbove)) {
             verdict = VERDICT_CONSIDER_LOWERING;
-        } else if (cur >= 0 && cur < 3) {
+        } else if (cur >= 0 && cur <= raiseMax) {
             verdict = VERDICT_CONSIDER_RAISING;
         }
-        String detail = cur == plan.sim()
-                ? "Simulation distance " + current + " matches the adaptive target for this capture."
-                : plan.reason() + " Suggested simulation-distance=" + recommended
-                + " (band " + plan.bandSim() + "). Keep sim ≤ view.";
-        return row("simulation-distance", "Simulation distance", current, recommended, plan.bandSim(),
+        String recommended = recommendedFor(verdict, current, plan.sim(), cur, raiseMax);
+        String detail = detailFor(verdict, cur == plan.sim(), "sim", current, plan.reason(), recommended, plan.bandSim());
+        return row("simulation-distance", RulebookText.say("text.advice.title_simulation_distance", RulebookText.values()), current, recommended, plan.bandSim(),
                 verdict, detail, plan.drivers());
+    }
+
+    /**
+     * The number a distance row shows as recommended. Fine: the current value. Raise: the plan number when it is above
+     * the current one, else one above the raise line (the startup audit names a band and no number). Lower: the plan.
+     */
+    private static String recommendedFor(String verdict, String current, int plan, int cur, int raiseMax) {
+        if (VERDICT_FINE.equals(verdict)) {
+            return current;
+        }
+        if (VERDICT_CONSIDER_RAISING.equals(verdict) && plan <= cur) {
+            return String.valueOf(raiseMax + 1);
+        }
+        return String.valueOf(plan);
+    }
+
+    // text-ids: text.advice.view_matches, text.advice.view_fine, text.advice.view_suggest
+    // text-ids: text.advice.sim_matches, text.advice.sim_fine, text.advice.sim_suggest
+    private static String detailFor(String verdict, boolean atPlan, String kind, String current, String reason,
+                                    String recommended, String band) {
+        if (VERDICT_FINE.equals(verdict)) {
+            return atPlan
+                    ? RulebookText.say("text.advice." + kind + "_matches", RulebookText.values("current", current))
+                    : RulebookText.say("text.advice." + kind + "_fine", RulebookText.values("current", current, "band", band));
+        }
+        return RulebookText.say("text.advice." + kind + "_suggest",
+                RulebookText.values("reason", reason, "recommended", recommended, "band", band));
     }
 
     private static JsonObject adviseSyncChunkWrites(String current) {
         boolean on = parseBool(current, true);
-        String recommended = "false";
-        String verdict = on ? VERDICT_CONSIDER_LOWERING : VERDICT_FINE;
+        // D1 (R24): true is the safe default and is never advised against; false is allowed, with a caution sentence.
+        String recommended = "true";
+        String verdict = VERDICT_FINE;
         String detail = on
-                ? "sync-chunk-writes=true can stutter the tick loop on dedicated hosts — consider false (Paper already forces this)."
-                : "Async chunk writes (false) — fine for dedicated servers.";
-        return row("sync-chunk-writes", "Sync chunk writes", current, recommended, "false",
+                ? RulebookText.say("text.advice.sync_on", RulebookText.values())
+                : RulebookText.say("text.advice.sync_off", RulebookText.values());
+        return row("sync-chunk-writes", RulebookText.say("text.advice.title_sync_chunk_writes", RulebookText.values()), current, recommended, "true",
                 verdict, detail, List.of());
     }
 
@@ -324,10 +508,7 @@ public final class ServerPropertiesAdvisor {
         int cur = parseInt(current, 100);
         int view = parseInt(primitiveString(props.get("view-distance")), 10);
         boolean pressure = host.cpuPct() >= 70 || host.msptP95() >= 40 || view >= 12;
-        int target = pressure && cur >= 100 ? (view >= 16 ? 50 : 75) : Math.min(cur, 100);
-        if (cur <= 100 && !pressure) {
-            target = cur;
-        }
+        int target = entityTarget(cur, props, host);
         String recommended = String.valueOf(target);
         String verdict = cur > target ? VERDICT_CONSIDER_LOWERING : VERDICT_FINE;
         List<String> drivers = new ArrayList<>();
@@ -340,11 +521,11 @@ public final class ServerPropertiesAdvisor {
             }
         }
         String detail = cur > 100
-                ? "Entity broadcast above 100% tracks farther than default and can cost more in dense areas."
+                ? RulebookText.say("text.advice.entity_above_default", RulebookText.values())
                 : (cur > target
-                ? "With high view-distance/CPU pressure, consider lowering entity broadcast toward " + recommended + "%."
-                : "Entity broadcast " + current + "% is in a common range.");
-        return row("entity-broadcast-range-percentage", "Entity broadcast range", current, recommended,
+                ? RulebookText.say("text.advice.entity_lower", RulebookText.values("recommended", recommended))
+                : RulebookText.say("text.advice.entity_ok", RulebookText.values("current", current)));
+        return row("entity-broadcast-range-percentage", RulebookText.say("text.advice.title_entity_broadcast", RulebookText.values()), current, recommended,
                 "50–100", verdict, detail, drivers);
     }
 
@@ -354,21 +535,25 @@ public final class ServerPropertiesAdvisor {
         String verdict = cur == 0 ? VERDICT_CONSIDER_RAISING : VERDICT_FINE;
         List<String> drivers = host.players() > 0 ? List.of("players") : List.of();
         String detail = cur == 0
-                ? "player-idle-timeout=0 never kicks AFK players — they can keep chunks loaded. Consider 30–60 minutes."
-                : "Idle kick is enabled (" + current + " minutes).";
-        return row("player-idle-timeout", "Player idle timeout", current, recommended, "30–60",
+                ? RulebookText.say("text.advice.idle_never", RulebookText.values())
+                : RulebookText.say("text.advice.idle_on", RulebookText.values("current", current));
+        return row("player-idle-timeout", RulebookText.say("text.advice.title_idle_timeout", RulebookText.values()), current, recommended, "30–60",
                 verdict, detail, drivers);
     }
 
     private static JsonObject adviseChainedNeighbor(String current) {
-        int cur = parseInt(current, 1_000_000);
-        String recommended = cur >= 500_000 ? "100000" : current;
-        String verdict = cur >= 500_000 ? VERDICT_CONSIDER_LOWERING : VERDICT_FINE;
-        String detail = cur >= 500_000
-                ? "Neighbor-update chain limit " + current + " is very high — consider 100000 to limit redstone/hopper storms."
-                : "Neighbor-update chain limit looks reasonable.";
-        return row("max-chained-neighbor-updates", "Max chained neighbor updates", current, recommended,
-                "100000", verdict, detail, List.of());
+        long cur = parseLong(current, 1_000_000L);
+        boolean high = cur > 1_000_000;
+        boolean off = cur < 0;
+        String recommended = high || off ? "1000000" : current;
+        String verdict = high || off ? VERDICT_CONSIDER_LOWERING : VERDICT_FINE;
+        String detail = high
+                ? RulebookText.say("text.advice.chained_high", RulebookText.values("current", current))
+                : off
+                        ? RulebookText.say("text.advice.chained_off", RulebookText.values("current", current))
+                        : RulebookText.say("text.advice.chained_ok", RulebookText.values());
+        return row("max-chained-neighbor-updates", RulebookText.say("text.advice.title_chained_neighbor", RulebookText.values()), current, recommended,
+                "1000000", verdict, detail, List.of());
     }
 
     private static JsonObject adviseCompression(String current) {
@@ -380,12 +565,14 @@ public final class ServerPropertiesAdvisor {
         } else if (cur >= 64 && cur <= 512) {
             recommended = current;
         }
-        String detail = cur == 0
-                ? "Compression is off (0). Consider 256 to reduce bandwidth."
+        String detail = cur == -1
+                ? RulebookText.say("text.advice.compression_disabled", RulebookText.values())
+                : cur == 0
+                ? RulebookText.say("text.advice.compression_off", RulebookText.values())
                 : (cur > 1024
-                ? cur + " is high — packets compress less often. Consider 256."
-                : "Compression threshold " + current + " is in a common range.");
-        return row("network-compression-threshold", "Network compression", current, recommended, "256",
+                ? RulebookText.say("text.advice.compression_high", RulebookText.values("cur", cur))
+                : RulebookText.say("text.advice.compression_ok", RulebookText.values("current", current)));
+        return row("network-compression-threshold", RulebookText.say("text.advice.title_compression", RulebookText.values()), current, recommended, "256",
                 verdict, detail, List.of());
     }
 
@@ -400,10 +587,12 @@ public final class ServerPropertiesAdvisor {
             recommended = current;
         }
         String verdict = (cur == -1 || cur >= 60000) ? VERDICT_FINE : VERDICT_CONSIDER_RAISING;
-        String detail = (cur == -1 || cur >= 60000)
-                ? "Watchdog headroom looks fine for modded dedicated servers."
-                : cur + "ms is below 60000 — the watchdog can kill a modded server during heavy ticks.";
-        return row("max-tick-time", "Max tick time", current, recommended, "60000 or -1",
+        String detail = cur == -1
+                ? RulebookText.say("text.advice.tick_off", RulebookText.values())
+                : cur >= 60000
+                ? RulebookText.say("text.advice.tick_ok", RulebookText.values())
+                : RulebookText.say("text.advice.tick_low", RulebookText.values("cur", cur));
+        return row("max-tick-time", RulebookText.say("text.advice.title_max_tick_time", RulebookText.values()), current, recommended, RulebookText.say("text.advice.band_max_tick_time", RulebookText.values()),
                 verdict, detail, List.of());
     }
 
@@ -412,9 +601,9 @@ public final class ServerPropertiesAdvisor {
         String recommended = "true";
         String verdict = on ? VERDICT_FINE : VERDICT_CONSIDER_RAISING;
         String detail = on
-                ? "Native transport enabled — fine on Linux."
-                : "Consider use-native-transport=true on Linux for optimized networking.";
-        return row("use-native-transport", "Native transport", current, recommended, "true",
+                ? RulebookText.say("text.advice.native_on", RulebookText.values())
+                : RulebookText.say("text.advice.native_off", RulebookText.values());
+        return row("use-native-transport", RulebookText.say("text.advice.title_native_transport", RulebookText.values()), current, recommended, "true",
                 verdict, detail, List.of());
     }
 
@@ -422,8 +611,8 @@ public final class ServerPropertiesAdvisor {
         String v = current == null ? "" : current.trim().toLowerCase(Locale.ROOT);
         String recommended = ("lz4".equals(v) || "deflate".equals(v)) ? current : "deflate";
         String verdict = VERDICT_FINE;
-        String detail = "deflate is the common default; lz4 is fine on modern JVMs.";
-        return row("region-file-compression", "Region file compression", current, recommended, "deflate",
+        String detail = RulebookText.say("text.advice.region_detail", RulebookText.values());
+        return row("region-file-compression", RulebookText.say("text.advice.title_region_compression", RulebookText.values()), current, recommended, "deflate",
                 verdict, detail, List.of());
     }
 
@@ -431,13 +620,13 @@ public final class ServerPropertiesAdvisor {
         int cur = parseInt(current, 16);
         String recommended = current;
         String verdict = VERDICT_FINE;
-        String detail = "Spawn protection " + current + " is an ops choice — not a primary lag lever.";
+        String detail = RulebookText.say("text.advice.spawn_ok", RulebookText.values("current", current));
         if (cur > 32) {
             recommended = "16";
             verdict = VERDICT_CONSIDER_LOWERING;
-            detail = "Large spawn-protection radii rarely help performance; 16 is a common default.";
+            detail = RulebookText.say("text.advice.spawn_large", RulebookText.values());
         }
-        return row("spawn-protection", "Spawn protection", current, recommended, "0–16",
+        return row("spawn-protection", RulebookText.say("text.advice.title_spawn_protection", RulebookText.values()), current, recommended, "0–16",
                 verdict, detail, List.of());
     }
 
@@ -445,13 +634,13 @@ public final class ServerPropertiesAdvisor {
         int cur = parseInt(current, -1);
         String recommended = current;
         String verdict = VERDICT_FINE;
-        String detail = "Pause-when-empty is an ops choice for idle hosts.";
+        String detail = RulebookText.say("text.advice.pause_ok", RulebookText.values());
         if (cur == 0) {
             recommended = "60";
             verdict = VERDICT_CONSIDER_RAISING;
-            detail = "Consider pausing when empty to free idle CPU (e.g. 60 seconds).";
+            detail = RulebookText.say("text.advice.pause_zero", RulebookText.values());
         }
-        return row("pause-when-empty-seconds", "Pause when empty", current, recommended, "60 or -1",
+        return row("pause-when-empty-seconds", RulebookText.say("text.advice.title_pause_when_empty", RulebookText.values()), current, recommended, RulebookText.say("text.advice.band_pause_when_empty", RulebookText.values()),
                 verdict, detail, List.of());
     }
 
@@ -459,8 +648,10 @@ public final class ServerPropertiesAdvisor {
         int cur = parseInt(current, 0);
         String recommended = current;
         String verdict = VERDICT_FINE;
-        String detail = "Packet rate-limit " + current + " — leave alone unless you are mitigating connection abuse.";
-        return row("rate-limit", "Rate limit", current, recommended, "0", verdict, detail, List.of());
+        String detail = cur > 0
+                ? RulebookText.say("text.advice.rate_limit_on", RulebookText.values("current", current))
+                : RulebookText.say("text.advice.rate_detail", RulebookText.values("current", current));
+        return row("rate-limit", RulebookText.say("text.advice.title_rate_limit", RulebookText.values()), current, recommended, "0", verdict, detail, List.of());
     }
 
     private static JsonObject row(
@@ -546,6 +737,17 @@ public final class ServerPropertiesAdvisor {
         }
         JsonPrimitive p = el.getAsJsonPrimitive();
         return p.isString() ? p.getAsString() : p.toString();
+    }
+
+    private static long parseLong(String raw, long fallback) {
+        if (raw == null || raw.isBlank()) {
+            return fallback;
+        }
+        try {
+            return Long.parseLong(raw.trim());
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 
     private static int parseInt(String raw, int fallback) {

@@ -1,0 +1,25 @@
+# The loader's own banner says a mod needs another mod that is missing or the wrong version.
+# This was the fml_missing_unsupported_dependencies pattern. It is a finding about the crash, not the kind: the
+# kind comes from crash.mod.load-dependency.
+# Same gate the loader log parser used: the banner sits on a log line ("]: ") and an indented detail line follows.
+# A banner alone, as in a healthy boot, is not a finding.
+id: crash.fml.missing-dependency
+replaces: fml_missing_unsupported_dependencies
+shows_on: crashes
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.text.scan
+  regex: '(?im)^[^\n]*\]: [^\n]*missing or unsupported mandatory dependencies:[^\n]*\r?\n(?:[ \t]|more details:[ \t\r]*$|a potential solution has been determined, this may resolve your problem:[ \t\r]*$)'
+result:
+  type: mod_load_dependency
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: The loader says a mod needs another mod that is missing or the wrong version.
+tests:
+  - must_match: [crash-fml-missing-dependency]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-fml-banner-no-continuation, crash-fml-optional-warning-healthy]

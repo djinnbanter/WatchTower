@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.live;
 
+import dev.mcstatus.watchtower.core.TestFolderFault;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -240,9 +241,9 @@ class LiveHistoryStreamWriteTest {
 
         LiveHistoryStore store = new LiveHistoryStore();
         store.configure(1, 24, 30, file);
-        Files.createDirectory(dir.resolve("live-history.json.tmp"));
-
-        assertThrows(IOException.class, store::flushToDisk);
+        try (TestFolderFault fault = TestFolderFault.denyNewFiles(dir)) {
+            assertThrows(IOException.class, store::flushToDisk);
+        }
         assertArrayEquals(before, Files.readAllBytes(file));
     }
 

@@ -1,0 +1,4 @@
+# Non-fatal native library probes that mods or vanilla log when an optional OS feature (like TTS) is absent.
+- name: list.native.benign_fallbacks
+  items:
+    - libflite.so

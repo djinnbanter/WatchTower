@@ -21,13 +21,13 @@ class JoinClinicConditionTest {
     @Test
     void detectEmitsJoinSyncAndOffIsEmpty() throws Exception {
         JsonObject cache = loadFixture("samples/fixtures/issues-live/join-sync-positive.json");
-        List<IssuesLiveRecord> on = JoinClinicCondition.detect(cache, true);
-        assertTrue(on.get(0).normalizedKey().startsWith("JOIN_SYNC"));
-        assertTrue(JoinClinicCondition.detect(cache, false).isEmpty());
+        List<IssuesLiveRecord> on = rows(cache, true);
+        assertTrue(on.get(0).normalizedKey().startsWith("ISSUE.JOIN."));
+        assertTrue(rows(cache, false).isEmpty());
     }
 
     @Test
-    void packReplacesJoinWords() throws Exception {
+    void packNoLongerReplacesJoinWords() throws Exception {
         IntelligencePackCatalog.install(new IntelligencePackSchema.LoadResult(
                 "published", "2",
                 java.util.List.of(new IntelligencePackSchema.Rule(
@@ -36,14 +36,21 @@ class JoinClinicConditionTest {
                 java.util.List.of()));
         try {
             JsonObject cache = loadFixture("samples/fixtures/issues-live/join-sync-positive.json");
-            List<IssuesLiveRecord> on = JoinClinicCondition.detect(cache, true);
-            assertTrue(on.get(0).normalizedKey().startsWith("JOIN_SYNC"));
-            assertEquals("Pack summary.", on.get(0).message());
-            assertEquals("Pack step.", on.get(0).fixSteps().get(0));
-            assertTrue(JoinClinicCondition.detect(cache, false).isEmpty());
+            List<IssuesLiveRecord> on = rows(cache, true);
+            assertTrue(on.get(0).normalizedKey().startsWith("ISSUE.JOIN."));
+            assertEquals("FriendName can't join — create, flywheel (mismatched channels)", on.get(0).message());
+            assertFalse(on.get(0).fixSteps().contains("Pack step."));
+            assertTrue(rows(cache, false).isEmpty());
         } finally {
             IntelligencePackCatalog.clearActive();
         }
+    }
+
+    /** The join rows the built-in rules raise (the old Java raiser is gone); off switches the check off. */
+    private static List<IssuesLiveRecord> rows(JsonObject cache, boolean joinClinic) {
+        return dev.mcstatus.watchtower.core.ops.LiveRuleSupport.raise(cache, List.of(),
+                new dev.mcstatus.watchtower.core.ops.DetectorSettings(true, true, true, true, joinClinic, true))
+                .stream().filter(r -> r.ruleId().startsWith("issue.join.")).toList();
     }
 
     private static JsonObject loadFixture(String relative) throws Exception {

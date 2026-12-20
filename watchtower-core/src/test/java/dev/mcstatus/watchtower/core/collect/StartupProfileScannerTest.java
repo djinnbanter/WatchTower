@@ -2,6 +2,7 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.collect.log.StartupProfileScanner;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -49,6 +50,20 @@ class StartupProfileScannerTest {
         assertEquals("wall_clock", profile.get("total_source").getAsString());
         assertTrue(profile.get("total_sec").getAsDouble() > 50.0);
         assertEquals(30.2, profile.get("vanilla_done_sec").getAsDouble(), 0.05);
+    }
+
+    @Test
+    void engineClassErrorGetsGenericDetail() {
+        List<String> lines = List.of(
+                "[26Jul2026 16:40:11.870] [main/INFO]: ModLauncher starting: java version 21",
+                "[26Jul2026 16:40:40.000] [Server thread/ERROR]: NoClassDefFoundError dev.mcstatus.watchtower.core.report.ReportEngine",
+                "[26Jul2026 16:41:06.849] [Server thread/INFO]: Done (30.183s)! For help, type \"help\"");
+        JsonObject profile = StartupProfileScanner.scan(lines);
+        JsonObject err = profile.getAsJsonArray("errors").get(0).getAsJsonObject();
+        assertEquals("watchtower", err.get("mod_id").getAsString());
+        assertEquals("WatchTower classified a serious boot-time mod error from the log."
+                + " Marked blocking because the server may not have reached Done! cleanly.",
+                err.get("detail").getAsString());
     }
 
     @Test

@@ -1,0 +1,18 @@
+# The JVM health check says garbage collection is holding the server back: the heap stays full after GC, or GC
+# pauses take a large share of the time. This is the old report check GC_PRESSURE. The report raises it and uses
+# the health check's own advice as the sentence; the live scan never runs this rule.
+id: issue.gc.pressure
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.gc.pressure
+  equals: true
+result:
+  severity: warning
+  window: report
+text:
+  title: Garbage collection is slowing the server
+  summary: The JVM health check says garbage collection is holding the server back.

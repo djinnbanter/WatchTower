@@ -1,0 +1,23 @@
+# Java 21 or newer on plain default flags, and garbage collection is not the limit: the defaults are fine.
+id: advice.gc.defaults-ok
+shows_on: advice
+priority: 450
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: gc.flags_profile
+      equals: default
+    - fact: gc.java_major
+      at_least: 21
+    - fact: gc.verdict
+      not_equals: gc_bound
+result:
+  severity: info
+  data:
+    family: gc.action
+    action: defaults_ok
+text:
+  title: Default flags are fine
+  summary: Java 21 and newer run well on their default settings. Only add tuned flags if Spark shows long garbage collection pauses.

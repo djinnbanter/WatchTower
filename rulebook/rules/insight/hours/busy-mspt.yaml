@@ -1,0 +1,18 @@
+# The busiest hour runs over 25 ms, and another correlation card exists.
+id: insight.hours.busy-mspt
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: insights.correlations.count
+      above: 0
+    - fact: insights.busy.top_avg_mspt
+      above: 25
+result:
+  severity: info
+text:
+  title: Peak hours carry higher tick cost
+  summary: "Your busiest hour averages over 25 ms per tick. A tick must stay under 50 ms to hold 20 TPS."

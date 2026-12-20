@@ -1,0 +1,315 @@
+/* Mods > Problems: header counts, one card per mod, folds. */
+
+.mp-phead {
+  padding: var(--sp-body-big) var(--sp-panel-x);
+  border-bottom: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gap-3);
+}
+
+/* One row: the three counts on the left, Check the log again on the right. */
+.mp-phead-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-gap-4);
+}
+
+.mp-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-gap-4) clamp(24px, 4vw, 48px);
+}
+
+.mp-count {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: var(--sp-gap-3);
+  border-left: 3px solid var(--hair);
+  min-width: 112px;
+}
+
+@media (max-width: 760px) {
+  /* Phone: the three counts share one row; the button goes under them. */
+  .mp-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-gap-3); width: 100%; }
+  .mp-count { min-width: 0; }
+}
+
+.mp-count-needs { border-left-color: var(--serious); }
+.mp-count-look { border-left-color: var(--needs); }
+.mp-count-safe { border-left-color: var(--line); }
+.mp-count-zero { border-left-color: var(--hair); }
+
+.mp-count-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-count-zero .mp-count-num { color: var(--mute); }
+
+.mp-count-label {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.mp-section {
+  margin: 0;
+  padding: var(--sp-body-top) var(--sp-panel-x) var(--sp-gap-2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border-top: 1px solid var(--hair);
+}
+
+.mp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mp-card {
+  padding: var(--sp-row) var(--sp-panel-x);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gap-3);
+}
+
+.mp-card + .mp-card {
+  border-top: 1px solid var(--hair);
+}
+
+.mp-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-gap-2) var(--sp-gap-3);
+}
+
+.mp-card-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mp-card-count {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-reason {
+  margin: 0;
+  font-size: 15px;
+  line-height: var(--lh-long);
+  color: var(--body);
+  max-width: 68ch;
+}
+
+.mp-also {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--mute);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gap-1);
+}
+
+.mp-groups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--sp-gap-1) var(--sp-gap-4);
+}
+
+.mp-groups li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-gap-3);
+  padding: var(--sp-gap-1) 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14px;
+}
+
+.mp-group-name { color: var(--body); }
+
+.mp-group-count {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gap-3);
+}
+
+.mp-notes li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gap-1);
+  padding-left: var(--sp-gap-3);
+  border-left: 2px solid var(--hair);
+  font-size: 14px;
+  color: var(--body);
+}
+
+.mp-note-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.mp-note-title { color: var(--ink); font-weight: 600; }
+.mp-note-detail { color: var(--body); }
+
+.mp-tech {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-gap-3);
+}
+
+.mp-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-gap-3) var(--sp-gap-4);
+}
+
+.mp-fold {
+  padding: var(--sp-gap-2) var(--sp-panel-x);
+  border-top: 1px solid var(--hair);
+}
+
+.mp-fold .mp-card { padding-left: 0; padding-right: 0; }
+.mp-fold-note { margin: 0 0 var(--sp-gap-2); }
+
+.mp-tools-body { padding-top: var(--sp-gap-2); }
+
+@media (max-width: 640px) {
+  .mp-card-count { margin-left: 0; }
+}
+
+/* One-line rows. A row opens in place. */
+.mp-section-count { margin-left: var(--sp-gap-2); font-family: var(--font-mono); color: var(--body); }
+.mp-shared { padding: var(--sp-row) var(--sp-panel-x); border-top: 1px solid var(--hair); background: rgb(var(--ink-rgb) / 0.03); }
+.mp-shared-title { margin: 0 0 var(--sp-gap-2); font-size: 13px; font-weight: 700; color: var(--mute); }
+.mp-rows { list-style: none; margin: 0; padding: 0; }
+.mp-row { border-top: 1px solid var(--hair); }
+.mp-row-head {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 14rem) max-content minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: var(--sp-gap-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--sp-gap-2) var(--sp-panel-x);
+  box-sizing: border-box;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.mp-row-head:hover { background: rgb(var(--ink-rgb) / 0.04); }
+.mp-row-head:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+.mp-row-name { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-row-lines { font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mp-row-reason { font-size: 14px; color: var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-row-chev {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--mute);
+  border-bottom: 2px solid var(--mute);
+  transform: rotate(45deg);
+  justify-self: center;
+}
+.mp-row[data-open] .mp-row-chev { transform: rotate(-135deg); }
+.mp-row-body { padding: var(--sp-gap-2) var(--sp-panel-x) var(--sp-row); display: flex; flex-direction: column; gap: var(--sp-gap-3); }
+.mp-ids { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--sp-gap-1); font-size: 13px; }
+.mp-ids li { display: flex; flex-direction: column; }
+@media (max-width: 760px) {
+  .mp-row-head {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    grid-template-areas: "tag chev" "name name" "lines lines" "reason reason";
+    row-gap: var(--sp-gap-1);
+  }
+  .mp-row-head .k-tag { grid-area: tag; justify-self: start; }
+  .mp-row-chev { grid-area: chev; }
+  .mp-row-name { grid-area: name; white-space: normal; }
+  .mp-row-lines { grid-area: lines; }
+  .mp-row-reason { grid-area: reason; white-space: normal; }
+}
+
+/* Open row: is this my problem, then a table of the mods the recipes point at. Ids sit in the table, never in a sentence. */
+.mp-lead { margin: 0; font-size: 16px; font-weight: 600; line-height: var(--lh-long); color: var(--ink); max-width: 68ch; }
+.mp-why { margin: 0; font-size: 14px; line-height: var(--lh-long); color: var(--mute); max-width: 68ch; }
+.mp-steps { margin: 0; font-size: 14px; font-weight: 400; color: var(--body); }
+
+/* Same look as the Updates facts panel: square, hairline rows, muted labels, numbers right-aligned. */
+.mp-pt { border: 1px solid var(--line); border-radius: 0; background: var(--bg); overflow-x: auto; }
+.mp-pt[data-scroll] { max-height: 440px; overflow-y: auto; }
+.mp-pt:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.mp-pt-table { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--body); }
+.mp-pt-table th {
+  position: sticky; top: 0; z-index: 1; background: var(--bg);
+  padding: 6px 10px; text-align: left; font-weight: 600; color: var(--mute); white-space: nowrap;
+  box-shadow: inset 0 -1px 0 var(--hair);
+}
+.mp-pt-table td { padding: 0 10px; height: 34px; border-top: 1px solid var(--hair); vertical-align: middle; }
+.mp-pt-table tbody tr:first-child td { border-top: 0; }
+.mp-pt-num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.mp-pt-table th.mp-pt-num { text-align: right; font-family: inherit; color: var(--mute); }
+.mp-pt-row { cursor: pointer; }
+.mp-pt-row:hover, .mp-pt-row:focus-within { background: rgb(var(--ink-rgb) / 0.05); }
+.mp-pt-row-plain td { color: var(--mute); }
+.mp-pt-btn {
+  display: inline-block; padding: 7px 0; border: 0; background: transparent;
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.mp-pt-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.mp-pt-status { white-space: nowrap; }
+.mp-pt-status-safe, .mp-pt-status-unknown { color: var(--mute); }
+.mp-pt-status-author { color: var(--needs); }
+.mp-pt-go { width: 1%; white-space: nowrap; text-align: right; color: var(--mute); }
+.mp-pt-row:hover .mp-pt-go, .mp-pt-row:focus-within .mp-pt-go { color: var(--ink); }
+@media (max-width: 760px) {
+  .mp-pt-table td, .mp-pt-table th { padding-left: 8px; padding-right: 8px; }
+  .mp-pt-status { white-space: normal; }
+  .mp-pt-go { font-size: 0; }
+  .mp-pt-go::after { content: '→'; font-size: 13px; }
+}
+
+/* Popup behind a row: filter, copy, then Recipe file | Missing item. */
+.mp-pl { display: flex; flex-direction: column; gap: var(--sp-gap-3); padding: 16px 24px 24px; }
+/* The filter stays at the top while the list scrolls under it. */
+.mp-pl-tools {
+  position: sticky; top: 0; z-index: 2; margin: -16px -24px 0; padding: 16px 24px 12px; background: var(--s1);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-gap-2) var(--sp-gap-3); border-bottom: 1px solid var(--hair);
+}
+@media (max-width: 760px) { .mp-pl { padding: 12px 16px 16px; } .mp-pl-tools { margin: -12px -16px 0; padding: 12px 16px 10px; } }
+.mp-pl-filter {
+  flex: 1 1 260px; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 0;
+  background: var(--bg); color: var(--ink); font: inherit; font-size: 14px;
+}
+.mp-pl-filter:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.mp-pl-note { margin: 0; font-size: 14px; color: var(--mute); }
+.mp-pl-cell { font-size: 13px; overflow-wrap: anywhere; }

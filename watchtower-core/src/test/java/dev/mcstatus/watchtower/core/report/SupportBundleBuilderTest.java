@@ -2,9 +2,14 @@ package dev.mcstatus.watchtower.core.report;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.mcstatus.watchtower.core.live.LiveHistoryFiles;
+import dev.mcstatus.watchtower.core.live.LiveHistoryStore;
+import dev.mcstatus.watchtower.core.report.support.SupportComposeOptions;
+import dev.mcstatus.watchtower.core.report.support.SupportComposer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,6 +43,20 @@ class SupportComposeOptionsTest {
 }
 
 class SupportRedactorTest {
+
+    @Test
+    void redactsDashedUuidGluedToWordCharacters() {
+        String id = "3f2a9c1e-4b6d-4e8a-9c0d-112233445566";
+        for (String[] c : new String[][] {
+                {"player_" + id, "player_"},
+                {id + "_old", "_old"},
+                {"Steve" + id, "Steve"}}) {
+            String out = SupportRedactor.redactText(c[0]);
+            assertFalse(out.contains(id), out);
+            assertTrue(out.contains("[UUID_REDACTED]"), out);
+            assertTrue(out.contains(c[1]), out);
+        }
+    }
 
     @Test
     void redactsSecretsAndIps() {
@@ -125,8 +144,7 @@ class SupportComposerV4Test {
         SupportComposer.ComposeResult result = SupportComposer.compose(new SupportComposer.ComposeRequest(
                 watchtower,
                 serverDir,
-                watchtower.resolve("ops-cache.json"),
-                watchtower.resolve("performance-rollups.json"),
+                SupportSources.forServer(serverDir, "files"),
                 "test-host",
                 "neoforge",
                 "none",
@@ -160,6 +178,45 @@ class SupportComposerV4Test {
     }
 
     @Test
+    void problemAndReadmeSentencesArePinned() throws Exception {
+        Path serverDir = temp.resolve("server3");
+        Path watchtower = serverDir.resolve("watchtower");
+        Files.createDirectories(watchtower);
+        Files.createDirectories(serverDir.resolve("logs"));
+        Files.writeString(watchtower.resolve("ops-cache.json"), "{\"issues_live\":[]}", StandardCharsets.UTF_8);
+        Files.writeString(serverDir.resolve("logs/latest.log"), "hello\n", StandardCharsets.UTF_8);
+        JsonObject optionsJson = new JsonObject();
+        optionsJson.addProperty("category", "crash");
+
+        SupportComposer.ComposeResult result = SupportComposer.compose(new SupportComposer.ComposeRequest(
+                watchtower,
+                serverDir,
+                SupportSources.forServer(serverDir, "files"),
+                "test-host",
+                "neoforge",
+                "none",
+                true,
+                15,
+                SupportComposeOptions.fromJson(optionsJson),
+                new SupportEnvironmentBuilder.Context("1.2.0", "1.21.1", "neoforge", null,
+                        "test-host", "none", true, "Linux", "amd64"),
+                null,
+                "1.2.0",
+                "1.21.1",
+                null));
+
+        try (ZipFile zip = new ZipFile(result.zipPath().toFile())) {
+            String problem = readEntry(zip, "PROBLEM.txt");
+            assertTrue(problem.startsWith(
+                    "WatchTower support \u2014 problem report\n===================================\n\n"), problem);
+            String readme = readEntry(zip, "README.txt");
+            assertTrue(readme.startsWith("WatchTower support bundle\n=========================\n\n"), readme);
+            assertTrue(readme.contains("\nWatchTower bug: PROBLEM.txt \u2192 environment.json"
+                    + " \u2192 watchtower/conf-redacted.conf \u2192 ops-cache\n"), readme);
+        }
+    }
+
+    @Test
     void hugeLogTailDoesNotLoadEntireFileAsList() throws Exception {
         Path serverDir = temp.resolve("server2");
         Path watchtower = serverDir.resolve("watchtower");
@@ -188,37 +245,40 @@ class SupportComposerV4Test {
         Files.createDirectories(wt);
         Files.writeString(wt.resolve("ops-cache.json"), "{\"crashes\":{\"entries\":[]}}", StandardCharsets.UTF_8);
         JsonObject catalog = SupportBundleCatalog.build(new SupportBundleCatalog.Request(
-                serverDir, wt.resolve("ops-cache.json"), null, null, null, null));
+                serverDir, SupportSources.forServer(serverDir, "files"), null));
         assertTrue(catalog.getAsJsonArray("logs").size() >= 1);
         assertEquals(4, catalog.get("bundle_version").getAsInt());
     }
 
     @Test
-    void catalogLiveHistoryRowCountsMainFileAndTail() throws Exception {
+    void catalogLiveHistoryRowSizesTheTextFromTheStore() throws Exception {
         Path serverDir = temp.resolve("server-live");
         Path wt = serverDir.resolve("watchtower");
         Files.createDirectories(wt);
         Path main = wt.resolve("live-history.json");
         Path tail = wt.resolve("live-history-tail.jsonl");
+
+        JsonObject none = liveHistoryRow(serverDir, wt, main);
+        assertFalse(none.get("present").getAsBoolean());
+
         Files.writeString(main, "{\"schema\":1,\"series\":{}}", StandardCharsets.UTF_8);
         Files.writeString(tail, "{\"s\":\"tps\",\"t\":1700000000,\"v\":20.0}\n", StandardCharsets.UTF_8);
-        Files.setLastModifiedTime(main, java.nio.file.attribute.FileTime.fromMillis(1_700_000_000_000L));
-        Files.setLastModifiedTime(tail, java.nio.file.attribute.FileTime.fromMillis(1_700_000_600_000L));
 
         JsonObject row = liveHistoryRow(serverDir, wt, main);
         assertTrue(row.get("present").getAsBoolean());
-        assertEquals(Files.size(main) + Files.size(tail), row.get("size").getAsLong());
-        assertEquals(1_700_000_600L, row.get("mtime").getAsLong());
+        StringWriter text = new StringWriter();
+        LiveHistoryStore.writeTo(text, LiveHistoryFiles.readMergedSnapshot(main));
+        assertEquals(text.toString().getBytes(StandardCharsets.UTF_8).length, row.get("size").getAsLong());
 
         Files.delete(main);
         JsonObject tailOnly = liveHistoryRow(serverDir, wt, main);
         assertTrue(tailOnly.get("present").getAsBoolean());
-        assertEquals(Files.size(tail), tailOnly.get("size").getAsLong());
+        assertTrue(tailOnly.get("size").getAsLong() > 0);
     }
 
     private static JsonObject liveHistoryRow(Path serverDir, Path wt, Path main) throws Exception {
         JsonObject catalog = SupportBundleCatalog.build(new SupportBundleCatalog.Request(
-                serverDir, wt.resolve("ops-cache.json"), null, main, null, null));
+                serverDir, SupportSources.forServer(serverDir, "files"), null));
         return catalog.getAsJsonObject("stores").getAsJsonObject("live_history");
     }
 
@@ -255,8 +315,7 @@ class SupportComposerV4Test {
         SupportComposer.ComposeResult result = SupportComposer.compose(new SupportComposer.ComposeRequest(
                 watchtower,
                 serverDir,
-                watchtower.resolve("ops-cache.json"),
-                watchtower.resolve("performance-rollups.json"),
+                SupportSources.forServer(serverDir, "files"),
                 "test-host",
                 "neoforge",
                 "none",

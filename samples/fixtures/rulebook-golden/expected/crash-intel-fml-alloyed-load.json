@@ -1,0 +1,58 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "mod",
+      "details": {
+        "exception_class": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException"
+      },
+      "failureKind": "mod_load_failed",
+      "fixHints": [
+        "Back up the server first. Then update or temporarily remove mod 'alloyed', and restart."
+      ],
+      "primaryModId": "alloyed",
+      "stallModId": null,
+      "suspectModId": "alloyed"
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Back up the server first. Then update or temporarily remove mod 'alloyed', and restart."
+      ],
+      "likelyCause": "Mod failed to load",
+      "manualReview": false,
+      "plainEnglish": "alloyed failed to load. The log says: \"Alloyed (alloyed) encountered an error while dispatching the net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event; java.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385\""
+    },
+    "parsed_report": {
+      "description": "Mod loading failures have occurred; consult the issue messages for more details",
+      "exception": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed",
+      "failure_detail": "alloyed: java.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385\njava.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385",
+      "failure_message": "Alloyed (alloyed) encountered an error while dispatching the net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event",
+      "mod_file": "alloyed-3.0.9+1.21.1-neoforge",
+      "primary_mod_id": "alloyed",
+      "root_exception": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed",
+      "stack_frames": [
+        {
+          "method": "TRANSFORMER/alloyed@3.0.9+1.21.1/com.molybdenum.alloyed.common.compat.farmersdelight.SteelKnifeDispenseBehaviour.register",
+          "mod_id": "alloyed",
+          "source": "SteelKnifeDispenseBehaviour.java:9"
+        }
+      ],
+      "summary": "Mod loading failures have occurred; consult the issue messages for more details"
+    }
+  },
+  "case": "crash-intel-fml-alloyed-load",
+  "kind": "crash_report",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

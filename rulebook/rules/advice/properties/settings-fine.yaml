@@ -1,0 +1,24 @@
+# Settings advice: every other row. Region compression is always fine. rate-limit is fine when it is 0 (advice.properties.rate-limit-on covers a positive value).
+id: advice.properties.settings-fine
+shows_on: advice
+priority: 500
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: properties.row.key
+      in: [view-distance, simulation-distance, player-idle-timeout, sync-chunk-writes, region-file-compression, entity-broadcast-range-percentage, max-chained-neighbor-updates, network-compression-threshold, max-tick-time, use-native-transport, spawn-protection, pause-when-empty-seconds]
+    - all:
+        - fact: properties.row.key
+          equals: rate-limit
+        - fact: properties.row.value_num
+          at_most: 0
+result:
+  verdict: fine
+  severity: info
+  data:
+    family: properties.settings
+text:
+  title: Setting is fine
+  summary: Nothing to change for this setting.

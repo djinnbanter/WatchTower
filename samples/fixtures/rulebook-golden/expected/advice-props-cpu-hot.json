@@ -1,0 +1,56 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "server_properties",
+    "result": [
+      {
+        "band": "6–10",
+        "detail": "CPU 85% — prefer lowering simulation-distance first. MSPT p95 48ms — prefer lowering simulation-distance first. Suggested view-distance=9 (band 6–10).",
+        "drivers": [
+          "cpu",
+          "mspt",
+          "tps",
+          "players"
+        ],
+        "key": "view-distance",
+        "recommended": "9",
+        "title": "View distance",
+        "value": "12",
+        "verdict": "consider_lowering"
+      },
+      {
+        "band": "4–8",
+        "detail": "CPU 85% — prefer lowering simulation-distance first. MSPT p95 48ms — prefer lowering simulation-distance first. Suggested simulation-distance=3 (band 4–8). Keep sim ≤ view.",
+        "drivers": [
+          "cpu",
+          "mspt",
+          "tps",
+          "players"
+        ],
+        "key": "simulation-distance",
+        "recommended": "3",
+        "title": "Simulation distance",
+        "value": "10",
+        "verdict": "consider_lowering"
+      },
+      {
+        "band": "true",
+        "detail": "sync-chunk-writes=true is the safe default: it protects the world if the server crashes. Turning it off can make saves faster on a slow disk, but a crash or power cut can then damage chunks. Only consider it if saves are lagging and you take regular backups.",
+        "drivers": [],
+        "key": "sync-chunk-writes",
+        "recommended": "true",
+        "title": "Sync chunk writes",
+        "value": "true",
+        "verdict": "fine"
+      }
+    ]
+  },
+  "case": "advice-props-cpu-hot",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

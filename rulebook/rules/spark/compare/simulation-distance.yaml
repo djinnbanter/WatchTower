@@ -1,0 +1,24 @@
+# The server is slow and simulation-distance is 12 or more: compare a lower value.
+id: spark.compare.simulation-distance
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: spark.system.tps_1m
+          below: {limit: limit.spark.tick_tps_warn}
+        - fact: spark.system.mspt_p95_1m
+          above: {limit: limit.spark.tick_mspt_warn}
+    - fact: spark.context.simulation_distance
+      at_least: 12
+result:
+  verdict: simulation_distance
+  severity: warning
+  data:
+    family: spark.rec-simulation-distance
+text:
+  title: Compare a lower simulation distance
+  summary: "Suggests testing a lower simulation-distance."

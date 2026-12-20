@@ -1,0 +1,84 @@
+{
+  "name": "comb-all-one-false",
+  "rule_yaml": "id: \"issue.conf.all-false\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  all:\n    - fact: \"crash.primary_mod_id\"\n      equals: \"create\"\n    - fact: \"mc.tps.overworld.mspt\"\n      above: 50\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "crash.primary_mod_id",
+        "type": "TEXT",
+        "unit": "mod id",
+        "drComputable": true
+      },
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/all-false.yaml",
+        "rule": {
+          "id": "issue.conf.all-false",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "all": [
+              {
+                "fact": "crash.primary_mod_id",
+                "equals": "create"
+              },
+              {
+                "fact": "mc.tps.overworld.mspt",
+                "above": 50
+              }
+            ]
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "crash.primary_mod_id": "create",
+    "mc.tps.overworld.mspt": 40
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

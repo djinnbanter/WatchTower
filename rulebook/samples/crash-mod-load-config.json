@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.20.1",
+    "loader": "forge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "jei"
+    ],
+    "crash.text.scan": [
+      "net.minecraftforge.fml.config.ConfigFileTypeHandler$ConfigLoadingException: Failed loading config file jei-server.toml of type SERVER for modid jei\nCaused by: ParsingException: Not enough data available (nightconfig)"
+    ]
+  }
+}

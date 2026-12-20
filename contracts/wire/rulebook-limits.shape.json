@@ -1,0 +1,10 @@
+{
+  "route": "/api/rulebook/limits",
+  "fields": {
+    "limits": ["array"],
+    "limits[]": ["object"],
+    "limits[].name": ["string"],
+    "limits[].source": ["string"],
+    "limits[].value": ["number"]
+  }
+}

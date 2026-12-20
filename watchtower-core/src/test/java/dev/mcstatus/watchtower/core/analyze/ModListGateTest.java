@@ -9,6 +9,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class ModListGateTest {
 
     @Test
+    void clientOnlyListHasNewIds() {
+        for (String id : new String[]{"entityculling", "immediatelyfast", "dynamic_fps"}) {
+            assertTrue(ModListGate.isBuiltinClientOnly(id), id);
+        }
+        assertFalse(ModListGate.isBuiltinClientOnly("trashslot"));
+        assertFalse(ModListGate.isBuiltinClientOnly("appleskin"));
+    }
+
+    @Test
     void kubejsAbsent_requiresModFalse() {
         JsonArray mods = new JsonArray();
         mods.add(mod("create", "6.0.0"));

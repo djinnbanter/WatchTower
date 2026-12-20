@@ -1,0 +1,26 @@
+# Carry On crashes while a block is carried (bad data inside it).
+id: crash.mod.carryon-potion
+shows_on: crashes
+priority: 825
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-carryon-potionlevel]
+  - must_not_match: [crash-carryon-other-near-miss, crash-other-unknown, crash-no-match-clean]
+when:
+  fact: crash.text.scan
+  regex: 'CarryOnCommon\.potionLevel'
+result:
+  type: mod_runtime
+  confidence: medium
+meta:
+  family: mod
+  primary_mod_id: carryon
+text:
+  title: Carry On crashed while someone was carrying a block
+  summary: Carry On 2.2.4 can crash the server while a player carries a chest or other block. It chokes on bad data inside the carried block.
+  fix_steps:
+    - Back up the world first.
+    - The author closed the matching reports when 2.2.5 came out and never named the exact fix. Update to 2.2.5 or newer.
+    - Carry On is needed on both the server and the clients.

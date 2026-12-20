@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "[08Nov2026 10:00:02.200] [main/WARN] [ModLoader/]: Unsupported installed optional dependencies:\n[08Nov2026 10:00:02.300] [main/INFO] [ModLoader/]: Loading 12 mods"
+    ]
+  }
+}

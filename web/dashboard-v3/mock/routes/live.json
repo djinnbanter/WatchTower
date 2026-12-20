@@ -1,0 +1,463 @@
+{
+  "hostname": "ironvale-mc",
+  "bandwidth": {
+    "interface": "eth0",
+    "rx_bytes": 48219021000,
+    "rx_mb_since_sample": 9,
+    "rx_mbps": 2.4,
+    "sample_age_sec": 30,
+    "tx_bytes": 94120312000,
+    "tx_mb_since_sample": 36,
+    "tx_mbps": 9.6
+  },
+  "chunky_pregen": {
+    "chunk_gen_failures": 0,
+    "cps_avg": 18.4,
+    "first": {
+      "chunks": 2475600,
+      "cps": 20.1,
+      "dimension": "minecraft:overworld",
+      "eta": "251:00:00",
+      "file": "latest.log",
+      "line": 412,
+      "pct": 12,
+      "quote": "[Chunky] Task running for minecraft:overworld. Processed: 2475600 chunks (12.0%)",
+      "rate": 20.1,
+      "time": "2026-10-31T20:15:00Z",
+      "total": 20630000
+    },
+    "hours_since_last": 0.01,
+    "last": {
+      "chunks": 8974050,
+      "cps": 18.4,
+      "dimension": "minecraft:overworld",
+      "eta": "176:00:00",
+      "file": "latest.log",
+      "line": 1840,
+      "pct": 43.5,
+      "quote": "[Chunky] Task running for minecraft:overworld. Processed: 8974050 chunks (43.5%)",
+      "rate": 18.4,
+      "time": "2026-10-31T21:45:00Z",
+      "total": 20630000
+    },
+    "pregen_active": true,
+    "pregen_paused": false
+  },
+  "cpu_count": 8,
+  "dh_pregen": {
+    "cps_avg": 9.2,
+    "first": null,
+    "hours_since_last": 0.02,
+    "last": {
+      "chunks": 47960,
+      "cps": 9.2,
+      "eta": "05:12:00",
+      "file": "latest.log",
+      "line": 1820,
+      "pct": 21.8,
+      "quote": "[Distant Horizons] LOD generation 21.8%",
+      "time": "2026-10-31T21:44:00Z",
+      "total": 220000
+    },
+    "pregen_active": true,
+    "pregen_paused": false
+  },
+  "disk_io": {
+    "device": "nvme0n1",
+    "latency_source": "proc_diskstats",
+    "read_bytes": 189402100000,
+    "read_mb_s": 2.4,
+    "reads_completed": 2140112,
+    "sample_age_sec": 30,
+    "source": "proc_diskstats",
+    "time_reading_ms": 812000,
+    "time_writing_ms": 1940000,
+    "write_await_ms": 1.8,
+    "write_bytes": 512004200000,
+    "write_mb_s": 11.2,
+    "writes_completed": 4920141
+  },
+  "java_rss_gb": 13.1,
+  "latest": {
+    "polled_at": "2026-10-31T21:45:30Z",
+    "mspt": 52,
+    "players_online": 27,
+    "max_players": 40,
+    "tps": 18.8,
+    "heap_mb": {
+      "used": 10608,
+      "max": 14336,
+      "pressure_pct": 74,
+      "after_gc_pct": 69
+    },
+    "host_cpu_pct": 44,
+    "cpu_count": 8,
+    "cpu_cores_used": 3.52,
+    "cpu_limit_cores": 8,
+    "cpu_source": "proc_stat",
+    "mem_used_gb": 14.2,
+    "mem_total_gb": 24,
+    "mem_available_gb": 9.8,
+    "java_rss_gb": 13.1,
+    "java_version": "21.0.5",
+    "gc_pause_pct": 1.8,
+    "chunks": 6420,
+    "entities": 5116,
+    "entities_age_sec": 30,
+    "disk_use_pct": 61,
+    "disk_free_gb": 387,
+    "disk_total_gb": 1000,
+    "disk_mount": "/srv",
+    "world_gb": 46.2,
+    "mods_gb": 0.42,
+    "server_dir_gb": 53.6,
+    "ram_source": "proc_meminfo",
+    "source": "live",
+    "storage_age_sec": 45,
+    "by_dimension": [
+      {
+        "id": "minecraft:overworld",
+        "label": "Overworld",
+        "gb": 35,
+        "path": "world/region"
+      },
+      {
+        "id": "minecraft:the_nether",
+        "label": "Nether",
+        "gb": 7.4,
+        "path": "world/DIM-1"
+      },
+      {
+        "id": "minecraft:the_end",
+        "label": "End",
+        "gb": 3.8,
+        "path": "world/DIM1"
+      }
+    ],
+    "by_mods": [
+      {
+        "id": "bluemap",
+        "label": "BlueMap web tiles",
+        "gb": 0.24,
+        "mb": 246,
+        "path": "bluemap/web"
+      },
+      {
+        "id": "spark",
+        "label": "Spark profiles",
+        "gb": 0.11,
+        "mb": 113,
+        "path": "config/spark"
+      },
+      {
+        "id": "watchtower",
+        "label": "WatchTower records",
+        "gb": 0.07,
+        "mb": 72,
+        "path": "watchtower"
+      }
+    ],
+    "jvm_gc": {
+      "allocation_rate_mb_s": 214.5,
+      "collectors": [
+        {
+          "count": 4812,
+          "count_delta": 14,
+          "name": "G1 Young Generation",
+          "time_delta_ms": 210,
+          "time_ms": 84210
+        },
+        {
+          "count": 2,
+          "count_delta": 0,
+          "name": "G1 Old Generation",
+          "time_delta_ms": 0,
+          "time_ms": 620
+        }
+      ],
+      "count_delta": 14,
+      "pause_ms_window": 210,
+      "pause_pct_of_wall": 1.8,
+      "pause_source": "delta"
+    },
+    "jvm_health_live": {
+      "advice": "Heap stays near 74% after saves; GC pauses remain healthy at 1.8%.",
+      "baseline_name": "Aikar's G1GC",
+      "baseline_variant": "large_heap",
+      "context": {
+        "java_major": 21,
+        "loader": "neoforge",
+        "mc_version": "1.21.1",
+        "xmx_gb": 14
+      },
+      "current_flags": "-Xms14G -Xmx14G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC",
+      "flags_coverage": {
+        "expected": 11,
+        "matched": 7
+      },
+      "flags_matched": [
+        "-XX:+UseG1GC",
+        "-XX:+ParallelRefProcEnabled",
+        "-XX:MaxGCPauseMillis=200",
+        "-XX:+UnlockExperimentalVMOptions",
+        "-XX:+DisableExplicitGC",
+        "-Xms14G",
+        "-Xmx14G"
+      ],
+      "flags_profile": "aikar",
+      "flags_source": "RuntimeMXBean",
+      "gc_pause_pct_of_wall": 1.8,
+      "heap_max_gb": 14,
+      "heap_pressure_pct": 74,
+      "heap_used_gb": 10.36,
+      "java_major": 21,
+      "java_version": "21.0.5",
+      "large_heap_overrides_ok": true,
+      "missing_flags": [
+        "-XX:+AlwaysPreTouch",
+        "-XX:G1NewSizePercent=40",
+        "-XX:G1MaxNewSizePercent=50",
+        "-XX:G1HeapRegionSize=16M"
+      ],
+      "missing_flags_paste": [
+        "-XX:+AlwaysPreTouch -XX:G1NewSizePercent=40 -XX:G1MaxNewSizePercent=50 -XX:G1HeapRegionSize=16M"
+      ],
+      "optional_zgc_flags": "-Xms14G -Xmx14G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch",
+      "raise_gc_pressure_issue": false,
+      "recommend_action": "complete_baseline",
+      "recommended_flags": "-Xms14G -Xmx14G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=40 -XX:G1MaxNewSizePercent=50 -XX:G1HeapRegionSize=16M",
+      "sampled_at": "2026-10-31T21:45:30Z",
+      "verdict": "consider",
+      "xms_equals_xmx": true,
+      "xmx_gb": 14
+    },
+    "watchtower_self": {
+      "avg_ms": 0.4,
+      "budget_ms": 5,
+      "last_ms": 0.3,
+      "max_ms": 1.9,
+      "over_budget": false,
+      "p95_ms": 0.8,
+      "samples": 2880
+    }
+  },
+  "ram_envelope": {
+    "envelope": "tight_fit",
+    "host_mem_gb": 24,
+    "outside_headroom_gb": 10,
+    "ram_source": "proc_meminfo",
+    "xmx_gb": 14
+  },
+  "retention_hours": 24,
+  "sample_interval_sec": 30,
+  "schema": 1,
+  "storage": {
+    "backups_gb": 158.9,
+    "backups_inside_server_dir": false,
+    "by_dimension": [
+      {
+        "id": "minecraft:overworld",
+        "label": "Overworld",
+        "gb": 35,
+        "path": "world/region"
+      },
+      {
+        "id": "minecraft:the_nether",
+        "label": "Nether",
+        "gb": 7.4,
+        "path": "world/DIM-1"
+      },
+      {
+        "id": "minecraft:the_end",
+        "label": "End",
+        "gb": 3.8,
+        "path": "world/DIM1"
+      }
+    ],
+    "by_logs": [
+      {
+        "id": "logs-archive",
+        "label": "Archived logs",
+        "gb": 0.36,
+        "mb": 368,
+        "path": "logs/*.log.gz"
+      },
+      {
+        "id": "latest-log",
+        "label": "latest.log",
+        "gb": 0.02,
+        "mb": 21,
+        "path": "logs/latest.log"
+      }
+    ],
+    "by_mods": [
+      {
+        "id":"mod-create",
+        "label":"create-1.21.1-6.0.6.jar",
+        "gb":0.06,
+        "mb":61,
+        "path":"mods/create-1.21.1-6.0.6.jar"
+      },
+      {
+        "id":"mod-biomesoplenty",
+        "label":"biomesoplenty-21.1.0.14.jar",
+        "gb":0.05,
+        "mb":51,
+        "path":"mods/biomesoplenty-21.1.0.14.jar"
+      },
+      {
+        "id":"mod-computercraft",
+        "label":"computercraft-1.121.0.jar",
+        "gb":0.04,
+        "mb":41,
+        "path":"mods/computercraft-1.121.0.jar"
+      },
+      {
+        "id":"mod-aeronautics",
+        "label":"aeronautics-1.3.2.jar",
+        "gb":0.04,
+        "mb":41,
+        "path":"mods/aeronautics-1.3.2.jar"
+      },
+      {
+        "id":"mod-architectury",
+        "label":"architectury-13.0.11.jar",
+        "gb":0.03,
+        "mb":31,
+        "path":"mods/architectury-13.0.11.jar"
+      },
+      {
+        "id":"mod-chunky",
+        "label":"chunky-1.4.23.jar",
+        "gb":0.03,
+        "mb":31,
+        "path":"mods/chunky-1.4.23.jar"
+      },
+      {
+        "id":"mods-small",
+        "label":"Mod jars under 20 MB (140)",
+        "gb":0.17,
+        "mb":174,
+        "path":"mods"
+      }
+    ],
+    "by_other": [
+      {
+        "id":"bluemap",
+        "label":"BlueMap web tiles",
+        "gb":3.9,
+        "mb":3994,
+        "path":"bluemap"
+      },
+      {
+        "id":"config-and-cache",
+        "label":"Configs and caches",
+        "gb":1,
+        "mb":1024,
+        "path":"config"
+      },
+      {
+        "id":"kubejs",
+        "label":"KubeJS scripts and assets",
+        "gb":0.4,
+        "mb":410,
+        "path":"kubejs"
+      },
+      {
+        "id":"journeymap",
+        "label":"JourneyMap server data",
+        "gb":0.35,
+        "mb":358,
+        "path":"journeymap"
+      },
+      {
+        "id":"datapacks",
+        "label":"Datapacks",
+        "gb":0.3,
+        "mb":307,
+        "path":"datapacks"
+      },
+      {
+        "id":"crash-reports",
+        "label":"Crash reports",
+        "gb":0.2,
+        "mb":205,
+        "path":"crash-reports"
+      },
+      {
+        "id":"watchtower",
+        "label":"WatchTower data",
+        "gb":0.18,
+        "mb":184,
+        "path":"watchtower"
+      },
+      {
+        "id":"defaultconfigs",
+        "label":"Default configs",
+        "gb":0.09,
+        "mb":92,
+        "path":"defaultconfigs"
+      },
+      {
+        "id":"ops-and-lists",
+        "label":"Ops and allow lists",
+        "gb":0.04,
+        "mb":41,
+        "path":"ops.json"
+      },
+      {
+        "id":"libraries",
+        "label":"Loader libraries",
+        "gb":0.06,
+        "mb":61,
+        "path":"libraries"
+      },
+      {
+        "id":"versions",
+        "label":"Game versions",
+        "gb":0.05,
+        "mb":51,
+        "path":"versions"
+      },
+      {
+        "id":"scripts",
+        "label":"Start scripts",
+        "gb":0.03,
+        "mb":31,
+        "path":"start.sh"
+      }
+    ],
+    "logs_bytes": 398458880,
+    "logs_gb": 0.38,
+    "logs_mb": 389,
+    "mods_bytes": 450971566,
+    "mods_gb": 0.42,
+    "mods_jars_gb": 0.42,
+    "other_gb": 6.6,
+    "server_dir_bytes": 57552561766,
+    "server_dir_gb": 53.6,
+    "total_gb": 1000,
+    "world_bytes": 49606872269,
+    "world_gb": 46.2
+  },
+  "thermal": {
+    "available": true,
+    "package_c": 68,
+    "ambient_c": 24,
+    "source": "sysfs",
+    "warn_threshold_c": 85,
+    "danger_threshold_c": 95,
+    "zones": [
+      {
+        "id": "hwmon0:pkg",
+        "label": "CPU package",
+        "c": 68
+      },
+      {
+        "id": "hwmon1:ambient",
+        "label": "Chassis ambient",
+        "c": 24
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "route": "/api/inbox",
+  "fields": {
+    "items": ["array"],
+    "items[]": ["object"],
+    "items[].body": ["string"],
+    "items[].created_at": {"types":["string"],"optional":true},
+    "items[].href": ["string"],
+    "items[].id": ["string"],
+    "items[].kind": ["string"],
+    "items[].meta": ["object"],
+    "items[].meta.calls": {"types":["array"],"optional":true},
+    "items[].meta.calls[]": ["string"],
+    "items[].meta.count": {"types":["number"],"optional":true},
+    "items[].meta.fingerprint": {"types":["string"],"optional":true},
+    "items[].meta.latest_compatible": {"types":["string"],"optional":true,"source":"live"},
+    "items[].meta.mod_id": {"types":["string"],"optional":true,"source":"live"},
+    "items[].meta.unreviewed": {"types":["number"],"optional":true},
+    "items[].severity": ["string"],
+    "items[].title": ["string"]
+  }
+}

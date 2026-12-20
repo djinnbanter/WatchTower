@@ -1,0 +1,29 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "lines": [
+      {
+        "hit": {
+          "confidence": "high",
+          "kind": "wrong_version",
+          "modIds": [
+            "fabric-api"
+          ],
+          "platform": "fabric",
+          "player": "FabricPlayer",
+          "reason": "Incompatible client: Mod mismatch: fabric-api@0.100.0 required, client has 0.99.0",
+          "sampleLine": "﻿[29Jul2026 20:17:03.789] [Server thread/INFO]: FabricPlayer lost connection: Incompatible client: Mod mismatch: fabric-api@0.100.0 required, client has 0.99.0"
+        },
+        "line": "﻿[29Jul2026 20:17:03.789] [Server thread/INFO]: FabricPlayer lost connection: Incompatible client: Mod mismatch: fabric-api@0.100.0 required, client has 0.99.0"
+      }
+    ]
+  },
+  "case": "join-sig-fabric-mod-rejection",
+  "kind": "join_signature",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

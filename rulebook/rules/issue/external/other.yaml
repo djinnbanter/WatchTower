@@ -1,0 +1,27 @@
+# The last stop was a kill from outside the server. This is the old live check EXTERNAL_KILL:<subtype>. Each kill has its own
+# time, so a second kill reopens a reviewed row. The words and steps come from the kill verdict in the ops cache.
+id: issue.external.other
+group: EXTERNAL_KILL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - not:
+        fact: external_kill.subtype
+        in: [oom, panel_watchdog]
+    - fact: external_kill.summary
+      present: true
+    - fact: external_kill.steps
+      present: true
+result:
+  severity: warning
+  key_suffix: [external_kill.subtype]
+  fingerprint: [external_kill.killed_at]
+text:
+  title: Server killed from outside
+  summary: "{external_kill.summary}"
+  fix_steps:
+    - "{external_kill.steps}"

@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "[12:00:00] [main/INFO]: Loading examplemod compat for othermod",
+      "[12:00:09] [Server thread/INFO]: Done (8.4s)! For help, type \"help\""
+    ],
+    "crash.text.failure": [
+      "[12:00:00] [main/INFO]: Loading examplemod compat for othermod",
+      "[12:00:09] [Server thread/INFO]: Done (8.4s)! For help, type \"help\""
+    ]
+  }
+}

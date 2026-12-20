@@ -1,0 +1,34 @@
+# Same as the hotspot rule, in a quiet healthy world with nobody on: the row is info.
+id: spark.entity.hotspots-quiet
+shows_on: advice
+priority: 120
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: spark.entity.hotspot_top_count
+          at_least: 100
+        - fact: spark.entity.hotspot_total
+          at_least: 100
+    - fact: spark.entity.hotspot_is_marker
+      equals: false
+    - all:
+        - fact: spark.entity.world_grade
+          equals: healthy
+        - fact: spark.context.players
+          at_most: 0
+        - fact: spark.entity.mspt_typical
+          at_most: 10
+        - fact: spark.entity.mspt_p95
+          at_most: 20
+result:
+  verdict: entity_hotspots
+  severity: info
+  data:
+    family: spark.entity-hotspots
+    variant: quiet_plain
+text:
+  title: One chunk is busy
+  summary: "The busiest chunk holds many entities, and the world is quiet."

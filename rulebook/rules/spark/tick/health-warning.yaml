@@ -1,0 +1,26 @@
+# Tick speed or tick time is over a warn limit. The row still carries the id spark.tick.health.
+id: spark.tick.health-warning
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: spark.tick.tps_1m
+      below: {limit: limit.spark.tick_tps_warn}
+    - fact: spark.tick.mspt_p95_1m
+      above: {limit: limit.spark.tick_mspt_warn}
+    - fact: spark.timeline.worst_mspt
+      at_least: {limit: limit.spark.tick_hitch_warn_ms}
+result:
+  verdict: tick_health
+  severity: warning
+  data:
+    family: spark.tick-health
+text:
+  title: Server tick health is degraded
+  summary: "Tick speed is low, tick time is high, or one tick was long in the last 5 minutes (it may have happened before this capture started), over the warn limits."
+tests:
+  - must_not_match_rule:
+      - { sample: spark-tick-long-capture-short, rule: spark.tick.health-warning }

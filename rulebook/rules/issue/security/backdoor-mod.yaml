@@ -1,0 +1,19 @@
+# A mod on the known backdoor list (list.mods.security_denylist) is installed. This is the old report check
+# SECURITY_BACKDOOR_MOD, and it stays critical. The report writes one row for all flagged mods, with the first
+# flagged mod's sentence; the live scan never runs this rule.
+id: issue.security.backdoor-mod
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.mod.backdoor_count
+  at_least: 1
+result:
+  severity: critical
+  link: mods
+  window: report
+text:
+  title: Known backdoor mod
+  summary: "Known backdoor mod detected in mods/."

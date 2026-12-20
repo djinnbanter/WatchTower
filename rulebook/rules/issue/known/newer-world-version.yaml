@@ -1,0 +1,30 @@
+# Paper's chunk system wrote this line; no NeoForge or vanilla line was found. applies_to stays all loaders because paper is not an allowed loader value. Paper refuses to load such a world, so the row is critical; it cannot fire on NeoForge.
+id: issue.known.newer-world-version
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.newer-world-version
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Paper found a world saved by a newer Minecraft version"
+  summary: "The server tried to load a chunk that a newer Minecraft version saved. This is a Paper message."
+  fix_steps:
+    - "Stop the server and make a full copy of the world folder."
+    - "Run the server on the Minecraft version that last saved the world, or newer. Do not force an older server to open it; chunks can be damaged."
+    - "If you must go back, restore a backup from before the upgrade. A world that a newer version saved once cannot safely go back by editing files."
+tests:
+  - must_match: [known-newer-world-version]
+  - must_not_match: [known-newer-world-version-near-miss]

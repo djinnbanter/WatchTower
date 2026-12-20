@@ -3,9 +3,9 @@ package dev.mcstatus.watchtower.core;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.analyze.PreCrashContextBuilder;
-import dev.mcstatus.watchtower.core.collect.CraftyCollector;
+import dev.mcstatus.watchtower.core.collect.panel.CraftyCollector;
 import dev.mcstatus.watchtower.core.live.LiveHistoryStore;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
@@ -116,5 +116,23 @@ class PreCrashContextBuilderTest {
     var dirs = CraftyCollector.discoverBackupDirs(configured, serverDir.toString());
     boolean hasDisco = dirs.stream().anyMatch(p -> p.toString().replace('\\', '/').contains("discopanel/backups"));
     assertTrue(hasDisco, "expected configured discopanel/backups in discovery: " + dirs);
+
+    Path relative = Files.createDirectory(serverDir.resolve("backups"));
+    ReportConfig relativeConfig = ReportConfig.builder()
+        .serverDir(serverDir.toString())
+        .backupDir("backups")
+        .backupDirs("backups")
+        .lookbackHours(24)
+        .build();
+    Path resolved = CraftyCollector.backupDirForServer(relativeConfig);
+    assertEquals(relative.toRealPath(), resolved.toRealPath());
+    var relativeDirs = CraftyCollector.discoverBackupDirs(relativeConfig, serverDir.toString());
+    assertTrue(relativeDirs.stream().anyMatch(p -> {
+      try {
+        return p.toRealPath().equals(relative.toRealPath());
+      } catch (Exception e) {
+        return false;
+      }
+    }), "relative backups folder: " + relativeDirs);
   }
 }

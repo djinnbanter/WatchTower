@@ -1,0 +1,93 @@
+{
+  "name": "format-bytes",
+  "rule_yaml": "id: \"issue.conf.fmt-bytes\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"mc.tps.overworld.mspt\"\n  above: 1\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Free {system.disk_free_gb:bytes}\"\n  summary: \"Swap {system.swap_used_mb:bytes}, small {system.cpu_count:bytes}\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      },
+      {
+        "name": "system.cpu_count",
+        "type": "NUMBER",
+        "unit": "cores",
+        "drComputable": false,
+        "planned": true
+      },
+      {
+        "name": "system.disk_free_gb",
+        "type": "NUMBER",
+        "unit": "GB",
+        "drComputable": false,
+        "planned": true
+      },
+      {
+        "name": "system.swap_used_mb",
+        "type": "NUMBER",
+        "unit": "MB",
+        "drComputable": false,
+        "planned": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/fmt-bytes.yaml",
+        "rule": {
+          "id": "issue.conf.fmt-bytes",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "mc.tps.overworld.mspt",
+            "above": 1
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Free {system.disk_free_gb:bytes}",
+            "summary": "Swap {system.swap_used_mb:bytes}, small {system.cpu_count:bytes}"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "mc.tps.overworld.mspt": 80,
+    "system.disk_free_gb": 3221225472,
+    "system.swap_used_mb": 1536,
+    "system.cpu_count": 512
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"mc.tps.overworld.mspt\":\"80\"},\"priority\":50,\"result\":{\"severity\":\"warning\"},\"ruleId\":\"issue.conf.fmt-bytes\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"Swap 1.5 KB, small 512 B\",\"title\":\"Free 3.0 GB\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

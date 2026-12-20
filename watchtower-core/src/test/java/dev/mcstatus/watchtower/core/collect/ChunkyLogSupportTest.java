@@ -27,6 +27,35 @@ class ChunkyLogSupportTest {
         assertTrue(entry.get("total").getAsLong() > 0);
     }
 
+    private static JsonObject entryAt(ZonedDateTime when, long chunks) {
+        String line = "[Chunky] Task running for minecraft:overworld. Processed: " + chunks
+                + " chunks (10.0%), ETA: 1:00:00, Rate: 5.0 cps";
+        Matcher m = LogPatterns.CHUNKY_TASK.matcher(line);
+        assertTrue(m.find());
+        return ChunkyLogSupport.buildEntryFromMatcher(m, when, "latest.log", 1);
+    }
+
+    @Test
+    void pausedFollowsNewestTimestamp() {
+        ZonedDateTime noon = ZonedDateTime.of(2026, 11, 20, 12, 0, 0, 0, ZoneId.systemDefault());
+        ZonedDateTime earlyMorning = noon.minusHours(9);
+        ChunkyLogSupport.ChunkyState state = new ChunkyLogSupport.ChunkyState();
+        ChunkyLogSupport.applyEntry(state, entryAt(noon, 5000), noon);
+        ChunkyLogSupport.markPaused(state, earlyMorning);
+        assertFalse(state.paused, "a pause line older than the newest progress line does not pause");
+    }
+
+    @Test
+    void olderProgressLineDoesNotClearANewerPause() {
+        ZonedDateTime noon = ZonedDateTime.of(2026, 11, 20, 12, 0, 0, 0, ZoneId.systemDefault());
+        ZonedDateTime earlyMorning = noon.minusHours(9);
+        ChunkyLogSupport.ChunkyState state = new ChunkyLogSupport.ChunkyState();
+        ChunkyLogSupport.markPaused(state, noon);
+        ChunkyLogSupport.applyEntry(state, entryAt(earlyMorning, 900), earlyMorning);
+        assertTrue(state.paused, "a progress line older than the newest pause does not resume");
+        assertEquals(900L, state.last.get("chunks").getAsLong(), "the old line still counts as the only progress seen");
+    }
+
     @Test
     void liveTailerParsesChunkyLine() throws Exception {
         java.nio.file.Path tempDir = java.nio.file.Files.createTempDirectory("wt-chunky");

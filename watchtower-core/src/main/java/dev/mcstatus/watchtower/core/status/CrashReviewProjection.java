@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.status;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 
 public final class CrashReviewProjection {
 

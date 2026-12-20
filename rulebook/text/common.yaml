@@ -1,0 +1,461 @@
+# Sentences shared by several small classes: the engine-packaging advice, the support zip's headings, the safe-restart summaries, boot-error detail, a browse-root label, a config-file warning and the performance baseline hint. The Java picks the entry; the values fill the gaps.
+- name: text.common.engine_missing_why
+  text: "WatchTower report engine classes were missing from the mod JAR."
+- name: text.common.engine_missing_install_hint
+  text: "Replace the WatchTower JAR in mods/ with the latest build."
+- name: text.common.engine_packaging_why
+  text: "WatchTower engine classes missing from mod packaging."
+- name: text.common.engine_packaging_install_hint
+  text: "Replace WatchTower JAR in mods/."
+- name: text.common.support_problem_title
+  text: "WatchTower support — problem report"
+- name: text.common.support_readme_title
+  text: "WatchTower support bundle"
+- name: text.common.support_readme_bug_path
+  text: "WatchTower bug: PROBLEM.txt → environment.json → watchtower/conf-redacted.conf → ops-cache"
+- name: text.common.restart_wait_fallback
+  text: "Something WatchTower watches says wait."
+- name: text.common.restart_safe_summary
+  text: "Nothing WatchTower watches is blocking a restart."
+- name: text.common.boot_error_detail_default
+  text: "WatchTower classified a serious boot-time mod error from the log."
+- name: text.common.browse_root_watchtower_folder
+  text: "WatchTower folder"
+- name: text.common.config_issue_message
+  args: [path, reason]
+  text: "Config issue {path} ({reason}). Stop the server and copy the file somewhere safe. Then fix it, or delete it so the mod makes a new one. WatchTower will not touch the file."
+- name: text.common.perf_no_baseline_detail
+  text: "WatchTower will capture one after a healthy stretch, or set one manually."
+- name: text.common.backup_not_found
+  text: "No backup archive found."
+- name: text.common.suppress_failed
+  text: "WatchTower could not suppress this issue. Check the server log, then try again."
+- name: text.common.suppressions_read_failed
+  text: "WatchTower could not read the suppressed issues. Check the server log, then try again."
+- name: text.common.unsuppress_failed
+  text: "WatchTower could not turn this issue back on. Check the server log, then try again."
+- name: text.common.backup_scan_failed
+  text: "WatchTower could not scan the backup folders. Check the server log, then try again."
+- name: text.common.backup_verify_failed
+  text: "WatchTower could not check that backup. Check the server log, then try again."
+- name: text.common.backup_restore_start_failed
+  text: "WatchTower could not start the test restore. Check the server log, then try again."
+- name: text.common.backup_cleanup_failed
+  text: "WatchTower could not clean up the test restore. Check the server log, then try again."
+- name: text.common.backup_save_failed
+  text: "WatchTower could not save the backup settings. Check the server log, then try again."
+- name: text.common.backup_external_test_failed
+  text: "WatchTower could not test the backup connection. Check the server log, then try again."
+- name: text.common.backup_heartbeat_failed
+  text: "WatchTower could not send the backup heartbeat. Check the server log, then try again."
+- name: text.common.crash_scan_failed
+  text: "WatchTower could not scan the crash reports. Check the server log, then try again."
+- name: text.common.browse_failed
+  text: "WatchTower could not list the folders to pick from. Check the server log, then try again."
+- name: text.common.insights_failed
+  text: "WatchTower could not work out the performance insights. Check the server log, then try again."
+- name: text.common.dashboard_failed
+  text: "WatchTower could not load the performance numbers. Check the server log, then try again."
+- name: text.common.baseline_failed
+  text: "WatchTower could not save the performance baseline. Check the server log, then try again."
+- name: text.common.activity_scan_failed
+  text: "WatchTower could not scan the activity log. Check the server log, then try again."
+- name: text.common.settings_save_failed
+  text: "WatchTower could not save the settings. Check the server log, then try again."
+- name: text.common.account_save_failed
+  text: "WatchTower could not save the account. Check the server log, then try again."
+- name: text.common.spark_list_failed
+  text: "WatchTower could not list the Spark profiles. Check the server log, then try again."
+- name: text.common.spark_parse_failed
+  text: "WatchTower could not read that Spark profile. Check the server log, then try again."
+- name: text.common.spark_import_failed
+  text: "WatchTower could not import that Spark profile. Check the server log, then try again."
+- name: text.common.spark_upload_failed
+  text: "WatchTower could not store that Spark upload. Check the server log, then try again."
+- name: text.common.spark_tree_failed
+  text: "WatchTower could not load the Spark call tree. Check the server log, then try again."
+- name: text.common.spark_compare_failed
+  text: "WatchTower could not compare those Spark profiles. Check the server log, then try again."
+- name: text.common.digest_failed
+  text: "WatchTower could not build the weekly digest. Check the server log, then try again."
+- name: text.common.rules_load_failed
+  text: "WatchTower could not load the rules list. Check the server log, then try again."
+- name: text.common.rules_get_failed
+  text: "WatchTower could not load that rule. Check the server log, then try again."
+- name: text.common.crash_not_found
+  text: "Crash not found"
+- name: text.common.crash_file_missing
+  text: "Say which crash report to open."
+- name: text.common.backup_checks_not_running
+  text: "Backup checks are not running right now. Try again after the server finishes starting."
+- name: text.common.backup_unreadable
+  args: [reason]
+  text: "Could not read this backup to check it: {reason}."
+- name: text.common.backup_running_too_long
+  args: [hours, limit]
+  text: "Running for {hours} h, longer than the {limit} h limit. It may be stuck."
+- name: text.common.log_bad_bytes
+  args: [file, count]
+  text: "{file} had {count} unreadable byte(s). They were skipped and the rest of the file was read."
+- name: text.common.log_unreadable
+  args: [file]
+  text: "WatchTower could not read {file}. The server may not let it open that file. It was left out."
+- name: text.common.log_read_incomplete
+  args: [file]
+  text: "WatchTower could not finish reading {file}. Part of it was left out."
+- name: text.common.error_generic
+  text: "WatchTower hit an error. The server log has the details."
+- name: text.common.file_read_failed
+  text: "WatchTower could not use a file it needed. The server log has the details."
+- name: text.common.backup_clock_ahead
+  text: "Backup time is ahead of the server clock, so its age is unknown."
+- name: text.common.job_failed
+  args: [job, error]
+  text: "WatchTower background job {job} failed: {error}. If it fails again, the repeats are logged at debug level until it runs cleanly."
+- name: text.common.test_build_on
+  text: "WatchTower is running as a test build (-Dwatchtower.testBuild=true). Its fault switches (-Dwatchtower.fault.*) can make background jobs fail on purpose. Remove the flag on a real server."
+- name: text.common.job_still_running
+  text: "The last run is still finishing. Try again in a moment."
+- name: text.common.server_thread_bound
+  args: [name]
+  text: "WatchTower is tied to the server thread ({name})."
+- name: text.common.jobs_stopped
+  args: [count, ms]
+  text: "WatchTower stopped {count} jobs in {ms} ms."
+- name: text.common.jobs_stopped_some_still_running
+  args: [count, ms, left, names]
+  text: "WatchTower stopped {count} jobs in {ms} ms. Still running after the limit, left to end on their own ({left}): {names}."
+- name: text.common.stop_step_failed
+  args: [step, error]
+  text: "WatchTower could not finish the {step} step while stopping: {error}. The rest of the stop went on."
+- name: text.common.report_already_running
+  text: "A report is already running. Try again when it finishes."
+- name: text.common.jobs_stop_failed
+  args: [error]
+  text: "WatchTower could not stop its background jobs cleanly: {error}."
+- name: text.common.tick_failed
+  args: [error]
+  text: "WatchTower skipped part of a server tick because of an error: {error}. If it keeps happening, the repeats are logged at debug level."
+- name: text.common.jobs_all_running
+  text: "All jobs running"
+- name: text.common.jobs_some_failed
+  args: [count]
+  text: "{count:plural:job:jobs} failed recently"
+- name: text.common.jobs_dropped_rollups
+  args: [count]
+  text: "{count:plural:performance summary:performance summaries} not saved because the database fell behind"
+- name: text.common.job_failed_line
+  args: [label, count, when, error]
+  text: "{label} failed {count:plural:time:times}, last on {when}: {error}"
+- name: text.common.job_failed_line_no_error
+  args: [label, count, when]
+  text: "{label} failed {count:plural:time:times}, last on {when}"
+- name: text.common.job_label_activity_gap
+  text: "Activity gap backfill"
+- name: text.common.job_label_activity_gap_boot
+  text: "Activity gap backfill at start"
+- name: text.common.job_label_auth_sweep
+  text: "Login session cleanup"
+- name: text.common.job_label_backup_poll
+  text: "Backup check"
+- name: text.common.job_label_backup_sources
+  text: "Cloud backup check"
+- name: text.common.job_label_backup_verify
+  text: "Backup verify"
+- name: text.common.job_label_boot_startup_profile
+  text: "Startup profile"
+- name: text.common.job_label_external_kill_postmortem
+  text: "Outside-kill check"
+- name: text.common.job_label_http
+  text: "Dashboard web server"
+- name: text.common.job_label_http_busy
+  text: "Dashboard busy lane"
+- name: text.common.job_label_initial_discovery
+  text: "First-run discovery"
+- name: text.common.job_label_live_host
+  text: "Host readings"
+- name: text.common.job_label_mod_jar_meta
+  text: "Mod file details"
+- name: text.common.job_label_mod_jar_meta_boot
+  text: "Mod file details at start"
+- name: text.common.job_label_mod_mutate
+  text: "Mod change"
+- name: text.common.job_label_mod_mutate_apply
+  text: "Mod change apply"
+- name: text.common.job_label_modrinth_scan
+  text: "Modrinth scan"
+- name: text.common.job_label_mods_deep
+  text: "Mods deep scan"
+- name: text.common.job_label_mods_deep_boot
+  text: "Mods deep scan at start"
+- name: text.common.job_label_ops_log
+  text: "Ops log"
+- name: text.common.job_label_ops_poll
+  text: "Server watch"
+- name: text.common.job_label_overview_meta
+  text: "Overview refresh"
+- name: text.common.job_label_player_directory
+  text: "Player list refresh"
+- name: text.common.job_label_rulebook
+  text: "Rulebook update"
+- name: text.common.job_label_soft_hang
+  text: "Soft-hang watch"
+- name: text.common.job_label_spark_auto_capture
+  text: "Spark capture"
+- name: text.common.job_label_support_compose
+  text: "Support pack"
+- name: text.common.job_label_activity_scan
+  text: "Activity scan"
+- name: text.common.job_label_backup_scan
+  text: "Backup folder scan"
+- name: text.common.job_label_config_health_scan
+  text: "Config health scan"
+- name: text.common.job_label_corrupt_jar_scan
+  text: "Damaged mod file scan"
+- name: text.common.job_label_crash_scan
+  text: "Crash scan"
+- name: text.common.job_label_live_storage
+  text: "Disk readings"
+- name: text.common.job_label_live_system
+  text: "System readings"
+- name: text.common.job_label_live_thermal
+  text: "Temperature readings"
+- name: text.common.job_label_mods_scan
+  text: "Mod list scan"
+- name: text.common.job_label_spark_profile_scan
+  text: "Spark profile scan"
+- name: text.common.job_label_update_check
+  text: "Update check"
+- name: text.common.job_label_weekly_digest
+  text: "Weekly digest"
+- name: text.common.status_reason_unreviewed_crashes
+  args: [count]
+  text: "{count:plural:unreviewed crash report:unreviewed crash reports}"
+- name: text.common.status_reason_low_tps_24h
+  args: [count]
+  text: "{count:plural:low-TPS minute:low-TPS minutes} in the last 24h"
+- name: text.common.status_reason_mspt_p95_24h
+  args: [ms]
+  text: "MSPT p95 {ms:int}ms exceeds warn threshold"
+- name: text.common.status_reason_no_rollup_history
+  text: "No performance history yet. The grade settles after the server has run for a while."
+- name: text.common.bad_timezone
+  args: [zone]
+  text: "\"{zone}\" is not a time zone WatchTower knows. Pick one from the list, for example Europe/Paris or America/New_York."
+- name: text.common.appearance_bad_value
+  text: "Theme, accent and time zone must each be text."
+- name: text.common.appearance_nothing_to_save
+  text: "Nothing to save. Send a theme, an accent colour or a time zone."
+- name: text.common.setup_state_too_big
+  text: "The setup progress is too big to save."
+- name: text.common.setup_state_bad_shape
+  text: "Setup progress must be an object, or null to start over."
+- name: text.common.bad_theme
+  args: [theme]
+  text: "\"{theme}\" is not a theme WatchTower has. Pick light, dark, black or system."
+- name: text.common.bad_accent
+  args: [accent]
+  text: "\"{accent}\" is not an accent colour WatchTower has. Pick signal, amber, teal, violet, rose, green, coral or slate."
+- name: text.common.appearance_bad_flag
+  text: "Scanlines must be true or false."
+- name: text.common.bad_density
+  args: [density]
+  text: "\"{density}\" is not a spacing WatchTower has. Pick compact, comfortable or roomy."
+- name: text.common.bad_clock
+  args: [clock]
+  text: "\"{clock}\" is not a clock setting WatchTower has. Pick 24h, 12h or off."
+- name: text.common.bad_font
+  args: [font]
+  text: "\"{font}\" is not a font WatchTower has. Pick watchtower, system, atkinson or opendyslexic."
+- name: text.common.setup_state_damaged
+  text: "The saved setup progress is damaged, so setup starts from the first step. The damaged file is kept. Saving again keeps a copy of it next to the new one."
+- name: text.common.state_file_damaged
+  args: [file]
+  text: "{file} could not be read, so a new one was started. The damaged file was kept next to it as state.broken-<time>.json."
+- name: text.common.no_tick_reading
+  text: "no reading yet"
+- name: text.common.state_file_not_moved
+  args: [file]
+  text: "{file} could not be read, and the damaged file could not be moved aside. It was left as it is, and new readings are not saved until it is fixed or removed."
+- name: text.common.ops_cache_damaged
+  args: [file]
+  text: "{file} could not be read, so a new one was started. The damaged file was kept next to it as ops-cache.broken-<time>.json."
+- name: text.common.ops_cache_not_moved
+  args: [file]
+  text: "{file} could not be read, and the damaged file could not be moved aside. It was left as it is, and new readings are not saved until it is fixed or removed."
+- name: text.common.pin_server_busy
+  text: "The server is busy. Try the pin again in a moment."
+- name: text.common.forensics_index_failed
+  text: "The mod search index could not be built. Ask again in about 30 seconds to retry. The server log has the details."
+- name: text.common.audit_write_failed
+  args: [reason]
+  text: "The audit log could not be written ({reason}). The action went ahead."
+- name: text.common.lag_title_no_reading
+  text: "Lag spike — no tick reading"
+- name: text.common.lag_title_both
+  args: [mspt, tps]
+  text: "Lag spike — MSPT {mspt}ms · TPS {tps}"
+- name: text.common.lag_title_mspt
+  args: [mspt]
+  text: "Lag spike — MSPT {mspt}ms"
+- name: text.common.lag_title_tps
+  args: [tps]
+  text: "Lag spike — TPS {tps}"
+- name: text.common.lag_narrative_no_reading
+  text: "A lag spike was noted before the server had a tick reading"
+- name: text.common.lag_narrative_both
+  args: [mspt, tps]
+  text: "MSPT hit {mspt}ms with TPS {tps}"
+- name: text.common.lag_narrative_mspt
+  args: [mspt]
+  text: "MSPT hit {mspt}ms"
+- name: text.common.lag_narrative_tps
+  args: [tps]
+  text: "TPS was {tps}"
+- name: text.logs.truncated
+  args: [lines, size]
+  text: "Showing the last {lines} lines of {size}. Older lines are cut."
+- name: text.forensics.class_found
+  args: [count]
+  text: "Found in {count} jars."
+- name: text.forensics.class_found_one
+  text: "Found in 1 jar."
+- name: text.forensics.class_none
+  args: [jars]
+  text: "Not found in {jars} jars."
+- name: text.forensics.class_none_one
+  text: "Not found in 1 jar."
+- name: text.forensics.class_no_jars
+  text: "There are no mod jars to search."
+- name: text.common.audit_prune_failed
+  args: [reason]
+  text: "The audit log was written, but old rows could not be cleared ({reason}). The action went ahead."
+- name: text.common.ops_cache_kept_copy
+  args: [file]
+  text: "A damaged copy of the ops cache is kept as {file}. Delete it once you no longer need it."
+- name: text.common.forensics_index_building
+  text: "WatchTower is still reading the mod jars. Try again in a few seconds."
+- name: text.common.audit_reason_denied
+  text: "access was denied"
+- name: text.common.audit_reason_missing
+  text: "the file or folder is missing"
+- name: text.common.audit_reason_disk
+  text: "the disk reported an error"
+- name: text.common.audit_reason_other
+  text: "an unexpected error"
+# Startup profile rows: the title and detail of each known noisy log pattern and of each boot error kind. The Java picks the entry by pattern id or error kind.
+- name: text.startup.warning.recipe_parse.title
+  text: "Recipe parse failure"
+- name: text.startup.warning.recipe_parse.detail
+  text: "A recipe failed to load during boot — often a datapack or mod recipe JSON issue."
+- name: text.startup.warning.registry_missing.title
+  text: "Missing registry entry"
+- name: text.startup.warning.registry_missing.detail
+  text: "Something referenced an item, block, or entity that is not registered (missing mod or bad datapack)."
+- name: text.startup.warning.loot_parse.title
+  text: "Loot table parse failure"
+- name: text.startup.warning.loot_parse.detail
+  text: "A loot table or datapack element could not be parsed while the world was loading."
+- name: text.startup.warning.postprocessing_spam.title
+  text: "World post-processing spam"
+- name: text.startup.warning.postprocessing_spam.detail
+  text: "The server repeatedly tried to mark chunks for post-processing — usually noisy, rarely fatal."
+- name: text.startup.warning.client_on_server.title
+  text: "Client class on dedicated server"
+- name: text.startup.warning.client_on_server.detail
+  text: "A jar tried to load client-only Minecraft classes on the dedicated server."
+# The plain title of each mod log kind, shown on the Problems rows (core/analyze/ModErrorCategory.java title()).
+- name: text.modlog.category.recipe_missing_item.title
+  text: "Recipes that need a missing item"
+- name: text.modlog.category.recipe_compat.title
+  text: "Recipes between two mods that do not match"
+- name: text.modlog.category.recipe_format.title
+  text: "Broken recipes"
+- name: text.modlog.category.registry_missing.title
+  text: "Missing items or blocks"
+- name: text.modlog.category.loot_parse.title
+  text: "Broken loot tables"
+- name: text.modlog.category.mod_corrupt.title
+  text: "Missing or unreadable file"
+- name: text.modlog.category.mod_version_mismatch.title
+  text: "Mod versions that do not match"
+- name: text.modlog.category.mod_load_failed.title
+  text: "Mod failed to load"
+- name: text.modlog.category.client_on_server.title
+  text: "Client-only classes on server"
+- name: text.modlog.category.engine_packaging.title
+  text: "WatchTower packaging problem"
+- name: text.modlog.category.kubejs_script.title
+  text: "KubeJS script errors"
+- name: text.modlog.category.create_contraption.title
+  text: "Create contraption errors"
+- name: text.modlog.category.ae2_grid.title
+  text: "AE2 network errors"
+- name: text.modlog.category.mod_missing_migration.title
+  text: "Mod missing from the world"
+- name: text.modlog.category.server_config_corrupt.title
+  text: "Broken server config"
+- name: text.modlog.category.logger_error.title
+  text: "Other errors"
+- name: text.startup.error.mod_corrupt.title
+  text: "Missing or unreadable file"
+- name: text.startup.error.mod_version_mismatch.title
+  text: "Access transformer file missing"
+- name: text.startup.error.mod_runtime.title
+  text: "Runtime mod failure"
+- name: text.startup.error.mod_load_failed.title
+  text: "Mod failed to load"
+- name: text.startup.error.mod_load_dependency.title
+  text: "Missing dependency"
+- name: text.startup.error.mod_load_script.title
+  text: "Script load failure"
+- name: text.startup.error.loot_parse.title
+  text: "Loot parse failure"
+- name: text.startup.error.recipe.title
+  text: "Recipe issue"
+- name: text.startup.error.default.title
+  text: "Mod load issue"
+- name: text.startup.error.mod_corrupt.detail
+  text: "The log says that a file of this mod does not exist or cannot be read."
+- name: text.startup.error.mod_version_mismatch.detail
+  text: "This mod lists an access transformer file that its jar does not include. NeoForge skips that entry and keeps loading. If the mod fails later, tell its author."
+- name: text.startup.error.mod_runtime.detail
+  text: "The mod threw errors while initializing or running at startup."
+- name: text.startup.error.mod_load_failed.detail
+  text: "NeoForge reported this mod failed to load."
+- name: text.startup.error.mod_load_dependency.detail
+  text: "A required dependency was missing or incompatible."
+- name: text.startup.error.mod_load_script.detail
+  text: "A KubeJS/script pack failed while loading."
+- name: text.startup.error.blocking
+  args: [base]
+  text: "{base} Marked blocking because the server may not have reached Done! cleanly."
+- name: text.startup.error.non_blocking
+  args: [base]
+  text: "{base} Non-blocking — the server still reached Done!."
+- name: text.common.settings_not_number
+  args: [key]
+  text: "{key} needs a number."
+- name: text.common.settings_not_text
+  args: [key]
+  text: "{key} must be a single value, not a list or an object."
+- name: text.common.settings_not_boolean
+  args: [key]
+  text: "{key} must be true or false."
+- name: text.common.refusal_too_large
+  text: "Request too large."
+- name: text.common.refusal_cross_site
+  text: "That request did not come from the WatchTower dashboard."
+- name: text.common.refusal_read_only
+  text: "Your account can view WatchTower but not change it."
+- name: text.common.refusal_totp_required
+  text: "Authenticator code required."
+- name: text.common.refusal_forbidden
+  text: "Your account cannot open this."
+- name: text.common.refusal_owner_only
+  text: "Only the owner can do this."
+- name: text.common.refusal_capability_required
+  args: [capability]
+  text: "The owner has not given this account the {capability} right."
+- name: text.common.custom_rules_ignored
+  text: "WatchTower no longer reads custom rule files or the CRASH_RULE_PACKS setting. Only the built-in rules and signed rulebook updates run. You can delete the files in config/watchtower/rules and the setting."

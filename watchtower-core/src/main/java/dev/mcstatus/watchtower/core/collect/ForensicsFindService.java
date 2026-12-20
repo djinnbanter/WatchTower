@@ -2,7 +2,8 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.mods.JarClassIndex;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -30,9 +31,14 @@ public final class ForensicsFindService {
             out.add("matches", new JsonArray());
             return out;
         }
+        JarClassIndex index = JarClassIndex.build(modsDir, mods, cacheFile);
+        return lookupClass(index, className, includeNested);
+    }
+
+    public static JsonObject lookupClass(JarClassIndex index, String className, boolean includeNested) {
+        JsonObject out = new JsonObject();
         String query = JarClassIndex.normalizeClassQuery(className);
         out.addProperty("query", query != null ? query : "");
-        JarClassIndex index = JarClassIndex.build(modsDir, mods, cacheFile);
         List<JarClassIndex.Match> matches = index.findClass(className, includeNested);
         out.add("matches", matchesToJson(matches));
         out.addProperty("index_built_at", index.stats().builtAt());
@@ -50,16 +56,21 @@ public final class ForensicsFindService {
             Path cacheFile,
             String packageName,
             String mode) throws IOException {
-        JsonObject out = new JsonObject();
         if (config == null || !config.modForensicsScan()) {
+            JsonObject out = new JsonObject();
             out.addProperty("state", ModForensicsCollector.STATE_SKIPPED);
             out.addProperty("error", "MOD_FORENSICS_SCAN is disabled");
             out.add("matches", new JsonArray());
             return out;
         }
+        JarClassIndex index = JarClassIndex.build(modsDir, mods, cacheFile);
+        return lookupPackage(index, packageName, mode);
+    }
+
+    public static JsonObject lookupPackage(JarClassIndex index, String packageName, String mode) {
+        JsonObject out = new JsonObject();
         out.addProperty("package", packageName != null ? packageName : "");
         out.addProperty("mode", mode != null ? mode : "prefix");
-        JarClassIndex index = JarClassIndex.build(modsDir, mods, cacheFile);
         List<JarClassIndex.Match> matches = index.findPackage(packageName, mode);
         JsonArray arr = new JsonArray();
         for (JarClassIndex.Match m : matches) {

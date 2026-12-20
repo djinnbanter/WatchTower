@@ -1,0 +1,63 @@
+{
+  "sha256": "2da26e1bd89c9611c302c605b29cb082e9c9de28bc3d26fbb5dde3b980c53c3c",
+  "keys": [
+    "analysis_version",
+    "captured_at",
+    "source_file",
+    "source_kind",
+    "source_path",
+    "fresh",
+    "mod_catalog",
+    "window",
+    "platform",
+    "context",
+    "system",
+    "capture",
+    "engine",
+    "mode",
+    "timeline",
+    "threads_analyzed",
+    "call_tree",
+    "top_methods",
+    "deep",
+    "mod_rollups",
+    "mod_hints",
+    "source_rollups",
+    "verdict"
+  ],
+  "sections": {
+    "analysis_version": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "captured_at": "5634e9747eb57e524f1c7f9cf5d6b8792846157932f7471b1de7b57cd12c22ee",
+    "source_file": "95f83b7dd76868dc9b56ced0bdb9b7ea69602a92e66599f708d161c1462a9b62",
+    "source_kind": "33dc0d8c40fddaa746328b778dec4447132aa3713262789d7fdafece8a9ff736",
+    "source_path": "95f83b7dd76868dc9b56ced0bdb9b7ea69602a92e66599f708d161c1462a9b62",
+    "fresh": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+    "mod_catalog": "fb5ce1e0a10ac586681bcfd07a1b3ef7e86489e1458eec8c9537da2132fabbf9",
+    "window": "4522ff210a5db551bdb7935f51cfd0f01094f691ae86661cf839ac7d63abe13e",
+    "platform": "d4b37927442f658037d9f113f677674d6abe58bb99bbe065244fdfd613643f18",
+    "context": "147030adf4a35f5ad59efae3d468bfe2bf876a9376d028960219889e32b0a428",
+    "system": "e00e5733ebc2b6f05a1bde3f4087850b4d445e5071bf6f9b820e121185c4e3db",
+    "capture": "61c342fcde77b07d91f46528b09b5620e97e8ca8a0660b5fb01d0e55c8dcca45",
+    "engine": "4108efe180aebd33738f9ed8c048cf3d7d11a24967fc51b65a5929ffdd149006",
+    "mode": "5f17e83816561dbd8d659774e55f931ac528524973c72ac559daac58cd23f74f",
+    "timeline": "23e3a36bf3c29396d5a3f3f84bf4d1683ac759b3de973d79784e077b970fc2bd",
+    "threads_analyzed": "dee3bb567f4e6f79f5d4a14d451d316ace016e048846e95faf519377d54b897c",
+    "call_tree": "d9b55eda8784795afa91d3de88aa5383604818a9fb88729923febed97cd13c4e",
+    "top_methods": "3dd945cd375af2d66c1df20ca65f07db5a25793e50ae538caa284fecc7d3043c",
+    "deep": "0e86083135f7fa1615f92e76a7d35bf2a1b39ad03b909976d2cd96b80717a341",
+    "mod_rollups": "8a070f46946ef3fae5d429216fefbe77c95d8cd3b76a01fb698ab9a557b50603",
+    "mod_hints": "ddf515ce3be61a74f0e1b365ca659a02538a26a6b771c291a0e34f1910179b65",
+    "source_rollups": "ffd223a3ab980ded0ec1e855a212d1c3faa9812523b9376b40f8017f2ad8fd6c",
+    "verdict": "7d4e92908e64480706834d4054c4aa75ea7a3d524e80617316522ac1a9d8a09a"
+  },
+  "verdict": {
+    "grade": "healthy",
+    "headline": "Tick speed looked okay — still review findings below",
+    "summary": "TPS 20.0 · typical tick 1 ms · slow ticks (p95) 2 ms · 0 players · 200 entities"
+  },
+  "enriched_verdict": {
+    "grade": "healthy",
+    "headline": "Tick speed looked okay — still review findings below",
+    "summary": "TPS 20.0 · typical tick 1 ms · slow ticks (p95) 2 ms · 0 players · 200 entities"
+  }
+}

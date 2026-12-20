@@ -2,6 +2,8 @@ package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
 
+import dev.mcstatus.watchtower.core.collect.snapshot.CollectSupport;
+
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
@@ -10,7 +12,6 @@ import java.nio.file.Path;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.regex.Matcher;
 
 /**
  * Tails {@code logs/latest.log} for DH and Chunky pregen progress lines.
@@ -19,15 +20,17 @@ public final class LivePregenTailer {
 
     private static final int BOOTSTRAP_BYTES = 512 * 1024;
 
-    private final PregenLogSupport.PregenState dhState = new PregenLogSupport.PregenState();
+    private final PregenLogSupport.DhState dhState = new PregenLogSupport.DhState();
     private final ChunkyLogSupport.ChunkyState chunkyState = new ChunkyLogSupport.ChunkyState();
     private final AtomicReference<PregenSnapshot> published = new AtomicReference<>(PregenSnapshot.EMPTY);
+    private Path serverDir;
     private Path logPath;
     private long filePos;
     private long lastSize;
     private ZonedDateTime serverStarted;
 
-    public void reset(Path serverDir, ZonedDateTime serverStartedAt) {
+    public synchronized void reset(Path serverDir, ZonedDateTime serverStartedAt) {
+        this.serverDir = serverDir;
         this.logPath = serverDir.resolve("logs").resolve("latest.log");
         this.filePos = 0;
         this.lastSize = 0;
@@ -39,13 +42,14 @@ public final class LivePregenTailer {
         chunkyState.last = null;
         chunkyState.rateVals.clear();
         chunkyState.paused = false;
+        chunkyState.newest = null;
         chunkyState.lastProcessed = -1;
         chunkyState.chunkGenFailures = 0;
         bootstrapTail();
         publish();
     }
 
-    public void tail() {
+    public synchronized void tail() {
         try {
             if (logPath == null || !Files.isRegularFile(logPath)) {
                 return;
@@ -86,19 +90,8 @@ public final class LivePregenTailer {
     private void publish() {
         ZonedDateTime now = ZonedDateTime.now(ZoneId.systemDefault());
         published.set(new PregenSnapshot(
-                PregenLogSupport.buildDhPregen(
-                        dhState.pregenFirst,
-                        dhState.pregenLast,
-                        dhState.cpsVals,
-                        now,
-                        serverStarted),
-                ChunkyLogSupport.buildChunkyPregen(
-                        chunkyState.first,
-                        chunkyState.last,
-                        chunkyState.rateVals,
-                        now,
-                        serverStarted,
-                        chunkyState)));
+                PregenParser.dhBlock(dhState, now, serverStarted),
+                PregenParser.chunkyBlock(chunkyState, now, serverStarted)));
     }
 
     private void bootstrapTail() {
@@ -137,40 +130,11 @@ public final class LivePregenTailer {
             return;
         }
         String[] lines = chunk.split("\\R");
+        String fileName = CollectSupport.relLogPath(serverDir.toString(), logPath);
         int lineNo = lineOffsetBase;
         for (String line : lines) {
             lineNo++;
-            String stripped = line.stripTrailing();
-            ZonedDateTime ts = CollectSupport.parseLogTs(stripped);
-            if (ts == null) {
-                continue;
-            }
-            if (LogPatterns.CHUNK_GEN_FAILURE.matcher(stripped).find()) {
-                chunkyState.chunkGenFailures++;
-            }
-            if (LogPatterns.CHUNKY_PAUSED.matcher(stripped).find()) {
-                ChunkyLogSupport.markPaused(chunkyState, ts);
-                continue;
-            }
-            Matcher cm = LogPatterns.CHUNKY_TASK.matcher(stripped);
-            if (cm.find() && stripped.contains("Server thread")) {
-                JsonObject entry = ChunkyLogSupport.buildEntryFromMatcher(
-                        cm, ts, logPath.getFileName().toString(), lineNo);
-                long processed = entry.get("chunks").getAsLong();
-                if (chunkyState.lastProcessed >= 0 && processed != chunkyState.lastProcessed) {
-                    chunkyState.lastProcessedChangeEpoch = (long) CollectSupport.epochSeconds(ts);
-                }
-                chunkyState.lastProcessed = processed;
-                ChunkyLogSupport.applyEntry(chunkyState, entry, ts);
-                continue;
-            }
-            Matcher pm = LogPatterns.PREGEN.matcher(stripped);
-            if (!pm.find()) {
-                continue;
-            }
-            JsonObject entry = PregenLogSupport.buildEntryFromMatcher(
-                    pm, ts, logPath.getFileName().toString(), lineNo);
-            PregenLogSupport.applyEntry(dhState, entry, ts);
+            PregenParser.line(line, lineNo, fileName, null, chunkyState, dhState);
         }
     }
 

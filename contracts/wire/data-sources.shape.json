@@ -1,0 +1,13 @@
+{
+  "route": "/api/data-sources",
+  "fields": {
+    "full_report_at": {"types":["string"],"optional":true},
+    "issues_live_at": {"types":["string"],"optional":true},
+    "live_at": {"types":["string"],"optional":true},
+    "next_scheduled_minutes": ["number"],
+    "ops_log_scan_sec": ["number"],
+    "ops_poll_sec": ["number"],
+    "ops_scan_at": {"types":["string"],"optional":true},
+    "support_compose_at": {"types":["string"],"optional":true,"source":"live"}
+  }
+}

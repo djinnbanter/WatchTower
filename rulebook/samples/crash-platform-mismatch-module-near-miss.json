@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [],
+    "crash.text.scan": [
+      "Caused by: java.lang.module.InvalidModuleDescriptorException: Unsupported major.minor version 52.0"
+    ]
+  }
+}

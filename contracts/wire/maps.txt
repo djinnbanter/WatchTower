@@ -1,0 +1,30 @@
+# R45 D8. Objects whose keys are data (mod ids, player names, file names, world names), so the shape
+# records them as {*} whatever their size. One path per line, written as the shape writes it ("." between
+# keys, "[]" for array items, "{*}" for a map value). A line matches a recorded path that equals it or ends
+# with "." and the line, so a block nested in a bigger answer (facts under /api/reports/latest) matches too.
+# Besides this list the recorder makes a map of any object with more than 32 keys, any object whose keys all
+# look like ids (hold ".", ":", "/", "\", a space, only digits, or a uuid), and any object with a key that
+# cannot be a path part (holds ".", ends "[]" or is "{*}").
+#
+# From the R45 T1 ledger (progress.md, "Map blocks"). The ledger names the Spark blocks under facts
+# (optional.spark_profile...); they are written here from spark_profile on, so they also match /api/spark/profile.
+spark_profile.mod_catalog
+spark_profile.context.gamerules
+spark_profile.context.gamerules.{*}.world_values
+spark_profile.capture.selected_server_properties
+spark_profile.context.gc.collectors
+spark_profile.system.gc.collectors
+spark_profile.context.entity_concentration.top_n_share_pct
+optional.crash_summaries
+settings_advice
+files
+startup_profile.warning_totals
+# profiles (spark-profile-mocks.json) is preview data only; the jar sends profiles[] (SparkRoutes.java:100).
+# Beta.3 mod error explainer: the keys are reason kinds and mod namespaces.
+mod_log_errors.entries[].reason_counts
+mod_log_errors.entries[].reason_groups
+mod_log_errors.entries[].reason_groups.{*}
+mod_log_errors[].reason_counts
+mod_log_errors[].reason_groups
+mod_log_errors[].reason_groups.{*}
+startup_profile.warning_mods[].by_kind

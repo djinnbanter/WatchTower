@@ -1,0 +1,35 @@
+# A grouped item: the key is the name of the list file that failed to parse. A first boot on 1.12 or older (FileNotFoundException) is left out by near=.
+id: issue.known.player-list-load-failed
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.player-list-load-failed
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "A player list file is broken"
+  summary: "The server could not read {silent_fail.examples}. With a broken whitelist and the whitelist on, nobody can join."
+  fix_steps:
+    - "Stop the server and copy the file (whitelist.json, ops.json, banned-players.json or banned-ips.json) somewhere safe first."
+    - "Open the file. The log line under the message gives the line and column. The file must be a list of entries in curly braces (each with a uuid and name), with no comments and no comma after the last entry."
+    - "Check it with a JSON validator and start the server."
+    - "If you cannot fix it, rename the file, start the server and add players again with console commands."
+tests:
+  - must_match: [known-player-list-load-failed]
+  - must_not_match: [known-player-list-load-failed-near-miss]

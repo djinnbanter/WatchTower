@@ -1,0 +1,18 @@
+# A restart attempt failed in the logs but left no crash report, as a hard kill (panel, OOM killer) does. This is
+# the old DR check MISSING_CRASH_REPORT, moved into the rulebook under a new id (R15b call 5). Only the DR command
+# raises it; the live scan never runs this rule.
+id: issue.crash.report-missing
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.dr.logs_only_failures
+  above: 0
+result:
+  window: report
+  severity: warning
+text:
+  title: Failure with no crash report
+  summary: "A start failed in the logs, but no crash report was written. Check the panel and OOM killer logs."

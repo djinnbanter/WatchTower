@@ -1,0 +1,13 @@
+{
+  "route": "/api/issues/acks",
+  "fields": {
+    "acknowledged_issues": ["object"],
+    "acknowledged_issues.{*}": {"types":["object"],"optional":true,"source":"live"},
+    "acknowledged_issues.{*}.ackedAt": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_issues.{*}.acked_at": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_issues.{*}.by": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_issues.{*}.evidence": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_issues.{*}.severity": {"types":["string"],"optional":true,"source":"live"},
+    "acknowledged_issues.{*}.title": {"types":["string"],"optional":true,"source":"live"}
+  }
+}

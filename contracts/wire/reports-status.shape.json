@@ -1,0 +1,14 @@
+{
+  "route": "/api/reports/status",
+  "fields": {
+    "facts_path": {"types":["string"],"optional":true,"source":"live"},
+    "finished_at": {"types":["string"],"optional":true,"source":"live"},
+    "message": ["string"],
+    "mode": ["string"],
+    "running": ["boolean"],
+    "started_at": {"types":["string"],"optional":true,"source":"live"},
+    "success": ["boolean"],
+    "zip_path": {"types":["string"],"optional":true,"source":"live"},
+    "zip_ready": ["boolean"]
+  }
+}

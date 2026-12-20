@@ -1,6 +1,6 @@
 package dev.mcstatus.watchtower.core.collect;
 
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import dev.mcstatus.watchtower.core.spark.proto.SparkSamplerProtos;
 import com.google.protobuf.InvalidProtocolBufferException;
 

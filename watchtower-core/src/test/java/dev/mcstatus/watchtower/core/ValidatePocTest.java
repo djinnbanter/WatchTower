@@ -1,10 +1,12 @@
 package dev.mcstatus.watchtower.core;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.analyze.ReportPipeline;
 import dev.mcstatus.watchtower.core.brief.TimelineRanker;
-import dev.mcstatus.watchtower.core.collect.CollectSupport;
+import dev.mcstatus.watchtower.core.collect.snapshot.CollectSupport;
 import dev.mcstatus.watchtower.core.collect.CrashReportScanner;
 import dev.mcstatus.watchtower.core.collect.LogPatterns;
 import org.junit.jupiter.api.Test;
@@ -22,7 +24,7 @@ class ValidatePocTest {
     private record PipelineResult(JsonObject facts, String brief) {}
 
     private static PipelineResult runPipeline(JsonObject staging) {
-        JsonObject facts = ReportPipeline.buildFacts(staging);
+        JsonObject facts = ReportPipeline.buildFacts(staging, limits());
         String brief = ReportPipeline.writeBrief(facts);
         return new PipelineResult(facts, brief);
     }
@@ -103,7 +105,7 @@ class ValidatePocTest {
         PipelineResult r = runPipeline(staging);
         boolean memLow = false;
         for (var el : r.facts().getAsJsonArray("issues")) {
-            if ("MEM_LOW".equals(el.getAsJsonObject().get("id").getAsString())) {
+            if ("issue.memory.low".equals(el.getAsJsonObject().get("id").getAsString())) {
                 memLow = true;
             }
         }
@@ -242,5 +244,9 @@ class ValidatePocTest {
         e.addProperty("type", type);
         e.addProperty("detail", detail);
         return e;
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

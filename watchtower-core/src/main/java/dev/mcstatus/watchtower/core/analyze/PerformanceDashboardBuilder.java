@@ -2,7 +2,9 @@ package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 
+import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -25,35 +27,55 @@ public final class PerformanceDashboardBuilder {
             String window,
             double msptWarn,
             double tpsWarn,
-            PerformanceContext context
+            PerformanceContext context,
+            LimitResolver limits
+    ) {
+        return build(allRows, window, msptWarn, tpsWarn, context, Instant.now(), limits);
+    }
+
+    public static JsonObject build(
+            List<JsonObject> allRows,
+            String window,
+            double msptWarn,
+            double tpsWarn,
+            PerformanceContext context,
+            Instant now,
+            LimitResolver limits
     ) {
         String win = window != null && !window.isBlank() ? window : "7d";
         int hours = PerformanceInsightEngine.windowToHours(win);
-        PerformanceInsightEngine.WindowSplit split = PerformanceInsightEngine.splitWindowRows(allRows, hours);
+        PerformanceInsightEngine.WindowSplit split = PerformanceInsightEngine.splitWindowRows(allRows, hours, now);
+        // The running server's meta, so the insight rules see its version and loader (R15b spec 5.9).
+        JsonObject meta = context != null ? context.meta() : null;
         List<JsonObject> current = sortRows(split.current);
         List<JsonObject> prior = sortRows(split.prior);
 
-        JsonObject currentAnalysis = PerformanceInsightEngine.analyze(current, win, msptWarn, tpsWarn);
+        JsonObject currentAnalysis = PerformanceInsightEngine.analyze(current, win, msptWarn, tpsWarn, now, limits,
+                meta);
         JsonObject priorAnalysis = prior.isEmpty()
                 ? null
-                : PerformanceInsightEngine.analyze(prior, win, msptWarn, tpsWarn);
+                : PerformanceInsightEngine.analyze(prior, win, msptWarn, tpsWarn, now, limits, meta);
 
         JsonObject busyQuiet = currentAnalysis.getAsJsonObject("busy_quiet");
         JsonArray playerBins = currentAnalysis.getAsJsonArray("player_bins");
-        JsonArray outliers = currentAnalysis.getAsJsonArray("outlier_minutes");
         JsonArray stickyLag = currentAnalysis.getAsJsonArray("sticky_lag");
-        JsonArray priorOutliers = priorAnalysis != null
-                ? priorAnalysis.getAsJsonArray("outlier_minutes") : new JsonArray();
+        // The example list holds 20 minutes; the card, summary and week-on-week count every slow minute.
+        PerformanceInsightEngine.OutlierCounts outlierCounts = PerformanceInsightEngine.countOutlierMinutes(current, msptWarn);
+        int outlierCount = outlierCounts.total;
+        int priorOutlierCount = prior.isEmpty()
+                ? 0 : PerformanceInsightEngine.countOutlierMinutes(prior, msptWarn).total;
+        int idleOutlierCount = outlierCounts.idle;
         JsonArray priorSticky = priorAnalysis != null
                 ? priorAnalysis.getAsJsonArray("sticky_lag") : new JsonArray();
 
         JsonObject periodCompare = PerformanceInsightEngine.buildPeriodCompare(
-                current, prior, stickyLag, priorSticky, outliers, priorOutliers, win);
+                current, prior, stickyLag, priorSticky, outlierCount, priorOutlierCount, win);
 
         JsonObject out = currentAnalysis.deepCopy();
-        out.addProperty("generated_at", ZonedDateTime.now(ZoneOffset.UTC).format(ISO));
-        out.add("summary_extended", PerformanceInsightEngine.buildSummaryExtended(current, stickyLag, outliers));
-        out.add("insights", PerformanceInsightEngine.buildInsightsFull(busyQuiet, playerBins, outliers, stickyLag, win));
+        out.addProperty("generated_at", now.atZone(ZoneOffset.UTC).format(ISO));
+        out.add("summary_extended", PerformanceInsightEngine.buildSummaryExtended(current, stickyLag, outlierCount));
+        out.add("insights", PerformanceInsightEngine.buildInsightsFull(busyQuiet, playerBins, idleOutlierCount, stickyLag, win, limits,
+                meta));
         out.add("hour_of_week", PerformanceInsightEngine.buildHourOfWeek(current));
         out.add("daily_series", PerformanceInsightEngine.buildDailySeries(current));
         out.add("period_compare", periodCompare);
@@ -63,7 +85,7 @@ public final class PerformanceDashboardBuilder {
         out.addProperty("related_event_count", relatedEvents.size());
 
         JsonArray baseCorrelations = PerformanceInsightEngine.buildCorrelations(
-                busyQuiet, outliers, stickyLag, periodCompare);
+                busyQuiet, stickyLag, periodCompare, idleOutlierCount, limits, meta);
         out.add("correlations", PerformanceContextMerger.enrichCorrelations(
                 baseCorrelations, busyQuiet, relatedEvents));
 
@@ -71,7 +93,6 @@ public final class PerformanceDashboardBuilder {
             out.add("scorecard_perf", context.scorecardPerf().deepCopy());
         }
 
-        JsonObject ramStats = PerformanceInsightEngine.buildRamSizingStats(current);
         double xmxGb = Double.NaN;
         String xmxSource = "unknown";
         if (context != null && context.xmxGb() != null && context.xmxGb() > 0) {
@@ -84,16 +105,9 @@ public final class PerformanceDashboardBuilder {
             hostMemGb = context.hostMemGb();
             ramSource = context.ramSource();
         }
-        JsonObject gcIn = PerformanceInsightEngine.buildWindowGcAdvisorInput(ramStats, msptWarn);
-        if (!Double.isNaN(xmxGb)) {
-            gcIn.addProperty("xmx_gb", xmxGb);
-        }
-        JsonObject gcOut = GcAdvisor.evaluate(gcIn);
-        String gcVerdict = gcOut.has("verdict") ? gcOut.get("verdict").getAsString() : GcAdvisor.VERDICT_HEALTHY;
-        JsonObject ramSizing = RamSizingAdvisor.evaluate(
-                win, ramStats, xmxGb, xmxSource, gcVerdict, hostMemGb, ramSource);
+        JsonObject ramSizing = ramSizingFor(current, win, msptWarn, xmxGb, xmxSource, hostMemGb, ramSource, limits);
         out.add("ram_sizing", ramSizing);
-        attachAlignedJvmRecommendedFlags(out, ramSizing, xmxGb);
+        attachAlignedJvmRecommendedFlags(out, ramSizing, xmxGb, limits);
 
         JsonObject modsInv = null;
         if (context != null && context.opsCache() != null
@@ -102,7 +116,8 @@ public final class PerformanceDashboardBuilder {
             modsInv = context.opsCache().getAsJsonObject("mods_inventory");
         }
         JsonObject baseline = context != null ? context.perfBaseline() : null;
-        double thresh = context != null ? context.baselineThresholdPct() : 10.0;
+        double thresh = context != null && context.baselineThresholdPct() > 0
+                ? context.baselineThresholdPct() : limits.value("limit.baseline.regression_pct");
         out.add("baseline_regression",
                 PerformanceBaselineTracker.evaluate(baseline, allRows, thresh, modsInv));
 
@@ -123,15 +138,16 @@ public final class PerformanceDashboardBuilder {
             storageOpt = context.storageOptional();
         }
         JsonObject projection = DiskProjectionAnalyzer.analyze(
-                current, freeNow, usePct, lookbackH, minSpanH, outlierGb, storageOpt);
+                current, freeNow, usePct, lookbackH, minSpanH, outlierGb, storageOpt, Instant.now(), limits);
         out.add("disk_projection", projection);
 
-        JsonObject diskAlign = DiskIoLagAlign.evaluate(current, msptWarn, latencyWarnMs, 5.0);
+        JsonObject diskAlign = DiskIoLagAlign.evaluate(current, msptWarn, latencyWarnMs, limits, meta);
         if (diskAlign != null) {
             JsonArray insightsArr = out.has("insights") && out.get("insights").isJsonArray()
                     ? out.getAsJsonArray("insights") : new JsonArray();
             DiskIoLagAlign.appendToInsights(insightsArr, diskAlign);
-            out.add("insights", insightsArr);
+            // The card takes its place in the severity order (R14 Q3); the sort is stable.
+            out.add("insights", PerformanceInsightEngine.sortBySeverity(insightsArr));
             JsonArray corr = out.has("correlations") && out.get("correlations").isJsonArray()
                     ? out.getAsJsonArray("correlations") : new JsonArray();
             JsonObject corrRow = DiskIoLagAlign.toCorrelation(diskAlign);
@@ -147,9 +163,33 @@ public final class PerformanceDashboardBuilder {
     }
 
     /**
+     * The RAM advice for a window of rollup rows, with its copyable -Xmx command. The Insights page and the
+     * Issues list both use it, so the two always give the same number. Unknown memory is NaN.
+     */
+    public static JsonObject ramSizingFor(List<JsonObject> current, String win, double msptWarn, double xmxGb,
+                                          String xmxSource, double hostMemGb, String ramSource,
+                                          LimitResolver limits) {
+        JsonObject ramStats = PerformanceInsightEngine.buildRamSizingStats(current, limits);
+        JsonObject gcIn = PerformanceInsightEngine.buildWindowGcAdvisorInput(ramStats, msptWarn);
+        if (!Double.isNaN(xmxGb)) {
+            gcIn.addProperty("xmx_gb", xmxGb);
+        }
+        JsonObject gcOut = GcAdvisor.evaluate(gcIn, limits);
+        String gcVerdict = gcOut.has("verdict") ? gcOut.get("verdict").getAsString() : GcAdvisor.VERDICT_HEALTHY;
+        JsonObject ramSizing = RamSizingAdvisor.evaluate(
+                win, ramStats, xmxGb, xmxSource, gcVerdict, hostMemGb, ramSource, limits);
+        com.google.gson.JsonArray ramCmds = dev.mcstatus.watchtower.core.ops.IssueCopyCommands.fromRamSizing(ramSizing);
+        if (!ramCmds.isEmpty()) {
+            ramSizing.add("copy_commands", ramCmds);
+        }
+        return ramSizing;
+    }
+
+    /**
      * Prefer RAM-sizing suggested heap for the Configs cut-paste Aikar set when available.
      */
-    static void attachAlignedJvmRecommendedFlags(JsonObject out, JsonObject ramSizing, double currentXmxGb) {
+    static void attachAlignedJvmRecommendedFlags(JsonObject out, JsonObject ramSizing, double currentXmxGb,
+            LimitResolver limits) {
         if (out == null) {
             return;
         }
@@ -169,7 +209,7 @@ public final class PerformanceDashboardBuilder {
         if (Double.isNaN(pasteHeap) || pasteHeap <= 0) {
             return;
         }
-        out.addProperty("jvm_recommended_flags", GcAdvisor.aikarsSnippetForHeapGb(pasteHeap));
+        out.addProperty("jvm_recommended_flags", GcAdvisor.aikarsSnippetForHeapGb(pasteHeap, limits));
         out.addProperty("jvm_recommended_flags_xmx_gb", Math.round(pasteHeap));
     }
 

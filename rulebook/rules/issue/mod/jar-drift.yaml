@@ -1,0 +1,23 @@
+# A jar file changed without its version changing. This is the old live check MOD_JAR_DRIFT:<jar>: one row per jar.
+id: issue.mod.jar-drift
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: mod.jar_drifted
+      equals: true
+    - fact: mod.jar_file
+      present: true
+result:
+  severity: warning
+  link: mods.changes
+  key_suffix: [mod.jar_file, mod.jar_clash]
+text:
+  title: Mod jar changed
+  summary: "`{mod.jar_file}` changed without a version bump — verify this was intentional."
+  fix_steps:
+    - "Open Mods → Changes and confirm the jar swap was intentional."
+    - "If unexpected, restore the jar from a known-good backup and re-check."

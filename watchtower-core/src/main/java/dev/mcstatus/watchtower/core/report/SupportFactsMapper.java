@@ -3,8 +3,11 @@ package dev.mcstatus.watchtower.core.report;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.status.StatusLimits;
+import dev.mcstatus.watchtower.core.status.StatusStamp;
 import dev.mcstatus.watchtower.core.ops.IssuesLiveRecord;
 import dev.mcstatus.watchtower.core.ops.IssuesLiveStore;
+import dev.mcstatus.watchtower.core.ops.issues.IssueLifecycle;
 import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
 
 import java.time.ZonedDateTime;
@@ -31,8 +34,24 @@ public final class SupportFactsMapper {
             int logStaleMinutes,
             String modVersion,
             String minecraftVersion,
-            Boolean panelRunning
+            Boolean panelRunning,
+            String loaderVersion
     ) {
+        public Context(
+                String serverDir,
+                String hostname,
+                String loader,
+                String panel,
+                boolean javaRunning,
+                int logStaleMinutes,
+                String modVersion,
+                String minecraftVersion,
+                Boolean panelRunning
+        ) {
+            this(serverDir, hostname, loader, panel, javaRunning, logStaleMinutes,
+                    modVersion, minecraftVersion, panelRunning, null);
+        }
+
         public Context(
                 String serverDir,
                 String hostname,
@@ -55,7 +74,7 @@ public final class SupportFactsMapper {
                 String minecraftVersion
         ) {
             this(serverDir, hostname, loader, panel, javaRunning, logStaleMinutes,
-                    modVersion, minecraftVersion, null);
+                    modVersion, minecraftVersion, null, null);
         }
     }
 
@@ -67,6 +86,7 @@ public final class SupportFactsMapper {
         JsonObject facts = new JsonObject();
         facts.add("meta", buildMeta(ctx));
         facts.add("health", buildHealth(ops, ctx));
+        facts.add("status", StatusStamp.readOrCompute(ops, null, StatusLimits.live(), java.time.Instant.now()));
         facts.add("minecraft", buildMinecraft(ops));
         facts.add("issues", buildIssues(ops));
         facts.add("issue_counts", buildIssueCounts(ops));
@@ -90,6 +110,10 @@ public final class SupportFactsMapper {
         meta.addProperty("source", "continuous_ops");
         if (ctx.modVersion() != null && !ctx.modVersion().isBlank()) {
             meta.addProperty("mod_version", ctx.modVersion());
+            meta.addProperty("watchtower_version", ctx.modVersion());
+        }
+        if (ctx.loaderVersion() != null && !ctx.loaderVersion().isBlank()) {
+            meta.addProperty("loader_version", ctx.loaderVersion());
         }
         if (ctx.minecraftVersion() != null && !ctx.minecraftVersion().isBlank()) {
             meta.addProperty("minecraft_version", ctx.minecraftVersion());
@@ -103,7 +127,10 @@ public final class SupportFactsMapper {
         if (ctx.panelRunning() != null) {
             health.addProperty("panel_running", ctx.panelRunning());
         }
-        String status = deriveStatus(ops);
+        // F-status: support pack. The word comes from the one status block (Overview's rule), stored or worked out
+        // from this ops cache; open issues feed its counts, not the word.
+        String status = StatusStamp.readOrCompute(ops, null, StatusLimits.live(), java.time.Instant.now())
+                .get("status").getAsString();
         health.addProperty("status", status);
         health.addProperty("current_status", status);
         if (ops.has(OpsCacheSchema.LOG_STALE) && ops.get(OpsCacheSchema.LOG_STALE).isJsonObject()) {
@@ -159,19 +186,6 @@ public final class SupportFactsMapper {
         }
     }
 
-    private static String deriveStatus(JsonObject ops) {
-        List<IssuesLiveRecord> active = IssuesLiveStore.activeOnly(IssuesLiveStore.readAll(ops));
-        boolean critical = active.stream().anyMatch(r -> "critical".equalsIgnoreCase(r.severity()));
-        boolean warning = active.stream().anyMatch(r -> "warning".equalsIgnoreCase(r.severity()));
-        if (critical) {
-            return "critical";
-        }
-        if (warning) {
-            return "warning";
-        }
-        return "ok";
-    }
-
     private static JsonObject buildMinecraft(JsonObject ops) {
         JsonObject mc = new JsonObject();
         if (ops.has("player_directory") && ops.get("player_directory").isJsonObject()) {
@@ -191,11 +205,19 @@ public final class SupportFactsMapper {
         }
         if (ops.has(OpsCacheSchema.CRASHES) && ops.get(OpsCacheSchema.CRASHES).isJsonObject()) {
             JsonObject crashes = ops.getAsJsonObject(OpsCacheSchema.CRASHES);
-            if (crashes.has(OpsCacheSchema.CRASHES_UNREVIEWED)) {
-                mc.addProperty("unreviewed_crashes", crashes.get(OpsCacheSchema.CRASHES_UNREVIEWED).getAsInt());
+            Integer n = intOrNull(crashes.get(OpsCacheSchema.CRASHES_UNREVIEWED));
+            if (n != null) {
+                mc.addProperty("unreviewed_crashes", n);
             }
         }
         return mc;
+    }
+
+    private static Integer intOrNull(JsonElement e) {
+        if (e != null && e.isJsonPrimitive() && e.getAsJsonPrimitive().isNumber()) {
+            return e.getAsInt();
+        }
+        return null;
     }
 
     private static JsonArray buildIssues(JsonObject ops) {
@@ -220,14 +242,16 @@ public final class SupportFactsMapper {
         JsonObject counts = new JsonObject();
         int openCrit = 0, openWarn = 0, revCrit = 0, revWarn = 0;
         for (IssuesLiveRecord r : IssuesLiveStore.readAll(ops)) {
-            String status = r.status() == null ? "" : r.status().toLowerCase(Locale.ROOT);
+            if (!IssueLifecycle.isActive(r)) {
+                continue;
+            }
             String sev = r.severity() == null ? "" : r.severity().toLowerCase(Locale.ROOT);
             boolean crit = "critical".equals(sev);
             boolean warn = "warning".equals(sev);
-            if ("open".equals(status)) {
+            if (IssueLifecycle.isOpen(r)) {
                 if (crit) openCrit++;
                 if (warn) openWarn++;
-            } else if ("reviewed".equals(status)) {
+            } else {
                 if (crit) revCrit++;
                 if (warn) revWarn++;
             }
@@ -241,28 +265,107 @@ public final class SupportFactsMapper {
 
     private static JsonArray buildEvents(JsonObject ops) {
         JsonArray out = new JsonArray();
-        if (!ops.has(OpsCacheSchema.ACTIVITY) || !ops.get(OpsCacheSchema.ACTIVITY).isJsonObject()) {
-            return out;
-        }
-        JsonObject activity = ops.getAsJsonObject(OpsCacheSchema.ACTIVITY);
-        if (!activity.has(OpsCacheSchema.ACTIVITY_EVENTS)) {
-            return out;
-        }
         int limit = 120;
-        JsonArray events = activity.getAsJsonArray(OpsCacheSchema.ACTIVITY_EVENTS);
         List<JsonObject> kept = new ArrayList<>();
-        for (int i = 0; i < events.size() && kept.size() < limit; i++) {
-            JsonElement el = events.get(i);
-            if (!el.isJsonObject()) {
-                continue;
+        if (ops.has(OpsCacheSchema.ACTIVITY) && ops.get(OpsCacheSchema.ACTIVITY).isJsonObject()) {
+            JsonObject activity = ops.getAsJsonObject(OpsCacheSchema.ACTIVITY);
+            if (activity.has(OpsCacheSchema.ACTIVITY_EVENTS) && activity.get(OpsCacheSchema.ACTIVITY_EVENTS).isJsonArray()) {
+                JsonArray events = activity.getAsJsonArray(OpsCacheSchema.ACTIVITY_EVENTS);
+                for (int i = 0; i < events.size() && kept.size() < limit; i++) {
+                    JsonElement el = events.get(i);
+                    if (!el.isJsonObject()) {
+                        continue;
+                    }
+                    JsonObject row = el.getAsJsonObject().deepCopy();
+                    if (!absorbDuplicate(kept, row)) {
+                        kept.add(row);
+                    }
+                }
             }
-            JsonObject row = el.getAsJsonObject().deepCopy();
-            if (!absorbDuplicate(kept, row)) {
+        }
+        addRowsFromCacheSections(ops, kept);
+        kept.forEach(out::add);
+        return out;
+    }
+
+    /**
+     * A rebuilt ops cache has no activity events until a full report runs, but it still holds the crash list and
+     * the last boot. Add those as timeline rows so the brief does not say nothing happened. Rows already in the
+     * activity list are not repeated.
+     */
+    private static void addRowsFromCacheSections(JsonObject ops, List<JsonObject> kept) {
+        boolean haveStart = false;
+        java.util.Set<String> crashFiles = new java.util.HashSet<>();
+        for (JsonObject row : kept) {
+            if ("server_start".equals(optString(row, "type"))) {
+                haveStart = true;
+            }
+            if ("crash_report".equals(optString(row, "type"))) {
+                JsonElement ev = row.get("evidence");
+                if (ev != null && ev.isJsonArray() && !ev.getAsJsonArray().isEmpty()
+                        && ev.getAsJsonArray().get(0).isJsonObject()) {
+                    String file = optString(ev.getAsJsonArray().get(0).getAsJsonObject(), "file");
+                    crashFiles.add(file.substring(file.lastIndexOf('/') + 1));
+                }
+            }
+        }
+        if (ops.has(OpsCacheSchema.CRASHES) && ops.get(OpsCacheSchema.CRASHES).isJsonObject()) {
+            JsonObject crashes = ops.getAsJsonObject(OpsCacheSchema.CRASHES);
+            if (crashes.has(OpsCacheSchema.CRASHES_ENTRIES) && crashes.get(OpsCacheSchema.CRASHES_ENTRIES).isJsonArray()) {
+                for (JsonElement el : crashes.getAsJsonArray(OpsCacheSchema.CRASHES_ENTRIES)) {
+                    if (!el.isJsonObject()) {
+                        continue;
+                    }
+                    JsonObject entry = el.getAsJsonObject();
+                    String file = optString(entry, OpsCacheSchema.ENTRY_FILE);
+                    if (file.isEmpty() || crashFiles.contains(file) || !entry.has("mtime")
+                            || !entry.get("mtime").isJsonPrimitive()) {
+                        continue;
+                    }
+                    JsonObject row = new JsonObject();
+                    row.addProperty("time", java.time.Instant.ofEpochSecond(entry.get("mtime").getAsLong()).toString());
+                    row.addProperty("type", "crash_report");
+                    row.addProperty("source", "ops_cache");
+                    String exception = optString(entry, "exception");
+                    row.addProperty("detail", exception.isEmpty() ? optString(entry, "display_label") : exception);
+                    row.addProperty("importance", 10);
+                    JsonArray evidence = new JsonArray();
+                    JsonObject quote = new JsonObject();
+                    quote.addProperty("file", "crash-reports/" + file);
+                    quote.addProperty("quote", "---- Minecraft Crash Report ----");
+                    evidence.add(quote);
+                    row.add("evidence", evidence);
+                    kept.add(row);
+                }
+            }
+        }
+        JsonElement profile = ops.get("startup_profile");
+        if (!haveStart && profile != null && profile.isJsonObject()) {
+            String done = optString(profile.getAsJsonObject(), "done_at");
+            if (!done.isEmpty()) {
+                JsonObject row = new JsonObject();
+                row.addProperty("time", done);
+                row.addProperty("type", "server_start");
+                row.addProperty("source", "ops_cache");
+                row.addProperty("detail", "Server started");
+                row.addProperty("importance", 8);
                 kept.add(row);
             }
         }
-        kept.forEach(out::add);
-        return out;
+        // Newest first by the instant, not the text: rows mix Z times and offset times.
+        kept.sort((a, b) -> Long.compare(epochMillis(optString(b, "time")), epochMillis(optString(a, "time"))));
+    }
+
+    /** Epoch millis of an ISO time with Z or an offset; unreadable or blank sorts last. */
+    private static long epochMillis(String time) {
+        if (time == null || time.isBlank()) {
+            return Long.MIN_VALUE;
+        }
+        try {
+            return java.time.OffsetDateTime.parse(time).toInstant().toEpochMilli();
+        } catch (java.time.format.DateTimeParseException e) {
+            return Long.MIN_VALUE;
+        }
     }
 
     /**
@@ -345,34 +448,46 @@ public final class SupportFactsMapper {
             for (JsonElement p : dir.getAsJsonArray("players")) {
                 if (p.isJsonObject()) {
                     JsonObject row = p.getAsJsonObject();
-                    if (row.has("ip")) {
-                        row.addProperty("ip", "[IP_REDACTED]");
+                    for (String key : new String[] {"uuid", "last_uuid", "ip", "last_ip"}) {
+                        redactIfStillRaw(row, key);
                     }
-                    if (row.has("last_ip")) {
-                        row.addProperty("last_ip", "[IP_REDACTED]");
+                    if (row.has("name") && row.get("name").isJsonPrimitive()
+                            && row.get("name").getAsJsonPrimitive().isString()
+                            && row.get("name").getAsString().replace("-", "").matches("[0-9a-fA-F]{32}")) {
+                        row.addProperty("name", "[UUID_REDACTED]");
                     }
-                    truncateUuidField(row, "uuid");
-                    truncateUuidField(row, "last_uuid");
                 }
             }
         }
         return dir;
     }
 
-    private static void truncateUuidField(JsonObject row, String key) {
-        if (!row.has(key) || row.get(key).isJsonNull() || !row.get(key).isJsonPrimitive()) {
+    /**
+     * The ops document was redacted once before facts were built, so these values normally carry the
+     * pack tokens already and are copied as they stand. If one is still raw (a document that skipped
+     * that pass), the same redactor cleans that one string.
+     */
+    private static void redactIfStillRaw(JsonObject row, String key) {
+        if (!row.has(key) || !row.get(key).isJsonPrimitive() || !row.get(key).getAsJsonPrimitive().isString()) {
             return;
         }
-        row.addProperty(key, shortUuid(row.get(key).getAsString()));
-    }
-
-    /** Keep enough prefix to correlate rows across the bundle without shipping a full account id. */
-    private static String shortUuid(String raw) {
-        if (raw == null || raw.isBlank()) {
-            return "";
+        String value = row.get(key).getAsString();
+        if ("[UUID_REDACTED]".equals(value) || "[IP_REDACTED]".equals(value)) {
+            return;
         }
-        String hex = raw.replace("-", "");
-        return hex.length() <= 8 ? hex : hex.substring(0, 8) + "...";
+        String redacted = SupportRedactor.redactText(value);
+        if (!redacted.equals(value)) {
+            row.addProperty(key, redacted);
+            value = redacted;
+        }
+        if (value.isBlank()) {
+            return;
+        }
+        if (("ip".equals(key) || "last_ip".equals(key)) && !"[IP_REDACTED]".equals(value)) {
+            row.addProperty(key, "[IP_REDACTED]");
+        } else if (("uuid".equals(key) || "last_uuid".equals(key)) && !"[UUID_REDACTED]".equals(value)) {
+            row.addProperty(key, "[UUID_REDACTED]");
+        }
     }
 
     private static JsonArray crashSummaries(JsonObject ops) {
@@ -402,8 +517,22 @@ public final class SupportFactsMapper {
             if (row.has("exception")) {
                 summary.addProperty("exception", row.get("exception").getAsString());
             }
-            if (row.has("primary_mod_id")) {
+            // An error of the machine is no mod's, whatever an older row still holds.
+            boolean host = "host_resource".equals(dev.mcstatus.watchtower.core.util.Json.str(row, "failure_kind", ""));
+            if (!host && row.has("primary_mod_id")) {
                 summary.addProperty("mod_file", row.get("primary_mod_id").getAsString());
+            }
+            // Read by the brief's crash section: the title, the mod suspected and the fix steps.
+            if (row.has(OpsCacheSchema.ENTRY_DISPLAY_LABEL)) {
+                summary.addProperty("title", row.get(OpsCacheSchema.ENTRY_DISPLAY_LABEL).getAsString());
+            }
+            String suspectId = host ? null : row.has("suspect_mod_id") ? row.get("suspect_mod_id").getAsString()
+                    : row.has("primary_mod_id") ? row.get("primary_mod_id").getAsString() : null;
+            if (suspectId != null && !suspectId.isBlank()) {
+                summary.addProperty("suspect", suspectId);
+            }
+            if (row.has("fix_hints") && row.get("fix_hints").isJsonArray()) {
+                summary.add("fixes", row.get("fix_hints").deepCopy());
             }
             out.add(summary);
         }

@@ -1,0 +1,158 @@
+/* Boot and full-screen states: DeskLoading (boot), DeskErrors (lost connection, not found), DeskStates. */
+
+/* Boot: DeskLoading branch s.boot. */
+.sc-boot {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 32px 96px;
+  background: radial-gradient(70% 70% at 50% 40%, var(--boot-glow) 0%, var(--bg) 70%);
+  color: var(--ink);
+}
+.sc-boot-col {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-top: -30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.sc-wm {
+  margin: -6px 0 0;
+  font-family: var(--font-wordmark);
+  font-size: 40px;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sc-wm-watch { color: var(--wm-watch); text-shadow: 0.09em 0.09em 0 var(--wm-watch-shadow); }
+.sc-wm-tower { color: var(--wm-off); text-shadow: 0.09em 0.09em 0 var(--wm-off-shadow); }
+.sc-status { margin: 6px 0 4px; font-size: 16px; color: var(--body); }
+.sc-sr { position: absolute; left: -9999px; }
+.sc-version {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 30px;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--faint);
+}
+.sc-stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: repeating-linear-gradient(135deg, var(--hazard-a) 0 14px, var(--hazard-b) 14px 28px);
+}
+
+/* The tower lights after the build: board keyframes wtw, 5.2s loop. */
+.sc-wm-tower { animation: wtw 5.2s steps(1, end) infinite; animation-duration: 5.2s; animation-iteration-count: infinite; }
+@keyframes wtw {
+  0%, 35% { color: var(--wm-off); text-shadow: 0.09em 0.09em 0 var(--wm-off-shadow); }
+  36%, 37% { color: var(--wm-on); text-shadow: 0.09em 0.09em 0 var(--wm-on-shadow); }
+  38%, 39% { color: var(--wm-off); text-shadow: 0.09em 0.09em 0 var(--wm-off-shadow); }
+  40%, 41% { color: var(--wm-on); text-shadow: 0.09em 0.09em 0 var(--wm-on-shadow); }
+  42%, 43% { color: var(--wm-mid); text-shadow: 0.09em 0.09em 0 var(--wm-mid-shadow); }
+  44%, 89% { color: var(--wm-on); text-shadow: 0.09em 0.09em 0 var(--wm-on-shadow); }
+  90%, 93% { color: var(--wm-mid); text-shadow: 0.09em 0.09em 0 var(--wm-mid-shadow); }
+  94%, 100% { color: var(--wm-off); text-shadow: 0.09em 0.09em 0 var(--wm-off-shadow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-wm-tower { animation: none; color: var(--wm-on); text-shadow: 0.09em 0.09em 0 var(--wm-on-shadow); }
+}
+
+/* Other full screens: DeskErrors lost connection. */
+.sc-full {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 88px 32px 80px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.sc-full-col { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 28px; }
+.sc-brand { display: flex; align-items: center; gap: 12px; }
+.sc-brand-text { display: flex; flex-direction: column; gap: 6px; }
+.sc-brand-sub { font-size: 14px; color: var(--mute); }
+
+/* Panel states. Head and body come from the kit (k-panel, k-panel-head, k-errpanel-*). */
+.sc-panel-wrap { display: flex; flex-direction: column; gap: 40px; }
+.sc-tone-needs .k-panel-note, .sc-tone-neutral .k-panel-note { color: var(--mute); }
+.sc-p { margin: 12px 0 0; max-width: 46em; font-size: 16px; color: var(--body); }
+.sc-p-lead { font-size: 17px; }
+.sc-h2 { margin: 22px 0 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.sc-list { margin: 0; padding: 0 0 0 20px; display: grid; gap: 4px; font-size: 16px; color: var(--body); }
+.sc-mono { font-family: var(--font-mono); color: var(--ink); }
+.sc-recovery {
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+  font-size: 15px;
+  color: var(--body);
+}
+.sc-recovery strong { color: var(--ink); font-weight: 600; }
+.sc-addr {
+  margin: 18px 0 0;
+  display: inline-block;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-ctl);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.sc-code {
+  display: block;
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-panel);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--body);
+  overflow-wrap: anywhere;
+}
+.sc-pick { list-style: none; margin: 0; padding: 0; background: var(--bg); border: 1px solid var(--hair); border-radius: var(--radius-ctl); overflow: hidden; }
+.sc-pick li + li a { border-top: 1px solid var(--hair); }
+.sc-pick a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 18px 24px;
+  color: inherit;
+  text-decoration: none;
+}
+.sc-pick a:hover { background: rgb(var(--ink-rgb) / 0.05); }
+.sc-pick a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+.sc-pick-text { flex: 1 1 280px; min-width: 0; }
+.sc-pick-name { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+.sc-pick-sub { display: block; margin-top: 2px; font-size: 15px; color: var(--mute); }
+.sc-pick svg { flex: none; stroke: var(--mute); }
+.sc-actions { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sc-section-head { margin: 26px 0 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.sc-pagehead { margin: 0; }
+@media (max-width: 480px) {
+  .sc-full { padding: 44px 16px 40px; }
+  .sc-boot { padding: 48px 16px 96px; }
+  .sc-version { left: 16px; right: 16px; }
+}
+.sc-wm-on { color: var(--wm-on); text-shadow: 0.09em 0.09em 0 var(--wm-on-shadow); }

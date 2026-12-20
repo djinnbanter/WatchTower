@@ -1,0 +1,157 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — The main server thread stopped responding for ~60s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.\n    → Read the watchdog thread dump. The stuck stack names the hang (mod, worldgen or farm). Run a Spark profile (/spark profiler) or look at the server thread in the dump to see what the tick was doing.\n    → If the dump shows saving or disk calls, check free disk space and disk speed. If it shows garbage collection, check memory (Insights). If it shows nothing in the game, the host may have paused or throttled the machine. Pause Chunky, Distant Horizons or a map render only if they appear in the dump.\n    → Do not set max-tick-time to -1. It hides the stop and the server can freeze instead. If MSPT was high, reduce simulation distance or find chunk loaders and rogue entities.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): create-npe-paired-watchdog.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "facts": {
+  "collection_warnings": [
+   "No log files found — add logs/latest.log for best results."
+  ],
+  "events": [
+   {
+    "detail": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+    "importance": 10,
+    "source": "upload",
+    "time": "2026-06-18T12:00:00.000Z",
+    "type": "crash_report"
+   }
+  ],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "critical",
+   "status_note": "Analyzed from uploaded export (server was not running)."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "NO_LOG_ACTIVITY",
+    "message": "No log activity found in the uploaded files.",
+    "severity": "warning"
+   },
+   {
+    "historical": false,
+    "id": "CRASH_REPORT",
+    "message": "New crash report(s): create-npe-paired-watchdog.txt",
+    "severity": "critical"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [
+    "No log files found — add logs/latest.log for best results."
+   ],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "log_had_activity_in_window": false,
+   "new_crash_reports": [
+    {
+     "description": "Watching Server",
+     "display_label": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+     "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+     "file": "create-npe-paired-watchdog.txt",
+     "primary_mod_id": "create",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+     "stack_frames": [
+      {
+       "location": "ContraptionCollision.java:42",
+       "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ContraptionCollision.tick",
+       "mod_id": "create"
+      },
+      {
+       "location": "ControlledContraptionEntity.java:88",
+       "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ControlledContraptionEntity.tick",
+       "mod_id": "create"
+      }
+     ],
+     "summary": "Watching Server",
+     "time": "2026-06-18T12:00:00.000Z",
+     "watchdog_tick_ms": 60000
+    }
+   ],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [
+    {
+     "category": "host_resource",
+     "confidence": "high",
+     "description": "Watching Server",
+     "display_label": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+     "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+     "failure_kind": "watchdog",
+     "file": "create-npe-paired-watchdog.txt",
+     "fix_hints": [
+      "Read the watchdog thread dump. The stuck stack names the hang (mod, worldgen or farm). Run a Spark profile (/spark profiler) or look at the server thread in the dump to see what the tick was doing.",
+      "If the dump shows saving or disk calls, check free disk space and disk speed. If it shows garbage collection, check memory (Insights). If it shows nothing in the game, the host may have paused or throttled the machine. Pause Chunky, Distant Horizons or a map render only if they appear in the dump.",
+      "Do not set max-tick-time to -1. It hides the stop and the server can freeze instead. If MSPT was high, reduce simulation distance or find chunk loaders and rogue entities."
+     ],
+     "historical": false,
+     "likely_cause": "Server hung",
+     "manual_review": false,
+     "matched_pack_id": "builtin",
+     "plain_english": "The main server thread stopped responding for ~60s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.",
+     "primary_mod_id": "create",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+     "rule_id": "crash.watchdog.fired",
+     "stack_frames": [
+      {
+       "location": "ContraptionCollision.java:42",
+       "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ContraptionCollision.tick",
+       "mod_id": "create"
+      },
+      {
+       "location": "ControlledContraptionEntity.java:88",
+       "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ControlledContraptionEntity.tick",
+       "mod_id": "create"
+      }
+     ],
+     "summary": "Watching Server",
+     "suspect_mod_id": "create",
+     "time": "2026-06-18T12:00:00.000Z",
+     "watchdog_tick_ms": 60000
+    }
+   ],
+   "mod_log_errors": [],
+   "mod_recommendations": [],
+   "startup_profile": {
+    "done_at": null,
+    "errors": [],
+    "phases": [],
+    "slowest": [],
+    "status": "incomplete",
+    "total_sec": null,
+    "warnings": []
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": [
+  "No log files found — add logs/latest.log for best results."
+ ]
+}

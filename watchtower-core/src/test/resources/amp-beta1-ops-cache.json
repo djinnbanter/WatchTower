@@ -1,0 +1,657 @@
+{
+ "schema_version": 3,
+ "updated_at": "2026-12-14T00:21:12.582416024Z",
+ "mod_issues": {
+  "updated_at": "2026-12-14T00:18:12.851382919Z",
+  "active_count": 5,
+  "entries": [
+   {
+    "id": "MOD-thirstcanteen",
+    "mod_id": "thirstcanteen",
+    "severity": "info",
+    "time": "2026-12-14T00:18:12.848927646Z",
+    "title": "thirstcanteen — 4 log errors (access transformer file missing)",
+    "narrative": "thirstcanteen logged 4 error lines in the scan window (version mismatch). Sample: [14Dec2026 00:16:27.539] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Acce…",
+    "top_category": "mod_version_mismatch",
+    "summary": "thirstcanteen lists an access transformer file that its jar does not include. NeoForge skips that entry and keeps loading.",
+    "issue_steps": [
+     "If the server runs and nothing is missing in play, you do not have to do anything.",
+     "Do not remove thirstcanteen because of this line.",
+     "If thirstcanteen fails later, tell its author."
+    ],
+    "sample_line": "[14Dec2026 00:16:27.539] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod thirstcanteen does not exist!",
+    "source": "scan",
+    "resolved": false,
+    "hints": [
+     "If the server runs and nothing is missing in play, you do not have to do anything.",
+     "Do not remove thirstcanteen because of this line.",
+     "If thirstcanteen fails later, tell its author."
+    ]
+   },
+   {
+    "id": "MOD-railways",
+    "mod_id": "railways",
+    "severity": "warning",
+    "time": "2026-12-14T00:18:12.850132944Z",
+    "title": "railways — 984 log errors (loot parse)",
+    "narrative": "railways logged 984 error lines in the scan window (loot parse). Sample: [14Dec2026 00:16:52.183] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/…",
+    "top_category": "loot_parse",
+    "summary": "The game could not load more than 40 data files, for example railways:blocks/track_twilightforest_darkwood, railways:blocks/track_byg_embur, railways:blocks/track_byg_nightshade_narrow. WatchTower kept the reasons of 40 of them. The newest of these lines is from 2026-12-14.",
+    "issue_steps": [
+     "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+     "railways:blocks/track_twilightforest_darkwood: the server had no item with the id railways:track_twilightforest_darkwood. railways:blocks/track_byg_embur: the server had no item with the id railways:track_byg_embur. railways:blocks/track_byg_nightshade_narrow: the server had no item with the id railways:track_byg_nightshade_narrow. Find the reasons of the other files in latest.log.",
+     "These files have the namespace railways, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of railways."
+    ],
+    "sample_line": "[14Dec2026 00:16:52.183] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_t",
+    "source": "scan",
+    "resolved": false,
+    "hints": [
+     "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+     "railways:blocks/track_twilightforest_darkwood: the server had no item with the id railways:track_twilightforest_darkwood. railways:blocks/track_byg_embur: the server had no item with the id railways:track_byg_embur. railways:blocks/track_byg_nightshade_narrow: the server had no item with the id railways:track_byg_nightshade_narrow. Find the reasons of the other files in latest.log.",
+     "These files have the namespace railways, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of railways."
+    ]
+   },
+   {
+    "id": "MOD-create_connected",
+    "mod_id": "create_connected",
+    "severity": "warning",
+    "time": "2026-12-14T00:18:12.850894933Z",
+    "title": "create_connected — 64 log errors (loot parse)",
+    "narrative": "create_connected logged 64 error lines in the scan window (loot parse). Sample: [14Dec2026 00:16:52.190] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/…",
+    "top_category": "loot_parse",
+    "summary": "The game could not load 16 data files: create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst, create_connected:blocks/dye_depot_slate_fan_dyeing_catalyst, create_connected:blocks/dye_depot_rose_fan_dyeing_catalyst and 13 more. The log gives different reasons for them. The newest of these lines is from 2026-12-14.",
+    "issue_steps": [
+     "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+     "create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst: the server had no item with the id create_connected:dye_depot_amber_fan_dyeing_catalyst. create_connected:blocks/dye_depot_slate_fan_dyeing_catalyst: the server had no item with the id create_connected:dye_depot_slate_fan_dyeing_catalyst. create_connected:blocks/dye_depot_rose_fan_dyeing_catalyst: the server had no item with the id create_connected:dye_depot_rose_fan_dyeing_catalyst. Find the reasons of the other files in latest.log.",
+     "These files have the namespace create_connected, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of create_connected."
+    ],
+    "sample_line": "[14Dec2026 00:16:52.190] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks",
+    "source": "scan",
+    "resolved": false,
+    "hints": [
+     "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+     "create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst: the server had no item with the id create_connected:dye_depot_amber_fan_dyeing_catalyst. create_connected:blocks/dye_depot_slate_fan_dyeing_catalyst: the server had no item with the id create_connected:dye_depot_slate_fan_dyeing_catalyst. create_connected:blocks/dye_depot_rose_fan_dyeing_catalyst: the server had no item with the id create_connected:dye_depot_rose_fan_dyeing_catalyst. Find the reasons of the other files in latest.log.",
+     "These files have the namespace create_connected, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of create_connected."
+    ]
+   },
+   {
+    "id": "MOD-createcasing",
+    "mod_id": "createcasing",
+    "severity": "warning",
+    "time": "2026-12-14T00:18:12.851140512Z",
+    "title": "createcasing — 36 log errors (loot parse)",
+    "narrative": "createcasing logged 36 error lines in the scan window (loot parse). Sample: [14Dec2026 00:16:52.188] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/…",
+    "top_category": "loot_parse",
+    "summary": "The game could not load 9 data files: createcasing:blocks/weathered_iron_slicer, createcasing:blocks/railway_slicer, createcasing:blocks/industrial_iron_slicer and 6 more. The log gives different reasons for them. The newest of these lines is from 2026-12-14.",
+    "issue_steps": [
+     "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+     "createcasing:blocks/weathered_iron_slicer: the server had no item with the id createcasing:weathered_iron_slicer. createcasing:blocks/railway_slicer: the server had no item with the id createcasing:railway_slicer. createcasing:blocks/industrial_iron_slicer: the server had no item with the id createcasing:industrial_iron_slicer. Find the reasons of the other files in latest.log.",
+     "These files have the namespace createcasing, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of createcasing."
+    ],
+    "sample_line": "[14Dec2026 00:16:52.188] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:createcasing:blocks/wea",
+    "source": "scan",
+    "resolved": false,
+    "hints": [
+     "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+     "createcasing:blocks/weathered_iron_slicer: the server had no item with the id createcasing:weathered_iron_slicer. createcasing:blocks/railway_slicer: the server had no item with the id createcasing:railway_slicer. createcasing:blocks/industrial_iron_slicer: the server had no item with the id createcasing:industrial_iron_slicer. Find the reasons of the other files in latest.log.",
+     "These files have the namespace createcasing, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of createcasing."
+    ]
+   },
+   {
+    "id": "MOD-create_things_and_misc",
+    "mod_id": "create_things_and_misc",
+    "severity": "warning",
+    "time": "2026-12-14T00:18:12.851285004Z",
+    "title": "create_things_and_misc — 24 log errors (recipe format)",
+    "narrative": "create_things_and_misc logged 24 error lines in the scan window (recipe format). Sample: [14Dec2026 00:16:53.462] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing er…",
+    "top_category": "recipe_format",
+    "summary": "The game could not load 6 data files: create_things_and_misc:raboutan_sail_c_raft, create_things_and_misc:chorus_sail_craft, create_things_and_misc:mangrove_sail_craft_backport and 3 more. WatchTower cannot tell from this log what is wrong with them. The newest of these lines is from 2026-12-14.",
+    "issue_steps": [
+     "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+     "Search latest.log for these names to read the whole lines: create_things_and_misc:raboutan_sail_c_raft, create_things_and_misc:chorus_sail_craft, create_things_and_misc:mangrove_sail_craft_backport.",
+     "These files have the namespace create_things_and_misc, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of create_things_and_misc."
+    ],
+    "sample_line": "[14Dec2026 00:16:53.462] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe create_things_and_misc:raboutan_sail_c_raft",
+    "source": "scan",
+    "resolved": false,
+    "hints": [
+     "The game left these files out and loaded the rest. If nothing is missing in play, you do not have to do anything.",
+     "Search latest.log for these names to read the whole lines: create_things_and_misc:raboutan_sail_c_raft, create_things_and_misc:chorus_sail_craft, create_things_and_misc:mangrove_sail_craft_backport.",
+     "These files have the namespace create_things_and_misc, and a mod with that id is installed. They can come from that mod, from a data pack or from a script. If you made or changed that pack or script, back up the server first, then correct the files. If not, send the lines to the author of create_things_and_misc."
+    ]
+   }
+  ]
+ },
+ "mod_log_errors": {
+  "scanned_at": "2026-12-14T00:18:12.851382919Z",
+  "live_scanned_at": "2026-12-14T00:21:10.123782765Z",
+  "new_count": 296,
+  "entries": [
+   {
+    "mod_id": "railways",
+    "total": 984,
+    "last_seen_epoch": 1797207412,
+    "boot_only": true,
+    "by_category": {
+     "loot_parse": 984
+    },
+    "top_recipes": [],
+    "sample_line": "[14Dec2026 00:16:52.183] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_t",
+    "sample_lines": [
+     "[13Dec2026 23:23:48.113] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_t"
+    ],
+    "mod_loaded": true,
+    "data_files": [
+     {
+      "kind": "loot table",
+      "file": "railways:blocks/track_twilightforest_darkwood",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "railways:track_twilightforest_darkwood",
+      "missing_mod": true
+     },
+     {
+      "kind": "loot table",
+      "file": "railways:blocks/track_byg_embur",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "railways:track_byg_embur",
+      "missing_mod": true
+     },
+     {
+      "kind": "loot table",
+      "file": "railways:blocks/track_byg_nightshade_narrow",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "railways:track_byg_nightshade_narrow",
+      "missing_mod": true
+     }
+    ],
+    "data_files_over": true,
+    "top_category": "loot_parse",
+    "category_label": "loot parse"
+   },
+   {
+    "mod_id": "create_connected",
+    "total": 64,
+    "last_seen_epoch": 1797207412,
+    "boot_only": true,
+    "by_category": {
+     "loot_parse": 64
+    },
+    "top_recipes": [],
+    "sample_line": "[14Dec2026 00:16:52.190] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks",
+    "sample_lines": [
+     "[13Dec2026 23:23:48.121] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks"
+    ],
+    "mod_loaded": true,
+    "data_files": [
+     {
+      "kind": "loot table",
+      "file": "create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "create_connected:dye_depot_amber_fan_dyeing_catalyst",
+      "missing_mod": true
+     },
+     {
+      "kind": "loot table",
+      "file": "create_connected:blocks/dye_depot_slate_fan_dyeing_catalyst",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "create_connected:dye_depot_slate_fan_dyeing_catalyst",
+      "missing_mod": true
+     },
+     {
+      "kind": "loot table",
+      "file": "create_connected:blocks/dye_depot_rose_fan_dyeing_catalyst",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "create_connected:dye_depot_rose_fan_dyeing_catalyst",
+      "missing_mod": true
+     }
+    ],
+    "top_category": "loot_parse",
+    "category_label": "loot parse"
+   },
+   {
+    "mod_id": "createcasing",
+    "total": 36,
+    "last_seen_epoch": 1797207412,
+    "boot_only": true,
+    "by_category": {
+     "loot_parse": 36
+    },
+    "top_recipes": [],
+    "sample_line": "[14Dec2026 00:16:52.188] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:createcasing:blocks/wea",
+    "sample_lines": [
+     "[13Dec2026 23:23:48.118] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:createcasing:blocks/wea"
+    ],
+    "mod_loaded": true,
+    "data_files": [
+     {
+      "kind": "loot table",
+      "file": "createcasing:blocks/weathered_iron_slicer",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "createcasing:weathered_iron_slicer",
+      "missing_mod": true
+     },
+     {
+      "kind": "loot table",
+      "file": "createcasing:blocks/railway_slicer",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "createcasing:railway_slicer",
+      "missing_mod": true
+     },
+     {
+      "kind": "loot table",
+      "file": "createcasing:blocks/industrial_iron_slicer",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "createcasing:industrial_iron_slicer",
+      "missing_mod": true
+     }
+    ],
+    "top_category": "loot_parse",
+    "category_label": "loot parse"
+   },
+   {
+    "mod_id": "create_things_and_misc",
+    "total": 24,
+    "last_seen_epoch": 1797207413,
+    "boot_only": true,
+    "by_category": {
+     "recipe_format": 24
+    },
+    "top_recipes": [
+     "create_things_and_misc:raboutan_sail_c_raft",
+     "create_things_and_misc:chorus_sail_craft",
+     "create_things_and_misc:mangrove_sail_craft_backport",
+     "create_things_and_misc:schematic_chair",
+     "create_things_and_misc:jaboticaba_sail_craft"
+    ],
+    "sample_line": "[14Dec2026 00:16:53.462] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe create_things_and_misc:raboutan_sail_c_raft",
+    "sample_lines": [
+     "[13Dec2026 23:23:49.377] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe create_things_and_misc:raboutan_sail_c_raft"
+    ],
+    "mod_loaded": true,
+    "data_files": [
+     {
+      "kind": "recipe",
+      "file": "create_things_and_misc:raboutan_sail_c_raft",
+      "day": "2026-12-14",
+      "file_mod": true
+     },
+     {
+      "kind": "recipe",
+      "file": "create_things_and_misc:chorus_sail_craft",
+      "day": "2026-12-14",
+      "file_mod": true
+     },
+     {
+      "kind": "recipe",
+      "file": "create_things_and_misc:mangrove_sail_craft_backport",
+      "day": "2026-12-14",
+      "file_mod": true
+     }
+    ],
+    "top_category": "recipe_format",
+    "category_label": "recipe format"
+   },
+   {
+    "mod_id": "create_enchantment_industry",
+    "total": 24,
+    "last_seen_epoch": 1797207412,
+    "boot_only": true,
+    "by_category": {
+     "loot_parse": 24
+    },
+    "top_recipes": [],
+    "sample_line": "[14Dec2026 00:16:52.239] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_enchantment_indu",
+    "sample_lines": [
+     "[13Dec2026 23:23:48.167] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_enchantment_indu"
+    ],
+    "mod_loaded": true,
+    "data_files": [
+     {
+      "kind": "loot table",
+      "file": "create_enchantment_industry:blocks/gem_cutter",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "create_enchantment_industry:gem_cutter",
+      "missing_mod": true
+     },
+     {
+      "kind": "loot table",
+      "file": "create_enchantment_industry:blocks/affix_augmentor",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "create_enchantment_industry:affix_augmentor",
+      "missing_mod": true
+     },
+     {
+      "kind": "loot table",
+      "file": "create_enchantment_industry:blocks/brass_bookshelf",
+      "day": "2026-12-14",
+      "file_mod": true,
+      "missing_kind": "item",
+      "missing": "create_enchantment_industry:brass_bookshelf",
+      "missing_mod": true
+     }
+    ],
+    "top_category": "loot_parse",
+    "category_label": "loot parse"
+   },
+   {
+    "mod_id": "sable",
+    "total": 20,
+    "last_seen_epoch": 1797207430,
+    "boot_only": true,
+    "by_category": {
+     "logger_error": 20
+    },
+    "top_recipes": [],
+    "sample_line": "[14Dec2026 00:16:59.198] [Server thread/ERROR] [dev.ryanhcode.sable.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_catwalk",
+    "sample_lines": [
+     "[13Dec2026 23:23:55.069] [Server thread/ERROR] [dev.ryanhcode.sable.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_catwalk"
+    ],
+    "mod_loaded": true,
+    "top_category": "logger_error",
+    "category_label": "error",
+    "data_files": []
+   },
+   {
+    "mod_id": "thirstcanteen",
+    "total": 4,
+    "last_seen_epoch": 1797207387,
+    "boot_only": true,
+    "by_category": {
+     "mod_version_mismatch": 4
+    },
+    "top_recipes": [],
+    "sample_line": "[14Dec2026 00:16:27.539] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod thirstcanteen does not exist!",
+    "sample_lines": [
+     "[13Dec2026 23:23:23.384] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod thirstcanteen does not exist!"
+    ],
+    "mod_loaded": true,
+    "top_category": "mod_version_mismatch",
+    "category_label": "version mismatch",
+    "data_files": []
+   }
+  ]
+ },
+ "silent_fails": {
+  "scanned_at": "2026-12-14T00:18:12.851382919Z",
+  "new_count": 6,
+  "entries": [
+   {
+    "kind": "known.client-class-skipped",
+    "key": "known.client-class-skipped|struts",
+    "severity": "info",
+    "title": "",
+    "time": "2026-12-14T00:16:29.824Z",
+    "mod_id": "struts",
+    "sample_line": "[14Dec2026 00:16:29.824] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/systems/RenderSystem (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/systems/RenderSystem for invalid dist DEDICATED_SERVER)",
+    "last_seen": "2026-12-14T00:18:12.85168867Z",
+    "last_seen_epoch": 1797207492,
+    "first_seen": "2026-12-13T23:25:05.874899158Z",
+    "first_seen_epoch": 1797204305
+   },
+   {
+    "kind": "known.client-class-skipped",
+    "key": "known.client-class-skipped|create_sa",
+    "severity": "info",
+    "title": "",
+    "time": "2026-12-14T00:16:30.501Z",
+    "mod_id": "create_sa",
+    "sample_line": "[14Dec2026 00:16:30.501] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/AbstractClientPlayer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/AbstractClientPlayer for invalid dist DEDICATED_SERVER)",
+    "last_seen": "2026-12-14T00:18:12.85168867Z",
+    "last_seen_epoch": 1797207492,
+    "first_seen": "2026-12-13T23:25:05.874899158Z",
+    "first_seen_epoch": 1797204305
+   },
+   {
+    "kind": "datapack_registry",
+    "severity": "info",
+    "title": "Datapack names something that is not installed",
+    "time": "2026-12-14T00:16:52.183Z",
+    "path": "railways",
+    "sample_line": "[14Dec2026 00:16:52.183] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_twilightforest_darkwood - Unknown registr",
+    "key": "datapack_registry|railways",
+    "last_seen": "2026-12-14T00:18:12.85168867Z",
+    "last_seen_epoch": 1797207492,
+    "first_seen": "2026-12-13T23:25:05.874899158Z",
+    "first_seen_epoch": 1797204305
+   },
+   {
+    "kind": "datapack_registry",
+    "severity": "info",
+    "title": "Datapack names something that is not installed",
+    "time": "2026-12-14T00:16:52.188Z",
+    "path": "createcasing",
+    "sample_line": "[14Dec2026 00:16:52.188] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:createcasing:blocks/weathered_iron_slicer - Unknown registry ke",
+    "key": "datapack_registry|createcasing",
+    "last_seen": "2026-12-14T00:18:12.85168867Z",
+    "last_seen_epoch": 1797207492,
+    "first_seen": "2026-12-13T23:25:05.874899158Z",
+    "first_seen_epoch": 1797204305
+   },
+   {
+    "kind": "datapack_registry",
+    "severity": "info",
+    "title": "Datapack names something that is not installed",
+    "time": "2026-12-14T00:16:52.19Z",
+    "path": "create_connected",
+    "sample_line": "[14Dec2026 00:16:52.190] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst - U",
+    "key": "datapack_registry|create_connected",
+    "last_seen": "2026-12-14T00:18:12.85168867Z",
+    "last_seen_epoch": 1797207492,
+    "first_seen": "2026-12-13T23:25:05.874899158Z",
+    "first_seen_epoch": 1797204305
+   },
+   {
+    "kind": "datapack_registry",
+    "severity": "info",
+    "title": "Datapack names something that is not installed",
+    "time": "2026-12-14T00:16:52.239Z",
+    "path": "create_enchantment_industry",
+    "sample_line": "[14Dec2026 00:16:52.239] [Worker-Main-4/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_enchantment_industry:blocks/gem_cutter - Unknown registr",
+    "key": "datapack_registry|create_enchantment_industry",
+    "last_seen": "2026-12-14T00:18:12.85168867Z",
+    "last_seen_epoch": 1797207492,
+    "first_seen": "2026-12-13T23:25:05.874899158Z",
+    "first_seen_epoch": 1797204305
+   }
+  ]
+ },
+ "mods_inventory": {
+  "scanned_at": "2026-12-14T00:21:12.519390244Z",
+  "diff": {
+   "added": [],
+   "removed": [],
+   "changed": [],
+   "drift": [],
+   "added_count": 0,
+   "removed_count": 0,
+   "changed_count": 0,
+   "drift_count": 0,
+   "has_changes": false
+  },
+  "loader_hints": [
+   {
+    "jar": "DistantHorizonsApi-7.2.0.jar",
+    "loader_hint": "fabric_in_neoforge_jar"
+   }
+  ]
+ },
+ "backups_live": {
+  "updated_at": "2026-12-13T23:35:51.303868738Z",
+  "stale_hours": 24,
+  "last_backup": {
+   "status": "stale",
+   "path": "20261125-134846-[UUID_REDACTED].zip",
+   "size_gb": 0.6,
+   "time": "2026-11-25T13:48:53Z",
+   "dir": "/home/[USER]/.ampdata/instances/Minecraft02/Backups",
+   "search_dirs": [
+    "/home/[USER]/.ampdata/instances/Minecraft02/Backups",
+    "/home/[USER]/.ampdata/instances/Minecraft02/Backups/.staging"
+   ],
+   "searched_dirs": 2,
+   "newest_on_disk": "2026-11-25T13:48:53Z",
+   "newest_size_gb": 0.6,
+   "age_days": 18.4,
+   "age_hours": 441.8,
+   "warn_days": 7,
+   "stale": true,
+   "in_lookback": false,
+   "inventory_count": 1,
+   "same_volume": true,
+   "volume_relation": "same"
+  },
+  "status": "stale",
+  "inventory": [
+   {
+    "path": "/home/[USER]/.ampdata/instances/Minecraft02/Backups/20261125-134846-[UUID_REDACTED].zip",
+    "filename": "20261125-134846-[UUID_REDACTED].zip",
+    "size_gb": 0.6,
+    "time": "2026-11-25T13:48:53Z",
+    "age_days": 18.4,
+    "matches_server": false
+   }
+  ],
+  "inventory_summary": {
+   "file_count": 1,
+   "total_gb": 0.6
+  }
+ },
+ "running_mods": {
+  "count": 123,
+  "mods": [
+   {
+    "id": "create_connected",
+    "version": "1.3.3-mc1.21.1",
+    "display_name": "Create: Connected",
+    "jar_file": "create_connected-1.3.3-mc1.21.1.jar",
+    "jar_in_jar": [
+     {
+      "id": "\"sablecompanion\" #mandatory",
+      "version": "\"1.6.0\" #mandatory",
+      "display_name": "\"Sable Companion\" #mandatory",
+      "nested_path": "META-INF/jarjar/sable-companion-common-1.21.1-1.6.0.jar"
+     }
+    ],
+    "nested_mod_ids": [
+     "\"sablecompanion\" #mandatory"
+    ]
+   },
+   {
+    "id": "create_enchantment_industry",
+    "version": "2.4.2",
+    "display_name": "Create: Enchantment Industry",
+    "jar_file": "create-enchantment-industry-2.4.2.jar",
+    "jar_in_jar": [
+     {
+      "id": "conditional_mixin",
+      "version": "0.6.4",
+      "display_name": "conditional mixin",
+      "nested_path": "META-INF/jarjar/conditional-mixin-neoforge-0.6.4.jar"
+     }
+    ],
+    "nested_mod_ids": [
+     "conditional_mixin"
+    ]
+   },
+   {
+    "id": "create_sa",
+    "version": "2.1.4.",
+    "display_name": "Create Stuff 'N Additions",
+    "jar_file": "create-stuff-additions1.21.1_v2.1.4b.jar"
+   },
+   {
+    "id": "create_things_and_misc",
+    "version": "4.1.1",
+    "display_name": "create: things and misc",
+    "jar_file": "create_things_and_misc-4.1.1-neoforge-1.21.1.jar"
+   },
+   {
+    "id": "createcasing",
+    "version": "1.10.0-fix1",
+    "display_name": "Create Encased",
+    "jar_file": "Create Encased-1.21.1-1.10.0-fix1.jar"
+   },
+   {
+    "id": "railways",
+    "version": "0.3.0-beta.2+neoforge-mc1.21.1",
+    "display_name": "Create: Steam 'n' Rails 1.21.1",
+    "jar_file": "railways-0.3.0-beta.2+neoforge-mc1.21.1.jar"
+   },
+   {
+    "id": "sable",
+    "version": "2.0.6",
+    "display_name": "Sable",
+    "jar_file": "sable-neoforge-1.21.1-2.0.6.jar",
+    "jar_in_jar": [
+     {
+      "id": "dev.ryanhcode.sable.sable",
+      "version": "?",
+      "nested_path": "META-INF/jarjar/dev.ryanhcode.sable.sable-sable_rapier-1.21.1-2.0.6.jar"
+     },
+     {
+      "id": "\"sablecompanion\" #mandatory",
+      "version": "\"1.6.0\" #mandatory",
+      "display_name": "\"Sable Companion\" #mandatory",
+      "nested_path": "META-INF/jarjar/sable-companion-common-1.21.1-1.6.0.jar"
+     },
+     {
+      "id": "\"veil\" #mandatory",
+      "version": "\"4.3.2\" #mandatory",
+      "display_name": "\"Veil\" #mandatory",
+      "nested_path": "META-INF/jarjar/veil-neoforge-1.21.1-4.3.2.jar"
+     }
+    ],
+    "nested_mod_ids": [
+     "dev.ryanhcode.sable.sable",
+     "\"sablecompanion\" #mandatory",
+     "\"veil\" #mandatory"
+    ]
+   },
+   {
+    "id": "struts",
+    "version": "1.3.1",
+    "display_name": "Strut Your Stuff",
+    "jar_file": "struts-1.3.1.jar",
+    "jar_in_jar": [
+     {
+      "id": "\"sablecompanion\" #mandatory",
+      "version": "\"1.5.0\" #mandatory",
+      "display_name": "\"Sable Companion\" #mandatory",
+      "nested_path": "META-INF/jarjar/sable-companion-common-1.21.1-1.5.0.jar"
+     }
+    ],
+    "nested_mod_ids": [
+     "\"sablecompanion\" #mandatory"
+    ]
+   },
+   {
+    "id": "thirstcanteen",
+    "version": "1.21.1-3.7",
+    "display_name": "Thirst Canteen",
+    "jar_file": "ThirstCanteen-1.21.1-3.7.jar"
+   }
+  ]
+ }
+}

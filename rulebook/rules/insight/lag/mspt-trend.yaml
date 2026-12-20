@@ -1,0 +1,17 @@
+# Average MSPT moved by two milliseconds or more; the trend fact says which way.
+id: insight.lag.mspt-trend
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: insights.mspt.delta_abs
+  at_least: 2
+result:
+  severity:
+    from: insights.mspt_trend.severity
+    fallback: info
+text:
+  title: Average MSPT up vs prior period
+  summary: "Average tick time changed by at least 2 ms."

@@ -1,0 +1,85 @@
+{
+  "off_copy": "Turned off in Internet use",
+  "calls": [
+    {
+      "name": "modrinth-file",
+      "sends": "A request for one mod file by its Modrinth address.",
+      "hosts": [
+        "cdn.modrinth.com"
+      ],
+      "conf_key": "MOD_MUTATE_ENABLED",
+      "on": true,
+      "default_on": false
+    },
+    {
+      "name": "modrinth-lookup",
+      "sends": "File hashes, mod ids and names, loader and Minecraft version of the installed mods. Mod pages also show their pictures, which your browser loads from Modrinth and the sites the mod author used, such as imgur or GitHub.",
+      "hosts": [
+        "api.modrinth.com"
+      ],
+      "conf_key": "MODRINTH_LOOKUP",
+      "on": true,
+      "default_on": false
+    },
+    {
+      "name": "spark-bytebin",
+      "sends": "The 10-character key from a Spark link you paste.",
+      "hosts": [
+        "spark-usercontent.lucko.me"
+      ],
+      "conf_key": "SPARK_BYTEBIN_IMPORT",
+      "on": false,
+      "default_on": false
+    },
+    {
+      "name": "update-check",
+      "sends": "A request for the latest WatchTower release.",
+      "hosts": [
+        "api.github.com"
+      ],
+      "conf_key": "UPDATE_CHECK",
+      "on": true,
+      "default_on": false
+    },
+    {
+      "name": "rulebook",
+      "sends": "A request for the rulebook file and its signature, by WatchTower version.",
+      "hosts": [
+        "djinnbanter.github.io"
+      ],
+      "conf_key": "RULEBOOK_UPDATES",
+      "on": true,
+      "default_on": true
+    },
+    {
+      "name": "mod-metadata",
+      "sends": "A request for the version details of one mod.",
+      "hosts": [
+        "api.modrinth.com"
+      ],
+      "conf_key": "MOD_MUTATE_ENABLED",
+      "on": true,
+      "default_on": false
+    },
+    {
+      "name": "player-avatars",
+      "sends": "The UUID of a player seen on this server.",
+      "hosts": [
+        "crafthead.net"
+      ],
+      "conf_key": "PLAYER_AVATARS",
+      "on": false,
+      "default_on": false
+    },
+    {
+      "name": "backup-s3",
+      "sends": "A signed request that lists the files in your backup bucket. Your keys sign it; they are not sent.",
+      "hosts": [
+        "s3.us-west-004.backblazeb2.com"
+      ],
+      "conf_key": "BACKUP_CLOUD_CHECK_ENABLED",
+      "on": true,
+      "default_on": false
+    }
+  ]
+}

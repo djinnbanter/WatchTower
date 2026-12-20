@@ -1,0 +1,33 @@
+{
+  "route": "/api/config-audit",
+  "fields": {
+    "detail": {"types":["string"],"optional":true},
+    "jvm": ["object"],
+    "jvm.advice": ["string"],
+    "jvm.flags_profile": {"types":["string"],"optional":true},
+    "jvm.java_major": {"types":["number"],"optional":true},
+    "jvm.tab_link": ["string"],
+    "jvm.tab_params": ["object"],
+    "jvm.tab_params.view": ["string"],
+    "jvm.verdict": {"types":["string"],"optional":true},
+    "path": ["string"],
+    "properties": ["array"],
+    "properties[]": ["object"],
+    "properties[].detail": ["string"],
+    "properties[].key": ["string"],
+    "properties[].recommended": ["string"],
+    "properties[].tab_link": ["string"],
+    "properties[].title": ["string"],
+    "properties[].value": {"types":["string"],"optional":true},
+    "properties[].value_num": {"types":["number"],"optional":true},
+    "properties[].verdict": ["string"],
+    "read_only": ["boolean"],
+    "source": ["string"],
+    "status": ["string"],
+    "summary": ["object"],
+    "summary.consider": ["number"],
+    "summary.fine": ["number"],
+    "summary.missing": ["number"],
+    "updated_at": ["string"]
+  }
+}

@@ -1,0 +1,33 @@
+# Java's module system refused to start the game because two modules export the same package: two mods ship
+# copies of the same library, or a mod ships a library another mod already is. The error names both modules.
+# Neither one is proven to be at fault, so no mod is blamed. It is not a Java version problem, so the narration
+# comes from this file (meta.category), never from the Java-version template of crash.platform.mismatch.
+id: crash.platform.jpms-split-package
+shows_on: crashes
+priority: 855
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: crash.text.scan
+      regex: 'java\.lang\.module\.ResolutionException:\s*Modules\s+\S+\s+and\s+\S+\s+export package\s+\S+\s+to module\s+\S+'
+    - fact: crash.text.scan
+      regex: 'java\.lang\.LayerInstantiationException:\s*Package\s+\S+\s+in both module\s+\S+\s+and module\s+\S+'
+result:
+  type: platform_mismatch
+  confidence: high
+meta:
+  family: host
+  category: loader
+  blame: none
+text:
+  title: Two mods bundle conflicting copies of the same Java library
+  summary: Java stopped the server before any mod loaded, because two mods provide the same Java package. The error line names both of them.
+  fix_steps:
+    - Back up the server first.
+    - Read the error line. It names the two modules that both export the same package. Often one is a library that another mod also packs inside its own jar.
+    - Remove one of the two, or update the mod that packs the library so only one copy is left. Then start the server again.
+tests:
+  - must_match: [crash-platform-jpms-split-package, crash-platform-jpms-split-package-layer]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-platform-jpms-split-package-near-miss]

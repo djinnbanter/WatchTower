@@ -1,0 +1,36 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "safe_restart",
+    "result": {
+      "checked_at": "2026-07-20T12:00:00Z",
+      "context": {
+        "backup_age_hours": 400.0,
+        "disk_use_pct": 40.0,
+        "players_online": 0,
+        "pregen_active": false
+      },
+      "headline": "Wait before restarting",
+      "reasons": [
+        {
+          "detail": "Newest archive is 16.7 days old (warn at 7d).",
+          "id": "backup_stale",
+          "label": "Backup too old",
+          "severity": "blocker",
+          "tab": "backups",
+          "tab_params": null
+        }
+      ],
+      "summary": "Backup too old — Newest archive is 16.7 days old (warn at 7d).",
+      "verdict": "wait"
+    }
+  },
+  "case": "advice-safe-restart-backup-old",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

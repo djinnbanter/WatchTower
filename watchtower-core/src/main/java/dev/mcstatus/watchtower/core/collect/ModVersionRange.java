@@ -1,8 +1,9 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.rulebook.VersionCompare;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -55,7 +56,13 @@ public final class ModVersionRange {
         if (unparseable) {
             return Match.UNKNOWN;
         }
-        if (version == null || version.isBlank() || "?".equals(version)) {
+        if (version == null || version.isBlank()) {
+            return Match.UNKNOWN;
+        }
+        if (constraints.stream().anyMatch(Any.class::isInstance)) {
+            return Match.SATISFIED;
+        }
+        if ("?".equals(version)) {
             return Match.UNKNOWN;
         }
         ComparableVersion installed = ComparableVersion.tryParse(version);
@@ -72,6 +79,46 @@ public final class ModVersionRange {
             }
         }
         return Match.NOT_SATISFIED;
+    }
+
+    /** Formats common Maven-style version ranges into plain English for owner-facing messages. */
+    public static String describePlain(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "any version";
+        }
+        String trimmed = raw.strip();
+        if ("*".equals(trimmed) || "[*]".equals(trimmed) || "(,)".equals(trimmed) || "[,]".equals(trimmed)) {
+            return "any version";
+        }
+        if (trimmed.startsWith("[") && trimmed.endsWith("]") && !trimmed.contains(",")) {
+            String inner = trimmed.substring(1, trimmed.length() - 1).strip();
+            return inner.isEmpty() ? trimmed : inner;
+        }
+        Matcher m = BOUNDED.matcher(trimmed);
+        if (m.matches()) {
+            boolean lowerInc = "[".equals(m.group(1));
+            boolean upperInc = "]".equals(m.group(4));
+            String lower = m.group(2).strip();
+            String upper = m.group(3).strip();
+            if (!lower.isEmpty() && upper.isEmpty()) {
+                return lowerInc ? lower + " or newer" : "newer than " + lower;
+            }
+            if (lower.isEmpty() && !upper.isEmpty()) {
+                return upperInc ? upper + " or older" : "older than " + upper;
+            }
+            if (!lower.isEmpty()) {
+                if (lower.equals(upper) && lowerInc && upperInc) {
+                    return lower;
+                }
+                String lowerText = lowerInc ? lower + " or newer" : "newer than " + lower;
+                if (lowerInc && upperInc) {
+                    return lower + " to " + upper;
+                }
+                String upperText = upperInc ? "up to " + upper : "before " + upper;
+                return lowerText + " (" + upperText + ")";
+            }
+        }
+        return trimmed;
     }
 
     private static List<String> splitUnion(String raw) {
@@ -105,12 +152,23 @@ public final class ModVersionRange {
         if (piece == null || piece.isBlank()) {
             return null;
         }
+        if ("*".equals(piece) || "[*]".equals(piece)) {
+            return new Any();
+        }
+        if (piece.startsWith("[") && piece.endsWith("]") && !piece.contains(",")) {
+            String inner = piece.substring(1, piece.length() - 1).strip();
+            ComparableVersion exact = ComparableVersion.tryParse(inner);
+            return exact == null ? null : new Exact(exact);
+        }
         Matcher m = BOUNDED.matcher(piece);
         if (m.matches()) {
             boolean lowerInclusive = "[".equals(m.group(1));
             boolean upperInclusive = "]".equals(m.group(4));
             String lowerRaw = m.group(2).strip();
             String upperRaw = m.group(3).strip();
+            if (lowerRaw.isEmpty() && upperRaw.isEmpty()) {
+                return new Any();
+            }
             ComparableVersion lower = lowerRaw.isEmpty() ? null : ComparableVersion.tryParse(lowerRaw);
             ComparableVersion upper = upperRaw.isEmpty() ? null : ComparableVersion.tryParse(upperRaw);
             if ((!lowerRaw.isEmpty() && lower == null) || (!upperRaw.isEmpty() && upper == null)) {
@@ -129,10 +187,21 @@ public final class ModVersionRange {
         Match matches(ComparableVersion version);
     }
 
+    private record Any() implements Constraint {
+        @Override
+        public Match matches(ComparableVersion version) {
+            return Match.SATISFIED;
+        }
+    }
+
     private record Exact(ComparableVersion version) implements Constraint {
         @Override
         public Match matches(ComparableVersion installed) {
-            return installed.compareTo(version) == 0 ? Match.SATISFIED : Match.NOT_SATISFIED;
+            return switch (installed.compareTo(version)) {
+                case EQUAL -> Match.SATISFIED;
+                case INCOMPARABLE -> Match.UNKNOWN;
+                default -> Match.NOT_SATISFIED;
+            };
         }
     }
 
@@ -144,14 +213,20 @@ public final class ModVersionRange {
         @Override
         public Match matches(ComparableVersion installed) {
             if (lower != null) {
-                int cmp = installed.compareTo(lower);
-                if (cmp < 0 || (cmp == 0 && !lowerInclusive)) {
+                VersionCompare.Result cmp = installed.compareTo(lower);
+                if (cmp == VersionCompare.Result.INCOMPARABLE) {
+                    return Match.UNKNOWN;
+                }
+                if (cmp == VersionCompare.Result.LESS || (cmp == VersionCompare.Result.EQUAL && !lowerInclusive)) {
                     return Match.NOT_SATISFIED;
                 }
             }
             if (upper != null) {
-                int cmp = installed.compareTo(upper);
-                if (cmp > 0 || (cmp == 0 && !upperInclusive)) {
+                VersionCompare.Result cmp = installed.compareTo(upper);
+                if (cmp == VersionCompare.Result.INCOMPARABLE) {
+                    return Match.UNKNOWN;
+                }
+                if (cmp == VersionCompare.Result.GREATER || (cmp == VersionCompare.Result.EQUAL && !upperInclusive)) {
                     return Match.NOT_SATISFIED;
                 }
             }
@@ -159,60 +234,23 @@ public final class ModVersionRange {
         }
     }
 
-    static final class ComparableVersion implements Comparable<ComparableVersion> {
-        private final List<Object> parts;
+    /** A version string held for ordering; the ordering itself is {@link VersionCompare}'s (R13 D12). */
+    static final class ComparableVersion {
+        private final String raw;
 
-        private ComparableVersion(List<Object> parts) {
-            this.parts = parts;
+        private ComparableVersion(String raw) {
+            this.raw = raw;
         }
 
         static ComparableVersion tryParse(String raw) {
-            if (raw == null || raw.isBlank()) {
+            if (raw == null || raw.isBlank() || raw.chars().noneMatch(Character::isLetterOrDigit)) {
                 return null;
             }
-            String s = raw.strip();
-            if (s.isEmpty()) {
-                return null;
-            }
-            List<Object> parts = new ArrayList<>();
-            Matcher m = Pattern.compile("\\d+|\\p{Alpha}+").matcher(s.toLowerCase(Locale.ROOT));
-            while (m.find()) {
-                String tok = m.group();
-                if (tok.chars().allMatch(Character::isDigit)) {
-                    try {
-                        parts.add(Long.parseLong(tok));
-                    } catch (NumberFormatException e) {
-                        parts.add(tok);
-                    }
-                } else {
-                    parts.add(tok);
-                }
-            }
-            if (parts.isEmpty()) {
-                return null;
-            }
-            return new ComparableVersion(parts);
+            return new ComparableVersion(raw.strip());
         }
 
-        @Override
-        public int compareTo(ComparableVersion o) {
-            int n = Math.max(parts.size(), o.parts.size());
-            for (int i = 0; i < n; i++) {
-                Object a = i < parts.size() ? parts.get(i) : 0L;
-                Object b = i < o.parts.size() ? o.parts.get(i) : 0L;
-                if (a instanceof Long la && b instanceof Long lb) {
-                    int c = Long.compare(la, lb);
-                    if (c != 0) {
-                        return c;
-                    }
-                } else {
-                    int c = String.valueOf(a).compareTo(String.valueOf(b));
-                    if (c != 0) {
-                        return c;
-                    }
-                }
-            }
-            return 0;
+        VersionCompare.Result compareTo(ComparableVersion o) {
+            return VersionCompare.compare(raw, o.raw);
         }
     }
 }

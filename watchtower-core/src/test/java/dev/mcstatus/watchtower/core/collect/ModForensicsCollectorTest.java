@@ -1,8 +1,13 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -55,5 +60,19 @@ class ModForensicsCollectorTest {
         JsonObject status = ModForensicsCollector.status(config, null, null, 0, 0, false, null);
         assertEquals(ModForensicsCollector.STATE_IDLE, status.getAsJsonObject("index").get("state").getAsString());
         assertTrue(status.getAsJsonObject("config").get("mod_forensics_scan").getAsBoolean());
+    }
+
+    @Test
+    void emptyConfigFileIsReportedWithManualFixHint(@TempDir Path server) throws Exception {
+        Files.createDirectories(server.resolve("config"));
+        Files.writeString(server.resolve("config/empty-mod.toml"), "");
+        ReportConfig config = ReportConfig.builder().modForensicsScan(true).forensicsCorruptJarWalk(false).build();
+        List<JsonObject> issues = ModForensicsCollector.applyToOptional(new JsonObject(), config,
+                server.toString(), null, false);
+        JsonObject issue = issues.stream().filter(i -> "issue.config.corrupt".equals(i.get("id").getAsString()))
+                .findFirst().orElseThrow();
+        assertEquals("Config issue config/empty-mod.toml (empty)."
+                + " Stop the server and copy the file somewhere safe. Then fix it, or delete it so the mod makes a new one. WatchTower will not touch the file.",
+                issue.get("message").getAsString());
     }
 }

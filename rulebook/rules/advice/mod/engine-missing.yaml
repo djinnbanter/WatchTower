@@ -1,0 +1,22 @@
+# A crash summary shows the WatchTower engine classes were missing (checkCrashSummaries). The row is built from the crash, not from log counts.
+id: advice.mod.engine-missing
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: engine_missing
+result:
+  verdict: needs_attention
+  severity: warning
+  data:
+    family: mod
+    why: text.common.engine_missing_why
+    fix: text.dradvice.mod_fix_engine_missing
+    install_hint: text.common.engine_missing_install_hint
+    severe_message: text.dradvice.mod_severe_engine_missing
+text:
+  title: WatchTower engine classes were missing
+  summary: A crash shows WatchTower engine classes were missing, so install the current WatchTower jar.

@@ -1,0 +1,14 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "stories": []
+  },
+  "case": "story-incident-story-negative",
+  "kind": "story",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-16T22:30:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

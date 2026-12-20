@@ -1,0 +1,151 @@
+# What WatchTower says when a call to the internet is refused or fails at the door. The Java picks the entry; the values fill the gaps. The exact words "Turned off in Internet use" stay a Java constant (OutboundRefused.OFF_COPY), because the Internet use screen and the refusal share them and a test pins them.
+- name: text.outbound.rulebook_other_host
+  text: "Redirected to another host."
+- name: text.outbound.rulebook_too_large
+  text: "Body is bigger than the cap."
+- name: text.outbound.rulebook_redirected
+  args: [code]
+  text: "Redirected ({code})."
+- name: text.outbound.rulebook_status
+  args: [code]
+  text: "Server answered {code}."
+- name: text.outbound.rulebook_timed_out
+  text: "The download timed out."
+- name: text.outbound.scheduled_pack_gave_up
+  args: [count]
+  text: "The scheduled support pack failed {count} times. WatchTower will try again at the next scheduled time."
+- name: text.outbound.dr_storage_not_redacted
+  args: [files]
+  text: "These files are copies of the WatchTower database. They are not redacted. They can hold player names, player addresses, logins and other private records. Every other text file in this bundle is redacted. Keep this bundle private. Do not post it in a public place. Files here:\n{files}"
+- name: text.outbound.dr_storage_cli
+  text: "This bundle includes the server database unredacted. Share it only with people you trust."
+- name: text.outbound.pack_low_disk
+  args: [need, free]
+  text: "Not enough free disk space to build this support pack. It needs about {need} and only {free} is free. Free some space or turn off some evidence, then try again. Nothing was written."
+- name: text.outbound.pack_uncapped_note
+  text: "All evidence was on for this pack, so logs and crash reports were not cut by size limits. A few things can still be left out: a file that looks like a binary, and live history that is too big for one file. Anything left out is listed in manifest.json and redaction.json. The pack can be very large."
+- name: text.outbound.pack_names_hidden_note
+  text: "Player names were hidden for this pack. Each player shows as the same label, like player-1, everywhere in it."
+- name: text.outbound.pack_log_after_crash
+  args: [day]
+  text: "The logs here are from a later run than the crash on {day}, so they won't show what led up to it. Pick the log from the crash time, or send the pack anyway."
+- name: text.outbound.upgrade_log
+  args: [calls]
+  text: "WatchTower now keeps some internet calls off until you turn them on: {calls}. To turn them on, open Settings → Internet use."
+- name: text.outbound.upgrade_notice_title
+  text: "Some internet calls are now off"
+- name: text.outbound.upgrade_notice_body
+  args: [calls]
+  text: "These calls were on before and are now off unless you switch them on: {calls}. To turn one back on, open Settings → Internet use."
+- name: text.outbound.upgrade_call_update_check
+  text: "the check for a new WatchTower version"
+- name: text.outbound.upgrade_call_mod_downloads
+  text: "mod downloads and version lookups for mod changes"
+- name: text.outbound.upgrade_and
+  text: " and "
+- name: text.outbound.settings_unknown
+  args: [name]
+  text: "Internet use has no setting called {name}."
+- name: text.outbound.settings_not_object
+  text: "Internet use settings must be sent as a list of names and values."
+- name: text.outbound.settings_needs_switch
+  args: [name]
+  text: "{name} must be true or false."
+- name: text.outbound.settings_needs_address
+  args: [name]
+  text: "{name} must be an https:// address, a file: address, or blank."
+- name: text.outbound.settings_owner_only
+  text: "Only the owner can change Internet use."
+- name: text.outbound.pack_gz_scan_cut
+  text: "This archive is larger than 128 MiB unpacked; the newest lines after that point are not included."
+- name: text.outbound.avatar_bad_id
+  text: "That is not a player id."
+- name: text.outbound.avatar_unknown_player
+  text: "No player with that id has joined this server."
+- name: text.outbound.avatar_fetch_failed
+  text: "The player picture could not be fetched."
+- name: text.outbound.avatar_server_not_ready
+  text: "Server not ready"
+- name: text.outbound.upgrade_record_failed
+  args: [reason]
+  text: "Could not record the internet-use upgrade notice: {reason}"
+# The reasons RulebookUpdate gives for a check that did not install (R64 task 7). Java English, unchanged.
+- name: text.outbound.rulebook_off
+  text: "Rulebook updates are off."
+- name: text.outbound.rulebook_waiting_setup
+  text: "Waiting until setup is finished."
+- name: text.outbound.rulebook_scheme
+  text: "Rulebook addresses must start with https://."
+- name: text.outbound.rulebook_version
+  text: "This jar's version cannot be used in an address."
+- name: text.outbound.rulebook_signature
+  text: "The signature did not match."
+- name: text.outbound.rulebook_jar
+  text: "This WatchTower cannot load that rulebook."
+- name: text.outbound.rulebook_older
+  text: "That rulebook is not newer than the one already loaded."
+- name: text.outbound.rulebook_same
+  text: "Already up to date."
+- name: text.outbound.rulebook_builtin
+  text: "Staying on the built-in rulebook."
+- name: text.outbound.rulebook_redirect_generic
+  text: "The download was redirected. WatchTower does not follow redirects."
+- name: text.outbound.rulebook_download_too_large
+  text: "The download is bigger than 2 MB."
+- name: text.outbound.rulebook_no_previous
+  text: "There is no previous rulebook to restore."
+- name: text.outbound.rulebook_no_import
+  text: "There is nothing to import."
+- name: text.outbound.rulebook_rolled_back
+  text: "The rulebook was rolled back while this check was downloading, so the download was not installed."
+- name: text.outbound.rulebook_download_failed
+  args: [cause]
+  text: "The rulebook could not be downloaded ({cause})."
+- name: text.outbound.rulebook_update_failing
+  text: "Rulebook updates have been failing for 7 days. The last good copy is still in use."
+- name: text.outbound.rulebook_not_saved
+  args: [cause]
+  text: "The rulebook could not be saved ({cause})."
+- name: text.outbound.rulebook_not_installed
+  args: [cause]
+  text: "The rulebook could not be installed ({cause})."
+- name: text.outbound.rulebook_previous_unreadable
+  args: [cause]
+  text: "The previous rulebook could not be read ({cause})."
+- name: text.outbound.rulebook_not_moved
+  args: [cause]
+  text: "The rulebook files could not be moved ({cause})."
+- name: text.outbound.rulebook_restored
+  args: [version]
+  text: "Restored rulebook {version}."
+- name: text.outbound.rulebook_pinned
+  args: [pin]
+  text: "Updates are pinned to {pin}."
+- name: text.outbound.rulebook_imported
+  args: [version]
+  text: "Imported rulebook {version}."
+- name: text.outbound.rulebook_loaded
+  args: [version]
+  text: "Loaded rulebook {version}."
+- name: text.outbound.cloud_error_not_set_up
+  text: "The address, bucket and keys are not all filled in yet."
+- name: text.outbound.cloud_error_refused_keys
+  text: "The storage service refused the keys. Check the access key and the secret key."
+- name: text.outbound.cloud_error_not_found
+  text: "The storage service could not find that bucket. Check the address and the bucket name."
+- name: text.outbound.cloud_error_service
+  text: "The storage service had a problem. WatchTower will check again later."
+- name: text.outbound.cloud_error_unreachable
+  text: "WatchTower could not reach the storage service. Check the address."
+- name: text.outbound.cloud_error_timed_out
+  text: "The storage service took too long to answer."
+- name: text.outbound.cloud_error_too_large
+  text: "The storage service sent back more than WatchTower reads. Point the check at a smaller folder."
+- name: text.outbound.cloud_error_too_many
+  text: "There are more backups here than one check can read. Set a prefix so the check looks at a smaller folder."
+- name: text.outbound.cloud_error_bad_answer
+  text: "The storage service sent an answer WatchTower could not read."
+- name: text.outbound.cloud_error_off
+  text: "Cloud backup checks are turned off in Internet use."
+- name: text.outbound.cloud_bad_endpoint
+  text: "The address must be a host name such as s3.example.com, with no https:// and no slashes."

@@ -1,0 +1,56 @@
+# The disk is filling and the projection says it runs out inside the warning window (14 days by default).
+# This is the old check DISK_FILL_PROJECTED, in both windows. It is a warning when the disk fills within 3 days and
+# info while it is further off. A projection of zero days is the disk-high check's job, so it is not raised here.
+# The live branch reads the live projection; the report branch reads the report's own projection numbers.
+# Both take the warning edge from limit.disk.fill_warning_days (3 days by default).
+id: issue.disk.fill-projected
+shows_on: issues
+priority: 90
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+        - fact: disk_projection.verdict
+          equals: filling
+        - fact: disk_projection.days_until_full
+          above: 0
+        - fact: disk_projection.days_until_full
+          at_most: {limit: limit.disk.fill_warn_days}
+        - any:
+            - fact: disk_projection.confidence
+              present: false
+            - fact: disk_projection.confidence
+              not_equals: insufficient
+        - fact: disk_projection.summary
+          present: true
+    - all:
+        - fact: report.disk.projection_verdict
+          equals: filling
+        - fact: report.disk.days_until_full
+          above: 0
+        - fact: report.disk.days_until_full
+          at_most: {limit: limit.disk.fill_warn_days}
+        - any:
+            - fact: report.disk.projection_confidence
+              present: false
+            - fact: report.disk.projection_confidence
+              not_equals: insufficient
+result:
+  link: backups
+  severity:
+    cases:
+      - when:
+          fact: disk_projection.days_until_full
+          at_most: {limit: limit.disk.fill_warning_days}
+        severity: warning
+      - when:
+          fact: report.disk.days_until_full
+          at_most: {limit: limit.disk.fill_warning_days}
+        severity: warning
+    else: info
+  window: both
+text:
+  title: Disk is filling up
+  summary: "{disk_projection.summary}"

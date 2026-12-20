@@ -1,0 +1,6 @@
+- name: list.mods.excluded
+  items: [minecraft, neoforge, forge, fabric_api, forgified_fabric_api, cloth_config, yet_another_config_lib_v3, c2me_client_uncapvd]
+- name: list.mods.vanilla
+  items: [minecraft, neoforge, forge]
+- name: list.mods.non_mod_ids
+  items: [minecraft, neoforge, forge, jvm, native, unknown]

@@ -1,0 +1,47 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "mod",
+      "details": {
+        "exception_detail": "java_asm_level",
+        "mixin_config": "create.mixins.json"
+      },
+      "failureKind": "mod_load_mixin",
+      "fixHints": [
+        "Update or temporarily remove mod 'create' (mixin config create.mixins.json).",
+        "Check the Java version required by the mixin config (ASM compatibility level)."
+      ],
+      "primaryModId": "create",
+      "stallModId": null,
+      "suspectModId": "create"
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Update or temporarily remove mod 'create' (mixin config create.mixins.json).",
+        "Check the Java version required by the mixin config (ASM compatibility level)."
+      ],
+      "likelyCause": "Mixin load failure",
+      "manualReview": false,
+      "plainEnglish": "Mixin config create.mixins.json failed while loading mod create. Update or remove that mod."
+    }
+  },
+  "case": "crash-ca01-mixin-init",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": true,
+    "exception": "org.spongepowered.asm.mixin.throwables.MixinInitialisationError: Error initialising mixin config create.mixins.json"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

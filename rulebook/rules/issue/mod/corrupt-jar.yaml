@@ -1,0 +1,26 @@
+# A mod jar is corrupt: the log, the startup stderr or the mods-folder walk could not open it as a zip.
+# This is the old report check CORRUPTED_MOD_JAR, moved into the rulebook. The report writes one row per jar;
+# the rule decides whether they show and how loud they are. While an unreviewed runtime crash is open they are
+# only info, so the crash stays the first thing to fix.
+id: issue.mod.corrupt-jar
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.forensics.corrupt_jar_count
+  at_least: 1
+result:
+  link: mods
+  window: report
+  severity:
+    cases:
+      - when:
+          fact: report.forensics.runtime_crash_active
+          equals: true
+        severity: info
+    else: warning
+text:
+  title: Corrupt mod jar
+  summary: "A mod file could not be opened. Stop the server, download it again from the mod's page, replace the file in mods/, and keep the old copy until the server starts."

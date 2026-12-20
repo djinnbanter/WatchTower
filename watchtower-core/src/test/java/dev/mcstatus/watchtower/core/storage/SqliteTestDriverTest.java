@@ -25,5 +25,9 @@ class SqliteTestDriverTest {
         Path tmp = Path.of(System.getProperty("java.io.tmpdir")).toAbsolutePath().normalize();
         Path nat = Path.of(nativeDir).toAbsolutePath().normalize();
         assertFalse(nat.startsWith(tmp), "native dir must not be under java.io.tmpdir: " + nat);
+        // the folder the tests really use (per fork when the tests run in several forks) obeys the same rule
+        Path used = SqliteTestSupport.nativeDir();
+        assertFalse(used.startsWith(tmp), "native dir must not be under java.io.tmpdir: " + used);
+        assertTrue(used.getFileName().toString().startsWith(nat.getFileName().toString()), "per-fork folder sits beside the base: " + used);
     }
 }

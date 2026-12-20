@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
@@ -15,7 +17,7 @@ class FactsBuilderCrashReviewTest {
 
     @Test
     void reviewedFilesStayOnTheRecordAndLeaveTheGrade() {
-        JsonObject facts = FactsBuilder.buildFacts(staging(true, "2026-10-11T12:00:00Z"));
+        JsonObject facts = FactsBuilder.buildFacts(staging(true, "2026-10-11T12:00:00Z"), limits());
         assertFalse(hasCrashReport(facts));
         assertEquals("ok", facts.getAsJsonObject("health").get("status").getAsString());
         JsonArray summaries = facts.getAsJsonObject("optional").getAsJsonArray("crash_summaries");
@@ -24,19 +26,19 @@ class FactsBuilderCrashReviewTest {
 
     @Test
     void oneOpenFileKeepsCritical() {
-        JsonObject facts = FactsBuilder.buildFacts(staging(false, "2026-10-11T12:00:00Z"));
+        JsonObject facts = FactsBuilder.buildFacts(staging(false, "2026-10-11T12:00:00Z"), limits());
         assertEquals(1, crashReportCount(facts));
         assertEquals("critical", facts.getAsJsonObject("health").get("status").getAsString());
     }
 
     @Test
     void openFileFromBeforeStartIsHistorical() {
-        JsonObject facts = FactsBuilder.buildFacts(staging(false, "2026-10-11T18:00:00Z"));
+        JsonObject facts = FactsBuilder.buildFacts(staging(false, "2026-10-11T18:00:00Z"), limits());
         JsonArray issues = facts.getAsJsonArray("issues");
         boolean historical = false;
         for (int i = 0; i < issues.size(); i++) {
             JsonObject issue = issues.get(i).getAsJsonObject();
-            if ("CRASH_REPORT".equals(issue.get("id").getAsString())) {
+            if ("issue.crash.report-waiting".equals(issue.get("id").getAsString())) {
                 historical = issue.get("historical").getAsBoolean();
             }
         }
@@ -50,7 +52,7 @@ class FactsBuilderCrashReviewTest {
             path = Path.of("watchtower-core").resolve(path);
         }
         String src = Files.readString(path);
-        int start = src.indexOf("private static int countUnreviewedCrashSummaries");
+        int start = src.indexOf("static int countUnreviewedCrashSummaries");
         int end = src.indexOf("private static final class IssueContext");
         String method = src.substring(start, end);
         assertTrue(method.contains("CrashReviewProjection.unreviewedFiles"), method);
@@ -96,10 +98,14 @@ class FactsBuilderCrashReviewTest {
         int n = 0;
         JsonArray issues = facts.getAsJsonArray("issues");
         for (int i = 0; i < issues.size(); i++) {
-            if ("CRASH_REPORT".equals(issues.get(i).getAsJsonObject().get("id").getAsString())) {
+            if ("issue.crash.report-waiting".equals(issues.get(i).getAsJsonObject().get("id").getAsString())) {
                 n++;
             }
         }
         return n;
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

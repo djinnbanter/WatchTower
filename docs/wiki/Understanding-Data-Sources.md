@@ -1,115 +1,58 @@
 # Understanding Data Sources
 
-Watchtower updates information in **two continuous layers**, plus **Support compose** when you ask for a zip. You do **not** need a manual deep audit for day-to-day dashboard use.
+WatchTower keeps the dashboard current in two continuous layers, Watching and Scanning. A third thing, the support pack, is built only when you ask. This page explains what each one is and how they fit together. It is for server owners who want to know how fresh a number is.
 
 ---
 
-## At a glance
+## Watching
 
-| Kind | Plain English | When it updates |
-| ---- | ------------- | --------------- |
-| **Watching** | Charts and vitals | Every ~1 second while the **server** runs (dashboard open or not) |
-| **Scanning** | Logs, crashes, activity, continuous Issues, mods deltas | About once a minute while the server runs |
-| **Support compose** | Frozen support zip + synthesized brief for sharing | On request — rail **Build support pack**, Overview / Help Center **Support pack**, `/watchtower run`, or `/watchtower diagnostics` |
+Watching takes live samples about once a second while the server runs. The dashboard does not need to be open. These samples feed the charts and vitals on **Live** and **Overview**.
 
-**Short version:** Watching + Scanning keep the dashboard useful. Support compose is for sharing a snapshot with your host or mod authors — not day-to-day tab truth.
+## Scanning
 
-Open the **Sources** tab to see when each layer and job last updated, and when the next pull is due. How-to: [[Sources]]. Theory lives on this page.
+Scanning is a pass about once a minute over the logs, crashes, mods, backups and the Issues list. It feeds **Issues**, **Crashes**, **Activity**, **Mods** and **Backups**.
 
-### First-run Initial discovery
+You do not need to run a manual deep audit for day-to-day use. Watching and Scanning keep tabs current on their own.
 
-On first setup, after you change the default account, first-run onboarding runs. **Initial discovery** is required — a full deep audit baseline before you can continue past that step. **Next** stays locked until it finishes. After that, Watching + Scanning keep tabs current with deltas.
+## The support pack
 
----
+The support pack is a zip you build when you want to share a snapshot with your host or a mod author. It is not what the tabs read day to day.
 
-## Which tabs use which layer?
-
-| Tab / feature | Watching | Scanning | Support compose |
-| ------------- | -------- | -------- | --------------- |
-| Live charts / Overview vitals | Yes | — | No |
-| Issues Active fix list | Live peeks | Ledger | Optional export |
-| Crashes list + Fix hints | — | Yes | Zip adds extra context |
-| Activity timeline | — | Yes | Optional |
-| Mods inventory / updates | — | Yes | Optional |
-| Session online roster | Poll | Playtime deepens | Optional |
-| Backups freshness | — | Scan job | Optional |
-| Share zip with host | — | — | **Yes** |
-
-Legacy deep-audit facts on disk (older installs or optional schedule) are still read when present, but day-to-day tabs do not depend on them. Optional schedule: [[Health-Reports]].
+- Open it with the **Support Pack** button in the top bar. It opens **Compose Support Bundle**, and **Download .ZIP** downloads it. The command `/watchtower run` builds the same kind of zip from the console.
+- The support pack is redacted. IP addresses, tokens, passwords and private server paths are stripped. Player names stay unless you tick **Hide player names**.
+- The disaster-recovery zip is a different file. The command-line tool builds it when the server will not start. Its text is redacted too, but player names are kept. On a database server it also carries raw copies of the database files under `storage/`, with a note `storage/NOT-REDACTED.txt`. Only those copies are unredacted and can hold player addresses. See [[Disaster-Recovery]].
 
 ---
 
-## In the dashboard
+## Checking freshness
 
-| Where to look | What it shows |
-| ------------- | ------------- |
-| **Sources** tab | Watching / Scanning / Support compose freshness + job grid |
-| Badges on cards | Live / Scanning / Mixed |
-| Rail **Build support pack** | Compose a support bundle |
-| Help Center / Overview Support card | Same compose flow |
-| **Settings → Monitoring** | Lag thresholds, baseline, Spark auto-capture, scan intervals |
-| **Settings → Alerts** | Disk warnings and report retention |
+The **Sources** page shows when each layer and job last updated and when the next pull is due. See [[Sources]]. It also shows which page reads which layer.
 
-> **Do not confuse** Ops **Sources** (pollers) with Spark → **Sources** (which mod owns profile time). Spark details: [[Using-Spark-with-Watchtower]].
+Do not confuse **Sources** under Ops, which lists collectors, with the **Mod Sources** tab inside **Spark**, which shows which mod owns profile time. See [[Spark]].
 
 ---
 
-## Technical details
-
-### Files on disk
+## Files on disk
 
 | File | Layer | Written by |
 | ---- | ----- | ---------- |
-| `live-history.json` | Watching | Metrics while server samples |
+| `live-history.json` | Watching | Live samples while the server runs |
 | `performance-rollups.json` | Minute history | Once per minute |
-| `ops-cache.json` | Scanning | Log/crash/issues_live (~60s) + delta jobs |
-| `incidents/*.json` | Lag snapshots | Auto lag detection |
-| `watchtower-facts-support-*.json` | Support compose only | Not BAU dashboard master |
-| `watchtower-facts-*.json` (legacy) | Old deep audits | Upgrades / optional schedule only |
+| `ops-cache.json` | Scanning | Logs, crashes, live issues (about 60 seconds) and delta jobs |
+| `incidents/*.json` | Lag snapshots | Automatic lag detection |
+| `watchtower-facts-support-*.json` | Support pack | Only when you build a pack |
+| `watchtower-facts-*.json` | Old deep audits | Older installs and the optional old schedule only |
 
-### Settings that control timing
+Old deep-audit files are still read when present. Day-to-day pages do not depend on them. If you keep the files in a database instead, see [[Storage-Engine]]. Every file is listed on [[On-disk-Files]].
 
-| What | Where to change |
-| ---- | --------------- |
-| Live chart sample rate | `config/watchtower-server.toml` (restart required) |
-| Background scan interval | `watchtower/watchtower.conf` or Settings → Monitoring |
-| Activity gap backfill | `ACTIVITY_GAP_*` in `watchtower.conf` |
-| Mods deep delta jobs | `MODS_DEEP_*` in `watchtower.conf` |
-| Legacy report schedule | `watchtower.conf` or `/watchtower schedule` (new installs default **Off**) |
+## Timing settings
+
+The sample rate, scan interval and delta job settings are in [[Configuration]].
 
 ---
 
-## Glossary (short)
+## See also
 
-| Term | Meaning |
-| ---- | ------- |
-| **Watching** | Live telemetry layer for charts and vitals |
-| **Scanning** | ~60s ops layer for logs, crashes, Issues, mods |
-| **Support compose** | On-demand zip for sharing |
-| **Help Center** | Built-in guides (rail tab) |
-| **TPS** | Ticks per second — 20 is healthy |
-| **Tick lag (MSPT)** | Milliseconds per tick — lower is better |
-| **Heap** | Java memory the game uses |
-| **Issues** | Fix inbox from continuous Scanning |
-| **Sources (Ops)** | Poller health and next pull |
-| **Spark profile** | Capture of where server time went during lag |
-| **Spark Sources** | Profile sub-tab — mod/source attribution (not Ops Sources) |
-| **Freshness** | How recently a layer or job updated |
-| **Poller** | Background job that pulls one kind of data |
-| **First-run onboarding** | Full-screen setup after first login (`?setup=1` or Settings → About to relaunch) |
-| **Backup tracking** | Folder / webhook Watchtower watches — or Not tracking |
-| **Crash group** | Fingerprinted crash family on Crashes |
-| **Modrinth lookup** | Optional online mod metadata |
-| **Config audit** | Startup / Insights check of JVM and conf |
-| **Weekly ops digest** | Local week rollup on Insights → Digest (ops-cache `weekly_digest`) |
-| **DR bundle** | Disaster-recovery zip from the CLI tool |
-| **Ops scan** | One Scanning cycle writing ops-cache |
-
----
-
-## Related
-
-- [[Sources]] — freshness how-to
-- [[Health-Reports]] — Support packs & optional schedule
-- [[Dashboard-Tabs]] — where to click
-- [[Commands]] — `/watchtower run` and diagnostics
+- [[Glossary]] for the terms on this page.
+- [[Sources]] to check freshness.
+- [[Health-Reports]] for the support pack and the old schedule.

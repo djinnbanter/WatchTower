@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied",
+    "mods.installed_ids": [],
+    "crash.exception": "java.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied"
+  }
+}

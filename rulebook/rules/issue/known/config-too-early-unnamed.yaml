@@ -1,0 +1,34 @@
+# The same line as issue.known.config-too-early with no mod proven: the first frame is the game's, a library's, or none.
+# Comes from the known-issue entry config-too-early (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.config-too-early-unnamed
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.config-too-early
+    - fact: silent_fail.mod
+      present: false
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: A mod asked for a config value too early (mod not identified)
+  summary: A mod asked for a config value before its config was loaded. The log does not prove which mod.
+  fix_steps:
+    - "A mod asked for a config value too early. First look for an earlier loading error, because this is often a follow-on."
+    - "If there is none, read the stack under the line in latest.log to find the mod. The log does not prove which mod it is."
+tests:
+  - must_match: [known-config-too-early-unnamed]
+  - must_not_match: [known-config-too-early-near-miss]
+  - must_not_match_rule:
+      - { sample: known-config-too-early, rule: issue.known.config-too-early-unnamed }

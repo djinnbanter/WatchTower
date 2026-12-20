@@ -12,15 +12,15 @@ class OverviewPeekArchitectureTest {
 
     @Test
     void httpDoesNotBuildTheOverviewTeasers() throws Exception {
-        Path path = Path.of("src/main/java/dev/mcstatus/watchtower/DashboardHttpServer.java");
+        Path path = Path.of("src/main/java/dev/mcstatus/watchtower/http/routes/OverviewRoutes.java");
         if (!Files.isRegularFile(path)) {
             path = Path.of("watchtower-neoforge-common").resolve(path);
         }
         String src = Files.readString(path);
-        int start = src.indexOf("private void applyScorecardAndOpsMeta");
-        int end = src.indexOf("private void attachRestartHygiene");
+        int start = src.indexOf("private static void applyScorecardAndOpsMeta");
+        int end = src.indexOf("private static void attachRestartHygiene");
         if (end < 0) {
-            end = src.indexOf("private void attachModRestartNudge");
+            end = src.indexOf("private static void attachModRestartNudge");
         }
         String method = src.substring(start, end);
         assertTrue(method.contains("OverviewMetaBuilder.applyOpsMeta("), method);

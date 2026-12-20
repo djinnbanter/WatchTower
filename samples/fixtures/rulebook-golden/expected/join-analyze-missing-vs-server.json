@@ -1,0 +1,49 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "block": {
+      "entries": [
+        {
+          "confidence": "high",
+          "extra": [],
+          "fix_copy": "Hey FriendName — the server rejected your join (mismatched channels).\n\nInstall/update on your client:\n- create (server has 6.0.0)\n- flywheel (server has 1.0.0)\n\nAsk the admin if you need the pack download.",
+          "key": "mismatched_channel|FriendName|create,flywheel",
+          "kind": "mismatched_channel",
+          "missing": [
+            {
+              "display_name": "Create",
+              "mod_id": "create",
+              "server_version": "6.0.0"
+            },
+            {
+              "display_name": "Flywheel",
+              "mod_id": "flywheel",
+              "server_version": "1.0.0"
+            }
+          ],
+          "platform": "neoforge",
+          "player": "FriendName",
+          "reason": "mismatched channels",
+          "sample_line": "FriendName lost connection: mismatched channels: [create:main]",
+          "suppressed_client_only": [],
+          "time": "2026-07-21T11:00:00Z",
+          "vs_known_good": false,
+          "wrong_version": []
+        }
+      ],
+      "new_count": 1,
+      "scanned_at": "2026-07-21T12:00:00Z"
+    },
+    "player_safe_copy": "Hey FriendName — the server rejected your join (mismatched channels).\n\nInstall/update on your client:\n- create (server has 6.0.0)\n- flywheel (server has 1.0.0)\n\nAsk the admin if you need the pack download."
+  },
+  "case": "join-analyze-missing-vs-server",
+  "kind": "join_analyze",
+  "limits": {
+    "raw_time": "2026-07-21T11:00:00Z"
+  },
+  "normalised": [],
+  "now": "2026-07-21T12:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

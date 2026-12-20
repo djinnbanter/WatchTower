@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import dev.mcstatus.watchtower.core.spark.proto.SparkHeapProtos;
 
 import java.io.IOException;
@@ -32,20 +32,7 @@ public final class SparkHeapCollector {
             return Optional.empty();
         }
 
-        List<SearchDir> dirs = new ArrayList<>();
-        String uploadOverride = config.sparkUploadDir();
-        if (uploadOverride != null && !uploadOverride.isBlank()) {
-            dirs.add(new SearchDir(root.resolve(uploadOverride), "spark_upload"));
-        } else {
-            dirs.add(new SearchDir(WatchtowerFiles.sparkUploadDir(root), "spark_upload"));
-        }
-        dirs.add(new SearchDir(root.resolve("config").resolve("spark"), "config_spark"));
-        dirs.add(new SearchDir(root.resolve("spark"), "legacy_spark"));
-
-        Optional<Candidate> newest = Optional.empty();
-        for (SearchDir dir : dirs) {
-            newest = pickNewest(newest, scanDir(dir));
-        }
+        Optional<Candidate> newest = newest(root, config);
         if (newest.isEmpty()) {
             return Optional.empty();
         }
@@ -67,6 +54,48 @@ public final class SparkHeapCollector {
         } catch (Throwable ignored) {
             return Optional.empty();
         }
+    }
+
+    /**
+     * Path, mtime and size of the heap export {@link #collect} would read, or an empty string when there is
+     * none. Stats only; nothing is parsed. A result cache keys on it.
+     */
+    static String stamp(String serverDir, ReportConfig config) {
+        if (!config.sparkEnabled() || serverDir == null || serverDir.isBlank()) {
+            return "";
+        }
+        Path root = Path.of(serverDir);
+        if (!Files.isDirectory(root)) {
+            return "";
+        }
+        Optional<Candidate> newest = newest(root, config);
+        if (newest.isEmpty()) {
+            return "";
+        }
+        try {
+            return newest.get().path().toAbsolutePath().normalize() + "|" + newest.get().mtime().toEpochMilli()
+                    + "|" + Files.size(newest.get().path());
+        } catch (IOException e) {
+            return "";
+        }
+    }
+
+    private static Optional<Candidate> newest(Path root, ReportConfig config) {
+        List<SearchDir> dirs = new ArrayList<>();
+        String uploadOverride = config.sparkUploadDir();
+        if (uploadOverride != null && !uploadOverride.isBlank()) {
+            dirs.add(new SearchDir(root.resolve(uploadOverride), "spark_upload"));
+        } else {
+            dirs.add(new SearchDir(WatchtowerFiles.sparkUploadDir(root), "spark_upload"));
+        }
+        dirs.add(new SearchDir(root.resolve("config").resolve("spark"), "config_spark"));
+        dirs.add(new SearchDir(root.resolve("spark"), "legacy_spark"));
+
+        Optional<Candidate> newest = Optional.empty();
+        for (SearchDir dir : dirs) {
+            newest = pickNewest(newest, scanDir(dir));
+        }
+        return newest;
     }
 
     private static Optional<Candidate> scanDir(SearchDir dir) {

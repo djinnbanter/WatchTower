@@ -1,0 +1,10 @@
+{
+  "advisor": "server_properties",
+  "properties": {
+    "view-distance": "10",
+    "simulation-distance": "10",
+    "sync-chunk-writes": "true",
+    "max-tick-time": "60000"
+  },
+  "host": null
+}

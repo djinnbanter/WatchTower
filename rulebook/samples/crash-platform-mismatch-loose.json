@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.UnsupportedClassVersionError: com/example/examplemod/ExampleMod has been compiled by a more recent version of the Java Runtime (it was built for class file 65.0, this runtime stops at 61.0)"
+    ]
+  }
+}

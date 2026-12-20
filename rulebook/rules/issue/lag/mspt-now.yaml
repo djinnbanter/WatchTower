@@ -1,0 +1,18 @@
+# The overworld tick time was over the tick warning limit (50 ms by default) when the report ran.
+# This is the report half of the old check MSPT_HIGH. The report raises it; the live scan never runs this rule.
+id: issue.lag.mspt-now
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.lag.mspt_now
+  above: {limit: limit.band.mspt.danger}
+result:
+  severity: warning
+  link: live
+  window: report
+text:
+  title: Ticks are slow right now
+  summary: "Ticks are slow right now: each one takes {report.lag.mspt_now} ms."

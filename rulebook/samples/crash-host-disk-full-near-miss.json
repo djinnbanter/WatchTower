@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.lang.IllegalStateException: No space left on device one",
+    "mods.installed_ids": [],
+    "crash.exception": "java.lang.IllegalStateException: No space left on device one"
+  }
+}

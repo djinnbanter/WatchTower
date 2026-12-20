@@ -1,0 +1,372 @@
+{
+ "schema_version": 3,
+ "updated_at": "2026-11-25T21:44:55.323841477Z",
+ "ops_cache_seq": 4890,
+ "ledger_seq": 1,
+ "activity": {
+  "updated_at": "2026-11-25T21:44:46.257837715Z",
+  "new_count": 0,
+  "events": []
+ },
+ "crashes": {
+  "scanned_at": "2026-11-25T21:44:55.278864236Z",
+  "count": 3,
+  "unreviewed": 3,
+  "entries": [
+   {
+    "file": "crash-2026-11-25_13.29.05-server.txt",
+    "mtime": 1795613345,
+    "size": 59373,
+    "source": "scan",
+    "fingerprint": "crash-2026-11-25_13.29.05-server.txt|1795613345|59373",
+    "display_label": "Exception chunk generation/loading",
+    "failure_kind": "mod_runtime",
+    "primary_mod_id": "chunky",
+    "exception": "java.lang.IllegalStateException: Chunky is not loaded.",
+    "plain_english": "distanthorizons called chunky before chunky was ready. Update both mods, or remove distanthorizons to confirm.",
+    "likely_cause": "Mod crash",
+    "confidence": "medium",
+    "manual_review": false,
+    "fix_hints": [
+     "Update or temporarily remove mod 'distanthorizons', then restart."
+    ],
+    "rule_id": "crash.mod.runtime",
+    "rule_summary": "A mod crashed the server while it was running."
+   },
+   {
+    "file": "crash-2026-11-25_13.28.06-server.txt",
+    "mtime": 1795613286,
+    "size": 59361,
+    "source": "scan",
+    "fingerprint": "crash-2026-11-25_13.28.06-server.txt|1795613286|59361",
+    "display_label": "Exception chunk generation/loading",
+    "failure_kind": "mod_runtime",
+    "primary_mod_id": "chunky",
+    "exception": "java.lang.IllegalStateException: Chunky is not loaded.",
+    "plain_english": "distanthorizons called chunky before chunky was ready. Update both mods, or remove distanthorizons to confirm.",
+    "likely_cause": "Mod crash",
+    "confidence": "medium",
+    "manual_review": false,
+    "fix_hints": [
+     "Update or temporarily remove mod 'distanthorizons', then restart."
+    ],
+    "rule_id": "crash.mod.runtime",
+    "rule_summary": "A mod crashed the server while it was running."
+   },
+   {
+    "file": "crash-2026-11-25_13.08.25-fml.txt",
+    "mtime": 1795612105,
+    "size": 3705,
+    "source": "scan",
+    "fingerprint": "crash-2026-11-25_13.08.25-fml.txt|1795612105|3705",
+    "display_label": "Mod loading failures have occurred; consult the issue messages for more details",
+    "failure_kind": "mod_load_dependency",
+    "primary_mod_id": "flerovium",
+    "exception": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed",
+    "plain_english": "2 mods failed to load: SmartBlockPlacement-2.0.jar is a Fabric mod and cannot be loaded; Mod flerovium requires sodium 0.6.9 or above.",
+    "likely_cause": "Mod failed to load",
+    "confidence": "high",
+    "manual_review": false,
+    "fix_hints": [
+     "Install or update sodium to 0.6.9 or newer, then restart.",
+     "Or put back the flerovium version that worked before."
+    ],
+    "rule_id": "crash.mod.load-dependency",
+    "rule_summary": "The loader stopped because a mod failed to load."
+   }
+  ],
+  "latest": {
+   "file": "crash-2026-11-25_13.29.05-server.txt",
+   "mtime": 1795613345,
+   "size": 59373,
+   "source": "scan",
+   "fingerprint": "crash-2026-11-25_13.29.05-server.txt|1795613345|59373",
+   "display_label": "Exception chunk generation/loading",
+   "failure_kind": "mod_runtime",
+   "primary_mod_id": "chunky",
+   "exception": "java.lang.IllegalStateException: Chunky is not loaded.",
+   "plain_english": "distanthorizons called chunky before chunky was ready. Update both mods, or remove distanthorizons to confirm.",
+   "likely_cause": "Mod crash",
+   "confidence": "medium",
+   "manual_review": false,
+   "fix_hints": [
+    "Update or temporarily remove mod 'distanthorizons', then restart."
+   ],
+   "rule_id": "crash.mod.runtime",
+   "rule_summary": "A mod crashed the server while it was running."
+  }
+ },
+ "startup_profile": {
+  "total_sec": 37.1,
+  "total_source": "wall_clock",
+  "vanilla_done_sec": 3.6,
+  "wall_clock_sec": 37.1,
+  "done_at": "2026-11-25T15:28:38.628Z",
+  "phases": [
+   {
+    "id": "construct",
+    "label": "Mod construct",
+    "sec": 23.3
+   },
+   {
+    "id": "datapack_load",
+    "label": "Datapack / loot load",
+    "sec": 5.7
+   },
+   {
+    "id": "server_start",
+    "label": "Server start",
+    "sec": 3.6
+   }
+  ],
+  "slowest": [
+   {
+    "phase": "construct",
+    "sec": 23.3
+   },
+   {
+    "phase": "datapack_load",
+    "sec": 5.7
+   },
+   {
+    "phase": "server_start",
+    "sec": 3.6
+   }
+  ],
+  "warnings": [
+   {
+    "id": "client_on_server",
+    "title": "Client class on dedicated server",
+    "detail": "A jar tried to load client-only Minecraft classes on the dedicated server.",
+    "sample": "[25Nov2026 15:28:07.342] [main/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/AbstractClientPlayer for inv…",
+    "link": "mods",
+    "mod_id": "net.neoforged.fml.common.asm.runtimedistcleaner"
+   },
+   {
+    "id": "client_on_server",
+    "title": "Client class on dedicated server",
+    "detail": "A jar tried to load client-only Minecraft classes on the dedicated server.",
+    "sample": "[25Nov2026 15:28:07.343] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/AbstractClientPlayer (java.lang.RuntimeException: Attempted to load class net/minec…",
+    "link": "mods",
+    "mod_id": "mixin"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.296] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.298] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.300] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:cr…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.301] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.302] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:cr…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.304] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.306] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.310] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.312] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.313] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.314] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.314] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.315] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.317] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.318] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.319] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.321] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.322] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.328] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.328] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.336] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   },
+   {
+    "id": "loot_parse",
+    "title": "Loot table parse failure",
+    "detail": "A loot table or datapack element could not be parsed while the world was loading.",
+    "sample": "[25Nov2026 15:28:29.337] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:ra…",
+    "link": "logs",
+    "mod_id": "net.minecraft.world.level.storage.loot.lootdatatype"
+   }
+  ],
+  "warning_totals": {
+   "recipe_parse": 10,
+   "loot_parse": 277,
+   "client_on_server": 2
+  },
+  "warning_event_count": 289,
+  "errors": [
+   {
+    "mod_id": "thirstcanteen",
+    "kind": "mod_corrupt",
+    "blocking": false,
+    "title": "Corrupt or unreadable jar",
+    "detail": "This jar looked corrupt or unreadable during boot. Non-blocking — the server still reached Done!."
+   }
+  ],
+  "status": "warnings",
+  "source": "latest_log_last_boot",
+  "boot_history": [
+   {
+    "total_sec": 37.1,
+    "done_at": "2026-11-25T15:28:38.628Z",
+    "status": "warnings",
+    "phases": [
+     {
+      "id": "construct",
+      "label": "Mod construct",
+      "sec": 23.3
+     },
+     {
+      "id": "datapack_load",
+      "label": "Datapack / loot load",
+      "sec": 5.7
+     },
+     {
+      "id": "server_start",
+      "label": "Server start",
+      "sec": 3.6
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+# A player cannot join because of the mod set. This is the old live check JOIN_SYNC:<kind>|<mods>: one row per kind and mod set, for
+# any number of players. The row is a warning when a mod is missing or has the wrong version, and info when the client only has
+# extra mods. The fix steps match JoinRejectionSignatures (a test pins them).
+id: issue.join.missing-mod
+group: JOIN_CLINIC_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: join.group.kind
+      equals: missing_mod
+    - fact: join.group.summary
+      present: true
+    - fact: join.group.mods_hash
+      present: true
+    - fact: join.group.severity
+      present: true
+result:
+  link: session
+  severity:
+    from: join.group.severity
+    fallback: warning
+  key_suffix: [join.group.mods_hash]
+text:
+  title: "A player cannot join: missing mod"
+  summary: "{join.group.summary}"
+  fix_steps:
+    - "If the client lacks a mod the server has, install it at the server's version. If the client has a mod the server lacks, remove it from the client. If that mod belongs in the pack, add it to the server instead."
+    - "Open Session → Join clinic and Copy fix for a player-safe list."

@@ -1,0 +1,31 @@
+# A packet was larger than Minecraft allows. It matches the exception line itself, not the loose phrase (a packet-logger plugin prints that too). Neighbour netty-payload-disconnect matches the wrapper line, so a log can show both rows.
+id: issue.known.payload-too-large
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.payload-too-large
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "A packet was too big to send"
+  summary: "The game tried to send a packet larger than Minecraft allows. A mod usually built it."
+  fix_steps:
+    - "Look at the stack under the line. It names the mod that built the packet (a mod package after the loader frames). Also read the line before it for the event, such as a datapack sync."
+    - "Make sure the server and every client have exactly the same mod versions. Remove client-only mods from the server."
+    - "Update the named mod. If a datapack-heavy pack triggers it, check datapacks that add very large lists."
+    - "As a workaround, install Packet Fixer on the server and on every client (Modrinth: packet-fixer). It raises the limits (1 MiB server to player, 32 KiB player to server)."
+tests:
+  - must_match: [known-payload-too-large]
+  - must_not_match: [known-payload-too-large-near-miss]

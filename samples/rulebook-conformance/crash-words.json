@@ -1,0 +1,2091 @@
+{
+  "synthetic": true,
+  "note": "Hand-written synthetic crash rows. expected is recorded from the Desk fix-plan.ts by tools/rulebook/record-crash-words.ts. Not copied from any crash report.",
+  "rows": [
+    {
+      "id": "watchdog-plain",
+      "failure_kind": "watchdog",
+      "confidence": 0.9,
+      "expected": {
+        "title": "Server tick hang",
+        "fix_headline": "Read the watchdog thread dump, then pause pregen only if it appears there",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "watchdog-stall",
+      "failure_kind": "watchdog",
+      "stall_mod_id": "chunky",
+      "confidence": "high",
+      "expected": {
+        "title": "Server tick hang",
+        "fix_headline": "Pause pregen / defer chunky, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "pregen-no-mod",
+      "failure_kind": "watchdog_pregen",
+      "confidence": 0.5,
+      "expected": {
+        "title": "Hang during world gen / map render",
+        "fix_headline": "Pause pregen / defer map render, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "pregen-mod",
+      "failure_kind": "watchdog_pregen",
+      "stall_mod_id": "chunky",
+      "confidence": "medium",
+      "expected": {
+        "title": "Server tick hang — map/pregen (chunky)",
+        "fix_headline": "Pause pregen / defer chunky, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "pregen-mod-hints",
+      "failure_kind": "watchdog_pregen",
+      "stall_mod_id": "squaremap",
+      "fix_hints": [
+        "Pause Chunky or Distant Horizons pregen if it was running",
+        "Open Spark or a tick profiler; reduce simulation distance if MSPT was high"
+      ],
+      "confidence": 0.8,
+      "expected": {
+        "title": "Server tick hang — map/pregen (squaremap)",
+        "fix_headline": "Pause pregen / defer squaremap, then restart and watch for repeats",
+        "fix_steps": [
+          "Pause Chunky or Distant Horizons pregen if it was running",
+          "Open Spark or a tick profiler; reduce simulation distance if MSPT was high",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "followup-plain-english",
+      "failure_kind": "watchdog_followup",
+      "plain_english": "The server hung again right after the last restart. Look at the pregen job.",
+      "confidence": 0.2,
+      "expected": {
+        "title": "Server tick hang",
+        "fix_headline": "The server hung again right after the last restart.",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Low"
+      }
+    },
+    {
+      "id": "followup-long-english",
+      "failure_kind": "watchdog_followup",
+      "plain_english": "The main server thread stopped responding for a long time while a heavy assembly was being moved and the watchdog killed the process, so read the thread dump first before touching any mods at all.",
+      "confidence": "low",
+      "expected": {
+        "title": "Server tick hang",
+        "fix_headline": "Read the watchdog thread dump, then pause pregen only if it appears there",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Low"
+      }
+    },
+    {
+      "id": "ek-oom",
+      "failure_kind": "external_kill",
+      "details": {
+        "external_kill_subtype": "oom"
+      },
+      "confidence": 0.85,
+      "expected": {
+        "title": "Killed by the OS out-of-memory killer",
+        "fix_headline": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "ek-oom-upper",
+      "failure_kind": "external_kill",
+      "subtype": "OOM",
+      "confidence": "High",
+      "expected": {
+        "title": "Killed by the OS out-of-memory killer",
+        "fix_headline": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "ek-kill",
+      "failure_kind": "external_kill",
+      "details": {
+        "external_kill_subtype": "sigkill"
+      },
+      "confidence": 0.45,
+      "expected": {
+        "title": "Force-killed from outside the server",
+        "fix_headline": "Raise the panel stop / watchdog timeout so a slow save is not force-killed",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "ek-nosubtype",
+      "failure_kind": "external_kill",
+      "expected": {
+        "title": "Force-killed from outside the server",
+        "fix_headline": "Raise the panel stop / watchdog timeout so a slow save is not force-killed",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "runtime-nomod",
+      "failure_kind": "mod_runtime",
+      "confidence": 0.7,
+      "expected": {
+        "title": "Mod crash",
+        "fix_headline": "Mod crash",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "runtime-mod",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "ae2",
+      "confidence": 0.7,
+      "expected": {
+        "title": "Mod crash (ae2)",
+        "fix_headline": "Update or temporarily remove ae2, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "runtime-create",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "create",
+      "confidence": 0.6,
+      "expected": {
+        "title": "Create crashed while ticking",
+        "fix_headline": "Inspect the Create stack and update Create or matching addons if versions look wrong",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "runtime-create-contraption",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "create",
+      "create_issue": "contraption_collision",
+      "confidence": 0.95,
+      "expected": {
+        "title": "Create contraption collision",
+        "fix_headline": "Stop the stuck Create assembly so the world can load, then update Create if needed",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "runtime-create-english",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "create",
+      "plain_english": "A contraption jammed the world. Stop it first.",
+      "confidence": "medium",
+      "expected": {
+        "title": "Create crashed while ticking",
+        "fix_headline": "A contraption jammed the world.",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "mixin-load-mod",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "createaddition",
+      "expected": {
+        "title": "Mixin failed to load (createaddition)",
+        "fix_headline": "Update or temporarily remove Create Additions, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "mixin-load-nomod",
+      "failure_kind": "mod_load_mixin",
+      "expected": {
+        "title": "Mixin config failed to load",
+        "fix_headline": "Resolve the mixin conflict, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "mixin-conflict-mod",
+      "failure_kind": "mod_load_mixin_conflict",
+      "primary_mod_id": "flywheel",
+      "expected": {
+        "title": "Mixin conflict (flywheel)",
+        "fix_headline": "Update or temporarily remove Flywheel, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "mixin-conflict-nomod",
+      "failure_kind": "mod_load_mixin_conflict",
+      "expected": {
+        "title": "Mixin conflict between mods",
+        "fix_headline": "Resolve the mixin conflict, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "mixin-conflict-version",
+      "failure_kind": "mod_load_mixin_conflict",
+      "primary_mod_id": "create",
+      "mod_fix": {
+        "action": "update",
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "6.0.4"
+      },
+      "expected": {
+        "title": "Mixin conflict (create)",
+        "fix_headline": "Update Create to 6.0.4, then restart",
+        "fix_steps": [
+          "Update Create to 6.0.4 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "dup",
+      "failure_kind": "mod_load_duplicate",
+      "expected": {
+        "title": "Duplicate mods installed",
+        "fix_headline": "Remove the duplicate jar from mods/, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "config-mod",
+      "failure_kind": "mod_load_config",
+      "primary_mod_id": "jei",
+      "expected": {
+        "title": "Corrupt SERVER config (jei)",
+        "fix_headline": "Back up, correct the SERVER config for jei, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "config-nomod",
+      "failure_kind": "mod_load_config",
+      "expected": {
+        "title": "Corrupt SERVER config",
+        "fix_headline": "Back up, correct the SERVER config, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "asset-mod",
+      "failure_kind": "mod_load_asset",
+      "primary_mod_id": "kubejs",
+      "expected": {
+        "title": "Invalid resource location (kubejs)",
+        "fix_headline": "Fix the invalid resource location in the datapack/mod, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "asset-nomod",
+      "failure_kind": "mod_load_asset",
+      "expected": {
+        "title": "Invalid resource location",
+        "fix_headline": "Fix the invalid resource location in the datapack/mod, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "dep-mod",
+      "failure_kind": "mod_load_dependency",
+      "primary_mod_id": "mekanism",
+      "mod_fix": {
+        "action": "install",
+        "mod_id": "mekanism"
+      },
+      "expected": {
+        "title": "Missing dependency (mekanism)",
+        "fix_headline": "Install the missing dependency for mekanism, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "dep-nomod",
+      "failure_kind": "mod_load_dependency",
+      "expected": {
+        "title": "Missing or mismatched dependency",
+        "fix_headline": "Install or update the missing dependency / language provider, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "worldgen",
+      "failure_kind": "mod_load_worldgen",
+      "expected": {
+        "title": "World generation data failed to load",
+        "fix_headline": "Back up the server first, then fix or remove the datapack or mod the error names",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "compat-mod",
+      "failure_kind": "mod_load_compat",
+      "primary_mod_id": "ferritecore",
+      "expected": {
+        "title": "Mod compatibility (ferritecore)",
+        "fix_headline": "Adjust ferritecore compat settings (or update), then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "compat-nomod",
+      "failure_kind": "mod_load_compat",
+      "expected": {
+        "title": "Mod compatibility issue",
+        "fix_headline": "Adjust FerriteCore / compat settings, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "eco-mod",
+      "failure_kind": "mod_load_ecosystem",
+      "primary_mod_id": "createaddition",
+      "expected": {
+        "title": "Ecosystem mismatch (createaddition)",
+        "fix_headline": "Align Create / Railways (or related) versions, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "eco-nomod",
+      "failure_kind": "mod_load_ecosystem",
+      "expected": {
+        "title": "Mod ecosystem version mismatch",
+        "fix_headline": "Align Create / Railways (or related) versions, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "script-mod",
+      "failure_kind": "mod_load_script",
+      "primary_mod_id": "kubejs",
+      "expected": {
+        "title": "Script/datapack parse (kubejs)",
+        "fix_headline": "Fix or remove the broken KubeJS/datapack script, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "script-nomod",
+      "failure_kind": "mod_load_script",
+      "expected": {
+        "title": "Script or datapack parse failure",
+        "fix_headline": "Fix or remove the broken KubeJS/datapack script, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "platform",
+      "failure_kind": "platform_mismatch",
+      "expected": {
+        "title": "Java / class version mismatch",
+        "fix_headline": "Change the Java version of the server, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "envlock",
+      "failure_kind": "env_lock",
+      "expected": {
+        "title": "File locked by another process",
+        "fix_headline": "Close other Minecraft/Java processes locking the file, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "modload-mod",
+      "failure_kind": "mod_load",
+      "primary_mod_id": "spark",
+      "expected": {
+        "title": "Mod failed to load (spark)",
+        "fix_headline": "Mod failed to load (spark)",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "modload-nomod",
+      "failure_kind": "mod_load",
+      "expected": {
+        "title": "Mod failed to load",
+        "fix_headline": "Mod failed to load",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "loader-mod",
+      "failure_kind": "loader",
+      "primary_mod_id": "chunky",
+      "expected": {
+        "title": "Mod failed to load (chunky)",
+        "fix_headline": "Mod failed to load (chunky)",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "world-nbt",
+      "failure_kind": "world_nbt_corrupt",
+      "expected": {
+        "title": "Corrupt world data",
+        "fix_headline": "Back up the world, then restore the affected region",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "host",
+      "failure_kind": "host_resource",
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "host-other",
+      "failure_kind": "host_disk",
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Host / memory",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "unknown-kind",
+      "failure_kind": "some_new_kind",
+      "expected": {
+        "title": "some new kind",
+        "fix_headline": "some new kind",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "no-kind",
+      "failure_kind": "",
+      "category": "mod_runtime",
+      "primary_mod_id": "jei",
+      "expected": {
+        "title": "Mod crash (jei)",
+        "fix_headline": "Update or temporarily remove jei, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "empty",
+      "failure_kind": "",
+      "expected": {
+        "title": "Crash",
+        "fix_headline": "Crash",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-update-both",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "create",
+      "suspect_mod_id": "x",
+      "mod_fix": {
+        "action": "update",
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "6.0.4",
+        "action_detail": "Update Create to 6.0.4.",
+        "fix": "Update create to the newest build"
+      },
+      "expected": {
+        "title": "Create crashed while ticking",
+        "fix_headline": "Inspect the Create stack and update Create or matching addons if versions look wrong",
+        "fix_steps": [
+          "Update Create to 6.0.4 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-update-nover",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "jei",
+      "mod_fix": {
+        "action": "update",
+        "mod_id": "jei",
+        "fix": "Update JEI"
+      },
+      "expected": {
+        "title": "Mod crash (jei)",
+        "fix_headline": "Update jei, then restart and watch for repeats",
+        "fix_steps": [
+          "Update JEI",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-upgrade",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "jei",
+      "mod_fix": {
+        "action": "upgrade"
+      },
+      "expected": {
+        "title": "Mod crash (jei)",
+        "fix_headline": "Update or temporarily remove jei, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-pair",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "mod_fix": {
+        "action": "pair_update",
+        "mod_id": "create",
+        "related_mods": [
+          "flywheel",
+          {
+            "id": "createaddition"
+          }
+        ],
+        "modrinth_compatible_version_number": "6.0.4",
+        "install_hint": "Also update Flywheel"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 6.0.4, then restart",
+        "fix_steps": [
+          "Also update Flywheel",
+          "Update Create to 6.0.4 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-install",
+      "failure_kind": "mod_load_dependency",
+      "primary_mod_id": "mekanism",
+      "mod_fix": {
+        "action": "install",
+        "mod_id": "mekanism-generators"
+      },
+      "expected": {
+        "title": "Missing dependency (mekanism)",
+        "fix_headline": "Install the missing dependency for mekanism-generators, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-download",
+      "failure_kind": "mod_load_dependency",
+      "mod_fix": {
+        "action": "download",
+        "mod_id": "chunky"
+      },
+      "fix_hints": [
+        "Install or update the dependency mod cited in the failure message"
+      ],
+      "expected": {
+        "title": "Missing or mismatched dependency",
+        "fix_headline": "Install or update the missing dependency for Chunky, then restart",
+        "fix_steps": [
+          "Install or update the dependency mod cited in the failure message",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-remove",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "squaremap",
+      "mod_fix": {
+        "action": "remove",
+        "mod_id": "squaremap"
+      },
+      "expected": {
+        "title": "Mod crash (squaremap)",
+        "fix_headline": "Remove or replace squaremap, then restart and confirm the crash is gone",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-pause",
+      "failure_kind": "watchdog_pregen",
+      "stall_mod_id": "chunky",
+      "mod_fix": {
+        "action": "pause",
+        "mod_id": "chunky"
+      },
+      "expected": {
+        "title": "Server tick hang — map/pregen (chunky)",
+        "fix_headline": "Pause pregen / defer chunky, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-restore",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "ae2",
+      "mod_fix": {
+        "action": "restore",
+        "mod_id": "ae2"
+      },
+      "expected": {
+        "title": "Mod crash (ae2)",
+        "fix_headline": "Update or temporarily remove ae2, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-defer-alias",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "ae2",
+      "mod_fix": {
+        "action": "defer",
+        "mod_id": "ae2"
+      },
+      "expected": {
+        "title": "Mod crash (ae2)",
+        "fix_headline": "Update or temporarily remove ae2, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "fix-modid-only-fix",
+      "failure_kind": "mod_runtime",
+      "mod_fix": {
+        "action": "update",
+        "mod_id": "createaddition",
+        "modrinth_compatible_version_number": "1.2.3"
+      },
+      "expected": {
+        "title": "Mod crash",
+        "fix_headline": "Update Create Additions to 1.2.3, then restart",
+        "fix_steps": [
+          "Update Create Additions to 1.2.3 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "cap-six-hints",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "ae2",
+      "fix_hints": [
+        "Open the full crash report under crash-reports/ and read the root exception",
+        "Search the mod id or exception online or in your pack issue tracker",
+        "Remove recently added mods one at a time until the server starts",
+        "Update or reinstall ae2 from Modrinth or the official source",
+        "Check latest.log for missing dependencies for ae2",
+        "Increase Java heap (-Xmx) if headroom is low"
+      ],
+      "confidence": 0.5,
+      "expected": {
+        "title": "Mod crash (ae2)",
+        "fix_headline": "Update or temporarily remove ae2, then restart and watch for repeats",
+        "fix_steps": [
+          "Open the full crash report under crash-reports/ and read the root exception",
+          "Search the mod id or exception online or in your pack issue tracker",
+          "Remove recently added mods one at a time until the server starts",
+          "Update or reinstall ae2 from Modrinth or the official source",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "cap-five-with-review",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "ae2",
+      "fix_hints": [
+        "Do thing one",
+        "Do thing two",
+        "Do thing three",
+        "Do thing four",
+        "Mark reviewed after you confirm the crash is resolved or historical"
+      ],
+      "expected": {
+        "title": "Mod crash (ae2)",
+        "fix_headline": "Update or temporarily remove ae2, then restart and watch for repeats",
+        "fix_steps": [
+          "Do thing one",
+          "Do thing two",
+          "Do thing three",
+          "Do thing four",
+          "Mark reviewed after you confirm the crash is resolved or historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "vague-then-clear",
+      "failure_kind": "watchdog",
+      "fix_hints": [
+        "Check for heavy chunk loaders",
+        "Look for chunk loaders near spawn",
+        "Read the watchdog thread dump with Spark"
+      ],
+      "confidence": 0.3,
+      "expected": {
+        "title": "Server tick hang",
+        "fix_headline": "Read the watchdog thread dump, then pause pregen only if it appears there",
+        "fix_steps": [
+          "Check for heavy chunk loaders",
+          "Look for chunk loaders near spawn",
+          "Read the watchdog thread dump with Spark",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Low"
+      }
+    },
+    {
+      "id": "vague-after-clear",
+      "failure_kind": "watchdog",
+      "fix_hints": [
+        "Read the watchdog thread dump with Spark.",
+        "Check latest log"
+      ],
+      "confidence": 0.3,
+      "expected": {
+        "title": "Server tick hang",
+        "fix_headline": "Read the watchdog thread dump, then pause pregen only if it appears there",
+        "fix_steps": [
+          "Read the watchdog thread dump with Spark",
+          "Check latest log",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Low"
+      }
+    },
+    {
+      "id": "dup-hints",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "jei",
+      "fix_hints": [
+        "Update JEI.",
+        "update jei",
+        "Check logs for jei errors"
+      ],
+      "likely_cause": "Old JEI build",
+      "expected": {
+        "title": "Mod crash (jei)",
+        "fix_headline": "Update or temporarily remove jei, then restart and watch for repeats",
+        "fix_steps": [
+          "Update JEI",
+          "Check logs for jei errors",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "likely-cause-only",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "jei",
+      "likely_cause": "A stale JEI jar is loaded.",
+      "expected": {
+        "title": "Mod crash (jei)",
+        "fix_headline": "Update or temporarily remove jei, then restart and watch for repeats",
+        "fix_steps": [
+          "A stale JEI jar is loaded",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "empty-hints-nothing",
+      "failure_kind": "host_resource",
+      "fix_hints": [],
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "conf-string-pct",
+      "failure_kind": "host_resource",
+      "confidence": "85%",
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "conf-string-hi",
+      "failure_kind": "host_resource",
+      "confidence": "hi",
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "conf-string-med",
+      "failure_kind": "host_resource",
+      "confidence": "MED",
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "conf-string-unknown",
+      "failure_kind": "host_resource",
+      "confidence": "maybe",
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "conf-percent-number",
+      "failure_kind": "host_resource",
+      "confidence": 90,
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "conf-zero",
+      "failure_kind": "host_resource",
+      "confidence": 0,
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "conf-edge-75",
+      "failure_kind": "host_resource",
+      "confidence": 0.75,
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "High"
+      }
+    },
+    {
+      "id": "conf-edge-40",
+      "failure_kind": "host_resource",
+      "confidence": 0.4,
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Medium"
+      }
+    },
+    {
+      "id": "conf-empty",
+      "failure_kind": "host_resource",
+      "confidence": "",
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "conf-null",
+      "failure_kind": "host_resource",
+      "confidence": null,
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "conf-low-percent",
+      "failure_kind": "host_resource",
+      "confidence": 30,
+      "expected": {
+        "title": "Host / memory",
+        "fix_headline": "Review heap/native memory and host resources around the crash time",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": "Low"
+      }
+    },
+    {
+      "id": "plain-two-sentences",
+      "failure_kind": "env_lock",
+      "plain_english": "A file was locked. Close other Java programs.",
+      "expected": {
+        "title": "File locked by another process",
+        "fix_headline": "A file was locked.",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "plain-first-sentence-long",
+      "failure_kind": "mod_load_script",
+      "plain_english": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "expected": {
+        "title": "Script or datapack parse failure",
+        "fix_headline": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "plain-one-long-163",
+      "failure_kind": "mod_load_script",
+      "plain_english": "Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word tail",
+      "expected": {
+        "title": "Script or datapack parse failure",
+        "fix_headline": "Fix or remove the broken KubeJS/datapack script, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "plain-exactly-140",
+      "failure_kind": "mod_load_asset",
+      "plain_english": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expected": {
+        "title": "Invalid resource location",
+        "fix_headline": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "plain-141",
+      "failure_kind": "mod_load_asset",
+      "plain_english": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expected": {
+        "title": "Invalid resource location",
+        "fix_headline": "Fix the invalid resource location in the datapack/mod, then restart",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "mixin-sentence-fix",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "jei",
+      "mod_fix": {
+        "action": "update",
+        "mod_id": "jei",
+        "modrinth_compatible_version_number": "15.0.0"
+      },
+      "plain_english": "JEI mixin broke.",
+      "expected": {
+        "title": "Mixin failed to load (jei)",
+        "fix_headline": "Update jei to 15.0.0, then restart",
+        "fix_steps": [
+          "Update jei to 15.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "stall-and-primary",
+      "failure_kind": "watchdog",
+      "stall_mod_id": "bluemap",
+      "primary_mod_id": "create",
+      "expected": {
+        "title": "Server tick hang",
+        "fix_headline": "Pause pregen / defer bluemap, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "suspect-only",
+      "failure_kind": "mod_runtime",
+      "suspect_mod_id": "kubejs",
+      "expected": {
+        "title": "Mod crash",
+        "fix_headline": "Update or temporarily remove kubejs, then restart and watch for repeats",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "long-mod-id-ellipsis",
+      "failure_kind": "mod_runtime",
+      "primary_mod_id": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "expected": {
+        "title": "Mod crash (mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm)",
+        "fix_headline": "Update or temporarily remove mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm…",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "vague-matching",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update to a build matching Create 6.x",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "vague-build-matching",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Install a build matching the pack",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "vague-align-with",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Align Create with Flywheel",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "vague-update-both",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update both mods together",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "vague-create-n",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Use Create 6.0 on the server",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "not-vague-create-from",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Move Create from 5.0 to 6.0 soon",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Move Create from 5.0 to 6.0 soon",
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "soft-from-to",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update create from 1.0 to 1.1 now",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Update create from 1.0 to 1.1 now",
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "soft-to-only",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update create to 1.1 now",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "soft-arrow",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update create 1.0 → 1.1",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "soft-also-then",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Then update flywheel from 1.0 to 1.1",
+        "Also consider updating flywheel from 1.0 to 1.2",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Then update flywheel from 1.0 to 1.1",
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "dup-collapse",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update flywheel from 1.0 to 1.1",
+        "Then update flywheel from 1.0 to 1.2",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Update flywheel from 1.0 to 1.1",
+          "Then update flywheel from 1.0 to 1.2",
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "review-present-rewrite",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Acknowledge after review",
+        "Check the log",
+        "Look at the mods folder"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Look at the mods folder",
+          "Update Create to 2.0.0 on Modrinth",
+          "Acknowledge after review"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "review-present-nofix-mixin",
+      "failure_kind": "mod_load_mixin_conflict",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Mark reviewed when done",
+        "Check the log"
+      ],
+      "expected": {
+        "title": "Mixin conflict (create)",
+        "fix_headline": "Update or temporarily remove Create, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Mark reviewed when done"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "body-cap-four",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Step one here",
+        "Step two here",
+        "Step three here",
+        "Step four here",
+        "Step five here"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0",
+        "action_detail": "Detail first step"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Detail first step",
+          "Step one here",
+          "Step two here",
+          "Step three here",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "body-cap-with-review",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Step one here",
+        "Step two here",
+        "Step three here",
+        "Step four here",
+        "Mark reviewed now"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Step one here",
+          "Step two here",
+          "Step three here",
+          "Step four here",
+          "Mark reviewed now"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "nbsp-sentence",
+      "failure_kind": "mod_load_dependency",
+      "primary_mod_id": "create",
+      "plain_english": "Create is missing a library. Install it and restart the server.",
+      "expected": {
+        "title": "Missing dependency (create)",
+        "fix_headline": "Create is missing a library.",
+        "fix_steps": [
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "nbsp-trim-hint",
+      "failure_kind": "watchdog",
+      "fix_hints": [
+        " Read the dump "
+      ],
+      "expected": {
+        "title": "Server tick hang",
+        "fix_headline": "Read the watchdog thread dump, then pause pregen only if it appears there",
+        "fix_steps": [
+          "Read the dump",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "soft-from-to-plain",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update create from 1 to 2 now",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "soft-arrow-plain",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update create 1 2",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "soft-arrow-flywheel",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update flywheel 1 2",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Update flywheel 1 2",
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "soft-also-plain",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Also consider updating flywheel from 1 to 2",
+        "Then update flywheel from 1 to 3",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Also consider updating flywheel from 1 to 2",
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    },
+    {
+      "id": "dup-collapse-plain",
+      "failure_kind": "mod_load_mixin",
+      "primary_mod_id": "create",
+      "fix_hints": [
+        "Update flywheel to 1",
+        "Update flywheel 1 2",
+        "Check the log"
+      ],
+      "mod_fix": {
+        "mod_id": "create",
+        "modrinth_compatible_version_number": "2.0.0"
+      },
+      "expected": {
+        "title": "Mixin failed to load (create)",
+        "fix_headline": "Update Create to 2.0.0, then restart",
+        "fix_steps": [
+          "Update flywheel to 1",
+          "Check the log",
+          "Update Create to 2.0.0 on Modrinth",
+          "Mark reviewed when the crash is fixed or confirmed historical"
+        ],
+        "confidence_label": null
+      }
+    }
+  ],
+  "copied_sentences": [
+    {
+      "ts_line": 33,
+      "id": "text.crash.title.watchdog_pregen_mod",
+      "text": "Server tick hang — map/pregen ({mod})"
+    },
+    {
+      "ts_line": 33,
+      "id": "text.crash.title.watchdog_pregen",
+      "text": "Hang during world gen / map render"
+    },
+    {
+      "ts_line": 35,
+      "id": "text.crash.title.watchdog",
+      "text": "Server tick hang"
+    },
+    {
+      "ts_line": 37,
+      "id": "text.crash.title.external_kill_oom",
+      "text": "Killed by the OS out-of-memory killer"
+    },
+    {
+      "ts_line": 38,
+      "id": "text.crash.title.external_kill",
+      "text": "Force-killed from outside the server"
+    },
+    {
+      "ts_line": 41,
+      "id": "text.crash.title.create_contraption",
+      "text": "Create contraption collision"
+    },
+    {
+      "ts_line": 42,
+      "id": "text.crash.title.create_runtime",
+      "text": "Create crashed while ticking"
+    },
+    {
+      "ts_line": 43,
+      "id": "text.crash.title.mod_runtime_mod",
+      "text": "Mod crash ({mod})"
+    },
+    {
+      "ts_line": 43,
+      "id": "text.crash.narrator.cause_mod_crash",
+      "text": "Mod crash"
+    },
+    {
+      "ts_line": 45,
+      "id": "text.crash.title.mixin_load_mod",
+      "text": "Mixin failed to load ({mod})"
+    },
+    {
+      "ts_line": 45,
+      "id": "text.crash.title.mixin_load",
+      "text": "Mixin config failed to load"
+    },
+    {
+      "ts_line": 47,
+      "id": "text.crash.title.mixin_conflict_mod",
+      "text": "Mixin conflict ({mod})"
+    },
+    {
+      "ts_line": 47,
+      "id": "text.crash.title.mixin_conflict",
+      "text": "Mixin conflict between mods"
+    },
+    {
+      "ts_line": 49,
+      "id": "text.crash.title.duplicate_mods",
+      "text": "Duplicate mods installed"
+    },
+    {
+      "ts_line": 51,
+      "id": "text.crash.title.config_mod",
+      "text": "Corrupt SERVER config ({mod})"
+    },
+    {
+      "ts_line": 51,
+      "id": "text.crash.title.config",
+      "text": "Corrupt SERVER config"
+    },
+    {
+      "ts_line": 54,
+      "id": "text.crash.title.asset_mod",
+      "text": "Invalid resource location ({mod})"
+    },
+    {
+      "ts_line": 54,
+      "id": "text.crash.title.asset",
+      "text": "Invalid resource location"
+    },
+    {
+      "ts_line": 57,
+      "id": "text.crash.title.dependency_mod",
+      "text": "Missing dependency ({mod})"
+    },
+    {
+      "ts_line": 57,
+      "id": "text.crash.title.dependency",
+      "text": "Missing or mismatched dependency"
+    },
+    {
+      "ts_line": 59,
+      "id": "text.crash.title.worldgen",
+      "text": "World generation data failed to load"
+    },
+    {
+      "ts_line": 61,
+      "id": "text.crash.title.compat_mod",
+      "text": "Mod compatibility ({mod})"
+    },
+    {
+      "ts_line": 61,
+      "id": "text.crash.title.compat",
+      "text": "Mod compatibility issue"
+    },
+    {
+      "ts_line": 64,
+      "id": "text.crash.title.ecosystem_mod",
+      "text": "Ecosystem mismatch ({mod})"
+    },
+    {
+      "ts_line": 64,
+      "id": "text.crash.title.ecosystem",
+      "text": "Mod ecosystem version mismatch"
+    },
+    {
+      "ts_line": 67,
+      "id": "text.crash.title.script_mod",
+      "text": "Script/datapack parse ({mod})"
+    },
+    {
+      "ts_line": 67,
+      "id": "text.crash.title.script",
+      "text": "Script or datapack parse failure"
+    },
+    {
+      "ts_line": 69,
+      "id": "text.crash.title.platform_mismatch",
+      "text": "Java / class version mismatch"
+    },
+    {
+      "ts_line": 70,
+      "id": "text.crash.title.env_lock",
+      "text": "File locked by another process"
+    },
+    {
+      "ts_line": 72,
+      "id": "text.crash.title.mod_load_mod",
+      "text": "Mod failed to load ({mod})"
+    },
+    {
+      "ts_line": 72,
+      "id": "text.crash.narrator.cause_mod_load",
+      "text": "Mod failed to load"
+    },
+    {
+      "ts_line": 74,
+      "id": "text.crash.narrator.cause_world_data_corrupt",
+      "text": "Corrupt world data"
+    },
+    {
+      "ts_line": 75,
+      "id": "text.crash.title.host",
+      "text": "Host / memory"
+    },
+    {
+      "ts_line": 77,
+      "id": "text.crash.title.crash",
+      "text": "Crash"
+    },
+    {
+      "ts_line": 190,
+      "id": "text.crash.confidence.high",
+      "text": "High"
+    },
+    {
+      "ts_line": 191,
+      "id": "text.crash.confidence.medium",
+      "text": "Medium"
+    },
+    {
+      "ts_line": 192,
+      "id": "text.crash.confidence.low",
+      "text": "Low"
+    },
+    {
+      "ts_line": 127,
+      "id": "text.crash.mod_name.default",
+      "text": "mod"
+    },
+    {
+      "ts_line": 581,
+      "id": "text.crash.step.mark_reviewed",
+      "text": "Mark reviewed when the crash is fixed or confirmed historical"
+    },
+    {
+      "ts_line": 485,
+      "id": "text.crash.step.update_to_version",
+      "text": "Update {mod} to {version} on Modrinth"
+    },
+    {
+      "ts_line": 644,
+      "id": "text.crash.headline.pause_pregen_mod",
+      "text": "Pause pregen / defer {mod}, then restart and watch for repeats"
+    },
+    {
+      "ts_line": 644,
+      "id": "text.crash.headline.pause_pregen_map_render",
+      "text": "Pause pregen / defer map render, then restart and watch for repeats"
+    },
+    {
+      "ts_line": 646,
+      "id": "text.crash.headline.watchdog_read_dump",
+      "text": "Read the watchdog thread dump, then pause pregen only if it appears there"
+    },
+    {
+      "ts_line": 651,
+      "id": "text.crash.headline.create_contraption",
+      "text": "Stop the stuck Create assembly so the world can load, then update Create if needed"
+    },
+    {
+      "ts_line": 653,
+      "id": "text.crash.headline.create_runtime",
+      "text": "Inspect the Create stack and update Create or matching addons if versions look wrong"
+    },
+    {
+      "ts_line": 659,
+      "id": "text.crash.headline.update_to_version",
+      "text": "Update {mod} to {version}, then restart"
+    },
+    {
+      "ts_line": 660,
+      "id": "text.crash.headline.update_generic",
+      "text": "Update {mod}, then restart and watch for repeats"
+    },
+    {
+      "ts_line": 662,
+      "id": "text.crash.headline.install_missing_dependency",
+      "text": "Install the missing dependency for {mod}, then restart"
+    },
+    {
+      "ts_line": 664,
+      "id": "text.crash.headline.remove_or_replace",
+      "text": "Remove or replace {mod}, then restart and confirm the crash is gone"
+    },
+    {
+      "ts_line": 666,
+      "id": "text.crash.headline.world_nbt",
+      "text": "Back up the world, then restore the affected region"
+    },
+    {
+      "ts_line": 668,
+      "id": "text.crash.headline.mixin_update_or_remove",
+      "text": "Update or temporarily remove {mod}, then restart"
+    },
+    {
+      "ts_line": 668,
+      "id": "text.crash.headline.mixin_resolve",
+      "text": "Resolve the mixin conflict, then restart"
+    },
+    {
+      "ts_line": 670,
+      "id": "text.crash.headline.duplicate_mods",
+      "text": "Remove the duplicate jar from mods/, then restart"
+    },
+    {
+      "ts_line": 673,
+      "id": "text.crash.headline.config_mod",
+      "text": "Back up, correct the SERVER config for {mod}, then restart"
+    },
+    {
+      "ts_line": 674,
+      "id": "text.crash.headline.config",
+      "text": "Back up, correct the SERVER config, then restart"
+    },
+    {
+      "ts_line": 676,
+      "id": "text.crash.headline.asset",
+      "text": "Fix the invalid resource location in the datapack/mod, then restart"
+    },
+    {
+      "ts_line": 679,
+      "id": "text.crash.headline.dependency_mod",
+      "text": "Install or update the missing dependency for {mod}, then restart"
+    },
+    {
+      "ts_line": 680,
+      "id": "text.crash.headline.dependency",
+      "text": "Install or update the missing dependency / language provider, then restart"
+    },
+    {
+      "ts_line": 682,
+      "id": "text.crash.headline.worldgen",
+      "text": "Back up the server first, then fix or remove the datapack or mod the error names"
+    },
+    {
+      "ts_line": 685,
+      "id": "text.crash.headline.compat_mod",
+      "text": "Adjust {mod} compat settings (or update), then restart"
+    },
+    {
+      "ts_line": 686,
+      "id": "text.crash.headline.compat",
+      "text": "Adjust FerriteCore / compat settings, then restart"
+    },
+    {
+      "ts_line": 688,
+      "id": "text.crash.headline.script",
+      "text": "Fix or remove the broken KubeJS/datapack script, then restart"
+    },
+    {
+      "ts_line": 690,
+      "id": "text.crash.headline.ecosystem",
+      "text": "Align Create / Railways (or related) versions, then restart"
+    },
+    {
+      "ts_line": 692,
+      "id": "text.crash.headline.platform_mismatch",
+      "text": "Change the Java version of the server, then restart"
+    },
+    {
+      "ts_line": 694,
+      "id": "text.crash.headline.env_lock",
+      "text": "Close other Minecraft/Java processes locking the file, then restart"
+    },
+    {
+      "ts_line": 700,
+      "id": "text.crash.headline.external_kill_oom",
+      "text": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing"
+    },
+    {
+      "ts_line": 703,
+      "id": "text.crash.headline.external_kill",
+      "text": "Raise the panel stop / watchdog timeout so a slow save is not force-killed"
+    },
+    {
+      "ts_line": 706,
+      "id": "text.crash.headline.host_resource",
+      "text": "Review heap/native memory and host resources around the crash time"
+    },
+    {
+      "ts_line": 708,
+      "id": "text.crash.headline.mod_runtime_mod",
+      "text": "Update or temporarily remove {mod}, then restart and watch for repeats"
+    }
+  ]
+}

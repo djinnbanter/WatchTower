@@ -3,6 +3,7 @@ package dev.mcstatus.watchtower.core.collect;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -45,7 +46,20 @@ public final class ModsInventoryDiff {
             return out;
         }
         List<JsonObject> rows = new ArrayList<>();
-        for (ModJarMetadataReader.ModEntry entry : ModJarMetadataReader.readFromModsDir(serverDir)) {
+        List<ModJarMetadataReader.ModEntry> hinted = new ArrayList<>();
+        List<ModJarMetadataReader.ModEntry> merged = new ArrayList<>(ModJarMetadataReader.readFromModsDir(serverDir,
+                null, hinted));
+        // A jar that lost the mod-id merge still needs its own row, or its loader hint (and warning) is lost.
+        Set<String> mergedJars = new HashSet<>();
+        for (ModJarMetadataReader.ModEntry m : merged) {
+            mergedJars.add(m.jarFile());
+        }
+        for (ModJarMetadataReader.ModEntry h : hinted) {
+            if (mergedJars.add(h.jarFile())) {
+                merged.add(h);
+            }
+        }
+        for (ModJarMetadataReader.ModEntry entry : merged) {
             Path jar = modsDir.resolve(entry.jarFile());
             if (!Files.isRegularFile(jar)) {
                 continue;
@@ -64,6 +78,9 @@ public final class ModsInventoryDiff {
                 FileTime mtime = Files.getLastModifiedTime(jar);
                 row.addProperty("mtime", mtime.toInstant().getEpochSecond());
                 row.addProperty("disabled", ModJarDisable.isDisabledName(entry.jarFile()));
+                if (entry.loaderHint() != null && !entry.loaderHint().isBlank()) {
+                    row.addProperty("loader_hint", entry.loaderHint());
+                }
                 rows.add(row);
             } catch (IOException ignored) {
             }
@@ -345,6 +362,30 @@ public final class ModsInventoryDiff {
             block.addProperty("tldr", tldr);
         }
         block.addProperty("jar_count", current.size());
+        // Every scan writes this block, so the wrong-loader Issue reads the jar hints from here, not from mods_light.
+        JsonArray hints = new JsonArray();
+        for (JsonElement e : current) {
+            if (e.isJsonObject() && e.getAsJsonObject().has("loader_hint")
+                    && !ModJarDisable.isDisabledName(e.getAsJsonObject().get("jar").getAsString())) {
+                JsonObject h = new JsonObject();
+                h.add("jar", e.getAsJsonObject().get("jar"));
+                h.add("loader_hint", e.getAsJsonObject().get("loader_hint"));
+                hints.add(h);
+            }
+        }
+        block.add("loader_hints", hints);
+        // Sinytra Connector (mod id connectormod) lets a NeoForge server run Fabric mods, so Fabric jars may belong here.
+        boolean bridge = false;
+        for (JsonElement e : current) {
+            if (e.isJsonObject()
+                    && "connectormod".equals(dev.mcstatus.watchtower.core.util.Json.str(e.getAsJsonObject(), "mod_id", ""))
+                    && !dev.mcstatus.watchtower.core.util.Json.bool(e.getAsJsonObject(), "disabled", false)) {
+                bridge = true;
+            }
+        }
+        if (bridge) {
+            block.addProperty("fabric_bridge", true);
+        }
         return block;
     }
 }

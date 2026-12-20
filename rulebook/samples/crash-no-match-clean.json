@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "Nothing is wrong here. Just a plain made-up note.",
+    "mods.installed_ids": []
+  }
+}

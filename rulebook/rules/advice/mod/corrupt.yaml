@@ -1,0 +1,25 @@
+# A file that a mod lists does not exist. Rank 4. The three steps run in order.
+id: advice.mod.corrupt
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: mod_corrupt
+result:
+  verdict: needs_attention
+  severity: warning
+  data:
+    family: mod
+    why: text.dradvice.log_why_corrupt
+    fix: text.dradvice.log_step_match
+    steps: [text.dradvice.log_step_corrupt, text.dradvice.log_step_match, text.dradvice.log_step_author]
+    worry_level: action
+    action_needed: true
+    should_worry: text.dradvice.mod_worry_listed_file
+    explains: true
+text:
+  title: A file that a mod lists does not exist
+  summary: The log says that a file which a mod lists does not exist, so check the version of the mod.

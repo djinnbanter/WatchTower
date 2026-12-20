@@ -1,0 +1,11 @@
+# Log lines from two tech mods that count as a problem for the mod hints: a KubeJS script error and an Applied
+# Energistics (AE2) grid error. Create is read by list.log.mod_errors, not here.
+# Each item: <category> <regex> <keyword,keyword>
+#   category: kubejs_script or ae2_grid.
+#   regex: found anywhere in the line, case-insensitive, at most 200 characters. It may hold spaces.
+#   keyword,keyword: the last word of the item. One of these must also be in the line. Lower case, no spaces.
+# Items are read in the order written, and the first one that matches both parts gives the category.
+- name: list.log.tech_mod_errors
+  items:
+    - 'kubejs_script (?:/(?:ERROR|FATAL)\]\s*\[KubeJS|\[KubeJS[^\]]*\]\s*(?:ERROR|FATAL)\b) error,exception'
+    - 'ae2_grid appeng|Applied Energistics|\bME (?:Grid|Network)\b error,failed,overload'

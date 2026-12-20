@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "silent_fail.kind": "known.luckperms-capability",
+    "silent_fail.mod": "luckperms",
+    "silent_fail.severity": "warning",
+    "silent_fail.location": "luckperms",
+    "join.group.kind": "unknown",
+    "join.group.summary": "A player could not join.",
+    "join.group.mods_hash": "abc123",
+    "join.group.severity": "warning"
+  }
+}

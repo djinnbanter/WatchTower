@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Watchtower DR — Disaster Recovery</title>
+  <title>WatchTower DR — Disaster Recovery</title>
   <link rel="icon" href="assets/watchtower-icon-simple.png" type="image/png" sizes="32x32">
   <link rel="icon" href="assets/watchtower-icon-simple.png" type="image/png" sizes="16x16">
   <link rel="shortcut icon" href="assets/watchtower-icon-simple.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="dr-overrides.css">
   <script src="vendor/lucide.min.js" defer></script>
@@ -36,9 +34,9 @@
         <div class="dr-rescue-glow" aria-hidden="true"></div>
 
         <header class="dr-rescue-hero">
-          <img src="assets/watchtower-logo.png" alt="Watchtower" class="dr-logo" width="88" height="88">
+          <img src="assets/watchtower-logo.png" alt="WatchTower" class="dr-logo" width="88" height="88">
           <div class="dr-rescue-intro">
-            <p class="dr-rescue-kicker">Watchtower disaster recovery</p>
+            <p class="dr-rescue-kicker">WatchTower disaster recovery</p>
             <h1 class="dr-rescue-title">Server won&rsquo;t start?<br><span class="dr-rescue-title-accent">Start with the recovery zip.</span></h1>
             <p class="dr-rescue-lead">Two quick steps — run one command on your host, then drop the zip here. No running mod required.</p>
             <p class="dr-rescue-lead">The Fix list is guidance from the zip. Someone still has to apply it on the server.</p>
@@ -63,7 +61,7 @@
 cd /path/to/your/server/mods
 
 <span class="dr-cmd-comment"># build the recovery zip (one file)</span>
-java -jar watchtower-cli-1.0.0.jar dr</code></pre>
+java -jar watchtower-cli-1.0.0-beta.24.jar dr</code></pre>
                 <div class="dr-terminal-actions">
                   <button type="button" class="wt-btn wt-btn--primary wt-btn--sm" id="btn-copy-cli">
                     <i data-lucide="copy" width="14" height="14"></i> Copy commands
@@ -97,8 +95,30 @@ java -jar watchtower-cli-1.0.0.jar dr</code></pre>
                 </summary>
                 <div class="dr-panel-help-body">
                   <p>Add <code>--out /tmp</code> to write on the <strong>host</strong>, not inside your Minecraft server folder:</p>
-                  <pre class="dr-inline-code"><code>java -jar watchtower-cli-1.0.0.jar dr --out /tmp</code></pre>
+                  <pre class="dr-inline-code"><code>java -jar watchtower-cli-1.0.0-beta.24.jar dr --out /tmp</code></pre>
                   <p class="dr-panel-help-note"><strong>/tmp</strong> is the Linux temp folder on the same machine as your SSH session. Grab the zip from <code>/tmp</code> with SFTP or your panel&rsquo;s file manager. On Windows hosts, try <code>--out %TEMP%</code> instead.</p>
+                </div>
+              </details>
+
+              <details class="dr-panel-help">
+                <summary class="dr-panel-help-toggle">
+                  <span class="dr-panel-help-icon" aria-hidden="true">
+                    <i data-lucide="rotate-ccw" width="16" height="16"></i>
+                  </span>
+                  <span class="dr-panel-help-label">
+                    <span class="dr-panel-help-title">Server won&rsquo;t start right after a mod update?</span>
+                    <span class="dr-panel-help-hint">Undo the last WatchTower update from the command line</span>
+                  </span>
+                  <span class="dr-panel-help-chevron" aria-hidden="true">
+                    <i data-lucide="chevron-down" width="18" height="18"></i>
+                  </span>
+                </summary>
+                <div class="dr-panel-help-body">
+                  <p>With the server stopped, run this from your server folder (or pass the path to your server folder):</p>
+                  <pre class="dr-inline-code"><code>java -jar watchtower-cli-1.0.0-beta.24.jar list-updates /path/to/your/server
+java -jar watchtower-cli-1.0.0-beta.24.jar undo-last-update /path/to/your/server
+java -jar watchtower-cli-1.0.0-beta.24.jar undo-update /path/to/your/server &lt;id&gt;</code></pre>
+                  <p class="dr-panel-help-note">Stops if a jar in <code>mods/</code> was changed by hand after the update; add <code>--force</code> to put the backup jars back anyway.</p>
                 </div>
               </details>
             </div>
@@ -182,7 +202,7 @@ java -jar watchtower-cli-1.0.0.jar dr</code></pre>
         <aside class="wt-rail wt-shell__nav" id="tab-nav" aria-label="DR sections">
           <div class="wt-rail__header">
             <img src="assets/watchtower-logo.png" alt="" class="wt-rail__logo" width="36" height="36">
-            <span class="wt-rail__title">Watchtower DR</span>
+            <span class="wt-rail__title">WatchTower DR</span>
           </div>
           <nav class="wt-rail__nav" role="tablist">
             <div class="wt-rail__group">

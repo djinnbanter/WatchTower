@@ -1,0 +1,24 @@
+{
+  "note": "R45 D4. Requests that did not answer 2xx JSON on a sample, and (R65 T12) the POST and PUT routes that read no JSON body, which carry a reason. Every row has a route and a method; a GET row also has a sample and a status. Written by WireShapeRecorder; compare mode fails when this list changes.",
+  "skipped": [
+    {"route":"/api/activity/scan","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/auth/logout","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/backups/external/test","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/backups/scan","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/backups/sources/check","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/crashes/context?file=crash-2026-06-19_14.32.44-server.txt","method":"GET","sample":"busy","status":404,"error":"not_found"},
+    {"route":"/api/crashes/scan","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/modrinth/cache/clear","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/modrinth/scan","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/mods/forensics/scan-corrupt","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/mods/scan","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/onboarding/audit","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/onboarding/discovery/start","method":"POST","reason":"reads no JSON body"},
+    {"route":"/api/reports/latest","method":"GET","sample":"fresh","status":404,"error":"no_report"},
+    {"route":"/api/soft-hang/dump","method":"GET","sample":"small","status":404},
+    {"route":"/api/soft-hang/dump","method":"GET","sample":"busy","status":404},
+    {"route":"/api/soft-hang/dump","method":"GET","sample":"fresh","status":404},
+    {"route":"/api/spark/upload","method":"POST","reason":"binary upload, no JSON body"},
+    {"route":"/api/storage/cancel","method":"POST","reason":"reads no JSON body"}
+  ]
+}

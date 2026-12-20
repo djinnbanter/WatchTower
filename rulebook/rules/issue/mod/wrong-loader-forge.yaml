@@ -1,0 +1,24 @@
+# A mod jar has Forge metadata (META-INF/mods.toml) and no NeoForge metadata, so a NeoForge 1.21 server skips it. Sinytra Connector does not help a Forge jar, so it never hides this row. One row per jar.
+id: issue.mod.wrong-loader-forge
+shows_on: issues
+priority: 100
+# The hint is only written by the NeoForge build's jar reader, so all loaders is safe today. A Forge or Fabric build of WatchTower must guard this rule before it ships.
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: mod.loader_hint
+      equals: forge_in_neoforge_jar
+    - fact: mod.jar_file
+      present: true
+result:
+  severity: warning
+  link: mods
+  key_suffix: [mod.jar_file]
+text:
+  title: Mod for another loader (Forge)
+  summary: "`{mod.jar_file}` is a Forge mod, or a NeoForge mod from before 1.20.5. NeoForge 1.21 will not load it."
+  fix_steps:
+    - "Stop the server and copy the jar somewhere safe."
+    - "Download the NeoForge build of this mod for your Minecraft version, or remove the jar."

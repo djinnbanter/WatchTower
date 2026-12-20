@@ -1,7 +1,10 @@
 package dev.mcstatus.watchtower.runtime;
 
 import dev.mcstatus.watchtower.WatchtowerRuntimeState;
+import dev.mcstatus.watchtower.WatchtowerConfStore;
 import dev.mcstatus.watchtower.WatchtowerScheduler;
+import dev.mcstatus.watchtower.core.config.WatchtowerConf;
+import dev.mcstatus.watchtower.core.net.Internet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,7 +25,16 @@ public final class ModRuntime {
 
     public static void set(ServerContext ctx, ModRuntimeConfig cfg) {
         context = ctx;
+        dev.mcstatus.watchtower.core.rulebook.RulebookText.setJarVersion(ctx != null ? ctx.modVersion() : null);
         config = cfg != null ? cfg : DEFAULTS;
+        Internet.useConf(ModRuntime::liveConf);
+    }
+
+    /** The conf of the bound server, read fresh, for the shared internet door. Closed (every call off) when none is bound. */
+    private static WatchtowerConf liveConf() {
+        ServerContext ctx = context;
+        return ctx == null ? Internet.closedConf()
+                : WatchtowerConfStore.forServerDir(ctx.serverDirectory()).currentFresh();
     }
 
     public static void bindServices(WatchtowerRuntimeState runtimeState, WatchtowerScheduler sched) {
@@ -33,6 +45,7 @@ public final class ModRuntime {
     public static void clear() {
         context = null;
         config = null;
+        Internet.reset();
         state = null;
         scheduler = null;
     }
@@ -91,7 +104,7 @@ public final class ModRuntime {
 
         @Override
         public String dashboardBindHost() {
-            return "0.0.0.0";
+            return "127.0.0.1";
         }
 
         @Override
@@ -115,16 +128,6 @@ public final class ModRuntime {
         }
 
         @Override
-        public int lookbackHours() {
-            return 24;
-        }
-
-        @Override
-        public boolean incremental() {
-            return true;
-        }
-
-        @Override
         public boolean countEntities() {
             return true;
         }
@@ -132,11 +135,6 @@ public final class ModRuntime {
         @Override
         public int liveSampleIntervalSeconds() {
             return 1;
-        }
-
-        @Override
-        public int liveRetentionHours() {
-            return 2160;
         }
 
         @Override

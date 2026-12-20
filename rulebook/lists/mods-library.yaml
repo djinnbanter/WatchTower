@@ -1,0 +1,5 @@
+- name: list.mods.library
+  items: [xaerolib, lambdynlights_api, lambdynlights_runtime, athena]
+# Read by crash and log blame (a library's own frames never name the mod that broke); NOT read by the client-only scorer, so these are not called client libraries.
+- name: list.mods.server_library
+  items: [patchouli, resourcefullib, moonlight, cyclopscore, puzzleslib, placebo, creativecore, connectorextras]

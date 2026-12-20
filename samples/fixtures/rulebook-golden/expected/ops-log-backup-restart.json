@@ -1,0 +1,77 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "activity_events": [
+      {
+        "detail": "[Crafty] Starting backup for Example Server",
+        "source": "scan",
+        "time": "2026-06-23T10:15:02Z",
+        "type": "backup_job"
+      },
+      {
+        "detail": "restart_server scheduled by panel API",
+        "source": "scan",
+        "time": "2026-06-23T10:30:00Z",
+        "type": "restart_scheduled"
+      },
+      {
+        "detail": "Server will restart in 5 minutes",
+        "source": "scan",
+        "time": "2026-06-23T10:45:12Z",
+        "type": "restart_scheduled"
+      }
+    ],
+    "background_jobs": [
+      {
+        "detail": "[Crafty] Starting backup for Example Server",
+        "type": "backup_job"
+      },
+      {
+        "detail": "restart_server scheduled by panel API",
+        "type": "restart_scheduled"
+      },
+      {
+        "detail": "Server will restart in 5 minutes",
+        "type": "restart_scheduled"
+      }
+    ],
+    "context": {
+      "background_jobs": [
+        {
+          "detail": "[Crafty] Starting backup for Example Server",
+          "type": "backup_job"
+        },
+        {
+          "detail": "restart_server scheduled by panel API",
+          "type": "restart_scheduled"
+        },
+        {
+          "detail": "Server will restart in 5 minutes",
+          "type": "restart_scheduled"
+        }
+      ],
+      "log_tail": [
+        "[23Jun2026 10:15:02] [Server thread/INFO]: [Crafty] Starting backup for Example Server",
+        "[23Jun2026 10:30:00] [Server thread/INFO]: restart_server scheduled by panel API",
+        "[23Jun2026 10:45:12] [Server thread/WARN]: Server will restart in 5 minutes"
+      ],
+      "recent_commands": [],
+      "recent_joins_leaves": []
+    },
+    "had_new_data": true,
+    "join_rejections": [],
+    "kubejs_failures": [],
+    "mod_log_errors": [],
+    "new_activity_count": 3,
+    "scanned_at": "2026-07-28T15:00:00Z",
+    "silent_fails": []
+  },
+  "case": "ops-log-backup-restart",
+  "kind": "ops_log",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-28T15:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

@@ -1,0 +1,46 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "mod",
+      "details": {
+        "conflict_mod_id": "othermod",
+        "mixin_config": "mixins.examplemod.json",
+        "mixin_config_conflict": "mixins.othermod.json"
+      },
+      "failureKind": "mod_load_mixin_conflict",
+      "fixHints": [
+        "Update or align mods 'examplemod' and 'othermod' — mixin configs conflict."
+      ],
+      "primaryModId": "examplemod",
+      "stallModId": null,
+      "suspectModId": "examplemod"
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Update or align mods 'examplemod' and 'othermod' — mixin configs conflict."
+      ],
+      "likelyCause": "Mixin conflict",
+      "manualReview": false,
+      "plainEnglish": "Mixin conflict between examplemod and othermod. Update both mods."
+    }
+  },
+  "case": "crash-ca02-mixin-conflict",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": true,
+    "exception": "MixinTransformerError"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

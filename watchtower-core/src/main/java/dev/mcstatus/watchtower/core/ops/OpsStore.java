@@ -32,6 +32,14 @@ public interface OpsStore {
      */
     JsonObject save(OpsChange change) throws IOException;
 
+    /**
+     * The state file this store counts through, or null when it keeps no counter. Reviewed acks live there, so a
+     * ledger refresh can drop the ack of a review that ended with its row.
+     */
+    default java.nio.file.Path statePath() {
+        return null;
+    }
+
     void flush() throws IOException;
 
     void close() throws IOException;

@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
@@ -12,10 +14,11 @@ class SafeRestartAdvisorTest {
 
     @Test
     void safeWhenFreshBackupNoPregenNoPlayers() {
-        JsonObject r = SafeRestartAdvisor.evaluate(baseFresh());
+        JsonObject r = SafeRestartAdvisor.evaluate(baseFresh(), limits());
         assertEquals(SafeRestartAdvisor.VERDICT_SAFE, r.get("verdict").getAsString());
         assertEquals("Safe to restart", r.get("headline").getAsString());
         assertTrue(r.get("summary").getAsString().toLowerCase().contains("blocking"));
+        assertEquals("Nothing WatchTower watches is blocking a restart.", r.get("summary").getAsString());
         assertTrue(hasReason(r, "backup_ok") || hasReason(r, "pregen_clear"));
     }
 
@@ -25,7 +28,7 @@ class SafeRestartAdvisorTest {
         JsonObject chunky = new JsonObject();
         chunky.addProperty("pregen_active", true);
         in.add("chunky_pregen", chunky);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_WAIT, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "pregen_active", SafeRestartAdvisor.SEV_BLOCKER));
     }
@@ -38,7 +41,7 @@ class SafeRestartAdvisorTest {
         last.addProperty("stale", true);
         last.addProperty("age_days", 12);
         in.add("last_backup", last);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_WAIT, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "backup_stale", SafeRestartAdvisor.SEV_BLOCKER));
     }
@@ -52,7 +55,7 @@ class SafeRestartAdvisorTest {
         lb.addProperty("age_hours", 200);
         live.add("last_backup", lb);
         in.add("backups_live", live);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_CAUTION, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "backup_aging", SafeRestartAdvisor.SEV_CAUTION));
     }
@@ -61,7 +64,7 @@ class SafeRestartAdvisorTest {
     void playersOnlineAloneStillSafe() {
         JsonObject in = baseFresh();
         in.addProperty("players_online", 3);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_SAFE, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "players_online", SafeRestartAdvisor.SEV_INFO));
         assertEquals(3, r.getAsJsonObject("context").get("players_online").getAsInt());
@@ -71,7 +74,7 @@ class SafeRestartAdvisorTest {
     void waitWhenDiskCritical() {
         JsonObject in = baseFresh();
         in.addProperty("disk_use_pct", 90);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_WAIT, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "disk_critical", SafeRestartAdvisor.SEV_BLOCKER));
     }
@@ -84,7 +87,7 @@ class SafeRestartAdvisorTest {
         crashes.addProperty("latest_at", "2026-07-20T10:00:00Z"); // 2h before NOW
         crashes.addProperty("latest_unreviewed_at", "2026-07-20T10:00:00Z");
         in.add("crashes", crashes);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_CAUTION, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "recent_crash", SafeRestartAdvisor.SEV_CAUTION));
     }
@@ -97,7 +100,7 @@ class SafeRestartAdvisorTest {
         // Newest file is acknowledged; only count says unreviewed remain
         crashes.addProperty("latest_at", "2026-07-20T11:00:00Z");
         in.add("crashes", crashes);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_CAUTION, r.get("verdict").getAsString());
         assertTrue(hasReason(r, "unreviewed_crashes"));
         assertFalse(hasReason(r, "recent_crash"));
@@ -114,7 +117,7 @@ class SafeRestartAdvisorTest {
         JsonObject dh = new JsonObject();
         dh.addProperty("pregen_active", true);
         in.add("dh_pregen", dh);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_WAIT, r.get("verdict").getAsString());
         assertTrue(hasReason(r, "pregen_active"));
         assertTrue(hasReason(r, "backup_stale"));
@@ -124,7 +127,7 @@ class SafeRestartAdvisorTest {
     void cautionWhenDiskWarnBand() {
         JsonObject in = baseFresh();
         in.addProperty("disk_use_pct", 80);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_CAUTION, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "disk_warn", SafeRestartAdvisor.SEV_CAUTION));
     }
@@ -133,7 +136,7 @@ class SafeRestartAdvisorTest {
     void cautionWhenHealthCritical() {
         JsonObject in = baseFresh();
         in.addProperty("scorecard_grade", "critical");
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_CAUTION, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "health_critical", SafeRestartAdvisor.SEV_CAUTION));
     }
@@ -158,7 +161,7 @@ class SafeRestartAdvisorTest {
         ext.addProperty("age_hours", 2.5);
         in.add("backup_external", ext);
         in.addProperty("disk_use_pct", 40);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_SAFE, r.get("verdict").getAsString());
         assertEquals(2.5, r.getAsJsonObject("context").get("backup_age_hours").getAsDouble(), 0.01);
         assertFalse(hasReason(r, "backup_stale"));
@@ -170,7 +173,7 @@ class SafeRestartAdvisorTest {
         JsonObject in = emptyNow();
         in.addProperty("backup_tracking_enabled", false);
         in.addProperty("disk_use_pct", 40);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_SAFE, r.get("verdict").getAsString());
         assertFalse(hasReason(r, "backup_missing"));
         assertFalse(hasReason(r, "backup_stale"));
@@ -183,7 +186,7 @@ class SafeRestartAdvisorTest {
         nudge.addProperty("active", true);
         nudge.addProperty("message", "Only 1.0 GB free — less than the newest backup (18.4 GB).");
         in.add("disk_nudge", nudge);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_WAIT, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "disk_critical", SafeRestartAdvisor.SEV_BLOCKER));
     }
@@ -195,19 +198,19 @@ class SafeRestartAdvisorTest {
         crashes.addProperty("unreviewed", 1);
         crashes.addProperty("latest_unreviewed_at", "2026-07-20T10:30:00+00:00");
         in.add("crashes", crashes);
-        JsonObject r = SafeRestartAdvisor.evaluate(in);
+        JsonObject r = SafeRestartAdvisor.evaluate(in, limits());
         assertEquals(SafeRestartAdvisor.VERDICT_CAUTION, r.get("verdict").getAsString());
         assertTrue(hasReasonSeverity(r, "recent_crash", SafeRestartAdvisor.SEV_CAUTION));
     }
 
     @Test
     void preservesCheckedAtWhenChecklistUnchanged() {
-        JsonObject first = SafeRestartAdvisor.evaluate(baseFresh());
+        JsonObject first = SafeRestartAdvisor.evaluate(baseFresh(), limits());
         String checked = first.get("checked_at").getAsString();
         JsonObject againIn = baseFresh();
         againIn.addProperty("now", "2026-07-20T13:00:00Z");
         againIn.add("previous", first);
-        JsonObject second = SafeRestartAdvisor.evaluate(againIn);
+        JsonObject second = SafeRestartAdvisor.evaluate(againIn, limits());
         assertEquals(checked, second.get("checked_at").getAsString());
         assertEquals(SafeRestartAdvisor.VERDICT_SAFE, second.get("verdict").getAsString());
     }
@@ -253,5 +256,9 @@ class SafeRestartAdvisorTest {
             }
         }
         return false;
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

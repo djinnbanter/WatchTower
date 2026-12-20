@@ -1,0 +1,142 @@
+# The weekly digest. WeeklyDigestBuilder builds a headline, one short line per area and one "Do this". Each id below is one piece; the builder joins the pieces. Dates are written as "25 Nov" or "Sun 13 Dec", never as 2026-11-25.
+- name: text.digest.headline.unreviewed_one
+  args: [when]
+  text: "1 crash report from {when} still needs a look"
+- name: text.digest.headline.unreviewed_many
+  args: [count, when]
+  text: "{count} crash reports from {when} still need a look"
+- name: text.digest.headline.unreviewed_one_nodate
+  text: "1 crash report still needs a look"
+- name: text.digest.headline.unreviewed_many_nodate
+  args: [count]
+  text: "{count} crash reports still need a look"
+- name: text.digest.headline.grade_because
+  args: [grade]
+  text: ", so the server grade is {grade}"
+- name: text.digest.headline.no_new
+  text: " No new crashes this week."
+- name: text.digest.headline.new_some
+  args: [count]
+  text: " {count:plural:new crash:new crashes} this week."
+- name: text.digest.headline.quiet
+  text: "No crashes this week."
+- name: text.digest.headline.crashes_some
+  args: [count]
+  text: "{count:plural:crash:crashes} this week."
+- name: text.digest.headline.grade_after
+  args: [grade]
+  text: " The server grade is {grade}."
+- name: text.digest.date.range
+  args: [from, to]
+  text: "{from} to {to}"
+- name: text.digest.line.crashes_unreviewed
+  args: [unreviewed, week]
+  text: "{unreviewed} not reviewed yet, {week} new this week"
+- name: text.digest.line.crashes_week
+  args: [count]
+  text: "{count} new this week"
+- name: text.digest.line.crashes_none
+  text: "None this week"
+- name: text.digest.line.crashes_top_one
+  args: [mod]
+  text: ", blamed on {mod}"
+- name: text.digest.line.crashes_top
+  args: [mod]
+  text: ", most often blamed on {mod}"
+- name: text.digest.line.startup
+  args: [count]
+  text: "{count:plural:warning:warnings} while the server started"
+- name: text.digest.line.startup_mods
+  args: [count, mods]
+  text: "{count:plural:warning:warnings} while the server started, from {mods:plural:mod:mods}"
+- name: text.digest.line.startup_none
+  text: "No warnings while the server started"
+- name: text.digest.line.mod_errors
+  args: [lines, mods]
+  text: "{lines:plural:log line:log lines} from {mods:plural:mod:mods}"
+- name: text.digest.line.mod_errors_look_one
+  text: ", 1 needs a look"
+- name: text.digest.line.mod_errors_look_many
+  args: [count]
+  text: ", {count} need a look"
+- name: text.digest.line.mod_errors_safe
+  text: ", all safe to ignore"
+- name: text.digest.line.perf
+  args: [mspt]
+  text: "Tick time averaged {mspt} ms"
+- name: text.digest.line.perf_insufficient
+  text: ", too little data to compare with last week"
+- name: text.digest.line.perf_steady
+  text: ", steady against last week"
+- name: text.digest.line.perf_up
+  args: [pct]
+  text: ", up {pct}% on last week"
+- name: text.digest.line.perf_down
+  args: [pct]
+  text: ", down {pct}% on last week"
+- name: text.digest.line.perf_slow
+  args: [count]
+  text: ", {count:plural:slow minute:slow minutes}"
+- name: text.digest.line.disk_pct
+  args: [pct]
+  text: "{pct}% full"
+- name: text.digest.line.disk_grew
+  args: [gb]
+  text: "grew about {gb} GB this week"
+- name: text.digest.line.disk_shrank
+  args: [gb]
+  text: "shrank about {gb} GB this week"
+- name: text.digest.line.disk_days
+  args: [days]
+  text: "about {days} days until full"
+- name: text.digest.line.mods_baseline
+  args: [count]
+  text: "WatchTower started tracking {count:plural:mod:mods}"
+- name: text.digest.line.mods_added
+  args: [count]
+  text: "{count} added"
+- name: text.digest.line.mods_removed
+  args: [count]
+  text: "{count} removed"
+- name: text.digest.line.mods_updated
+  args: [count]
+  text: "{count} updated"
+- name: text.digest.line.mods_none
+  text: "No changes"
+- name: text.digest.do.review_one
+  text: "Review the crash report on the Crashes page."
+- name: text.digest.do.review_many
+  args: [count]
+  text: "Review the {count} crash reports on the Crashes page."
+- name: text.digest.grade_unknown
+  text: "Unknown"
+- name: text.digest.note.mod_added
+  args: [name]
+  text: "Mod added: {name}"
+- name: text.digest.note.mod_removed
+  args: [name]
+  text: "Mod removed: {name}"
+- name: text.digest.note.mod_updated
+  args: [name]
+  text: "Mod updated: {name}"
+- name: text.digest.note.heap_raised
+  args: [from, to]
+  text: "Heap limit raised from {from} GB to {to} GB"
+- name: text.digest.note.heap_lowered
+  args: [from, to]
+  text: "Heap limit lowered from {from} GB to {to} GB"
+- name: text.digest.note.minecraft
+  args: [from, to]
+  text: "Minecraft changed from {from} to {to}"
+- name: text.digest.note.loader
+  args: [from, to]
+  text: "Loader changed from {from} to {to}"
+- name: text.digest.note.java
+  args: [from, to]
+  text: "Java changed from {from} to {to}"
+- name: text.digest.note.watchtower
+  args: [from, to]
+  text: "WatchTower changed from {from} to {to}"
+- name: text.digest.note.more
+  args: [count]
+  text: "and {count} more changes"

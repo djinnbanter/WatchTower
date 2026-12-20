@@ -1,0 +1,25 @@
+# The heap stayed far from full and GC is healthy, and the soft target is below the current Xmx.
+id: advice.ram.over-provisioned
+shows_on: advice
+priority: 500
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: gc.verdict
+      equals: healthy
+    - fact: ram.peak_frac_of_xmx
+      at_most: {limit: limit.ram.over_peak_frac}
+    - fact: ram.pressure_p95_pct
+      at_most: {limit: limit.ram.over_pressure_p95_max}
+    - fact: ram.soft_target_at_or_above_xmx
+      equals: false
+result:
+  verdict: over_provisioned
+  severity: info
+  data:
+    family: ram
+text:
+  title: Heap is bigger than needed
+  summary: The heap stayed far from full, so a smaller -Xmx would likely do.

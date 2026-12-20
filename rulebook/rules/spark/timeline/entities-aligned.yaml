@@ -1,0 +1,23 @@
+# The minute with the most entities is the minute with the worst tick, and the entity count rose by 100 or 10 percent of its low.
+id: spark.timeline.entities-aligned
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.timeline.total_windows
+      at_least: 5
+    - fact: spark.timeline.entities_at_worst
+      equals: true
+    - fact: spark.timeline.entities_rise_excess
+      at_least: 0
+result:
+  verdict: entities_aligned
+  severity: info
+  data:
+    family: spark.timeline-entities-aligned
+text:
+  title: Entities peaked with the worst tick
+  summary: "The entity count was highest in the worst minute."

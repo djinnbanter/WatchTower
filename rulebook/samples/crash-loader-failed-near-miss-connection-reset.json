@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.exception": "java.io.IOException: Connection reset by peer",
+    "crash.text.combined": "java.io.ioexception: connection reset by peer",
+    "crash.has_mod_frame": false,
+    "crash.text.scan": [
+      "java.io.IOException: Connection reset by peer\n\tat net.neoforged.neoforge.network.NetworkRegistry.send(NetworkRegistry.java:5)"
+    ]
+  }
+}

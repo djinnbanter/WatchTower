@@ -1,7 +1,8 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.panel.ExternalBackupDetector;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -33,6 +34,15 @@ class ExternalBackupDetectorTest {
         assertEquals("success", block.get("status").getAsString());
         assertFalse(block.get("stale").getAsBoolean());
         assertEquals("bloom.panel", block.get("source").getAsString());
+    }
+
+    @Test
+    void lastAtThatIsNotTextSaysSo(@TempDir Path tmp) throws Exception {
+        Path marker = tmp.resolve("heartbeat.json");
+        Files.writeString(marker, "{\"last_at\":1768000000,\"status\":\"success\"}", StandardCharsets.UTF_8);
+        JsonObject block = ExternalBackupDetector.readMarker(marker, 7, "file");
+        assertEquals("missing", block.get("status").getAsString());
+        assertEquals("last_at in heartbeat is not text", block.get("detail").getAsString());
     }
 
     @Test

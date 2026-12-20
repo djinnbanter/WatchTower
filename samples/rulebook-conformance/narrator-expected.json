@@ -1,0 +1,4424 @@
+{
+  "crash-carryon-other-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.NullPointerException: example value was missing\n\tat tschipp.carryon.common.carry.CarryOnExample.pickup(CarryOnExample.java:70)"
+    },
+    "mods": [
+      {
+        "id": "carryon"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.NullPointerException: example value was missing\n\tat tschipp.carryon.common.carry.CarryOnExample.pickup(CarryOnExample.java:70)",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.NullPointerException: example value was missing\n\tat tschipp.carryon.common.carry.CarryOnExample.pickup(CarryOnExample.java:70).",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-carryon-potionlevel.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.NullPointerException: Cannot invoke a value because the item data is null\n\tat tschipp.carryon.common.carry.CarryOnCommon.potionLevel(CarryOnCommon.java:30)"
+    },
+    "mods": [
+      {
+        "id": "carryon"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.NullPointerException: Cannot invoke a value because the item data is null\n\tat tschipp.carryon.common.carry.CarryOnCommon.potionLevel(CarryOnCommon.java:30)",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.carryon-potion",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.NullPointerException: Cannot invoke a value because the item data is null\n\tat tschipp.carryon.common.carry.CarryOnCommon.potionLevel(CarryOnCommon.jav….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-duplicate-key-other-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Adding duplicate key 'example' to map"
+    },
+    "mods": [
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Adding duplicate key 'example' to map",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: Adding duplicate key 'example' to map.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-env-lock-session-lock-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-env-lock-session-lock-paper.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: net.minecraft.util.SessionLock$ExceptionWorldConflict: /mnt/server/world/session.lock: already locked (possibly by other Minecraft instance?)"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: net.minecraft.util.SessionLock$ExceptionWorldConflict: /mnt/server/world/session.lock: already locked (possibly by other Minecraft instance?)",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "env_lock",
+    "rule_id": "crash.env.lock",
+    "plain_english": "A file or the world folder is locked by another process. Close other Minecraft/Java instances and retry.",
+    "likely_cause": "File in use",
+    "confidence": "high"
+  },
+  "crash-env-lock-session-lock.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.RuntimeException: net.minecraft.util.DirectoryLock$LockException: /workspaces/asucar/servidor_minecraft/./world_nether/session.lock: already locked (possibly by other Minecraft instance?)"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException: net.minecraft.util.DirectoryLock$LockException: /workspaces/asucar/servidor_minecraft/./world_nether/session.lock: already locked (possibly by other Minecraft instance?)",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "env_lock",
+    "rule_id": "crash.env.lock",
+    "plain_english": "A file or the world folder is locked by another process. Close other Minecraft/Java instances and retry.",
+    "likely_cause": "File in use",
+    "confidence": "high"
+  },
+  "crash-env-lock.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.nio.file.FileSystemException: worldsession.lock: The process cannot access the file because it is being used by a backup tool"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.nio.file.FileSystemException: worldsession.lock: The process cannot access the file because it is being used by a backup tool",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "env_lock",
+    "rule_id": "crash.env.lock",
+    "plain_english": "A file or the world folder is locked by another process. Close other Minecraft/Java instances and retry.",
+    "likely_cause": "File in use",
+    "confidence": "high"
+  },
+  "crash-external-kill.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Server process ended without a crash report",
+      "failure_kind": "external_kill"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Server process ended without a crash report",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Server process ended without a crash report.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-fml-banner-no-continuation.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[08Nov2026 10:00:02.100] [main/WARN] [ModLoader/]: Missing or unsupported mandatory dependencies:\n[08Nov2026 10:00:02.200] [main/WARN] [ModLoader/]: Conflicts between mods:\n[08Nov2026 10:00:02.300] [main/WARN] [ModLoader/]: Some of your mods are incompatible with the game or each other!\n[08Nov2026 10:00:02.400] [main/WARN] [ModLoader/]: Unsupported installed optional dependencies:\n[08Nov2026 10:00:02.500] [main/INFO] [ModLoader/]: Loading 12 mods"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[08Nov2026 10:00:02.100] [main/WARN] [ModLoader/]: Missing or unsupported mandatory dependencies:\n[08Nov2026 10:00:02.200] [main/WARN] [ModLoader/]: Conflicts between mods:\n[08Nov2026 10:00:02.300] [main/WARN] [ModLoader/]: Some of your mods are incompatible with the game or each other!\n[08Nov2026 10:00:02.400] [main/WARN] [ModLoader/]: Unsupported installed optional dependencies:\n[08Nov2026 10:00:02.500] [main/INFO] [ModLoader/]: Loading 12 mods",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: [08Nov2026 10:00:02.100] [main/WARN] [ModLoader/]: Missing or unsupported mandatory dependencies:\n[08Nov2026 10:00:02.200] [main/WARN] [ModLoader/]: Conflicts b….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-fml-conflicts.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Conflicts between mods:\n\tMod 'othermod' cannot run next to 'examplemod'"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Conflicts between mods:\n\tMod 'othermod' cannot run next to 'examplemod'",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: [08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Conflicts between mods….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-fml-missing-dependency.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Missing or unsupported mandatory dependencies:\n\tMod ID: 'examplemod', Requested by: 'othermod', Expected range: '[2.0,)', Actual version: '1.0'"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Missing or unsupported mandatory dependencies:\n\tMod ID: 'examplemod', Requested by: 'othermod', Expected range: '[2.0,)', Actual version: '1.0'",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: [08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Missing or unsupported….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-fml-optional-warning-healthy.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[08Nov2026 10:00:02.200] [main/WARN] [ModLoader/]: Unsupported installed optional dependencies:\n[08Nov2026 10:00:02.300] [main/INFO] [ModLoader/]: Loading 12 mods"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[08Nov2026 10:00:02.200] [main/WARN] [ModLoader/]: Unsupported installed optional dependencies:\n[08Nov2026 10:00:02.300] [main/INFO] [ModLoader/]: Loading 12 mods",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: [08Nov2026 10:00:02.200] [main/WARN] [ModLoader/]: Unsupported installed optional dependencies:\n[08Nov2026 10:00:02.300] [main/INFO] [ModLoader/]: Loading 12 mo….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-fml-preload-incompatible.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Some of your mods are incompatible with the game or each other!\n\tMod examplemod wants a newer game version"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Some of your mods are incompatible with the game or each other!\n\tMod examplemod wants a newer game version",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: [08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Some of your mods are ….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-fml-unsupported-optional.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Unsupported installed optional dependencies:\n\tMod 'othermod' prefers examplemod 3.x, found 2.1"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Unsupported installed optional dependencies:\n\tMod 'othermod' prefers examplemod 3.x, found 2.1",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: [08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Unsupported installed ….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-bind-address-bad.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "**** FAILED TO BIND TO PORT!\nThe exception was: java.net.BindException: Cannot assign requested address: bind\nFailed to initialize server"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "**** FAILED TO BIND TO PORT!\nThe exception was: java.net.BindException: Cannot assign requested address: bind\nFailed to initialize server",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: **** FAILED TO BIND TO PORT!\nThe exception was: java.net.BindException: Cannot assign requested address: bind\nFailed to initialize server.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-disk-full-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: No space left on device one",
+      "exception": "java.lang.IllegalStateException: No space left on device one"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: No space left on device one\njava.lang.IllegalStateException: No space left on device one",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: No space left on device one.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-disk-full-quota.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: Disk quota exceeded",
+      "exception": "java.io.IOException: Disk quota exceeded",
+      "root_exception": "java.io.IOException: Disk quota exceeded"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: Disk quota exceeded\njava.io.IOException: Disk quota exceeded\njava.io.IOException: Disk quota exceeded",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.disk-full",
+    "plain_english": "A file could not be written because the disk has no free space or a storage limit was reached.",
+    "likely_cause": "No free disk space",
+    "confidence": "high"
+  },
+  "crash-host-disk-full-words.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: No space left on device for another backpack",
+      "exception": "java.io.IOException: No space left on device for another backpack"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: No space left on device for another backpack\njava.io.IOException: No space left on device for another backpack",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.io.IOException: No space left on device for another backpack.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-disk-full.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.RuntimeException: could not save",
+      "exception": "java.lang.RuntimeException: could not save",
+      "root_exception": "java.io.IOException: No space left on device"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException: could not save\njava.io.IOException: No space left on device\njava.lang.RuntimeException: could not save",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.disk-full",
+    "plain_english": "A file could not be written because the disk has no free space or a storage limit was reached.",
+    "likely_cause": "No free disk space",
+    "confidence": "high"
+  },
+  "crash-host-file-access-jar.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.nio.file.ReadOnlyFileSystemException",
+      "exception": "java.nio.file.ReadOnlyFileSystemException"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.nio.file.ReadOnlyFileSystemException\njava.nio.file.ReadOnlyFileSystemException",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.nio.file.ReadOnlyFileSystemException.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-file-access-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.SecurityException: Permission denied",
+      "exception": "java.lang.SecurityException: Permission denied"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.SecurityException: Permission denied\njava.lang.SecurityException: Permission denied",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.SecurityException: Permission denied.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-file-access-player.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: permission denied for player to edit plot",
+      "exception": "java.io.IOException: permission denied for player to edit plot"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: permission denied for player to edit plot\njava.io.IOException: permission denied for player to edit plot",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.io.IOException: permission denied for player to edit plot.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-file-access-program.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied",
+      "exception": "java.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied\njava.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-file-access-web.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied",
+      "exception": "java.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied\njava.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-file-access.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.nio.file.AccessDeniedException: /srv/world/a.dat",
+      "exception": "java.nio.file.AccessDeniedException: /srv/world/a.dat"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.nio.file.AccessDeniedException: /srv/world/a.dat\njava.nio.file.AccessDeniedException: /srv/world/a.dat",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.file-access",
+    "plain_english": "A file could not be read or written. The server had no permission, or the disk is read-only.",
+    "likely_cause": "No access to a file",
+    "confidence": "high"
+  },
+  "crash-host-native-library-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Loading mod unsatisfiedlinkerror-fix"
+    },
+    "mods": [
+      {
+        "id": "unsatisfiedlinkerror-fix"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Loading mod unsatisfiedlinkerror-fix",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Loading mod unsatisfiedlinkerror-fix.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-native-library-sable-203.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.nio.file.NoSuchFileException: .sable/natives/sable_rapier_aarch64_macos.dylib\n\tat dev.ryanhcode.sable.physics.impl.rapier.Rapier3D.loadLibrary(Rapier3D.java:90)"
+    },
+    "mods": [
+      {
+        "id": "sable"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.nio.file.NoSuchFileException: .sable/natives/sable_rapier_aarch64_macos.dylib\n\tat dev.ryanhcode.sable.physics.impl.rapier.Rapier3D.loadLibrary(Rapier3D.java:90)",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.native-library-sable",
+    "plain_english": "A host or JVM resource limit was hit. Review CPU, RAM, and disk around the crash time.",
+    "likely_cause": "Host resource limit",
+    "confidence": "medium"
+  },
+  "crash-host-native-library-sable-powergrid.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.UnsatisfiedLinkError: /srv/mc/.pg-native/libpowergridNative7.so: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found\nLoaded native module sable_rapier_x86_64_linux"
+    },
+    "mods": [
+      {
+        "id": "sable"
+      },
+      {
+        "id": "powergrid"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.UnsatisfiedLinkError: /srv/mc/.pg-native/libpowergridNative7.so: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found\nLoaded native module sable_rapier_x86_64_linux",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.native-library",
+    "plain_english": "A required operating-system native library (such as X11/AWT GUI libraries or an architecture-specific binary) could not be loaded on this server.",
+    "likely_cause": "Missing or incompatible system native library",
+    "confidence": "high"
+  },
+  "crash-host-native-library-sable.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.UnsatisfiedLinkError: Failed to load native library sable_rapier for this platform"
+    },
+    "mods": [
+      {
+        "id": "sable"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.UnsatisfiedLinkError: Failed to load native library sable_rapier for this platform",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.native-library-sable",
+    "plain_english": "A host or JVM resource limit was hit. Review CPU, RAM, and disk around the crash time.",
+    "likely_cause": "Host resource limit",
+    "confidence": "medium"
+  },
+  "crash-host-native-library.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.UnsatisfiedLinkError: no lwjgl in java.library.path"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.UnsatisfiedLinkError: no lwjgl in java.library.path",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.native-library",
+    "plain_english": "A required operating-system native library (such as X11/AWT GUI libraries or an architecture-specific binary) could not be loaded on this server.",
+    "likely_cause": "Missing or incompatible system native library",
+    "confidence": "high"
+  },
+  "crash-host-open-files-inotify.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: User limit of inotify instances reached or too many open files",
+      "exception": "java.io.IOException: User limit of inotify instances reached or too many open files"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: User limit of inotify instances reached or too many open files\njava.io.IOException: User limit of inotify instances reached or too many open files",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.io.IOException: User limit of inotify instances reached or too many open files.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-open-files-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Too many open files",
+      "exception": "java.lang.IllegalStateException: Too many open files"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Too many open files\njava.lang.IllegalStateException: Too many open files",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: Too many open files.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-open-files.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: Too many open files",
+      "exception": "java.io.IOException: Too many open files"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: Too many open files\njava.io.IOException: Too many open files",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.open-files",
+    "plain_english": "A file could not be opened because the server reached its limit of open files.",
+    "likely_cause": "Open-file limit reached",
+    "confidence": "high"
+  },
+  "crash-host-port-in-use-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.net.BindException: Synthetic secondary socket error without initialization abort"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.net.BindException: Synthetic secondary socket error without initialization abort",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.net.BindException: Synthetic secondary socket error without initialization abort.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-host-port-in-use.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[00:00:00] [Server thread/WARN] [minecraft/DedicatedServer]: **** FAILED TO BIND TO PORT!\njava.lang.IllegalStateException: Failed to initialize server"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[00:00:00] [Server thread/WARN] [minecraft/DedicatedServer]: **** FAILED TO BIND TO PORT!\njava.lang.IllegalStateException: Failed to initialize server",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.port-in-use",
+    "plain_english": "The server could not bind to its configured IP or port because another process is already listening on it.",
+    "likely_cause": "The server port is already in use",
+    "confidence": "high"
+  },
+  "crash-host-resource-metaspace.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.OutOfMemoryError: Metaspace"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": true,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.OutOfMemoryError: Metaspace",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.resource",
+    "plain_english": "Java ran out of Metaspace, the memory that holds loaded classes. This is not the heap, so raising -Xmx will not fix it.",
+    "likely_cause": "Out of Metaspace",
+    "confidence": "high"
+  },
+  "crash-host-resource-native.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Insufficient memory for the Java runtime: examplemod host box is out of RAM.\nNative memory allocation (mmap) failed to map 4096 bytes"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": true,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Insufficient memory for the Java runtime: examplemod host box is out of RAM.\nNative memory allocation (mmap) failed to map 4096 bytes",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.resource",
+    "plain_english": "The JVM ran out of native or direct memory.",
+    "likely_cause": "Out of native memory",
+    "confidence": "high"
+  },
+  "crash-host-resource.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.OutOfMemoryError: Java heap space"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": true,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.OutOfMemoryError: Java heap space",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.host.resource",
+    "plain_english": "Java ran out of heap memory during play.",
+    "likely_cause": "Out of memory",
+    "confidence": "high"
+  },
+  "crash-intdyn-unbound.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:block / integrateddynamics:example_block]"
+    },
+    "mods": [
+      {
+        "id": "integrateddynamics"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:block / integrateddynamics:example_block]",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.intdyn-unbound",
+    "plain_english": "A registry value was used before it was registered. This error often comes from another mod that failed to load earlier. It can also come from the mod that read the value.",
+    "likely_cause": "A registry value was never registered",
+    "confidence": "medium"
+  },
+  "crash-kotlin-missing-library.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "kotlinforforge"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-kotlin-other-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-loader-failed-near-miss-connection-reset.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: Connection reset by peer\n\tat net.neoforged.neoforge.network.NetworkRegistry.send(NetworkRegistry.java:5)",
+      "exception": "java.io.IOException: Connection reset by peer"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: Connection reset by peer\njava.io.IOException: Connection reset by peer\n\tat net.neoforged.neoforge.network.NetworkRegistry.send(NetworkRegistry.java:5)",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.io.IOException: Connection reset by peer\n\tat net.neoforged.neoforge.network.NetworkRegistry.send(NetworkRegistry.java:5).",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-loader-failed-near-miss-launcher-frame-only.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: something odd\n\tat cpw.mods.modlauncher.Launcher.run(Launcher.java:108)",
+      "exception": "java.lang.IllegalStateException: something odd"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: something odd\njava.lang.IllegalStateException: something odd\n\tat cpw.mods.modlauncher.Launcher.run(Launcher.java:108)",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: something odd\n\tat cpw.mods.modlauncher.Launcher.run(Launcher.java:108).",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-loader-failed-near-miss-message-only.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.LinkageError: loader constraint violation",
+      "exception": "java.lang.LinkageError: loader constraint violation: loader 'TRANSFORMER' (instance of cpw.mods.modlauncher.TransformingClassLoader) wants to load class com.example.Foo"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.LinkageError: loader constraint violation: loader 'TRANSFORMER' (instance of cpw.mods.modlauncher.TransformingClassLoader) wants to load class com.example.Foo\njava.lang.LinkageError: loader constraint violation",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.LinkageError: loader constraint violation.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-loader-failed-near-miss-mod-frame.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "cpw.mods.modlauncher.api.IncompatibleEnvironmentException: Error loading transformer\n\tat com.example.examplemod.Tick.run(Tick.java:12)",
+      "exception": "cpw.mods.modlauncher.api.IncompatibleEnvironmentException: Error loading transformer"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "cpw.mods.modlauncher.api.IncompatibleEnvironmentException: Error loading transformer\ncpw.mods.modlauncher.api.IncompatibleEnvironmentException: Error loading transformer\n\tat com.example.examplemod.Tick.run(Tick.java:12)",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: cpw.mods.modlauncher.api.IncompatibleEnvironmentException: Error loading transformer\n\tat com.example.examplemod.Tick.run(Tick.java:12).",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-loader-failed.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Exception in thread \"main\" cpw.mods.bootstraplauncher.BootstrapLauncher: the boot classpath is empty",
+      "exception": "cpw.mods.bootstraplauncher.BootstrapLauncher: the boot classpath is empty"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "cpw.mods.bootstraplauncher.BootstrapLauncher: the boot classpath is empty\nException in thread \"main\" cpw.mods.bootstraplauncher.BootstrapLauncher: the boot classpath is empty",
+      "signals": []
+    },
+    "category": "loader",
+    "failure_kind": "loader",
+    "rule_id": "crash.loader.failed",
+    "plain_english": "The mod loader failed, and WatchTower cannot tell the cause from this log.",
+    "likely_cause": "Loader bootstrap failure",
+    "confidence": "medium"
+  },
+  "crash-log-only-dependency-range.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[28Nov2026 10:00:01.100] [main/ERROR] [FMLLoader/]: Mod examplemod requires azurelib 2.3.0 or above\n[28Nov2026 10:00:01.101] [main/ERROR] [FMLLoader/]: Currently, azurelib is 2.0.1\n[28Nov2026 10:00:01.500] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[28Nov2026 10:00:01.100] [main/ERROR] [FMLLoader/]: Mod examplemod requires azurelib 2.3.0 or above\n[28Nov2026 10:00:01.101] [main/ERROR] [FMLLoader/]: Currently, azurelib is 2.0.1\n[28Nov2026 10:00:01.500] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_dependency",
+    "rule_id": "crash.mod.load-dependency",
+    "plain_english": "examplemod needs azurelib 2.3.0 or newer, but the server has azurelib 2.0.1.",
+    "likely_cause": "Required mod too old",
+    "confidence": "high"
+  },
+  "crash-log-only-mixin-apply.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[28Nov2026 10:00:02.200] [main/ERROR] [mixin/]: Mixin apply failed examplemod.mixins.json:ExampleMixin from mod othermod -> net.minecraft.world.level.Level\n[28Nov2026 10:00:02.300] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[28Nov2026 10:00:02.200] [main/ERROR] [mixin/]: Mixin apply failed examplemod.mixins.json:ExampleMixin from mod othermod -> net.minecraft.world.level.Level\n[28Nov2026 10:00:02.300] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server",
+      "signals": [
+        "crash.mixin.single-config"
+      ]
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_mixin",
+    "rule_id": "crash.mod.load-mixin",
+    "plain_english": "Mixin config examplemod.mixins.json failed to load. Identify the owning mod and update or remove it.",
+    "likely_cause": "Mixin load failure",
+    "confidence": "medium"
+  },
+  "crash-log-only-recovered-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[28Nov2026 10:00:02.200] [main/INFO] [mixin/]: Mixin config examplemod.mixins.json applied, 0 warnings\n[28Nov2026 10:00:03.100] [main/INFO] [FMLLoader/]: Mod examplemod found azurelib 2.3.1, needs 2.3.0\n[28Nov2026 10:00:20.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.3s)! For help, type \"help\""
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[28Nov2026 10:00:02.200] [main/INFO] [mixin/]: Mixin config examplemod.mixins.json applied, 0 warnings\n[28Nov2026 10:00:03.100] [main/INFO] [FMLLoader/]: Mod examplemod found azurelib 2.3.1, needs 2.3.0\n[28Nov2026 10:00:20.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.3s)! For help, type \"help\"",
+      "signals": [
+        "crash.mixin.single-config"
+      ]
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_mixin",
+    "rule_id": "crash.mod.load-mixin",
+    "plain_english": "Mixin config examplemod.mixins.json failed to load. Identify the owning mod and update or remove it.",
+    "likely_cause": "Mixin load failure",
+    "confidence": "medium"
+  },
+  "crash-manual-debug.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Manually triggered debug crash"
+    },
+    "mods": [
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Manually triggered debug crash",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": "crash.client.manual-debug",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Manually triggered debug crash.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mekanism-cap-cache.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Do not call getCapability on an invalid cache!\n\tat mekanism.common.lib.transmitter.TransmitterExample.tick(ExampleTransmitter.java:40)"
+    },
+    "mods": [
+      {
+        "id": "mekanism"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Do not call getCapability on an invalid cache!\n\tat mekanism.common.lib.transmitter.TransmitterExample.tick(ExampleTransmitter.java:40)",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.mekanism-cap-cache",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: Do not call getCapability on an invalid cache!\n\tat mekanism.common.lib.transmitter.TransmitterExample.tick(ExampleTransmitter.j….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mekanism-other-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "mekanism"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-api-mismatch-cast.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.ClassCastException: class com.example.a.Foo cannot be cast to class com.other.b.Bar"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.ClassCastException: class com.example.a.Foo cannot be cast to class com.other.b.Bar",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.ClassCastException: class com.example.a.Foo cannot be cast to class com.other.b.Bar.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-api-mismatch-field.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.NoSuchFieldError: CONFIG"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.NoSuchFieldError: CONFIG",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.NoSuchFieldError: CONFIG.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-api-mismatch-java-cast.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-api-mismatch-method.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.NoSuchMethodError: 'void com.example.api.Thing.run(int)'"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.NoSuchMethodError: 'void com.example.api.Thing.run(int)'",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.NoSuchMethodError: 'void com.example.api.Thing.run(int)'.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-client-on-server-caught-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-client-on-server-chat-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.io.IOException: made up\n[12:00:00] [Server thread/INFO]: <player> java.lang.NoClassDefFoundError: com/mojang/blaze3d/vertex/ExampleConsumer"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.io.IOException: made up\n[12:00:00] [Server thread/INFO]: <player> java.lang.NoClassDefFoundError: com/mojang/blaze3d/vertex/ExampleConsumer",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_client_on_server",
+    "rule_id": "crash.mod.client-on-server",
+    "plain_english": "A mod loads client code on the server. A dedicated server does not have that code, so it failed. WatchTower cannot tell which mod from this log.",
+    "likely_cause": "Client-only class loaded on the server",
+    "confidence": "medium"
+  },
+  "crash-mod-client-on-server-init-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.NoClassDefFoundError: Could not initialize class net.minecraft.client.ExampleScreen"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.NoClassDefFoundError: Could not initialize class net.minecraft.client.ExampleScreen",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.NoClassDefFoundError: Could not initialize class net.minecraft.client.ExampleScreen.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-client-on-server-missing-class.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.NoClassDefFoundError: com/mojang/blaze3d/vertex/ExampleConsumer"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.NoClassDefFoundError: com/mojang/blaze3d/vertex/ExampleConsumer",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_client_on_server",
+    "rule_id": "crash.mod.client-on-server",
+    "plain_english": "A mod loads client code on the server. A dedicated server does not have that code, so it failed. WatchTower cannot tell which mod from this log.",
+    "likely_cause": "Client-only class loaded on the server",
+    "confidence": "medium"
+  },
+  "crash-mod-client-on-server-mixin-apply-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-client-on-server-mixin-first-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-client-on-server-own-class.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.RuntimeException: Attempted to load class com/example/examplemod/client/ExampleScreen for invalid dist DEDICATED_SERVER"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException: Attempted to load class com/example/examplemod/client/ExampleScreen for invalid dist DEDICATED_SERVER",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_client_on_server",
+    "rule_id": "crash.mod.client-on-server",
+    "plain_english": "A mod loads client code on the server. A dedicated server does not have that code, so it failed. WatchTower cannot tell which mod from this log.",
+    "likely_cause": "Client-only class loaded on the server",
+    "confidence": "medium"
+  },
+  "crash-mod-client-on-server.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-corrupt-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Resource pack examplemod: file assets/examplemod/lang/en_us.json does not exist yet, using the built-in default"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Resource pack examplemod: file assets/examplemod/lang/en_us.json does not exist yet, using the built-in default",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Resource pack examplemod: file assets/examplemod/lang/en_us.json does not exist yet, using the built-in default.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-corrupt.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Resource pack provided by mod examplemod: file assets/examplemod/lang/en_us.json does not exist in the jar"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Resource pack provided by mod examplemod: file assets/examplemod/lang/en_us.json does not exist in the jar",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Resource pack provided by mod examplemod: file assets/examplemod/lang/en_us.json does not exist in the jar.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-duplicate-registry-key.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Adding duplicate key 'ResourceKey[examplemod:display_source / examplemod:time_of_day]' to registry"
+    },
+    "mods": [
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Adding duplicate key 'ResourceKey[examplemod:display_source / examplemod:time_of_day]' to registry",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.duplicate-registry-key",
+    "plain_english": "A registry key was registered twice. The report mentions: java.lang.IllegalStateException: Adding duplicate key 'ResourceKey[examplemod:display_source / examplemod:time_of_day]' to registry.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-asset-namespace-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[Server thread/WARN] [net.minecraft.server.packs.PathPackResources/]: Non [a-z0-9_.-] character in namespace LICENSE in pack , ignoring"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[Server thread/WARN] [net.minecraft.server.packs.PathPackResources/]: Non [a-z0-9_.-] character in namespace LICENSE in pack , ignoring",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: [Server thread/WARN] [net.minecraft.server.packs.PathPackResources/]: Non [a-z0-9_.-] character in namespace LICENSE in pack , ignoring.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-asset-namespace.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "net.minecraft.util.ResourceLocationException: Non [a-z0-9_.-] character in namespace of location: 'thermal:silver_nugget'"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "net.minecraft.util.ResourceLocationException: Non [a-z0-9_.-] character in namespace of location: 'thermal:silver_nugget'",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_asset",
+    "rule_id": "crash.mod.load-asset",
+    "plain_english": "Invalid resource location thermal:silver_nugget. Fix the illegal characters in the datapack or mod that owns it.",
+    "likely_cause": "Invalid asset path",
+    "confidence": "high"
+  },
+  "crash-mod-load-asset.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "ResourceLocationException: Non [a-z0-9/._-] character found in the path of location: examplemod:textures/Big Block.png"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ResourceLocationException: Non [a-z0-9/._-] character found in the path of location: examplemod:textures/Big Block.png",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_asset",
+    "rule_id": "crash.mod.load-asset",
+    "plain_english": "Invalid resource location a resource path. Fix the illegal characters in the datapack or mod that owns it.",
+    "likely_cause": "Invalid asset path",
+    "confidence": "high"
+  },
+  "crash-mod-load-compat.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.UnsupportedOperationException: Someone tried to modify the state neighbor table directly. FerriteCore populateNeighborTable is on"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.UnsupportedOperationException: Someone tried to modify the state neighbor table directly. FerriteCore populateNeighborTable is on",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_compat",
+    "rule_id": "crash.mod.load-compat",
+    "plain_english": "A mod read a block table that FerriteCore removes to save memory. Back up config/ferritecore-mixin.toml, set populateNeighborTable = true, and restart. This uses a little more memory. Report the crash to FerriteCore as its message asks.",
+    "likely_cause": "FerriteCore compat",
+    "confidence": "high"
+  },
+  "crash-mod-load-config-early-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Synthetic config state error unrelated to pre-load access"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Synthetic config state error unrelated to pre-load access",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: Synthetic config state error unrelated to pre-load access.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-config-early.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Cannot get config value before config is loaded.\n\tat TRANSFORMER/neoforge@21.1.234/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(ModConfigSpec.java:1222)"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Cannot get config value before config is loaded.\n\tat TRANSFORMER/neoforge@21.1.234/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(ModConfigSpec.java:1222)",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_config",
+    "rule_id": "crash.mod.load-config",
+    "plain_english": "A mod read a config value before its config was loaded, or a config file could not be read or rewritten.",
+    "likely_cause": "A mod config could not be used",
+    "confidence": "high"
+  },
+  "crash-mod-load-config-neoforge-default.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.RuntimeException: Failed to create default config file examplemod-server.toml of type SERVER for modid examplemod\nCaused by: java.io.IOException: No space left on device"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException: Failed to create default config file examplemod-server.toml of type SERVER for modid examplemod\nCaused by: java.io.IOException: No space left on device",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_config",
+    "rule_id": "crash.mod.load-config",
+    "plain_english": "A mod SERVER config (.toml) failed to parse. Back up the server, then correct the file.",
+    "likely_cause": "Corrupt server config",
+    "confidence": "high"
+  },
+  "crash-mod-load-config-neoforge.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.RuntimeException: Failed to recreate config file supplementaries-common.toml of type COMMON for modid supplementaries\nCaused by: java.nio.file.AccessDeniedException: config/supplementaries-common.toml"
+    },
+    "mods": [
+      {
+        "id": "supplementaries"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException: Failed to recreate config file supplementaries-common.toml of type COMMON for modid supplementaries\nCaused by: java.nio.file.AccessDeniedException: config/supplementaries-common.toml",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_config",
+    "rule_id": "crash.mod.load-config",
+    "plain_english": "A mod SERVER config (.toml) failed to parse. Back up the server, then correct the file.",
+    "likely_cause": "Corrupt server config",
+    "confidence": "high"
+  },
+  "crash-mod-load-config-recreate-warn.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[22Sep2026 15:52:01.227] [modloading-worker-0/WARN] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Failed to load config supplementaries-common.toml: ParsingException: Invalid bare key: =. Attempting to recreate"
+    },
+    "mods": [
+      {
+        "id": "supplementaries"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[22Sep2026 15:52:01.227] [modloading-worker-0/WARN] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Failed to load config supplementaries-common.toml: ParsingException: Invalid bare key: =. Attempting to recreate",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: [22Sep2026 15:52:01.227] [modloading-worker-0/WARN] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Failed to load config supplementaries-common.toml: ParsingE….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-config.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "net.minecraftforge.fml.config.ConfigFileTypeHandler$ConfigLoadingException: Failed loading config file jei-server.toml of type SERVER for modid jei\nCaused by: ParsingException: Not enough data available (nightconfig)"
+    },
+    "mods": [
+      {
+        "id": "jei"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "net.minecraftforge.fml.config.ConfigFileTypeHandler$ConfigLoadingException: Failed loading config file jei-server.toml of type SERVER for modid jei\nCaused by: ParsingException: Not enough data available (nightconfig)",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_config",
+    "rule_id": "crash.mod.load-config",
+    "plain_english": "A mod SERVER config (.toml) failed to parse. Back up the server, then correct the file.",
+    "likely_cause": "Corrupt server config",
+    "confidence": "high"
+  },
+  "crash-mod-load-dependency-requires.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Mod othermod requires examplemod 2.0 or above\nCurrently, examplemod is not installed"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Mod othermod requires examplemod 2.0 or above\nCurrently, examplemod is not installed",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_dependency",
+    "rule_id": "crash.mod.load-dependency",
+    "plain_english": "othermod needs examplemod 2.0 or newer, and examplemod is not installed.",
+    "likely_cause": "Required mod missing",
+    "confidence": "high"
+  },
+  "crash-mod-load-dependency-text.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "failure_message": "Missing or unsupported mandatory dependencies: create >=6.0"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Missing or unsupported mandatory dependencies: create >=6.0",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Missing or unsupported mandatory dependencies: create >=6.0.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-dependency-unstated.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "failure_message": "fml.modloadingissue.missingdependency"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": true,
+      "mod_file_id": "",
+      "scan": "fml.modloadingissue.missingdependency",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_dependency",
+    "rule_id": "crash.mod.load-dependency",
+    "plain_english": "A mod needs another mod that is missing or the wrong version. This report does not say which ones.",
+    "likely_cause": "Required mod missing or the wrong version",
+    "confidence": "medium"
+  },
+  "crash-mod-load-dependency.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "examplemod needs othermod 2.0 to load"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "examplemod needs othermod 2.0 to load",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: examplemod needs othermod 2.0 to load.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-duplicate-text.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "failure_message": "Duplicate registry entry examplemod:thing"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": true,
+      "mod_file_id": "",
+      "scan": "Duplicate registry entry examplemod:thing",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_failed",
+    "rule_id": "crash.mod.load-error",
+    "plain_english": "A mod failed to load. The log says: \"Duplicate registry entry examplemod:thing\"",
+    "likely_cause": "Mod failed to load",
+    "confidence": "medium"
+  },
+  "crash-mod-load-duplicate.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "EarlyLoadingException: Found duplicate mods:\n  Mod ID: 'examplemod' from mod files: examplemod-1.0.jar, examplemod-1.1.jar"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": true,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": true,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "EarlyLoadingException: Found duplicate mods:\n  Mod ID: 'examplemod' from mod files: examplemod-1.0.jar, examplemod-1.1.jar",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_duplicate",
+    "rule_id": "crash.mod.load-duplicate",
+    "plain_english": "Duplicate mod jars blocked boot. Remove the duplicate from mods/.",
+    "likely_cause": "Duplicate mods",
+    "confidence": "high"
+  },
+  "crash-mod-load-ecosystem-epicfight.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.ClassNotFoundException: yesman.epicfight.main.EpicFightMod"
+    },
+    "mods": [
+      {
+        "id": "epicfight"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.ClassNotFoundException: yesman.epicfight.main.EpicFightMod",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_ecosystem",
+    "rule_id": "crash.mod.load-ecosystem",
+    "plain_english": "Ecosystem mismatch for epicfight. Align Create/Railways/addon versions or update the gated mod.",
+    "likely_cause": "Mod ecosystem mismatch",
+    "confidence": "high"
+  },
+  "crash-mod-load-ecosystem-ponder-and-flywheel.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "ClassNotFoundException: com.simibubi.create.foundation.ponder.PonderWorld (client render pass)\nCaused by: java.lang.NoClassDefFoundError: com/jozufozu/flywheel/api/visual/Visual (examplemod contraption renderer)"
+    },
+    "mods": [
+      {
+        "id": "create"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ClassNotFoundException: com.simibubi.create.foundation.ponder.PonderWorld (client render pass)\nCaused by: java.lang.NoClassDefFoundError: com/jozufozu/flywheel/api/visual/Visual (examplemod contraption renderer)",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_ecosystem",
+    "rule_id": "crash.mod.load-ecosystem",
+    "plain_english": "Ecosystem mismatch for create. Align Create/Railways/addon versions or update the gated mod.",
+    "likely_cause": "Mod ecosystem mismatch",
+    "confidence": "high"
+  },
+  "crash-mod-load-ecosystem-ponder.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "ClassNotFoundException: com.simibubi.create.foundation.ponder.PonderWorld (client render pass)"
+    },
+    "mods": [
+      {
+        "id": "create"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ClassNotFoundException: com.simibubi.create.foundation.ponder.PonderWorld (client render pass)",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: ClassNotFoundException: com.simibubi.create.foundation.ponder.PonderWorld (client render pass).",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-ecosystem-versions.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Create 6.0.0 is installed with Railways 1.5.0"
+    },
+    "mods": [
+      {
+        "id": "create"
+      },
+      {
+        "id": "railways"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Create 6.0.0 is installed with Railways 1.5.0",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Create 6.0.0 is installed with Railways 1.5.0.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-ecosystem.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.NoClassDefFoundError: com/simibubi/create/api/stuff/MissingThing"
+    },
+    "mods": [
+      {
+        "id": "create"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.NoClassDefFoundError: com/simibubi/create/api/stuff/MissingThing",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_ecosystem",
+    "rule_id": "crash.mod.load-ecosystem",
+    "plain_english": "Ecosystem mismatch for create. Align Create/Railways/addon versions or update the gated mod.",
+    "likely_cause": "Mod ecosystem mismatch",
+    "confidence": "high"
+  },
+  "crash-mod-load-error-config-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "modloadingexception: loading errors encountered"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": true,
+      "mod_file_id": "",
+      "scan": "modloadingexception: loading errors encountered",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_failed",
+    "rule_id": "crash.mod.load-error",
+    "plain_english": "A mod failed to load. WatchTower cannot tell which one, or why, from this log.",
+    "likely_cause": "Mod failed to load",
+    "confidence": "medium"
+  },
+  "crash-mod-load-error.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "examplemod failed while loading java.lang.nullpointerexception: value is null",
+      "failure_message": "Example Mod (examplemod) encountered an error while dispatching the example setup event"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": true,
+      "mod_file_id": "",
+      "scan": "Example Mod (examplemod) encountered an error while dispatching the example setup event\nexamplemod failed while loading java.lang.nullpointerexception: value is null",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_failed",
+    "rule_id": "crash.mod.load-error",
+    "plain_english": "A mod failed to load. The log says: \"Example Mod (examplemod) encountered an error while dispatching the example setup event\"",
+    "likely_cause": "Mod failed to load",
+    "confidence": "medium"
+  },
+  "crash-mod-load-failed-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Mod loading has finished after 12 seconds\n\tat examplemod startup"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Mod loading has finished after 12 seconds\n\tat examplemod startup",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Mod loading has finished after 12 seconds\n\tat examplemod startup.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-failed.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "ModLoadingException: Mod loading has failed\n\tat examplemod startup"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": true,
+      "mod_file_id": "",
+      "scan": "ModLoadingException: Mod loading has failed\n\tat examplemod startup",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_failed",
+    "rule_id": "crash.mod.load-error",
+    "plain_english": "A mod failed to load. WatchTower cannot tell which one, or why, from this log.",
+    "likely_cause": "Mod failed to load",
+    "confidence": "medium"
+  },
+  "crash-mod-load-kubejs-datapack.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Failed to parse examplemod:recipes/iron_gear.json from pack KubeJS Resource Pack [data]"
+    },
+    "mods": [
+      {
+        "id": "kubejs"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Failed to parse examplemod:recipes/iron_gear.json from pack KubeJS Resource Pack [data]",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_script",
+    "rule_id": "crash.mod.load-kubejs-datapack",
+    "plain_english": "KubeJS datapack failed to parse. Fix or remove the broken script under kubejs/data.",
+    "likely_cause": "KubeJS script error",
+    "confidence": "high"
+  },
+  "crash-mod-load-mixin-conflict.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[Mixin] examplemod.mixins.json:SharedMixin conflict. Skipping othermod.mixins.json:SharedMixin on com.example.target.Thing"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[Mixin] examplemod.mixins.json:SharedMixin conflict. Skipping othermod.mixins.json:SharedMixin on com.example.target.Thing",
+      "signals": [
+        "crash.mixin.conflict-line"
+      ]
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_mixin_conflict",
+    "rule_id": "crash.mod.load-mixin-conflict",
+    "plain_english": "Two mods' mixins conflict during apply. Update or remove one of them.",
+    "likely_cause": "Mixin conflict",
+    "confidence": "high"
+  },
+  "crash-mod-load-mixin-single-config.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "[main/WARN] [mixin]: examplemod.mixins.json could not be applied to the target class, mixin apply failed"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "[main/WARN] [mixin]: examplemod.mixins.json could not be applied to the target class, mixin apply failed",
+      "signals": [
+        "crash.mixin.single-config"
+      ]
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_mixin",
+    "rule_id": "crash.mod.load-mixin",
+    "plain_english": "Mixin config examplemod.mixins.json failed to load. Identify the owning mod and update or remove it.",
+    "likely_cause": "Mixin load failure",
+    "confidence": "medium"
+  },
+  "crash-mod-load-mixin.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Mixin failure while loading examplemod: MixinInitialisationError: Error initialising mixin config examplemod.mixins.json"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Mixin failure while loading examplemod: MixinInitialisationError: Error initialising mixin config examplemod.mixins.json",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_mixin",
+    "rule_id": "crash.mod.load-mixin",
+    "plain_english": "Mixin config examplemod.mixins.json failed while loading mod examplemod. Update or remove that mod.",
+    "likely_cause": "Mixin load failure",
+    "confidence": "high"
+  },
+  "crash-mod-load-provider-mismatch.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Mod File examplemod-1.0.jar needs language provider kotlinforforge:4.0.0 or above to load\nWe have found 0 language providers installed"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": true,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": true,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Mod File examplemod-1.0.jar needs language provider kotlinforforge:4.0.0 or above to load\nWe have found 0 language providers installed",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_dependency",
+    "rule_id": "crash.mod.load-provider-mismatch",
+    "plain_english": "examplemod needs the language provider kotlinforforge:4.0.0, and the server does not have one that fits.",
+    "likely_cause": "Mod failed to load",
+    "confidence": "high"
+  },
+  "crash-mod-load-script-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "subscriptionmod could not load: invalid description in mods.toml",
+      "failure_message": "Subscription Mod (subscriptionmod) encountered an error while dispatching the example setup event"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": true,
+      "mod_file_id": "",
+      "scan": "Subscription Mod (subscriptionmod) encountered an error while dispatching the example setup event\nsubscriptionmod could not load: invalid description in mods.toml",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_failed",
+    "rule_id": "crash.mod.load-error",
+    "plain_english": "A mod failed to load. The log says: \"Subscription Mod (subscriptionmod) encountered an error while dispatching the example setup event\"",
+    "likely_cause": "Mod failed to load",
+    "confidence": "medium"
+  },
+  "crash-mod-load-script.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "loading scripts failed in examplemod script pack: bad line 3"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "loading scripts failed in examplemod script pack: bad line 3",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: loading scripts failed in examplemod script pack: bad line 3.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-worldgen-registry-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Loading errors encountered: none"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Loading errors encountered: none",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Loading errors encountered: none.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-load-worldgen-registry.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Errors in registry minecraft:worldgen/biome:\nFailed to get element examplemod:broken_biome\nLoading errors encountered:"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Errors in registry minecraft:worldgen/biome:\nFailed to get element examplemod:broken_biome\nLoading errors encountered:",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_worldgen",
+    "rule_id": "crash.mod.load-worldgen",
+    "plain_english": "World generation data failed to load. Remove or update the biome/terrain mod or datapack the error names.",
+    "likely_cause": "Worldgen feature cycle",
+    "confidence": "high"
+  },
+  "crash-mod-load-worldgen.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Feature order cycle found, involving 6 features: examplemod:ore, othermod:ore"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Feature order cycle found, involving 6 features: examplemod:ore, othermod:ore",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_worldgen",
+    "rule_id": "crash.mod.load-worldgen",
+    "plain_english": "World generation data failed to load. Remove or update the biome/terrain mod or datapack the error names.",
+    "likely_cause": "Worldgen feature cycle",
+    "confidence": "high"
+  },
+  "crash-mod-mixin-injection-application.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Mixin application of examplemod.mixins.json:LevelMixin from Example Mod (examplemod) has failed"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Mixin application of examplemod.mixins.json:LevelMixin from Example Mod (examplemod) has failed",
+      "signals": [
+        "crash.mixin.single-config"
+      ]
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_mixin",
+    "rule_id": "crash.mod.load-mixin",
+    "plain_english": "Mixin config examplemod.mixins.json failed to load. Identify the owning mod and update or remove it.",
+    "likely_cause": "Mixin load failure",
+    "confidence": "medium"
+  },
+  "crash-mod-mixin-injection-failed.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-mixin-injection-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-random-threads-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "at net.minecraft.world.level.levelgen.LegacyRandomSource.nextInt(LegacyRandomSource.java:40)"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "at net.minecraft.world.level.levelgen.LegacyRandomSource.nextInt(LegacyRandomSource.java:40)",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: at net.minecraft.world.level.levelgen.LegacyRandomSource.nextInt(LegacyRandomSource.java:40).",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-random-threads.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "net.minecraft.ReportedException: Accessing LegacyRandomSource from multiple threads"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "net.minecraft.ReportedException: Accessing LegacyRandomSource from multiple threads",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: net.minecraft.ReportedException: Accessing LegacyRandomSource from multiple threads.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-runtime-description.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Ticking block entity from a mod"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Ticking block entity from a mod",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Ticking block entity from a mod.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-runtime.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: examplemod broke\n\tat TRANSFORMER/examplemod@1.0/com.example.examplemod.Tick.run(ExampleClass.java:12)",
+      "mod_file": "examplemod"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "examplemod",
+      "scan": "java.lang.IllegalStateException: examplemod broke\n\tat TRANSFORMER/examplemod@1.0/com.example.examplemod.Tick.run(ExampleClass.java:12)",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "The crash points to mod examplemod.",
+    "likely_cause": "Mod crash",
+    "confidence": "medium"
+  },
+  "crash-mod-worldgen-feature-cycle-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Trying to access unbound value 'ResourceKey[minecraft:worldgen/placed_feature / examplemod:deepslate_ore_generator]' from registry net.minecraft.core.MappedRegistry$1@337899b7\n\tat TRANSFORMER/examplemod@1.0/com.example.examplemod.ExampleFeatures.lookup(ExampleFeatures.java:12)"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Trying to access unbound value 'ResourceKey[minecraft:worldgen/placed_feature / examplemod:deepslate_ore_generator]' from registry net.minecraft.core.MappedRegistry$1@337899b7\n\tat TRANSFORMER/examplemod@1.0/com.example.examplemod.ExampleFeatures.lookup(ExampleFeatures.java:12)",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: Trying to access unbound value 'ResourceKey[minecraft:worldgen/placed_feature / examplemod:deepslate_ore_generator]' from regis….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-mod-worldgen-feature-cycle.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Trying to access unbound value 'ResourceKey[minecraft:worldgen/placed_feature / examplemod:deepslate_ore_generator]' from registry net.minecraft.core.MappedRegistry$1@337899b7\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(FeatureSorter.java:54)"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "dimensionmod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Trying to access unbound value 'ResourceKey[minecraft:worldgen/placed_feature / examplemod:deepslate_ore_generator]' from registry net.minecraft.core.MappedRegistry$1@337899b7\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(FeatureSorter.java:54)",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_worldgen",
+    "rule_id": "crash.mod.worldgen-feature-cycle",
+    "plain_english": "A biome asks for a placed feature that is not registered, so the server could not generate a new chunk. The missing feature is named in the error line.",
+    "likely_cause": "A biome references a missing worldgen feature",
+    "confidence": "high"
+  },
+  "crash-nbt-too-big.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "io.netty.handler.codec.EncoderException: net.minecraft.nbt.NbtAccounterException: Tried to read NBT tag that was too big; tried to allocate: 2100000 bytes where max allowed: 2097152"
+    },
+    "mods": [
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "io.netty.handler.codec.EncoderException: net.minecraft.nbt.NbtAccounterException: Tried to read NBT tag that was too big; tried to allocate: 2100000 bytes where max allowed: 2097152",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "host_resource",
+    "rule_id": "crash.world.nbt-too-big",
+    "plain_english": "A host or JVM resource limit was hit. Review CPU, RAM, and disk around the crash time.",
+    "likely_cause": "Host resource limit",
+    "confidence": "medium"
+  },
+  "crash-no-match-clean.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Nothing is wrong here. Just a plain made-up note."
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Nothing is wrong here. Just a plain made-up note.",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Nothing is wrong here. Just a plain made-up note..",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-no-match-unrelated-mod.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Chat message too long for othermod example"
+    },
+    "mods": [
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Chat message too long for othermod example",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Chat message too long for othermod example.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-other-unknown.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Something odd happened and nothing here names a cause"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Something odd happened and nothing here names a cause",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Something odd happened and nothing here names a cause.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-platform-jpms-split-package-layer.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.LayerInstantiationException: Package com.example.shared in both module examplemod and module othermod"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.LayerInstantiationException: Package com.example.shared in both module examplemod and module othermod",
+      "signals": []
+    },
+    "category": "loader",
+    "failure_kind": "platform_mismatch",
+    "rule_id": "crash.platform.jpms-split-package",
+    "plain_english": "Java stopped the server before any mod loaded, because two mods provide the same Java package. The error line names both of them.",
+    "likely_cause": "Two mods bundle conflicting copies of the same Java library",
+    "confidence": "high"
+  },
+  "crash-platform-jpms-split-package-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.module.FindException: Module examplelib not found, required by examplemod"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.module.FindException: Module examplelib not found, required by examplemod",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.module.FindException: Module examplelib not found, required by examplemod.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-platform-jpms-split-package.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Exception in thread \"main\" java.lang.module.ResolutionException: Modules com.example.shadedjson and examplelib export package com.example.shadedjson.impl to module examplemod\n\tat java.base/java.lang.module.Resolver.resolveFail(Unknown Source)"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "examplelib"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Exception in thread \"main\" java.lang.module.ResolutionException: Modules com.example.shadedjson and examplelib export package com.example.shadedjson.impl to module examplemod\n\tat java.base/java.lang.module.Resolver.resolveFail(Unknown Source)",
+      "signals": []
+    },
+    "category": "loader",
+    "failure_kind": "platform_mismatch",
+    "rule_id": "crash.platform.jpms-split-package",
+    "plain_english": "Java stopped the server before any mod loaded, because two mods provide the same Java package. The error line names both of them.",
+    "likely_cause": "Two mods bundle conflicting copies of the same Java library",
+    "confidence": "high"
+  },
+  "crash-platform-mismatch-asm-65.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalArgumentException: Unsupported class file major version 65"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalArgumentException: Unsupported class file major version 65",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalArgumentException: Unsupported class file major version 65.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-platform-mismatch-asm-66.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalArgumentException: Unsupported class file major version 66"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalArgumentException: Unsupported class file major version 66",
+      "signals": []
+    },
+    "category": "loader",
+    "failure_kind": "platform_mismatch",
+    "rule_id": "crash.platform.mismatch",
+    "plain_english": "Something on the server was built for Java 22, which is newer than this Minecraft version uses. Either the server runs a Java that is too new, or one mod was built for a newer Java.",
+    "likely_cause": "Java version too new",
+    "confidence": "high"
+  },
+  "crash-platform-mismatch-loose.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.UnsupportedClassVersionError: com/example/examplemod/ExampleMod has been compiled by a more recent version of the Java Runtime (it was built for class file 65.0, this runtime stops at 61.0)"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.UnsupportedClassVersionError: com/example/examplemod/ExampleMod has been compiled by a more recent version of the Java Runtime (it was built for class file 65.0, this runtime stops at 61.0)",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.UnsupportedClassVersionError: com/example/examplemod/ExampleMod has been compiled by a more recent version of the Java Runtime (it was built for class….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-platform-mismatch-module-descriptor.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Caused by: java.lang.module.InvalidModuleDescriptorException: Unsupported major.minor version 65.0"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Caused by: java.lang.module.InvalidModuleDescriptorException: Unsupported major.minor version 65.0",
+      "signals": []
+    },
+    "category": "loader",
+    "failure_kind": "platform_mismatch",
+    "rule_id": "crash.platform.mismatch",
+    "plain_english": "A jar needs a newer Java than the server runs.",
+    "likely_cause": "Java version mismatch",
+    "confidence": "high"
+  },
+  "crash-platform-mismatch-module-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Caused by: java.lang.module.InvalidModuleDescriptorException: Unsupported major.minor version 52.0"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Caused by: java.lang.module.InvalidModuleDescriptorException: Unsupported major.minor version 52.0",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Caused by: java.lang.module.InvalidModuleDescriptorException: Unsupported major.minor version 52.0.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-platform-mismatch-requires-java.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.RuntimeException: Current Java is 17 but we require at least 21"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException: Current Java is 17 but we require at least 21",
+      "signals": []
+    },
+    "category": "loader",
+    "failure_kind": "platform_mismatch",
+    "rule_id": "crash.platform.mismatch",
+    "plain_english": "A jar needs a newer Java than the server runs: it needs Java 21, and the server runs Java 17.",
+    "likely_cause": "Java version mismatch",
+    "confidence": "high"
+  },
+  "crash-platform-mismatch-text.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "failure_message": "Unsupported class file major version 65"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Unsupported class file major version 65",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Unsupported class file major version 65.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-platform-mismatch-vanilla.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.UnsupportedClassVersionError: net/minecraft/world/level/Level has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.UnsupportedClassVersionError: net/minecraft/world/level/Level has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.UnsupportedClassVersionError: net/minecraft/world/level/Level has been compiled by a more recent version of the Java Runtime (class file version 65.0)….",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-platform-mismatch.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.UnsupportedClassVersionError: com/example/examplemod/ExampleMod has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.UnsupportedClassVersionError: com/example/examplemod/ExampleMod has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0",
+      "signals": []
+    },
+    "category": "loader",
+    "failure_kind": "platform_mismatch",
+    "rule_id": "crash.platform.mismatch",
+    "plain_english": "A jar needs a newer Java than the server runs: it needs Java 21, and the server runs Java 17.",
+    "likely_cause": "Java version mismatch",
+    "confidence": "high"
+  },
+  "crash-quark-double-namespace.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Caused by: ResourceLocationException - Non [a-z0-9/._-] character in path of location: quark:quark:example_option"
+    },
+    "mods": [
+      {
+        "id": "quark"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Caused by: ResourceLocationException - Non [a-z0-9/._-] character in path of location: quark:quark:example_option",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_config",
+    "rule_id": "crash.mod.quark-double-namespace",
+    "plain_english": "A mod SERVER config (.toml) failed to parse. Back up the server, then correct the file.",
+    "likely_cause": "Corrupt server config",
+    "confidence": "high"
+  },
+  "crash-resource-location-other-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "net.minecraft.ResourceLocationException: Invalid namespace in location: Example Namespace:example_path"
+    },
+    "mods": [
+      {
+        "id": "quark"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "net.minecraft.ResourceLocationException: Invalid namespace in location: Example Namespace:example_path",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: net.minecraft.ResourceLocationException: Invalid namespace in location: Example Namespace:example_path.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-unbound-value-other-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:item]"
+    },
+    "mods": [
+      {
+        "id": "integrateddynamics"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:item]",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:item].",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-unbound-vanilla-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:item / minecraft:stone]"
+    },
+    "mods": [
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:item / minecraft:stone]",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:item / minecraft:stone].",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-watchdog-fired.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "ServerHangWatchdog: the server stopped ticking for 90 seconds",
+      "watchdog_tick_ms": 90000
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog: the server stopped ticking for 90 seconds",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog",
+    "rule_id": "crash.watchdog.fired",
+    "plain_english": "The main server thread stopped responding for ~90s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.",
+    "likely_cause": "Server hung",
+    "confidence": "high"
+  },
+  "crash-watchdog-followup.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-watchdog-pregen.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "ServerHangWatchdog: the server stopped ticking for 95 seconds while examplemod pregen ran",
+      "watchdog_tick_ms": 95000
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog: the server stopped ticking for 95 seconds while examplemod pregen ran",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog",
+    "rule_id": "crash.watchdog.fired",
+    "plain_english": "The main server thread stopped responding for ~95s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.",
+    "likely_cause": "Server hung",
+    "confidence": "high"
+  },
+  "crash-watchdog-unpaired.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "ServerHangWatchdog: the server stopped ticking for 90 seconds, with no crash just before it"
+    },
+    "mods": [
+      {
+        "id": "examplemod"
+      },
+      {
+        "id": "othermod"
+      }
+    ],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog: the server stopped ticking for 90 seconds, with no crash just before it",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog",
+    "rule_id": "crash.watchdog.fired",
+    "plain_english": "The main server thread stopped responding for ~60s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.",
+    "likely_cause": "Server hung",
+    "confidence": "high"
+  },
+  "crash-world-nbt-corrupt.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Loading NBT data",
+      "exception": "java.lang.RuntimeException",
+      "root_exception": "java.io.EOFException: unexpected end of zlib input stream"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException\njava.io.EOFException: unexpected end of zlib input stream\nLoading NBT data",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "world_nbt_corrupt",
+    "rule_id": "crash.world.nbt-corrupt",
+    "plain_english": "World or chunk NBT data looks corrupt (ZLIB/EOF while loading). Restore the affected region from a backup.",
+    "likely_cause": "Corrupt world data",
+    "confidence": "high"
+  },
+  "crash-world-nbt-gzip-http-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Saving NBT data",
+      "exception": "java.lang.RuntimeException",
+      "root_exception": "java.util.zip.ZipException: Not in GZIP format"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException\njava.util.zip.ZipException: Not in GZIP format\nSaving NBT data",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Saving NBT data.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-world-nbt-gzip-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "Loading NBT data",
+      "exception": "java.lang.RuntimeException",
+      "root_exception": "java.util.zip.ZipException: Not in GZIP format"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.RuntimeException\njava.util.zip.ZipException: Not in GZIP format\nLoading NBT data",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "unknown",
+    "rule_id": "crash.world.data-file-corrupt",
+    "plain_english": "A compressed data file could not be read, and it looks damaged. The lines around the error may name the file.",
+    "likely_cause": "A compressed data file is damaged.",
+    "confidence": "medium"
+  },
+  "crash-world-ticking-block.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-world-ticking-entity.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-world-ticking-near-miss.json": {
+    "row": {
+      "file": "crash-sample.txt",
+      "description": "ticking block entity"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ticking block entity",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: ticking block entity.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "crash-world-ticking-player.json": {
+    "row": {
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "extra-stall-field": {
+    "row": {
+      "description": "Watching Server",
+      "exception": "ServerHangWatchdog",
+      "stall_mod_id": "chunky",
+      "watchdog_tick_ms": 60000,
+      "failure_kind": "watchdog_pregen",
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "chunky",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog\nWatching Server",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog_pregen",
+    "rule_id": "crash.watchdog.pregen",
+    "plain_english": "Server tick hang: chunky blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.",
+    "likely_cause": "Tick hang / pregen contention",
+    "confidence": "high"
+  },
+  "extra-stall-text": {
+    "row": {
+      "description": "Watching Server: dynmap render thread blocked the tick",
+      "exception": "ServerHangWatchdog",
+      "watchdog_tick_ms": 45000,
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog\nWatching Server: dynmap render thread blocked the tick",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog",
+    "rule_id": "crash.watchdog.fired",
+    "plain_english": "The main server thread stopped responding for ~45s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.",
+    "likely_cause": "Server hung",
+    "confidence": "high"
+  },
+  "extra-stall-distanthorizons": {
+    "row": {
+      "description": "Watching Server: distanthorizons LOD builder",
+      "exception": "ServerHangWatchdog",
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog\nWatching Server: distanthorizons LOD builder",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog",
+    "rule_id": "crash.watchdog.fired",
+    "plain_english": "The main server thread stopped responding for ~60s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.",
+    "likely_cause": "Server hung",
+    "confidence": "high"
+  },
+  "extra-stall-two-map-mods": {
+    "row": {
+      "description": "Watching Server: journeymap tile writer and dynmap render thread blocked the tick",
+      "exception": "ServerHangWatchdog",
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog\nWatching Server: journeymap tile writer and dynmap render thread blocked the tick",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog",
+    "rule_id": "crash.watchdog.fired",
+    "plain_english": "The main server thread stopped responding for ~60s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.",
+    "likely_cause": "Server hung",
+    "confidence": "high"
+  },
+  "extra-stall-light-stack": {
+    "row": {
+      "description": "Watching Server",
+      "exception": "ServerHangWatchdog",
+      "light_stack": "at squaremap.Worker.run",
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "squaremap",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog\nWatching Server\nat squaremap.Worker.run",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog_pregen",
+    "rule_id": "crash.watchdog.pregen",
+    "plain_english": "Server tick hang: squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.",
+    "likely_cause": "Tick hang / pregen contention",
+    "confidence": "high"
+  },
+  "extra-stall-prehint": {
+    "row": {
+      "description": "Watching Server",
+      "exception": "ServerHangWatchdog",
+      "pre_crash": {
+        "chunk_gen": {
+          "source": "BlueMap render"
+        }
+      },
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "bluemap",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "ServerHangWatchdog\nWatching Server",
+      "signals": []
+    },
+    "category": "host_resource",
+    "failure_kind": "watchdog_pregen",
+    "rule_id": "crash.watchdog.pregen",
+    "plain_english": "Server tick hang: bluemap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.",
+    "likely_cause": "Tick hang / pregen contention",
+    "confidence": "high"
+  },
+  "extra-primary-field": {
+    "row": {
+      "description": "Ticking entity",
+      "primary_mod_id": "create",
+      "exception": "java.lang.NullPointerException",
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "create",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "java.lang.NullPointerException\nTicking entity",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_runtime",
+    "rule_id": "crash.mod.runtime",
+    "plain_english": "Create crashed during play (create). Inspect the stack and update Create or matching addons if versions look wrong.",
+    "likely_cause": "Mod crash",
+    "confidence": "medium"
+  },
+  "extra-primary-transformer": {
+    "row": {
+      "description": "Exception in server tick loop",
+      "light_stack": "at TRANSFORMER/examplemod@1.2.0/com.example.Thing.tick",
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Exception in server tick loop\nat TRANSFORMER/examplemod@1.2.0/com.example.Thing.tick",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Exception in server tick loop.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "extra-primary-transformer-vanilla": {
+    "row": {
+      "description": "Exception in server tick loop",
+      "light_stack": "at TRANSFORMER/minecraft@1.21.1/net.minecraft.Foo.bar TRANSFORMER/othermod@2.0/x.Y.z",
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": false,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": false,
+      "mod_load": false,
+      "mod_file_id": "",
+      "scan": "Exception in server tick loop\nat TRANSFORMER/minecraft@1.21.1/net.minecraft.Foo.bar TRANSFORMER/othermod@2.0/x.Y.z",
+      "signals": []
+    },
+    "category": "unknown",
+    "failure_kind": "unknown",
+    "rule_id": null,
+    "plain_english": "We could not determine a specific cause for crash report crash-sample.txt. The report mentions: Exception in server tick loop.",
+    "likely_cause": "Unknown",
+    "confidence": "low"
+  },
+  "extra-boot-failed-mod-load": {
+    "row": {
+      "description": "Failed to load mod examplemod",
+      "exception": "net.neoforged.fml.ModLoadingException",
+      "file": "crash-sample.txt"
+    },
+    "mods": [],
+    "boot_failed": true,
+    "sensed": {
+      "primary": "",
+      "stall": "",
+      "oom": false,
+      "boot_failed": true,
+      "mod_load": true,
+      "mod_file_id": "",
+      "scan": "net.neoforged.fml.ModLoadingException\nFailed to load mod examplemod",
+      "signals": []
+    },
+    "category": "mod",
+    "failure_kind": "mod_load_failed",
+    "rule_id": "crash.mod.load-error",
+    "plain_english": "A mod failed to load. WatchTower cannot tell which one, or why, from this log.",
+    "likely_cause": "Mod failed to load",
+    "confidence": "medium"
+  }
+}

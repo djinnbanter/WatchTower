@@ -1,0 +1,22 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "hits": [
+      {
+        "detail": "Caused by: java.util.zip.ZipException: zip END header not found",
+        "mod_id": "broken-mod",
+        "path": "broken-mod-1.0.jar",
+        "reason": "zip_error",
+        "source": "log_pattern"
+      }
+    ]
+  },
+  "case": "forensics-corrupt-zip-boot",
+  "kind": "forensics_jar_log",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

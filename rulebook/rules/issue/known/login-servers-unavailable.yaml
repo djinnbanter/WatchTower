@@ -1,0 +1,29 @@
+# Mojang's login servers did not answer. One row per server. The "Failed to verify username!" INFO line is not read.
+id: issue.known.login-servers-unavailable
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.login-servers-unavailable
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Mojang's login servers did not answer"
+  summary: "The server could not check a player's login because Mojang's servers were unavailable."
+  fix_steps:
+    - "Check Mojang's status page, wait, and try again."
+    - "Check that the server machine has internet access and the right date and time."
+tests:
+  - must_match: [known-login-servers-unavailable]
+  - must_not_match: [known-login-servers-unavailable-near-miss]

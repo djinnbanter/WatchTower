@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "spark.timeline.breached_windows": 0,
+    "spark.timeline.breached_majority": -5
+  }
+}

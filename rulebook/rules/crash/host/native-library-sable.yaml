@@ -1,0 +1,30 @@
+# Sable could not load its physics library. Dedicated host-reserved slot above crash.host.native-library (968).
+id: crash.host.native-library-sable
+shows_on: crashes
+priority: 969
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-host-native-library-sable, crash-host-native-library-sable-203]
+  - must_not_match: [crash-host-native-library-near-miss, crash-other-unknown, crash-no-match-clean]
+when:
+  all:
+    - fact: crash.text.scan
+      regex: 'sable_rapier|Rapier3D\.(?:initialize|loadLibrary)'
+    - fact: crash.text.scan
+      regex: 'java\.lang\.UnsatisfiedLinkError:[^\n]*(?:Rapier3D|sable_rapier)|NoSuchFileException:[^\n]*sable_rapier|Sable has failed to (?:load|link)'
+result:
+  type: host_resource
+  confidence: medium
+meta:
+  family: host
+  blame: none
+text:
+  title: Sable could not load its physics library
+  summary: Sable could not load its physics library. This happens on a system Sable has no build for (such as FreeBSD), on a Linux system too old for the library (the error says GLIBC_2.xx not found), when security software blocks the file, or on an old Sable build.
+  fix_steps:
+    - Read the error line. It names the missing file, or says a GLIBC version was not found.
+    - Update Sable to the newest build for your Minecraft version first. Several fixes for loading this library have shipped.
+    - On Linux with a GLIBC error, move the server to a newer system or container. On Windows, check whether security software removed or blocked sable_rapier_x86_64_windows.dll.
+    - On a system Sable has no build for, copy the world folder first, then remove Sable and the mods that need it, or move the server.

@@ -13,6 +13,8 @@ public interface MetricsStore extends RollupSource {
 
     void configureRollups(Path rollupsPath, int retentionDays, boolean enabled);
 
+    void configureRawWindow(int rawHours);
+
     void loadLive() throws IOException;
 
     void loadRollups() throws IOException;

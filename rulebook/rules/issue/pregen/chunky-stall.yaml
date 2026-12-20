@@ -1,0 +1,33 @@
+# Chunky pregen has stopped making progress: it is running but has logged nothing for longer than the stall limit
+# (10 minutes by default), or it is not running, its last progress line is known, and it is quiet past the limit
+# or paused. This is the old report check CHUNKY_PREGEN_STALL. The report raises it while the game runs; the live
+# scan never runs this rule. The report keeps one row, the first branch's sentence.
+id: issue.pregen.chunky-stall
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+        - fact: report.pregen.chunky_active
+          equals: true
+        - fact: report.pregen.chunky_minutes_since
+          above: {limit: limit.pregen.chunky_stall_minutes}
+    - all:
+        - fact: report.pregen.chunky_active
+          equals: false
+        - fact: report.pregen.chunky_has_last
+          equals: true
+        - any:
+            - fact: report.pregen.chunky_minutes_since
+              above: {limit: limit.pregen.chunky_stall_minutes}
+            - fact: report.pregen.chunky_paused
+              equals: true
+result:
+  severity: warning
+  window: report
+text:
+  title: Chunky pregen stalled
+  summary: "Chunky pregen has logged no progress for {report.pregen.chunky_minutes_since} minutes. It may be paused or stuck."

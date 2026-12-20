@@ -1,0 +1,93 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "loaded": [],
+    "missed_pass": [],
+    "pass1": [
+      {
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "pass2_evidence_gone": [
+      {
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "pass3_inputs_cleared": [
+      {
+        "clear_passes": 1,
+        "clear_since": "2026-07-22T12:10:00Z",
+        "evidence_fingerprint": "issue.mod.client-on-server",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "No fix is needed. Mods → Overview (Client filter) shows this mod.",
+          "Optional: if no other mod needs it, you can take it off the server. Back up the server first. Then remove its jar from the server `mods/` folder and restart. Players can keep it in their own game."
+        ],
+        "id": "issue.mod.client-on-server.iris",
+        "key": "issue.mod.client-on-server.iris",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "CLIENT_ON_SERVER:iris",
+        "message": "Iris looks like a mod for the game client. WatchTower found no failure of it on this server. About the mod: Known client-only shader mod",
+        "rule_id": "issue.mod.client-on-server",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "soft_hang_detected": []
+  },
+  "case": "ledger-client-on-server-band",
+  "kind": "ledger",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-21T12:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

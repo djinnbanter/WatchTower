@@ -1,0 +1,38 @@
+# A gzip file read while loading NBT data is not in gzip format. That file can be player or level data, but it can also sit
+# inside a mod or datapack jar, so the rule names no region file and blames no mod.
+# The rule reads only what the report itself says: the description is "Loading NBT data" and the report's own exception
+# is "Not in GZIP format". A GZIP error from elsewhere (an HTTP client while "Saving NBT data") reads as unknown.
+# Ranks above crash.world.nbt-corrupt (990), which leaves gzip errors to this rule. The text facts are lower case.
+id: crash.world.data-file-corrupt
+shows_on: crashes
+priority: 995
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.text.description
+      regex: '(?i)loading nbt'
+    - any:
+        - fact: crash.exception
+          regex: '(?i)not in gzip format'
+        - fact: crash.root_exception
+          regex: '(?i)not in gzip format'
+result:
+  type: unknown
+  confidence: medium
+meta:
+  family: other
+  blame: none
+text:
+  title: A compressed data file is damaged
+  summary: A compressed data file could not be read. The lines around the error may name the file.
+  fix_steps:
+    - Back up the server first.
+    - Find the file name in the lines around the error.
+    - Restore only that file from a backup. If no backup exists, ask in your support channel before deleting anything.
+tests:
+  - must_match: [crash-world-nbt-gzip-near-miss]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]
+  - must_not_match_rule:
+      - { sample: crash-world-nbt-gzip-http-near-miss, rule: crash.world.data-file-corrupt }

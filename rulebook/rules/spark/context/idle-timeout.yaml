@@ -1,0 +1,18 @@
+# The player idle timeout is 0, so idle players are never kicked.
+id: spark.context.idle-timeout
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.context.idle_timeout
+  equals: 0
+result:
+  verdict: idle_timeout
+  severity: info
+  data:
+    family: spark.context-idle-timeout
+text:
+  title: Idle players are never kicked
+  summary: "For context: the idle timeout is off. This is background, not a problem on its own."

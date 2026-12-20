@@ -1,5 +1,10 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
+import dev.mcstatus.watchtower.core.WatchtowerFiles;
+import dev.mcstatus.watchtower.core.config.ConfKeys;
+import dev.mcstatus.watchtower.core.config.WatchtowerConf;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 
 import dev.mcstatus.watchtower.runtime.OnlinePlayerView;
@@ -7,16 +12,19 @@ import dev.mcstatus.watchtower.runtime.ServerContext;
 import dev.mcstatus.watchtower.runtime.WatchtowerSample;
 
 import com.google.gson.JsonArray;
+import dev.mcstatus.watchtower.core.report.crashpage.CrashPageWriter;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.collect.CraftyCollector;
+import dev.mcstatus.watchtower.core.collect.panel.CraftyCollector;
 import dev.mcstatus.watchtower.core.collect.CrashMtimeScanner;
 import dev.mcstatus.watchtower.core.collect.CgroupProbe;
 import dev.mcstatus.watchtower.core.collect.CpuUsageSampler;
-import dev.mcstatus.watchtower.core.collect.ExternalBackupDetector;
+import dev.mcstatus.watchtower.core.collect.panel.ExternalBackupDetector;
 import dev.mcstatus.watchtower.core.collect.HostMetricsCollector;
-import dev.mcstatus.watchtower.core.collect.ModJarMetadataReader;
+import dev.mcstatus.watchtower.core.collect.ModHistoryStore;
+import dev.mcstatus.watchtower.core.collect.mods.CliUndoNote;
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader;
 import dev.mcstatus.watchtower.core.collect.ModsInventoryDiff;
-import dev.mcstatus.watchtower.core.collect.ModNesting;
+import dev.mcstatus.watchtower.core.collect.mods.ModNesting;
 import dev.mcstatus.watchtower.core.collect.RunningModsCollector;
 import dev.mcstatus.watchtower.core.analyze.ChunkWritePressureAnalyzer;
 import dev.mcstatus.watchtower.core.analyze.DiskJumpEvaluator;
@@ -25,28 +33,30 @@ import dev.mcstatus.watchtower.core.analyze.ScorecardBuilder;
 import dev.mcstatus.watchtower.core.analyze.WeeklyDigestBuilder;
 import dev.mcstatus.watchtower.core.analyze.WorldPressureAnalyzer;
 import dev.mcstatus.watchtower.core.analyze.WorldRiskAnalyzer;
-import dev.mcstatus.watchtower.core.collect.ReportArtifactFinder;
 import dev.mcstatus.watchtower.core.incident.IncidentWriter;
-import dev.mcstatus.watchtower.core.live.MetricsStores;
 import dev.mcstatus.watchtower.core.ops.ActivityLedgerScanner;
 import dev.mcstatus.watchtower.core.ops.IncidentStoryBuilder;
 import dev.mcstatus.watchtower.core.ops.PackChangeActivityScanner;
 import dev.mcstatus.watchtower.core.ops.LagIssueBuilder;
+import dev.mcstatus.watchtower.core.ops.LagStreak;
 import dev.mcstatus.watchtower.core.ops.LogStaleEvaluator;
 import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
 import dev.mcstatus.watchtower.core.ops.OpsCacheWriter;
 import dev.mcstatus.watchtower.core.ops.OpsLogTailScanner;
 import dev.mcstatus.watchtower.core.ops.OpsStore;
+import dev.mcstatus.watchtower.core.ops.RotatedModLogCatchUp;
 import dev.mcstatus.watchtower.core.ops.DetectorSettings;
 import dev.mcstatus.watchtower.core.rules.IssueSuppressionStore;
 import dev.mcstatus.watchtower.core.ops.IssuesLiveEvaluators;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.OverviewMetaBuilder;
+import dev.mcstatus.watchtower.core.status.DerivedTps;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.DiskJumpCheck;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
+import dev.mcstatus.watchtower.core.util.ServerThread;
 import dev.mcstatus.watchtower.core.util.TimeParse;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -67,28 +77,71 @@ public final class OpsScanService {
     private OpsScanService() {
     }
 
+    /** The scan the dashboard route and the activity scan call: the live tail only, never the rotated-log catch-up. */
     public static OpsLogTailScanner.ScanResult scanOpsLog(ServerContext server) throws IOException {
+        return scanOpsLog(server, false);
+    }
+
+    /**
+     * The scan with an explicit catch-up switch. Only the always-on job passes true: the catch-up reads old archives
+     * and must not run on an HTTP thread. It runs before the tail scan because the tail resets its cursor when
+     * {@code latest.log} rotates, and the catch-up reads that cursor to find where the tail stopped.
+     */
+    public static OpsLogTailScanner.ScanResult scanOpsLog(ServerContext server, boolean catchUp) throws IOException {
         ReportConfig config = ModReportConfig.forServer(server);
         Path statePath = WatchtowerPaths.statePath(server);
+        noteRotatedCatchUpStart(server);
         String serverDir = server.serverDirectory().toAbsolutePath().toString();
+        if (catchUp) {
+            catchUpRotatedModLogs(server, config, statePath, serverDir);
+        }
         OpsLogTailScanner.ScanResult scan = OpsLogTailScanner.scanIncremental(
                 serverDir, statePath, config.tickLagThrottleMs(),
                 config.activityGapBackfillEnabled() ? config.activityGapThresholdBytes() : 0);
+        PlayerSessionService.get().feed(server, scan);
         Path rollupsPath = WatchtowerPaths.performanceRollupsPath(server);
         Path logPath = Path.of(serverDir, "logs", "latest.log");
         JsonObject logStale = LogStaleEvaluator.evaluate(logPath, true, config.logStaleMinutes());
+        // Who is online now, so the stale-log row can stay quiet for an empty server.
+        logStale.addProperty("players_online", server.playerCount());
         JsonObject pregenHint = buildPregenHint(server);
         OpsCacheWriter.applyOpsLogScanResult(
-                WatchtowerStores.ops(server), rollupsPath, scan, pregenHint, null, logStale);
+                StorageHandles.opsStoreForServer(server.serverDirectory()), rollupsPath, scan, pregenHint, null, logStale, RulebookRuntime.limits());
         ActivityGapBackfillScheduler.maybeEnqueue(server, config);
         scanPackChanges(server);
         scanDiskJump(server);
         scanDiskProjection(server);
+        scanDailyFacts(server);
         scanWorldPressure(server);
         scanBackupExternal(server);
+        OpsCacheWriter.applyLagStreak(StorageHandles.opsStoreForServer(server.serverDirectory()), LagStreak.seconds(
+                LagSpikeDetector.breachStreak(), ModRuntime.config().liveSampleIntervalSeconds()));
         rebuildIncidentStories(server);
         refreshIssuesLive(server);
         return scan;
+    }
+
+    /**
+     * Takes the catch-up's "ran before" reading. Boot calls it at bind, before any scan or the first discovery; the
+     * scan calls it too as a fallback, and the first reading wins.
+     */
+    public static void noteRotatedCatchUpStart(ServerContext server) {
+        try {
+            RotatedModLogCatchUp.noteStart(StorageHandles.opsStoreForServer(server.serverDirectory()),
+                    WatchtowerPaths.statePath(server));
+        } catch (RuntimeException e) {
+            ModRuntime.logger().debug("Rotated log catch-up start reading failed: {}", e.toString());
+        }
+    }
+
+    /** Reads the rotated logs that are new since the last pass; core warns once and backs off on a failure. */
+    private static void catchUpRotatedModLogs(ServerContext server, ReportConfig config, Path statePath, String serverDir) {
+        try {
+            RotatedModLogCatchUp.catchUp(StorageHandles.opsStoreForServer(server.serverDirectory()), statePath, serverDir,
+                    config.lookbackHours(), config.logGzipCount(), RulebookRuntime.limits());
+        } catch (IOException | RuntimeException e) {
+            ModRuntime.logger().debug("Rotated log catch-up failed: {}", e.toString());
+        }
     }
 
     /** Snapshot-poll mods/ + config/ into activity ledger (1.1.24 server diary). */
@@ -97,12 +150,58 @@ public final class OpsScanService {
         Path serverDir = server.serverDirectory().toAbsolutePath();
         JsonObject prev = StateManager.getPackChangeSnapshot(statePath);
         long now = Instant.now().getEpochSecond();
-        PackChangeActivityScanner.Result r = PackChangeActivityScanner.scan(serverDir, prev, now);
-        StateManager.setPackChangeSnapshot(statePath, r.nextSnapshot());
+        PackChangeActivityScanner.Result r = PackChangeActivityScanner.scan(serverDir, prev, now, serverStartEpoch());
         if (!r.events().isEmpty()) {
             OpsCacheWriter.applyActivityBackfillChunk(
-                    WatchtowerStores.ops(server), r.events(), r.events().size());
+                    StorageHandles.opsStoreForServer(server.serverDirectory()), r.events(), r.events().size());
         }
+        // Events first: a failed write leaves the old snapshot so the next pass sees the same changes again.
+        StateManager.setPackChangeSnapshot(statePath, r.nextSnapshot());
+    }
+
+    /** When this server process started, in epoch seconds; 0 when the JVM will not say. */
+    private static long serverStartEpoch() {
+        try {
+            return java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime() / 1000L;
+        } catch (RuntimeException e) {
+            return 0L;
+        }
+    }
+
+    /** B13: the first scan after local midnight keeps the day's sizes. Never throws; the next scan tries again. */
+    static void scanDailyFacts(ServerContext server) {
+        try {
+            JsonObject live = LiveMetricsService.get().getLiveResponse();
+            JsonObject opsCache = StorageHandles.opsStoreForServer(server.serverDirectory()).readDocument();
+            DailyFactsScan.run(WatchtowerPaths.statePath(server), java.time.ZoneId.systemDefault(), Instant.now(), live, opsCache);
+        } catch (Exception e) {
+            ModRuntime.logger().debug("Daily facts write failed: {}", e.toString());
+        }
+    }
+
+    /** The day rows' inputs for the weekly digest: stored daily facts and runtime changes, and the world size now. */
+    static WeeklyDigestBuilder.DayInputs digestDayInputs(ServerContext server) {
+        java.util.List<JsonObject> facts = java.util.List.of();
+        java.util.List<JsonObject> changes = java.util.List.of();
+        try {
+            JsonObject state = StateManager.loadStateObject(WatchtowerPaths.statePath(server));
+            if (state != null) {
+                if (state.has(dev.mcstatus.watchtower.core.collect.DailyFactsStore.SECTION)
+                        && state.get(dev.mcstatus.watchtower.core.collect.DailyFactsStore.SECTION).isJsonObject()) {
+                    facts = dev.mcstatus.watchtower.core.collect.DailyFactsStore.rows(
+                            state.getAsJsonObject(dev.mcstatus.watchtower.core.collect.DailyFactsStore.SECTION));
+                }
+                if (state.has(dev.mcstatus.watchtower.core.collect.RuntimeChangeStore.SECTION)
+                        && state.get(dev.mcstatus.watchtower.core.collect.RuntimeChangeStore.SECTION).isJsonObject()) {
+                    changes = dev.mcstatus.watchtower.core.collect.RuntimeChangeStore.changes(
+                            state.getAsJsonObject(dev.mcstatus.watchtower.core.collect.RuntimeChangeStore.SECTION));
+                }
+            }
+        } catch (Exception e) {
+            ModRuntime.logger().debug("Digest day inputs read failed: {}", e.toString());
+        }
+        return new WeeklyDigestBuilder.DayInputs(java.time.ZoneId.systemDefault(), facts,
+                DailyFactsScan.worldGbNow(LiveMetricsService.get().getLiveResponse()), changes);
     }
 
     /** Cheap continuous issue ledger refresh from ops-cache peeks (no StagingBuilder). */
@@ -116,23 +215,39 @@ public final class OpsScanService {
                 config.issueSuppressions(),
                 config.issueSuppressionRegex());
         OpsCacheWriter.refreshIssuesLive(
-                WatchtowerStores.ops(server),
+                StorageHandles.opsStoreForServer(server.serverDirectory()),
                 config.backupTrackingEnabled(),
                 config.diskFillWarnDays(),
                 DetectorSettings.from(config),
                 config.backupStaleHours(),
-                suppressions);
+                suppressions,
+                RulebookRuntime.isInstalled()
+                        ? dev.mcstatus.watchtower.core.findings.Findings.live(RulebookRuntime.service())
+                        : null,
+                RuleCards.scopeOf(server));
     }
 
     public static void scanBackupExternal(ServerContext server) throws IOException {
         ReportConfig config = ModReportConfig.forServer(server);
-        if (!ExternalBackupDetector.isConfigured(config)) {
+        String serverDir = server.serverDirectory().toAbsolutePath().toString();
+        if (!ExternalBackupDetector.isConfigured(serverDir, config)) {
+            // Clear a block left from when this was configured, so Issues stops reporting it. Once cleared, each poll
+            // would write the same not-configured block again, so skip the save.
+            JsonObject cache = StorageHandles.opsStoreForServer(server.serverDirectory()).readDocument();
+            JsonObject old = cache != null && cache.has("backup_external") && cache.get("backup_external").isJsonObject()
+                    ? cache.getAsJsonObject("backup_external") : null;
+            if (old != null && !dev.mcstatus.watchtower.core.util.Json.bool(old, "configured", true)
+                    && "unconfigured".equals(dev.mcstatus.watchtower.core.util.Json.str(old, "status", ""))) {
+                return;
+            }
+            OpsCacheWriter.applyBackupExternal(
+                    StorageHandles.opsStoreForServer(server.serverDirectory()),
+                    ExternalBackupDetector.read(serverDir, config, "file", RulebookRuntime.limits()));
             return;
         }
-        String serverDir = server.serverDirectory().toAbsolutePath().toString();
-        JsonObject block = ExternalBackupDetector.read(serverDir, config, "file");
+        JsonObject block = ExternalBackupDetector.read(serverDir, config, "file", RulebookRuntime.limits());
         OpsCacheWriter.applyBackupExternal(
-                WatchtowerStores.ops(server),
+                StorageHandles.opsStoreForServer(server.serverDirectory()),
                 block);
     }
 
@@ -140,23 +255,28 @@ public final class OpsScanService {
         String serverDir = server.serverDirectory().toAbsolutePath().toString();
         Path statePath = WatchtowerPaths.statePath(server);
         JsonObject system = HostMetricsCollector.collectSystemBasics(serverDir);
-        JsonObject state = StateManager.loadStateObject(statePath);
-        JsonObject baseline = state.has("disk_baseline") ? state.getAsJsonObject("disk_baseline") : null;
         double jumpPct = 5.0;
         double jumpGb = 10.0;
         try {
-            var map = WatchtowerConfWriter.readMap(WatchtowerPaths.confPath(server));
-            if (map.containsKey("DISK_JUMP_PCT")) {
-                jumpPct = Double.parseDouble(map.get("DISK_JUMP_PCT").trim());
-            }
-            if (map.containsKey("DISK_JUMP_GB")) {
-                jumpGb = Double.parseDouble(map.get("DISK_JUMP_GB").trim());
-            }
-        } catch (Exception ignored) {
+            WatchtowerConf conf = WatchtowerConfStore.forServerDir(server.serverDirectory()).currentFresh();
+            jumpPct = conf.decimal(ConfKeys.DISK_JUMP_PCT);
+            jumpGb = conf.decimal(ConfKeys.DISK_JUMP_GB);
+        } catch (RuntimeException ignored) {
         }
-        JsonObject jump = DiskJumpEvaluator.evaluate(system, baseline, jumpPct, jumpGb);
-        jump.addProperty("scanned_at", ZonedDateTime.now(ZoneId.systemDefault()).format(ISO));
-        OpsCacheWriter.applyDiskJump(WatchtowerStores.ops(server), jump);
+        DiskJumpCheck.run(StorageHandles.opsStoreForServer(server.serverDirectory()), statePath, system, jumpPct, jumpGb, false, Instant.now());
+    }
+
+    /** The scan's disk projection, decided by the live rulebook's disk rules and limits. */
+    static JsonObject diskProjection(List<JsonObject> rows, Double freeGb, Double usePct,
+                                     int lookbackHours, int minSpanHours, double outlierGb) {
+        return diskProjection(rows, freeGb, usePct, lookbackHours, minSpanHours, outlierGb, Instant.now());
+    }
+
+    /** Same projection with the clock passed in, so a test can build its rows from the same instant. */
+    static JsonObject diskProjection(List<JsonObject> rows, Double freeGb, Double usePct,
+                                     int lookbackHours, int minSpanHours, double outlierGb, Instant now) {
+        return DiskProjectionAnalyzer.analyze(rows, freeGb, usePct, lookbackHours, minSpanHours, outlierGb, null,
+                now, RulebookRuntime.limits());
     }
 
     public static void scanDiskProjection(ServerContext server) throws IOException {
@@ -165,19 +285,15 @@ public final class OpsScanService {
         JsonObject system = HostMetricsCollector.collectSystemBasics(serverDir);
         ReportConfig config = ModReportConfig.forServer(server);
         int lookback = Math.max(config.diskFillLookbackHours(), config.diskFillMinSpanHours());
-        List<JsonObject> rows = MetricsStores.rollupsAt(rollupsPath).rollupsForHours(lookback + 1);
+        List<JsonObject> rows = StorageHandles.rollupSource(rollupsPath).rollupsForHours(lookback + 1);
         Double freeGb = system.has("disk_free_gb") && !system.get("disk_free_gb").isJsonNull()
                 ? system.get("disk_free_gb").getAsDouble() : null;
         Double usePct = system.has("disk_use_pct") && !system.get("disk_use_pct").isJsonNull()
                 ? system.get("disk_use_pct").getAsDouble() : null;
-        JsonObject projection = DiskProjectionAnalyzer.analyze(
-                rows, freeGb, usePct,
-                config.diskFillLookbackHours(),
-                config.diskFillMinSpanHours(),
-                config.diskFillOutlierGb(),
-                null);
+        JsonObject projection = diskProjection(rows, freeGb, usePct,
+                config.diskFillLookbackHours(), config.diskFillMinSpanHours(), config.diskFillOutlierGb());
         projection.addProperty("scanned_at", ZonedDateTime.now(ZoneId.systemDefault()).format(ISO));
-        OpsCacheWriter.applyDiskProjection(WatchtowerStores.ops(server), projection);
+        OpsCacheWriter.applyDiskProjection(StorageHandles.opsStoreForServer(server.serverDirectory()), projection);
     }
 
     public static void scanWorldPressure(ServerContext server) throws IOException {
@@ -191,10 +307,11 @@ public final class OpsScanService {
         }
         Path rollupsPath = WatchtowerPaths.performanceRollupsPath(server);
         // 7d lookback for quiet-hour learning / MSPT correlation (UI compare bars come from dashboard window)
-        List<JsonObject> rows = MetricsStores.rollupsAt(rollupsPath).rollupsForHours(168);
-        JsonObject prev = WatchtowerStores.ops(server).readDocument();
+        List<JsonObject> rows = StorageHandles.rollupSource(rollupsPath).rollupsForHours(168);
+        JsonObject prev = StorageHandles.opsStoreForServer(server.serverDirectory()).readDocument();
         JsonObject block = WorldPressureAnalyzer.analyze(
-                census, rows, prev, config.msptWarn());
+                census, rows, prev, OverviewMetaBuilder.msptBand(RulebookRuntime.limits(), config),
+                RulebookRuntime.limits());
         if (config.chunkWritePressureEnabled()) {
             JsonObject signals = new JsonObject();
             LiveMetricsService live = LiveMetricsService.get();
@@ -221,12 +338,10 @@ public final class OpsScanService {
                     signals,
                     prev,
                     config.diskIoLatencyWarnMs(),
-                    config.chunkWriteGrowthChunks(),
-                    config.chunkWriteSustainedScans());
+                    RulebookRuntime.limits());
         }
-        block.addProperty("scanned_at", ZonedDateTime.now(ZoneId.systemDefault()).format(ISO));
         OpsCacheWriter.applyWorldPressure(
-                WatchtowerStores.ops(server),
+                StorageHandles.opsStoreForServer(server.serverDirectory()),
                 block);
     }
 
@@ -250,31 +365,149 @@ public final class OpsScanService {
         JsonArray current = ModsInventoryDiff.buildSnapshot(
                 serverDir, hashCache, config.modJarDriftEnabled());
         JsonObject block = ModsInventoryDiff.buildOpsBlock(current, reportBaseline);
-        OpsCacheWriter.applyModsInventory(WatchtowerStores.ops(server), block);
+        JsonObject opsDoc = OpsCacheWriter.applyModsInventory(
+                StorageHandles.opsStoreForServer(server.serverDirectory()), block);
 
         boolean hadOpsBaseline = opsBaseline.size() > 0;
         JsonObject vsOps = ModsInventoryDiff.diff(current, opsBaseline);
         boolean changed = hadOpsBaseline && vsOps.has("has_changes") && vsOps.get("has_changes").getAsBoolean();
-        StateManager.saveLastModsOpsSnapshot(statePath, current);
+        CliUndoNote.Applied cliUndo = consumeCliUndoNote(server, current, vsOps, changed, true);
+        if (changed) {
+            Instant now = Instant.now();
+            JsonObject entry = ModHistoryStore.fromInventoryDiff(cliUndo.remainingDiff(), now);
+            JsonObject undoEntry = cliUndo.undoEntry();
+            if (entry != null && undoEntry != null) {
+                ModHistoryStore.recordBatch(
+                        statePath, entry, (JsonArray) null, now,
+                        modHistoryDays(server), modHistoryMaxEntries(server));
+                entry = undoEntry;
+            } else if (entry == null) {
+                entry = undoEntry;
+            }
+            if (entry != null) {
+                ModHistoryStore.recordBatch(
+                        statePath,
+                        entry,
+                        current,
+                        now,
+                        modHistoryDays(server),
+                        modHistoryMaxEntries(server));
+            } else {
+                StateManager.saveLastModsOpsSnapshot(statePath, current);
+            }
+        } else {
+            StateManager.saveLastModsOpsSnapshot(statePath, current);
+        }
+        // The note goes only after the history entry is written, so a crash in between keeps the record.
+        deleteCliUndoNote(server);
 
-        if (maybeAutoModrinth && changed) {
-            maybeStartModrinthAutoScan(server);
+        if (maybeAutoModrinth) {
+            // One scan per start: the first inventory scan after start takes it, a later mod change takes the other.
+            boolean started = BOOT_SCAN_SEEN.add(server.serverDirectory().toAbsolutePath().normalize())
+                    && maybeStartModrinthBootScan(server);
+            if (!started && changed) {
+                maybeStartModrinthAutoScan(server);
+            }
+        }
+        if (changed || !hasModsLight(opsDoc, current)) {
+            applyModsLight(server, current, changed ? "jar_change" : "boot_seed");
         }
         if (changed) {
-            applyModsLight(server, current);
             ModsDeepJobScheduler.enqueueOnJarChange(server);
         }
         rebuildIncidentStories(server);
         return changed;
     }
 
+    private static void deleteCliUndoNote(ServerContext server) {
+        try {
+            CliUndoNote.delete(server.serverDirectory());
+        } catch (RuntimeException e) {
+            ModRuntime.logger().warn("Could not delete cli-undo-pending.json: {}", e.toString());
+        }
+    }
+
+    /**
+     * Reads the note the command-line undo left behind (if any), matches it to the jar folder, and deletes it.
+     * The undo entry (when the jars match) replaces the by-hand entry for those jars. Always safe: a stale,
+     * unreadable or non-matching note leaves the diff as it was.
+     */
+    static CliUndoNote.Applied consumeCliUndoNote(
+            ServerContext server, JsonArray current, JsonObject vsOps, boolean changed) {
+        return consumeCliUndoNote(server, current, vsOps, changed, false);
+    }
+
+    /** With deferDelete the note stays on disk; the caller deletes it after the history entry is written. */
+    static CliUndoNote.Applied consumeCliUndoNote(
+            ServerContext server, JsonArray current, JsonObject vsOps, boolean changed, boolean deferDelete) {
+        CliUndoNote.Applied none = new CliUndoNote.Applied(null, vsOps);
+        try {
+            Path dir = server.serverDirectory();
+            Instant now = Instant.now();
+            var note = CliUndoNote.read(dir, now);
+            if (!deferDelete) {
+                CliUndoNote.delete(dir);
+            }
+            if (note.isEmpty()) {
+                return none;
+            }
+            if (!changed) {
+                ModRuntime.logger().warn("cli-undo-pending.json found but the mods folder had not changed; ignoring it.");
+                return none;
+            }
+            CliUndoNote.Applied applied = CliUndoNote.apply(note.get(), current, vsOps, now);
+            if (applied.undoEntry() == null) {
+                ModRuntime.logger().warn("cli-undo-pending.json did not match the mods folder; ignoring it.");
+            }
+            return applied;
+        } catch (RuntimeException e) {
+            ModRuntime.logger().warn("Could not use cli-undo-pending.json: {}", e.toString());
+            return none;
+        }
+    }
+
+    static boolean hasModsLight(JsonObject opsDoc, JsonArray currentInventory) {
+        if (opsDoc == null || !opsDoc.has("mods_light") || !opsDoc.get("mods_light").isJsonObject()) {
+            return false;
+        }
+        JsonObject light = opsDoc.getAsJsonObject("mods_light");
+        if (!light.has("mods") || !light.get("mods").isJsonArray()) {
+            return false;
+        }
+        return !light.getAsJsonArray("mods").isEmpty() || currentInventory == null || currentInventory.isEmpty();
+    }
+
+    static int modHistoryDays(ServerContext server) {
+        try {
+            WatchtowerConf conf = WatchtowerConfStore.forServerDir(server.serverDirectory()).currentFresh();
+            return ModHistoryStore.parseConfInt(conf.raw(ConfKeys.MOD_HISTORY_DAYS.name()), ModHistoryStore.DEFAULT_RETENTION_DAYS, 0);
+        } catch (RuntimeException ignored) {
+            return ModHistoryStore.DEFAULT_RETENTION_DAYS;
+        }
+    }
+
+    static int modHistoryMaxEntries(ServerContext server) {
+        try {
+            WatchtowerConf conf = WatchtowerConfStore.forServerDir(server.serverDirectory()).currentFresh();
+            return ModHistoryStore.parseConfInt(conf.raw(ConfKeys.MOD_HISTORY_MAX_ENTRIES.name()), ModHistoryStore.DEFAULT_MAX_ENTRIES, 1);
+        } catch (RuntimeException ignored) {
+            return ModHistoryStore.DEFAULT_MAX_ENTRIES;
+        }
+    }
+
     /** Light mods side-score snapshot on jar change (no forensics walk). */
     public static void applyModsLight(ServerContext server, JsonArray inventorySnapshot) {
+        applyModsLight(server, inventorySnapshot, "jar_change");
+    }
+
+    /** Light mods side-score snapshot on jar change or first-boot seed (no forensics walk). */
+    public static void applyModsLight(ServerContext server, JsonArray inventorySnapshot, String trigger) {
         try {
             ReportConfig config = ModReportConfig.forServer(server);
             if (!config.modsLightOnJarChange()) {
                 return;
             }
+            String serverDir = server.serverDirectory().toString();
             JsonObject optional = new JsonObject();
             optional.add("mods_inventory_snapshot", inventorySnapshot.deepCopy());
             try {
@@ -285,30 +518,34 @@ public final class OpsScanService {
             } catch (Exception ignored) {
                 // ignore load failures
             }
-            // Reuse inventory as mods list shape when native list unavailable
-            JsonObject cache = WatchtowerStores.ops(server).readDocument();
+            // Reuse running_mods when present, else seed from disk jars.
+            JsonObject cache = StorageHandles.opsStoreForServer(server.serverDirectory()).readDocument();
             if (cache.has(OpsCacheSchema.RUNNING_MODS)
                     && cache.getAsJsonObject(OpsCacheSchema.RUNNING_MODS).has(OpsCacheSchema.RUNNING_MODS_MODS)) {
                 optional.add("mods",
                         cache.getAsJsonObject(OpsCacheSchema.RUNNING_MODS)
                                 .get(OpsCacheSchema.RUNNING_MODS_MODS).deepCopy());
             }
-            if (!optional.has("mods")) {
-                optional.add("mods", new JsonArray());
+            if (!optional.has("mods") || optional.getAsJsonArray("mods").isEmpty()) {
+                optional.add("mods", ModJarMetadataReader.listModsFromDir(serverDir));
             }
-            ModJarMetadataReader.mergeDisabledJarsFromDisk(
-                    optional.getAsJsonArray("mods"), server.serverDirectory().toString());
+            JsonArray mods = optional.getAsJsonArray("mods");
+            ModJarMetadataReader.mergeDisabledJarsFromDisk(mods, serverDir);
+            if (!hasAnyDependencies(mods)) {
+                ModJarMetadataReader.enrichModArray(mods, serverDir);
+            }
             if (config.worldRiskEnabled()) {
                 Set<String> liveDims = liveDimensionIds(server);
                 WorldRiskAnalyzer.attachToMods(
-                        optional.getAsJsonArray("mods"),
+                        mods,
                         server.serverDirectory(),
                         liveDims);
             }
-            dev.mcstatus.watchtower.core.collect.ModSideScorer.apply(optional, config, server.serverDirectory().toString());
+            dev.mcstatus.watchtower.core.collect.mods.ModSideScorer.apply(optional, config, serverDir,
+                    RulebookRuntime.limits());
             JsonObject light = new JsonObject();
             light.addProperty("updated_at", ZonedDateTime.now(ZoneId.systemDefault()).format(ISO));
-            light.addProperty("trigger", "jar_change");
+            light.addProperty("trigger", trigger != null ? trigger : "jar_change");
             if (optional.has("mods")) {
                 light.add("mods", optional.get("mods"));
             }
@@ -321,17 +558,29 @@ public final class OpsScanService {
             if (optional.has("ignored_client_mods")) {
                 light.add("ignored_client_mods", optional.get("ignored_client_mods"));
             }
-            OpsCacheWriter.applyModsLight(WatchtowerStores.ops(server), light);
+            OpsCacheWriter.applyModsLight(StorageHandles.opsStoreForServer(server.serverDirectory()), light);
         } catch (Exception e) {
             ModRuntime.logger().debug("Mods light on jar change failed: {}", e.toString());
         }
+    }
+
+    private static boolean hasAnyDependencies(JsonArray mods) {
+        if (mods == null || mods.isEmpty()) {
+            return true;
+        }
+        for (var el : mods) {
+            if (el.isJsonObject() && el.getAsJsonObject().has("dependencies")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Live dimension resource locations from world_pressure census when present. */
     static Set<String> liveDimensionIds(ServerContext server) {
         Set<String> out = new HashSet<>();
         try {
-            JsonObject cache = WatchtowerStores.ops(server).readDocument();
+            JsonObject cache = StorageHandles.opsStoreForServer(server.serverDirectory()).readDocument();
             if (!cache.has("world_pressure") || !cache.get("world_pressure").isJsonObject()) {
                 return out;
             }
@@ -356,6 +605,41 @@ public final class OpsScanService {
         return out;
     }
 
+    /** Servers whose first inventory scan since start has already looked at the start-up Modrinth scan. */
+    private static final Set<Path> BOOT_SCAN_SEEN = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** What starts the scan; tests swap it so nothing reaches the internet. */
+    static volatile java.util.function.Consumer<ServerContext> modrinthScanStarter = OpsScanService::startModrinthScan;
+
+    static void resetBootScanForTests() {
+        BOOT_SCAN_SEEN.clear();
+        modrinthScanStarter = OpsScanService::startModrinthScan;
+    }
+
+    /** The start-up scan runs only with lookup on, setup finished and not in disaster-recovery mode. */
+    static boolean bootModrinthScanWanted(ReportConfig config, boolean setupFinished) {
+        return config.modrinthLookup() && !config.disasterRecovery() && setupFinished;
+    }
+
+    /**
+     * Starts one Modrinth scan after the first inventory scan at start, however recent the last scan was.
+     * Returns true when a scan was started.
+     */
+    static boolean maybeStartModrinthBootScan(ServerContext server) {
+        try {
+            ReportConfig config = ModReportConfig.forServer(server);
+            boolean setupFinished = new SetupWizardStore(WatchtowerPaths.watchtowerRoot(server)).finished();
+            if (!bootModrinthScanWanted(config, setupFinished)) {
+                return false;
+            }
+            modrinthScanStarter.accept(server);
+            return true;
+        } catch (Exception e) {
+            ModRuntime.logger().warn("[Watchtower] Modrinth start-up scan failed to start: {}", e.toString());
+            return false;
+        }
+    }
+
     /** Starts a dedicated Modrinth scan when lookup + auto-scan-on-mod-changes are enabled. */
     public static void maybeStartModrinthAutoScan(ServerContext server) {
         try {
@@ -363,24 +647,28 @@ public final class OpsScanService {
             if (!config.modrinthLookup() || !config.modrinthAutoScanOnModChanges() || config.disasterRecovery()) {
                 return;
             }
-            WatchtowerRuntimeState runtime = ModRuntime.state();
-            if (runtime == null) {
-                return;
-            }
-            if (!runtime.tryBeginModrinthScan()) {
-                ModRuntime.logger().info("[Watchtower] Modrinth auto-scan skipped — scan already running");
-                return;
-            }
-            runtime.setModrinthScanStage("prepare", "Preparing Modrinth scan");
-            ModRuntime.logger().info("[Watchtower] Mod jar changes detected — starting Modrinth auto-scan");
-            ModrinthScanRunner.continueAfterBegin(
-                    server,
-                    runtime,
-                    msg -> ModRuntime.logger().info("[Watchtower] {}", msg)
-            );
+            modrinthScanStarter.accept(server);
         } catch (Exception e) {
             ModRuntime.logger().warn("[Watchtower] Modrinth auto-scan failed to start: {}", e.toString());
         }
+    }
+
+    static void startModrinthScan(ServerContext server) {
+        WatchtowerRuntimeState runtime = ModRuntime.state();
+        if (runtime == null) {
+            return;
+        }
+        if (!runtime.tryBeginModrinthScan()) {
+            ModRuntime.logger().info("[Watchtower] Modrinth scan skipped, a scan is already running");
+            return;
+        }
+        runtime.setModrinthScanStage("prepare", "Preparing Modrinth scan");
+        // The runner ends its own begin lock if it throws (R49 D9 M1).
+        ModrinthScanRunner.continueAfterBegin(
+                server,
+                runtime,
+                msg -> ModRuntime.logger().info("[Watchtower] {}", msg)
+        );
     }
 
     public static void scanBackupsLive(ServerContext server) throws IOException {
@@ -388,9 +676,9 @@ public final class OpsScanService {
         if (!config.hasBackupDirs()) {
             return;
         }
-        // BAU freshness window (24h) — not report LOOKBACK_HOURS (in_lookback is informational only)
+        // BAU freshness window: limit.backup.stale_hours (24 h unless BACKUP_STALE_HOURS says otherwise) — not report LOOKBACK_HOURS (in_lookback is informational only)
         double cutoff = Instant.now().getEpochSecond()
-                - (long) IssuesLiveEvaluators.BACKUP_FRESH_HOURS * 3600L;
+                - RulebookRuntime.limits().value("limit.backup.stale_hours") * 3600.0;
         JsonObject staging = new JsonObject();
         staging.add("optional", new JsonObject());
         CraftyCollector.scanBackups(staging, config.serverDir(), cutoff, config);
@@ -400,9 +688,10 @@ public final class OpsScanService {
         com.google.gson.JsonElement inventory = optional.has("backup_inventory")
                 ? optional.get("backup_inventory") : null;
         OpsCacheWriter.applyBackupsLive(
-                WatchtowerStores.ops(server),
+                StorageHandles.opsStoreForServer(server.serverDirectory()),
                 lastBackup,
-                inventory);
+                inventory,
+                RulebookRuntime.limits().value("limit.backup.stale_hours"));
         rebuildIncidentStories(server);
         refreshIssuesLive(server);
         try {
@@ -411,9 +700,23 @@ public final class OpsScanService {
         }
     }
 
+    /**
+     * A full sample for the calling thread (D6): the server is sampled only on its own thread; elsewhere this is the
+     * last sample the server thread took ({@link LiveMetricsService#lastSample()}), or null before the first one.
+     */
+    static WatchtowerSample.Sample sampleForThisThread(ServerContext server) {
+        return ServerThread.isCurrent() ? server.collectSample() : LiveMetricsService.get().lastSample();
+    }
+
     public static JsonArray scanRunningMods(ServerContext server) throws IOException {
+        WatchtowerSample.Sample sample = sampleForThisThread(server);
+        if (sample == null) {
+            // No sample yet this world: keep the stored running-mods list rather than write an empty one.
+            scanModsInventory(server);
+            return new JsonArray();
+        }
         List<RunningModsCollector.ModRow> rows = new ArrayList<>();
-        for (WatchtowerSample.ModSample m : server.collectSample().mods()) {
+        for (WatchtowerSample.ModSample m : sample.mods()) {
             rows.add(new RunningModsCollector.ModRow(
                     m.id(),
                     m.version(),
@@ -427,8 +730,9 @@ public final class OpsScanService {
         // Fold nested ModList peers under parents before persisting.
         ModNesting.foldRunningMods(mods, server.serverDirectory().toAbsolutePath().toString());
         OpsCacheWriter.applyRunningMods(
-                WatchtowerStores.ops(server),
-                mods);
+                StorageHandles.opsStoreForServer(server.serverDirectory()),
+                mods,
+                RulebookRuntime.limits());
         scanModsInventory(server);
         return mods;
     }
@@ -452,9 +756,25 @@ public final class OpsScanService {
         CrashMtimeScanner.ScanResult scan = CrashMtimeScanner.scan(
                 serverDir, statePath, config.crashEnrichOnMtime());
         OpsCacheWriter.applyScanResult(
-                WatchtowerStores.ops(server), statePath, rollupsPath, scan, OpsCacheSchema.SOURCE_SCAN);
+                StorageHandles.opsStoreForServer(server.serverDirectory()), statePath, rollupsPath, scan, OpsCacheSchema.SOURCE_SCAN);
         rebuildIncidentStories(server);
+        writeCrashPages(server);
         return scan;
+    }
+
+    /** Writes the HTML page beside each stale crash text. Uses live scan data only. */
+    private static void writeCrashPages(ServerContext server) {
+        try {
+            CrashPageWriter.Result result = CrashPageWriter.writeForBoot(
+                    server.serverDirectory(),
+                    (java.util.function.Supplier<JsonObject>) null,
+                    20,
+                    DashboardHttpServer.crashFamilies(),
+                    dev.mcstatus.watchtower.HostSetup.hostMemorySteps(server));
+            CrashPageLog.logFailures(server.serverDirectory(), result.failedFiles());
+        } catch (RuntimeException e) {
+            ModRuntime.logger().debug("Crash page write failed: {}", e.toString());
+        }
     }
 
     public static void runRoutinePoll(ServerContext server) {
@@ -486,20 +806,35 @@ public final class OpsScanService {
                 return;
             }
             Path statePath = WatchtowerPaths.statePath(server);
-            String nowIso = Instant.now().toString();
-            JsonObject patch = new JsonObject();
-            patch.addProperty("last_alive_at", nowIso);
-            long oomKill = CgroupProbe.oomKillCount();
-            patch.addProperty("cgroup_oom_kill", oomKill);
-            JsonObject existing = StateManager.getExternalKillSession(statePath);
-            if (!existing.has("boot_at") || existing.get("boot_at").isJsonNull()
-                    || existing.get("boot_at").getAsString().isBlank()) {
-                patch.addProperty("boot_at", nowIso);
-            }
-            StateManager.updateExternalKillSession(statePath, patch);
+            Instant now = Instant.now();
+            ExternalKillSessionWriter.heartbeat(statePath, now, CgroupProbe.oomKillCount(), hostMemorySplit(now));
         } catch (Exception e) {
             ModRuntime.logger().debug("External-kill heartbeat write failed: {}", e.toString());
         }
+    }
+
+    /** The memory split from the newest live sample, or null when the sample cannot give one. */
+    private static JsonObject hostMemorySplit(Instant now) {
+        try {
+            JsonObject live = LiveMetricsService.get().getLiveResponse();
+            JsonObject latest = live.has("latest") && live.get("latest").isJsonObject()
+                    ? live.getAsJsonObject("latest") : live;
+            return dev.mcstatus.watchtower.core.analyze.ExternalKillHostMemory.build(latest, now).orElse(null);
+        } catch (RuntimeException e) {
+            ModRuntime.logger().debug("Host memory split unavailable: {}", e.toString());
+            return null;
+        }
+    }
+
+    /** The digest's scorecard: the same low-TPS minutes setting the Overview scorecard follows. */
+    static JsonObject digestScorecard(JsonObject facts, JsonObject opsCache, Path rollupsPath, ReportConfig config) {
+        JsonObject scorecard = ScorecardBuilder.build(opsCache, rollupsPath,
+                OverviewMetaBuilder.tpsBand(RulebookRuntime.limits(), config),
+                OverviewMetaBuilder.msptBand(RulebookRuntime.limits(), config),
+                OverviewMetaBuilder.scorecardLowTpsMinutes(RulebookRuntime.limits()));
+        // The digest keeps its time-stamped snapshot, but its grade is the stored status of that moment.
+        OverviewMetaBuilder.adoptStoredStatus(scorecard, opsCache);
+        return scorecard;
     }
 
     /**
@@ -508,6 +843,14 @@ public final class OpsScanService {
      * @return the new digest entry, or null when disabled / build failed
      */
     public static JsonObject buildWeeklyDigest(ServerContext server, String trigger) {
+        return buildWeeklyDigest(server, trigger, false);
+    }
+
+    /**
+     * As above. With {@code redoNewest} the newest stored digest is made again in place (same week, same id) because
+     * the jar or rulebook that wrote it is not the one running now.
+     */
+    static JsonObject buildWeeklyDigest(ServerContext server, String trigger, boolean redoNewest) {
         if (server == null) {
             return null;
         }
@@ -516,25 +859,23 @@ public final class OpsScanService {
             if (!config.weeklyDigestEnabled()) {
                 return null;
             }
-            OpsStore ops = WatchtowerStores.ops(server);
+            OpsStore ops = StorageHandles.opsStoreForServer(server.serverDirectory());
             Path rollupsPath = WatchtowerPaths.performanceRollupsPath(server);
             JsonObject opsCache = ops.readDocument();
             int loadHours = Math.max(1, config.weeklyDigestIntervalDays()) * 24 * 2;
-            List<JsonObject> rows = MetricsStores.rollupsAt(rollupsPath).rollupsForHours(loadHours);
+            List<JsonObject> rows = StorageHandles.rollupSource(rollupsPath).rollupsForHours(loadHours);
 
-            JsonObject facts = null;
-            try {
-                Path factsPath = ReportArtifactFinder.findLatestFacts(WatchtowerPaths.reportDir(server));
-                if (factsPath != null && Files.isRegularFile(factsPath)) {
-                    facts = com.google.gson.JsonParser.parseString(
-                            Files.readString(factsPath, StandardCharsets.UTF_8)).getAsJsonObject();
-                }
-            } catch (Exception ignored) {
-            }
-
-            JsonObject scorecard = ScorecardBuilder.build(
-                    facts, opsCache, rollupsPath, config.tpsWarn(), config.msptWarn(), 5);
+            JsonObject scorecard = digestScorecard(null, opsCache, rollupsPath, config);
             JsonArray priorHistory = priorDigestHistory(opsCache);
+            JsonObject replaced = null;
+            if (redoNewest && priorHistory.size() > 0 && priorHistory.get(0).isJsonObject()) {
+                replaced = priorHistory.get(0).getAsJsonObject();
+                JsonArray rest = new JsonArray();
+                for (int i = 1; i < priorHistory.size(); i++) {
+                    rest.add(priorHistory.get(i));
+                }
+                priorHistory = rest;
+            }
             WeeklyDigestBuilder.Settings settings = new WeeklyDigestBuilder.Settings(
                     config.weeklyDigestEnabled(),
                     config.weeklyDigestIntervalDays(),
@@ -544,12 +885,19 @@ public final class OpsScanService {
                     opsCache, scorecard, rows, priorHistory,
                     trigger != null ? trigger : "auto",
                     settings,
-                    Instant.now());
+                    Instant.now(),
+                    RulebookRuntime.limits(),
+                    digestDayInputs(server),
+                    server.modVersion(),
+                    RulebookText.bookVersion());
             if (entry == null) {
                 return null;
             }
+            if (replaced != null) {
+                entry = WeeklyDigestBuilder.carryOver(replaced, entry);
+            }
             OpsCacheWriter.applyWeeklyDigest(
-                    ops, entry, config.weeklyDigestHistoryMax());
+                    ops, entry, config.weeklyDigestHistoryMax(), replaced != null);
             return entry;
         } catch (Exception e) {
             ModRuntime.logger().debug("Weekly digest build failed: {}", e.toString());
@@ -569,18 +917,25 @@ public final class OpsScanService {
             if (!config.weeklyDigestEnabled()) {
                 return;
             }
-            JsonObject opsCache = WatchtowerStores.ops(server).readDocument();
+            JsonObject opsCache = StorageHandles.opsStoreForServer(server.serverDirectory()).readDocument();
             JsonArray history = priorDigestHistory(opsCache);
             if (history.size() > 0 && history.get(0).isJsonObject()) {
                 JsonObject latest = history.get(0).getAsJsonObject();
+                boolean due = true;
                 if (latest.has("generated_at") && !latest.get("generated_at").isJsonNull()) {
                     Instant last = TimeParse.parseTime(latest.get("generated_at").getAsString());
                     if (last != null) {
                         long intervalSec = (long) Math.max(1, config.weeklyDigestIntervalDays()) * 86400L;
-                        if (Instant.now().getEpochSecond() - last.getEpochSecond() < intervalSec) {
-                            return;
-                        }
+                        due = Instant.now().getEpochSecond() - last.getEpochSecond() >= intervalSec;
                     }
+                }
+                if (!due) {
+                    // First scan after a jar or rulebook change: make the newest digest again, in place. A digest
+                    // that is already due is left alone; the normal build below makes a new one for the new week.
+                    if (WeeklyDigestBuilder.madeByOlder(latest, server.modVersion(), RulebookText.bookVersion())) {
+                        buildWeeklyDigest(server, "auto", true);
+                    }
+                    return;
                 }
             }
             buildWeeklyDigest(server, "auto");
@@ -642,7 +997,7 @@ public final class OpsScanService {
         List<OnlinePlayerView> live = server.onlinePlayers();
         List<OnlinePlayerView> players = live == null || live.isEmpty() ? List.of() : List.copyOf(live);
         return buildManualIncident(server, note, trigger, cached, server.playerCount(), players,
-                server.smoothedMspt());
+                server.smoothedMspt(), lagMsptWarn(server), RulebookRuntime.limits());
     }
 
     /** What an incident needs from the live server, copied once on a thread that may read it. */
@@ -658,18 +1013,63 @@ public final class OpsScanService {
                 players, server.smoothedMspt());
     }
 
+    /**
+     * Runs {@link #captureIncidentInputs} on the server thread and waits for it, so a caller on another thread never
+     * reads the live player list itself. Throws {@link java.util.concurrent.TimeoutException} when the server thread
+     * does not get to it within {@code wait} or refuses the task because it is stopping. Never call it on the server
+     * thread itself.
+     */
+    public static IncidentInputs captureIncidentInputsOnServerThread(ServerContext server, java.time.Duration wait)
+            throws java.util.concurrent.TimeoutException, InterruptedException {
+        java.util.concurrent.CompletableFuture<IncidentInputs> done = new java.util.concurrent.CompletableFuture<>();
+        try {
+            server.execute(() -> {
+                if (done.isDone()) {
+                    return;
+                }
+                try {
+                    done.complete(captureIncidentInputs(server));
+                } catch (RuntimeException e) {
+                    done.completeExceptionally(e);
+                }
+            });
+        } catch (RuntimeException e) {
+            throw new java.util.concurrent.TimeoutException("the server thread refused the task");
+        }
+        try {
+            return done.get(wait.toMillis(), java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (java.util.concurrent.TimeoutException e) {
+            done.cancel(false);
+            throw e;
+        } catch (java.util.concurrent.ExecutionException e) {
+            Throwable cause = e.getCause();
+            throw cause instanceof RuntimeException re ? re : new IllegalStateException(cause);
+        }
+    }
+
     /** Safe off the server thread: tails the log and builds the incident from the copied inputs. */
     public static JsonObject buildManualIncident(ServerContext server, String note, String trigger,
                                                  IncidentInputs inputs) {
         return buildManualIncident(server, note, trigger, inputs.entities(), inputs.playersOnline(),
-                inputs.players(), inputs.mspt());
+                inputs.players(), inputs.mspt(), lagMsptWarn(server), RulebookRuntime.limits());
     }
 
     /** Reads nothing live from the server. The caller copies players and MSPT on its own thread. */
     static JsonObject buildManualIncident(ServerContext server, String note, String trigger,
                                           LiveMetricsService.EntitySnapshot cached,
                                           int playersOnline, List<OnlinePlayerView> players,
-                                          double mspt) {
+                                          double mspt, double msptWarn,
+                                          dev.mcstatus.watchtower.core.rulebook.LimitResolver limits) {
+        return buildManualIncident(server, note, trigger, cached, playersOnline, players, mspt, msptWarn, limits, 5000);
+    }
+
+    /** As above, with the configured tick-lag throttle so the caller does not read the log tail a second time. */
+    static JsonObject buildManualIncident(ServerContext server, String note, String trigger,
+                                          LiveMetricsService.EntitySnapshot cached,
+                                          int playersOnline, List<OnlinePlayerView> players,
+                                          double mspt, double msptWarn,
+                                          dev.mcstatus.watchtower.core.rulebook.LimitResolver limits,
+                                          int tickLagThrottleMs) {
         Instant now = Instant.now();
         String id = IncidentWriter.newIncidentId(now);
 
@@ -678,12 +1078,15 @@ public final class OpsScanService {
         incident.addProperty("pinned_at", ZonedDateTime.now(ZoneId.systemDefault()).format(ISO));
         incident.addProperty("source", "manual");
         incident.addProperty("trigger", trigger != null ? trigger : "manual");
-        incident.addProperty("severity", mspt > 100 || tpsFrom(mspt) < 15 ? "critical" : "warning");
+        incident.addProperty("severity",
+                LagSpikeDetector.severity(mspt, DerivedTps.fromMspt(mspt), msptWarn, limits));
         if (note != null && !note.isBlank()) {
             incident.addProperty("note", note);
         }
-        incident.addProperty("tps", round2(tpsFrom(mspt)));
-        incident.addProperty("mspt", round1(mspt));
+        if (!Double.isNaN(mspt)) {
+            incident.addProperty("tps", round2(DerivedTps.fromMspt(mspt)));
+            incident.addProperty("mspt", round1(mspt));
+        }
         incident.addProperty("players_online", playersOnline);
         incident.add("players", playersArray(players));
         WatchtowerSample.HeapMb heap = WatchtowerSample.sampleHeapOnly();
@@ -702,7 +1105,7 @@ public final class OpsScanService {
             OpsLogTailScanner.ScanResult tail = OpsLogTailScanner.scanTail(
                     server.serverDirectory().toAbsolutePath().toString(),
                     OpsLogTailScanner.DEFAULT_TAIL_LINES,
-                    5000);
+                    tickLagThrottleMs);
             JsonObject ctx = tail.context();
             CpuUsageSampler.Reading cpu = LiveHostSampler.cpu();
             if (cpu.hostCpuPct() != null) {
@@ -720,8 +1123,8 @@ public final class OpsScanService {
         }
 
         incident.addProperty("narrative", LagIssueBuilder.buildNarrative(incident));
-        incident.add("findings", LagIssueBuilder.buildFindings(incident));
-        String suspect = LagIssueBuilder.primarySuspect(incident);
+        incident.add("findings", LagIssueBuilder.buildFindings(incident, RulebookRuntime.limits()));
+        String suspect = LagIssueBuilder.primarySuspect(incident, RulebookRuntime.limits());
         if (suspect != null) {
             incident.addProperty("primary_suspect", suspect);
         }
@@ -730,14 +1133,13 @@ public final class OpsScanService {
 
     public static JsonObject writeIncident(ServerContext server, JsonObject incident) throws IOException {
         ReportConfig config = ModReportConfig.forServer(server);
-        Path incidentsDir = WatchtowerPaths.incidentsDir(server);
-        IncidentWriter.write(incidentsDir, incident, config.incidentMaxFiles());
+        StorageHandles.incidentStore(WatchtowerFiles.incidentsDir(server.serverDirectory())).write(incident, config.incidentMaxFiles());
 
-        JsonObject lagIssue = LagIssueBuilder.buildPeekEntry(incident);
+        JsonObject lagIssue = LagIssueBuilder.buildPeekEntry(incident, RulebookRuntime.limits());
         JsonObject lagEvent = OpsLogTailScanner.lagIncidentEvent(
                 incident.get("id").getAsString(), Instant.now());
         OpsCacheWriter.applyLagIncident(
-                WatchtowerStores.ops(server),
+                StorageHandles.opsStoreForServer(server.serverDirectory()),
                 incident,
                 lagIssue,
                 lagEvent);
@@ -757,10 +1159,11 @@ public final class OpsScanService {
                     config.incidentStoryEnabled(),
                     config.incidentStoryWindowMin(),
                     config.incidentStoryLookbackHours(),
-                    config.incidentStoryMax()
+                    config.incidentStoryMax(),
+                    config.backupStaleHours()
             );
             OpsCacheWriter.applyIncidentStories(
-                    WatchtowerStores.ops(server),
+                    StorageHandles.opsStoreForServer(server.serverDirectory()),
                     settings,
                     null);
         } catch (Exception e) {
@@ -784,8 +1187,14 @@ public final class OpsScanService {
         return arr;
     }
 
-    private static double tpsFrom(double mspt) {
-        return Math.min(20.0, 1000.0 / Math.max(mspt, 0.001));
+    /** The MSPT warn line the lag detector uses. The conf is read the same way the detector reads it. */
+    private static double lagMsptWarn(ServerContext server) {
+        try {
+            return OverviewMetaBuilder.msptBand(RulebookRuntime.limits(), ModReportConfig.forServer(server));
+        } catch (Exception e) {
+            double v = RulebookRuntime.limits().value("limit.band.mspt.danger");
+            return Double.isNaN(v) ? 50.0 : v;
+        }
     }
 
     private static double round1(double v) {

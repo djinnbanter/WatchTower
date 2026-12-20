@@ -14,7 +14,7 @@ public final class HangDumpAnalyzer {
 
     private static final Pattern THREAD_HEADER = Pattern.compile("^\"([^\"]+)\"", Pattern.MULTILINE);
     private static final Pattern FRAME = Pattern.compile(
-            "^\\s+at\\s+([\\w.$]+)\\.([\\w$<>]+)\\(", Pattern.MULTILINE);
+            "^\\s+at\\s+(?:LAYER PLUGIN/\\S+/|\\S+/)?([\\w.$]+)\\.([\\w$<>]+)\\(", Pattern.MULTILINE);
 
     private HangDumpAnalyzer() {
     }
@@ -162,7 +162,7 @@ public final class HangDumpAnalyzer {
     }
 
     private static String findSuspect(String serverStack) {
-        Matcher frames = FRAME.matcher(serverStack);
+        Matcher frames = FRAME.matcher(FramePackages.stripHiddenClassAddress(serverStack));
         while (frames.find()) {
             String className = frames.group(1);
             if (isSkippedPackage(className)) {
@@ -174,16 +174,7 @@ public final class HangDumpAnalyzer {
     }
 
     private static boolean isSkippedPackage(String className) {
-        String p = className.toLowerCase(Locale.ROOT);
-        return p.startsWith("java.")
-                || p.startsWith("jdk.")
-                || p.startsWith("sun.")
-                || p.startsWith("javax.")
-                || p.startsWith("net.minecraft")
-                || p.startsWith("com.mojang")
-                || p.startsWith("net.neoforged")
-                || p.startsWith("cpw.mods")
-                || p.startsWith("org.spongepowered");
+        return FramePackages.isFramework(FramePackages.classPart(className));
     }
 
     private static String shortLabel(String className) {

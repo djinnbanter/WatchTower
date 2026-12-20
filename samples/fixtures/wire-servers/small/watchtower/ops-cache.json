@@ -1,0 +1,250 @@
+{
+  "schema_version": 3,
+  "updated_at": "2026-08-14T08:59:00Z",
+  "ops_cache_seq": 18,
+  "activity": {
+    "updated_at": "2026-08-14T08:59:00Z",
+    "new_count": 3,
+    "events": [
+      {
+        "time": "2026-08-14T08:29:00Z",
+        "type": "player_leave",
+        "detail": "SampleBuilder",
+        "source": "scan"
+      },
+      {
+        "time": "2026-08-14T07:25:00Z",
+        "type": "player_join",
+        "detail": "SampleBuilder",
+        "source": "scan"
+      },
+      {
+        "time": "2026-08-14T03:00:00Z",
+        "type": "backup_done",
+        "detail": "2026-08-14_03-00-00.zip",
+        "source": "scan"
+      }
+    ]
+  },
+  "crashes": {
+    "scanned_at": "2026-08-14T08:59:00Z",
+    "count": 0,
+    "unreviewed": 0,
+    "entries": []
+  },
+  "scorecard": {
+    "low_tps_minutes_24h": 0,
+    "low_tps_minutes_7d": 2,
+    "mspt_p95_24h": 14.8,
+    "mspt_jitter_max_24h": 3.1,
+    "save_pulse_minutes_24h": 2
+  },
+  "lag_issues": {
+    "updated_at": "2026-08-14T08:59:00Z",
+    "active_count": 1,
+    "entries": [
+      {
+        "id": "LAG-2026-08-14T08-41-10Z",
+        "incident_id": "2026-08-14T08-41-10Z",
+        "severity": "warning",
+        "time": "2026-08-14T08:41:10Z",
+        "title": "Lag spike — no tick reading",
+        "narrative": "A lag spike was noted before the server had a tick reading.",
+        "hints": [],
+        "findings": [],
+        "metrics": {
+          "players_online": 0
+        },
+        "players": [],
+        "resolved": false
+      }
+    ]
+  },
+  "mod_log_errors": {
+    "scanned_at": "2026-08-14T08:59:00Z",
+    "live_scanned_at": "2026-08-14T08:59:00Z",
+    "new_count": 0,
+    "entries": []
+  },
+  "running_mods": {
+    "scanned_at": "2026-08-14T08:59:00Z",
+    "count": 14,
+    "mods": [
+      {
+        "id": "neoforge",
+        "version": "21.1.233",
+        "display_name": "NeoForge"
+      },
+      {
+        "id": "minecraft",
+        "version": "1.21.1",
+        "display_name": "Minecraft"
+      },
+      {
+        "id": "create",
+        "version": "6.0.4",
+        "display_name": "Create"
+      },
+      {
+        "id": "jei",
+        "version": "19.21.1.247",
+        "display_name": "JEI"
+      },
+      {
+        "id": "farmersdelight",
+        "version": "1.2.7",
+        "display_name": "Farmer's Delight"
+      },
+      {
+        "id": "waystones",
+        "version": "21.1.2",
+        "display_name": "Waystones"
+      },
+      {
+        "id": "journeymap",
+        "version": "6.0.0",
+        "display_name": "JourneyMap"
+      },
+      {
+        "id": "spark",
+        "version": "1.10.119",
+        "display_name": "spark"
+      },
+      {
+        "id": "cloth_config",
+        "version": "15.0.140",
+        "display_name": "Cloth Config"
+      },
+      {
+        "id": "architectury",
+        "version": "13.0.8",
+        "display_name": "Architectury API"
+      },
+      {
+        "id": "curios",
+        "version": "9.2.1",
+        "display_name": "Curios API"
+      },
+      {
+        "id": "patchouli",
+        "version": "1.21-88",
+        "display_name": "Patchouli"
+      },
+      {
+        "id": "supplementaries",
+        "version": "3.1.2",
+        "display_name": "Supplementaries"
+      },
+      {
+        "id": "moonlight",
+        "version": "1.21-2.14.5",
+        "display_name": "Moonlight Lib"
+      }
+    ]
+  },
+  "mod_issues": {
+    "updated_at": "2026-08-14T08:59:00Z",
+    "active_count": 0,
+    "entries": []
+  },
+  "right_now": {
+    "updated_at": "2026-08-14T08:59:00Z",
+    "signals": []
+  },
+  "log_stale": {
+    "checked_at": "2026-08-14T08:59:00Z",
+    "active": false,
+    "gap_minutes": 0.8,
+    "last_mtime": "2026-08-14T08:58:00Z"
+  },
+  "backups_live": {
+    "updated_at": "2026-08-14T08:59:00Z",
+    "last_backup": {
+      "file": "2026-08-14_03-00-00.zip",
+      "path": "/srv/backups/small-server/2026-08-14_03-00-00.zip",
+      "mtime": 1786676400,
+      "size_mb": 812.4,
+      "age_hours": 6
+    },
+    "inventory_summary": {
+      "file_count": 3,
+      "total_gb": 2.4
+    },
+    "inventory": [
+      {
+        "file": "2026-08-14_03-00-00.zip",
+        "path": "/srv/backups/small-server/2026-08-14_03-00-00.zip",
+        "size_mb": 812.4,
+        "age_hours": 6,
+        "mtime": 1786676400,
+        "verify": {
+          "status": "verified",
+          "mode": "light",
+          "checked_at": "2026-08-14T07:00:00Z",
+          "findings": [
+            "archive_ok",
+            "has_level.dat",
+            "has_region_mca"
+          ]
+        }
+      },
+      {
+        "file": "2026-08-13_03-00-00.zip",
+        "path": "/srv/backups/small-server/2026-08-13_03-00-00.zip",
+        "size_mb": 809.1,
+        "age_hours": 30,
+        "mtime": 1786590000,
+        "verify": {
+          "status": "verified",
+          "mode": "light",
+          "checked_at": "2026-08-14T06:50:00Z",
+          "findings": [
+            "archive_ok",
+            "has_level.dat",
+            "has_region_mca"
+          ]
+        }
+      },
+      {
+        "file": "2026-08-12_03-00-00.zip",
+        "path": "/srv/backups/small-server/2026-08-12_03-00-00.zip",
+        "size_mb": 806.7,
+        "age_hours": 54,
+        "mtime": 1786503600,
+        "verify": {
+          "status": "verified",
+          "mode": "light",
+          "checked_at": "2026-08-14T06:40:00Z",
+          "findings": [
+            "archive_ok",
+            "has_level.dat",
+            "has_region_mca"
+          ]
+        }
+      }
+    ]
+  },
+  "mods_inventory": {
+    "scanned_at": "2026-08-14T08:58:00Z",
+    "tldr": "No changes since last report",
+    "jar_count": 12,
+    "diff": {
+      "has_changes": false,
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "added": [],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "disk_jump": {
+    "scanned_at": "2026-08-14T08:59:00Z",
+    "active": false,
+    "disk_use_pct": 31.4,
+    "baseline_disk_use_pct": 31.1,
+    "delta_pct": 0.3,
+    "delta_free_gb": 0.9
+  },
+  "issues_live": []
+}

@@ -1,0 +1,41 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "restart_hygiene",
+    "result": {
+      "active": true,
+      "checked_at": "2026-07-28T19:00:00Z",
+      "headline": "Consider a maintenance restart",
+      "quiet_window": {
+        "avg_mspt": 24.0,
+        "avg_players": 0.2,
+        "next_end_at": "2026-07-29T05:00:00Z",
+        "next_start_at": "2026-07-29T03:00:00Z",
+        "sample_minutes": 84
+      },
+      "severity": "info",
+      "signals": [
+        {
+          "current": 4.2,
+          "delta_pct": 50.0,
+          "id": "gc_rising",
+          "prior": 2.8
+        },
+        {
+          "current": 71.0,
+          "id": "heap_stable",
+          "prior": 69.0
+        }
+      ],
+      "uptime_sec": 136800
+    }
+  },
+  "case": "advice-restart-rising-gc",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

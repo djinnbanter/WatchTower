@@ -172,4 +172,155 @@ class TomlFormModelTest {
         assertEquals(original, TomlFormModel.applyValues(original, r.fields()));
     }
 
+    private static void assertRefused(String toml, String reason) {
+        var r = TomlFormModel.parse(toml);
+        assertFalse(r.formOk(), toml);
+        assertTrue(r.fields().isEmpty());
+        assertTrue(r.warnings().contains("unsupported_structure: " + reason), r.warnings().toString());
+    }
+
+    @Test
+    void refusesArrayOfTables() {
+        assertRefused("[[items]]\nname = \"a\"\n", "array_of_tables");
+    }
+
+    @Test
+    void refusesMultilineStrings() {
+        assertRefused("s = \"\"\"\nline\n\"\"\"\n", "multiline_string");
+        assertRefused("s = '''\nline\n'''\n", "multiline_string");
+    }
+
+    @Test
+    void refusesInlineTables() {
+        assertRefused("t = { a = 1 }\n", "inline_table");
+        assertRefused("l = [1, { a = 2 }]\n", "inline_table");
+    }
+
+    @Test
+    void refusesBigIntegers() {
+        assertRefused("n = 9007199254740993\n", "big_integer");
+        assertRefused("n = -9007199254740993\n", "big_integer");
+    }
+
+    @Test
+    void refusesDuplicateKeys() {
+        assertRefused("a = 1\na = 2\n", "duplicate_key");
+        assertRefused("[x]\na = 1\n[x]\nb = 2\n", "duplicate_key");
+    }
+
+    @Test
+    void refusesHeadersAndKeysTheModelDoesNotCover() {
+        assertRefused("[\"a.b\"]\nc = 1\n", "dotted_header");
+        assertRefused("[a.\"b c\"]\nc = 1\n", "dotted_header");
+        assertRefused("[a..b]\nc = 1\n", "dotted_header");
+        assertRefused("a.b = 1\n", "dotted_header");
+    }
+
+    @Test
+    void refusesMultilineArrays() {
+        assertRefused("l = [\n  1,\n  2,\n]\n", "multiline_array");
+    }
+
+    @Test
+    void doesNotRefuseLookalikes() {
+        assertTrue(TomlFormModel.parse("l = [[1, 2], [3]]\n").formOk());
+        assertTrue(TomlFormModel.parse("s = \"see [[docs]]\"\n").formOk());
+        assertTrue(TomlFormModel.parse("# [[not a table]]\na = 1\n").formOk());
+        assertTrue(TomlFormModel.parse("s = \"a {b}\"\n").formOk());
+        assertTrue(TomlFormModel.parse("n = 9007199254740991\n").formOk());
+        assertTrue(TomlFormModel.parse("[a.b]\nc = 1\n").formOk());
+    }
+
+    @Test
+    void applyValuesRefusesAFileTheFormCannotRoundTrip() {
+        String original = "l = [\n 1,\n]\nx = 1\n";
+        var fields = new JsonArray();
+        var leaf = new JsonObject();
+        leaf.addProperty("kind", "integer");
+        leaf.addProperty("key", "x");
+        leaf.addProperty("path", "x");
+        leaf.addProperty("section", "");
+        leaf.addProperty("value", 2);
+        fields.add(leaf);
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> TomlFormModel.applyValues(original, fields));
+    }
+
+    @Test
+    void applyValuesKeepsMixedLineEndingsAndTypedNumber() {
+        String original = "# c\r\na = 1.0\r\nb = 2\nc = 3 # note\r\n";
+        var r = TomlFormModel.parse(original);
+        assertTrue(r.formOk());
+        assertEquals(original, TomlFormModel.applyValues(original, r.fields()));
+        findByPath(r.fields(), "b").addProperty("value", 9);
+        assertEquals("# c\r\na = 1.0\r\nb = 9\nc = 3 # note\r\n", TomlFormModel.applyValues(original, r.fields()));
+        JsonObject a = findByPath(r.fields(), "a");
+        a.addProperty("value", 2.5);
+        a.addProperty("raw", "2.50");
+        assertEquals("# c\r\na = 2.50\r\nb = 9\nc = 3 # note\r\n", TomlFormModel.applyValues(original, r.fields()));
+    }
+
+    @Test
+    void applyValuesEscapesEditedStringsAndKeepsCommentSpacing() {
+        String original = "s = \"a\"\t#x\np = \"q\\\\\" # c\n";
+        var r = TomlFormModel.parse(original);
+        assertTrue(r.formOk());
+        findByPath(r.fields(), "s").addProperty("value", "x\ny\t\"z\"\\");
+        findByPath(r.fields(), "p").addProperty("value", "r");
+        assertEquals("s = \"x\\ny\\t\\\"z\\\"\\\\\"\t#x\np = \"r\" # c\n", TomlFormModel.applyValues(original, r.fields()));
+    }
+
+    private static JsonObject parityTable() throws Exception {
+        return com.google.gson.JsonParser.parseString(Files.readString(fixture("form-parity.json"))).getAsJsonObject();
+    }
+
+    @Test
+    void parityTableFilesAgreeWithTheDesk() throws Exception {
+        for (JsonElement el : parityTable().getAsJsonArray("files")) {
+            JsonObject row = el.getAsJsonObject();
+            String toml = row.get("toml").getAsString();
+            var r = TomlFormModel.parse(toml);
+            assertEquals(row.get("ok").getAsBoolean(), r.formOk(), toml + " -> " + r.warnings());
+            if (row.has("reason")) {
+                assertTrue(r.warnings().contains("unsupported_structure: " + row.get("reason").getAsString()), toml);
+            }
+            if (r.formOk()) {
+                assertEquals(toml, TomlFormModel.applyValues(toml, r.fields()), "untouched bytes: " + toml);
+            }
+        }
+    }
+
+    @Test
+    void parityTableNumbersAgreeWithTheDesk() throws Exception {
+        for (JsonElement el : parityTable().getAsJsonArray("numbers")) {
+            JsonObject row = el.getAsJsonObject();
+            String kind = row.get("kind").getAsString();
+            String text = row.get("text").getAsString();
+            boolean ok = row.get("ok").getAsBoolean();
+            String original = "integer".equals(kind) ? "a = 1\n" : "a = 1.5\n";
+            var r = TomlFormModel.parse(original);
+            JsonObject a = findByPath(r.fields(), "a");
+            a.addProperty("value", 42);
+            a.addProperty("raw", text);
+            String label = kind + " " + text;
+            if (!ok) {
+                org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                        () -> TomlFormModel.applyValues(original, r.fields()), label);
+            } else {
+                boolean wholeFloat = "number".equals(kind) && text.trim().matches("[+-]?(?:0|[1-9](?:_?\\d)*)");
+                assertEquals("a = " + text.trim() + (wholeFloat ? ".0" : "") + "\n",
+                        TomlFormModel.applyValues(original, r.fields()), label);
+            }
+        }
+    }
+
+    @Test
+    void integerFieldRefusesAFractionalApiValue() {
+        String original = "a = 1\n";
+        var r = TomlFormModel.parse(original);
+        findByPath(r.fields(), "a").addProperty("value", 2.5);
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> TomlFormModel.applyValues(original, r.fields()));
+    }
+
 }

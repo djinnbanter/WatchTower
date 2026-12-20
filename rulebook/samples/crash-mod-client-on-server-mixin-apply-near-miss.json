@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "Mixin apply failed examplemod.mixins.json:ServerLevelMixin from mod examplemod",
+      "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER"
+    ],
+    "crash.text.failure": [
+      "Mixin apply failed examplemod.mixins.json:ServerLevelMixin from mod examplemod",
+      "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER"
+    ]
+  }
+}

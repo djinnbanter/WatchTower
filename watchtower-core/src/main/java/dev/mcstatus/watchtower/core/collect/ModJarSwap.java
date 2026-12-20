@@ -3,7 +3,9 @@ package dev.mcstatus.watchtower.core.collect;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
+import dev.mcstatus.watchtower.core.collect.mods.ModMutateBackupStore;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
+import dev.mcstatus.watchtower.core.mods.Mutations;
 import java.util.Objects;
 import java.util.Set;
 
@@ -40,8 +42,8 @@ public final class ModJarSwap {
     }
 
     /**
-     * Backup the live jar, then replace its bytes with {@code stagingFile} while
-     * keeping {@code liveBasename}.
+     * Backup the live jar, then write {@code stagingFile} under the new jar name from the meta
+     * (refused as {@code bad_name} when it is missing or unusable) and remove the old jar from mods/.
      */
     public static Result applySwap(
             Path modsDir,
@@ -59,8 +61,30 @@ public final class ModJarSwap {
         if (live == null) {
             return Result.fail("invalid_jar", "Jar must be a top-level file under mods/");
         }
+        var liveOk = Mutations.allowed(live, modsDir);
+        if (!liveOk.ok()) {
+            return Result.fail("not_allowed", liveOk.message());
+        }
         if (!Files.isRegularFile(live)) {
             return Result.fail("not_found", "Live jar not found: " + liveBasename);
+        }
+
+        // Every refusal happens before the backup, so a refused swap leaves nothing behind.
+        String newName = meta != null ? meta.stagingFilename() : null;
+        Path target = null;
+        if (newName != null && newName.toLowerCase(java.util.Locale.ROOT).endsWith(".jar")) {
+            target = ModJarPaths.resolveTopLevelJar(modsDir, newName);
+        }
+        if (target == null) {
+            return Result.fail("bad_name", "The new jar has no usable file name, so nothing was changed");
+        }
+        var targetOk = Mutations.allowed(target, modsDir);
+        if (!targetOk.ok()) {
+            return Result.fail("not_allowed", targetOk.message());
+        }
+        boolean renamed = !target.equals(live);
+        if (renamed && Files.exists(target)) {
+            return Result.fail("name_taken", "A jar named " + target.getFileName() + " is already in mods/");
         }
 
         ModMutateBackupStore store = new ModMutateBackupStore(backupsDir);
@@ -79,29 +103,30 @@ public final class ModJarSwap {
             return Result.fail(backup.errorCode(), backup.message());
         }
 
-        Path temp = live.resolveSibling(live.getFileName().toString() + ".watchtower-tmp");
         try {
-            Files.copy(stagingFile, temp, StandardCopyOption.REPLACE_EXISTING);
-            try {
-                Files.move(temp, live, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (IOException atomicFail) {
-                Files.move(temp, live, StandardCopyOption.REPLACE_EXISTING);
+            // D-60: temp copy beside the target, fsync, safe move; the jar bytes are unchanged.
+            SafeFiles.copy(stagingFile, target);
+            String swappedSha256 = ModMutateBackupStore.sha256Hex(target);
+            if (renamed) {
+                Files.delete(live);
             }
-            return Result.success(backup.record().backup_id, live.getFileName().toString());
+            store.markSwappedIn(backup.record().backup_id, target.getFileName().toString(), swappedSha256);
+            return Result.success(backup.record().backup_id, target.getFileName().toString());
         } catch (IOException e) {
+            if (renamed) {
+                try {
+                    Files.deleteIfExists(target);
+                } catch (IOException ignored) {
+                }
+            }
             // Attempt restore from the backup we just wrote
             ModMutateBackupStore.Result restored = store.restore(modsDir, backup.record().backup_id);
-            String msg = e.getMessage() != null ? e.getMessage() : "apply failed";
+            String msg = dev.mcstatus.watchtower.core.mods.Mutations.ioReason(e);
             if (!restored.ok()) {
                 return Result.fail("needs_manual_repair",
                         msg + "; restore also failed: " + restored.message());
             }
             return Result.fail("io_error", msg);
-        } finally {
-            try {
-                Files.deleteIfExists(temp);
-            } catch (IOException ignored) {
-            }
         }
     }
 
@@ -114,6 +139,21 @@ public final class ModJarSwap {
         ModMutateBackupStore.Result restored = store.restore(modsDir, backupId);
         if (!restored.ok()) {
             return Result.fail(restored.errorCode(), restored.message());
+        }
+        String swappedIn = restored.record().swapped_in_basename;
+        if (swappedIn != null && !swappedIn.equals(restored.record().jar_basename)) {
+            Path extra = ModJarPaths.resolveTopLevelJar(modsDir, swappedIn);
+            if (extra != null) {
+                var extraOk = Mutations.allowed(extra, modsDir);
+                if (!extraOk.ok()) {
+                    return Result.fail("not_allowed", extraOk.message());
+                }
+                try {
+                    Files.deleteIfExists(extra);
+                } catch (IOException e) {
+                    return Result.fail("io_error", dev.mcstatus.watchtower.core.mods.Mutations.ioReason(e));
+                }
+            }
         }
         return Result.success(restored.record().backup_id, restored.record().jar_basename);
     }
@@ -130,6 +170,10 @@ public final class ModJarSwap {
         Path live = ModJarPaths.resolveTopLevelJar(modsDir, liveBasename);
         if (live == null) {
             return Result.fail("invalid_jar", "Jar must be a top-level file under mods/");
+        }
+        var liveOk = Mutations.allowed(live, modsDir);
+        if (!liveOk.ok()) {
+            return Result.fail("not_allowed", liveOk.message());
         }
         if (!Files.isRegularFile(live)) {
             return Result.fail("not_found", "Live jar not found: " + liveBasename);
@@ -154,7 +198,7 @@ public final class ModJarSwap {
             Files.deleteIfExists(live);
             return Result.success(backup.record().backup_id, live.getFileName().toString());
         } catch (IOException e) {
-            return Result.fail("io_error", e.getMessage() != null ? e.getMessage() : "quarantine delete failed");
+            return Result.fail("io_error", dev.mcstatus.watchtower.core.mods.Mutations.ioReason(e));
         }
     }
 

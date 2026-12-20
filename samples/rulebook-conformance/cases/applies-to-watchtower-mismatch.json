@@ -1,0 +1,70 @@
+{
+  "name": "applies-to-watchtower-mismatch",
+  "rule_yaml": "id: \"issue.conf.applies-wt\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"1.21.x\"]\n  loader: [\"neoforge\"]\n  watchtower: \"3.x\"\npriority: 50\nwhen:\n  fact: \"crash.primary_mod_id\"\n  equals: \"create\"\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "crash.primary_mod_id",
+        "type": "TEXT",
+        "unit": "mod id",
+        "drComputable": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/applies-wt.yaml",
+        "rule": {
+          "id": "issue.conf.applies-wt",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "1.21.x"
+            ],
+            "loader": [
+              "neoforge"
+            ],
+            "watchtower": "3.x"
+          },
+          "priority": 50,
+          "when": {
+            "fact": "crash.primary_mod_id",
+            "equals": "create"
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "crash.primary_mod_id": "create"
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge",
+    "watchtower": "2.0.0"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

@@ -1,0 +1,18 @@
+# A pre-generation task is running.
+id: advice.restart.pregen-active
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.pregen_active
+  equals: true
+result:
+  verdict: pregen_active
+  severity: critical
+  data:
+    family: restart.pregen
+text:
+  title: World pre-generation is running
+  summary: "Chunky or Distant Horizons is generating chunks, and a restart would cut it off."

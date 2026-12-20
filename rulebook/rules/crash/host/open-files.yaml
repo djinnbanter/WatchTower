@@ -1,0 +1,31 @@
+# The process reached the open-file limit of the system. The mod that opened the last file is not proven to be the cause.
+# It reads the report's own exception and its root cause only, never other text, and only the words of the system itself:
+# the whole message, or after the path at its end. Ranks above the out-of-memory and the load rules.
+id: crash.host.open-files
+shows_on: crashes
+priority: 985
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: crash.exception
+      regex: '^java\.(?:io\.IOException: |io\.FileNotFoundException: [^\n]+ \(|nio\.file\.\w+Exception: [^\n]+: )(?:Too many open files)\)?\s*$'
+    - fact: crash.root_exception
+      regex: '^java\.(?:io\.IOException: |io\.FileNotFoundException: [^\n]+ \(|nio\.file\.\w+Exception: [^\n]+: )(?:Too many open files)\)?\s*$'
+result:
+  type: host_resource
+  confidence: high
+meta:
+  family: host
+  blame: none
+text:
+  title: Too many files were open
+  summary: A file could not be opened because the server reached its limit of open files.
+  fix_steps:
+    - 'Check the open-file limit of the running server process (on Linux: cat /proc/<pid>/limits). Under systemd the limit is LimitNOFILE in the service file, under Docker it is the container''s ulimit.'
+    - If it is low (1024 is common), raise it to 65536 in the service file or ask your host to raise it, then start the server.
+    - Back up the server first if you want to move files.
+tests:
+  - must_match: [crash-host-open-files]
+  - must_not_match: [crash-host-open-files-near-miss, crash-host-open-files-inotify, crash-other-unknown, crash-no-match-clean]

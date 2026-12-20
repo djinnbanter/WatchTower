@@ -1,0 +1,21 @@
+# A crash report shows Java ran out of Metaspace, the memory that holds loaded classes.
+# The report raises it; the live scan never runs this rule.
+id: issue.memory.oom-metaspace
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.memory.oom_kind
+  equals: metaspace
+result:
+  severity: critical
+  window: report
+text:
+  title: Ran out of Metaspace
+  summary: Java ran out of Metaspace, the memory that holds loaded classes. Raising -Xmx will not fix it.
+  fix_steps:
+    - Back up the server first.
+    - Raising -Xmx will not help. Check -XX:MaxMetaspaceSize in your start flags and raise it or remove it.
+    - If you did not set it, a mod may be loading classes without end. Look at the mods added before the crashes began.

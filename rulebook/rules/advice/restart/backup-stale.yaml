@@ -1,0 +1,18 @@
+# The newest backup is past the soft multiple of the warn window, or is flagged stale.
+id: advice.restart.backup-stale
+shows_on: advice
+priority: 300
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.backup_over_soft
+  equals: true
+result:
+  verdict: backup_stale
+  severity: critical
+  data:
+    family: restart.backup
+text:
+  title: The last backup is stale
+  summary: "The newest backup is older than the soft limit, or is marked stale."

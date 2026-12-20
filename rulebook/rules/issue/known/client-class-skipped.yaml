@@ -1,0 +1,32 @@
+# The log shows that a mixin for a client-only class was skipped on the server, and loading went on. It comes from the
+# known-issue entry client-class-skipped (rulebook/lists/log-known-issues.yaml). One row names every such mod (EntityFacts.silentFails). It is information: if the
+# server did stop, the crash rows say so.
+id: issue.known.client-class-skipped
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.client-class-skipped
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: info
+text:
+  title: The server skipped client code of a mod
+  summary: "The server skipped client-only code in these mods: {silent_fail.mod}. This is normal and needs no fix."
+  fix_steps:
+    - "Nothing to do. These mods have code for the game client, and the server leaves it out."
+    - "If the server stopped, the crash rows say why."
+tests:
+  - must_match: [known-client-class-skipped]
+  - must_not_match: [known-client-class-skipped-near-miss]

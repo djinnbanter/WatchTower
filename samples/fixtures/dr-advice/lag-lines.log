@@ -1,0 +1,9 @@
+[09Nov2026 10:00:01.120] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (12.4s)! For help, type "help"
+[09Nov2026 10:05:11.402] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2312ms or 46 ticks behind
+[09Nov2026 10:05:41.911] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 5120ms or 102 ticks behind
+[09Nov2026 10:06:02.003] [Server thread/INFO] [tabtps/]: TabTPS report MSPT 61.2 over 60s
+[09Nov2026 10:06:12.500] [Server thread/INFO] [shtreimel.lag/]: shtreimel.lag spike 3400ms
+[09Nov2026 10:06:30.004] [Watchdog/FATAL] [net.minecraft.server.dedicated.ServerWatchdog/]: ServerHangWatchdog saw a long tick
+[09Nov2026 10:07:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: can't keep up (lower case, not counted)
+[09Nov2026 10:07:30.000] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2100ms or 42 ticks behind
+[09Nov2026 10:08:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server

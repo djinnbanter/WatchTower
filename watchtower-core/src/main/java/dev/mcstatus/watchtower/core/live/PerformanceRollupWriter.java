@@ -6,14 +6,16 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
 
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -36,6 +38,7 @@ public final class PerformanceRollupWriter {
     private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
     /** Serializes whole-file writes so two flushes never share the temp file. */
     private final Object flushLock = new Object();
+    private static final Duration LOCK_WAIT = Duration.ofSeconds(5);
     /** Rows are never mutated after they are stored, so readers may share references. */
     private final List<JsonObject> rows = new ArrayList<>();
     private long lastTrimEpochSec;
@@ -47,7 +50,7 @@ public final class PerformanceRollupWriter {
         lock.writeLock().lock();
         try {
             this.diskPath = diskPath;
-            this.retentionDays = Math.max(1, retentionDays);
+            this.retentionDays = Math.max(0, retentionDays);
             this.enabled = enabled;
         } finally {
             lock.writeLock().unlock();
@@ -105,32 +108,39 @@ public final class PerformanceRollupWriter {
         if (target == null) {
             return;
         }
+        synchronized (flushLock) {
+            // The CLI writes the same file, so take the cross-process lock too (D15).
+            try (SafeFiles.Lock ignored = SafeFiles.lock(target, LOCK_WAIT)) {
+                writeFile(target, retention, snapshot);
+            }
+        }
+    }
+
+    /** The rollup file as a document: schema, interval, retention and rows. Writes nothing. */
+    public static JsonObject document(int retentionDays, List<JsonObject> rows) {
         JsonObject root = new JsonObject();
         root.addProperty("schema", L1RollupSchema.SCHEMA);
         root.addProperty("interval_sec", L1RollupSchema.INTERVAL_SEC);
-        root.addProperty("retention_days", retention);
+        root.addProperty("retention_days", retentionDays);
         JsonArray arr = new JsonArray();
-        for (JsonObject row : snapshot) {
+        for (JsonObject row : rows) {
             arr.add(row);
         }
         root.add("rows", arr);
+        return root;
+    }
 
-        synchronized (flushLock) {
-            Path parent = target.getParent();
-            if (parent != null) {
-                Files.createDirectories(parent);
+    /** Writes the rollup file in the exact shape {@link #loadFromDisk()} reads. Also used when records move back to JSON. */
+    public static void writeFile(Path target, int retentionDays, List<JsonObject> rows) throws IOException {
+        JsonObject root = document(retentionDays, rows);
+
+        // Rebuildable from the live history, so no fsync (D-62); the move is still safe.
+        SafeFiles.writeStream(target, out -> {
+            try (Writer writer = new OutputStreamWriter(out, StandardCharsets.UTF_8)) {
+                GSON.toJson(root, writer);
+                writer.write(System.lineSeparator());
             }
-            Path tmp = target.resolveSibling(target.getFileName().toString() + ".tmp");
-            try (Writer out = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
-                GSON.toJson(root, out);
-                out.write(System.lineSeparator());
-            }
-            try {
-                Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException e) {
-                Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
-            }
-        }
+        }, Durability.NO_SYNC);
     }
 
     private List<JsonObject> snapshotRows() {
@@ -181,6 +191,9 @@ public final class PerformanceRollupWriter {
     }
 
     private void trimUnlocked() {
+        if (retentionDays <= 0) {
+            return;
+        }
         long cutoff = Instant.now().getEpochSecond() - (long) retentionDays * 86400L;
         rows.removeIf(row -> {
             if (!row.has("ts")) {

@@ -1,0 +1,6 @@
+# Leaf frames where a thread is parked. Park time under a mod frame is credited to that mod, not to idle. Entries are class.method.
+- name: list.frames.park_leaves
+  items: [jdk.internal.misc.Unsafe.park, sun.misc.Unsafe.park, java.util.concurrent.locks.LockSupport.park, java.util.concurrent.locks.LockSupport.parkNanos, java.util.concurrent.locks.LockSupport.parkUntil]
+# Source ids Watchtower adds itself. A frame under one of these is not a mod.
+- name: list.frames.builtin_sources
+  items: [minecraft, neoforge, jvm, native, unknown]

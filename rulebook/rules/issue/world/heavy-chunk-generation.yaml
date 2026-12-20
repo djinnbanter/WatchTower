@@ -1,0 +1,30 @@
+# Loaded chunks grew fast for several scans in a row while players are online. This is the old live check
+# WORLD_PRESSURE:heavy_chunk_generation:<dimension>. Always a warning.
+id: issue.world.heavy-chunk-generation
+group: WORLD_PRESSURE_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: world.players
+      above: 0
+    - fact: world.heavy_streak
+      at_least: {limit: limit.world.chunk_write_scans}
+    - fact: world.chunk_growth
+      at_least: {limit: limit.world.growth_hot_chunks}
+    - fact: world.heavy_summary
+      present: true
+result:
+  severity: warning
+  link: insights.world
+  key_suffix: [world_pressure.dimension]
+text:
+  title: Heavy chunk generation while players are online
+  summary: "{world.heavy_summary}"
+  fix_steps:
+    - "Pause pregen or slow exploration bursts while players are on."
+    - "Check view distance and worldgen load — WatchTower will not name a mod without evidence."
+    - "Prefer waiting for chunk load to settle before restarting."

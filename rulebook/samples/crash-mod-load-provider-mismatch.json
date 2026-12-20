@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.boot_failed": true,
+    "crash.text.scan": [
+      "Mod File examplemod-1.0.jar needs language provider kotlinforforge:4.0.0 or above to load\nWe have found 0 language providers installed"
+    ]
+  }
+}

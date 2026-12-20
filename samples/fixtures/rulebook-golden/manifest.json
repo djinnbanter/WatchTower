@@ -1,0 +1,1563 @@
+{
+  "schema": "rulebook-golden-manifest-v1",
+  "cases": [
+    {
+      "id": "staging-abnormal-stop",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/abnormal-stop.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-backup-not-configured",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/backup-not-configured.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-backup-not-found",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/backup-not-found.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-backup-stale",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/backup-stale.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-chunk-gen-during-pregen",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/chunk-gen-during-pregen.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-chunky-pregen-degraded",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/chunky-pregen-degraded.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-chunky-pregen-stall",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/chunky-pregen-stall.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-chunky-pregen-throttle",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/chunky-pregen-throttle.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-crash-report",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/crash-report.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-dh-pregen-stall",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/dh-pregen-stall.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-dh-pregen-throttle",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/dh-pregen-throttle.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-disk-fill-projected",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/disk-fill-projected.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-disk-high-86",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/disk-high-86.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-healthy-backup-fresh",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/healthy-backup-fresh.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-healthy-basic",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/healthy-basic.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-healthy-busy-ok",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/healthy-busy-ok.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-log-stale",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/log-stale.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-manual-reboot",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/manual-reboot.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-mem-low",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/mem-low.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-mspt-high",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/mspt-high.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-near-cant-keep-up-4",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/near-cant-keep-up-4.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-near-disk-84",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/near-disk-84.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-near-log-gap-15",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/near-log-gap-15.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-oom-kernel",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/oom-kernel.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-panel-down",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/panel-down.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-security-backdoor-mod",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/security-backdoor-mod.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-server-down",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/server-down.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-session-attach-historical",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/session-attach-historical.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-session-attach",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/session-attach.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-tick-lag",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/tick-lag.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "staging-tps-low",
+      "kind": "staging",
+      "inputs": [
+        "rulebook-golden/inputs/staging/tps-low.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-gc-bound-default-flags",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/gc-bound-default-flags.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-gc-healthy-aikars",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/gc-healthy-aikars.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-gc-heap-bound",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/gc-heap-bound.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-gc-single-thread",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/gc-single-thread.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-props-cpu-hot",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/props-cpu-hot.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-props-empty-host",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/props-empty-host.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-props-quiet-low-view",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/props-quiet-low-view.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-props-swap-pressure",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/props-swap-pressure.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-ram-envelope-tight",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/ram-envelope-tight.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-ram-insufficient",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/ram-insufficient.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-ram-over-provisioned",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/ram-over-provisioned.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-ram-right-sized",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/ram-right-sized.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-ram-under-provisioned",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/ram-under-provisioned.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-restart-disabled",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/restart-disabled.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-restart-healthy",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/restart-healthy.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-restart-high-heap",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/restart-high-heap.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-restart-low-uptime",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/restart-low-uptime.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-restart-rising-gc",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/restart-rising-gc.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-restart-warning",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/restart-warning.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-safe-restart-backup-old",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/safe-restart-backup-old.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-safe-restart-disk-high",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/safe-restart-disk-high.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-safe-restart-players-online",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/safe-restart-players-online.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-safe-restart-pregen-wait",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/safe-restart-pregen-wait.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "advice-safe-restart-safe",
+      "kind": "advice",
+      "inputs": [
+        "rulebook-golden/inputs/advice/safe-restart-safe.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-ca01-mixin-init",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/mixin-config-init-server.txt",
+        "ca-parity/mixin-config-init-mods.json"
+      ],
+      "now": null,
+      "params": {
+        "exception": "org.spongepowered.asm.mixin.throwables.MixinInitialisationError: Error initialising mixin config create.mixins.json",
+        "boot_failed": true
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca02-mixin-conflict",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/mixin-conflict-server.txt",
+        "ca-parity/mixin-conflict-mods.json"
+      ],
+      "now": null,
+      "params": {
+        "exception": "MixinTransformerError",
+        "boot_failed": true
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca03-duplicate-mods-boot",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/duplicate-mods-boot.log"
+      ],
+      "now": null,
+      "params": {
+        "exception": "EarlyLoadingException: Duplicate mods found",
+        "boot_failed": true
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca04-server-config",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/server-config-corrupt-server.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "ConfigLoadingException",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca05-invalid-resource",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/invalid-resource-location.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "ResourceLocationException",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca06-language-provider",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/language-provider-mismatch.log"
+      ],
+      "now": null,
+      "params": {
+        "exception": "Mod File foo.jar needs language provider javafml",
+        "boot_failed": true
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca07-feature-order-cycle",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/feature-order-cycle.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "IllegalStateException: Feature order cycle found",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca08-ferrite-neighbor",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/ferrite-neighbor-table.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "UnsupportedOperationException",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca09-create-missing-class",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/create6-missing-class.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "NoClassDefFoundError",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca09-create-railways",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/create6-railways-cnfe-server.txt",
+        "ca-parity/create6-railways-mods.json"
+      ],
+      "now": null,
+      "params": {
+        "exception": "NoClassDefFoundError",
+        "boot_failed": true
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca10-epicfight",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/epicfight-addon-cnfe-server.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "ClassNotFoundException",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca10-azurelib",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/azurelib-addon-cnfe-server.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "NoClassDefFoundError",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca12-kubejs-datapack",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/kubejs-datapack.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "IllegalStateException",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca14-unsupported-class-version",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/unsupported-class-version.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "UnsupportedClassVersionError",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca15-env-lock",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/env-lock-windows.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "FileSystemException",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca16-oom-heap",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/oom-heap.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "OutOfMemoryError",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "crash-ca16-oom-native",
+      "kind": "crash_ca_parity",
+      "inputs": [
+        "ca-parity/oom-native.txt"
+      ],
+      "now": null,
+      "params": {
+        "exception": "OutOfMemoryError",
+        "boot_failed": false
+      },
+      "normalise": []
+    },
+    {
+      "id": "connector-hygiene-sodium",
+      "kind": "connector_hygiene",
+      "inputs": [
+        "ca-parity/connector-sodium.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-log-fml-dependency-banner",
+      "kind": "crash_log",
+      "inputs": [
+        "ca-parity/fml-dependency-banner.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-boot-loot",
+      "kind": "crash_log",
+      "inputs": [
+        "crash-intelligence/boot-loot.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-create-npe-paired-watchdog",
+      "kind": "crash_report",
+      "inputs": [
+        "crash-intelligence/create-npe-paired-watchdog.txt"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-create-npe",
+      "kind": "crash_report",
+      "inputs": [
+        "crash-intelligence/create-npe.txt"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-fml-alloyed-load",
+      "kind": "crash_report",
+      "inputs": [
+        "crash-intelligence/fml-alloyed-load.txt"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-fml-multiblock",
+      "kind": "crash_log",
+      "inputs": [
+        "crash-intelligence/fml-multiblock.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-nbt-corrupt",
+      "kind": "crash_report",
+      "inputs": [
+        "crash-intelligence/nbt-corrupt.txt"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-watchdog-pregen",
+      "kind": "crash_report",
+      "inputs": [
+        "crash-intelligence/watchdog-pregen.txt"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-watchdog-seconds",
+      "kind": "crash_report",
+      "inputs": [
+        "crash-intelligence/watchdog-seconds.txt"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-intel-watchdog-squaremap-head",
+      "kind": "crash_report",
+      "inputs": [
+        "crash-intelligence/watchdog-squaremap-head.txt"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-log-stderr-fml-early",
+      "kind": "crash_log",
+      "inputs": [
+        "forensics/stderr-fml-early.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "crash-group-inbox",
+      "kind": "crash_group",
+      "inputs": [
+        "crash-inbox/grouped-input.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "external-kill-crash-report-present",
+      "kind": "external_kill",
+      "inputs": [
+        "external-kill/crash-report-present.json"
+      ],
+      "now": null,
+      "params": {
+        "crash_report_file": "crash-2026-07-28_09.00.05-server.txt"
+      },
+      "normalise": []
+    },
+    {
+      "id": "external-kill-oom-journal",
+      "kind": "external_kill",
+      "inputs": [
+        "external-kill/oom-journal.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "external-kill-panel-watchdog-no-evidence",
+      "kind": "external_kill",
+      "inputs": [
+        "external-kill/panel-watchdog-no-evidence.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "hang-dump-deadlock",
+      "kind": "soft_hang_dump",
+      "inputs": [
+        "soft-hang/deadlock.txt"
+      ],
+      "now": null,
+      "params": {
+        "phase": "ticking"
+      },
+      "normalise": []
+    },
+    {
+      "id": "hang-dump-entity-tick-server-thread",
+      "kind": "soft_hang_dump",
+      "inputs": [
+        "soft-hang/entity-tick-server-thread.txt"
+      ],
+      "now": null,
+      "params": {
+        "phase": "ticking"
+      },
+      "normalise": []
+    },
+    {
+      "id": "hang-dump-network-server-thread",
+      "kind": "soft_hang_dump",
+      "inputs": [
+        "soft-hang/network-server-thread.txt"
+      ],
+      "now": null,
+      "params": {
+        "phase": "ticking"
+      },
+      "normalise": []
+    },
+    {
+      "id": "hang-dump-no-server-thread",
+      "kind": "soft_hang_dump",
+      "inputs": [
+        "soft-hang/no-server-thread.txt"
+      ],
+      "now": null,
+      "params": {
+        "phase": "ticking"
+      },
+      "normalise": []
+    },
+    {
+      "id": "hang-dump-saving-server-thread",
+      "kind": "soft_hang_dump",
+      "inputs": [
+        "soft-hang/saving-server-thread.txt"
+      ],
+      "now": null,
+      "params": {
+        "phase": "saving"
+      },
+      "normalise": []
+    },
+    {
+      "id": "hang-dump-suspect-mod",
+      "kind": "soft_hang_dump",
+      "inputs": [
+        "soft-hang/suspect-mod.txt"
+      ],
+      "now": null,
+      "params": {
+        "phase": "ticking"
+      },
+      "normalise": []
+    },
+    {
+      "id": "ledger-client-on-server-band",
+      "kind": "ledger",
+      "inputs": [
+        "issues-live/client-on-server-band.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-join-sync-positive",
+      "kind": "ledger",
+      "inputs": [
+        "issues-live/join-sync-positive.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-missed-pass-open",
+      "kind": "ledger",
+      "inputs": [
+        "issues-live/missed-pass-open.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-mod-jar-drift",
+      "kind": "ledger",
+      "inputs": [
+        "issues-live/mod-jar-drift.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-open-log-stale",
+      "kind": "ledger",
+      "inputs": [
+        "issues-live/open-log-stale.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-overlap-ack",
+      "kind": "ledger",
+      "inputs": [
+        "issues-live/overlap-ack.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-reviewed-tick-lag",
+      "kind": "ledger",
+      "inputs": [
+        "issues-live/reviewed-tick-lag.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-silent-fail",
+      "kind": "ledger",
+      "inputs": [
+        "issues-live/silent-fail.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-ops-mod-jar-drift-positive",
+      "kind": "ledger",
+      "inputs": [
+        "ops-cache/mod-jar-drift-positive.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-ops-crash-scan-basic",
+      "kind": "ledger",
+      "inputs": [
+        "ops-cache/crash-scan-basic.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-ops-activity-ledger-basic",
+      "kind": "ledger",
+      "inputs": [
+        "ops-cache/activity-ledger-basic.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-soft-hang-active",
+      "kind": "ledger",
+      "inputs": [
+        "soft-hang/active.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ledger-soft-hang-recovered",
+      "kind": "ledger",
+      "inputs": [
+        "soft-hang/recovered.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "join-sig-fabric-mod-rejection",
+      "kind": "join_signature",
+      "inputs": [
+        "join-clinic/fabric-mod-rejection.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "join-sig-neoforge-mismatched-channel",
+      "kind": "join_signature",
+      "inputs": [
+        "join-clinic/neoforge-mismatched-channel.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "join-sig-neoforge-missing-mod",
+      "kind": "join_signature",
+      "inputs": [
+        "join-clinic/neoforge-missing-mod.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "join-sig-ordinary-timeout",
+      "kind": "join_signature",
+      "inputs": [
+        "join-clinic/ordinary-timeout.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "join-analyze-client-only-suppressed",
+      "kind": "join_analyze",
+      "inputs": [
+        "join-clinic/analyze-client-only-suppressed.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {
+        "raw_time": "2026-07-21T11:00:00Z"
+      },
+      "normalise": []
+    },
+    {
+      "id": "join-analyze-missing-vs-server",
+      "kind": "join_analyze",
+      "inputs": [
+        "join-clinic/analyze-missing-vs-server.json"
+      ],
+      "now": "2026-07-21T12:00:00Z",
+      "params": {
+        "raw_time": "2026-07-21T11:00:00Z"
+      },
+      "normalise": []
+    },
+    {
+      "id": "mod-scoring-basic",
+      "kind": "mod_scoring",
+      "inputs": [
+        "mod-intelligence/mods-scoring-basic.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-cxrvhrnd1r",
+      "kind": "spark",
+      "inputs": [
+        "spark/CXrvhrNd1R.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-h5bvv4annz",
+      "kind": "spark",
+      "inputs": [
+        "spark/H5BVV4Annz.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-vbk9p8wibc",
+      "kind": "spark",
+      "inputs": [
+        "spark/VBK9P8wiBc.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-zsz5e2hnrb",
+      "kind": "spark",
+      "inputs": [
+        "spark/ZSz5E2HnRb.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-homestead-prod-profile-2026-07-13-12-59-52",
+      "kind": "spark",
+      "inputs": [
+        "spark/homestead-prod_profile-2026-07-13_12.59.52.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-homestead-prod-profile-2026-07-13-13-30-25",
+      "kind": "spark",
+      "inputs": [
+        "spark/homestead-prod_profile-2026-07-13_13.30.25.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-homestead-staging-profile-2026-07-13-07-25-40",
+      "kind": "spark",
+      "inputs": [
+        "spark/homestead-staging_profile-2026-07-13_07.25.40.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-profile-2026-07-23-20-37-29",
+      "kind": "spark",
+      "inputs": [
+        "spark/profile-2026-07-23_20.37.29.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "spark-uurblpnmju",
+      "kind": "spark",
+      "inputs": [
+        "spark/uUrbLpnMju.sparkprofile"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "perf-l1-disk-fill-creeping",
+      "kind": "perf_insight",
+      "inputs": [
+        "performance-insights/l1-disk-fill-creeping.json"
+      ],
+      "now": "2026-07-20T14:00:00Z",
+      "params": {
+        "disk_free_gb": 24,
+        "disk_use_pct": 76
+      },
+      "normalise": []
+    },
+    {
+      "id": "perf-l1-sticky-lag",
+      "kind": "perf_insight",
+      "inputs": [
+        "performance-insights/l1-sticky-lag.json"
+      ],
+      "now": "2026-07-28T12:30:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "perf-l1-week-normal",
+      "kind": "perf_insight",
+      "inputs": [
+        "performance-insights/l1-week-normal.json"
+      ],
+      "now": "2026-07-28T12:30:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "digest-weekly-digest-positive",
+      "kind": "digest",
+      "inputs": [
+        "ops-cache/weekly-digest-positive.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "digest-weekly-digest-sparse",
+      "kind": "digest",
+      "inputs": [
+        "ops-cache/weekly-digest-sparse.json"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "story-incident-story-positive",
+      "kind": "story",
+      "inputs": [
+        "ops-cache/incident-story-positive.json"
+      ],
+      "now": "2026-07-16T22:30:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "story-incident-story-negative",
+      "kind": "story",
+      "inputs": [
+        "ops-cache/incident-story-negative.json"
+      ],
+      "now": "2026-07-16T22:30:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "world-census-item-storm",
+      "kind": "world_census",
+      "inputs": [
+        "world-pressure/item-storm.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "world-census-mob-spike",
+      "kind": "world_census",
+      "inputs": [
+        "world-pressure/mob-spike.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "world-census-quiet-normal",
+      "kind": "world_census",
+      "inputs": [
+        "world-pressure/quiet-normal.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "world-census-unattended-chunks",
+      "kind": "world_census",
+      "inputs": [
+        "world-pressure/unattended-chunks.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "world-signals-chunk-save-backlog",
+      "kind": "world_signals",
+      "inputs": [
+        "world-pressure/chunk-save-backlog.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "world-signals-heavy-chunk-gen-players",
+      "kind": "world_signals",
+      "inputs": [
+        "world-pressure/heavy-chunk-gen-players.json"
+      ],
+      "now": null,
+      "params": {
+        "growth_per_scan": 100
+      },
+      "normalise": []
+    },
+    {
+      "id": "world-signals-pregen-outrunning-disk",
+      "kind": "world_signals",
+      "inputs": [
+        "world-pressure/pregen-outrunning-disk.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "world-signals-chunk-write-quiet",
+      "kind": "world_signals",
+      "inputs": [
+        "world-pressure/chunk-write-quiet.json"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "config-audit-default",
+      "kind": "config_audit",
+      "inputs": [
+        "config-audit/server-properties-default.properties"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "config-audit-hot",
+      "kind": "config_audit",
+      "inputs": [
+        "config-audit/server-properties-hot.properties"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {
+        "jvm": {
+          "flags_profile": "g1_basic",
+          "advice": "Worth adding missing flags."
+        }
+      },
+      "normalise": []
+    },
+    {
+      "id": "forensics-corrupt-zip-boot",
+      "kind": "forensics_jar_log",
+      "inputs": [
+        "forensics/corrupt-zip-boot.log"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "forensics-serverconfig-bad",
+      "kind": "forensics_config",
+      "inputs": [
+        "forensics/serverconfig-bad.toml"
+      ],
+      "now": null,
+      "params": {},
+      "normalise": []
+    },
+    {
+      "id": "ops-log-backup-restart",
+      "kind": "ops_log",
+      "inputs": [
+        "ops-log/backup-restart-lines.log"
+      ],
+      "now": "2026-07-28T15:00:00Z",
+      "params": {},
+      "normalise": []
+    }
+  ],
+  "out_of_scope": [
+    {
+      "path": "**/README.md",
+      "reason": "documentation, not an input"
+    },
+    {
+      "path": "expected*.json and *-expected.json",
+      "reason": "answer files of the old tests"
+    },
+    {
+      "path": "spark/*.tree.json.gz",
+      "reason": "compressed old answers"
+    },
+    {
+      "path": "dashboard-auth/*",
+      "reason": "auth schema, not rulebook knowledge"
+    },
+    {
+      "path": "mod-config-form/*",
+      "reason": "config form editor"
+    },
+    {
+      "path": "mod-tree/*",
+      "reason": "mod tree view"
+    },
+    {
+      "path": "forensics/*.marker",
+      "reason": "jar marker stubs"
+    },
+    {
+      "path": "forensics/create-class-lookup.json",
+      "reason": "lookup table covered by the protected crash-rule tests"
+    },
+    {
+      "path": "crash-rules/*",
+      "reason": "covered by the five protected rule test classes"
+    },
+    {
+      "path": "ca-parity/irlandacore-present.json",
+      "reason": "covered by SecurityModScannerTest with an explicit list; the shipped list is empty, so the staging case staging-security-backdoor-mod shows no row"
+    },
+    {
+      "path": "spark/GAP-REPORT.md",
+      "reason": "documentation"
+    }
+  ]
+}

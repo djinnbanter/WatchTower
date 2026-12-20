@@ -1,0 +1,33 @@
+# Compression or entity broadcast with a value that reads fine but is not in the usual band, or sync-chunk-writes is off (allowed, with a caution sentence). Compression -1 means off, and has its own sentence in text.advice.compression_disabled.
+id: advice.properties.fine-other
+shows_on: advice
+priority: 500
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+      - fact: properties.row.key
+        equals: network-compression-threshold
+      - fact: properties.row.value_num
+        present: true
+    - all:
+      - fact: properties.row.key
+        equals: entity-broadcast-range-percentage
+      - fact: properties.row.value_num
+        present: true
+    - all:
+      - fact: properties.row.key
+        equals: sync-chunk-writes
+      - fact: properties.row.value_bool
+        equals: false
+result:
+  verdict: fine
+  severity: info
+  data:
+    family: properties.audit
+    branch: other
+text:
+  title: Setting is acceptable
+  summary: The value is not in the usual band but is acceptable.

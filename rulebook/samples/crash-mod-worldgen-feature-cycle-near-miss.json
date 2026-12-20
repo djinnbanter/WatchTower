@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod"
+    ],
+    "crash.text.scan": [
+      "java.lang.IllegalStateException: Trying to access unbound value 'ResourceKey[minecraft:worldgen/placed_feature / examplemod:deepslate_ore_generator]' from registry net.minecraft.core.MappedRegistry$1@337899b7\n\tat TRANSFORMER/examplemod@1.0/com.example.examplemod.ExampleFeatures.lookup(ExampleFeatures.java:12)"
+    ]
+  }
+}

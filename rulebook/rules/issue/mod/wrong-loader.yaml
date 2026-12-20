@@ -1,0 +1,27 @@
+# A mod jar has Fabric or Quilt metadata and no NeoForge metadata, so a NeoForge server skips it. A jar that ships
+# both kinds of metadata has no loader_hint and never matches. One row per jar. A Forge-only jar has its own rule,
+# issue.mod.wrong-loader-forge, which Sinytra Connector does not hide.
+id: issue.mod.wrong-loader
+shows_on: issues
+priority: 100
+# The hint is only written by the NeoForge build's jar reader, so all loaders is safe today. A Fabric build of
+# WatchTower must guard this rule before it ships.
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: mod.loader_hint
+      equals: fabric_in_neoforge_jar
+    - fact: mod.jar_file
+      present: true
+result:
+  severity: warning
+  link: mods
+  key_suffix: [mod.jar_file]
+text:
+  title: Mod for another loader (Fabric or Quilt)
+  summary: "`{mod.jar_file}` is a Fabric or Quilt mod. NeoForge will not load it."
+  fix_steps:
+    - "Find the NeoForge version of this mod, or remove the jar."
+    - "If you use a Fabric bridge such as Sinytra Connector, this jar may be meant to be there."

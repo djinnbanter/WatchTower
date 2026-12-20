@@ -1,0 +1,73 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "fml_issues": [
+      {
+        "file": "/mods/examplemod-1.0.jar",
+        "jar_names": [
+          "examplemod-1.0.jar"
+        ],
+        "kind": "mod_load_dependency",
+        "message": "Missing dependency: cloth_config",
+        "mod_id": "examplemod",
+        "mod_ids": [
+          "examplemod"
+        ]
+      },
+      {
+        "file": "/mods/othermod-2.1.jar",
+        "jar_names": [
+          "othermod-2.1.jar"
+        ],
+        "kind": "mod_load_dependency",
+        "message": "Missing dependency: architectury version 13.0.0 or above",
+        "mod_id": "othermod",
+        "mod_ids": [
+          "othermod"
+        ]
+      },
+      {
+        "file": "/mods/thirdmod-0.9.jar",
+        "jar_names": [
+          "thirdmod-0.9.jar"
+        ],
+        "kind": "mod_corrupt",
+        "message": "File provided by mod thirdmod does not exist! (corrupt or incomplete jar)",
+        "mod_id": "thirdmod",
+        "mod_ids": [
+          "thirdmod"
+        ]
+      }
+    ],
+    "fml_known_hits": [],
+    "startup_profile": {
+      "errors": [
+        {
+          "blocking": true,
+          "detail": "The log says that a file of this mod does not exist or cannot be read. Marked blocking because the server may not have reached Done! cleanly.",
+          "kind": "mod_corrupt",
+          "mod_id": "thirdmod",
+          "title": "Missing or unreadable file"
+        }
+      ],
+      "phases": [],
+      "slowest": [],
+      "status": "failed",
+      "warnings": []
+    }
+  },
+  "case": "crash-intel-fml-multiblock",
+  "kind": "crash_log",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

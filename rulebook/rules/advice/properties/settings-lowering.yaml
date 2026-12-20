@@ -1,0 +1,42 @@
+# Settings advice: the value is over the host plan or past the usual line (the chained branch flags values above 1,000,000 or below 0). The distances and the entity range are compared with the host-planned number in Java (over_plan); the other lines are limits shared with the startup audit where the number is the same.
+id: advice.properties.settings-lowering
+shows_on: advice
+priority: 700
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+      - fact: properties.row.key
+        in: [view-distance, simulation-distance, entity-broadcast-range-percentage]
+      - fact: properties.row.over_plan
+        equals: true
+    - all:
+      - fact: properties.row.key
+        equals: max-chained-neighbor-updates
+      - fact: properties.row.value_num
+        at_least: {limit: limit.properties.chained_updates.lower_at}
+    - all:
+      - fact: properties.row.key
+        equals: max-chained-neighbor-updates
+      - fact: properties.row.value_num
+        below: 0
+    - all:
+      - fact: properties.row.key
+        equals: network-compression-threshold
+      - fact: properties.row.value_num
+        above: {limit: limit.properties.compression.lower_above}
+    - all:
+      - fact: properties.row.key
+        equals: spawn-protection
+      - fact: properties.row.value_num
+        above: {limit: limit.properties.spawn_protection.lower_above}
+result:
+  verdict: consider_lowering
+  severity: info
+  data:
+    family: properties.settings
+text:
+  title: Consider lowering
+  summary: The value is above what suits this host, so lowering it may help.

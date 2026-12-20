@@ -1,0 +1,25 @@
+# A mod logged plain errors. Rank 1. The verdict word is log_noise; the severity is information.
+id: advice.mod.logger-error
+shows_on: advice
+priority: 110
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: logger_error
+result:
+  verdict: log_noise
+  severity: info
+  data:
+    family: mod
+    why: text.dradvice.why_default
+    fix: text.dradvice.mod_fix_default
+    install_hint: text.dradvice.hint_default
+    worry_level: low
+    action_needed: false
+    should_worry: text.dradvice.mod_worry_noise
+    explains: true
+text:
+  title: A mod logs errors
+  summary: A mod logged errors in the lookback window. Many are harmless. Look at them if the server crashes or players report problems.

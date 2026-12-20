@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "io.netty.handler.codec.EncoderException: net.minecraft.nbt.NbtAccounterException: Tried to read NBT tag that was too big; tried to allocate: 2100000 bytes where max allowed: 2097152"
+    ]
+  }
+}

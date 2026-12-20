@@ -1,0 +1,1888 @@
+[
+  {
+    "name": "recipe_missing_item-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "recipe_missing_item": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "recipe_missing_item",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "recipe_missing_item": 7
+          },
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "recipe_missing_item-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "recipe_missing_item": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "recipe_missing_item",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "recipe_missing_item": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "recipe_compat-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "recipe_compat": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "recipe_compat",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "recipe_compat": 7
+          },
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "recipe_compat-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "recipe_compat",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "recipe_format-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "recipe_format": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "recipe_format",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "recipe_format": 7
+          },
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "recipe_format-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "recipe_format": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "recipe_format",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "recipe_format": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "registry_missing-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "registry_missing": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "registry_missing",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "registry_missing": 7
+          },
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "registry_missing-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "registry_missing": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "registry_missing",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "registry_missing": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "loot_parse-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "loot_parse": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "loot_parse",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "loot_parse": 7
+          },
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "loot_parse-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "loot_parse": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "loot_parse",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "loot_parse": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "mod_corrupt-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "mod_corrupt": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_corrupt",
+          "count": 7,
+          "severity": "warning",
+          "by_category": {
+            "mod_corrupt": 7
+          },
+          "why": "The log says that a file which examplemod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+          "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+          "fix_steps": [
+            "Back up the server first. Then find the line in latest.log. It names the file.",
+            "Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+            "If something does not work, send the line and the lines under it to the author of examplemod."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+          "category": "mod_corrupt"
+        }
+      ]
+    }
+  },
+  {
+    "name": "mod_corrupt-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "mod_corrupt": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_corrupt",
+          "count": 9,
+          "severity": "warning",
+          "by_category": {
+            "mod_corrupt": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log says that a file which examplemod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+          "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+          "fix_steps": [
+            "Back up the server first. Then find the line in latest.log. It names the file.",
+            "Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+            "If something does not work, send the line and the lines under it to the author of examplemod."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of examplemod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+          "category": "mod_corrupt"
+        }
+      ]
+    }
+  },
+  {
+    "name": "mod_load_failed-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "mod_load_failed": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 7,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 7
+          },
+          "why": "The log says that mod loading failed, and the line names examplemod. WatchTower cannot tell from this line why.",
+          "fix": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+          "fix_steps": [
+            "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+            "Check that each mod is made for your Minecraft and NeoForge versions.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "mod_load_failed-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "mod_load_failed": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 9,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log says that mod loading failed, and the line names examplemod. WatchTower cannot tell from this line why.",
+          "fix": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+          "fix_steps": [
+            "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+            "Check that each mod is made for your Minecraft and NeoForge versions.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "client_on_server-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "client_on_server": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "client_on_server",
+          "count": 7,
+          "severity": "low",
+          "by_category": {
+            "client_on_server": 7
+          },
+          "why": "examplemod logged 7 error(s) in the lookback window.",
+          "fix": "Review sample lines in latest.log.",
+          "install_hint": "If something does not work, send these lines to the author of examplemod."
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "client_on_server-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "client_on_server": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "client_on_server",
+          "count": 9,
+          "severity": "low",
+          "by_category": {
+            "client_on_server": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "examplemod logged 9 error(s) in the lookback window.",
+          "fix": "Review sample lines in latest.log.",
+          "install_hint": "If something does not work, send these lines to the author of examplemod."
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "engine_packaging-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "engine_packaging": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "engine_packaging",
+          "count": 7,
+          "severity": "warning",
+          "by_category": {
+            "engine_packaging": 7
+          },
+          "why": "WatchTower engine classes missing from mod packaging.",
+          "fix": "Back up the server first. Install WatchTower 1.0 or newer.",
+          "install_hint": "If something does not work, send these lines to the author of examplemod.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Install WatchTower 1.0 or newer.",
+            "Start the server and look if the line comes back."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Back up the server first. Install WatchTower 1.0 or newer.",
+          "category": "engine_packaging"
+        }
+      ]
+    }
+  },
+  {
+    "name": "engine_packaging-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "engine_packaging": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "engine_packaging",
+          "count": 9,
+          "severity": "warning",
+          "by_category": {
+            "engine_packaging": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "WatchTower engine classes missing from mod packaging.",
+          "fix": "Back up the server first. Install WatchTower 1.0 or newer.",
+          "install_hint": "If something does not work, send these lines to the author of examplemod.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Install WatchTower 1.0 or newer.",
+            "Start the server and look if the line comes back."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Back up the server first. Install WatchTower 1.0 or newer.",
+          "category": "engine_packaging"
+        }
+      ]
+    }
+  },
+  {
+    "name": "server_config_corrupt-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "server_config_corrupt": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "server_config_corrupt",
+          "count": 7,
+          "severity": "warning",
+          "by_category": {
+            "server_config_corrupt": 7
+          },
+          "why": "The server could not read a config file. The line names examplemod.",
+          "fix": "Back up the server first. Then read the line and the lines under it in latest.log. WatchTower found no file name in the line. Config files are in the folder config.",
+          "fix_steps": [
+            "Back up the server first. Then read the line and the lines under it in latest.log.",
+            "WatchTower found no file name in the line. Config files are in the folder config.",
+            "If you changed a config file, correct it, or put back the copy from before the change."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Back up the server first. Then read the line and the lines under it in latest.log. WatchTower found no file name in the line. Config files are in the folder config.",
+          "category": "server_config_corrupt"
+        }
+      ]
+    }
+  },
+  {
+    "name": "server_config_corrupt-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "server_config_corrupt": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "server_config_corrupt",
+          "count": 9,
+          "severity": "warning",
+          "by_category": {
+            "server_config_corrupt": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The server could not read a config file. The line names examplemod.",
+          "fix": "Back up the server first. Then read the line and the lines under it in latest.log. WatchTower found no file name in the line. Config files are in the folder config.",
+          "fix_steps": [
+            "Back up the server first. Then read the line and the lines under it in latest.log.",
+            "WatchTower found no file name in the line. Config files are in the folder config.",
+            "If you changed a config file, correct it, or put back the copy from before the change."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Back up the server first. Then read the line and the lines under it in latest.log. WatchTower found no file name in the line. Config files are in the folder config.",
+          "category": "server_config_corrupt"
+        }
+      ]
+    }
+  },
+  {
+    "name": "kubejs_script-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "kubejs_script": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "kubejs_script",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "kubejs_script": 7
+          },
+          "why": "The log has an error line that names KubeJS. WatchTower cannot tell from this line which script or mod caused it.",
+          "fix": "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there.",
+            "If the server runs and nothing is missing in play, you do not have to do anything."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "kubejs_script-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "kubejs_script": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "kubejs_script",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "kubejs_script": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has an error line that names KubeJS. WatchTower cannot tell from this line which script or mod caused it.",
+          "fix": "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If it is a script error, KubeJS also writes it to the folder logs/kubejs/. Back up the server first, then correct the script that is named there.",
+            "If the server runs and nothing is missing in play, you do not have to do anything."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "create_contraption-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "create_contraption": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "create_contraption",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "create_contraption": 7
+          },
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "create_contraption-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "create_contraption": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "create_contraption",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "create_contraption": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "ae2_grid-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "ae2_grid": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "ae2_grid",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "ae2_grid": 7
+          },
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "ae2_grid-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "ae2_grid": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "ae2_grid",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "ae2_grid": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "mod_missing_migration-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "mod_missing_migration": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_missing_migration",
+          "count": 7,
+          "severity": "info",
+          "by_category": {
+            "mod_missing_migration": 7
+          },
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "mod_missing_migration-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "mod_missing_migration": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_missing_migration",
+          "count": 9,
+          "severity": "info",
+          "by_category": {
+            "mod_missing_migration": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has a line that names examplemod. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "logger_error-alone",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 7,
+          "by_category": {
+            "logger_error": 7
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "logger_error",
+          "count": 7,
+          "severity": "low",
+          "by_category": {
+            "logger_error": 7
+          },
+          "why": "The log has an error line that names examplemod. WatchTower cannot tell from this line what caused it.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "logger_error-related",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 9,
+          "by_category": {
+            "logger_error": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x"
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "logger_error",
+          "count": 9,
+          "severity": "low",
+          "by_category": {
+            "logger_error": 7,
+            "recipe_compat": 1,
+            "other_mod": 1
+          },
+          "sample_line": "x",
+          "why": "The log has an error line that names examplemod. WatchTower cannot tell from this line what caused it.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "dep-notinstalled-min",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 3,
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "1.3",
+              "installed": null
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 3,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "1.3",
+              "installed": null
+            }
+          ],
+          "why": "examplemod needs depmod 1.3 or newer, and depmod is not installed.",
+          "fix": "Install depmod 1.3 or newer in mods/, or go back to the examplemod version that worked.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Download depmod 1.3 or newer for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+            "Put the jar in your server mods/ folder.",
+            "Start the server and wait for \"Done!\".",
+            "If you would rather not add depmod, put back the examplemod version that worked before, or remove examplemod."
+          ],
+          "action": "install",
+          "action_detail": "Install depmod 1.3 or newer."
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Install depmod 1.3 or newer in mods/, or go back to the examplemod version that worked.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "dep-notinstalled-nomin",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 3,
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "installed": null
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 3,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "installed": null
+            }
+          ],
+          "why": "examplemod needs depmod, and depmod is not installed.",
+          "fix": "Install depmod in mods/, or go back to the examplemod version that worked.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Download depmod for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+            "Put the jar in your server mods/ folder.",
+            "Start the server and wait for \"Done!\".",
+            "If you would rather not add depmod, put back the examplemod version that worked before, or remove examplemod."
+          ],
+          "action": "install",
+          "action_detail": "Install depmod."
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Install depmod in mods/, or go back to the examplemod version that worked.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "dep-older",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 3,
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "1.3",
+              "installed": "1.1"
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 3,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "1.3",
+              "installed": "1.1"
+            }
+          ],
+          "why": "examplemod needs depmod 1.3 or newer, but the server has depmod 1.1.",
+          "fix": "Update depmod to 1.3 or newer, or go back to the examplemod version that worked.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Download depmod 1.3 or newer for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+            "Put it in your server mods/ folder and remove the old depmod 1.1 jar.",
+            "Start the server and wait for \"Done!\".",
+            "If you would rather not update depmod, put back the examplemod version that worked before, or remove examplemod."
+          ],
+          "action": "install",
+          "action_detail": "Update depmod to 1.3 or newer."
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Update depmod to 1.3 or newer, or go back to the examplemod version that worked.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "dep-older-nomin",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 3,
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "installed": "1.1"
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 3,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "installed": "1.1"
+            }
+          ],
+          "why": "examplemod needs depmod, but the server has depmod 1.1.",
+          "fix": "Update depmod to the version examplemod asks for or newer, or go back to the examplemod version that worked.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Download depmod for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+            "Put it in your server mods/ folder and remove the old depmod 1.1 jar.",
+            "Start the server and wait for \"Done!\".",
+            "If you would rather not update depmod, put back the examplemod version that worked before, or remove examplemod."
+          ],
+          "action": "install",
+          "action_detail": "Update depmod to a newer version or newer."
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Update depmod to the version examplemod asks for or newer, or go back to the examplemod version that worked.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "dep-unknown",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 3,
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "2.0"
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 3,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "2.0"
+            }
+          ],
+          "why": "examplemod needs depmod 2.0 or newer.",
+          "fix": "Install depmod 2.0 or newer in mods/, or go back to the examplemod version that worked.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Download depmod 2.0 or newer for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+            "Put the jar in your server mods/ folder.",
+            "Start the server and wait for \"Done!\".",
+            "If you would rather not add depmod, put back the examplemod version that worked before, or remove examplemod."
+          ],
+          "action": "install",
+          "action_detail": "Install depmod 2.0 or newer."
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Install depmod 2.0 or newer in mods/, or go back to the examplemod version that worked.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "dep-unknown-nomin",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 3,
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod"
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 3,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod"
+            }
+          ],
+          "why": "examplemod needs depmod.",
+          "fix": "Install depmod in mods/, or go back to the examplemod version that worked.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Download depmod for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+            "Put the jar in your server mods/ folder.",
+            "Start the server and wait for \"Done!\".",
+            "If you would rather not add depmod, put back the examplemod version that worked before, or remove examplemod."
+          ],
+          "action": "install",
+          "action_detail": "Install depmod."
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Install depmod in mods/, or go back to the examplemod version that worked.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "dep-two",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 3,
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "1.3",
+              "installed": null
+            },
+            {
+              "mod_id": "second",
+              "min_version": "4"
+            },
+            {
+              "mod_id": "third"
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 3,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "1.3",
+              "installed": null
+            },
+            {
+              "mod_id": "second",
+              "min_version": "4"
+            },
+            {
+              "mod_id": "third"
+            }
+          ],
+          "why": "examplemod needs depmod 1.3 or newer, and depmod is not installed.",
+          "fix": "Install depmod 1.3 or newer in mods/, or go back to the examplemod version that worked.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Download depmod 1.3 or newer for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+            "examplemod also needs: second 4 or newer, third.",
+            "Put the jar in your server mods/ folder.",
+            "Start the server and wait for \"Done!\".",
+            "If you would rather not add depmod, put back the examplemod version that worked before, or remove examplemod."
+          ],
+          "action": "install",
+          "action_detail": "Install depmod 1.3 or newer."
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Install depmod 1.3 or newer in mods/, or go back to the examplemod version that worked.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "dep-two-older",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "examplemod",
+          "total": 3,
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "1.3",
+              "installed": "1.1"
+            },
+            {
+              "mod_id": "second",
+              "installed": null
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "examplemod",
+          "category": "mod_load_failed",
+          "count": 3,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 3
+          },
+          "missing_dependencies": [
+            {
+              "mod_id": "depmod",
+              "min_version": "1.3",
+              "installed": "1.1"
+            },
+            {
+              "mod_id": "second",
+              "installed": null
+            }
+          ],
+          "why": "examplemod needs depmod 1.3 or newer, but the server has depmod 1.1.",
+          "fix": "Update depmod to 1.3 or newer, or go back to the examplemod version that worked.",
+          "fix_steps": [
+            "Back up the server first.",
+            "Download depmod 1.3 or newer for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+            "examplemod also needs: second.",
+            "Put it in your server mods/ folder and remove the old depmod 1.1 jar.",
+            "Start the server and wait for \"Done!\".",
+            "If you would rather not update depmod, put back the examplemod version that worked before, or remove examplemod."
+          ],
+          "action": "install",
+          "action_detail": "Update depmod to 1.3 or newer."
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "examplemod",
+          "message": "Update depmod to 1.3 or newer, or go back to the examplemod version that worked.",
+          "category": "mod_load_failed"
+        }
+      ]
+    }
+  },
+  {
+    "name": "boot-only-corrupt",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "a",
+          "total": 2,
+          "by_category": {
+            "mod_corrupt": 2
+          },
+          "boot_only": true
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "a",
+          "category": "mod_corrupt",
+          "count": 2,
+          "severity": "warning",
+          "by_category": {
+            "mod_corrupt": 2
+          },
+          "boot_only": true,
+          "why": "The log says that a file which a lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+          "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of a for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+          "fix_steps": [
+            "Back up the server first. Then find the line in latest.log. It names the file.",
+            "Check the page of a for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+            "If something does not work, send the line and the lines under it to the author of a."
+          ]
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "reconcile-active-crash",
+    "optional": {
+      "crash_summaries": [
+        {
+          "failure_kind": "mod_runtime"
+        }
+      ],
+      "mod_log_errors": [
+        {
+          "mod_id": "a",
+          "total": 5,
+          "by_category": {
+            "mod_corrupt": 5
+          }
+        },
+        {
+          "mod_id": "b",
+          "total": 4,
+          "by_category": {
+            "recipe_missing_item": 4
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "b",
+          "category": "recipe_missing_item",
+          "count": 4,
+          "severity": "info",
+          "by_category": {
+            "recipe_missing_item": 4
+          },
+          "why": "The log has a line that names b. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        },
+        {
+          "mod_id": "a",
+          "category": "mod_corrupt",
+          "count": 5,
+          "severity": "info",
+          "by_category": {
+            "mod_corrupt": 5
+          },
+          "why": "The log says that a file which a lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way.",
+          "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of a for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+          "fix_steps": [
+            "Back up the server first. Then find the line in latest.log. It names the file.",
+            "Check the page of a for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+            "If something does not work, send the line and the lines under it to the author of a."
+          ],
+          "demoted": true,
+          "demotion_reason": "boot_hygiene",
+          "blocking": false
+        }
+      ],
+      "severeIssues": []
+    }
+  },
+  {
+    "name": "multi-mod",
+    "optional": {
+      "mod_log_errors": [
+        {
+          "mod_id": "a",
+          "total": 9,
+          "by_category": {
+            "mod_load_failed": 9
+          }
+        },
+        {
+          "mod_id": "b",
+          "total": 8,
+          "by_category": {
+            "recipe_compat": 8,
+            "c": 2
+          }
+        },
+        {
+          "mod_id": "c",
+          "total": 5,
+          "by_category": {
+            "server_config_corrupt": 5
+          }
+        },
+        {
+          "mod_id": "d",
+          "total": 1,
+          "by_category": {
+            "logger_error": 1
+          }
+        }
+      ]
+    },
+    "result": {
+      "recommendations": [
+        {
+          "mod_id": "a",
+          "category": "mod_load_failed",
+          "count": 9,
+          "severity": "warning",
+          "by_category": {
+            "mod_load_failed": 9
+          },
+          "why": "The log says that mod loading failed, and the line names a. WatchTower cannot tell from this line why.",
+          "fix": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+          "fix_steps": [
+            "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit.",
+            "Check that each mod is made for your Minecraft and NeoForge versions.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        },
+        {
+          "mod_id": "b",
+          "category": "recipe_compat",
+          "count": 8,
+          "severity": "info",
+          "by_category": {
+            "recipe_compat": 8,
+            "c": 2
+          },
+          "why": "The log has a line that names b. WatchTower cannot tell from this line if something is wrong.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        },
+        {
+          "mod_id": "c",
+          "category": "server_config_corrupt",
+          "count": 5,
+          "severity": "warning",
+          "by_category": {
+            "server_config_corrupt": 5
+          },
+          "why": "The server could not read a config file. The line names c.",
+          "fix": "Back up the server first. Then read the line and the lines under it in latest.log. WatchTower found no file name in the line. Config files are in the folder config.",
+          "fix_steps": [
+            "Back up the server first. Then read the line and the lines under it in latest.log.",
+            "WatchTower found no file name in the line. Config files are in the folder config.",
+            "If you changed a config file, correct it, or put back the copy from before the change."
+          ]
+        },
+        {
+          "mod_id": "d",
+          "category": "logger_error",
+          "count": 1,
+          "severity": "low",
+          "by_category": {
+            "logger_error": 1
+          },
+          "why": "The log has an error line that names d. WatchTower cannot tell from this line what caused it.",
+          "fix": "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "fix_steps": [
+            "Find the line in latest.log and read the lines under it. They may name the cause.",
+            "If the server runs and nothing is missing in play, you do not have to do anything.",
+            "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+          ]
+        }
+      ],
+      "severeIssues": [
+        {
+          "modId": "a",
+          "message": "Back up the server first. Then read the line and the lines under it in latest.log. They may name a mod that is missing or a version that does not fit. Check that each mod is made for your Minecraft and NeoForge versions.",
+          "category": "mod_load_failed"
+        },
+        {
+          "modId": "c",
+          "message": "Back up the server first. Then read the line and the lines under it in latest.log. WatchTower found no file name in the line. Config files are in the folder config.",
+          "category": "server_config_corrupt"
+        }
+      ]
+    }
+  }
+]

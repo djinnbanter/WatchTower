@@ -4,6 +4,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.collect.SparkProfileFacts;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.util.Json;
 
 import java.time.Instant;
 import java.time.ZoneId;
@@ -12,7 +15,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 
 /**
  * Builds live lag issue peek entries and narratives from incident snapshots.
@@ -20,24 +22,21 @@ import java.util.Set;
 public final class LagIssueBuilder {
 
     private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
-    private static final Set<String> VANILLA_MODS = Set.of("minecraft", "neoforge", "forge");
-    /** Default matches {@code SPARK_FRESH_HOURS} when callers omit config. */
-    public static final int DEFAULT_SPARK_FRESH_HOURS = 24;
-    /** Max minutes between lag pin and Spark capture for correlation. */
-    public static final int SPARK_CORRELATION_WINDOW_MIN = 60;
 
     private LagIssueBuilder() {
     }
 
-    public static JsonObject buildPeekEntry(JsonObject incident) {
-        return buildPeekEntry(incident, null, DEFAULT_SPARK_FRESH_HOURS);
+    public static JsonObject buildPeekEntry(JsonObject incident, LimitResolver limits) {
+        return buildPeekEntry(incident, null, sparkFreshHours(limits), limits);
     }
 
-    public static JsonObject buildPeekEntry(JsonObject incident, JsonObject sparkProfile) {
-        return buildPeekEntry(incident, sparkProfile, DEFAULT_SPARK_FRESH_HOURS);
+    public static JsonObject buildPeekEntry(
+            JsonObject incident, JsonObject sparkProfile, LimitResolver limits) {
+        return buildPeekEntry(incident, sparkProfile, sparkFreshHours(limits), limits);
     }
 
-    public static JsonObject buildPeekEntry(JsonObject incident, JsonObject sparkProfile, int sparkFreshHours) {
+    public static JsonObject buildPeekEntry(
+            JsonObject incident, JsonObject sparkProfile, int sparkFreshHours, LimitResolver limits) {
         String id = incident.has("id") ? incident.get("id").getAsString() : "unknown";
         JsonObject entry = new JsonObject();
         entry.addProperty("id", "LAG-" + id);
@@ -45,22 +44,30 @@ public final class LagIssueBuilder {
         entry.addProperty("severity", incident.has("severity") ? incident.get("severity").getAsString() : "warning");
         entry.addProperty("time", incident.has("pinned_at") ? incident.get("pinned_at").getAsString()
                 : ZonedDateTime.now(ZoneId.systemDefault()).format(ISO));
-        double mspt = incident.has("mspt") ? incident.get("mspt").getAsDouble() : 0;
-        double tps = incident.has("tps") ? incident.get("tps").getAsDouble() : 20;
-        entry.addProperty("title", String.format(Locale.US, "Lag spike — MSPT %.0fms · TPS %.1f", mspt, tps));
+        // The incident file keeps no sample list, only when it was written. A capture that knows when the breach
+        // began says so in started_at; otherwise the capture time is the honest start.
+        entry.addProperty("started_at", incident.has("started_at") ? incident.get("started_at").getAsString()
+                : entry.get("time").getAsString());
+        Double mspt = reading(incident, "mspt");
+        Double tps = reading(incident, "tps");
+        entry.addProperty("title", say(mspt, tps, true));
         entry.addProperty("narrative", buildNarrative(incident));
         JsonArray hints = new JsonArray();
-        buildHints(incident, sparkProfile, sparkFreshHours).forEach(hints::add);
+        buildHints(incident, sparkProfile, sparkFreshHours, limits).forEach(hints::add);
         entry.add("hints", hints);
-        entry.add("findings", buildFindings(incident, sparkProfile, sparkFreshHours));
-        String suspect = primarySuspect(incident, sparkProfile, sparkFreshHours);
+        entry.add("findings", buildFindings(incident, sparkProfile, sparkFreshHours, limits));
+        String suspect = primarySuspect(incident, sparkProfile, sparkFreshHours, limits);
         if (suspect != null) {
             entry.addProperty("primary_suspect", suspect);
         }
 
         JsonObject metrics = new JsonObject();
-        metrics.addProperty("tps", tps);
-        metrics.addProperty("mspt", mspt);
+        if (tps != null) {
+            metrics.addProperty("tps", tps);
+        }
+        if (mspt != null) {
+            metrics.addProperty("mspt", mspt);
+        }
         if (incident.has("players_online")) {
             metrics.addProperty("players_online", incident.get("players_online").getAsInt());
         }
@@ -92,12 +99,50 @@ public final class LagIssueBuilder {
         return entry;
     }
 
+    /** The number at {@code key}, or null when the incident has no reading. A missing reading is never 0 or 20. */
+    private static Double reading(JsonObject incident, String key) {
+        if (!incident.has(key) || incident.get(key).isJsonNull()) {
+            return null;
+        }
+        double v = incident.get(key).getAsDouble();
+        return Double.isNaN(v) || Double.isInfinite(v) ? null : v;
+    }
+
+    private static String say(Double mspt, Double tps, boolean title) {
+        String msptText = mspt == null ? null : String.format(Locale.US, "%.0f", mspt);
+        String tpsText = tps == null ? null : String.format(Locale.US, "%.1f", tps);
+        if (mspt != null && tps != null) {
+            if (title) {
+                return RulebookText.say("text.common.lag_title_both",
+                        RulebookText.values("mspt", msptText, "tps", tpsText));
+            }
+            return RulebookText.say("text.common.lag_narrative_both",
+                    RulebookText.values("mspt", msptText, "tps", tpsText));
+        }
+        if (mspt != null) {
+            if (title) {
+                return RulebookText.say("text.common.lag_title_mspt", RulebookText.values("mspt", msptText));
+            }
+            return RulebookText.say("text.common.lag_narrative_mspt", RulebookText.values("mspt", msptText));
+        }
+        if (tps != null) {
+            if (title) {
+                return RulebookText.say("text.common.lag_title_tps", RulebookText.values("tps", tpsText));
+            }
+            return RulebookText.say("text.common.lag_narrative_tps", RulebookText.values("tps", tpsText));
+        }
+        if (title) {
+            return RulebookText.say("text.common.lag_title_no_reading", RulebookText.values());
+        }
+        return RulebookText.say("text.common.lag_narrative_no_reading", RulebookText.values());
+    }
+
     public static String buildNarrative(JsonObject incident) {
-        double mspt = incident.has("mspt") ? incident.get("mspt").getAsDouble() : 0;
-        double tps = incident.has("tps") ? incident.get("tps").getAsDouble() : 20;
+        Double mspt = reading(incident, "mspt");
+        Double tps = reading(incident, "tps");
         int players = incident.has("players_online") ? incident.get("players_online").getAsInt() : 0;
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format(Locale.US, "MSPT hit %.0fms with TPS %.1f", mspt, tps));
+        sb.append(say(mspt, tps, false));
         if (players > 0) {
             sb.append(String.format(Locale.US, " and %d player%s online", players, players == 1 ? "" : "s"));
         }
@@ -117,15 +162,17 @@ public final class LagIssueBuilder {
         return sb.toString();
     }
 
-    public static List<String> buildHints(JsonObject incident) {
-        return buildHints(incident, null, DEFAULT_SPARK_FRESH_HOURS);
+    public static List<String> buildHints(JsonObject incident, LimitResolver limits) {
+        return buildHints(incident, null, sparkFreshHours(limits), limits);
     }
 
-    public static List<String> buildHints(JsonObject incident, JsonObject sparkProfile) {
-        return buildHints(incident, sparkProfile, DEFAULT_SPARK_FRESH_HOURS);
+    public static List<String> buildHints(
+            JsonObject incident, JsonObject sparkProfile, LimitResolver limits) {
+        return buildHints(incident, sparkProfile, sparkFreshHours(limits), limits);
     }
 
-    public static List<String> buildHints(JsonObject incident, JsonObject sparkProfile, int sparkFreshHours) {
+    public static List<String> buildHints(
+            JsonObject incident, JsonObject sparkProfile, int sparkFreshHours, LimitResolver limits) {
         List<String> hints = new ArrayList<>();
         int players = incident.has("players_online") ? incident.get("players_online").getAsInt() : 0;
         if (players >= 3) {
@@ -174,13 +221,13 @@ public final class LagIssueBuilder {
             }
         }
 
-        JsonObject attachedTop = firstAttachedTopMod(incident);
+        JsonObject attachedTop = firstAttachedTopMod(incident, limits);
         if (attachedTop != null) {
             String label = attachedModLabel(attachedTop);
             hints.add(label + " ~" + Math.round(attachedTop.get("pct").getAsDouble())
                     + "% (auto-profiled) — open Spark tab for full report");
-        } else if (sparkProfile != null && sparkCorrelates(incident, sparkProfile, sparkFreshHours)) {
-            JsonObject topMod = firstModHint(sparkProfile);
+        } else if (sparkProfile != null && sparkCorrelates(incident, sparkProfile, sparkFreshHours, limits)) {
+            JsonObject topMod = firstModHint(sparkProfile, limits);
             if (topMod != null) {
                 hints.add("Spark profile: " + topMod.get("mod_id").getAsString()
                         + " ~" + Math.round(topMod.get("pct").getAsDouble())
@@ -194,15 +241,17 @@ public final class LagIssueBuilder {
         return hints;
     }
 
-    public static JsonArray buildFindings(JsonObject incident) {
-        return buildFindings(incident, null, DEFAULT_SPARK_FRESH_HOURS);
+    public static JsonArray buildFindings(JsonObject incident, LimitResolver limits) {
+        return buildFindings(incident, null, sparkFreshHours(limits), limits);
     }
 
-    public static JsonArray buildFindings(JsonObject incident, JsonObject sparkProfile) {
-        return buildFindings(incident, sparkProfile, DEFAULT_SPARK_FRESH_HOURS);
+    public static JsonArray buildFindings(
+            JsonObject incident, JsonObject sparkProfile, LimitResolver limits) {
+        return buildFindings(incident, sparkProfile, sparkFreshHours(limits), limits);
     }
 
-    public static JsonArray buildFindings(JsonObject incident, JsonObject sparkProfile, int sparkFreshHours) {
+    public static JsonArray buildFindings(
+            JsonObject incident, JsonObject sparkProfile, int sparkFreshHours, LimitResolver limits) {
         JsonArray findings = new JsonArray();
         JsonObject ctx = incident.has("context") ? incident.getAsJsonObject("context") : null;
 
@@ -288,15 +337,15 @@ public final class LagIssueBuilder {
             }
         }
 
-        JsonObject attachedTop = firstAttachedTopMod(incident);
+        JsonObject attachedTop = firstAttachedTopMod(incident, limits);
         if (attachedTop != null) {
             String label = attachedModLabel(attachedTop);
             double pct = attachedTop.has("pct") ? attachedTop.get("pct").getAsDouble() : 0;
             findings.add(finding("confirmed", "spark",
                     label + " ~" + Math.round(pct) + "% (auto-profiled)"));
             hasConfirmedCause = true;
-        } else if (sparkProfile != null && sparkCorrelates(incident, sparkProfile, sparkFreshHours)) {
-            JsonObject topMod = firstModHint(sparkProfile);
+        } else if (sparkProfile != null && sparkCorrelates(incident, sparkProfile, sparkFreshHours, limits)) {
+            JsonObject topMod = firstModHint(sparkProfile, limits);
             if (topMod != null && topMod.get("pct").getAsDouble() >= 8) {
                 String summary = topMod.has("summary") ? topMod.get("summary").getAsString() : "Server thread";
                 findings.add(finding("confirmed", "spark",
@@ -319,48 +368,52 @@ public final class LagIssueBuilder {
         return findings;
     }
 
-    public static String primarySuspect(JsonObject incident) {
-        return primarySuspect(incident, null, DEFAULT_SPARK_FRESH_HOURS);
+    public static String primarySuspect(JsonObject incident, LimitResolver limits) {
+        return primarySuspect(incident, null, sparkFreshHours(limits), limits);
     }
 
-    public static String primarySuspect(JsonObject incident, JsonObject sparkProfile) {
-        return primarySuspect(incident, sparkProfile, DEFAULT_SPARK_FRESH_HOURS);
+    public static String primarySuspect(
+            JsonObject incident, JsonObject sparkProfile, LimitResolver limits) {
+        return primarySuspect(incident, sparkProfile, sparkFreshHours(limits), limits);
     }
 
-    public static String primarySuspect(JsonObject incident, JsonObject sparkProfile, int sparkFreshHours) {
-        JsonObject attachedTop = firstAttachedTopMod(incident);
+    public static String primarySuspect(
+            JsonObject incident, JsonObject sparkProfile, int sparkFreshHours, LimitResolver limits) {
+        JsonObject attachedTop = firstAttachedTopMod(incident, limits);
         if (attachedTop != null) {
             String label = attachedModLabel(attachedTop);
             double pct = attachedTop.has("pct") ? attachedTop.get("pct").getAsDouble() : 0;
             return label + " ~" + Math.round(pct) + "% (auto-profiled)";
         }
-        if (sparkProfile != null && sparkCorrelates(incident, sparkProfile, sparkFreshHours)) {
-            JsonObject topMod = firstModHint(sparkProfile);
+        if (sparkProfile != null && sparkCorrelates(incident, sparkProfile, sparkFreshHours, limits)) {
+            JsonObject topMod = firstModHint(sparkProfile, limits);
             if (topMod != null && topMod.get("pct").getAsDouble() >= 8) {
                 return "Spark: " + topMod.get("mod_id").getAsString()
                         + " ~" + Math.round(topMod.get("pct").getAsDouble()) + "% Server thread";
             }
         }
-        JsonArray findings = buildFindings(incident, sparkProfile, sparkFreshHours);
+        JsonArray findings = buildFindings(incident, sparkProfile, sparkFreshHours, limits);
         for (JsonElement el : findings) {
             JsonObject f = el.getAsJsonObject();
-            if (!"confirmed".equals(str(f, "kind"))) {
+            if (!"confirmed".equals(Json.str(f, "kind", null))) {
                 continue;
             }
-            String cat = str(f, "category");
+            String cat = Json.str(f, "category", null);
             if ("pregen".equals(cat) || "command".equals(cat) || "entities".equals(cat) || "heap".equals(cat)) {
-                return str(f, "text");
+                return Json.str(f, "text", null);
             }
         }
         return null;
     }
 
     /** Package-visible for tests. */
-    static boolean sparkCorrelates(JsonObject incident, JsonObject sparkProfile) {
-        return sparkCorrelates(incident, sparkProfile, DEFAULT_SPARK_FRESH_HOURS);
+    static boolean sparkCorrelates(
+            JsonObject incident, JsonObject sparkProfile, LimitResolver limits) {
+        return sparkCorrelates(incident, sparkProfile, sparkFreshHours(limits), limits);
     }
 
-    static boolean sparkCorrelates(JsonObject incident, JsonObject sparkProfile, int sparkFreshHours) {
+    static boolean sparkCorrelates(
+            JsonObject incident, JsonObject sparkProfile, int sparkFreshHours, LimitResolver limits) {
         if (sparkProfile == null || !SparkProfileFacts.isFresh(sparkProfile, sparkFreshHours)) {
             return false;
         }
@@ -371,7 +424,7 @@ public final class LagIssueBuilder {
             return false;
         }
         long diffMin = Math.abs(java.time.Duration.between(incidentAt, captured).toMinutes());
-        return diffMin <= SPARK_CORRELATION_WINDOW_MIN;
+        return diffMin <= limits.value("limit.spark.correlation_minutes");
     }
 
     private static Instant parseIncidentTime(JsonObject incident) {
@@ -385,7 +438,7 @@ public final class LagIssueBuilder {
         }
     }
 
-    private static JsonObject firstModHint(JsonObject sparkProfile) {
+    private static JsonObject firstModHint(JsonObject sparkProfile, LimitResolver limits) {
         if (sparkProfile == null || !sparkProfile.has("mod_hints")) {
             return null;
         }
@@ -396,7 +449,7 @@ public final class LagIssueBuilder {
             }
             JsonObject hint = el.getAsJsonObject();
             String modId = hint.has("mod_id") ? hint.get("mod_id").getAsString() : "";
-            if (modId.isBlank() || isVanillaMod(modId)) {
+            if (modId.isBlank() || isVanillaMod(modId, limits)) {
                 continue;
             }
             return hint;
@@ -422,7 +475,7 @@ public final class LagIssueBuilder {
         return null;
     }
 
-    private static JsonObject firstAttachedTopMod(JsonObject incident) {
+    private static JsonObject firstAttachedTopMod(JsonObject incident, LimitResolver limits) {
         JsonArray tops = attachedTopMods(incident);
         if (tops == null) {
             return null;
@@ -433,7 +486,7 @@ public final class LagIssueBuilder {
             }
             JsonObject row = el.getAsJsonObject();
             String modId = row.has("mod_id") ? row.get("mod_id").getAsString() : "";
-            if (modId.isBlank() || isVanillaMod(modId)) {
+            if (modId.isBlank() || isVanillaMod(modId, limits)) {
                 continue;
             }
             return row;
@@ -483,8 +536,12 @@ public final class LagIssueBuilder {
         return row.has("mod_id") ? row.get("mod_id").getAsString() : "mod";
     }
 
-    private static boolean isVanillaMod(String modId) {
-        return VANILLA_MODS.contains(modId.toLowerCase(Locale.ROOT));
+    private static int sparkFreshHours(LimitResolver limits) {
+        return (int) limits.value("limit.spark.fresh_hours");
+    }
+
+    private static boolean isVanillaMod(String modId, LimitResolver limits) {
+        return limits.list("list.mods.vanilla").contains(modId.toLowerCase(Locale.ROOT));
     }
 
     private static JsonObject finding(String kind, String category, String text) {
@@ -493,10 +550,6 @@ public final class LagIssueBuilder {
         o.addProperty("category", category);
         o.addProperty("text", text);
         return o;
-    }
-
-    private static String str(JsonObject o, String key) {
-        return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsString() : null;
     }
 
     public static JsonObject updateResolvedFlags(JsonObject lagIssuesBlock, double tps, double mspt,

@@ -1,0 +1,42 @@
+# The loader failed: the fatal line itself is a loader or launcher line, and no mod frame sits in the stack.
+# A launcher frame further down a log-only crash is not enough (LL4 patch 11). A crash with a mod frame is a mod
+# crash (crash.mod.runtime, 820, answers it), and a network line such as "Connection reset" is never a loader failure.
+id: crash.loader.failed
+shows_on: crashes
+priority: 810
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - not:
+        fact: crash.has_mod_frame
+        equals: true
+    # Launcher words count only at the start of the exception line (the class that was thrown), or in a fatal
+    # loader line while the server was loading. A launcher class named inside an ordinary message does not count.
+    - any:
+        - fact: crash.exception
+          regex: '(?i)^\s*(?:Exception in thread "[^"]*"\s+)?(?:Caused by:\s+)?(?:cpw\.mods\.|net\.neoforged\.fml\.|net\.neoforged\.bootstraplauncher|bootstraplauncher|fml early loading)'
+        - fact: crash.root_exception
+          regex: '(?i)^\s*(?:Exception in thread "[^"]*"\s+)?(?:Caused by:\s+)?(?:cpw\.mods\.|net\.neoforged\.fml\.|net\.neoforged\.bootstraplauncher|bootstraplauncher|fml early loading)'
+        - all:
+            - fact: crash.boot_failed
+              equals: true
+            - any:
+                - fact: crash.failure_message
+                  regex: '(?i)^\s*(?:Exception in thread "[^"]*"\s+)?(?:Caused by:\s+)?(?:cpw\.mods\.|net\.neoforged\.fml\.|net\.neoforged\.bootstraplauncher|bootstraplauncher|fml early loading)'
+                - fact: crash.summary
+                  regex: '(?i)^\s*(?:Exception in thread "[^"]*"\s+)?(?:Caused by:\s+)?(?:cpw\.mods\.|net\.neoforged\.fml\.|net\.neoforged\.bootstraplauncher|bootstraplauncher|fml early loading)'
+    - not:
+        fact: crash.text.combined
+        regex: 'connection reset'
+result:
+  type: loader
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: The mod loader itself failed.
+tests:
+  - must_match: [crash-loader-failed]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-loader-failed-near-miss-mod-frame, crash-loader-failed-near-miss-connection-reset, crash-loader-failed-near-miss-launcher-frame-only, crash-loader-failed-near-miss-message-only]

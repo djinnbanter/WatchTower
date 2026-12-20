@@ -1,0 +1,2309 @@
+{
+ "note": "LL4 task 11. Inputs in which a row or a title could be wrong, with made-up mod names. Shared by Ll4Task11Test (Java) and ll4Task11.test.mjs (DR).",
+ "installed": [
+  "alphamod",
+  "betamod",
+  "puresuffering",
+  "smoothmovement",
+  "vtweaks",
+  "bocchud",
+  "smithingtemplateviewer",
+  "irisflw"
+ ],
+ "cases": [
+  {
+   "id": "loadErrorWithNoDependencyLine",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: alphamod (alphamod) has failed to load correctly\n\t\tjava.lang.IllegalStateException: boom\n\tMod version: 1.0\n\tException message: java.lang.NullPointerException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_failed",
+   "rule": "crash.mod.load-error",
+   "primary": "alphamod",
+   "says": [
+    "alphamod"
+   ],
+   "saysNot": [
+    "dependency",
+    "missing or too old"
+   ]
+  },
+  {
+   "id": "untranslatedDependencyNameSaysItCannotTell",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: fml.modloadingissue.missingdependency\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "does not say which one"
+   ],
+   "saysNot": [
+    "MISSING EXCEPTION"
+   ],
+   "primary": "alphamod"
+  },
+  {
+   "id": "requiresLineKeepsTheDependencyKind",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 2.0 or above\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod"
+  },
+  {
+   "id": "clientClassInTheExceptionDecides",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: alphamod (alphamod) has failed to load correctly\n\t\tjava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tMod version: 1.0\n\tException message: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "saysNot": [
+    "dependency"
+   ]
+  },
+  {
+   "id": "twoFailedModsNameNeither",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: alphamod (alphamod) has failed to load correctly\n\t\tjava.lang.IllegalStateException: boom\n\tMod version: 1.0\n\tException message: java.lang.NullPointerException: x\n\n-- Mod loading issue for: betamod --\nDetails:\n\tMod file: /srv/mods/betamod-1.0.jar\n\tFailure message: betamod (betamod) has failed to load correctly\n\t\tjava.lang.IllegalStateException: boom\n\tMod version: 1.0\n\tException message: java.lang.NullPointerException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_failed",
+   "primary": null,
+   "says": [
+    "alphamod",
+    "betamod"
+   ],
+   "saysNot": [
+    "dependency"
+   ]
+  },
+  {
+   "id": "requiresWordsInChatProveNothing",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:05.000] [Server thread/INFO] [minecraft/MinecraftServer]: <Alex> Mod alphamod requires betamod 2.0 or above",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.load-dependency",
+   "rule": "crash.mod.load-error",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "requiresWordsInADiscordRelayProveNothing",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:05.000] [Server thread/WARN] [dcintegration/]: [Discord] Alex: Mod alphamod requires betamod 2.0 or above",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.load-dependency",
+   "rule": "crash.mod.load-error",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "requiresWordsInADebugRecordProveNothing",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:05.000] [main/DEBUG] [net.neoforged.fml.loading/]: Mod alphamod requires betamod 2.0 or above",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.load-dependency",
+   "rule": "crash.mod.load-error",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "requiresWordsInALaterPastedLogProveNothing",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: alphamod (alphamod) has failed to load correctly\n\t\tjava.lang.IllegalStateException: boom\n\tMod version: 1.0\n\tException message: java.lang.NullPointerException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n\n[10:00:00] [main/ERROR]: Mod alphamod requires betamod 2.0 or above\n",
+   "notRule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "configUnloadIsNoFailedLoad",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\nnet.neoforged.fml.ModLoadingException: Loading errors encountered:\n\t- alphamod (alphamod) encountered an error while dispatching the net.neoforged.fml.event.config.ModConfigEvent$Unloading event\njava.lang.NullPointerException: x\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "notRule": "crash.mod.load-error",
+   "saysNot": [
+    "failed to load"
+   ]
+  },
+  {
+   "id": "modLoadSignalAloneNamesNobody",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_failed",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "betamod",
+    "dependency"
+   ]
+  },
+  {
+   "id": "clientClass_clientPackageOfTheLoader",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoClassDefFoundError: net/neoforged/neoforge/client/event/RenderFrameEvent\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "says": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "clientClass_blaze3d",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.ClassNotFoundException: com.mojang.blaze3d.vertex.PoseStack\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "says": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "clientClass_clientMinecraft",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoClassDefFoundError: net/minecraft/client/Minecraft\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "says": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "clientClass_refusedClientClass",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.IllegalAccessError: failed to access class net.minecraft.client.Foo from class com.ex.alphamod.A\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "says": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "clientClass_refusedDist",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "says": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "anotherModsMissingClassIsNoClientClass",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoClassDefFoundError: com/ex/betamod/client/Screen\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "notRule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "saysNot": [
+    "client code",
+    "betamod"
+   ]
+  },
+  {
+   "id": "couldNotInitialiseIsNoProof",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoClassDefFoundError: Could not initialize class net.minecraft.client.Foo\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "notRule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "saysNot": [
+    "client code",
+    "betamod"
+   ]
+  },
+  {
+   "id": "aClientSideReportIsNotAServer",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoClassDefFoundError: net/minecraft/client/Minecraft\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Integrated Server (map_client.txt)\n",
+   "notRule": "crash.mod.client-on-server",
+   "saysNot": [
+    "on the server"
+   ]
+  },
+  {
+   "id": "clientClassInChatIsNoCrashCause",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:05.000] [Server thread/INFO] [minecraft/MinecraftServer]: <Alex> Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "saysNot": [
+    "client code",
+    "betamod"
+   ]
+  },
+  {
+   "id": "clientClassInADebugRecordIsNoCrashCause",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:05.000] [main/DEBUG] [some/]: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "saysNot": [
+    "client code",
+    "betamod"
+   ]
+  },
+  {
+   "id": "clientClassInADiscordRelayIsNoCrashCause",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:05.000] [Server thread/WARN] [dcintegration/]: Alex: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "saysNot": [
+    "client code",
+    "betamod"
+   ]
+  },
+  {
+   "id": "aCaughtClientClassAfterTheFailureIsNotTheCause",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:06.000] [main/ERROR] [betamod/]: could not set up screens",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.Screens.run(A.java:1)",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.client-on-server",
+   "saysNot": [
+    "client code",
+    "betamod"
+   ],
+   "primary": "alphamod"
+  },
+  {
+   "id": "onlyEventCallersNameNone",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat java.base/java.lang.Class.forName0(Native Method)\n\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)\n\tat TRANSFORMER/betamod@1.0/com.ex.betamod.Events.post(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": null,
+   "says": [
+    "cannot tell which mod"
+   ],
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "theFailedBulletIsNamedNotTheCaller",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly",
+    "\t§7java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat MC-BOOTSTRAP/fml_loader@4.0.1/net.neoforged.fml.ModLoader.waitForTask(A.java:1)",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_client_on_server",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "theDeepestCauseBlockIsNamed",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: outer\n\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\nCaused by: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "aPastedLogBelowTheReportProvesNothing",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: x\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n\n[10:00:00] [main/ERROR] [x/]: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)\n",
+   "notRule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "cutExcerptNamesTheRowOnly",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat java.base/java.lang.Class.forName0(Native Method)"
+   ],
+   "kindOf": "mod_client_on_server",
+   "primary": null,
+   "says": [
+    "cannot tell which mod"
+   ],
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "twoFailedModsOneOfThemClient",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly",
+    "\t§7java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\t- betamod (betamod) has failed to load correctly",
+    "\t§7java.lang.NullPointerException: x",
+    "\tat MC-BOOTSTRAP/fml_loader@4.0.1/net.neoforged.fml.ModLoader.waitForTask(A.java:1)",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "primary": null,
+   "says": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "hedgedFor_puresuffering",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/puresuffering@1.0/com.ex.puresuffering.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "puresuffering",
+   "says": [
+    "puresuffering loads client code on the server. Check the mod's page: if it says client only, remove it from the server's mods folder. If it also works on servers, try a version made for your Minecraft version and loader, or ask its author.",
+    "Back up the server first."
+   ],
+   "saysNot": [
+    "Remove",
+    "does not belong on a server",
+    "client-only mod"
+   ]
+  },
+  {
+   "id": "hedgedFor_smoothmovement",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/smoothmovement@1.0/com.ex.smoothmovement.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "smoothmovement",
+   "says": [
+    "smoothmovement loads client code on the server. Check the mod's page: if it says client only, remove it from the server's mods folder. If it also works on servers, try a version made for your Minecraft version and loader, or ask its author.",
+    "Back up the server first."
+   ],
+   "saysNot": [
+    "Remove",
+    "does not belong on a server",
+    "client-only mod"
+   ]
+  },
+  {
+   "id": "hedgedFor_vtweaks",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/vtweaks@1.0/com.ex.vtweaks.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "vtweaks",
+   "says": [
+    "vtweaks loads client code on the server. Check the mod's page: if it says client only, remove it from the server's mods folder. If it also works on servers, try a version made for your Minecraft version and loader, or ask its author.",
+    "Back up the server first."
+   ],
+   "saysNot": [
+    "Remove",
+    "does not belong on a server",
+    "client-only mod"
+   ]
+  },
+  {
+   "id": "removeFor_bocchud",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/bocchud@1.0/com.ex.bocchud.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "bocchud",
+   "says": [
+    "bocchud is a client-only mod",
+    "Back up the server first."
+   ],
+   "saysNot": [
+    "Try another version"
+   ]
+  },
+  {
+   "id": "removeFor_smithingtemplateviewer",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/smithingtemplateviewer@1.0/com.ex.smithingtemplateviewer.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "smithingtemplateviewer",
+   "says": [
+    "smithingtemplateviewer is a client-only mod",
+    "Back up the server first."
+   ],
+   "saysNot": [
+    "Try another version"
+   ]
+  },
+  {
+   "id": "removeFor_irisflw",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/irisflw@1.0/com.ex.irisflw.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "irisflw",
+   "says": [
+    "irisflw is a client-only mod",
+    "Back up the server first."
+   ],
+   "saysNot": [
+    "Try another version"
+   ]
+  },
+  {
+   "id": "stopAfterDoneIsARow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "done": true,
+   "kindOf": "mod_runtime",
+   "primary": "alphamod"
+  },
+  {
+   "id": "stopAfterDoneWithNoModFrameNamesNone",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "done": true,
+   "primary": null
+  },
+  {
+   "id": "stopAfterDoneIgnoresWhatComesLater",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [betamod/]: other",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000"
+   ],
+   "done": true,
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "stopAfterDoneIgnoresACaughtErrorBefore",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:12.000] [Server thread/ERROR] [betamod/]: caught",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000"
+   ],
+   "done": true,
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "aCrashReportFileKeepsTheLogRowAway",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000"
+   ],
+   "done": true,
+   "reportPresent": true,
+   "row": false
+  },
+  {
+   "id": "stopMarkerWithoutAnnouncementIsNoRow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)"
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "announcementAloneOnAHealthyServerIsNoRow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "executingTaskAloneIsNoRow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/BlockableEventLoop]: Error executing task on Server",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "stopMarkerInChatIsNoRow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/INFO] [minecraft/MinecraftServer]: <Alex> Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000"
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "stopMarkerInADebugRecordIsNoRow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/DEBUG] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000"
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "stopMarkerOfAnotherLoggerIsNoRow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [betamod/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000"
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "stopMarkerOfAnOlderBootIsNoRow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000",
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\""
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "aReportInTheLogNeedsTheStopMarker",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [betamod/]: ---- Minecraft Crash Report ----",
+    "Description: Ticking entity",
+    "",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:22.000] [Server thread/ERROR] [minecraft/MinecraftServer]: This crash report has been saved to: crash.txt"
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "configTooEarlyNamesTheFirstMod",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "config-too-early",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "configTooEarlyInALibraryNamesNone",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/kotlinforforge@1.0/thedarkcolour.kotlinforforge.K.get(K.kt:1)",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "config-too-early",
+     "warning",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "configTooEarlyBehindTheEventBusNamesNone",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "config-too-early",
+     "warning",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "configTooEarlyEndsAtTheNextRecord",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "[30Nov2026 10:00:04.000] [main/ERROR] [y/]: other",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "config-too-early",
+     "warning",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "configTooEarlyInChat",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [Server thread/INFO] [minecraft/MinecraftServer]: <Alex> java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "configTooEarlyInAnInfoRecord",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "configTooEarlyInADebugRecord",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/DEBUG] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "configTooEarlyInADiscordRelay",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [Server thread/WARN] [dcintegration/]: Alex: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "skippedMixinIsInfo",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/Gui (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER)",
+    "[30Nov2026 10:00:04.000] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.gui.Gui was not found alphamod.mixins.json:GuiMixin from mod alphamod"
+   ],
+   "hits": [
+    [
+     "client-class-skipped",
+     "info",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "clientClassWithAStackStaysAWarning",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [net.neoforged.neoforge.common/]: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "clientClassWithOnlyTheEventBusNamesNone",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [net.neoforged.neoforge.common/]: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat java.base/java.lang.Class.forName0(Native Method)",
+    "\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "clientClassInChatRaisesNothing",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [Server thread/INFO] [minecraft/MinecraftServer]: <Alex> Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "clientClassInAnInfoRecordRaisesNothing",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [x/]: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "clientClassInADebugRecordRaisesNothing",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/DEBUG] [x/]: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "minecraftLoggerIsNoMod",
+   "kind": "modline",
+   "line": "[30Nov2026 10:00:03.000] [main/ERROR] [minecraft/]: something",
+   "mod": null
+  },
+  {
+   "id": "neoforgeIsNoMod",
+   "kind": "modline",
+   "line": "\tglodium (version 1.21-2.2-neoforge -> MISSING)",
+   "mod": "not:neoforge"
+  },
+  {
+   "id": "kubejsMixinWarningIsNoScriptError",
+   "kind": "modline",
+   "line": "[30Nov2026 10:00:03.000] [main/WARN] [mixin/]: Error loading class: dev/latvian/mods/kubejs/recipe/RecipesEventJS (java.lang.ClassNotFoundException: x)",
+   "mod": "not:kubejs"
+  },
+  {
+   "id": "kubejsDebugLineIsNoScriptError",
+   "kind": "modline",
+   "line": "[30Nov2026 10:00:03.000] [modloading-worker-0/DEBUG] [net.neoforged.fml.javafmlmod.AutomaticEventSubscriber/LOADING]: Subscribing KubeJSExceptionHandler",
+   "mod": "not:kubejs"
+  },
+  {
+   "id": "kubejsErrorLineStaysAScriptError",
+   "kind": "modline",
+   "line": "[30Nov2026 10:00:03.000] [Server thread/ERROR] [KubeJS Server/]: a.js#1: Error occurred while running",
+   "mod": "kubejs"
+  },
+  {
+   "id": "aRealClientClassErrorBeforeASkippedMixin",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:04.000] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.gui.Gui was not found betamod.mixins.json:GuiMixin from mod betamod"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "aRealClientClassErrorLongBeforeASkippedMixin",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 0",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 1",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 2",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 3",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 4",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 5",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 6",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 7",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 8",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 9",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 10",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 11",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 12",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 13",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 14",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 15",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 16",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 17",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 18",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 19",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 20",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 21",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 22",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 23",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 24",
+    "[30Nov2026 10:00:04.000] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.gui.Gui was not found betamod.mixins.json:GuiMixin from mod betamod"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "aSkippedMixinBorrowsNoFrameOfTheNextRecord",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/Gui (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER)",
+    "[30Nov2026 10:00:04.000] [Server thread/ERROR] [y/]: other",
+    "java.lang.NullPointerException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "aSkippedMixinNeedsTheTargetInTheNextRecord",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/Gui (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER)",
+    "[30Nov2026 10:00:04.000] [main/INFO] [x/]: line 0",
+    "[30Nov2026 10:00:04.000] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.gui.Gui was not found betamod.mixins.json:GuiMixin from mod betamod"
+   ],
+   "hits": []
+  },
+  {
+   "id": "clientClassOfTheMainErrorIsNamedFromItsStream",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [net.neoforged.neoforge.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [minecraft/LoggedPrintStream]: [STDERR]: Exception in thread \"main\" java.lang.reflect.InvocationTargetException",
+    "[30Nov2026 10:00:03.000] [main/INFO] [minecraft/LoggedPrintStream]: [STDERR]: Caused by: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [minecraft/LoggedPrintStream]: [STDERR]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:03.000] [main/INFO] [minecraft/LoggedPrintStream]: [STDERR]: \tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "aLineOfAChatStreamRaisesNothing",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [Server thread/INFO] [minecraft/MinecraftServer]: [STDERR]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "anOutStreamRaisesNothing",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [minecraft/LoggedPrintStream]: [STDOUT]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "aRecordWithALocalDateEndsTheOneBefore",
+   "kind": "known",
+   "lines": [
+    "[30.11.2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "[30нояб.2026 10:00:04.000] [main/ERROR] [y/]: other",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "config-too-early",
+     "warning",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "eventCallerInALogIsNotNamed",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat java.base/java.lang.Class.forName0(Native Method)",
+    "\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.Events.post(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": null,
+   "says": [
+    "cannot tell which mod"
+   ],
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "eventCallerInAStoppedServerIsNotNamed",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat java.base/java.lang.Class.forName0(Native Method)",
+    "\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.Events.post(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "done": true,
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": null,
+   "says": [
+    "cannot tell which mod"
+   ],
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "anotherModsMixinHandlerOnTopNamesTheHandlersMod",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Foo.handler$abc000$betamod$hook(Foo.java:1)\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": "betamod",
+   "says": [
+    "betamod"
+   ],
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "anotherModsMixinHandlerOnTopNamesTheHandlersModInALog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Foo.handler$abc000$betamod$hook(Foo.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000"
+   ],
+   "done": true,
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": "betamod",
+   "says": [
+    "betamod"
+   ],
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "aCutCauseBehindTheBusNamesNone",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: outer\n\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\nCaused by: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat java.base/java.lang.Class.forName0(Native Method)\n\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)\n\t... 5 more\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "rule": "crash.mod.client-on-server",
+   "primary": null,
+   "says": [
+    "cannot tell which mod"
+   ],
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "theHandlerAboveTheBusIsNamed",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)\n\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "aBulletIsNamedEvenBehindTheBus",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly",
+    "\t§7java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat java.base/java.lang.Class.forName0(Native Method)",
+    "\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)"
+   ],
+   "kindOf": "mod_client_on_server",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "anotherFailureBehindTheBusNamesNone",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: x\n\tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:1)\n\tat TRANSFORMER/betamod@1.0/com.ex.betamod.Events.post(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "client code"
+   ]
+  },
+  {
+   "id": "aTooNewModIsNotToldAsTooOldReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above, and below 2.0\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "1.0 or newer and below 2.0",
+    "the server has 3.0"
+   ],
+   "saysNot": [
+    "Update betamod",
+    "Install or update",
+    "missing or too old"
+   ]
+  },
+  {
+   "id": "aTooNewModIsNotToldAsTooOldLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod 1.0 or above, and below 2.0",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "1.0 or newer and below 2.0",
+    "the server has 3.0"
+   ],
+   "saysNot": [
+    "Update betamod",
+    "Install or update",
+    "missing or too old"
+   ]
+  },
+  {
+   "id": "aClosedRangeIsReadWholeReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above, and 2.0 or below\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "1.0 or newer and 2.0 or older",
+    "the server has 3.0"
+   ],
+   "saysNot": [
+    "Update betamod"
+   ]
+  },
+  {
+   "id": "aClosedRangeIsReadWholeLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod 1.0 or above, and 2.0 or below",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "1.0 or newer and 2.0 or older",
+    "the server has 3.0"
+   ],
+   "saysNot": [
+    "Update betamod"
+   ]
+  },
+  {
+   "id": "aRangeOfAMissingModIsReadWholeReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above, and below 2.0\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "betamod is not installed",
+    "Put a betamod version in mods/ that is 1.0 or newer and below 2.0"
+   ],
+   "saysNot": [
+    "Update betamod"
+   ]
+  },
+  {
+   "id": "aRangeOfAMissingModIsReadWholeLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod 1.0 or above, and below 2.0",
+    "\t§7Currently, betamod is not installed",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "betamod is not installed",
+    "Put a betamod version in mods/ that is 1.0 or newer and below 2.0"
+   ],
+   "saysNot": [
+    "Update betamod"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_anyReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod any\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod any; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_anyLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod any",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod any; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_belowReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod below 2.0\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod below 2.0; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_belowLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod below 2.0",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod below 2.0; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_orBelowReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 2.0 or below\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod 2.0 or below; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_orBelowLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod 2.0 or below",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod 2.0 or below; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_aboveReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod above 3.5\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod above 3.5; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_aboveLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod above 3.5",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod above 3.5; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_betweenReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod between 1.0 and 2.0 (exclusive)\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod between 1.0 and 2.0 (exclusive); ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_betweenLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod between 1.0 and 2.0 (exclusive)",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod between 1.0 and 2.0 (exclusive); ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_exactReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.5\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod 1.5; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_exactLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod 1.5",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod 1.5; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_twoReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above, and below 1.5, 2.0 or above, and below 2.5\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod 1.0 or above, and below 1.5, 2.0 or above, and below 2.5; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_twoLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod 1.0 or above, and below 1.5, 2.0 or above, and below 2.5",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod requires betamod 1.0 or above, and below 1.5, 2.0 or above, and below 2.5; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_onlySupportsReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod only supports betamod 4.0 or above\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod only supports betamod 4.0 or above; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aWordingThatIsNotReadIsQuoted_onlySupportsLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r only supports betamod 4.0 or above",
+    "\t§7Currently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Mod alphamod only supports betamod 4.0 or above; ",
+    "Currently, betamod is 3.0",
+    "Back up the server first.",
+    "matches what the log asks for"
+   ],
+   "saysNot": [
+    "Update",
+    "or newer",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aMissingModWithNoRangeIsQuotedReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod any\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Currently, betamod is not installed"
+   ],
+   "saysNot": [
+    "Update"
+   ]
+  },
+  {
+   "id": "aMissingModWithNoRangeIsQuotedLog",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- Mod §ealphamod§r requires betamod any",
+    "\t§7Currently, betamod is not installed",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "rule": "crash.mod.load-dependency",
+   "primary": "alphamod",
+   "says": [
+    "Currently, betamod is not installed"
+   ],
+   "saysNot": [
+    "Update"
+   ]
+  },
+  {
+   "id": "theOlderNameOfADependencyFailure",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: fml.modloading.missingdependency\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "primary": "alphamod",
+   "says": [
+    "does not say which one"
+   ],
+   "saysNot": [
+    "fml.",
+    "MISSING EXCEPTION"
+   ]
+  },
+  {
+   "id": "aPlatformRangeIsNoModToInstall",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires neoforge 21.1.0 or above, and below 21.2\n\t\tCurrently, neoforge is 21.4\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "primary": "alphamod",
+   "says": [
+    "NeoForge 21.1.0 or newer and below 21.2"
+   ],
+   "saysNot": [
+    "mods/"
+   ]
+  },
+  {
+   "id": "aPlatformWordingThatIsNotReadIsNoModToInstall",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires minecraft 1.21.1\n\t\tCurrently, minecraft is 1.21.4\n\tMod version: 1.0\n\tException message: MISSING EXCEPTION MESSAGE\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "primary": "alphamod",
+   "says": [
+    "made for this server"
+   ],
+   "saysNot": [
+    "Install or change"
+   ]
+  },
+  {
+   "id": "aReadNeedStandsNextToAQuotedOne",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "\t- Mod alphamod requires betamod 1.0 or above",
+    "\tCurrently, betamod is not installed",
+    "\t- Mod gammamod only supports deltamod 2.0 or above",
+    "\tCurrently, deltamod is 1.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "primary": "alphamod",
+   "says": [
+    "alphamod needs betamod 1.0 or newer (not installed)",
+    "Mod gammamod only supports deltamod 2.0 or above; Currently, deltamod is 1.0"
+   ],
+   "saysNot": [
+    "Update deltamod",
+    "deltamod 2.0 or newer"
+   ]
+  },
+  {
+   "id": "twoNeedsOfTwoModsNameNone",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "\t- Mod alphamod requires betamod 1.0 or above, and below 2.0",
+    "\tCurrently, betamod is 3.0",
+    "\t- Mod gammamod requires betamod any",
+    "\tCurrently, betamod is 3.0",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "primary": null,
+   "says": [
+    "1.0 or newer and below 2.0",
+    "Mod gammamod requires betamod any"
+   ],
+   "saysNot": [
+    "Update"
+   ]
+  },
+  {
+   "id": "aConsolePrefixKeepsBothLines",
+   "kind": "log",
+   "lines": [
+    "19.11 02:52:16 [Server] INFO net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "19.11 02:52:16 [Server] INFO - Mod alphamod requires betamod 1.5.0 or above",
+    "19.11 02:52:16 [Server] INFO Currently, betamod is not installed",
+    "19.11 02:52:16 [Server] INFO - Mod gammamod only supports deltamod 1.21-2.0.0 or above",
+    "19.11 02:52:16 [Server] INFO Currently, deltamod is 1.21-1.2.24"
+   ],
+   "kindOf": "mod_load_dependency",
+   "primary": "alphamod",
+   "says": [
+    "alphamod needs betamod 1.5.0 or newer (not installed)",
+    "Mod gammamod only supports deltamod 1.21-2.0.0 or above; Currently, deltamod is 1.21-1.2.24"
+   ],
+   "saysNot": [
+    "Update"
+   ]
+  },
+  {
+   "id": "aRemovedModIsNotNamed",
+   "kind": "modline",
+   "line": "\talphamod (version 0.1.1 -> MISSING)",
+   "mod": null
+  },
+  {
+   "id": "aRemovedModWithNoVersionIsNotNamed",
+   "kind": "modline",
+   "line": "\talphamod -> MISSING",
+   "mod": null
+  },
+  {
+   "id": "aRemovedBlockNamesItsNamespace",
+   "kind": "modline",
+   "line": "\talphamod:old_block -> MISSING",
+   "mod": "alphamod"
+  },
+  {
+   "id": "aLoadReportOfAClientIsNotAServer_neoforgeclient",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: alphamod (alphamod) has failed to load correctly\n\t\tjava.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing\n\tMod version: 1.0\n\tException message: java.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tModLauncher launch target: neoforgeclient\n",
+   "primary": "alphamod",
+   "notRule": "crash.mod.client-on-server",
+   "saysNot": [
+    "on the server"
+   ]
+  },
+  {
+   "id": "aLoadReportOfAClientIsNotAServer_forgeclient",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: alphamod (alphamod) has failed to load correctly\n\t\tjava.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing\n\tMod version: 1.0\n\tException message: java.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tModLauncher launch target: forgeclient\n",
+   "primary": "alphamod",
+   "notRule": "crash.mod.client-on-server",
+   "saysNot": [
+    "on the server"
+   ]
+  },
+  {
+   "id": "aLoadReportOfAClientIsNotAServer_fmlclient",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: alphamod (alphamod) has failed to load correctly\n\t\tjava.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing\n\tMod version: 1.0\n\tException message: java.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tModLauncher launch target: fmlclient\n",
+   "primary": "alphamod",
+   "notRule": "crash.mod.client-on-server",
+   "saysNot": [
+    "on the server"
+   ]
+  },
+  {
+   "id": "aLoadReportOfAServerStaysAServer",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: alphamod (alphamod) has failed to load correctly\n\t\tjava.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing\n\tMod version: 1.0\n\tException message: java.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tModLauncher launch target: neoforgeserver\n",
+   "kindOf": "mod_client_on_server",
+   "primary": "alphamod"
+  },
+  {
+   "id": "aClientLogIsNotAServer",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "[30Nov2026 10:00:01.000] [Render thread/INFO] [x/]: Backend library: LWJGL",
+    "java.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.client-on-server",
+   "saysNot": [
+    "on the server"
+   ]
+  },
+  {
+   "id": "aClientLogByItsLaunchTargetIsNotAServer",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclient, --version, 1]",
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "notRule": "crash.mod.client-on-server",
+   "saysNot": [
+    "on the server"
+   ]
+  },
+  {
+   "id": "aRenderThreadWordInChatLeavesItAServer",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "java.lang.NoClassDefFoundError: net/minecraft/client/renderer/OldThing",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "[30Nov2026 10:00:05.000] [Server thread/INFO] [minecraft/MinecraftServer]: <Alex> [Render thread/INFO]",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_client_on_server",
+   "primary": "alphamod"
+  },
+  {
+   "id": "aForgeClassOnNeoForgeIsNoClientClass",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoClassDefFoundError: net/minecraftforge/client/event/ModelEvent\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "notRule": "crash.mod.client-on-server",
+   "primary": "alphamod",
+   "saysNot": [
+    "client code"
+   ]
+  },
+  {
+   "id": "aThrownClassOfAnyNameStopsTheServer",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "com.ex.alphamod.ServerStop: no more",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "done": true,
+   "primary": "alphamod"
+  },
+  {
+   "id": "aPlainWordAfterTheStopLineIsNoRow",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "server stopped by the owner",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "done": true,
+   "row": false
+  },
+  {
+   "id": "aQuotedNeedGetsItsOwnVersionFirst_Below",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires deltamod below 6.0\n\t\tCurrently, deltamod is 6.1\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "Mod gammamod requires deltamod below 6.0; Currently, deltamod is 6.1",
+    "betamod"
+   ],
+   "saysNot": [
+    "; Currently, betamod"
+   ]
+  },
+  {
+   "id": "aQuotedNeedGetsItsOwnVersionLast_Below",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires deltamod below 6.0\n\t\tCurrently, deltamod is 6.1\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "Mod gammamod requires deltamod below 6.0; Currently, deltamod is 6.1",
+    "betamod"
+   ],
+   "saysNot": [
+    "; Currently, betamod"
+   ]
+  },
+  {
+   "id": "aQuotedNeedGetsItsOwnVersionFirst_OnlySupports",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod only supports deltamod 6.0 or above\n\t\tCurrently, deltamod is 6.1\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "Mod gammamod only supports deltamod 6.0 or above; Currently, deltamod is 6.1",
+    "betamod"
+   ],
+   "saysNot": [
+    "; Currently, betamod"
+   ]
+  },
+  {
+   "id": "aQuotedNeedGetsItsOwnVersionLast_OnlySupports",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod only supports deltamod 6.0 or above\n\t\tCurrently, deltamod is 6.1\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "Mod gammamod only supports deltamod 6.0 or above; Currently, deltamod is 6.1",
+    "betamod"
+   ],
+   "saysNot": [
+    "; Currently, betamod"
+   ]
+  },
+  {
+   "id": "aQuotedNeedGetsItsOwnVersionFirst_Any",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires deltamod any\n\t\tCurrently, deltamod is 6.1\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "Mod gammamod requires deltamod any; Currently, deltamod is 6.1",
+    "betamod"
+   ],
+   "saysNot": [
+    "; Currently, betamod"
+   ]
+  },
+  {
+   "id": "aQuotedNeedGetsItsOwnVersionLast_Any",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires deltamod any\n\t\tCurrently, deltamod is 6.1\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "Mod gammamod requires deltamod any; Currently, deltamod is 6.1",
+    "betamod"
+   ],
+   "saysNot": [
+    "; Currently, betamod"
+   ]
+  },
+  {
+   "id": "twoQuotedNeedsNextToAReadOneEachGetTheirOwnVersion",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires deltamod below 6.0\n\t\tCurrently, deltamod is 6.1\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires betamod below 2.0\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires zetamod 1.0 or above\n\t\tCurrently, zetamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "deltamod below 6.0; Currently, deltamod is 6.1",
+    "betamod below 2.0; Currently, betamod is 3.0"
+   ],
+   "saysNot": [
+    "; Currently, zetamod"
+   ]
+  },
+  {
+   "id": "twoQuotedNeedsOfTwoModsAreBothListed",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires deltamod below 6.0\n\t\tCurrently, deltamod is 6.1\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod below 2.0\n\t\tCurrently, betamod is 3.0\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "deltamod below 6.0",
+    "betamod below 2.0"
+   ],
+   "saysNot": [
+    "6.0; Currently, betamod"
+   ]
+  },
+  {
+   "id": "twoQuotedNeedsInALogEachGetTheirOwnVersion",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:02.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed",
+    "\t- Mod gammamod requires deltamod below 6.0",
+    "\t\tCurrently, deltamod is 6.1",
+    "\t- Mod gammamod requires betamod below 2.0",
+    "\t\tCurrently, betamod is 3.0",
+    "\t- Mod alphamod requires zetamod 1.0 or above",
+    "\tCurrently, zetamod is not installed",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "kindOf": "mod_load_dependency",
+   "saysNot": [
+    "6.0; Currently, betamod",
+    "2.0; Currently, deltamod",
+    "; Currently, zetamod"
+   ]
+  },
+  {
+   "id": "aQuotedNeedWithNoVersionLineGetsNone",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires deltamod below 6.0\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "Mod gammamod requires deltamod below 6.0"
+   ],
+   "saysNot": [
+    "; Currently"
+   ]
+  },
+  {
+   "id": "anIdThatOnlyStartsTheSameGetsNone",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Mod loading issue for: alphamod --\nDetails:\n\tMod file: /srv/mods/alphamod-1.0.jar\n\tFailure message: Mod alphamod requires betamod 1.0 or above\n\t\tCurrently, betamod is not installed\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: gammamod --\nDetails:\n\tMod file: /srv/mods/gammamod-1.0.jar\n\tFailure message: Mod gammamod requires delta below 6.0\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- Mod loading issue for: epsmod --\nDetails:\n\tMod file: /srv/mods/epsmod-1.0.jar\n\tFailure message: Mod epsmod requires deltamod 1.0 or above\n\t\tCurrently, deltamod is 0.5\n\tMod version: 1.0\n\tException message: net.neoforged.fml.ModLoadingException: x\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "mod_load_dependency",
+   "says": [
+    "Mod gammamod requires delta below 6.0"
+   ],
+   "saysNot": [
+    "; Currently"
+   ]
+  },
+  {
+   "id": "clientClassInAPrintedStackIsNamed",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.X.y(X.java:1)",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "clientClassOfAnUncaughtThreadIsNamed",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.ThreadGroup:uncaughtException:1083]: Exception in thread \"Thread-5\" java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable$WrappedPrintStream:println:776]: \tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.X.y(X.java:1)",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable$WrappedPrintStream:println:776]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "clientClassInABarePrintedStackIsNamed_slash",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "clientClassInABarePrintedStackIsNamed_noSlash",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "clientClassInAPrintedErrorStackIsNamed",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/ERROR] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "aPrintedNextRecordLendsNoFrame",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: java.lang.NullPointerException: y",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "configTooEarlyInAPrintedStackIsNamed",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "config-too-early",
+     "warning",
+     "alphamod"
+    ]
+   ]
+  },
+  {
+   "id": "aPrintedOutStreamRaisesNothing",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDOUT/]: [java.lang.Throwable:printStackTrace:651]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDOUT/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "aPrintedChatLineRaisesNothing",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: <Alex> Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "aMessageThatOnlyShowsTheStreamNameRaisesNothing",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [Server thread/INFO] [minecraft/MinecraftServer]: [STDERR/]: [java.lang.Throwable:printStackTrace:651]: java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": []
+  },
+  {
+   "id": "luckpermsInAPrintedStackIsNamed",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: java.lang.IllegalStateException: Capability has not been initialised",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.X.y(X.java:1)",
+    "[30Nov2026 10:00:03.000] [main/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: \tat TRANSFORMER/luckperms@5.4/me.lucko.luckperms.neoforge.A.b(A.java:1)"
+   ],
+   "hits": [
+    [
+     "luckperms-capability",
+     "warning",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "aClassAskedForByNameNamesNobody",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)",
+    "\tat java.base/java.lang.Class.forName0(Native Method)",
+    "\tat java.base/java.lang.Class.forName(Class.java:534)",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "aFrameAboveTheNameIsStillNamed",
+   "kind": "known",
+   "lines": [
+    "[30Nov2026 10:00:03.000] [main/ERROR] [x/]: failed",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)",
+    "\tat java.base/java.lang.Class.forName0(Native Method)",
+    "\tat java.base/java.lang.Class.forName(Class.java:534)",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)"
+   ],
+   "hits": [
+    [
+     "client-on-server",
+     "warning",
+     "betamod"
+    ]
+   ]
+  },
+  {
+   "id": "aReportOfAClassAskedForByNameNamesNobody",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat java.base/java.lang.Class.forName0(Native Method)\n\tat java.base/java.lang.Class.forName(Class.java:534)\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "alphamod loads",
+    "client code in alphamod"
+   ]
+  },
+  {
+   "id": "aReportWithAFrameAboveTheNameIsStillNamed",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/betamod@1.0/com.ex.betamod.A.run(A.java:1)\n\tat java.base/java.lang.Class.forName0(Native Method)\n\tat java.base/java.lang.Class.forName(Class.java:534)\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "betamod"
+  },
+  {
+   "id": "aPlainFailureBehindAClassNameNamesNone",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-11-30 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: x\n\tat java.base/java.lang.Class.forName0(Native Method)\n\tat java.base/java.lang.Class.forName(Class.java:534)\n\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)\n\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- Head --\nThread: Server thread\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null
+  },
+  {
+   "id": "aLogOfAClassAskedForByNameNamesNobody",
+   "kind": "log",
+   "lines": [
+    "[30Nov2026 10:00:00.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver]",
+    "[30Nov2026 10:00:10.000] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.345s)! For help, type \"help\"",
+    "[30Nov2026 10:00:20.000] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/Gui for invalid dist DEDICATED_SERVER",
+    "\tat java.base/java.lang.Class.forName0(Native Method)",
+    "\tat java.base/java.lang.Class.forName(Class.java:534)",
+    "\tat TRANSFORMER/alphamod@1.0/com.ex.alphamod.A.run(A.java:1)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(A.java:1)",
+    "[30Nov2026 10:00:21.000] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 00000000-0000-0000-0000-000000000000",
+    "[30Nov2026 10:00:30.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "alphamod loads"
+   ]
+  }
+ ]
+}

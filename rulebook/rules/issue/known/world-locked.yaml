@@ -1,0 +1,31 @@
+# The world folder is locked. A boot that ends with Failed to start the minecraft server at ERROR level raises no crash row, so the lock error never reaches crash.text.scan; this row covers it.
+id: issue.known.world-locked
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.world-locked
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "The world folder is locked by another server or program"
+  summary: "The server could not lock the world folder, so another copy of the server is probably using it."
+  fix_steps:
+    - "Check whether another copy of the server is still running on this world folder: a second console, a panel start button pressed twice, or an old process after a crash."
+    - "Stop that copy from its own console and wait until it has fully exited, then start the server again."
+    - "If nothing else runs and it still says locked, check the folder's owner and permissions. Start the server as the same user every time."
+    - "Do not delete session.lock while any copy might still be running. Two servers on one world will damage it. Copy the world folder before you delete anything."
+tests:
+  - must_match: [known-world-locked]
+  - must_not_match: [known-world-locked-near-miss]

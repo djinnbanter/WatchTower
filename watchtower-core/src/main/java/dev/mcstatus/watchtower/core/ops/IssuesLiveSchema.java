@@ -23,6 +23,16 @@ public final class IssuesLiveSchema {
     public static final String ENRICHED_AT = "enriched_at";
     public static final String RESOLVED_AT = "resolved_at";
 
+    /** Lifecycle fields. Each is written only when set. */
+    public static final String WINDOW = "window";
+    public static final String CLEAR_PASSES = "clear_passes";
+    public static final String CLEAR_SINCE = "clear_since";
+    public static final String RESOLVED_REASON = "resolved_reason";
+    public static final String SUPERSEDED_BY = "superseded_by";
+    public static final String SUPPRESSED_BY = "suppressed_by";
+    /** Join-clinic rows only: the players behind the row, newest first, at most 20. */
+    public static final String PLAYERS = "players";
+
     public static final String STATUS_OPEN = "open";
     public static final String STATUS_REVIEWED = "reviewed";
     public static final String STATUS_SUPPRESSED = "suppressed";

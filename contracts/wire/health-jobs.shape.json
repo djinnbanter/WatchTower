@@ -1,0 +1,23 @@
+{
+  "route": "/api/health/jobs",
+  "fields": {
+    "all_running": ["boolean"],
+    "dropped_line": ["string"],
+    "failed_count": ["number"],
+    "jobs": ["array"],
+    "jobs[]": ["object"],
+    "jobs[].failures": ["number"],
+    "jobs[].kind": ["string"],
+    "jobs[].label": ["string"],
+    "jobs[].last_error": {"types":["string"],"optional":true},
+    "jobs[].last_error_at": {"types":["string"],"optional":true},
+    "jobs[].last_ok_at": {"types":["string"],"optional":true},
+    "jobs[].line": {"types":["string"],"optional":true},
+    "jobs[].name": ["string"],
+    "jobs[].owner": ["string"],
+    "jobs[].runs": ["number"],
+    "jobs[].state": ["string"],
+    "storage_dropped_rollups": ["number"],
+    "summary": ["string"]
+  }
+}

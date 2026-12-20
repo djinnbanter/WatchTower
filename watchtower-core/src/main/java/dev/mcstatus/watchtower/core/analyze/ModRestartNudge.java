@@ -50,6 +50,21 @@ public final class ModRestartNudge {
         return toMeta(pendingOrNull, true);
     }
 
+    /**
+     * Read the stored pending state and clear it once the JVM booted after the change. Shared by the Overview
+     * meta and the mod mutate status route so the "restart owed" state drops the same way in both.
+     */
+    public static JsonObject readAndClear(java.nio.file.Path statePath, long bootEpochSec) throws java.io.IOException {
+        JsonObject pending = dev.mcstatus.watchtower.core.report.state.StateManager.getModRestartPending(statePath);
+        JsonObject nudge = maybeClear(pending, bootEpochSec);
+        if (!nudge.get("active").getAsBoolean()
+                && pending.has("jars")
+                && pending.getAsJsonArray("jars").size() > 0) {
+            dev.mcstatus.watchtower.core.report.state.StateManager.setModRestartPending(statePath, new JsonObject());
+        }
+        return nudge;
+    }
+
     public static JsonObject toMeta(JsonObject pendingOrNull, boolean forceActive) {
         if (pendingOrNull == null) {
             return inactive();

@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.intel.IntelligencePackCatalog;
 import dev.mcstatus.watchtower.core.intel.IntelligencePackSchema;
 import dev.mcstatus.watchtower.core.ops.IssuesLiveRecord;
+import dev.mcstatus.watchtower.core.ops.LiveRuleSupport;
 import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
 import org.junit.jupiter.api.Test;
 
@@ -25,17 +26,17 @@ class SoftHangConditionTest {
         soft.addProperty(OpsCacheSchema.SOFT_HANG_STARTED_AT, "2026-08-02T00:00:00Z");
         cache.add(OpsCacheSchema.SOFT_HANG, soft);
 
-        List<IssuesLiveRecord> on = SoftHangCondition.detect(cache);
-        assertEquals("SOFT_HANG", on.get(0).normalizedKey());
+        List<IssuesLiveRecord> on = LiveRuleSupport.raise(cache);
+        assertEquals("issue.server.soft-hang", on.get(0).id());
         assertEquals("critical", on.get(0).severity());
         assertTrue(on.get(0).message().contains("48s"));
 
         soft.addProperty(OpsCacheSchema.SOFT_HANG_ACTIVE, false);
-        assertTrue(SoftHangCondition.detect(cache).isEmpty());
+        assertTrue(LiveRuleSupport.raise(cache).isEmpty());
     }
 
     @Test
-    void packReplacesSoftHangWords() {
+    void packNoLongerReplacesSoftHangWords() {
         IntelligencePackCatalog.install(new IntelligencePackSchema.LoadResult(
                 "published", "2",
                 java.util.List.of(new IntelligencePackSchema.Rule(
@@ -51,13 +52,13 @@ class SoftHangConditionTest {
             soft.addProperty(OpsCacheSchema.SOFT_HANG_STARTED_AT, "2026-08-02T00:00:00Z");
             cache.add(OpsCacheSchema.SOFT_HANG, soft);
 
-            List<IssuesLiveRecord> on = SoftHangCondition.detect(cache);
-            assertEquals("SOFT_HANG", on.get(0).normalizedKey());
+            List<IssuesLiveRecord> on = LiveRuleSupport.raise(cache);
+            assertEquals("issue.server.soft-hang", on.get(0).id());
             assertEquals("critical", on.get(0).severity());
-            assertEquals("Pack summary.", on.get(0).message());
+            assertEquals("Server tick frozen for 48s (phase: ticking)", on.get(0).message());
 
             soft.addProperty(OpsCacheSchema.SOFT_HANG_ACTIVE, false);
-            assertTrue(SoftHangCondition.detect(cache).isEmpty());
+            assertTrue(LiveRuleSupport.raise(cache).isEmpty());
         } finally {
             IntelligencePackCatalog.clearActive();
         }

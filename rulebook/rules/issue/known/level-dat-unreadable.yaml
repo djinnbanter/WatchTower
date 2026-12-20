@@ -1,0 +1,31 @@
+# Old wording only (Exception reading <path>level.dat). The newer Paper wording is not verified and is not read.
+id: issue.known.level-dat-unreadable
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.level-dat-unreadable
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "The server could not read level.dat"
+  summary: "The server could not read a level.dat file, so the world may be damaged. This is a guess from older server versions; the wording on 1.21 is not verified."
+  fix_steps:
+    - "Stop the server and make a full copy of the whole world folder first."
+    - "If you have a backup you trust, restore the whole world folder from it. Restoring only level.dat can leave the world half-new."
+    - "With no backup: on the copy only, rename level.dat to level.dat.bad, rename level.dat_old to level.dat, and start the copy. Never do this on the only copy."
+    - "If the line names a custom dimension folder (a world made by a plugin or mod), check that the folder holds a level.dat at all before you assume damage."
+tests:
+  - must_match: [known-level-dat-unreadable]
+  - must_not_match: [known-level-dat-unreadable-near-miss]

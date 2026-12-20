@@ -1,0 +1,34 @@
+# A grouped item keyed by player name (lower case). Fires from three different names. No time window.
+id: issue.known.login-invalid-session
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.login-invalid-session
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      at_least: 3
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: info
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Players failed Mojang's login check"
+  summary: "{silent_fail.count:plural:player:players} tried to join with an invalid session, for example {silent_fail.examples}."
+  fix_steps:
+    - "Ask the player to close every Minecraft copy, sign in again with their Microsoft account in the launcher, and rejoin."
+    - "If many different players fail, or the names look like bots, check the server's date, time and internet access. Many hits from one address are usually scanners; do nothing."
+    - "Do not turn off online-mode to fix this. If the server sits behind a proxy, follow the proxy's guide for forwarding logins."
+tests:
+  - must_match: [known-login-invalid-session]
+  - must_not_match: [known-login-invalid-session-near-miss]

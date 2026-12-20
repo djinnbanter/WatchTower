@@ -1,0 +1,22 @@
+# max-tick-time of zero or below -1 is not a value the server understands.
+id: advice.properties.odd-value
+shows_on: advice
+priority: 800
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: properties.row.key
+      equals: max-tick-time
+    - fact: properties.row.value_num
+      at_most: 0
+result:
+  verdict: unknown
+  severity: info
+  data:
+    family: properties.audit
+    branch: odd
+text:
+  title: Unexpected value
+  summary: This max-tick-time value is unusual. The default is 60000. 0 or below turns the watchdog off.

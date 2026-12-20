@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.boot_failed": true,
+    "crash.text.scan": [
+      "EarlyLoadingException: Found duplicate mods:\n  Mod ID: 'examplemod' from mod files: examplemod-1.0.jar, examplemod-1.1.jar"
+    ]
+  }
+}

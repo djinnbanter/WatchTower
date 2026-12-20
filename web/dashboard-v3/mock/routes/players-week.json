@@ -1,0 +1,1428 @@
+{
+  "week": {
+    "unique_players": 40,
+    "total_hours": 391,
+    "peak": {
+      "count": 31,
+      "at": "2026-10-31T20:40:14Z"
+    },
+    "busiest_day": "2026-10-31",
+    "ended": {
+      "left": 140,
+      "timed_out": 17,
+      "kicked": 1,
+      "turned_away": 3
+    }
+  },
+  "players": [
+    {
+      "name": "amberleaf",
+      "uuid": "dacfacdf-8e59-4548-a08f-61923574e46d",
+      "online": false,
+      "total_minutes": 1017.7,
+      "sessions": [
+        {
+          "join": "2026-10-25T17:55:00Z",
+          "leave": "2026-10-25T21:30:00Z",
+          "minutes": 215,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T18:40:00Z",
+          "leave": "2026-10-26T21:30:00Z",
+          "minutes": 170,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T19:35:00Z",
+          "leave": "2026-10-27T22:40:00Z",
+          "minutes": 185,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T17:13:00Z",
+          "leave": "2026-10-28T19:56:00Z",
+          "minutes": 163,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T19:50:00Z",
+          "leave": "2026-10-29T21:40:00Z",
+          "minutes": 110,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T19:34:00Z",
+          "leave": "2026-10-30T21:38:00Z",
+          "minutes": 124,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:28:00Z",
+          "leave": "2026-10-31T21:18:40Z",
+          "minutes": 50.7,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T21:18:40Z"
+    },
+    {
+      "name": "fennel",
+      "uuid": "154a78a2-15b9-4f08-a1bd-0571b582100b",
+      "online": true,
+      "total_minutes": 993.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:13:00Z",
+          "leave": "2026-10-25T21:06:00Z",
+          "minutes": 173,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T17:54:00Z",
+          "leave": "2026-10-26T19:58:00Z",
+          "minutes": 124,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-27T17:44:00Z",
+          "leave": "2026-10-27T19:48:00Z",
+          "minutes": 124,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T18:13:00Z",
+          "leave": "2026-10-28T20:46:00Z",
+          "minutes": 153,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:05:00Z",
+          "leave": "2026-10-29T19:00:00Z",
+          "minutes": 115,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T17:15:00Z",
+          "leave": "2026-10-30T20:10:00Z",
+          "minutes": 175,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-31T19:35:14Z",
+          "minutes": 129.8
+        }
+      ]
+    },
+    {
+      "name": "Kestrel_",
+      "uuid": "951cbcc4-f724-455e-a529-b9278e842f6a",
+      "online": true,
+      "total_minutes": 961.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T19:10:00Z",
+          "leave": "2026-10-25T22:30:00Z",
+          "minutes": 200,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T19:53:00Z",
+          "leave": "2026-10-26T23:06:00Z",
+          "minutes": 193,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T19:02:00Z",
+          "leave": "2026-10-27T20:44:00Z",
+          "minutes": 102,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T19:45:00Z",
+          "leave": "2026-10-28T21:20:00Z",
+          "minutes": 95,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T19:31:00Z",
+          "leave": "2026-10-30T23:02:00Z",
+          "minutes": 211,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:04:14Z",
+          "minutes": 160.8
+        }
+      ]
+    },
+    {
+      "name": "redstone_rae",
+      "uuid": "be6ee5c4-fa52-49be-a92e-a5b55899e61d",
+      "online": true,
+      "total_minutes": 887.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:22:00Z",
+          "leave": "2026-10-25T20:34:00Z",
+          "minutes": 132,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T17:34:00Z",
+          "leave": "2026-10-26T19:18:00Z",
+          "minutes": 104,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T17:40:00Z",
+          "leave": "2026-10-28T19:40:00Z",
+          "minutes": 120,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T18:05:00Z",
+          "leave": "2026-10-29T21:30:00Z",
+          "minutes": 205,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T17:22:00Z",
+          "leave": "2026-10-30T20:24:00Z",
+          "minutes": 182,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:20:14Z",
+          "minutes": 144.8
+        }
+      ]
+    },
+    {
+      "name": "oakhart",
+      "uuid": "0082bd93-c1d8-4da9-a876-a78c61f97aa3",
+      "online": true,
+      "total_minutes": 857.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:14:00Z",
+          "leave": "2026-10-25T19:08:00Z",
+          "minutes": 54,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T17:04:00Z",
+          "leave": "2026-10-26T20:18:00Z",
+          "minutes": 194,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T19:43:00Z",
+          "leave": "2026-10-27T22:16:00Z",
+          "minutes": 153,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T19:53:00Z",
+          "leave": "2026-10-28T21:36:00Z",
+          "minutes": 103,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:02:00Z",
+          "leave": "2026-10-29T20:34:00Z",
+          "minutes": 212,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:23:14Z",
+          "minutes": 141.8
+        }
+      ]
+    },
+    {
+      "name": "Pip_the_Mole",
+      "uuid": "370296b4-830c-425f-a523-84d429018126",
+      "online": false,
+      "total_minutes": 832,
+      "sessions": [
+        {
+          "join": "2026-10-26T19:45:00Z",
+          "leave": "2026-10-26T23:10:00Z",
+          "minutes": 205,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T19:30:00Z",
+          "leave": "2026-10-27T22:40:00Z",
+          "minutes": 190,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T19:22:00Z",
+          "leave": "2026-10-28T21:34:00Z",
+          "minutes": 132,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-30T19:40:00Z",
+          "leave": "2026-10-30T22:30:00Z",
+          "minutes": 170,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T18:30:00Z",
+          "leave": "2026-10-31T20:45:00Z",
+          "minutes": 135,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T20:45:00Z"
+    },
+    {
+      "name": "Hazelwood",
+      "uuid": "408a2f91-a6b0-46b1-a83e-077ae4a53bf0",
+      "online": false,
+      "total_minutes": 802.3,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:50:00Z",
+          "leave": "2026-10-25T22:20:00Z",
+          "minutes": 210,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-26T19:33:00Z",
+          "leave": "2026-10-26T21:56:00Z",
+          "minutes": 143,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T19:42:00Z",
+          "leave": "2026-10-28T21:34:00Z",
+          "minutes": 112,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T18:51:00Z",
+          "leave": "2026-10-29T21:42:00Z",
+          "minutes": 171,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:53:00Z",
+          "leave": "2026-10-30T20:56:00Z",
+          "minutes": 123,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:20:00Z",
+          "leave": "2026-10-31T21:03:20Z",
+          "minutes": 43.3,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T21:03:20Z"
+    },
+    {
+      "name": "Ashgrove",
+      "uuid": "d1a4bae0-75c3-4a7a-ab83-a1ceba793aa3",
+      "online": true,
+      "total_minutes": 796.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T17:40:00Z",
+          "leave": "2026-10-25T19:40:00Z",
+          "minutes": 120,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T17:25:00Z",
+          "leave": "2026-10-26T20:20:00Z",
+          "minutes": 175,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T17:00:00Z",
+          "leave": "2026-10-27T20:20:00Z",
+          "minutes": 200,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T18:33:00Z",
+          "leave": "2026-10-28T21:06:00Z",
+          "minutes": 153,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:50:00Z",
+          "leave": "2026-10-30T20:40:00Z",
+          "minutes": 110,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T21:06:14Z",
+          "minutes": 38.8
+        }
+      ]
+    },
+    {
+      "name": "ella",
+      "uuid": "3f1c9a52-7b0e-4d18-9a64-2c5e81b7d0a1",
+      "online": true,
+      "total_minutes": 769,
+      "sessions": [
+        {
+          "join": "2026-10-25T17:34:00Z",
+          "leave": "2026-10-25T20:38:00Z",
+          "minutes": 184,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T19:50:00Z",
+          "leave": "2026-10-26T20:40:00Z",
+          "minutes": 50,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T17:05:00Z",
+          "leave": "2026-10-27T19:50:00Z",
+          "minutes": 165,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T18:10:00Z",
+          "leave": "2026-10-28T20:10:00Z",
+          "minutes": 120,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:05:00Z",
+          "leave": "2026-10-30T19:30:00Z",
+          "minutes": 85,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T08:05:00Z",
+          "leave": "2026-10-31T08:20:00Z",
+          "minutes": 15,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:15:00Z",
+          "minutes": 150
+        }
+      ]
+    },
+    {
+      "name": "quillfeather",
+      "uuid": "46d62ce2-7f20-4fad-aa2c-3c707d527d7a",
+      "online": true,
+      "total_minutes": 760.8,
+      "sessions": [
+        {
+          "join": "2026-10-26T19:45:00Z",
+          "leave": "2026-10-26T21:50:00Z",
+          "minutes": 125,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T18:03:00Z",
+          "leave": "2026-10-27T21:16:00Z",
+          "minutes": 193,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T18:35:00Z",
+          "leave": "2026-10-28T20:50:00Z",
+          "minutes": 135,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:32:00Z",
+          "leave": "2026-10-30T22:04:00Z",
+          "minutes": 212,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:09:14Z",
+          "minutes": 95.8
+        }
+      ]
+    },
+    {
+      "name": "Ravenna",
+      "uuid": "1402b697-3679-4408-aa48-f32e2b1b2083",
+      "online": true,
+      "total_minutes": 742.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T17:34:00Z",
+          "leave": "2026-10-25T18:58:00Z",
+          "minutes": 84,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T17:15:00Z",
+          "leave": "2026-10-27T20:40:00Z",
+          "minutes": 205,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T19:02:00Z",
+          "leave": "2026-10-29T22:14:00Z",
+          "minutes": 192,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-30T19:11:00Z",
+          "leave": "2026-10-30T22:32:00Z",
+          "minutes": 201,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:44:14Z",
+          "minutes": 60.8
+        }
+      ]
+    },
+    {
+      "name": "deepslate_dan",
+      "uuid": "38eda39d-d5b9-47bf-a654-8c13da0a7c0f",
+      "online": true,
+      "total_minutes": 737.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:01:00Z",
+          "leave": "2026-10-25T21:22:00Z",
+          "minutes": 201,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T19:30:00Z",
+          "leave": "2026-10-28T19:52:00Z",
+          "minutes": 22,
+          "end_reason": "kicked"
+        },
+        {
+          "join": "2026-10-29T18:03:00Z",
+          "leave": "2026-10-29T21:16:00Z",
+          "minutes": 193,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T19:15:00Z",
+          "leave": "2026-10-30T21:40:00Z",
+          "minutes": 145,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T18:48:14Z",
+          "minutes": 176.8
+        }
+      ]
+    },
+    {
+      "name": "tinker_bo",
+      "uuid": "80ae6758-410a-4c5d-a735-fa123f131fda",
+      "online": true,
+      "total_minutes": 711.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T17:33:00Z",
+          "leave": "2026-10-25T20:06:00Z",
+          "minutes": 153,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-28T19:03:00Z",
+          "leave": "2026-10-28T22:26:00Z",
+          "minutes": 203,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:33:00Z",
+          "leave": "2026-10-29T18:56:00Z",
+          "minutes": 83,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:03:00Z",
+          "leave": "2026-10-30T21:16:00Z",
+          "minutes": 193,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:25:14Z",
+          "minutes": 79.8
+        }
+      ]
+    },
+    {
+      "name": "BrackenFox",
+      "uuid": "56c8813b-9ef4-4697-a731-3aad4f33015c",
+      "online": false,
+      "total_minutes": 705.7,
+      "sessions": [
+        {
+          "join": "2026-10-27T18:42:00Z",
+          "leave": "2026-10-27T22:14:00Z",
+          "minutes": 212,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T19:10:00Z",
+          "leave": "2026-10-28T22:20:00Z",
+          "minutes": 190,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-29T18:55:00Z",
+          "leave": "2026-10-29T22:20:00Z",
+          "minutes": 205,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:10:00Z",
+          "leave": "2026-10-31T20:48:40Z",
+          "minutes": 98.7,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T20:48:40Z"
+    },
+    {
+      "name": "Mirela",
+      "uuid": "bcedb0b2-3071-4c81-a2ff-1ae347efd5cb",
+      "online": true,
+      "total_minutes": 690.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:35:00Z",
+          "leave": "2026-10-25T20:40:00Z",
+          "minutes": 125,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T17:45:00Z",
+          "leave": "2026-10-26T20:30:00Z",
+          "minutes": 165,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T18:12:00Z",
+          "leave": "2026-10-27T19:44:00Z",
+          "minutes": 92,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T19:33:00Z",
+          "leave": "2026-10-28T22:06:00Z",
+          "minutes": 153,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:11:00Z",
+          "leave": "2026-10-30T19:42:00Z",
+          "minutes": 91,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:40:14Z",
+          "minutes": 64.8
+        }
+      ]
+    },
+    {
+      "name": "NordWind",
+      "uuid": "917946c7-477e-4c1a-a572-ca0cfe4b6921",
+      "online": true,
+      "total_minutes": 656.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T17:05:00Z",
+          "leave": "2026-10-25T20:30:00Z",
+          "minutes": 205,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T17:23:00Z",
+          "leave": "2026-10-27T19:16:00Z",
+          "minutes": 113,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T19:00:00Z",
+          "leave": "2026-10-30T22:20:00Z",
+          "minutes": 200,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:26:14Z",
+          "minutes": 138.8
+        }
+      ]
+    },
+    {
+      "name": "sundial",
+      "uuid": "1e5fce62-7b66-4898-a6e1-2e9e83010f5c",
+      "online": false,
+      "total_minutes": 645.5,
+      "sessions": [
+        {
+          "join": "2026-10-25T17:50:00Z",
+          "leave": "2026-10-25T21:20:00Z",
+          "minutes": 210,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T18:20:00Z",
+          "leave": "2026-10-28T21:30:00Z",
+          "minutes": 190,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T18:34:00Z",
+          "leave": "2026-10-29T20:48:00Z",
+          "minutes": 134,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T18:55:00Z",
+          "leave": "2026-10-31T20:46:30Z",
+          "minutes": 111.5,
+          "end_reason": "timed_out"
+        }
+      ],
+      "last_seen": "2026-10-31T20:46:30Z"
+    },
+    {
+      "name": "copperjack",
+      "uuid": "b4b969c0-2309-4b3f-a82d-7cd1a2a7a996",
+      "online": true,
+      "total_minutes": 591.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:12:00Z",
+          "leave": "2026-10-25T20:14:00Z",
+          "minutes": 122,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-26T18:42:00Z",
+          "leave": "2026-10-26T19:44:00Z",
+          "minutes": 62,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-28T19:01:00Z",
+          "leave": "2026-10-28T22:32:00Z",
+          "minutes": 211,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T18:51:00Z",
+          "leave": "2026-10-29T20:52:00Z",
+          "minutes": 121,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-31T20:29:14Z",
+          "minutes": 75.8
+        }
+      ]
+    },
+    {
+      "name": "Corvid",
+      "uuid": "cc1a6808-9299-4341-a17e-3ef64624aaed",
+      "online": true,
+      "total_minutes": 582.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:55:00Z",
+          "leave": "2026-10-25T21:10:00Z",
+          "minutes": 135,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T18:01:00Z",
+          "leave": "2026-10-26T20:02:00Z",
+          "minutes": 121,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T18:35:00Z",
+          "leave": "2026-10-27T19:40:00Z",
+          "minutes": 65,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T17:40:00Z",
+          "leave": "2026-10-28T18:40:00Z",
+          "minutes": 60,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T19:10:00Z",
+          "leave": "2026-10-30T21:20:00Z",
+          "minutes": 130,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-31T20:33:14Z",
+          "minutes": 71.8
+        }
+      ]
+    },
+    {
+      "name": "Glimmer",
+      "uuid": "39d57821-2cca-4bce-a40c-95c1d4cb6dbb",
+      "online": true,
+      "total_minutes": 571.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:20:00Z",
+          "leave": "2026-10-25T21:40:00Z",
+          "minutes": 200,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T19:12:00Z",
+          "leave": "2026-10-27T21:34:00Z",
+          "minutes": 142,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:20:00Z",
+          "leave": "2026-10-29T19:30:00Z",
+          "minutes": 130,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:05:14Z",
+          "minutes": 99.8
+        }
+      ]
+    },
+    {
+      "name": "Lumen_",
+      "uuid": "05d2e713-c35d-47e7-a5de-2e6d6c1369b4",
+      "online": true,
+      "total_minutes": 566.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T19:21:00Z",
+          "leave": "2026-10-25T20:52:00Z",
+          "minutes": 91,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T18:00:00Z",
+          "leave": "2026-10-27T20:30:00Z",
+          "minutes": 150,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T19:40:00Z",
+          "leave": "2026-10-28T20:50:00Z",
+          "minutes": 70,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T18:25:00Z",
+          "leave": "2026-10-29T19:40:00Z",
+          "minutes": 75,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T17:34:00Z",
+          "leave": "2026-10-30T18:38:00Z",
+          "minutes": 64,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:48:14Z",
+          "minutes": 116.8
+        }
+      ]
+    },
+    {
+      "name": "hollyhock",
+      "uuid": "46423e04-ad45-4c09-ad81-df62aa8ac542",
+      "online": true,
+      "total_minutes": 559.8,
+      "sessions": [
+        {
+          "join": "2026-10-26T17:40:00Z",
+          "leave": "2026-10-26T19:40:00Z",
+          "minutes": 120,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T19:51:00Z",
+          "leave": "2026-10-27T23:02:00Z",
+          "minutes": 191,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T17:55:00Z",
+          "leave": "2026-10-28T20:40:00Z",
+          "minutes": 165,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:21:14Z",
+          "minutes": 83.8
+        }
+      ]
+    },
+    {
+      "name": "Saffron_K",
+      "uuid": "d29e6f40-83b1-4c05-a7e2-14b95c80d6f3",
+      "online": true,
+      "total_minutes": 553.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T19:52:00Z",
+          "leave": "2026-10-25T21:54:00Z",
+          "minutes": 122,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T18:22:00Z",
+          "leave": "2026-10-26T21:04:00Z",
+          "minutes": 162,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T18:44:00Z",
+          "leave": "2026-10-29T20:48:00Z",
+          "minutes": 124,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:25:00Z",
+          "leave": "2026-10-30T19:20:00Z",
+          "minutes": 55,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:14:14Z",
+          "minutes": 90.8
+        }
+      ]
+    },
+    {
+      "name": "Bramblewick",
+      "uuid": "a84d02e6-19c3-4b77-8f50-6d3e2a91c4b8",
+      "online": true,
+      "total_minutes": 545.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T19:20:00Z",
+          "leave": "2026-10-25T21:50:00Z",
+          "minutes": 150,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-26T19:02:00Z",
+          "leave": "2026-10-26T21:24:00Z",
+          "minutes": 142,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T17:40:00Z",
+          "leave": "2026-10-30T20:10:00Z",
+          "minutes": 150,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:58:03Z",
+          "leave": "2026-10-31T21:39:03Z",
+          "minutes": 101,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-31T21:42:14Z",
+          "minutes": 2.8
+        }
+      ]
+    },
+    {
+      "name": "Halcyon_",
+      "uuid": "0c7be3d9-5a42-41f6-b1d8-9e60f27a35c2",
+      "online": false,
+      "total_minutes": 539,
+      "sessions": [
+        {
+          "join": "2026-10-25T17:22:00Z",
+          "leave": "2026-10-25T18:44:00Z",
+          "minutes": 82,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T17:43:00Z",
+          "leave": "2026-10-28T20:56:00Z",
+          "minutes": 193,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-30T18:33:00Z",
+          "leave": "2026-10-30T20:26:00Z",
+          "minutes": 113,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:13:03Z",
+          "leave": "2026-10-31T21:44:03Z",
+          "minutes": 151,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T21:44:03Z"
+    },
+    {
+      "name": "lowtide",
+      "uuid": "a075896c-6063-4bc1-add3-5909f6115f2e",
+      "online": false,
+      "total_minutes": 499.3,
+      "sessions": [
+        {
+          "join": "2026-10-26T19:30:00Z",
+          "leave": "2026-10-26T20:20:00Z",
+          "minutes": 50,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T18:43:00Z",
+          "leave": "2026-10-27T21:26:00Z",
+          "minutes": 163,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T18:13:00Z",
+          "leave": "2026-10-28T19:16:00Z",
+          "minutes": 63,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:03:00Z",
+          "leave": "2026-10-29T19:36:00Z",
+          "minutes": 153,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:40:00Z",
+          "leave": "2026-10-31T20:50:20Z",
+          "minutes": 70.3,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T20:50:20Z"
+    },
+    {
+      "name": "rowan_mc",
+      "uuid": "fa0d1ebe-f78b-429b-a62b-ae5c6269d7c7",
+      "online": false,
+      "total_minutes": 474.5,
+      "sessions": [
+        {
+          "join": "2026-10-27T18:52:00Z",
+          "leave": "2026-10-27T20:34:00Z",
+          "minutes": 102,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T17:03:00Z",
+          "leave": "2026-10-28T17:56:00Z",
+          "minutes": 53,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-29T17:01:00Z",
+          "leave": "2026-10-29T19:42:00Z",
+          "minutes": 161,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T18:05:00Z",
+          "leave": "2026-10-31T20:43:30Z",
+          "minutes": 158.5,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T20:43:30Z"
+    },
+    {
+      "name": "mossy_tam",
+      "uuid": "9ea433ea-27e3-4e36-a0ea-5630579dea8d",
+      "online": true,
+      "total_minutes": 461.8,
+      "sessions": [
+        {
+          "join": "2026-10-27T19:40:00Z",
+          "leave": "2026-10-27T21:20:00Z",
+          "minutes": 100,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T18:22:00Z",
+          "leave": "2026-10-29T19:24:00Z",
+          "minutes": 62,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:12:00Z",
+          "leave": "2026-10-30T20:44:00Z",
+          "minutes": 152,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:17:14Z",
+          "minutes": 147.8
+        }
+      ]
+    },
+    {
+      "name": "Bastion99",
+      "uuid": "12358490-5dc5-4018-afea-b22bed17404b",
+      "online": true,
+      "total_minutes": 456.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T18:44:00Z",
+          "leave": "2026-10-25T20:58:00Z",
+          "minutes": 134,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T19:34:00Z",
+          "leave": "2026-10-27T21:28:00Z",
+          "minutes": 114,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:23:00Z",
+          "leave": "2026-10-30T21:06:00Z",
+          "minutes": 163,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:59:14Z",
+          "minutes": 45.8
+        }
+      ]
+    },
+    {
+      "name": "stonewort",
+      "uuid": "988e710f-9982-4ec7-ac8e-efba87a63fb8",
+      "online": true,
+      "total_minutes": 440.8,
+      "sessions": [
+        {
+          "join": "2026-10-27T19:05:00Z",
+          "leave": "2026-10-27T20:20:00Z",
+          "minutes": 75,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T17:25:00Z",
+          "leave": "2026-10-28T18:30:00Z",
+          "minutes": 65,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:02:00Z",
+          "leave": "2026-10-29T18:54:00Z",
+          "minutes": 112,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T19:04:00Z",
+          "leave": "2026-10-30T21:08:00Z",
+          "minutes": 124,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:40:14Z",
+          "minutes": 64.8
+        }
+      ]
+    },
+    {
+      "name": "Thistledown",
+      "uuid": "6101d13d-2672-4ec6-aaea-600204647f24",
+      "online": false,
+      "total_minutes": 438.7,
+      "sessions": [
+        {
+          "join": "2026-10-27T17:52:00Z",
+          "leave": "2026-10-27T19:34:00Z",
+          "minutes": 102,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T18:25:00Z",
+          "leave": "2026-10-28T21:00:00Z",
+          "minutes": 155,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T17:40:00Z",
+          "leave": "2026-10-31T20:41:40Z",
+          "minutes": 181.7,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T20:41:40Z"
+    },
+    {
+      "name": "Wren",
+      "uuid": "50e87b45-53d9-4386-a938-3ef04f896036",
+      "online": true,
+      "total_minutes": 434.8,
+      "sessions": [
+        {
+          "join": "2026-10-25T19:52:00Z",
+          "leave": "2026-10-25T23:04:00Z",
+          "minutes": 192,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:41:00Z",
+          "leave": "2026-10-29T19:12:00Z",
+          "minutes": 91,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:44:00Z",
+          "leave": "2026-10-30T20:18:00Z",
+          "minutes": 94,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:47:14Z",
+          "minutes": 57.8
+        }
+      ]
+    },
+    {
+      "name": "tovarich",
+      "uuid": "d6fd996c-3062-4569-a86d-00f9a9111920",
+      "online": true,
+      "total_minutes": 425.8,
+      "sessions": [
+        {
+          "join": "2026-10-28T17:30:00Z",
+          "leave": "2026-10-28T19:20:00Z",
+          "minutes": 110,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:34:00Z",
+          "leave": "2026-10-29T20:08:00Z",
+          "minutes": 154,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-30T18:52:00Z",
+          "leave": "2026-10-30T21:04:00Z",
+          "minutes": 132,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T21:15:14Z",
+          "minutes": 29.8
+        }
+      ]
+    },
+    {
+      "name": "Marigold_7",
+      "uuid": "693e0b9b-f4cd-4119-a248-2dd948922d28",
+      "online": false,
+      "total_minutes": 402.2,
+      "sessions": [
+        {
+          "join": "2026-10-26T19:11:00Z",
+          "leave": "2026-10-26T22:02:00Z",
+          "minutes": 171,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-28T17:34:00Z",
+          "leave": "2026-10-28T20:28:00Z",
+          "minutes": 174,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T19:55:00Z",
+          "leave": "2026-10-31T20:52:10Z",
+          "minutes": 57.2,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T20:52:10Z"
+    },
+    {
+      "name": "cinderpaw",
+      "uuid": "d2763ba9-be31-47cd-a52b-7dd05a9f6c73",
+      "online": false,
+      "total_minutes": 396.5,
+      "sessions": [
+        {
+          "join": "2026-10-26T17:03:00Z",
+          "leave": "2026-10-26T18:06:00Z",
+          "minutes": 63,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T19:33:00Z",
+          "leave": "2026-10-27T20:46:00Z",
+          "minutes": 73,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-29T17:55:00Z",
+          "leave": "2026-10-29T21:30:00Z",
+          "minutes": 215,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:10:00Z",
+          "leave": "2026-10-31T20:55:30Z",
+          "minutes": 45.5,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T20:55:30Z"
+    },
+    {
+      "name": "Pellucid",
+      "uuid": "5e8a17c3-c640-49d2-83fb-a0d7924e1b56",
+      "online": true,
+      "total_minutes": 313.8,
+      "sessions": [
+        {
+          "join": "2026-10-26T19:15:00Z",
+          "leave": "2026-10-26T20:10:00Z",
+          "minutes": 55,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-27T17:34:00Z",
+          "leave": "2026-10-27T20:38:00Z",
+          "minutes": 184,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-30T18:42:00Z",
+          "leave": "2026-10-30T19:44:00Z",
+          "minutes": 62,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T21:32:14Z",
+          "minutes": 12.8
+        }
+      ]
+    },
+    {
+      "name": "juniper_ay",
+      "uuid": "4e28d9f4-1989-4be0-aa69-c67e9c036d8a",
+      "online": true,
+      "total_minutes": 209.8,
+      "sessions": [
+        {
+          "join": "2026-10-27T19:52:00Z",
+          "leave": "2026-10-27T21:24:00Z",
+          "minutes": 92,
+          "end_reason": "timed_out"
+        },
+        {
+          "join": "2026-10-29T19:01:00Z",
+          "leave": "2026-10-29T20:02:00Z",
+          "minutes": 61,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:48:14Z",
+          "minutes": 56.8
+        }
+      ]
+    },
+    {
+      "name": "FridayGuest",
+      "uuid": "b61f4d08-2e97-4a3c-95d1-7c83e0a5f2d4",
+      "online": false,
+      "total_minutes": 180,
+      "sessions": [
+        {
+          "join": "2026-10-28T19:40:00Z",
+          "leave": "2026-10-28T22:40:00Z",
+          "minutes": 180,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T21:06:00Z",
+          "leave": "2026-10-31T21:06:00Z",
+          "minutes": 0,
+          "end_reason": "turned_away"
+        },
+        {
+          "join": "2026-10-31T21:09:00Z",
+          "leave": "2026-10-31T21:09:00Z",
+          "minutes": 0,
+          "end_reason": "turned_away"
+        },
+        {
+          "join": "2026-10-31T21:12:00Z",
+          "leave": "2026-10-31T21:12:00Z",
+          "minutes": 0,
+          "end_reason": "turned_away"
+        }
+      ],
+      "last_seen": "2026-10-31T21:12:00Z"
+    },
+    {
+      "name": "Otterpop",
+      "uuid": "59a40ceb-b9bb-4db7-ae80-126512f64be3",
+      "online": true,
+      "total_minutes": 175.8,
+      "sessions": [
+        {
+          "join": "2026-10-26T19:12:00Z",
+          "leave": "2026-10-26T21:14:00Z",
+          "minutes": 122,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:51:14Z",
+          "minutes": 53.8
+        }
+      ]
+    },
+    {
+      "name": "pinecone",
+      "uuid": "d9745d22-76f1-47f7-a19f-bc4866e2afb9",
+      "online": false,
+      "total_minutes": 66.8,
+      "sessions": [
+        {
+          "join": "2026-10-27T19:10:00Z",
+          "leave": "2026-10-27T19:55:00Z",
+          "minutes": 45,
+          "end_reason": "left"
+        },
+        {
+          "join": "2026-10-31T20:36:14Z",
+          "leave": "2026-10-31T20:58:03Z",
+          "minutes": 21.8,
+          "end_reason": "left"
+        }
+      ],
+      "last_seen": "2026-10-31T20:58:03Z"
+    }
+  ],
+  "generated_at": "2026-10-31T21:45:00Z",
+  "days": 7
+}

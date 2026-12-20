@@ -1,0 +1,33 @@
+# Tick speed or tick time is over a critical limit. The row still carries the id spark.tick.health.
+# One long tick on its own is not critical: it needs slow ticks or low tick speed beside it.
+id: spark.tick.health-critical
+shows_on: advice
+priority: 300
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: spark.tick.tps_1m
+      below: {limit: limit.spark.tick_tps_critical}
+    - fact: spark.tick.mspt_p95_1m
+      above: {limit: limit.spark.tick_mspt_critical}
+    - all:
+        - fact: spark.timeline.worst_mspt
+          at_least: {limit: limit.spark.tick_hitch_critical_ms}
+        - any:
+            - fact: spark.tick.mspt_p95_1m
+              above: {limit: limit.spark.tick_mspt_warn}
+            - fact: spark.tick.tps_1m
+              below: {limit: limit.spark.tick_tps_warn}
+result:
+  verdict: tick_health
+  severity: critical
+  data:
+    family: spark.tick-health
+text:
+  title: Server tick health is critical
+  summary: "Tick speed is very low, tick time is very high, or one tick was very long next to slow ticks."
+tests:
+  - must_not_match_rule:
+      - { sample: spark-tick-long-capture-short, rule: spark.tick.health-critical }

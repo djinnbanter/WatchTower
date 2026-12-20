@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

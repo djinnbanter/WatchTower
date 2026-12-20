@@ -1,0 +1,37 @@
+# KubeJS could not build custom recipes from the JSON a script gave it ("KubeRecipe.java#89: Failed to create custom recipe
+# from json {...}"). Comes from the grouped known-issue entry kubejs-recipe-json (rulebook/lists/log-known-issues.yaml),
+# so it is not shown as a script error. One row for the whole log, with a count of recipe types and the first three.
+# Kept apart from issue.known.kubejs-recipe-load, which is KubeJS skipping a recipe it could not read at all.
+id: issue.known.kubejs-recipe-json
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.kubejs-recipe-json
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "KubeJS could not create some custom recipes"
+  summary: "KubeJS could not build custom recipes from the JSON in your scripts ({silent_fail.count:plural:recipe type:recipe types}, for example {silent_fail.examples}). Those recipes are missing in game."
+  fix_steps:
+    - "Back up the server first."
+    - "Check that the mod that owns the recipe type is installed and is the version your scripts were written for. Mods often change their recipe JSON between versions."
+    - "Fix the JSON in the script that adds the recipe, or remove that recipe. The full error in the log names the field KubeJS could not read."
+tests:
+  - must_match: [known-kubejs-recipe-json]
+  - must_not_match: [known-kubejs-recipe-json-near-miss]

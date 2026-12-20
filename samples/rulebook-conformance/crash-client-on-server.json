@@ -1,0 +1,106 @@
+{
+  "synthetic": true,
+  "note": "Hand-written crash text. Java CrashClientOnServerTest and the DR crashClassifier.clientOnly.test.mjs read this file. classify_cases call classifyClientOnServer(text, installed mods, no primary). decide_cases run a whole crash row through the kind rules; installed null means no mod list, row_owner is the mod the reader of the row decided. Mod names are invented except the client-only list entries sodium and iris. Expectation keys: null_result, primary_mod_id, client_only_mods (null means the details carry no such list), first_hint_contains, first_hint_not_contains, hints_contain, hints_not_contain, first_hint_order (the first text must come before the second in the first hint).",
+  "classify_cases": [
+    {
+      "id": "framePackageNotAnInstalledMod",
+      "text": "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n\tat com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)",
+      "installed": ["othermod"],
+      "expect": { "null_result": true }
+    },
+    {
+      "id": "framePackageIsAnInstalledMod",
+      "text": "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n\tat com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)",
+      "installed": ["smithingtemplateviewer"],
+      "expect": { "null_result": true }
+    },
+    {
+      "id": "frameworkFramesSkippedBeforeModPicked",
+      "text": "\tat net.neoforged.fml.Loader.run(Loader.java:1)\n\tat com.example.realmod.client.Viewer.<clinit>(Viewer.java:12)",
+      "installed": ["neoforged", "realmod"],
+      "expect": { "null_result": true }
+    },
+    {
+      "id": "twoConfirmedClientOnlyModsListedForRemoval",
+      "text": "sodium: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\niris: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n",
+      "installed": ["sodium", "iris"],
+      "expect": { "client_only_mods": ["sodium", "iris"], "first_hint_contains": ["Back up the server first."], "hints_contain": ["Remove them"] }
+    },
+    {
+      "id": "oneConfirmedAndOneUnknownOnlyConfirmedRemoved",
+      "text": "sodium: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\ncontentmod: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n",
+      "installed": ["sodium", "contentmod"],
+      "expect": {
+        "client_only_mods": null,
+        "hints_not_contain": ["Remove them"],
+        "hints_contain": ["contentmod loads client code on the server. Check the mod's page: if it says client only, remove it from the server's mods folder. If it also works on servers, try a version made for your Minecraft version and loader, or ask its author.", "sodium is a client-only mod"]
+      }
+    },
+    {
+      "id": "twoConfirmedAndOneUnknownKeepUnknownOutOfList",
+      "text": "sodium: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\niris: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\ncontentmod: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n",
+      "installed": ["sodium", "iris", "contentmod"],
+      "expect": {
+        "client_only_mods": ["sodium", "iris"],
+        "first_hint_not_contains": ["contentmod"],
+        "hints_contain": ["contentmod loads client code on the server. Check the mod's page: if it says client only, remove it from the server's mods folder. If it also works on servers, try a version made for your Minecraft version and loader, or ask its author."]
+      }
+    },
+    {
+      "id": "backupSentenceBeforeFixedVersionStep",
+      "text": "contentmod: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n",
+      "installed": ["contentmod"],
+      "expect": {
+        "first_hint_contains": ["Back up the server first"],
+        "hints_contain": ["Check the mod's page: if it says client only"],
+        "hints_not_contain": ["Remove it", "client-only mod", "does not belong on a server"]
+      }
+    }
+  ],
+  "decide_cases": [
+    {
+      "id": "oldWording",
+      "failure_message": "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+      "log_excerpt": "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)",
+      "row_owner": "smithingtemplateviewer",
+      "installed": ["smithingtemplateviewer"],
+      "expect": {
+        "failure_kind": "mod_client_on_server",
+        "rule_id": "crash.mod.client-on-server",
+        "primary_mod_id": "smithingtemplateviewer",
+        "first_hint_contains": ["Back up the server first."],
+        "hints_contain": ["smithingtemplateviewer is a client-only mod"]
+      }
+    },
+    {
+      "id": "newWording",
+      "failure_message": "Class net.minecraft.client.gui.screens.Screen is not present on the dedicated server",
+      "log_excerpt": "Class net.minecraft.client.gui.screens.Screen is not present on the dedicated server\n\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)",
+      "row_owner": "smithingtemplateviewer",
+      "installed": ["smithingtemplateviewer"],
+      "expect": {
+        "failure_kind": "mod_client_on_server",
+        "rule_id": "crash.mod.client-on-server",
+        "primary_mod_id": "smithingtemplateviewer",
+        "first_hint_contains": ["Back up the server first."],
+        "hints_contain": ["smithingtemplateviewer is a client-only mod"]
+      }
+    },
+    {
+      "id": "mixinErrorFirstStaysAMixinCrash",
+      "failure_message": "MixinInitialisationError: Error initialising mixin config examplemod.mixins.json\nAttempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+      "log_excerpt": "MixinInitialisationError: Error initialising mixin config examplemod.mixins.json\nAttempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n\tat com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)",
+      "installed": null,
+      "expect": { "failure_kind": "mod_load_mixin" }
+    },
+    {
+      "id": "headlineNamesFrameMod",
+      "failure_message": "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
+      "log_excerpt": "Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n\tat TRANSFORMER/smithingtemplateviewer@1.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)",
+      "row_owner": "smithingtemplateviewer",
+      "installed": ["smithingtemplateviewer"],
+      "headline_mod": "smithingtemplateviewer",
+      "expect": { "failure_kind": "mod_client_on_server", "primary_mod_id": "smithingtemplateviewer" }
+    }
+  ]
+}

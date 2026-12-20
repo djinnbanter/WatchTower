@@ -1,0 +1,16 @@
+{
+  "route": "/api/backups/test-restore/status",
+  "fields": {
+    "job": ["object"],
+    "job.by": {"types":["string"],"optional":true,"source":"live"},
+    "job.error": {"types":["string"],"optional":true,"source":"live"},
+    "job.free_bytes": {"types":["number"],"optional":true,"source":"live"},
+    "job.id": {"types":["string"],"optional":true,"source":"live"},
+    "job.needed_bytes": {"types":["number"],"optional":true,"source":"live"},
+    "job.progress_pct": {"types":["number"],"optional":true,"source":"live"},
+    "job.sandbox": {"types":["string"],"optional":true,"source":"live"},
+    "job.status": {"types":["string"],"optional":true,"source":"live"},
+    "job.step": {"types":["string"],"optional":true,"source":"live"},
+    "ok": ["boolean"]
+  }
+}

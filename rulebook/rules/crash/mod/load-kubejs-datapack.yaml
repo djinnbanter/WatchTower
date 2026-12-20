@@ -1,0 +1,24 @@
+# A KubeJS data pack failed. Own rule because it ranks above crash.mod.load-script.
+id: crash.mod.load-kubejs-datapack
+shows_on: crashes
+priority: 870
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - mod.installed: kubejs
+    - fact: crash.text.scan
+      regex: 'Failed to parse '
+    - fact: crash.text.scan
+      regex: 'KubeJS Resource Pack \[data\]'
+result:
+  type: mod_load_script
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A KubeJS script or data pack failed to load.
+tests:
+  - must_match: [crash-mod-load-kubejs-datapack]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]

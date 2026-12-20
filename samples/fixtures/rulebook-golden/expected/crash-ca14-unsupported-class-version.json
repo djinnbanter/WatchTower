@@ -1,0 +1,55 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "loader",
+      "details": {
+        "class_name": "com/example/mod/Main",
+        "compiled_java": 21,
+        "java_mismatch": {
+          "class_name": "com/example/mod/Main",
+          "compiled_java": 21,
+          "runtime_java": 17
+        },
+        "runtime_java": 17
+      },
+      "failureKind": "platform_mismatch",
+      "fixHints": [
+        "Back up the server first.",
+        "Change the Java version of the server to Java 21 or newer. It runs Java 17 now.",
+        "If your Minecraft version does not support Java 21, the jar may be made for another Minecraft version."
+      ],
+      "primaryModId": null,
+      "stallModId": null,
+      "suspectModId": null
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Back up the server first.",
+        "Change the Java version of the server to Java 21 or newer. It runs Java 17 now.",
+        "If your Minecraft version does not support Java 21, the jar may be made for another Minecraft version."
+      ],
+      "likelyCause": "Java version mismatch",
+      "manualReview": false,
+      "plainEnglish": "A jar needs a newer Java than the server runs: it needs Java 21, and the server runs Java 17."
+    }
+  },
+  "case": "crash-ca14-unsupported-class-version",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": false,
+    "exception": "UnsupportedClassVersionError"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

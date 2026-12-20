@@ -1,0 +1,11 @@
+# 129600 seconds is 36 hours.
+- name: limit.restart.backup_soft_mult
+  value: 1.5
+- name: limit.restart.min_uptime_sec
+  value: 129600
+- name: limit.restart.gc_rise_abs
+  value: 0.5
+- name: limit.restart.gc_rise_rel
+  value: 0.20
+- name: limit.restart.heap_rise_abs
+  value: 10

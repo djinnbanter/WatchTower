@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.BooleanSupplier;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -29,14 +30,68 @@ public final class BackupVerifier {
     public static final String STATUS_NOT_CHECKED = "not_checked";
     public static final String STATUS_PENDING = "pending";
 
-    private static final int MAX_ENTRIES = 50_000;
-    private static final long MAX_WALL_MS = 30_000L;
+    /** How often the stop check runs while listing: the first entry, then every 1024th. */
+    private static final int STOP_CHECK_MASK = 1023;
+    /** While skipping an entry's data, the stop check runs about every this many bytes. */
+    private static final long SKIP_CHECK_BYTES = 1L << 20;
 
     private BackupVerifier() {
     }
 
-    /** Light verify: open archive/folder; never extracts. */
+    /** Thrown when a check is stopped (interrupt or a stopped world). Nothing is written for a stopped check. */
+    public static final class VerifyStoppedException extends RuntimeException {
+        public VerifyStoppedException() {
+            super("backup check stopped");
+        }
+    }
+
+    /** Light verify: open archive/folder; never extracts. Stops on interrupt. */
     public static JsonObject lightVerify(Path backupPath) {
+        return lightVerify(backupPath, BackupVerifier::interrupted);
+    }
+
+    private static boolean interrupted() {
+        return Thread.currentThread().isInterrupted();
+    }
+
+    /**
+     * Light verify with no file or time limit. Every entry is listed. {@code stop} is asked while listing; when it
+     * says true, or the thread is interrupted, this throws {@link VerifyStoppedException} and reports no status.
+     */
+    public static JsonObject lightVerify(Path backupPath, BooleanSupplier stop) {
+        return lightVerify(backupPath, stop, null);
+    }
+
+    /** Where a check is, for the page: memory only, never stored with the verdict. */
+    public interface Progress {
+        /** opening, listing, done (queued is the scheduler's own step). */
+        void step(String step);
+
+        /** Files counted so far. It only goes up. */
+        void filesSeen(long n);
+    }
+
+    /** As above, telling {@code progress} (may be null) the step and how many files are counted. */
+    public static JsonObject lightVerify(Path backupPath, BooleanSupplier stop, Progress progress) {
+        JsonObject verdict = lightVerifyInner(backupPath, stop, progress);
+        if (progress != null) {
+            progress.step("done");
+        }
+        return verdict;
+    }
+
+    private static void tick(int index, BooleanSupplier stop, Progress progress, int counted) {
+        stopCheck(index, stop);
+        if (progress != null && (index & STOP_CHECK_MASK) == 0) {
+            progress.filesSeen(counted);
+        }
+    }
+
+    private static JsonObject lightVerifyInner(Path backupPath, BooleanSupplier stop, Progress progress) {
+        if (progress != null) {
+            progress.step("opening");
+        }
+        BooleanSupplier stopNow = () -> interrupted() || (stop != null && stop.getAsBoolean());
         List<String> findings = new ArrayList<>();
         if (backupPath == null) {
             return result(STATUS_BROKEN, findings("missing_path"));
@@ -48,7 +103,9 @@ public final class BackupVerifier {
 
         try {
             if (Files.isDirectory(path)) {
-                return classifyNames(listFolderNames(path), findings, true);
+                long[] bytes = {0L};
+                List<String> names = listFolderNames(path, stopNow, bytes, progress);
+                return withCount(classifyNames(names, findings, true), names.size(), bytes[0]);
             }
             if (!Files.isRegularFile(path)) {
                 findings.add("not_a_file");
@@ -57,14 +114,18 @@ public final class BackupVerifier {
 
             String name = path.getFileName().toString().toLowerCase(Locale.ROOT);
             if (name.endsWith(".zip")) {
-                return classifyNames(listZipNames(path), findings, true);
+                List<String> names = listZipNames(path, stopNow, progress);
+                return withCount(classifyNames(names, findings, true), names.size(), Files.size(path));
             }
             if (name.endsWith(".tar.gz") || name.endsWith(".tgz")) {
-                return classifyNames(listTarGzNames(path), findings, true);
+                List<String> names = listTarGzNames(path, stopNow, progress);
+                return withCount(classifyNames(names, findings, true), names.size(), Files.size(path));
             }
             // .7z, bare .tar, etc.
             findings.add("unsupported_format");
             return result(STATUS_NOT_CHECKED, findings);
+        } catch (VerifyStoppedException e) {
+            throw e;
         } catch (IOException e) {
             findings.add("truncated_or_unreadable");
             return result(STATUS_BROKEN, findings);
@@ -72,6 +133,78 @@ public final class BackupVerifier {
             findings.add("truncated_or_unreadable");
             return result(STATUS_BROKEN, findings);
         }
+    }
+
+    /**
+     * First-sight count (R29): {@code {fileCount, sizeBytes}}, or null when the backup cannot be counted cheaply
+     * (a tar.gz, another format, or a missing path). A zip's count comes from its central directory, so no entry is
+     * opened. A folder is walked by name and attributes only: no file is read and no link is followed. A stop
+     * (interrupt or {@code stop}) throws {@link VerifyStoppedException}.
+     */
+    public static long[] countFiles(Path backupPath, BooleanSupplier stop) {
+        if (backupPath == null) {
+            return null;
+        }
+        BooleanSupplier stopNow = () -> interrupted() || (stop != null && stop.getAsBoolean());
+        Path path = backupPath.toAbsolutePath().normalize();
+        try {
+            if (Files.isDirectory(path, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                return countFolder(path, stopNow);
+            }
+            if (!Files.isRegularFile(path)) {
+                return null;
+            }
+            if (path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".zip")) {
+                try (ZipFile zf = new ZipFile(path.toFile())) {
+                    return new long[]{zf.size(), Files.size(path)};
+                }
+            }
+            return null;
+        } catch (VerifyStoppedException e) {
+            throw e;
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static long[] countFolder(Path root, BooleanSupplier stop) throws IOException {
+        long[] total = {0L, 0L};
+        int[] seen = {0};
+        Files.walkFileTree(root, new java.nio.file.SimpleFileVisitor<>() {
+            @Override
+            public java.nio.file.FileVisitResult preVisitDirectory(Path dir, java.nio.file.attribute.BasicFileAttributes a) {
+                stopCheck(seen[0]++, stop);
+                // A link or junction is not followed.
+                return a.isSymbolicLink() || a.isOther()
+                        ? java.nio.file.FileVisitResult.SKIP_SUBTREE : java.nio.file.FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public java.nio.file.FileVisitResult visitFile(Path file, java.nio.file.attribute.BasicFileAttributes a) {
+                stopCheck(seen[0]++, stop);
+                if (a.isRegularFile()) {
+                    total[0]++;
+                    total[1] += a.size();
+                }
+                return java.nio.file.FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public java.nio.file.FileVisitResult visitFileFailed(Path file, IOException e) {
+                return java.nio.file.FileVisitResult.CONTINUE;
+            }
+        });
+        return total;
+    }
+
+    /**
+     * The first-sight count rides on the check's own listing (R29): no second walk or open. The writer moves
+     * {@code file_count} and {@code size_bytes} from the result onto the backup row.
+     */
+    private static JsonObject withCount(JsonObject result, long fileCount, long sizeBytes) {
+        result.addProperty("file_count", fileCount);
+        result.addProperty("size_bytes", sizeBytes);
+        return result;
     }
 
     /** Classify already-listed entry names (also used after test-restore extract). */
@@ -116,37 +249,63 @@ public final class BackupVerifier {
         return result(STATUS_VERIFIED, findings);
     }
 
-    private static List<String> listZipNames(Path zip) throws IOException {
+    static List<String> listZipNames(Path zip, BooleanSupplier stop) throws IOException {
+        return listZipNames(zip, stop, null);
+    }
+
+    static List<String> listZipNames(Path zip, BooleanSupplier stop, Progress progress) throws IOException {
         List<String> names = new ArrayList<>();
-        long start = System.currentTimeMillis();
         try (ZipFile zf = new ZipFile(zip.toFile())) {
+            if (progress != null) {
+                progress.step("listing");
+            }
             Enumeration<? extends ZipEntry> en = zf.entries();
+            int seen = 0;
             while (en.hasMoreElements()) {
-                if (names.size() >= MAX_ENTRIES || System.currentTimeMillis() - start > MAX_WALL_MS) {
-                    names.add("__scan_capped__");
-                    break;
-                }
+                tick(seen++, stop, progress, names.size());
                 ZipEntry e = en.nextElement();
                 if (e != null && e.getName() != null) {
                     names.add(e.getName());
                 }
             }
         }
+        if (progress != null) {
+            progress.filesSeen(names.size());
+        }
         return names;
     }
 
-    private static List<String> listFolderNames(Path root) throws IOException {
+    static List<String> listFolderNames(Path root, BooleanSupplier stop) throws IOException {
+        return listFolderNames(root, stop, new long[1]);
+    }
+
+    /** As above; {@code bytesOut[0]} gets the total size of the listed files, read from attributes only. */
+    static List<String> listFolderNames(Path root, BooleanSupplier stop, long[] bytesOut) throws IOException {
+        return listFolderNames(root, stop, bytesOut, null);
+    }
+
+    static List<String> listFolderNames(Path root, BooleanSupplier stop, long[] bytesOut, Progress progress)
+            throws IOException {
         List<String> names = new ArrayList<>();
-        long start = System.currentTimeMillis();
+        int[] seen = {0};
+        if (progress != null) {
+            progress.step("listing");
+        }
         try (var stream = Files.walk(root)) {
             stream.forEach(p -> {
-                if (names.size() >= MAX_ENTRIES || System.currentTimeMillis() - start > MAX_WALL_MS) {
-                    return;
-                }
+                tick(seen[0]++, stop, progress, names.size());
                 if (Files.isRegularFile(p)) {
                     names.add(root.relativize(p).toString().replace('\\', '/'));
+                    try {
+                        bytesOut[0] += Files.size(p);
+                    } catch (IOException ignored) {
+                        // A file that vanished mid-walk adds nothing.
+                    }
                 }
             });
+        }
+        if (progress != null) {
+            progress.filesSeen(names.size());
         }
         return names;
     }
@@ -155,17 +314,25 @@ public final class BackupVerifier {
      * Minimal ustar name listing from gzip+tar (no external deps).
      */
     static List<String> listTarGzNames(Path tarGz) throws IOException {
+        return listTarGzNames(tarGz, BackupVerifier::interrupted);
+    }
+
+    static List<String> listTarGzNames(Path tarGz, BooleanSupplier stop) throws IOException {
+        return listTarGzNames(tarGz, stop, null);
+    }
+
+    static List<String> listTarGzNames(Path tarGz, BooleanSupplier stop, Progress progress) throws IOException {
         List<String> names = new ArrayList<>();
-        long start = System.currentTimeMillis();
         try (InputStream raw = Files.newInputStream(tarGz);
              BufferedInputStream bis = new BufferedInputStream(raw);
              GZIPInputStream gis = new GZIPInputStream(bis)) {
+            if (progress != null) {
+                progress.step("listing");
+            }
             byte[] header = new byte[512];
+            int seen = 0;
             while (true) {
-                if (names.size() >= MAX_ENTRIES || System.currentTimeMillis() - start > MAX_WALL_MS) {
-                    names.add("__scan_capped__");
-                    break;
-                }
+                tick(seen++, stop, progress, names.size());
                 int read = readFully(gis, header);
                 if (read < 512) {
                     break;
@@ -179,10 +346,19 @@ public final class BackupVerifier {
                     names.add(entryName);
                 }
                 long skip = ((size + 511) / 512) * 512;
-                skipFully(gis, skip);
+                skipFully(gis, skip, stop);
             }
         }
+        if (progress != null) {
+            progress.filesSeen(names.size());
+        }
         return names;
+    }
+
+    private static void stopCheck(int index, BooleanSupplier stop) {
+        if ((index & STOP_CHECK_MASK) == 0 && stop.getAsBoolean()) {
+            throw new VerifyStoppedException();
+        }
     }
 
     private static String readTarName(byte[] header) {
@@ -228,17 +404,24 @@ public final class BackupVerifier {
         return off;
     }
 
-    private static void skipFully(InputStream in, long n) throws IOException {
+    private static void skipFully(InputStream in, long n, BooleanSupplier stop) throws IOException {
         long left = n;
+        long sinceCheck = 0;
         while (left > 0) {
             long skipped = in.skip(left);
             if (skipped <= 0) {
                 if (in.read() < 0) {
                     break;
                 }
-                left--;
-            } else {
-                left -= skipped;
+                skipped = 1;
+            }
+            left -= skipped;
+            sinceCheck += skipped;
+            if (sinceCheck >= SKIP_CHECK_BYTES) {
+                sinceCheck = 0;
+                if (stop.getAsBoolean()) {
+                    throw new VerifyStoppedException();
+                }
             }
         }
     }

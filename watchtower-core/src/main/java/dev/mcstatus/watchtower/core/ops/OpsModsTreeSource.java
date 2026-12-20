@@ -5,7 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 /**
- * Resolves a mods array suitable for {@link dev.mcstatus.watchtower.core.collect.ModDependencyGraph}
+ * Resolves a mods array suitable for {@link dev.mcstatus.watchtower.core.collect.mods.ModDependencyGraph}
  * from ops-cache when no legacy BAU facts file exists.
  */
 public final class OpsModsTreeSource {

@@ -4,7 +4,10 @@
 export function buildStagingSkeleton(options = {}) {
   const now = new Date().toISOString();
   const lookbackHours = options.lookbackHours ?? 168;
-  const cutoff = Math.floor(Date.now() / 1000) - lookbackHours * 3600;
+  // The window is measured from the pack's own time (options.now, ISO), so a pack opened later gives the same crash rows.
+  const packMs = options.now ? new Date(options.now).getTime() : NaN;
+  const anchorSec = Number.isFinite(packMs) ? Math.floor(packMs / 1000) : Math.floor(Date.now() / 1000);
+  const cutoff = anchorSec - lookbackHours * 3600;
   const windowStart = new Date(cutoff * 1000).toISOString();
 
   return {
@@ -23,7 +26,6 @@ export function buildStagingSkeleton(options = {}) {
     },
     flags: {
       java_running: false,
-      panel_running: false,
     },
     thresholds: {
       disk_warn_pct: 85,
@@ -43,6 +45,7 @@ export function buildStagingSkeleton(options = {}) {
     optional: {},
     health_log_gap_minutes: null,
     kernel_oom_evidence: [],
+    oom_times: [],
     collection_warnings: [],
     _cutoffEpoch: cutoff,
   };

@@ -1,0 +1,34 @@
+# A mob effect that is not registered (a mod or a mod command handed the game an effect that was never registered) is on a player or a mob. The game
+# cannot save or send it. Comes from the grouped known-issue entry mc-unregistered-mob-effect.
+id: issue.known.mc-unregistered-mob-effect
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.mc-unregistered-mob-effect
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "A mod gave a player or mob an effect the game cannot save"
+  summary: "A mod gave a player or mob a mob effect that is not registered ({silent_fail.count:plural:time:times}). The game cannot save it, so player data may stop saving, and players can be disconnected."
+  fix_steps:
+    - "Back up the server first."
+    - "Look at the line above the error for the mod name or class (for example a mod's /effect command or potion). Update that mod."
+    - "Run /effect clear on the affected players, or on the mob named in the log, to remove the bad effect."
+    - "If the effect keeps coming back, remove the mod that adds it until its author fixes it."
+tests:
+  - must_match: [known-mc-unregistered-mob-effect]
+  - must_not_match: [known-mc-unregistered-mob-effect-near-miss]

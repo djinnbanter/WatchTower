@@ -1,0 +1,30 @@
+# Garbage collection is the limit and the host is big enough for ZGC.
+id: advice.gc.optional-zgc
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: gc.verdict
+      equals: gc_bound
+    - fact: gc.java_major
+      at_least: {limit: limit.gc.zgc_min_java}
+    - fact: gc.xmx_gb
+      at_least: {limit: limit.gc.zgc_min_gb}
+    - fact: gc.flags_profile
+      in: [aikars, g1_basic, g1_bruce, default]
+    - any:
+        - fact: gc.cpu_count
+          present: false
+        - fact: gc.cpu_count
+          at_least: {limit: limit.gc.zgc_min_cores}
+result:
+  severity: info
+  data:
+    family: gc.zgc
+    zgc: true
+text:
+  title: ZGC is an option
+  summary: Garbage collection is the limit and the host is big enough for ZGC.

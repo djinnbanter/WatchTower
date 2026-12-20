@@ -1,0 +1,39 @@
+/* Appearance. One pattern for every setting: name and help left, control right, sample under the control. */
+.apd { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.apd-panel { container-type: inline-size; min-width: 0; }
+.apd-head { margin: 0; padding: 20px 24px 4px; }
+.apd-head .ac-row-help { margin-top: 4px; }
+
+.apd-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.4fr);
+  gap: 12px 32px;
+  align-items: start;
+  padding: 18px 24px;
+}
+.apd-row + .apd-row, .apd-head + .apd-row { border-top: 1px solid var(--hair); }
+.apd-head + .apd-row { margin-top: 12px; }
+.apd-row-text { min-width: 0; }
+.apd-row-control { min-width: 0; }
+.apd-row-sample { grid-column: 2; min-width: 0; }
+.apd-row .ac-themes { margin-top: 0; }
+.apd-row .ac-display-sample { max-width: none; }
+
+/* Segmented controls here use the body font and a filled pick, so they read as choices, not tabs. */
+.apd .k-seg { flex-wrap: wrap; max-width: 100%; }
+.apd .k-seg-btn {
+  padding: 0 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+.apd .k-seg-btn[aria-checked='true'] { background: var(--ink); color: var(--s1); box-shadow: none; }
+.apd .k-seg-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.apd .ac-select { width: 100%; max-width: 360px; min-width: 0; }
+
+@container (max-width: 620px) {
+  .apd .apd-row { grid-template-columns: minmax(0, 1fr); }
+  .apd-row-sample { grid-column: 1; }
+  .apd .apd-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apd .ac-fonts { grid-template-columns: minmax(0, 1fr); }
+}

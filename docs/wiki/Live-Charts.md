@@ -1,92 +1,60 @@
-﻿# Live Charts
+# Live Charts
 
-The **Live** tab is the ops console for tick health, host load, and right-now signals. **Overview** shares a shorter vitals window.
+**Live** shows tick health, host load and network traffic as the server runs. This page is for anyone watching lag happen or checking a spike after the fact.
 
----
+## What you see
 
-## At a glance
+Live has five sections of charts and an incident strip.
 
-- **Live windows:** **5m → 30d** (within saved history)
-- **Overview:** **1h / 6h / 24h** for main vitals
-- **Sections on Live:** Game vitals · Host & storage · Network · Thermal · World background jobs
-- **Hover** (or drag on touch) for exact time and value
+| Section | Charts |
+|---------|--------|
+| **Game Vitals & Tick Stream** | TPS (ticks per second), MSPT (milliseconds per tick), heap memory, players |
+| **Host Resources & Storage I/O** | CPU, memory, disk fill, disk read and write speed |
+| **Interface Bandwidth** | Incoming and outgoing network traffic |
+| **Thermal Sensors & Heat Dissipation** | CPU temperature and ambient temperature, when the host reports them |
+| **World background jobs** | Chunky pregeneration and Distant Horizons LOD generation, when they run |
 
----
+When WatchTower finds something, **Active Takeaways & Incident Signals** lists it, with an **Open Fix Queue** link to [[Issues]].
 
-## Where charts appear
+Hover a chart, or drag on a touch screen, to read the exact time and value. Dashed lines mark the 20 TPS target and the 50 ms tick budget.
 
-| Location | What you see |
-|----------|----------------|
-| **Overview** | TPS, CPU, memory, players — shared 1h / 6h / 24h |
-| **Live** | TPS, tick lag, memory, players, CPU, disk, network, thermal, world jobs |
-| **Crashes** | Small TPS chart for minutes before a crash |
+## Pick a time range
 
-Long-term patterns (busy hours, heatmaps) live on [[Insights]] — not Live.
+The header offers 5m, 15m, 1h, 6h, 24h, 7d and 30d, within the history WatchTower has saved. **Custom** opens a date bar with **Last 3 Days** and **Last 14 Days** shortcuts. **Reset to 1h preset** returns to the default.
 
----
+The **Live** button follows the clock so the chart slides as time passes. It works only on 5m, 15m and 1h. Longer ranges do not slide.
 
-## Chart controls
+A long range holds more readings than a chart can draw. With the SQLite storage engine, WatchTower then draws the first reading in each slice of time, plus the last reading in the range. A spike that falls in the middle of a slice is not drawn. Short ranges draw every reading. To look at a spike, pick a shorter range around the time it happened.
 
-| Control | Meaning |
-|---------|---------|
-| **Time range** | How far back the line goes (5m … 30d on Live) |
-| **Display refresh (Poll)** | How often the latest number updates (separate from stored history) |
-| **Pin lag** | Keep lag focused while you work |
+Overview shows a shorter set of vitals. Long-term patterns such as busy hours live on [[Insights]], not here.
 
-Longer ranges may refresh less often to keep the page smooth.
+## Read the lines
 
----
+- Green, yellow and red on a readout show how the latest value compares with the warning levels.
+- If a chart is empty after an update, hard-refresh the page with `Ctrl+Shift+R`.
+- On some hosts, "free memory" misleads inside a container. WatchTower shows memory in use where it can and labels Java heap on its own. See [[Reading-Metrics-on-Hosted-Servers]].
 
-## Reading the lines
+## Read Java memory and garbage collection
 
-- **Green / yellow / red** on the header readout — latest TPS, lag, CPU health
-- **Dashed guides** — e.g. 20 TPS target, 50 ms lag budget
-- Empty after an update? Hard-refresh (`Ctrl+Shift+R`)
+The garbage collection (GC) numbers are on [[Insights]] under **Configs**, in the **JVM HEALTH & BASELINE** and **RAM Sizing Forensics** cards. The heap chart here shows the other half. Compare them like this:
 
----
+- Heap is full and GC pauses are low. The server probably needs a higher `-Xmx`, or a mod leaks memory.
+- GC pause time is high and the heap is not full. Fix the Java flags or the Java version before buying RAM.
+- Heap and GC look fine but ticks are slow. The cost is in mod or tick work, and more RAM will not help.
 
-## Hosted servers and memory
+To confirm on the server, run `/spark gc`.
 
-On some hosts, “free RAM” is misleading in containers. Watchtower charts show **memory in use** where possible and labels Java heap separately. See [[Reading-Metrics-on-Hosted-Servers]].
-
----
-
-## GC health (Java heap vs garbage collection)
-
-Under Java Heap on Live:
-
-| KPI | Meaning |
-| --- | ------- |
-| **GC pause % of wall** | Share of real time in GC pauses (not “% of a Minecraft tick”) |
-| **Heap pressure** | Heap used ÷ max |
-| **Flags** | Detected JVM profile |
-| **Java** | Running major version |
-
-**How to read it**
-
-- Heap full, GC calm → often need more `-Xmx` (or a leak)
-- GC pause % high, heap not full → fix flags / Java before buying RAM
-- Heap and GC fine but tick lag high → mod/tick work; more RAM will not fix it
-
-**Copy recommended flags** lives on [[Insights]] → Configs. Confirm with `/spark gc` on the server when needed.
-
----
-
-## Technical details
+## Settings that change what Live records
 
 | Setting | File | Effect |
 |---------|------|--------|
-| `liveSampleIntervalSeconds` | `watchtower-server.toml` | How often metrics are recorded |
-| `liveRetentionHours` | `watchtower-server.toml` | Max history kept |
+| `liveSampleIntervalSeconds` | `config/watchtower-server.toml` | How often a sample is recorded. Needs a restart |
+| `LIVE_RETENTION_HOURS` | `watchtower/watchtower.conf` | How long history is kept. Takes effect at the next start |
 
-Restart required for TOML changes. See [[Configuration]].
+WatchTower copies the old `liveRetentionHours` value from the NeoForge config into `watchtower.conf` once, then ignores the old key. See [[Configuration]].
 
----
+## See also
 
-## Related
-
-- [[Insights]]
-- [[Dashboard-Overview]]
-- [[Using-Spark-with-Watchtower]]
-- [[Reading-Metrics-on-Hosted-Servers]]
-- [[Troubleshooting]]
+- [[Insights]] for patterns over days and weeks
+- [[Using-Spark-with-Watchtower]] to prove which mod causes lag
+- [[Troubleshooting]] when charts stay empty

@@ -1,0 +1,33 @@
+# A mod is logging errors. This is the old live check MOD-<mod>: one row per mod, keyed on the mod id. The row closes on
+# the first clean boot after the mod's newest error line, or after the hold-down when no boot comes.
+id: issue.mod.log
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: mod.issue.severity
+      present: true
+    - fact: mod.log.summary
+      present: true
+    - fact: mod.log.step_1
+      present: true
+    - fact: mod.log.step_2
+      present: true
+    - fact: mod.log.step_3
+      present: true
+result:
+  link: mods
+  severity:
+    from: mod.issue.severity
+    fallback: warning
+  key_suffix: [mod.id]
+text:
+  title: Mod problem in the log
+  summary: "{mod.log.summary}"
+  fix_steps:
+    - "{mod.log.step_1}"
+    - "{mod.log.step_2}"
+    - "{mod.log.step_3}"

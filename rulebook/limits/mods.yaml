@@ -1,0 +1,2 @@
+- name: limit.mods.client_bytecode_ratio
+  value: 0.15

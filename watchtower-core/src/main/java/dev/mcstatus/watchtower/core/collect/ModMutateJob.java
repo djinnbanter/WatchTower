@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * Gson-friendly assisted mod-mutate job record (swap / batch / install / quarantine / undo).
@@ -26,6 +27,7 @@ public final class ModMutateJob {
     public static final String STATE_QUEUED = "queued";
     public static final String STATE_FETCHING = "fetching";
     public static final String STATE_VERIFYING = "verifying";
+    public static final String STATE_CHECKING = "checking";
     public static final String STATE_BACKING_UP = "backing_up";
     public static final String STATE_APPLYING = "applying";
     public static final String STATE_DONE = "done";
@@ -34,7 +36,7 @@ public final class ModMutateJob {
 
     private static final Set<String> TERMINAL = Set.of(STATE_DONE, STATE_FAILED, STATE_CANCELLED);
     private static final Set<String> CANCELABLE = Set.of(
-            STATE_QUEUED, STATE_FETCHING, STATE_VERIFYING, STATE_BACKING_UP);
+            STATE_QUEUED, STATE_FETCHING, STATE_VERIFYING, STATE_CHECKING, STATE_BACKING_UP);
 
     public String id;
     /** swap | batch_swap | install | quarantine | undo */
@@ -61,6 +63,8 @@ public final class ModMutateJob {
     public Boolean continue_on_failure;
 
     public List<Step> steps = new ArrayList<>();
+    public List<RequirementProblem> requirements_problems;
+    public List<SuggestedAddition> suggested_additions;
 
     public static final class Step {
         public String mod_id;
@@ -72,6 +76,30 @@ public final class ModMutateJob {
         public String error;
         public String error_code;
         public String backup_id;
+    }
+
+    public static final class RequirementProblem {
+        public String kind;
+        public String source_mod_id;
+        public String source_name;
+        public String source_version;
+        public String target_mod_id;
+        public String target_name;
+        public String required_range;
+        public String installed_version;
+        public String message;
+    }
+
+    public static final class SuggestedAddition {
+        public String mod_id;
+        public String display_name;
+        public String jar_basename;
+        public String current_version;
+        public String project_id;
+        public String version_id;
+        public String version_number;
+        public String impact_fingerprint;
+        public List<String> needed_by;
     }
 
     public ModMutateJob() {
@@ -160,7 +188,7 @@ public final class ModMutateJob {
      * Terminal states cannot leave; {@code failed}/{@code cancelled} allowed from non-terminal;
      * cancel only before {@code applying}.
      */
-    public boolean transition(String nextState) {
+    public synchronized boolean transition(String nextState) {
         if (nextState == null || nextState.isBlank()) {
             return false;
         }
@@ -200,8 +228,22 @@ public final class ModMutateJob {
         return state != null && TERMINAL.contains(state);
     }
 
-    public String toJson() {
+    public synchronized String toJson() {
         return GSON.toJson(this);
+    }
+
+    /**
+     * A deep copy taken while holding the job lock, so a reader on another thread never sees half of a pair the
+     * runner writes together (state and error, a step and its code). Serialize this, not the live job.
+     */
+    public synchronized ModMutateJob snapshot() {
+        return fromJson(toJson());
+    }
+
+    /** The runner changes fields here so a snapshot cannot land in the middle of a multi-field write. */
+    public synchronized void update(Consumer<ModMutateJob> change) {
+        change.accept(this);
+        touch();
     }
 
     public static ModMutateJob fromJson(String json) {
@@ -229,7 +271,8 @@ public final class ModMutateJob {
                     || STATE_BACKING_UP.equals(to)
                     || STATE_APPLYING.equals(to);
             case STATE_FETCHING -> STATE_VERIFYING.equals(to);
-            case STATE_VERIFYING -> STATE_BACKING_UP.equals(to) || STATE_APPLYING.equals(to);
+            case STATE_VERIFYING -> STATE_CHECKING.equals(to) || STATE_BACKING_UP.equals(to) || STATE_APPLYING.equals(to);
+            case STATE_CHECKING -> STATE_BACKING_UP.equals(to) || STATE_APPLYING.equals(to);
             case STATE_BACKING_UP -> STATE_APPLYING.equals(to);
             case STATE_APPLYING -> STATE_DONE.equals(to);
             default -> false;

@@ -1,0 +1,14 @@
+{
+  "route": "/api/reports/index",
+  "fields": {
+    "reports": ["array"],
+    "reports[]": ["object"],
+    "reports[].brief": ["string"],
+    "reports[].facts": ["string"],
+    "reports[].generated": ["string"],
+    "reports[].id": ["string"],
+    "reports[].label": ["string"],
+    "reports[].lookback_hours": ["number"],
+    "reports[].window_start": {"types":["string"],"optional":true}
+  }
+}

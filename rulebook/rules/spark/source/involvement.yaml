@@ -1,0 +1,21 @@
+# A mod sits on many sampled paths but its own code takes only a small share.
+id: spark.source.involvement
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.source.involvement_pct
+      at_least: 40
+    - fact: spark.source.own_pct
+      below: {limit: limit.spark.own_share_pct}
+result:
+  verdict: involvement
+  severity: info
+  data:
+    family: spark.involvement
+text:
+  title: A mod shows up on many sampled paths
+  summary: "The mod is on many sampled call paths, though its own code takes only a small share."

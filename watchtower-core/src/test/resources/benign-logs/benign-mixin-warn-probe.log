@@ -1,0 +1,4 @@
+[12:00:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--nogui]
+[12:00:05] [main/WARN] [mixin/]: Error loading class: com/example/compat/OptClientCompat (java.lang.ClassNotFoundException: com.example.compat.OptClientCompat)
+[12:00:09] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[12:00:14] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.980s)! For help, type "help"

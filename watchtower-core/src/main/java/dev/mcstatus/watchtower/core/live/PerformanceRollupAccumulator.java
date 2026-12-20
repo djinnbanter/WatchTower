@@ -19,6 +19,7 @@ public final class PerformanceRollupAccumulator {
     private final List<Double> memUsedGbSamples = new ArrayList<>();
     private final List<Double> cpuPctSamples = new ArrayList<>();
     private final List<Double> heapPressurePctSamples = new ArrayList<>();
+    private final List<Double> heapAfterGcPctSamples = new ArrayList<>();
     private final List<Double> gcPausePctSamples = new ArrayList<>();
     private final List<Double> diskUsePctSamples = new ArrayList<>();
     private final List<Double> diskFreeGbSamples = new ArrayList<>();
@@ -29,7 +30,7 @@ public final class PerformanceRollupAccumulator {
     private final List<Double> unattendedChunkSamples = new ArrayList<>();
     private boolean lowTpsFlag;
     private int badSamples;
-    private double tpsWarnLine = 19.5;
+    private double tpsWarnLine = 18;
 
     public void reset() {
         tpsSamples.clear();
@@ -39,6 +40,7 @@ public final class PerformanceRollupAccumulator {
         memUsedGbSamples.clear();
         cpuPctSamples.clear();
         heapPressurePctSamples.clear();
+        heapAfterGcPctSamples.clear();
         gcPausePctSamples.clear();
         diskUsePctSamples.clear();
         diskFreeGbSamples.clear();
@@ -112,6 +114,36 @@ public final class PerformanceRollupAccumulator {
             Double entities,
             Double chunks,
             Double unattendedChunks) {
+        addSample(tps, mspt, players, heapUsedGb, memUsedGb, cpuPct, tpsWarn,
+                heapPressurePct, gcPausePct, diskUsePct, diskFreeGb, diskWriteMbS, diskWriteAwaitMs,
+                entities, chunks, unattendedChunks, null);
+    }
+
+    /**
+     * Same, plus the heap reading taken after the last cleanup ({@code heapAfterGcPct}). A missing or
+     * non-finite reading is skipped, so the minute's average only uses samples that have one.
+     */
+    public void addSample(
+            Double tps,
+            Double mspt,
+            int players,
+            Double heapUsedGb,
+            Double memUsedGb,
+            Double cpuPct,
+            double tpsWarn,
+            Double heapPressurePct,
+            Double gcPausePct,
+            Double diskUsePct,
+            Double diskFreeGb,
+            Double diskWriteMbS,
+            Double diskWriteAwaitMs,
+            Double entities,
+            Double chunks,
+            Double unattendedChunks,
+            Double heapAfterGcPct) {
+        if (heapAfterGcPct != null && Double.isFinite(heapAfterGcPct)) {
+            heapAfterGcPctSamples.add(heapAfterGcPct);
+        }
         if (tps != null) {
             tpsSamples.add(tps);
             if (tps < tpsWarn) {
@@ -210,6 +242,9 @@ public final class PerformanceRollupAccumulator {
         if (!heapPressurePctSamples.isEmpty()) {
             row.addProperty("heap_pressure_pct_avg", round1(avg(heapPressurePctSamples)));
             row.addProperty("heap_pressure_pct_max", round1(Collections.max(heapPressurePctSamples)));
+        }
+        if (!heapAfterGcPctSamples.isEmpty()) {
+            row.addProperty("heap_after_gc_pct_avg", round1(avg(heapAfterGcPctSamples)));
         }
         if (!gcPausePctSamples.isEmpty()) {
             row.addProperty("gc_pause_pct_avg", round1(avg(gcPausePctSamples)));

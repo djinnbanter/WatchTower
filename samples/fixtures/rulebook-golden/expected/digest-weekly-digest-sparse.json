@@ -1,0 +1,358 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "auto": {
+      "crashes": {
+        "count": 0
+      },
+      "days": [
+        {
+          "crashes": 0,
+          "date": "2026-07-22",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-23",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-24",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-25",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-26",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-27",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-28",
+          "low_tps_minutes": 0,
+          "mspt_avg": 10.0,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        }
+      ],
+      "disk": {},
+      "generated_at": "2026-07-28T15:00:00Z",
+      "grade": "healthy",
+      "grade_trend": "unknown",
+      "grade_word": "Healthy",
+      "headline": "No crashes this week.",
+      "id": "digest-2026-07-28",
+      "lines": [
+        {
+          "area": "crashes",
+          "number": 0,
+          "text": "None this week"
+        },
+        {
+          "area": "performance",
+          "number": 10.0,
+          "text": "Tick time averaged 10 ms, too little data to compare with last week"
+        },
+        {
+          "area": "mods",
+          "number": 0,
+          "text": "No changes"
+        }
+      ],
+      "mods": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "performance": {
+        "low_tps_minutes": 0,
+        "low_tps_minutes_prior": 0,
+        "mspt_avg": 10.0,
+        "mspt_avg_prior": 0.0,
+        "mspt_delta_pct": 0.0,
+        "sample_minutes": 2,
+        "sample_minutes_prior": 0,
+        "trend": "insufficient"
+      },
+      "period_end": "2026-07-28T15:00:00Z",
+      "period_start": "2026-07-21T15:00:00Z",
+      "summary": "No crashes this week.",
+      "top_action": null,
+      "trigger": "auto",
+      "window_days": 7
+    },
+    "manual": {
+      "crashes": {
+        "count": 0
+      },
+      "days": [
+        {
+          "crashes": 0,
+          "date": "2026-07-22",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-23",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-24",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-25",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-26",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-27",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-28",
+          "low_tps_minutes": 0,
+          "mspt_avg": 10.0,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        }
+      ],
+      "disk": {},
+      "generated_at": "2026-07-28T15:00:00Z",
+      "grade": "healthy",
+      "grade_trend": "unknown",
+      "grade_word": "Healthy",
+      "headline": "No crashes this week.",
+      "id": "digest-2026-07-28",
+      "lines": [
+        {
+          "area": "crashes",
+          "number": 0,
+          "text": "None this week"
+        },
+        {
+          "area": "performance",
+          "number": 10.0,
+          "text": "Tick time averaged 10 ms, too little data to compare with last week"
+        },
+        {
+          "area": "mods",
+          "number": 0,
+          "text": "No changes"
+        }
+      ],
+      "mods": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "performance": {
+        "low_tps_minutes": 0,
+        "low_tps_minutes_prior": 0,
+        "mspt_avg": 10.0,
+        "mspt_avg_prior": 0.0,
+        "mspt_delta_pct": 0.0,
+        "sample_minutes": 2,
+        "sample_minutes_prior": 0,
+        "trend": "insufficient"
+      },
+      "period_end": "2026-07-28T15:00:00Z",
+      "period_start": "2026-07-21T15:00:00Z",
+      "summary": "No crashes this week.",
+      "top_action": null,
+      "trigger": "manual",
+      "window_days": 7
+    },
+    "no_history": {
+      "crashes": {
+        "count": 0
+      },
+      "days": [
+        {
+          "crashes": 0,
+          "date": "2026-07-22",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-23",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-24",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-25",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-26",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-27",
+          "low_tps_minutes": 0,
+          "mspt_avg": null,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        },
+        {
+          "crashes": 0,
+          "date": "2026-07-28",
+          "low_tps_minutes": 0,
+          "mspt_avg": 10.0,
+          "notes": [],
+          "peak_players": 0,
+          "world_growth_gb": null
+        }
+      ],
+      "disk": {},
+      "generated_at": "2026-07-28T15:00:00Z",
+      "grade": "healthy",
+      "grade_trend": "unknown",
+      "grade_word": "Healthy",
+      "headline": "No crashes this week.",
+      "id": "digest-2026-07-28",
+      "lines": [
+        {
+          "area": "crashes",
+          "number": 0,
+          "text": "None this week"
+        },
+        {
+          "area": "performance",
+          "number": 10.0,
+          "text": "Tick time averaged 10 ms, too little data to compare with last week"
+        },
+        {
+          "area": "mods",
+          "number": 0,
+          "text": "No changes"
+        }
+      ],
+      "mods": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "performance": {
+        "low_tps_minutes": 0,
+        "low_tps_minutes_prior": 0,
+        "mspt_avg": 10.0,
+        "mspt_avg_prior": 0.0,
+        "mspt_delta_pct": 0.0,
+        "sample_minutes": 2,
+        "sample_minutes_prior": 0,
+        "trend": "insufficient"
+      },
+      "period_end": "2026-07-28T15:00:00Z",
+      "period_start": "2026-07-21T15:00:00Z",
+      "summary": "No crashes this week.",
+      "top_action": null,
+      "trigger": "auto",
+      "window_days": 7
+    }
+  },
+  "case": "digest-weekly-digest-sparse",
+  "kind": "digest",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-28T15:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

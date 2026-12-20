@@ -1,0 +1,28 @@
+# Comes from the known-issue entry crash-assistant-server (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.crash-assistant-server
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.crash-assistant-server
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: info
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Crash Assistant is on the server"
+  summary: "Crash Assistant is a client-only mod. The log says it does nothing on a server."
+  fix_steps:
+    - "Stop the server, back it up, then remove the Crash Assistant jar from the server's mods folder."
+tests:
+  - must_match: [known-crash-assistant-server]
+  - must_not_match: [known-crash-assistant-server-near-miss]

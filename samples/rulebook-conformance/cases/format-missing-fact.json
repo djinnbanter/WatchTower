@@ -1,0 +1,78 @@
+{
+  "name": "format-missing-fact",
+  "rule_yaml": "id: \"issue.conf.fmt-missing\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"mc.tps.overworld.mspt\"\n  above: 1\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Swap {system.swap_used_mb:bytes} in use\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "mc.tps.overworld.mspt",
+        "type": "NUMBER",
+        "unit": "ms",
+        "drComputable": false,
+        "planned": true
+      },
+      {
+        "name": "system.swap_used_mb",
+        "type": "NUMBER",
+        "unit": "MB",
+        "drComputable": false,
+        "planned": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/fmt-missing.yaml",
+        "rule": {
+          "id": "issue.conf.fmt-missing",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "mc.tps.overworld.mspt",
+            "above": 1
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Swap {system.swap_used_mb:bytes} in use"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "mc.tps.overworld.mspt": 80
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"mc.tps.overworld.mspt\":\"80\"},\"priority\":50,\"result\":{\"severity\":\"warning\"},\"ruleId\":\"issue.conf.fmt-missing\",\"rulebookVersion\":\"1\",\"showsOn\":\"issues\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"Swap unknown in use\",\"title\":\"Conformance title\"}}]",
+  "expected_skipped": [
+    "Rule issue.conf.fmt-missing: The text uses {system.swap_used_mb} but that fact has no value"
+  ],
+  "expected_partial": false
+}

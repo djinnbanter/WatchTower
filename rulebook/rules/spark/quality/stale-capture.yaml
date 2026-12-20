@@ -1,0 +1,18 @@
+# The capture file is older than the fresh window.
+id: spark.quality.stale-capture
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.quality.is_fresh
+  equals: false
+result:
+  verdict: stale_capture
+  severity: info
+  data:
+    family: spark.quality-stale-capture
+text:
+  title: The capture is not fresh
+  summary: "The profile is older than the fresh window."

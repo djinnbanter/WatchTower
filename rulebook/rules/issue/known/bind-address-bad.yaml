@@ -1,0 +1,31 @@
+# The server-ip setting is not an address of this machine. Paired with the FAILED TO BIND line by next. Sits above port-in-use in the list; crash.host.port-in-use yields.
+id: issue.known.bind-address-bad
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.bind-address-bad
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "The server-ip setting is not an address of this machine"
+  summary: "The server could not bind to the address in server-ip. The \"a server is already running\" line next to this error is misleading here."
+  fix_steps:
+    - "Stop the server. Copy server.properties somewhere safe."
+    - "Open server.properties and leave server-ip= empty. Keep server-port as it is."
+    - "Start the server. Players still join with your public address or domain."
+    - "If the error stays, check that no other program uses the port."
+tests:
+  - must_match: [known-bind-address-bad]
+  - must_not_match: [known-bind-address-bad-near-miss]

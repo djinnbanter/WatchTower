@@ -1,0 +1,36 @@
+# Create crashed while moving a contraption: a known bug in its collision code (seen in 6.0.10).
+# This is the old built-in rule create-contraption-npe, moved into the rulebook.
+# The regexes start with (?is) so they keep ignoring case and letting the dot match a line break,
+# as the old crash rules always did.
+id: crash.create.contraption-null-axis
+replaces: [create-contraption-npe, MOD_RUNTIME_CREATE]
+shows_on: crashes
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.text.report
+      regex: '(?is)mf\.axis"?\s+is\s+null'
+    - fact: crash.text.report
+      regex: '(?is)ContinuousOBBCollider|ContraptionCollider|ContraptionHandler'
+    - mod.installed: create
+result:
+  type: mod_runtime
+  confidence: high
+meta:
+  family: mod
+  primary_mod_id: create
+  issue_id: MOD_RUNTIME_CREATE
+  description: Create contraption ContinuousOBBCollider null mf.axis (G-02)
+text:
+  title: Create contraption crash
+  summary: "Create crashed while moving a contraption. This is a known bug in Create's collision code (seen in 6.0.10): it happens when something stands exactly at the centre of a moving block."
+  fix_steps:
+    - Back up the server first.
+    - Create 6.0.10 has this bug and there is no fixed Create yet. Add the server-side mod Create OBB Collision Crash Fix, or go back to Create 6.0.9 (world compatibility not checked).
+    - Remove the fix mod once a fixed Create is out.
+tests:
+  - must_match: [create-null-axis-crash, create-null-axis-crash-quoted]
+  - must_not_match: [create-null-axis-without-create, create-other-crash]

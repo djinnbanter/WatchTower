@@ -1,0 +1,30 @@
+# Seen only by the CLI or a pasted log: the server never boots, so the live scan never runs. The line is INFO level, so the list row has no record word.
+id: issue.known.eula-not-accepted
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.eula-not-accepted
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "The server needs the EULA accepted"
+  summary: "The server stopped because eula.txt says eula=false."
+  fix_steps:
+    - "Read Mojang's EULA. The link is inside eula.txt."
+    - "Stop the server. Copy eula.txt, then change eula=false to eula=true and save it."
+    - "Start the server again. On a host panel, use the file manager or its EULA button."
+tests:
+  - must_match: [known-eula-not-accepted]
+  - must_not_match: [known-eula-not-accepted-near-miss]

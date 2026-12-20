@@ -1,0 +1,60 @@
+/* Board charts: DeskOverview start bar and tick bars, DeskActivity day columns, DeskLive area line.
+   Loaded with the component, never from kit.css. Colours are tokens only. */
+.bc-grow, .bc-growx { animation-duration: 560ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); animation-fill-mode: both; }
+.bc-grow { transform-origin: bottom; animation-name: bc-grow; }
+.bc-growx { transform-origin: left; animation-name: bc-growx; }
+@keyframes bc-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes bc-growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* SegmentBar: flex row, 3px gap, 2px radius, 3px minimum. */
+.bc-seg { display: flex; gap: 3px; height: 14px; }
+.bc-seg-i { display: block; min-width: 3px; border-radius: 2px; }
+.bc-legend { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.bc-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.bc-legend-key { flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.bc-legend-name { color: var(--mute); }
+.bc-legend-val { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+
+/* TickBars: label above each bar, dashed budget line at the true value. */
+.bc-tick { position: relative; display: flex; align-items: flex-end; gap: 10px; }
+.bc-tick-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+.bc-tick-val { position: relative; z-index: 2; padding: 0 3px; background: var(--s1); font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+.bc-tick-val-over { color: var(--needs); }
+.bc-tick-bar { display: block; width: 100%; max-width: 44px; border-radius: 2px 2px 0 0; }
+.bc-budget { position: absolute; left: 0; right: 0; z-index: 1; height: 0; border-top: 1px dashed var(--mute); }
+.bc-budget-label { position: absolute; right: 0; z-index: 2; padding-left: 6px; background: var(--s1); font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+.bc-axis-x { display: flex; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hair); }
+.bc-axis-x span { flex: 1 1 0; min-width: 0; text-align: center; font-size: 13px; color: var(--mute); }
+.bc-axis-x .bc-flag { color: var(--serious); font-weight: 600; }
+
+/* DayColumns: stacked, one column per day, label under the value. */
+.bc-days { display: grid; }
+.bc-day { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-width: 0; padding: 6px 3px 4px; background: none; border: 1px solid transparent; border-radius: 2px; font: inherit; color: inherit; }
+button.bc-day { cursor: pointer; min-height: 40px; }
+button.bc-day[aria-pressed='true'] { background: rgb(var(--ink-rgb) / 0.08); border-color: rgb(var(--ink-rgb) / 0.4); }
+.bc-day-plot { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+.bc-day-stack { display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; }
+.bc-day-part { display: block; min-height: 3px; border-radius: 2px; }
+.bc-day-none { display: block; width: 100%; height: 2px; background: var(--line); }
+.bc-day-val, .bc-day-lab { font-family: var(--font-mono); font-size: 12px; text-align: center; color: var(--mute); white-space: nowrap; }
+.bc-day-val { font-size: 18px; font-weight: 500; }
+button.bc-day[aria-pressed='true'] .bc-day-val, button.bc-day[aria-pressed='true'] .bc-day-lab { color: var(--ink); }
+.bc-day-lab { min-height: 16px; }
+
+/* AreaLine: the svg stretches with preserveAspectRatio none, strokes stay 1 and 2 px. */
+.bc-area { display: flex; gap: 12px; }
+.bc-area-y { flex: 0 0 26px; position: relative; font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+.bc-area-y span { position: absolute; right: 0; }
+.bc-area-plot { flex: 1 1 auto; position: relative; border-bottom: 1px solid var(--line); }
+.bc-area-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bc-area-grid { stroke: var(--hair); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.bc-area-budget { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.bc-area-line { fill: none; stroke: var(--bc-c, var(--ink)); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.bc-area-fill { fill: var(--bc-c, var(--ink)); stroke: none; opacity: 0.12; }
+.bc-area-draw { animation: bc-fade 560ms ease-out both; }
+@keyframes bc-fade { from { opacity: 0; } to { opacity: 1; } }
+.bc-area-budget-label { position: absolute; left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-grow, .bc-growx, .bc-area-draw { animation: none; }
+}

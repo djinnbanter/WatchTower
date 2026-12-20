@@ -1,6 +1,9 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import java.util.Locale;
 import com.google.gson.JsonObject;
+
+import java.time.Instant;
 
 /**
  * Detects significant disk usage jumps vs the stored disk baseline.
@@ -16,9 +19,22 @@ public final class DiskJumpEvaluator {
             double jumpPctThreshold,
             double jumpGbThreshold
     ) {
+        return evaluate(currentSystem, baseline, jumpPctThreshold, jumpGbThreshold, Instant.now());
+    }
+
+    public static JsonObject evaluate(
+            JsonObject currentSystem,
+            JsonObject baseline,
+            double jumpPctThreshold,
+            double jumpGbThreshold,
+            Instant now
+    ) {
         JsonObject out = new JsonObject();
         out.addProperty("active", false);
         if (baseline == null || baseline.isEmpty() || currentSystem == null) {
+            return out;
+        }
+        if (isStale(baseline, now)) {
             return out;
         }
         Double curPct = jsonDouble(currentSystem, "disk_use_pct");
@@ -52,19 +68,43 @@ public final class DiskJumpEvaluator {
             out.addProperty("delta_free_gb", Math.round(freeDelta * 10.0) / 10.0);
         }
         StringBuilder msg = new StringBuilder("Disk use rose ");
-        msg.append(String.format("%.1f", pctDelta)).append("% since last check");
+        msg.append(String.format(Locale.ROOT, "%.1f", pctDelta)).append("% since last check");
         if (freeDelta > 0) {
-            msg.append(" (").append(String.format("%.1f", freeDelta)).append(" GB less free)");
+            msg.append(" (").append(String.format(Locale.ROOT, "%.1f", freeDelta)).append(" GB less free)");
         }
         out.addProperty("message", msg.toString());
         return out;
     }
 
+    /** A baseline older than this means the server was off; it is not compared. */
+    public static final long STALE_BASELINE_SECONDS = 7L * 86400L;
+
+    private static boolean isStale(JsonObject baseline, Instant now) {
+        if (!baseline.has("sampled_at") || baseline.get("sampled_at").isJsonNull()) {
+            return false;
+        }
+        long sampled;
+        try {
+            sampled = baseline.get("sampled_at").getAsLong();
+        } catch (RuntimeException e) {
+            // A hand-edited or damaged value: treat the baseline as stale so the next report replaces it.
+            return true;
+        }
+        return now.getEpochSecond() - sampled > STALE_BASELINE_SECONDS;
+    }
+
     public static JsonObject baselineFromSystem(JsonObject system) {
+        return baselineFromSystem(system, null);
+    }
+
+    public static JsonObject baselineFromSystem(JsonObject system, Instant sampledAt) {
         if (system == null) {
             return new JsonObject();
         }
         JsonObject baseline = new JsonObject();
+        if (sampledAt != null) {
+            baseline.addProperty("sampled_at", sampledAt.getEpochSecond());
+        }
         if (system.has("disk_use_pct")) {
             baseline.add("disk_use_pct", system.get("disk_use_pct"));
         }

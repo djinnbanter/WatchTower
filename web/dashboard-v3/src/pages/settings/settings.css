@@ -1,0 +1,130 @@
+/* Settings shell: tile grid, section header, form rows, save bar, About. Values from DeskSettings.dc.html. */
+.st-home, .st-sec { display: flex; flex-direction: column; min-width: 0; }
+.st-sec { gap: 20px; }
+.st-note { font-size: 14px; color: var(--mute); }
+
+/* Back button and section header. */
+.st-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; background: none; border: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; text-decoration: none; }
+.st-back:hover { text-decoration: underline; text-decoration-color: var(--accent-ink); text-underline-offset: 4px; }
+/* Panel title in the board style: 34 px, Archivo 800, mixed case. */
+.st-sec .st-ptitle { margin: 0; font-family: var(--font-display); font-stretch: 100%; font-weight: 800; letter-spacing: -0.02em; text-transform: none; font-size: 34px; line-height: 1.08; color: var(--ink); }
+/* The board has an empty row between the title block and the first panel, so the gap there is 40. */
+.st-sec > header { margin-bottom: 20px; }
+.st-lead { margin: 10px 0 0; max-width: 44em; font-size: 17px; color: var(--body); }
+.st-ico { flex: none; }
+
+/* Tile grid. */
+.st-group h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--body); }
+.st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--sp-gap-4); }
+.st-tile { min-width: 0; background: var(--s1); border: 1px solid var(--hair); border-radius: var(--radius-panel); }
+.st-tile h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--ink); }
+.st-you { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-size: 12px; font-weight: 700; }
+.st-open { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.st-open:hover { text-decoration-color: var(--accent-ink); }
+
+/* Form panels and rows (ST8). */
+.st-panel { background: var(--s1); border: 1px solid var(--hair); border-radius: var(--radius-panel); overflow: hidden; }
+.st-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 18px 24px 16px; border-bottom: 1px solid var(--hair); }
+.st-panel-head h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.st-panel-note { margin: 0; flex: 1 1 100%; font-size: 14px; color: var(--mute); }
+.st-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; padding: 18px 24px; }
+.st-row + .st-row { border-top: 1px solid var(--hair); }
+.st-label { font-size: 16px; font-weight: 600; color: var(--ink); }
+.st-help { margin: 3px 0 0; font-size: 14px; color: var(--mute); }
+.st-err { margin: 6px 0 0; font-size: 14px; font-weight: 600; color: var(--serious); }
+.st-ctl { justify-self: end; }
+.st-num { display: inline-flex; align-items: center; gap: 10px; }
+.st-unit { min-width: 64px; font-size: 14px; color: var(--mute); }
+.st-input, .st-select { min-height: 44px; padding: 0 12px; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--s2); border: 1px solid var(--line); border-radius: 2px; }
+.st-input { width: 140px; font-family: var(--font-mono); }
+/* base.css styles bare inputs with a higher selector, so repeat the type here. */
+input.st-input { font-size: 15px; font-family: var(--font-mono); }
+.st-input[data-changed='true'] { border-color: var(--accent-ink); }
+.st-input[aria-invalid='true'] { border-color: var(--serious); }
+.st-input:disabled, .st-select:disabled { color: var(--faint); border-color: var(--hair); cursor: not-allowed; }
+.st-select { min-width: 240px; font-size: 15px; }
+.st-select[data-changed='true'] { border-color: var(--accent-ink); }
+.st-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 16px; font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.st-text-mono { font-family: var(--font-mono); font-size: 15px; }
+.st-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.st-link:hover { text-decoration-color: var(--accent-ink); }
+.st-block { padding: 22px 24px; }
+.st-block h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.st-block p { margin: 6px 0 14px; max-width: 46em; font-size: 15px; color: var(--body); }
+.st-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* Switch size: the board draws 40 px, touch screens get 44 (the shared switch is 44). */
+.st-panel .en-sw { min-height: 40px; }
+
+/* Sticky save bar (ST6). */
+.st-bar { position: sticky; bottom: 16px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 18px; border: 1px solid var(--needs-line); border-radius: var(--radius-panel); background: color-mix(in srgb, var(--needs-fill) 8%, var(--bg)); box-shadow: 0 20px 40px -20px color-mix(in srgb, var(--bg) 90%, transparent); }
+.st-bar > span { flex: 1 1 300px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.st-bar .k-btn { min-height: 40px; }
+.st-bar-save[aria-disabled='true'] { background: transparent; color: var(--faint); box-shadow: inset 0 0 0 1px var(--hair); cursor: not-allowed; }
+
+/* About (ST21). */
+.st-about-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 18px 24px 16px; border-bottom: 1px solid var(--hair); }
+.st-about-head h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.st-ver { font-family: var(--font-mono); font-size: 14px; color: var(--mute); }
+.st-update { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 18px 24px; }
+.st-update > span { flex: 1 1 300px; font-size: 16px; color: var(--body); }
+.st-facts { margin: 0; padding: 0 24px 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+.st-facts > div { padding: 12px 0; border-top: 1px solid var(--hair); }
+.st-facts dt { font-size: 14px; color: var(--mute); }
+.st-facts dd { margin: 2px 0 0; font-size: 16px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.st-para { margin: 0; max-width: 46em; font-size: 15px; color: var(--body); }
+/* DeskSettings About: the source line is 14 px, muted. */
+.st-source { margin: 0; font-size: 14px; color: var(--mute); }
+.st-warn { margin: 0; padding: 14px 18px; border: 1px solid var(--needs-line); border-radius: var(--radius-panel); background: rgb(var(--needs-rgb) / 0.06); font-size: 15px; color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .st-tiles { grid-template-columns: minmax(0, 1fr); }
+  .st-row { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .st-ctl { justify-self: start; }
+  .st-select { min-width: 0; width: 100%; }
+  .st-text { justify-content: flex-start; }
+  .st-panel-head, .st-about-head, .st-update, .st-block { padding-left: 16px; padding-right: 16px; }
+  .st-facts { padding: 0 16px 10px; }
+  .st-sec .st-ptitle { font-size: 28px; }
+}
+@media (pointer: coarse) {
+  .st-panel .en-sw { min-height: 44px; }
+  .st-bar .k-btn, .st-open, .st-back { min-height: 44px; }
+}
+
+.st-stale { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; border: 1px solid var(--needs-line); border-radius: var(--radius-panel); font-size: 14px; color: var(--ink); }
+.st-stale .k-btn { min-height: 40px; }
+@media (pointer: coarse) { .st-stale .k-btn { min-height: 44px; } }
+
+/* Cloud storage section (Settings > Backups). */
+.st-cloud { display: flex; flex-direction: column; gap: 14px; padding: 18px 24px 22px; }
+.st-cloud .st-help { margin: 0; }
+.st-cloud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 20px; }
+.st-cloud-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.st-cloud-wide { grid-column: 1 / -1; }
+.st-cloud-opt { font-weight: 400; color: var(--mute); }
+.st-cloud-field input { min-height: 44px; padding: 0 12px; box-sizing: border-box; font: inherit; font-size: 15px; font-family: var(--font-mono); color: var(--ink); background: var(--s2); border: 1px solid var(--line); border-radius: 2px; }
+.st-cloud-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Home tiles (B11): summary only, one shape and size. Title, one line of state, a link into the panel. */
+.st-home { gap: var(--sp-gutter); }
+.st-group h2 { margin-bottom: var(--sp-gap-3); }
+.st-tile { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--sp-gap-2); height: 168px; padding: var(--sp-row) var(--sp-ctl-l); box-sizing: border-box; }
+.st-tile:hover { border-color: var(--line); }
+.st-tile:focus-within { border-color: var(--accent-ink); }
+.st-tile h3 { gap: var(--sp-gap-3); }
+.st-glyph { color: var(--mute); transition: color 160ms ease; }
+.st-tile:hover .st-glyph, .st-tile:focus-within .st-glyph { color: var(--ink); }
+.st-tile-line { margin: 0; min-height: 0; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; font-size: 14px; line-height: 1.4; color: var(--body); }
+.st-tile .st-open { align-self: end; justify-self: start; }
+/* The whole tile opens its panel: the link stretches over it, so there is still one tab stop per tile. */
+.st-tile .st-open::after { content: ''; position: absolute; inset: 0; }
+
+/* About: the check note, the Rulebook line and its Advanced fold, and the one footer block. */
+.st-check-note { margin: 0; padding: 0 24px 14px; }
+.st-about-foot { display: flex; flex-direction: column; gap: var(--sp-gap-3); }
+@media (max-width: 760px) { .st-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .st-facts { grid-template-columns: minmax(0, 1fr); } }

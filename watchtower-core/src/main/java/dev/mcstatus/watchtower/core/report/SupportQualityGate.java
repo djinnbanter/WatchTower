@@ -6,6 +6,8 @@ import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
 import dev.mcstatus.watchtower.core.analyze.HangDumpWriter;
 import dev.mcstatus.watchtower.core.ops.OpsCacheReader;
+import dev.mcstatus.watchtower.core.report.support.SupportComposeOptions;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
 import dev.mcstatus.watchtower.core.ops.OpsModsTreeSource;
 
@@ -88,24 +90,34 @@ public final class SupportQualityGate {
 
     public static Result evaluate(
             Path serverDir,
-            Path opsCachePath,
+            JsonObject opsDocument,
             JsonObject catalog,
             SupportComposeOptions options
+    ) {
+        return evaluate(serverDir, opsDocument, catalog, options, null, null);
+    }
+
+    /**
+     * Same check, with the loader name and version taken from the facts (the ops document has no
+     * server.loader). Pass null for either to fall back to the ops document.
+     */
+    public static Result evaluate(
+            Path serverDir,
+            JsonObject opsDocument,
+            JsonObject catalog,
+            SupportComposeOptions options,
+            String loader,
+            String loaderVersion
     ) {
         Instant at = Instant.now();
         SupportComposeOptions opts = options != null ? options : SupportComposeOptions.quickDefaults();
         JsonObject cat = catalog != null ? catalog : new JsonObject();
-        JsonObject ops;
-        try {
-            ops = OpsCacheReader.load(opsCachePath);
-        } catch (Exception e) {
-            ops = OpsCacheReader.empty();
-        }
+        JsonObject ops = opsDocument != null ? opsDocument : OpsCacheReader.empty();
 
         List<Check> checks = new ArrayList<>();
         checks.add(checkLogPresent(serverDir, opts));
         checks.add(checkModList(ops));
-        checks.add(checkJavaLoader(ops));
+        checks.add(checkJavaLoader(ops, loader, loaderVersion));
         checks.add(checkSecretsRedacted());
         checks.add(checkCrashIfRelevant(opts, cat));
         checks.add(checkIncidentWindow(opts, cat));
@@ -138,11 +150,13 @@ public final class SupportQualityGate {
         String canary = String.join("\n",
                 "password=watchtower-gate-canary",
                 "peer 198.51.100.20",
-                "uuid 00000000-1111-2222-3333-444444444444");
+                "uuid 00000000-1111-2222-3333-444444444444",
+                "bare 7c1e4b9a2f3d4e8a9b6c1d2e3f4a5b6c");
         String scrubbed = SupportRedactor.redactText(canary);
         boolean leaked = scrubbed.contains("watchtower-gate-canary")
                 || scrubbed.contains("198.51.100.20")
-                || scrubbed.contains("00000000-1111-2222-3333-444444444444");
+                || scrubbed.contains("00000000-1111-2222-3333-444444444444")
+                || scrubbed.contains("7c1e4b9a2f3d4e8a9b6c1d2e3f4a5b6c");
         if (leaked) {
             return new Check(
                     "secrets_redacted",
@@ -206,26 +220,83 @@ public final class SupportQualityGate {
                 false);
     }
 
-    private static Check checkJavaLoader(JsonObject ops) {
+    private static Check checkJavaLoader(JsonObject ops, String loaderArg, String loaderVersionArg) {
         String javaVer = System.getProperty("java.version", "");
         if (javaVer == null || javaVer.isBlank()) {
             return new Check("java_loader", Status.WARN, "Java version missing on this process.", false);
         }
-        String loader = "";
-        if (ops != null && ops.has("server") && ops.get("server").isJsonObject()) {
+        String loader = loaderArg == null ? "" : loaderArg.trim();
+        if (isBlankLoader(loader) && ops != null && ops.has("server") && ops.get("server").isJsonObject()) {
             JsonObject server = ops.getAsJsonObject("server");
             if (server.has("loader") && server.get("loader").isJsonPrimitive()) {
                 loader = server.get("loader").getAsString();
             }
         }
-        if (loader == null || loader.isBlank() || "unknown".equalsIgnoreCase(loader)) {
+        if (isBlankLoader(loader)) {
             return new Check(
                     "java_loader",
                     Status.WARN,
-                    "Loader version missing from ops snapshot.",
+                    "WatchTower could not tell which mod loader this server runs.",
+                    false);
+        }
+        if (loaderVersionArg != null && (loaderVersionArg.isBlank() || "unknown".equalsIgnoreCase(loaderVersionArg.trim()))) {
+            return new Check(
+                    "java_loader",
+                    Status.WARN,
+                    "WatchTower could not tell which version of the mod loader this server runs.",
                     false);
         }
         return new Check("java_loader", Status.PASS, "Java and loader recorded for this pack.", false);
+    }
+
+    private static boolean isBlankLoader(String v) {
+        return v == null || v.isBlank() || "unknown".equalsIgnoreCase(v.trim());
+    }
+
+    /**
+     * The crash files the pack builder adds by itself: the newest crash_last_n, capped by
+     * max_crash_files. Same rule as SupportEvidenceCollector.collectCrashes.
+     */
+    static List<String> autoCrashNames(SupportComposeOptions opts, JsonObject catalog) {
+        List<String> out = new ArrayList<>();
+        if (!opts.includeCrashes() || opts.crashLastN() <= 0
+                || !catalog.has("crashes") || !catalog.get("crashes").isJsonArray()) {
+            return out;
+        }
+        List<long[]> idx = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        for (JsonElement el : catalog.getAsJsonArray("crashes")) {
+            if (!el.isJsonObject()) {
+                continue;
+            }
+            JsonObject row = el.getAsJsonObject();
+            String file = row.has("file") && row.get("file").isJsonPrimitive()
+                    ? row.get("file").getAsString()
+                    : (row.has("name") && row.get("name").isJsonPrimitive() ? row.get("name").getAsString() : "");
+            if (file.isBlank() || !file.endsWith(".txt")) {
+                continue;
+            }
+            long mt = row.has("mtime") && row.get("mtime").isJsonPrimitive() ? row.get("mtime").getAsLong() : 0L;
+            idx.add(new long[] {mt, names.size()});
+            names.add(file);
+        }
+        idx.sort((x, y) -> Long.compare(y[0], x[0]));
+        int limit = opts.crashLastN();
+        if (opts.maxCrashFiles() > 0) {
+            limit = Math.min(limit, opts.maxCrashFiles());
+        }
+        for (int i = 0; i < idx.size() && out.size() < limit; i++) {
+            out.add(names.get((int) idx.get(i)[1]));
+        }
+        return out;
+    }
+
+    private static List<String> effectiveCrashSelection(SupportComposeOptions opts, JsonObject catalog) {
+        List<String> selected = opts.crashFiles();
+        if (selected != null && !selected.isEmpty()) {
+            return selected;
+        }
+        return autoCrashNames(opts, catalog);
     }
 
     private static boolean crashRelevant(SupportComposeOptions opts) {
@@ -245,7 +316,7 @@ public final class SupportQualityGate {
                     "Crash reports are optional for this pack type.",
                     false);
         }
-        List<String> selected = opts.crashFiles();
+        List<String> selected = effectiveCrashSelection(opts, catalog);
         if (selected != null && !selected.isEmpty()) {
             return new Check("crash_if_relevant", Status.PASS, "Crash report selected.", false);
         }
@@ -267,8 +338,14 @@ public final class SupportQualityGate {
                 false);
     }
 
+    /** The day of the crash as the owner reads it, like "25 Nov". */
+    private static String crashDay(long epochSeconds) {
+        return dev.mcstatus.watchtower.core.util.Times.pattern("d MMM", java.util.Locale.ENGLISH)
+                .format(java.time.Instant.ofEpochSecond(epochSeconds).atZone(java.time.ZoneId.systemDefault()));
+    }
+
     private static Check checkIncidentWindow(SupportComposeOptions opts, JsonObject catalog) {
-        List<String> selected = opts.crashFiles();
+        List<String> selected = effectiveCrashSelection(opts, catalog);
         if (selected == null || selected.isEmpty()) {
             return new Check(
                     "incident_window",
@@ -286,8 +363,16 @@ public final class SupportQualityGate {
                     false);
         }
         long delta = Math.abs(crashMtime - logMtime);
-        boolean ok = delta <= INCIDENT_WINDOW_GRACE_SECONDS
-                || logMtime >= crashMtime - INCIDENT_WINDOW_GRACE_SECONDS;
+        if (logMtime > crashMtime + INCIDENT_WINDOW_GRACE_SECONDS) {
+            // The log was written long after the crash: the server has run again since, so the log shows a later
+            // run and the crash lines have usually been rotated out.
+            return new Check(
+                    "incident_window",
+                    Status.WARN,
+                    RulebookText.say("text.outbound.pack_log_after_crash", RulebookText.values("day", crashDay(crashMtime))),
+                    false);
+        }
+        boolean ok = delta <= INCIDENT_WINDOW_GRACE_SECONDS;
         if (ok) {
             return new Check(
                     "incident_window",
@@ -302,11 +387,31 @@ public final class SupportQualityGate {
                 false);
     }
 
-    private static Check checkHangDump(Path serverDir, JsonObject ops, SupportComposeOptions opts) {
-        long hard = opts != null ? opts.maxZipEvidenceBytes() : SupportComposeOptions.HARD_BUDGET_BYTES;
-        if (hard <= 0) {
-            hard = SupportComposeOptions.HARD_BUDGET_BYTES;
+    /**
+     * Size limit for a hang dump. Normally the pack's zip limit. With all_evidence there is no
+     * limit, so use the free space on the server disk instead of Long.MAX.
+     */
+    static long hangBudget(SupportComposeOptions opts, Path serverDir) {
+        if (opts == null) {
+            return SupportComposeOptions.HARD_BUDGET_BYTES;
         }
+        if (opts.isUncapped()) {
+            try {
+                long free = java.nio.file.Files.getFileStore(serverDir).getUsableSpace();
+                if (free > 0) {
+                    return free;
+                }
+            } catch (java.io.IOException | RuntimeException e) {
+                // fall through to the ceiling
+            }
+            return SupportComposeOptions.FULL_EVIDENCE_MAX_BYTES;
+        }
+        long hard = opts.maxZipEvidenceBytes();
+        return hard > 0 ? hard : SupportComposeOptions.HARD_BUDGET_BYTES;
+    }
+
+    private static Check checkHangDump(Path serverDir, JsonObject ops, SupportComposeOptions opts) {
+        long hard = hangBudget(opts, serverDir);
         HangPresence presence = inspectHangs(serverDir, hard);
         boolean softHangContext = softHangContext(ops);
 

@@ -1,0 +1,37 @@
+# The server caught an error of an event, a task or a packet and logged it, and the stack proves the mod. It is no crash: a
+# server that stops on the error gives a crash row instead. Comes from the known-issue entry handler-error
+# (rulebook/lists/log-known-issues.yaml). One row per mod.
+id: issue.known.handler-error
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.handler-error
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.mod]
+text:
+  title: An error in the code of a mod
+  summary: The server logged an error in the code of a mod while it handled an event, a task or a packet.
+  fix_steps:
+    - "The error came from the code of mod {silent_fail.mod}, or from code that it called. Seen at least {silent_fail.count:plural:time:times} in the part of latest.log that was read."
+    - "Back up the server first. Then read the lines under the error in latest.log. If they name only {silent_fail.mod}, check its page for another version, or send the lines to its author."
+tests:
+  - must_match: [known-handler-error]
+  - must_not_match: [known-handler-error-near-miss]
+  - must_not_match_rule:
+      - { sample: known-handler-error-unnamed, rule: issue.known.handler-error }

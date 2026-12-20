@@ -94,7 +94,7 @@ class RollupReadersUseTheBoundStoreTest {
     }
 
     private static int scorecardLowTps(Path p) {
-        JsonObject card = ScorecardBuilder.build(new JsonObject(), new JsonObject(), p, 19.0, 50.0, 30);
+        JsonObject card = ScorecardBuilder.build(new JsonObject(), p, 19.0, 50.0, 30);
         return card.getAsJsonObject("performance").get("low_tps_minutes_24h").getAsInt();
     }
 

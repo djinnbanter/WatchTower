@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "disk_jump": {
+    "delta_gb": 4.5,
+    "window_hours": 6
+  },
+  "status": {
+    "status": "warning",
+    "grade": "degraded",
+    "grade_word": "Degraded",
+    "reasons": [
+      {
+        "code": "no_rollup_history",
+        "severity": "warning",
+        "message": "No performance history yet. The grade settles after the server has run for a while.",
+        "tab": "insights"
+      }
+    ],
+    "open_issue_count": 0,
+    "unreviewed_crashes": 0,
+    "needs_you_count": 0,
+    "issues_badge_count": 0,
+    "computed_at": "\u003ctime\u003e"
+  },
+  "disk_projection": {
+    "days_to_full": 21.5,
+    "free_gb": 88.2
+  },
+  "world_pressure": {
+    "level": "watch",
+    "world_gb": 12.4,
+    "streaks": {}
+  },
+  "soft_hang": {
+    "count": 2,
+    "longest_seconds": 31
+  },
+  "weekly_digest": {
+    "history": [
+      {
+        "week": "2026-W46",
+        "issues": 0
+      },
+      {
+        "week": "2026-W45",
+        "issues": 1
+      }
+    ]
+  }
+}

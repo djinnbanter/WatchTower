@@ -1,0 +1,30 @@
+# Same as the CPU rule, where the host uses at least 25 points more than the server process.
+id: spark.system.cpu-pressure-host
+shows_on: advice
+priority: 110
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - all:
+        - fact: spark.system.cpu_process_pct
+          present: true
+        - fact: spark.system.cpu_host_pct
+          present: true
+        - any:
+            - fact: spark.system.cpu_process_pct
+              at_least: 80
+            - fact: spark.system.cpu_host_pct
+              at_least: 90
+    - fact: spark.system.cpu_gap_pct
+      at_least: 25
+result:
+  verdict: cpu_pressure
+  severity: warning
+  data:
+    family: spark.system-cpu-pressure
+    variant: host_more
+text:
+  title: The host CPU is busier than the server
+  summary: "Something besides the server is using the CPU."

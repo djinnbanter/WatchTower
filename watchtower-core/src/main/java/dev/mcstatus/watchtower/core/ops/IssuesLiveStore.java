@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.ops;
 
+import dev.mcstatus.watchtower.core.status.SeverityOrder;
+import dev.mcstatus.watchtower.core.ops.issues.IssueLifecycle;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -53,19 +55,22 @@ public final class IssuesLiveStore {
     public static List<IssuesLiveRecord> activeOnly(List<IssuesLiveRecord> records) {
         List<IssuesLiveRecord> out = new ArrayList<>();
         for (IssuesLiveRecord r : records) {
-            if (IssuesLiveSchema.STATUS_OPEN.equalsIgnoreCase(r.status())) {
+            if (IssueLifecycle.isOpen(r)) {
                 out.add(r);
             }
         }
         return out;
     }
 
+    /** This rule raises info only, so a reviewed row that an older scan saved as a warning takes the new word. */
+    private static final String ALWAYS_INFO = "issue.mod.client-on-server";
+
     /**
      * Upsert detection evidence. Preserves first_seen; may reopen reviewed on fingerprint/severity change.
      */
     public static List<IssuesLiveRecord> upsert(List<IssuesLiveRecord> existing, IssuesLiveRecord incoming, String nowIso) {
         Map<String, IssuesLiveRecord> byKey = indexByKey(existing);
-        String nk = incoming.normalizedKey();
+        String nk = slot(incoming);
         IssuesLiveRecord prev = byKey.get(nk);
         if (prev == null) {
             IssuesLiveRecord created = incoming.toBuilder()
@@ -83,6 +88,8 @@ public final class IssuesLiveStore {
         if (IssuesLiveSchema.STATUS_SUPPRESSED.equalsIgnoreCase(status)) {
             // Suppressed: refresh evidence timestamps only; do not reopen.
             byKey.put(nk, prev.toBuilder()
+                    .clearPasses(0)
+                    .clearSince(null)
                     .lastSeen(nowIso)
                     .lastEvidenceAt(nowIso)
                     .message(prefer(incoming.message(), prev.message()))
@@ -98,12 +105,27 @@ public final class IssuesLiveStore {
         boolean wasResolved = IssuesLiveSchema.STATUS_RESOLVED.equalsIgnoreCase(status);
         boolean wasReviewed = IssuesLiveSchema.STATUS_REVIEWED.equalsIgnoreCase(status);
 
+        // The words were made by another jar or rulebook: take the new ones, whatever the status.
+        boolean wordsOlder = !incoming.textVersion().isBlank() && !incoming.textVersion().equals(prev.textVersion());
+
         if (wasReviewed && !fingerprintChanged && !severityUp) {
-            byKey.put(nk, prev.toBuilder()
+            IssuesLiveRecord.Builder same = prev.toBuilder()
+                    .clearPasses(0)
+                    .clearSince(null)
                     .lastSeen(nowIso)
                     .lastEvidenceAt(nowIso)
-                    .message(prefer(incoming.message(), prev.message()))
-                    .build());
+                    .message(prefer(incoming.message(), prev.message()));
+            if (!incoming.evidenceRefs().isEmpty()) {
+                same.clearEvidenceRefs();
+                incoming.evidenceRefs().forEach(same::addEvidenceRef);
+            }
+            if (wordsOlder) {
+                takeWords(same, incoming);
+            }
+            if (ALWAYS_INFO.equals(incoming.ruleId())) {
+                same.severity(prefer(incoming.severity(), prev.severity()));
+            }
+            byKey.put(nk, same.build());
             return new ArrayList<>(byKey.values());
         }
 
@@ -111,18 +133,28 @@ public final class IssuesLiveStore {
         if (wasResolved || (wasReviewed && (fingerprintChanged || severityUp))) {
             nextStatus = IssuesLiveSchema.STATUS_OPEN;
         }
-        if (IssuesLiveSchema.STATUS_OPEN.equalsIgnoreCase(status) || nextStatus.equals(IssuesLiveSchema.STATUS_OPEN)) {
+        if (IssueLifecycle.isOpenStatus(status) || IssueLifecycle.isOpenStatus(nextStatus)) {
             nextStatus = IssuesLiveSchema.STATUS_OPEN;
         }
 
         IssuesLiveRecord.Builder b = prev.toBuilder()
                 .status(nextStatus)
+                .clearPasses(0)
+                .clearSince(null)
                 .lastSeen(nowIso)
                 .lastEvidenceAt(nowIso)
                 .message(prefer(incoming.message(), prev.message()))
                 .severity(prefer(incoming.severity(), prev.severity()))
                 .source(prefer(incoming.source(), prev.source()))
-                .resolvedAt(IssuesLiveSchema.STATUS_OPEN.equals(nextStatus) ? null : prev.resolvedAt());
+                .resolvedAt(IssueLifecycle.isOpenStatus(nextStatus) ? null : prev.resolvedAt());
+        if (IssueLifecycle.isOpenStatus(nextStatus)) {
+            b.resolvedReason(null).supersededBy(null);
+        }
+        if (wasResolved) {
+            // A second or later episode: the issue was clear and is back. A first episode writes no count
+            // (absent means once), so rows saved before this change keep their exact shape.
+            b.occurrences(Math.max(1, prev.occurrences()) + 1);
+        }
         if (!safeFp(incoming.evidenceFingerprint()).isEmpty()) {
             b.evidenceFingerprint(incoming.evidenceFingerprint());
         }
@@ -135,24 +167,47 @@ public final class IssuesLiveStore {
             incoming.fixSteps().forEach(b::addFixStep);
             b.enrichedAt(nowIso);
         }
+        if (wordsOlder) {
+            b.textVersion(incoming.textVersion());
+        }
+        if (!incoming.players().isEmpty()) {
+            b.clearPlayers();
+            incoming.players().forEach(b::addPlayer);
+        }
         byKey.put(nk, b.build());
         return new ArrayList<>(byKey.values());
     }
 
-    /** Mark condition cleared — resolve open rows; do not delete. */
+    /** Steps and stamp of a newer detection, onto a row that keeps its status. */
+    private static void takeWords(IssuesLiveRecord.Builder b, IssuesLiveRecord incoming) {
+        if (!incoming.fixSteps().isEmpty()) {
+            b.clearFixSteps();
+            incoming.fixSteps().forEach(b::addFixStep);
+        }
+        b.textVersion(incoming.textVersion());
+    }
+
+    /** Mark condition cleared on the rows with no window (every row written before R44). */
     public static List<IssuesLiveRecord> resolve(List<IssuesLiveRecord> existing, String key, String nowIso) {
+        return resolve(existing, key, null, nowIso);
+    }
+
+    /** Mark condition cleared — resolve open rows of one (key, window); do not delete. */
+    public static List<IssuesLiveRecord> resolve(
+            List<IssuesLiveRecord> existing, String key, String window, String nowIso
+    ) {
         if (key == null || key.isBlank()) {
             return existing;
         }
         String nk = key.trim().toUpperCase(Locale.ROOT);
+        String wk = windowOf(window);
         List<IssuesLiveRecord> out = new ArrayList<>();
         for (IssuesLiveRecord r : existing) {
-            if (!r.normalizedKey().equals(nk)) {
+            if (!r.normalizedKey().equals(nk) || !windowOf(r.window()).equals(wk)) {
                 out.add(r);
                 continue;
             }
-            if (IssuesLiveSchema.STATUS_SUPPRESSED.equalsIgnoreCase(r.status())
-                    || IssuesLiveSchema.STATUS_REVIEWED.equalsIgnoreCase(r.status())) {
+            if (IssuesLiveSchema.STATUS_SUPPRESSED.equalsIgnoreCase(r.status())) {
                 out.add(r);
                 continue;
             }
@@ -166,15 +221,28 @@ public final class IssuesLiveStore {
     }
 
     public static List<IssuesLiveRecord> markReviewed(List<IssuesLiveRecord> existing, String key, String nowIso) {
-        return setStatus(existing, canonicalIssueKey(key), IssuesLiveSchema.STATUS_REVIEWED, nowIso);
+        return markReviewed(existing, key, nowIso, null, null, null);
+    }
+
+    public static List<IssuesLiveRecord> markReviewed(
+            List<IssuesLiveRecord> existing,
+            String key,
+            String nowIso,
+            String title,
+            String severity,
+            String evidenceQuote) {
+        return setStatus(existing, canonicalIssueKey(key), IssuesLiveSchema.STATUS_REVIEWED,
+                nowIso, title, severity, evidenceQuote);
     }
 
     public static List<IssuesLiveRecord> markSuppressed(List<IssuesLiveRecord> existing, String key, String nowIso) {
-        return setStatus(existing, canonicalIssueKey(key), IssuesLiveSchema.STATUS_SUPPRESSED, nowIso);
+        return setStatus(existing, canonicalIssueKey(key), IssuesLiveSchema.STATUS_SUPPRESSED,
+                nowIso, null, null, null);
     }
 
     /**
-     * Dashboard ack keys are often {@code issue:DISK_HIGH}; ledger rows use bare condition ids.
+     * Acks and mutes are keyed by bare id, so markReviewed, markSuppressed and unsuppress reach every window
+     * of a key. Dashboard ack keys are often {@code issue:DISK_HIGH}; ledger rows use bare condition ids.
      */
     public static String canonicalIssueKey(String key) {
         if (key == null) {
@@ -202,6 +270,7 @@ public final class IssuesLiveStore {
                     .status(IssuesLiveSchema.STATUS_OPEN)
                     .lastSeen(nowIso)
                     .resolvedAt(null)
+                    .suppressedBy("")
                     .build());
         }
         return out;
@@ -212,19 +281,27 @@ public final class IssuesLiveStore {
      */
     public static List<IssuesLiveRecord> enrich(List<IssuesLiveRecord> existing, IssuesLiveRecord incoming, String nowIso) {
         Map<String, IssuesLiveRecord> byKey = indexByKey(existing);
-        String nk = incoming.normalizedKey();
+        String nk = slot(incoming);
         IssuesLiveRecord prev = byKey.get(nk);
         if (prev == null) {
             return upsert(existing, incoming.toBuilder().source(IssuesLiveSchema.SOURCE_CATCHUP).build(), nowIso);
         }
+        // The report pass may see the same issue at a lower severity. Keep the higher one, so a lowered row is
+        // not read as "severity rose" by the next live pass, which would reopen a reviewed row (RC A6).
+        String severity = severityRank(incoming.severity()) >= severityRank(prev.severity())
+                ? prefer(incoming.severity(), prev.severity()) : prev.severity();
         IssuesLiveRecord.Builder b = prev.toBuilder()
                 .message(prefer(incoming.message(), prev.message()))
-                .severity(prefer(incoming.severity(), prev.severity()))
+                .severity(severity)
                 .enrichedAt(nowIso)
                 .lastSeen(nowIso);
         if (!incoming.fixSteps().isEmpty()) {
             b.clearFixSteps();
             incoming.fixSteps().forEach(b::addFixStep);
+        }
+        if (!incoming.players().isEmpty()) {
+            b.clearPlayers();
+            incoming.players().forEach(b::addPlayer);
         }
         if (!incoming.evidenceRefs().isEmpty()) {
             b.clearEvidenceRefs();
@@ -254,18 +331,21 @@ public final class IssuesLiveStore {
             return cur;
         }
         for (IssuesLiveRecord r : List.copyOf(cur)) {
-            if (!IssuesLiveSchema.STATUS_OPEN.equalsIgnoreCase(r.status())) {
+            if (!IssueLifecycle.isOpen(r)) {
                 continue;
             }
-            if (!seenKeys.contains(r.normalizedKey())) {
-                cur = resolve(cur, r.key(), nowIso);
+            // "KEY|window" covers one window; a bare "KEY" covers the rows with no window.
+            boolean seen = seenKeys.contains(slot(r)) || (windowOf(r.window()).isEmpty() && seenKeys.contains(r.normalizedKey()));
+            if (!seen) {
+                cur = resolve(cur, r.key(), r.window(), nowIso);
             }
         }
         return cur;
     }
 
     private static List<IssuesLiveRecord> setStatus(
-            List<IssuesLiveRecord> existing, String key, String status, String nowIso
+            List<IssuesLiveRecord> existing, String key, String status, String nowIso,
+            String title, String severity, String evidenceQuote
     ) {
         if (key == null || key.isBlank()) {
             return existing;
@@ -279,18 +359,31 @@ public final class IssuesLiveStore {
                 continue;
             }
             found = true;
-            out.add(r.toBuilder().status(status).lastSeen(nowIso).build());
+            IssuesLiveRecord.Builder b = r.toBuilder().status(status).lastSeen(nowIso);
+            if ((r.message() == null || r.message().isBlank()) && title != null && !title.isBlank()) {
+                b.message(title.trim());
+            }
+            if (r.evidenceRefs().isEmpty() && evidenceQuote != null && !evidenceQuote.isBlank()) {
+                b.addEvidenceRef(evidenceQuote.trim());
+            }
+            out.add(b.build());
         }
         if (!found) {
-            out.add(IssuesLiveRecord.builder()
+            IssuesLiveRecord.Builder b = IssuesLiveRecord.builder()
                     .id(key.trim())
                     .key(key.trim())
                     .status(status)
                     .firstSeen(nowIso)
                     .lastSeen(nowIso)
                     .lastEvidenceAt(nowIso)
-                    .message("")
-                    .build());
+                    .message(title != null && !title.isBlank() ? title.trim() : "");
+            if (severity != null && !severity.isBlank()) {
+                b.severity(severity.trim());
+            }
+            if (evidenceQuote != null && !evidenceQuote.isBlank()) {
+                b.addEvidenceRef(evidenceQuote.trim());
+            }
+            out.add(b.build());
         }
         return out;
     }
@@ -301,9 +394,18 @@ public final class IssuesLiveStore {
             return map;
         }
         for (IssuesLiveRecord r : existing) {
-            map.put(r.normalizedKey(), r);
+            map.put(slot(r), r);
         }
         return map;
+    }
+
+    /** Rows are told apart by (key, window). A row with no window is today's row. */
+    private static String slot(IssuesLiveRecord r) {
+        return r.normalizedKey() + "|" + windowOf(r.window());
+    }
+
+    private static String windowOf(String window) {
+        return window == null ? "" : window.trim();
     }
 
     private static String blankTo(String v, String fallback) {
@@ -319,15 +421,7 @@ public final class IssuesLiveStore {
     }
 
     private static int severityRank(String sev) {
-        if (sev == null) {
-            return 0;
-        }
-        return switch (sev.trim().toLowerCase(Locale.ROOT)) {
-            case "critical", "error" -> 3;
-            case "warning", "warn" -> 2;
-            case "info" -> 1;
-            default -> 0;
-        };
+        return SeverityOrder.rank(sev);
     }
 
     /** Convenience: ISO-8601 now. */

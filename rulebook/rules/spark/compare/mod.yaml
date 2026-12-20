@@ -1,0 +1,24 @@
+# The compare card for the top mod: it uses a large share of the profile, or it is Create, on many paths.
+id: spark.compare.mod
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: spark.source.own_pct
+      at_least: {limit: limit.spark.own_share_pct}
+    - all:
+        - fact: spark.source.is_create
+          equals: true
+        - fact: spark.source.involvement_pct
+          at_least: 25
+result:
+  verdict: compare
+  severity: info
+  data:
+    family: spark.compare
+text:
+  title: Compare this mod with and without it
+  summary: "Test the mod by changing it in a copy and profiling again."

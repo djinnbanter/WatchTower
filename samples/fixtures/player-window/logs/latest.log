@@ -1,0 +1,11 @@
+[21Nov2026 08:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Done (13.8s)! For help, type "help"
+[21Nov2026 08:10:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Alice joined the game
+[21Nov2026 08:12:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Dave joined the game
+[21Nov2026 08:30:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Bob joined the game
+[21Nov2026 09:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Eve joined the game
+[21Nov2026 09:20:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Dave left the game
+[21Nov2026 09:40:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Bob left the game
+[21Nov2026 10:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21Nov2026 10:05:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Done (15.1s)! For help, type "help"
+[21Nov2026 10:10:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Alice joined the game
+[21Nov2026 10:30:00.000] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Alice lost connection: Timed out

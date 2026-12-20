@@ -19,6 +19,108 @@ class DashboardAuthStoreTest {
     @TempDir
     Path tempDir;
 
+    // RC A8 (tidy-up L315): a non-owner reset before R37 kept the old shared default. Boot locks it.
+    private static final String OLD_DEFAULT = "password";
+
+    /** Owner with a chosen password, "marco" still on the old default, "nina" with her own password. */
+    private DashboardAuthStore legacyNonOwnerStore(List<String> log) throws Exception {
+        Path authPath = tempDir.resolve("dashboard-auth.json");
+        AuthKeyStore keys = new AuthKeyStore(tempDir.resolve(".auth-key"));
+        DashboardAuthStore store = new DashboardAuthStore(authPath, keys);
+        store.ensureDefaultAccount();
+        String ownerId = store.ownerAccount().id;
+        store.setPassword(ownerId, "owner-chosen-secret".toCharArray());
+        store.createAccount("marco", AccountRole.ADMIN, ownerId);
+        store.createAccount("nina", AccountRole.VIEWER, ownerId);
+        store.setPassword(store.findByUsername("nina").id, "nina-chosen-secret".toCharArray());
+
+        com.google.gson.JsonObject root = com.google.gson.JsonParser.parseString(Files.readString(authPath))
+                .getAsJsonObject();
+        for (com.google.gson.JsonElement el : root.getAsJsonArray("accounts")) {
+            com.google.gson.JsonObject a = el.getAsJsonObject();
+            if ("marco".equals(a.get("username").getAsString())) {
+                a.add("password", new com.google.gson.Gson().toJsonTree(
+                        PasswordHasher.hashPassword(OLD_DEFAULT.toCharArray())));
+                a.addProperty("must_change_password", true);
+                a.add("password_changed_at", com.google.gson.JsonNull.INSTANCE);
+            }
+        }
+        Files.writeString(authPath, root.toString());
+        DashboardAuthStore reloaded = new DashboardAuthStore(authPath, keys);
+        reloaded.setWarningSink(log::add);
+        assertTrue(reloaded.verifyPassword(reloaded.findByUsername("marco").id, OLD_DEFAULT.toCharArray()),
+                "setup: marco opens with the old default");
+        return reloaded;
+    }
+
+    @Test
+    void bootLocksANonOwnerStillOnTheOldDefault() throws Exception {
+        List<String> log = new java.util.ArrayList<>();
+        DashboardAuthStore store = legacyNonOwnerStore(log);
+        String marco = store.findByUsername("marco").id;
+
+        store.upgradeLegacyDefaultPassword();
+
+        assertFalse(store.verifyPassword(marco, OLD_DEFAULT.toCharArray()), "the old default no longer signs in");
+        assertTrue(store.mustChangePassword(marco));
+        assertFalse(new DashboardAuthStore(tempDir.resolve("dashboard-auth.json"),
+                new AuthKeyStore(tempDir.resolve(".auth-key"))).verifyPassword(marco, OLD_DEFAULT.toCharArray()),
+                "the lock is saved");
+        assertEquals(1, log.size(), log.toString());
+        assertTrue(log.get(0).contains("\"marco\"") && log.get(0).contains("Accounts"), log.get(0));
+    }
+
+    @Test
+    void bootLockLeavesTheOwnerAndRealPasswordsAlone() throws Exception {
+        List<String> log = new java.util.ArrayList<>();
+        DashboardAuthStore store = legacyNonOwnerStore(log);
+
+        store.upgradeLegacyDefaultPassword();
+
+        assertTrue(store.verifyPassword(store.ownerAccount().id, "owner-chosen-secret".toCharArray()));
+        assertFalse(store.mustChangePassword(store.ownerAccount().id));
+        String nina = store.findByUsername("nina").id;
+        assertTrue(store.verifyPassword(nina, "nina-chosen-secret".toCharArray()));
+        assertFalse(store.mustChangePassword(nina));
+        assertTrue(log.stream().noneMatch(line -> line.contains("nina")), log.toString());
+    }
+
+    @Test
+    void secondBootChangesNothingAndLogsNothing() throws Exception {
+        List<String> log = new java.util.ArrayList<>();
+        DashboardAuthStore store = legacyNonOwnerStore(log);
+        store.upgradeLegacyDefaultPassword();
+        String marcoHash = new com.google.gson.Gson().toJson(store.findByUsername("marco").password);
+        String fileAfterFirst = Files.readString(tempDir.resolve("dashboard-auth.json"));
+        log.clear();
+
+        assertFalse(store.upgradeLegacyDefaultPassword());
+
+        assertEquals(marcoHash, new com.google.gson.Gson().toJson(store.findByUsername("marco").password),
+                "the second boot does not re-lock");
+        assertEquals(fileAfterFirst, Files.readString(tempDir.resolve("dashboard-auth.json")));
+        assertTrue(log.isEmpty(), log.toString());
+    }
+
+    @Test
+    void bootLockLogsNoSecret() throws Exception {
+        List<String> log = new java.util.ArrayList<>();
+        DashboardAuthStore store = legacyNonOwnerStore(log);
+        PasswordHasher.HashRecord before = store.findByUsername("marco").password;
+
+        store.upgradeLegacyDefaultPassword();
+
+        PasswordHasher.HashRecord after = store.findByUsername("marco").password;
+        assertFalse(log.isEmpty(), "the lock is logged");
+        for (String line : log) {
+            for (String secret : new String[] {before.hash(), before.salt(), after.hash(), after.salt()}) {
+                assertFalse(line.contains(secret), "a log line holds a hash or salt");
+            }
+            assertFalse(line.toLowerCase(java.util.Locale.ROOT).contains("password: "), line);
+            assertFalse(line.contains("'" + OLD_DEFAULT + "'") || line.contains("\"" + OLD_DEFAULT + "\""), line);
+        }
+    }
+
     @Test
     void ensureDefaultAccountCreatesFile() throws Exception {
         Path authPath = tempDir.resolve("dashboard-auth.json");
@@ -30,8 +132,11 @@ class DashboardAuthStoreTest {
         GeneratedCredentials creds = store.ensureDefaultAccount();
         assertNotNull(creds);
         assertTrue(store.exists());
-        assertEquals("password", creds.password());
+        // spec R37 3.1: a fresh install has a random first password, never the old shared one
+        assertEquals(16, creds.password().length());
+        assertFalse("password".equals(creds.password()));
         String ownerId = store.ownerAccount().id;
+        assertFalse(store.verifyPassword(ownerId, "password".toCharArray()));
         assertTrue(store.verifyPassword(ownerId, creds.password().toCharArray()));
         assertTrue(store.mustChangePassword(ownerId));
     }
@@ -60,9 +165,12 @@ class DashboardAuthStoreTest {
 
         GeneratedCredentials reset = store.resetAccountPassword(ownerId, false);
         assertNotNull(reset);
-        assertEquals("password", reset.password());
+        // spec R37 3.1: a reset gives a new random password, not "password"
+        assertEquals(16, reset.password().length());
+        assertFalse("password".equals(reset.password()));
         assertTrue(store.mustChangePassword(ownerId));
-        assertTrue(store.verifyPassword(ownerId, "password".toCharArray()));
+        assertTrue(store.verifyPassword(ownerId, reset.password().toCharArray()));
+        assertFalse(store.verifyPassword(ownerId, "password".toCharArray()));
         assertFalse(store.verifyPassword(ownerId, "user-chosen-secret".toCharArray()));
     }
 
@@ -102,7 +210,10 @@ class DashboardAuthStoreTest {
         assertTrue(store.mustChangePassword(owner.id));
 
         assertTrue(store.alignPendingDefaultPassword());
-        assertTrue(store.verifyPassword(owner.id, "password".toCharArray()));
+        // spec R37 3.1: the seeded first password is random and lives in the first-password file
+        assertFalse(store.verifyPassword(owner.id, "password".toCharArray()));
+        String seeded = Files.readAllLines(tempDir.resolve("first-password.txt")).get(1);
+        assertTrue(store.verifyPassword(owner.id, seeded.toCharArray()));
     }
 
     @Test
@@ -130,7 +241,9 @@ class DashboardAuthStoreTest {
         RecoveryCodeService.GeneratedCodes recovery = store.confirmTotpSetup(ownerId, currentCode);
         assertEquals(8, recovery.plainCodes().size());
         assertTrue(store.totpEnabled(ownerId));
-        assertTrue(store.verifyTotpCode(ownerId, currentCode));
+        // The code that confirmed setup is spent; the next step's code works.
+        assertFalse(store.verifyTotpCode(ownerId, currentCode));
+        assertTrue(store.verifyTotpCode(ownerId, gen.generate(secret, counter + 1)));
     }
 
     @Test
@@ -354,7 +467,9 @@ class DashboardAuthStoreTest {
         assertTrue(store.verifyPassword(marcoId, reset.password().toCharArray()));
         assertFalse(store.verifyPassword(marcoId, "marco-chosen-pw".toCharArray()));
         assertTrue(store.mustChangePassword(marcoId));
-        assertTrue(store.verifyPassword(ownerId, "password".toCharArray()));
+        // the owner keeps the random first password; "password" no longer exists (spec R37 3.1)
+        String ownerFirst = Files.readAllLines(tempDir.resolve("first-password.txt")).get(1);
+        assertTrue(store.verifyPassword(ownerId, ownerFirst.toCharArray()));
     }
 
     @Test
@@ -426,6 +541,204 @@ class DashboardAuthStoreTest {
                 () -> store.updateAppearance(ownerId, "neon", "signal"));
         assertThrows(IllegalArgumentException.class,
                 () -> store.updateAppearance(ownerId, "dark", "hotpink"));
+    }
+
+    @Test
+    void zoneOnlySaveKeepsThemeAndAccent() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, "black", "teal", null);
+        store.updateAppearance(ownerId, "", "", "Asia/Tokyo");
+        DashboardAuthRecord r = store.findById(ownerId);
+        assertEquals("black", r.ui_theme);
+        assertEquals("teal", r.ui_accent);
+        assertEquals("Asia/Tokyo", r.ui_timezone);
+
+        // A theme-only save keeps the zone.
+        store.updateAppearance(ownerId, "light", null, null);
+        assertEquals("Asia/Tokyo", store.findById(ownerId).ui_timezone);
+        assertEquals("light", store.findById(ownerId).ui_theme);
+
+        AuthKeyStore keys = new AuthKeyStore(tempDir.resolve(".auth-key"));
+        DashboardAuthStore reloaded = new DashboardAuthStore(tempDir.resolve("dashboard-auth.json"), keys);
+        assertEquals("Asia/Tokyo", reloaded.findById(ownerId).ui_timezone);
+    }
+
+    @Test
+    void clearZoneUnsetsItAndKeepsThemeAndAccent() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, "black", "teal", "Asia/Tokyo");
+        store.updateAppearance(ownerId, null, null, null, true);
+        DashboardAuthRecord r = store.findById(ownerId);
+        assertNull(r.ui_timezone);
+        assertEquals("black", r.ui_theme);
+        assertEquals("teal", r.ui_accent);
+        AuthKeyStore keys = new AuthKeyStore(tempDir.resolve(".auth-key"));
+        DashboardAuthStore reloaded = new DashboardAuthStore(tempDir.resolve("dashboard-auth.json"), keys);
+        assertNull(reloaded.findById(ownerId).ui_timezone);
+    }
+
+    @Test
+    void clearZoneOnUnsetAccountIsAllowedAndOthersAreUntouched() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.createAccount("vera", AccountRole.VIEWER, ownerId);
+        String viewerId = store.findByUsername("vera").id;
+        store.updateAppearance(ownerId, null, null, "Europe/Paris");
+        store.updateAppearance(viewerId, null, null, null, true);
+        assertNull(store.findById(viewerId).ui_timezone);
+        assertEquals("Europe/Paris", store.findById(ownerId).ui_timezone);
+    }
+
+    @Test
+    void blankOrAbsentZoneLeavesItAsIs() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, null, null, "Asia/Tokyo");
+        store.updateAppearance(ownerId, "dark", null, "  ", false);
+        store.updateAppearance(ownerId, "light", null, null, false);
+        assertEquals("Asia/Tokyo", store.findById(ownerId).ui_timezone);
+    }
+
+    @Test
+    void clearZoneWithThemeSavesBoth() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, null, null, "Asia/Tokyo");
+        store.updateAppearance(ownerId, "dark", null, null, true);
+        assertNull(store.findById(ownerId).ui_timezone);
+        assertEquals("dark", store.findById(ownerId).ui_theme);
+    }
+
+    @Test
+    void badZoneRefused() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, null, null, "Europe/Paris");
+        for (String bad : new String[] {"Mars/Base", "+05:00", "GMT+2", "europe/paris", "Not a zone"}) {
+            IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                    () -> store.updateAppearance(ownerId, null, null, bad), bad);
+            assertTrue(e.getMessage().contains("time zone"), e.getMessage());
+        }
+        assertEquals("Europe/Paris", store.findById(ownerId).ui_timezone);
+    }
+
+    @Test
+    void nothingToSaveRefused() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        assertThrows(IllegalArgumentException.class, () -> store.updateAppearance(ownerId, null, " ", ""));
+    }
+
+    @Test
+    void zoneTrimmedAndUtcAccepted() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, null, null, " UTC ");
+        assertEquals("UTC", store.findById(ownerId).ui_timezone);
+    }
+
+    @Test
+    void displayPrefsDefaultWhenNeverSet() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        DashboardAuthRecord r = store.findById(store.ownerAccount().id);
+        assertEquals("comfortable", r.densityOrDefault());
+        assertFalse(r.scanlinesOn());
+        assertEquals("24h", r.clockOrDefault());
+        assertNull(r.ui_density);
+        assertNull(r.ui_scanlines);
+        assertNull(r.ui_clock);
+    }
+
+    @Test
+    void displayPrefsSaveAndRoundTrip() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, null, null, null, false, "compact", Boolean.TRUE, "12h");
+        DashboardAuthRecord r = store.findById(ownerId);
+        assertEquals("compact", r.densityOrDefault());
+        assertTrue(r.scanlinesOn());
+        assertEquals("12h", r.clockOrDefault());
+
+        AuthKeyStore keys = new AuthKeyStore(tempDir.resolve(".auth-key"));
+        DashboardAuthStore reloaded = new DashboardAuthStore(tempDir.resolve("dashboard-auth.json"), keys);
+        DashboardAuthRecord again = reloaded.findById(ownerId);
+        assertEquals("compact", again.densityOrDefault());
+        assertTrue(again.scanlinesOn());
+        assertEquals("12h", again.clockOrDefault());
+
+        // Each value the board offers is accepted, and an unsent field keeps what was saved.
+        for (String density : new String[] {"compact", "comfortable", "roomy"}) {
+            store.updateAppearance(ownerId, null, null, null, false, density, null, null);
+            assertEquals(density, store.findById(ownerId).densityOrDefault());
+        }
+        for (String clock : new String[] {"24h", "12h", "off"}) {
+            store.updateAppearance(ownerId, null, null, null, false, null, null, clock);
+            assertEquals(clock, store.findById(ownerId).clockOrDefault());
+        }
+        store.updateAppearance(ownerId, null, null, null, false, null, Boolean.FALSE, null);
+        assertFalse(store.findById(ownerId).scanlinesOn());
+        assertEquals("off", store.findById(ownerId).clockOrDefault());
+        assertEquals("roomy", store.findById(ownerId).densityOrDefault());
+    }
+
+    @Test
+    void displayPrefsRejectInvalidAndChangeNothing() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, null, null, null, false, "roomy", Boolean.TRUE, "off");
+        assertThrows(IllegalArgumentException.class,
+                () -> store.updateAppearance(ownerId, null, null, null, false, "tiny", null, null));
+        assertThrows(IllegalArgumentException.class,
+                () -> store.updateAppearance(ownerId, "dark", null, null, false, null, null, "25h"));
+        DashboardAuthRecord r = store.findById(ownerId);
+        assertEquals("roomy", r.densityOrDefault());
+        assertEquals("off", r.clockOrDefault());
+        assertNull(r.ui_theme);
+    }
+
+    @Test
+    void scanlinesAloneCountsAsSomethingToSave() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, null, null, null, false, null, Boolean.TRUE, null);
+        assertTrue(store.findById(ownerId).scanlinesOn());
+    }
+
+    @Test
+    void oldRecordWithoutDisplayPrefsReadsDefaults() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, "dark", "signal");
+        AuthKeyStore keys = new AuthKeyStore(tempDir.resolve(".auth-key"));
+        DashboardAuthStore reloaded = new DashboardAuthStore(tempDir.resolve("dashboard-auth.json"), keys);
+        DashboardAuthRecord r = reloaded.findById(ownerId);
+        assertEquals("comfortable", r.densityOrDefault());
+        assertFalse(r.scanlinesOn());
+        assertEquals("24h", r.clockOrDefault());
+    }
+
+    @Test
+    void oldRecordLoads() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.updateAppearance(ownerId, "dark", "signal");
+        AuthKeyStore keys = new AuthKeyStore(tempDir.resolve(".auth-key"));
+        DashboardAuthStore reloaded = new DashboardAuthStore(tempDir.resolve("dashboard-auth.json"), keys);
+        assertEquals("dark", reloaded.findById(ownerId).ui_theme);
+        assertNull(reloaded.findById(ownerId).ui_timezone);
+    }
+
+    @Test
+    void viewerSavesOwnZoneOnly() throws Exception {
+        DashboardAuthStore store = freshStoreWithOwner();
+        String ownerId = store.ownerAccount().id;
+        store.createAccount("vera", AccountRole.VIEWER, ownerId);
+        String viewerId = store.findByUsername("vera").id;
+        store.updateAppearance(viewerId, null, null, "America/Chicago");
+        assertEquals("America/Chicago", store.findById(viewerId).ui_timezone);
+        assertNull(store.findById(ownerId).ui_timezone);
     }
 
     @Test
@@ -502,5 +815,257 @@ class DashboardAuthStoreTest {
         DashboardAuthStore store = new DashboardAuthStore(authPath, keys);
         store.ensureDefaultAccount();
         return store;
+    }
+
+    /** Makes the next save fail: the account file's path becomes a folder that is not empty. */
+    private static void breakSaves(Path authPath) throws Exception {
+        Files.delete(authPath);
+        Files.createDirectories(authPath);
+        Files.writeString(authPath.resolve("keep"), "x");
+    }
+
+    @Test
+    void failedSaveRollsBackTheInMemoryAccounts() throws Exception {
+        Path authPath = tempDir.resolve("dashboard-auth.json");
+        DashboardAuthStore store = new DashboardAuthStore(authPath, new AuthKeyStore(tempDir.resolve(".auth-key")));
+        store.ensureDefaultAccount();
+        String ownerId = store.ownerAccount().id;
+        store.createAccount("marco", AccountRole.VIEWER, ownerId);
+        String marcoId = store.findByUsername("marco").id;
+        store.setPassword(marcoId, "marco-first-secret".toCharArray());
+        breakSaves(authPath);
+
+        assertThrows(java.io.IOException.class, () -> store.createAccount("newbie", AccountRole.VIEWER, ownerId));
+        assertNull(store.findByUsername("newbie"), "an account that was never saved must not exist");
+
+        assertThrows(java.io.IOException.class, () -> store.setRole(marcoId, AccountRole.ADMIN));
+        assertEquals(AccountRole.VIEWER, AccountRole.fromWire(store.findByUsername("marco").role));
+
+        assertThrows(java.io.IOException.class,
+                () -> store.setPassword(marcoId, "marco-second-secret".toCharArray()));
+        assertTrue(store.verifyPassword(marcoId, "marco-first-secret".toCharArray()));
+        assertFalse(store.verifyPassword(marcoId, "marco-second-secret".toCharArray()));
+    }
+
+    // ---- Every method that changes an account puts the whole record back when the save fails. ----
+
+    private DashboardAuthStore rollbackStore;
+    private Path rollbackAuthPath;
+    private String rollbackOwnerId;
+    private String rollbackMarcoId;
+
+    private void seedRollbackStore() throws Exception {
+        rollbackAuthPath = tempDir.resolve("dashboard-auth.json");
+        rollbackStore = new DashboardAuthStore(rollbackAuthPath, new AuthKeyStore(tempDir.resolve(".auth-key")));
+        rollbackStore.ensureDefaultAccount();
+        rollbackOwnerId = rollbackStore.ownerAccount().id;
+        rollbackStore.createAccount("marco", AccountRole.VIEWER, rollbackOwnerId);
+        rollbackMarcoId = rollbackStore.findByUsername("marco").id;
+    }
+
+    /** Breaks saves, runs the change, and checks that every account is exactly as it was. */
+    private void assertWholeFileRolledBack(org.junit.jupiter.api.function.Executable change) throws Exception {
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        String before = gson.toJson(rollbackStore.accounts());
+        breakSaves(rollbackAuthPath);
+        assertThrows(java.io.IOException.class, change);
+        assertEquals(before, gson.toJson(rollbackStore.accounts()), "the failed save left the accounts as they were");
+    }
+
+    @Test
+    void failedSaveRestoresCreateAccount() throws Exception {
+        seedRollbackStore();
+        assertWholeFileRolledBack(() -> rollbackStore.createAccount("newbie", AccountRole.VIEWER, rollbackOwnerId));
+    }
+
+    @Test
+    void failedSaveRestoresSetRoleAndItsCapabilities() throws Exception {
+        seedRollbackStore();
+        rollbackStore.setRole(rollbackMarcoId, AccountRole.ADMIN);
+        rollbackStore.setCapabilities(rollbackMarcoId, List.of(AccountCapabilities.MODS_MUTATE));
+        assertWholeFileRolledBack(() -> rollbackStore.setRole(rollbackMarcoId, AccountRole.OWNER));
+        assertEquals(List.of(AccountCapabilities.MODS_MUTATE), rollbackStore.findById(rollbackMarcoId).capabilities);
+    }
+
+    @Test
+    void failedSaveRestoresSetPasswordAndMustChange() throws Exception {
+        seedRollbackStore();
+        assertTrue(rollbackStore.mustChangePassword(rollbackMarcoId), "a new account must change its password");
+        assertWholeFileRolledBack(() -> rollbackStore.setPassword(rollbackMarcoId, "marco-new-secret".toCharArray()));
+        assertTrue(rollbackStore.mustChangePassword(rollbackMarcoId));
+    }
+
+    @Test
+    void failedSaveRestoresSetDisabled() throws Exception {
+        seedRollbackStore();
+        assertWholeFileRolledBack(() -> rollbackStore.setDisabled(rollbackMarcoId, true));
+        assertFalse(rollbackStore.findById(rollbackMarcoId).disabled);
+    }
+
+    @Test
+    void failedSaveRestoresRecordLogin() throws Exception {
+        seedRollbackStore();
+        assertWholeFileRolledBack(() -> rollbackStore.recordLogin(rollbackMarcoId));
+        assertNull(rollbackStore.findById(rollbackMarcoId).last_login_at);
+    }
+
+    @Test
+    void failedSaveRestoresAlignPendingDefaultPasswordAndDropsTheNewFirstPasswordFile() throws Exception {
+        seedRollbackStore();
+        rollbackStore.ownerAccount().password = null;
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        String before = gson.toJson(rollbackStore.accounts());
+        breakSaves(rollbackAuthPath);
+        assertThrows(java.io.IOException.class, () -> rollbackStore.alignPendingDefaultPassword());
+        assertEquals(before, gson.toJson(rollbackStore.accounts()));
+        assertFalse(Files.exists(tempDir.resolve("first-password.txt")), "a password that never took effect leaves no file");
+    }
+
+    @Test
+    void failedSaveRestoresUpgradeLegacyDefaultPasswordAndDropsTheNewFirstPasswordFile() throws Exception {
+        seedRollbackStore();
+        rollbackStore.ownerAccount().password = PasswordHasher.hashPassword(OLD_DEFAULT.toCharArray());
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        String before = gson.toJson(rollbackStore.accounts());
+        breakSaves(rollbackAuthPath);
+        assertThrows(java.io.IOException.class, () -> rollbackStore.upgradeLegacyDefaultPassword());
+        assertEquals(before, gson.toJson(rollbackStore.accounts()));
+        assertTrue(rollbackStore.verifyPassword(rollbackOwnerId, OLD_DEFAULT.toCharArray()));
+        assertFalse(Files.exists(tempDir.resolve("first-password.txt")));
+    }
+
+    @Test
+    void failedSaveRestoresDeleteAccount() throws Exception {
+        seedRollbackStore();
+        assertWholeFileRolledBack(() -> rollbackStore.deleteAccount(rollbackMarcoId));
+        assertNotNull(rollbackStore.findByUsername("marco"));
+    }
+
+    @Test
+    void failedSaveRestoresChangeUsername() throws Exception {
+        seedRollbackStore();
+        assertWholeFileRolledBack(() -> rollbackStore.changeUsername(rollbackMarcoId, "marco2"));
+        assertEquals("marco", rollbackStore.findById(rollbackMarcoId).username);
+    }
+
+    @Test
+    void failedSaveRestoresSetMinecraftLink() throws Exception {
+        seedRollbackStore();
+        assertWholeFileRolledBack(() -> rollbackStore.setMinecraftLink(rollbackMarcoId,
+                "069a79f4-44e9-4726-a5be-fca90e38aaf5", "Notch"));
+        assertNull(rollbackStore.findById(rollbackMarcoId).minecraft_uuid);
+    }
+
+    @Test
+    void failedSaveRestoresClearMinecraftLink() throws Exception {
+        seedRollbackStore();
+        rollbackStore.setMinecraftLink(rollbackMarcoId, "069a79f4-44e9-4726-a5be-fca90e38aaf5", "Notch");
+        assertWholeFileRolledBack(() -> rollbackStore.clearMinecraftLink(rollbackMarcoId));
+        assertNotNull(rollbackStore.findById(rollbackMarcoId).minecraft_uuid);
+    }
+
+    @Test
+    void failedSaveRestoresUpdateAppearance() throws Exception {
+        seedRollbackStore();
+        String theme = rollbackStore.findById(rollbackMarcoId).ui_theme;
+        assertWholeFileRolledBack(() -> rollbackStore.updateAppearance(rollbackMarcoId, "dark", null));
+        assertEquals(theme, rollbackStore.findById(rollbackMarcoId).ui_theme);
+    }
+
+    @Test
+    void failedSaveRestoresSetCapabilities() throws Exception {
+        seedRollbackStore();
+        assertWholeFileRolledBack(() ->
+                rollbackStore.setCapabilities(rollbackMarcoId, List.of(AccountCapabilities.MODS_MUTATE)));
+        assertTrue(rollbackStore.findById(rollbackMarcoId).capabilities.isEmpty());
+    }
+
+    @Test
+    void failedSaveRestoresBeginTotpSetup() throws Exception {
+        seedRollbackStore();
+        assertWholeFileRolledBack(() -> rollbackStore.beginTotpSetup(rollbackMarcoId));
+        assertNull(rollbackStore.findById(rollbackMarcoId).totp_pending_secret_enc);
+    }
+
+    private static final dev.samstevens.totp.code.DefaultCodeGenerator TOTP_GEN =
+            new dev.samstevens.totp.code.DefaultCodeGenerator(dev.samstevens.totp.code.HashingAlgorithm.SHA1);
+
+    @Test
+    void failedSaveRestoresConfirmTotpSetup() throws Exception {
+        seedRollbackStore();
+        java.util.concurrent.atomic.AtomicLong now = new java.util.concurrent.atomic.AtomicLong(1_900_000_000L);
+        rollbackStore.setClockForTest(now::get);
+        String secret = rollbackStore.beginTotpSetup(rollbackMarcoId);
+        String code = TOTP_GEN.generate(secret, now.get() / 30);
+        assertWholeFileRolledBack(() -> rollbackStore.confirmTotpSetup(rollbackMarcoId, code));
+        assertFalse(rollbackStore.totpEnabled(rollbackMarcoId), "2FA is not on when its save failed");
+    }
+
+    /** Marco with 2FA on and a known password, then the file broken. Returns the code for a later step. */
+    private String marcoWithTotpOn(java.util.concurrent.atomic.AtomicLong now, long laterBySeconds) throws Exception {
+        seedRollbackStore();
+        rollbackStore.setClockForTest(now::get);
+        rollbackStore.setPassword(rollbackMarcoId, "marco-known-secret".toCharArray());
+        String secret = rollbackStore.beginTotpSetup(rollbackMarcoId);
+        rollbackStore.confirmTotpSetup(rollbackMarcoId, TOTP_GEN.generate(secret, now.get() / 30));
+        now.addAndGet(laterBySeconds);
+        return TOTP_GEN.generate(secret, now.get() / 30);
+    }
+
+    @Test
+    void failedSaveRestoresDisableTotp() throws Exception {
+        java.util.concurrent.atomic.AtomicLong now = new java.util.concurrent.atomic.AtomicLong(1_900_000_000L);
+        String code = marcoWithTotpOn(now, 90);
+        assertWholeFileRolledBack(() -> rollbackStore.disableTotp("sess-1", rollbackMarcoId,
+                "marco-known-secret".toCharArray(), code));
+        assertTrue(rollbackStore.totpEnabled(rollbackMarcoId), "2FA stays on when the save that turns it off failed");
+    }
+
+    @Test
+    void failedSaveRestoresRegenerateRecoveryCodes() throws Exception {
+        java.util.concurrent.atomic.AtomicLong now = new java.util.concurrent.atomic.AtomicLong(1_900_000_000L);
+        String code = marcoWithTotpOn(now, 90);
+        assertWholeFileRolledBack(() -> rollbackStore.regenerateRecoveryCodes("sess-1", rollbackMarcoId,
+                "marco-known-secret".toCharArray(), code));
+    }
+
+    // Beta.4 task 7.1: spacing and motion are saved with the font; density keeps its own rules.
+    @Test
+    void spacingMotionAndDensityRoundTrip() throws Exception {
+        Path authPath = tempDir.resolve("dashboard-auth.json");
+        AuthKeyStore keys = new AuthKeyStore(tempDir.resolve(".auth-key"));
+        DashboardAuthStore store = new DashboardAuthStore(authPath, keys);
+        store.ensureDefaultAccount();
+        String id = store.ownerAccount().id;
+        store.updateAppearance(id, null, null, null, false, "compact", null, null, null, "roomy", "reduce");
+        DashboardAuthStore reloaded = new DashboardAuthStore(authPath, keys);
+        DashboardAuthRecord r = reloaded.findById(id);
+        assertEquals("roomy", r.ui_spacing);
+        assertEquals("reduce", r.ui_motion);
+        assertEquals("compact", r.ui_density);
+    }
+
+    @Test
+    void anUnknownSpacingOrMotionFallsBackToTheDefault() throws Exception {
+        DashboardAuthStore store = new DashboardAuthStore(tempDir.resolve("dashboard-auth.json"),
+                new AuthKeyStore(tempDir.resolve(".auth-key")));
+        store.ensureDefaultAccount();
+        String id = store.ownerAccount().id;
+        store.updateAppearance(id, null, null, null, false, null, null, null, null, "huge", "wobbly");
+        assertEquals("normal", store.findById(id).ui_spacing);
+        assertEquals("system", store.findById(id).ui_motion);
+    }
+
+    @Test
+    void anOldLoginFileLoadsWithTheDefaults() throws Exception {
+        DashboardAuthStore store = new DashboardAuthStore(tempDir.resolve("dashboard-auth.json"),
+                new AuthKeyStore(tempDir.resolve(".auth-key")));
+        store.ensureDefaultAccount();
+        DashboardAuthRecord r = store.ownerAccount();
+        assertNull(r.ui_spacing);
+        assertNull(r.ui_motion);
+        assertEquals("normal", r.spacingOrDefault());
+        assertEquals("system", r.motionOrDefault());
+        assertEquals("comfortable", r.densityOrDefault());
     }
 }

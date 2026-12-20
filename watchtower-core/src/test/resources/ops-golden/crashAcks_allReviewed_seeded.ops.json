@@ -447,7 +447,7 @@
         "Update examplecore to the newest build."
       ],
       "fingerprint": "crash-a.txt|1780001000|5120",
-      "acknowledged": false
+      "acknowledged": true
     },
     "entries": [
       {
@@ -482,7 +482,8 @@
         "failure_kind": "out_of_memory",
         "acknowledged": true
       }
-    ]
+    ],
+    "unreviewed_groups": 0
   },
   "player_directory": {
     "scanned_at": "<TS-SEED>",
@@ -708,5 +709,18 @@
   "last_support_compose_at": "<TS-SEED>",
   "zz_future_section": {
     "kept": true
+  },
+  "status": {
+    "status": "ok",
+    "grade": "healthy",
+    "grade_word": "Healthy",
+    "reasons": [],
+    "open_issue_count": 1,
+    "unreviewed_crashes": 0,
+    "needs_you_count": 1,
+    "issues_badge_count": 1,
+    "unreviewed_crash_groups": 0,
+    "worst_open_severity": "warning",
+    "computed_at": "<TS>"
   }
 }

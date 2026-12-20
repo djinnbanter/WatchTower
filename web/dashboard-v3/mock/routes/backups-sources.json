@@ -1,0 +1,45 @@
+{
+  "check_enabled": true,
+  "sources": [
+    {
+      "id": "s3",
+      "provider": "s3",
+      "label": "Cloud storage",
+      "enabled": true,
+      "endpoint": "s3.us-west-004.backblazeb2.com",
+      "region": "us-west-004",
+      "bucket": "ironvale-backups",
+      "prefix": "world-nightly",
+      "has_secret": true,
+      "last": {
+        "id": "s3",
+        "label": "Cloud storage",
+        "state": "ok",
+        "count": 14,
+        "newest_at": "2026-10-31T03:00:41Z",
+        "newest_size_bytes": 19757547520,
+        "checked_at": "2026-10-31T20:46:12Z"
+      },
+      "history": [
+        {
+          "id": "s3",
+          "label": "Cloud storage",
+          "state": "ok",
+          "count": 14,
+          "newest_at": "2026-10-31T03:00:41Z",
+          "newest_size_bytes": 19757547520,
+          "checked_at": "2026-10-31T20:46:12Z"
+        },
+        {
+          "id": "s3",
+          "label": "Cloud storage",
+          "state": "ok",
+          "count": 14,
+          "newest_at": "2026-10-30T03:00:39Z",
+          "newest_size_bytes": 19757547520,
+          "checked_at": "2026-10-30T20:46:12Z"
+        }
+      ]
+    }
+  ]
+}

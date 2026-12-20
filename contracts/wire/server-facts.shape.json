@@ -1,0 +1,17 @@
+{
+  "route": "/api/server-facts",
+  "fields": {
+    "java": ["string"],
+    "java_vendor": ["string"],
+    "loader": ["string"],
+    "loader_version": {"types":["string"],"optional":true,"source":"live"},
+    "minecraft": ["string"],
+    "panel": ["object"],
+    "panel.name": {"types":["string"],"optional":true,"source":"live"},
+    "panel.version": {"types":["string"],"optional":true,"source":"live"},
+    "spark": ["object"],
+    "spark.loaded": ["boolean"],
+    "spark.version": {"types":["string"],"optional":true,"source":"live"},
+    "watchtower": ["string"]
+  }
+}

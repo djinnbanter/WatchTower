@@ -1,0 +1,30 @@
+{
+  "route": "/api/rulebook/rules",
+  "fields": {
+    "groups": ["object"],
+    "groups.detector_checks": ["array"],
+    "groups.detector_checks[]": ["object"],
+    "groups.detector_checks[].enabled": ["boolean"],
+    "groups.detector_checks[].key": ["string"],
+    "groups.detector_checks[].name": ["string"],
+    "groups.pack_switches": ["array"],
+    "groups.pack_switches[]": ["object"],
+    "groups.pack_switches[].key": ["string"],
+    "groups.pack_switches[].on": ["boolean"],
+    "rules": ["array"],
+    "rules[]": ["object"],
+    "rules[].id": ["string"],
+    "rules[].last_matched_at": ["string","null"],
+    "rules[].needs_newer": ["boolean"],
+    "rules[].note": ["string"],
+    "rules[].on": ["boolean"],
+    "rules[].replaced_by": ["null"],
+    "rules[].shows_on": ["string"],
+    "rules[].source": ["string"],
+    "rules[].title": ["string"],
+    "rules[].version": ["string"],
+    "rules[].waiting_for_data": ["boolean"],
+    "unknown_switches": ["array"],
+    "unknown_switches[]": {"types":["string"],"optional":true,"source":"live"}
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "create-npe.txt": {
+    "stack_frames": [
+      {
+        "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ContraptionCollision.tick",
+        "source": "ContraptionCollision.java:42",
+        "mod_id": "create"
+      },
+      {
+        "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ControlledContraptionEntity.tick",
+        "source": "ControlledContraptionEntity.java:88",
+        "mod_id": "create"
+      }
+    ],
+    "fingerprint": "mod_runtime|create|create|create"
+  },
+  "fml-alloyed-load.txt": {
+    "stack_frames": [
+      {
+        "method": "TRANSFORMER/alloyed@3.0.9+1.21.1/com.molybdenum.alloyed.common.compat.farmersdelight.SteelKnifeDispenseBehaviour.register",
+        "source": "SteelKnifeDispenseBehaviour.java:9",
+        "mod_id": "alloyed"
+      }
+    ],
+    "fingerprint": "mod_load_failed|alloyed|alloyed|alloyed"
+  },
+  "lambda-frames.txt": {
+    "stack_frames": [
+      {
+        "method": "TRANSFORMER/supermartijn642configlib@1.1.8/com.supermartijn642.configlib.toml.TomlConfigFile$$Lambda/0x00007f590d7a4f48.run",
+        "source": "Unknown Source",
+        "mod_id": "supermartijn642configlib"
+      }
+    ],
+    "fingerprint": "mod_runtime|supermartijn642configlib|supermartijn642configlib|supermartijn642configlib"
+  }
+}

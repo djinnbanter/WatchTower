@@ -1,0 +1,23 @@
+{
+  "route": "/api/onboarding/discovery/status",
+  "fields": {
+    "brief_path": {"types":["string"],"optional":true,"source":"live"},
+    "counts": {"types":["object"],"optional":true,"source":"live"},
+    "counts.active_issues": {"types":["number"],"optional":true,"source":"live"},
+    "counts.crashes": {"types":["number"],"optional":true,"source":"live"},
+    "counts.jars": {"types":["number"],"optional":true,"source":"live"},
+    "counts.logs": {"types":["number"],"optional":true,"source":"live"},
+    "elapsed_ms": {"types":["number"],"optional":true,"source":"live"},
+    "facts_path": {"types":["string"],"optional":true,"source":"live"},
+    "last_run": {"types":["object"],"optional":true,"source":"live"},
+    "last_run.duration_ms": {"types":["number"],"optional":true,"source":"live"},
+    "last_run.finished_at": {"types":["string"],"optional":true,"source":"live"},
+    "last_run.started_at": {"types":["string"],"optional":true,"source":"live"},
+    "message": {"types":["string"],"optional":true,"source":"live"},
+    "modrinth_scan": {"types":["string"],"optional":true,"source":"live"},
+    "running": ["boolean"],
+    "stage": {"types":["string"],"optional":true,"source":"live"},
+    "stage_label": {"types":["string"],"optional":true,"source":"live"},
+    "success": {"types":["boolean"],"optional":true,"source":"live"}
+  }
+}

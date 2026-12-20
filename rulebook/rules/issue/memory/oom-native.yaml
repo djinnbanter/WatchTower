@@ -1,0 +1,22 @@
+# A crash report shows a native or direct-buffer out-of-memory error.
+# This is the old report check OOM_NATIVE. The report raises it; the live scan never runs this rule.
+id: issue.memory.oom-native
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.memory.oom_kind
+      equals: native
+    - fact: report.host.memory_steps
+      present: true
+result:
+  severity: critical
+  window: report
+text:
+  title: Ran out of native memory
+  summary: Java ran out of memory outside the heap (direct buffers, threads or native memory).
+  fix_steps:
+    - "{report.host.memory_steps}"

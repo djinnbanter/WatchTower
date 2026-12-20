@@ -3,11 +3,12 @@ package dev.mcstatus.watchtower.core.analyze;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.collect.CraftyCollector;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.panel.CraftyCollector;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 
 /**
@@ -30,12 +31,13 @@ public final class BackupVerifyPolicy {
     }
 
     /**
-     * Inventory paths that lack a finished verify (no verify, or status pending).
+     * Inventory paths with no verify at all: a new backup. A row that has any verify, including {@code pending},
+     * is never listed again, so each backup is checked once.
      */
     public static List<String> pathsNeedingVerify(JsonObject backupsLive) {
-        List<String> out = new ArrayList<>();
+        LinkedHashSet<String> out = new LinkedHashSet<>();
         if (backupsLive == null || !backupsLive.has("inventory") || !backupsLive.get("inventory").isJsonArray()) {
-            return out;
+            return new ArrayList<>();
         }
         for (JsonElement el : backupsLive.getAsJsonArray("inventory")) {
             if (!el.isJsonObject()) {
@@ -48,16 +50,9 @@ public final class BackupVerifyPolicy {
             }
             if (!item.has("verify") || !item.get("verify").isJsonObject()) {
                 out.add(path);
-                continue;
-            }
-            String status = item.getAsJsonObject("verify").has("status")
-                    ? item.getAsJsonObject("verify").get("status").getAsString()
-                    : "";
-            if (BackupVerifier.STATUS_PENDING.equals(status)) {
-                out.add(path);
             }
         }
-        return out;
+        return new ArrayList<>(out);
     }
 
     public static boolean isPathUnderBackupDirs(Path file, ReportConfig config, String serverDir) {

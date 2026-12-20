@@ -1,57 +1,47 @@
-# Watchtower
+# WatchTower
 
-Watchtower watches your Minecraft server and shows what to fix — on your machine. It checks logs, crashes, mods, backups, and how hard the host is working, then shows the results in a web dashboard. No cloud accounts, no AI, no data sent elsewhere.
+WatchTower answers two questions on a modded Minecraft server: is the server okay right now, and what should you fix next? It runs on your machine as a jar in `mods/` with a web dashboard, and it keeps its data on the server. Every internet call is off until you turn it on, and no cloud account is needed.
 
----
-
-## What you get
-
-| Feature | In plain English |
-|---------|------------------|
-| **Watching + Scanning** | Charts and continuous Issues stay current without homework |
-| **Live dashboard** | Server speed, lag, players, memory, and CPU with charts |
-| **Fix list** | Prioritized problems from continuous Scanning ([[Issues]]) |
-| **Support compose** | A zip snapshot when you need to share with your host or mod authors |
-| **Recovery tools** | Help when the server will not start (separate command-line tool) |
-| **Built-in guides** | **Help Center** in the dashboard — search and browse without leaving the UI |
+These guides are for server owners. They're the same here and on GitHub.
 
 ---
 
-## How data works
+## Start here
 
-| Layer | Plain English |
-|-------|----------------|
-| **Watching** | Live charts and vitals while the server runs |
-| **Scanning** | Logs, crashes, Issues, mods — about once a minute |
-| **Support compose** | Frozen zip when you ask — not day-to-day tab truth |
-
-Full detail: [[Understanding-Data-Sources]]. Day-to-day freshness: [[Sources]].
-
----
-
-## First hour
-
-1. [[Installation]] — download and add the mod
-2. [[Quick-Start-Checklist]] — sign in, first-run setup wizard, Sources check, backups
-3. [[Dashboard-Overview]] — mission control
-4. [[Dashboard-Tabs]] — where to click next
-
-**Server will not start?** → [[Disaster-Recovery]]
-
-**Something not working?** → [[Troubleshooting]]
-
-**Is Watchtower working?** → [[Sources]]
+| You want to | Go to |
+|-------------|-------|
+| Add WatchTower to a server | [[Installation]] |
+| Sign in and set it up | [[Quick-Start-Checklist]] |
+| Know what each page does | [[Dashboard-Tabs]] |
+| Check the server's health | [[Dashboard-Overview]] |
+| Fix a problem | [[Troubleshooting]] |
+| Recover a server that will not start | [[Disaster-Recovery]] |
+| Look up a word | [[Glossary]] |
 
 ---
 
-## Download
+## What it does
 
-Get the **current release** jars from [[Downloads-and-Releases]] (GitHub Releases and Modrinth). Put the NeoForge jar in `mods/`; keep the CLI jar nearby for recovery.
+| Part | What you get |
+|------|--------------|
+| Live dashboard | TPS (ticks per second), lag, players, memory and CPU in charts. See [[Live-Charts]]. |
+| Fix list | Problems from continuous scanning, each with a next step. See [[Issues]]. |
+| Crash reading | Crashes grouped, with fix steps. See [[Crashes]]. |
+| Support pack | A redacted zip to share with your host or a mod author. See [[Build-a-Support-Pack]]. |
+| Recovery tool | A command-line jar that builds a disaster-recovery zip when the server will not boot. See [[Disaster-Recovery]]. |
+| Help Center | These guides, searchable from the dashboard. |
+
+WatchTower advises. It does not restart your server, and it does not change your world or mods on its own. [[What-WatchTower-Does-Not-Do]] lists what it leaves to other tools.
 
 ---
 
-## Related
+## How it works
 
-- [[Roadmap]] — what is planned next
-- [[Changelog]] — what changed
-- [CONTRIBUTING.md](https://github.com/djinnbanter/WatchTower/blob/main/CONTRIBUTING.md) — build and contribute
+WatchTower watches the server all the time and scans its logs, crashes, mods and backups about once a minute. To see how fresh each source is, open **Sources** ([[Sources]]). For how Watching, Scanning and the support pack fit together, read [[Understanding-Data-Sources]].
+
+---
+
+## See also
+
+- [[Changelog]] for what changed.
+- [CONTRIBUTING.md](https://github.com/djinnbanter/WatchTower/blob/main/CONTRIBUTING.md) to build or contribute.

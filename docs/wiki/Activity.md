@@ -1,67 +1,69 @@
 # Activity
 
-**Activity** is the server diary — a timeline of pack changes (jars, soft-disable, config touches) plus commands, joins, lag, and jobs from the latest ops scan. Use it for “what changed on this box?” and “what happened around then?”
+The **Activity** page, in the **Ops** group, is the server diary. It lists pack changes, joins, commands, lag and background jobs from the latest ops scan, in time order. It is for an owner or admin asking what changed on this machine and what happened around then.
 
-It is **not** player analytics (no chat, kills, or playtime).
-
----
+It is not player analytics. It has no chat, kills or playtime.
 
 ## When to open it
 
-- Someone dropped or removed a mod jar and you want the timestamp
-- A config file was touched and you need the path
-- Overview’s incident story needs more detail
-- Correlating a lag window with joins/commands
-- Checking whether background jobs ran
+- Someone added or removed a mod jar and you want the time.
+- A config file changed and you need the path.
+- You want to line up a lag window with joins and commands.
+- You want to know whether background jobs ran.
 
----
+## How it differs from nearby pages
 
-## Activity vs Insights vs Issues vs Audit
+| Page | Job |
+|------|-----|
+| **Activity** | The event timeline. |
+| **Insights** | Patterns over days and weeks. |
+| **Issues** | The fix list you act on. |
+| **Settings → Audit Log** | Who changed what inside WatchTower: logins, settings and jar actions. |
 
-| Tab | Job |
-|-----|-----|
-| **Activity** | Event timeline / server diary |
-| **Insights** | Patterns over days/weeks |
-| **Issues** | Fix inbox to act on |
-| **Settings → Audit** | Who did WatchTower writes (logins, settings, soft-disable actor) |
+## What the page shows
 
----
+The page title is **Activity & Audit Feed**. The first card is **Total Activity Volume**, with the pack-change count beside it.
 
-## What you’ll see
+**Scan Logs** runs a log scan now. **Export JSON** downloads the ledger as `watchtower-activity-<date>.json`.
 
-- KPI summary including **Pack changes**
-- Typed timeline with filter chips (including **Changes** to hide player noise)
-- Deep links into Mods, Issues, Backups, and Logs
+Filters:
 
-### Pack-change event types (1.1.24)
+- **All**
+- **Changes**, which hides player noise
+- **Incidents & Crashes**
+- **Backups**
+- **Sessions**
+- **Commands**
+
+The lookback menu offers **Lookback: 24 Hours**, **Lookback: 7 Days** (the default) and **Lookback: Last 30 days**. **Search activity ledger** filters the rows by text.
+
+Rows link to the page that explains them: **Open Issues**, **Open Backups**, **Open Logs**, **Open Overview**, **Open Mods** and **Open Players**.
+
+## Event types
+
+### Pack changes
 
 | Type | Meaning |
 |------|---------|
-| `mod_jar_added` / `mod_jar_removed` / `mod_jar_updated` | Jar appeared, left, or size/mtime changed under `mods/` |
-| `mod_disabled` / `mod_enabled` | Soft-toggle from the dashboard (`*.jar` ↔ `*.jar.disabled`) |
-| `config_changed` | File under `config/` touched (path only; no diff) |
+| `mod_jar_added`, `mod_jar_removed`, `mod_jar_updated` | A jar appeared, left or changed size or time under `mods/`. |
+| `mod_disabled`, `mod_enabled` | A jar was soft-toggled between `.jar` and `.jar.disabled`. |
+| `config_changed` | A file under `config/` was touched. The row shows the path only, not the change. |
 
-Jar/config rows come from a snapshot poll on the ops cadence (~60s). The first poll after start only seeds a baseline (no flood of “changed”). Config rows use a short per-path cooldown so save-spam does not fill the feed.
+Jar and config rows come from a snapshot taken on the ops scan cadence, about every minute. The first snapshot after start only sets a baseline, so you do not get a flood of changes. A config path has a five-minute cooldown, so repeated saves do not fill the feed.
 
-### Other event types
+### Other events
 
-Joins, leaves, commands, tick lag, lag incidents, backup jobs, restart notices, performance spikes — still from log scanning and related writers.
-
----
+`player_join`, `player_leave`, `command`, `backup_job`, `restart_scheduled`, `lag_incident`, `tick_lag` and `performance_spike`. They come from log scanning.
 
 ## Retention
 
-Events live in `ops-cache.json` under `activity.events`, capped at **1500**. Busy join/command traffic can push older diary rows out — use the **Changes** filter when you only care about pack edits.
-
----
+The ledger keeps at most 1500 events. A busy server can push older rows out. Use **Changes** when you only care about pack edits.
 
 ## What to do next
 
-1. Click **Changes** (or search) to focus on jar/config rows
-2. Follow deep links into [[Mods]], [[Crashes]], or [[Backups]]
-3. If the timeline is thin, wait for Scanning or the next ops poll
-
----
+1. Select **Changes**, or search, to see only jar and config rows.
+2. Follow a row's link into [[Mods]], [[Crashes]] or [[Backups]].
+3. If the timeline looks thin, wait for the next scan or select **Scan Logs**.
 
 ## Related
 

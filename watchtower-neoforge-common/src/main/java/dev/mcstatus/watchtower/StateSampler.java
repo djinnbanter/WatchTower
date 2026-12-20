@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 
 import dev.mcstatus.watchtower.runtime.ServerContext;
@@ -12,6 +14,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.mcstatus.watchtower.core.collect.CpuUsageSampler;
+import dev.mcstatus.watchtower.core.report.state.StateFile;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
+import dev.mcstatus.watchtower.core.report.StateStore;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import dev.mcstatus.watchtower.core.util.WatchtowerPathLocks;
 
 import java.io.IOException;
@@ -20,6 +26,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +38,7 @@ import java.util.List;
 public final class StateSampler {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final int MAX_SAMPLES = 288;
+    private static final java.time.Duration STATE_LOCK_WAIT = java.time.Duration.ofSeconds(5);
 
     private StateSampler() {
     }
@@ -37,93 +46,88 @@ public final class StateSampler {
     public static void recordSample(ServerContext server, WatchtowerSample.Sample sample) {
         try {
             Path statePath = WatchtowerPaths.statePath(server);
-            Files.createDirectories(statePath.getParent());
+            StateStore store = StorageHandles.stateStore(statePath);
+            boolean jsonFile = StateManager.usesFileLock(store, statePath);
+            if (jsonFile) {
+                Files.createDirectories(statePath.getParent());
+            }
+            // Read before taking the lock: the reading can be slow and other writers wait up to 5 s for this lock.
+            CpuUsageSampler.Reading cpu = LiveHostSampler.cpu();
             synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-                JsonObject state = loadState(statePath);
+                // The CLI and the server both write this file: hold the cross-process lock for the whole cycle (D20).
+                try (SafeFiles.Lock stateLock = jsonFile ? SafeFiles.lock(statePath, STATE_LOCK_WAIT) : null) {
+                    // For the file engine this reads through JsonStateStore, which quarantines a damaged file.
+                    JsonObject state = store.read();
 
-                int lookbackHours = 24;
-                try {
-                    lookbackHours = ModRuntime.config().lookbackHours();
-                } catch (IllegalStateException ignored) {
+                    int lookbackHours = 24;
+                    try {
+                        lookbackHours = ModRuntime.config().lookbackHours();
+                    } catch (IllegalStateException ignored) {
+                    }
+                    long cutoff = Instant.now().getEpochSecond() - (long) lookbackHours * 3600L;
+                    String nowIso = Instant.now().toString();
+
+                    JsonArray tpsSamples = StateFile.samples(state, "tps_samples");
+                    JsonObject tpsEntry = StateFile.tpsSample(ZonedDateTime.now(ZoneId.systemDefault()),
+                            sample.mspt(), "watchtower");
+                    if (tpsEntry != null) {
+                        tpsSamples.add(tpsEntry);
+                    }
+                    state.add("tps_samples", pruneSamples(tpsSamples, cutoff));
+
+                    if (cpu.hostCpuPct() != null || cpu.coresUsed() != null) {
+                        JsonArray cpuSamples = StateFile.samples(state, "cpu_samples");
+                        JsonObject cpuEntry = new JsonObject();
+                        cpuEntry.addProperty("time", nowIso);
+                        if (cpu.hostCpuPct() != null) {
+                            cpuEntry.addProperty("host_pct", round1(cpu.hostCpuPct()));
+                        }
+                        if (cpu.coresUsed() != null) {
+                            cpuEntry.addProperty("cores_used", round2(cpu.coresUsed()));
+                        }
+                        if (cpu.limitCores() != null) {
+                            cpuEntry.addProperty("limit_cores", round2(cpu.limitCores()));
+                        }
+                        cpuSamples.add(cpuEntry);
+                        state.add("cpu_samples", pruneSamples(cpuSamples, cutoff));
+                    }
+
+                    if (jsonFile) {
+                        // The file keeps its pretty-printed form; StateFile.write would compact it.
+                        StateFile.checkWritable(statePath);
+                        SafeFiles.writeString(statePath, GSON.toJson(state) + System.lineSeparator(), Durability.SYNC);
+                    } else {
+                        store.write(state);
+                    }
                 }
-                long cutoff = Instant.now().getEpochSecond() - (long) lookbackHours * 3600L;
-                String nowIso = Instant.now().toString();
-
-                JsonArray tpsSamples = state.has("tps_samples")
-                        ? state.getAsJsonArray("tps_samples")
-                        : new JsonArray();
-                JsonObject tpsEntry = new JsonObject();
-                tpsEntry.addProperty("time", nowIso);
-                tpsEntry.addProperty("mspt", round1(sample.mspt()));
-                tpsEntry.addProperty("source", "watchtower");
-                tpsSamples.add(tpsEntry);
-                state.add("tps_samples", pruneSamples(tpsSamples, cutoff));
-
-                CpuUsageSampler.Reading cpu = LiveHostSampler.cpu();
-                if (cpu.hostCpuPct() != null || cpu.coresUsed() != null) {
-                    JsonArray cpuSamples = state.has("cpu_samples")
-                            ? state.getAsJsonArray("cpu_samples")
-                            : new JsonArray();
-                    JsonObject cpuEntry = new JsonObject();
-                    cpuEntry.addProperty("time", nowIso);
-                    if (cpu.hostCpuPct() != null) {
-                        cpuEntry.addProperty("host_pct", round1(cpu.hostCpuPct()));
-                    }
-                    if (cpu.coresUsed() != null) {
-                        cpuEntry.addProperty("cores_used", round2(cpu.coresUsed()));
-                    }
-                    if (cpu.limitCores() != null) {
-                        cpuEntry.addProperty("limit_cores", round2(cpu.limitCores()));
-                    }
-                    cpuSamples.add(cpuEntry);
-                    state.add("cpu_samples", pruneSamples(cpuSamples, cutoff));
-                }
-
-                Path tmp = statePath.resolveSibling(statePath.getFileName() + ".tmp");
-                Files.writeString(tmp, GSON.toJson(state) + System.lineSeparator(), StandardCharsets.UTF_8);
-                Files.move(tmp, statePath, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
             }
         } catch (Exception e) {
-            ModRuntime.logger().debug("State sample write failed: {}", e.toString());
+            logWriteFailure(ModRuntime.logger(), e);
         }
     }
 
-    private static JsonObject loadState(Path path) throws IOException {
-        if (!Files.isRegularFile(path)) {
-            return new JsonObject();
+    private static final java.util.concurrent.atomic.AtomicBoolean NOT_MOVED_WARNED =
+            new java.util.concurrent.atomic.AtomicBoolean();
+
+    /**
+     * A state file that is damaged and cannot be moved aside stops every save for the rest of the run, so the first
+     * time it is a warning. Every later cycle and any other failure stays at debug.
+     */
+    static void logWriteFailure(org.slf4j.Logger log, Exception e) {
+        if (e instanceof StateFile.NotMovedException && NOT_MOVED_WARNED.compareAndSet(false, true)) {
+            log.warn("WatchTower is not saving state samples: {} Fix or remove the file, then they save again.", e.getMessage());
+            return;
         }
-        String text = Files.readString(path, StandardCharsets.UTF_8);
-        try {
-            return JsonParser.parseString(text).getAsJsonObject();
-        } catch (Exception e) {
-            return new JsonObject();
-        }
+        log.debug("State sample write failed: {}", e.toString());
+    }
+
+    /** Tests only. */
+    static void resetWarnedForTest() {
+        NOT_MOVED_WARNED.set(false);
     }
 
     private static JsonArray pruneSamples(JsonArray samples, long cutoffEpoch) {
-        List<JsonElement> kept = new ArrayList<>();
-        for (JsonElement el : samples) {
-            if (!el.isJsonObject()) {
-                continue;
-            }
-            JsonObject obj = el.getAsJsonObject();
-            if (!obj.has("time")) {
-                continue;
-            }
-            try {
-                Instant ts = Instant.parse(obj.get("time").getAsString());
-                if (ts.getEpochSecond() >= cutoffEpoch) {
-                    kept.add(obj);
-                }
-            } catch (DateTimeParseException ignored) {
-            }
-        }
-        if (kept.size() > MAX_SAMPLES) {
-            kept = kept.subList(kept.size() - MAX_SAMPLES, kept.size());
-        }
-        JsonArray out = new JsonArray();
-        kept.forEach(out::add);
-        return out;
+        return StateFile.pruneSamples(samples, cutoffEpoch, MAX_SAMPLES);
     }
 
     private static double round1(double value) {

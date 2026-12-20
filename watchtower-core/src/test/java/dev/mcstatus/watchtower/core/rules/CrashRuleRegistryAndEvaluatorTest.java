@@ -20,89 +20,8 @@ class CrashRuleRegistryAndEvaluatorTest {
     Path temp;
 
     @Test
-    void registryLoadsOperatorPackAndSkipsBadYaml() throws Exception {
-        Path rules = temp.resolve("config/watchtower/rules");
-        Files.createDirectories(rules);
-        Files.writeString(rules.resolve("good.yaml"), """
-                schema_version: 1
-                pack: { id: op-pack, name: Op, priority: 200 }
-                rules:
-                  - id: kube-hit
-                    priority: 100
-                    when: { source: description, regex: "KubeJS startup" }
-                    emit: { failure_kind: mod_load_script, primary_mod_id: kubejs }
-                """, StandardCharsets.UTF_8);
-        Files.writeString(rules.resolve("bad.yaml"), """
-                schema_version: 1
-                pack: { id: evil }
-                rules:
-                  - id: x
-                    when: { exec: "boom" }
-                """, StandardCharsets.UTF_8);
-
-        CrashRuleRegistry reg = CrashRuleRegistry.load(temp, false, true);
-        assertEquals(1, reg.packs().size());
-        assertEquals("op-pack", reg.packs().get(0).id());
-        assertFalse(reg.warnings().isEmpty());
-    }
-
-    @Test
-    void evaluatorGoldenCreateAndWatchdog() throws Exception {
-        Path rules = temp.resolve("config/watchtower/rules");
-        Files.createDirectories(rules);
-        Files.writeString(rules.resolve("create.yaml"), """
-                schema_version: 1
-                pack: { id: test-create, priority: 200 }
-                rules:
-                  - id: create-contraption-npe
-                    priority: 200
-                    when:
-                      all:
-                        - { source: crash_report, regex: "mf\\\\.axis is null" }
-                        - { mod_present: create }
-                    emit:
-                      failure_kind: mod_runtime
-                      primary_mod_id: create
-                      override: false
-                      fix_hints: ["Stop the assembly first"]
-                """, StandardCharsets.UTF_8);
-        CrashRuleRegistry reg = CrashRuleRegistry.load(temp, false, true);
-
-        JsonObject crash = new JsonObject();
-        crash.addProperty("summary", "mf.axis is null at ContinuousOBBCollider");
-        crash.addProperty("description", "Exception: mf.axis is null");
-        JsonArray mods = new JsonArray();
-        JsonObject create = new JsonObject();
-        create.addProperty("id", "create");
-        mods.add(create);
-
-        CrashClassifier.Classification unknown =
-                new CrashClassifier.Classification("unknown", CrashClassifier.FK_UNKNOWN, null, null, null,
-                        new JsonArray());
-        CrashRuleEvaluator.EvalResult hit = CrashRuleEvaluator.evaluate(
-                reg,
-                CrashRuleEvaluator.EvalContext.of(crash, null, mods, new JsonArray(), "", "", ""),
-                unknown);
-        assertEquals(1, hit.hits().size());
-        assertEquals("mod_runtime", hit.merged().failureKind());
-        assertEquals("create", hit.merged().primaryModId());
-        assertTrue(hit.merged().fixHints().toString().contains("Stop the assembly"));
-
-        CrashClassifier.Classification watchdog =
-                new CrashClassifier.Classification("mod", CrashClassifier.FK_WATCHDOG_PREGEN, null, "chunky",
-                        "chunky", new JsonArray());
-        CrashRuleEvaluator.EvalResult noOverride = CrashRuleEvaluator.evaluate(
-                reg,
-                CrashRuleEvaluator.EvalContext.of(crash, null, mods, new JsonArray(), "", "", ""),
-                watchdog);
-        assertEquals(1, noOverride.hits().size());
-        assertEquals(CrashClassifier.FK_WATCHDOG_PREGEN, noOverride.merged().failureKind());
-        assertFalse(noOverride.kindChanged());
-    }
-
-    @Test
     void builtinClasspathPackLoads() {
-        CrashRuleRegistry reg = CrashRuleRegistry.load(null, true, false);
+        CrashRuleRegistry reg = CrashRuleRegistry.load(null, true);
         assertTrue(reg.packs().stream().anyMatch(p -> "builtin".equals(p.id())),
                 () -> "expected builtin pack, got " + reg.packs() + " warnings=" + reg.warnings());
         assertTrue(reg.findRule("builtin", "create-contraption-npe") != null);
@@ -110,8 +29,10 @@ class CrashRuleRegistryAndEvaluatorTest {
 
     @Test
     void packsDisabledLeavesClassificationUnchanged() {
-        CrashRuleRegistry empty = CrashRuleRegistry.load(null, false, false);
-        assertTrue(empty.packs().isEmpty());
+        CrashRuleRegistry empty = CrashRuleRegistry.load(null, false);
+        // Packs and built-in hint rules off: only the kind rules are left (R10 final fix M3).
+        assertTrue(empty.packs().stream().allMatch(p -> p.builtin()
+                && p.rules().stream().allMatch(CrashKindRules::isKindRule)), empty.packs().toString());
         JsonObject crash = new JsonObject();
         crash.addProperty("summary", "mf.axis is null");
         CrashClassifier.Classification watchdog =

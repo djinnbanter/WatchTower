@@ -1,0 +1,25 @@
+# Loot tables failed to parse. Rank 2. No action word.
+id: advice.mod.loot-parse
+shows_on: advice
+priority: 210
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: loot_parse
+result:
+  verdict: worth_a_look
+  severity: info
+  data:
+    family: mod
+    why: text.dradvice.mod_why_loot
+    fix: text.dradvice.mod_fix_loot
+    install_hint: text.dradvice.mod_hint_loot
+    worry_level: monitor
+    action_needed: false
+    should_worry: text.dradvice.mod_worry_harmless
+    explains: true
+text:
+  title: Loot tables failed to parse
+  summary: A loot table that uses a mod failed to load, so some drops or chest loot may be missing.

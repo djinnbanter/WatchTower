@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "integrateddynamics",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:item]"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+================================================================================
+MINECRAFT SERVER - HEALTH REPORT
+Generated: 2026-08-14 09:00:00  |  Host: example-host
+Window: last 24h  |  Overall: OK  |  Now: OK
+Loader: neoforge
+================================================================================
+
+TL;DR
+----------------------------------------
+  Server is healthy. No crashes, no lag, backups are fresh.
+
+AT A GLANCE
+----------------------------------------
+  Java: UP   Logs: fresh (1 min ago)
+  Issues: 0 critical, 0 warning
+  Players: 0 online
+  Backup: OK (6h ago) | 2026-08-14_03-00-00.zip

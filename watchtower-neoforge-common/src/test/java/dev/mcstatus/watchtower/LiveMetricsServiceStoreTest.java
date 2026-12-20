@@ -146,6 +146,16 @@ class LiveMetricsServiceStoreTest {
         return census;
     }
 
+    @Test
+    void logLinesMatchTheSpec() {
+        assertEquals(
+                "Chart history and minute summaries are being saved in the database.",
+                LiveMetricsService.SQLITE_BIND_LOG);
+        assertEquals(
+                "LIVE_RAW_HOURS is %d. This server keeps %d hours of full chart detail.",
+                LiveMetricsService.LIVE_RAW_HOURS_CLAMP_LOG);
+    }
+
     private static String method(String text, String signature) {
         int start = text.indexOf(signature);
         assertTrue(start >= 0, "missing " + signature);

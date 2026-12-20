@@ -1,0 +1,305 @@
+{
+  "after_census": {
+    "entities": 165,
+    "chunks": 560,
+    "census": {
+      "census_at": "2023-11-14T22:13:20Z",
+      "dimensions": [
+        {
+          "id": "minecraft:overworld",
+          "entities": 120,
+          "items": 30,
+          "living": 60,
+          "loaded_chunks": 410,
+          "forced_chunks": 9,
+          "spawn_chunks": 4,
+          "mod_forced_chunks": 2,
+          "players": 3,
+          "unattended": false,
+          "top_types": [
+            {
+              "type": "minecraft:zombie",
+              "count": 40
+            },
+            {
+              "type": "minecraft:item",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "id": "minecraft:the_nether",
+          "entities": 45,
+          "items": 2,
+          "living": 20,
+          "loaded_chunks": 150,
+          "forced_chunks": 0,
+          "spawn_chunks": 0,
+          "mod_forced_chunks": 0,
+          "players": 0,
+          "unattended": true,
+          "top_types": [
+            {
+              "type": "minecraft:piglin",
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    "light_dimensions": []
+  },
+  "latest_world_census": {
+    "census_at": "2023-11-14T22:13:20Z",
+    "dimensions": [
+      {
+        "id": "minecraft:overworld",
+        "entities": 120,
+        "items": 30,
+        "living": 60,
+        "loaded_chunks": 410,
+        "forced_chunks": 9,
+        "spawn_chunks": 4,
+        "mod_forced_chunks": 2,
+        "players": 3,
+        "unattended": false,
+        "top_types": [
+          {
+            "type": "minecraft:zombie",
+            "count": 40
+          },
+          {
+            "type": "minecraft:item",
+            "count": 30
+          }
+        ]
+      },
+      {
+        "id": "minecraft:the_nether",
+        "entities": 45,
+        "items": 2,
+        "living": 20,
+        "loaded_chunks": 150,
+        "forced_chunks": 0,
+        "spawn_chunks": 0,
+        "mod_forced_chunks": 0,
+        "players": 0,
+        "unattended": true,
+        "top_types": [
+          {
+            "type": "minecraft:piglin",
+            "count": 25
+          }
+        ]
+      }
+    ]
+  },
+  "after_light": {
+    "entities": 77,
+    "chunks": 33,
+    "light_dimensions": [
+      {
+        "id": "minecraft:overworld",
+        "entities": 60,
+        "chunks": 20
+      },
+      {
+        "id": "minecraft:the_nether",
+        "entities": 17,
+        "chunks": 13
+      }
+    ]
+  },
+  "fast_snapshot": {
+    "source": "watchtower",
+    "tps": 20.0,
+    "mspt": 40.0,
+    "players_online": 3,
+    "max_players": 20,
+    "entities": 77,
+    "entities_age_sec": 0,
+    "chunks": 33,
+    "world_gb": 12.5,
+    "server_dir_gb": 14.25,
+    "by_dimension": [
+      {
+        "id": "minecraft:overworld",
+        "gb": 9.5
+      }
+    ],
+    "by_mods": [],
+    "mods_gb": 1.5,
+    "storage_age_sec": 30
+  },
+  "jobs_launched": [
+    "submit:watchtower-live-storage",
+    "submit:watchtower-live-thermal",
+    "submit:watchtower-live-system"
+  ],
+  "rollup_rows": [
+    {
+      "ts": "\u003ctime\u003e",
+      "tps_avg": 16.0,
+      "tps_min": 12.0,
+      "mspt_avg": 55.8,
+      "mspt_p95": 80.2,
+      "mspt_jitter_max": 48.8,
+      "players_max": 5,
+      "entities_max": 77,
+      "chunks_max": 33,
+      "unattended_chunks_max": 150,
+      "heap_used_gb_avg": 2.5,
+      "heap_used_gb_max": 3.0,
+      "mem_used_gb_avg": 7.5,
+      "cpu_pct_avg": 55.5,
+      "heap_pressure_pct_avg": 65.0,
+      "heap_pressure_pct_max": 90.0,
+      "heap_after_gc_pct_avg": 57.8,
+      "gc_pause_pct_avg": 2.9,
+      "disk_use_pct_avg": 41.0,
+      "disk_free_gb_avg": 100.0,
+      "disk_write_mb_s_avg": 12.5,
+      "disk_write_await_ms_avg": 3.5,
+      "world_save_pulse": false,
+      "low_tps_flag": true
+    },
+    {
+      "ts": "\u003ctime\u003e",
+      "tps_avg": 20.0,
+      "tps_min": 20.0,
+      "mspt_avg": 30.0,
+      "mspt_p95": 30.0,
+      "mspt_jitter_max": 0.0,
+      "players_max": 4,
+      "entities_max": 77,
+      "chunks_max": 33,
+      "unattended_chunks_max": 150,
+      "heap_used_gb_avg": 2.44,
+      "heap_used_gb_max": 2.44,
+      "mem_used_gb_avg": 7.5,
+      "cpu_pct_avg": 55.5,
+      "heap_pressure_pct_avg": 55.0,
+      "heap_pressure_pct_max": 55.0,
+      "heap_after_gc_pct_avg": 50.0,
+      "gc_pause_pct_avg": 0.5,
+      "disk_use_pct_avg": 41.0,
+      "disk_free_gb_avg": 100.0,
+      "disk_write_mb_s_avg": 12.5,
+      "disk_write_await_ms_avg": 3.5,
+      "world_save_pulse": false,
+      "low_tps_flag": false
+    },
+    {
+      "ts": "\u003ctime\u003e",
+      "tps_avg": 20.0,
+      "tps_min": 20.0,
+      "mspt_avg": 29.0,
+      "mspt_p95": 29.0,
+      "mspt_jitter_max": 0.0,
+      "players_max": 4,
+      "entities_max": 77,
+      "chunks_max": 33,
+      "unattended_chunks_max": 150,
+      "heap_used_gb_avg": 2.54,
+      "heap_used_gb_max": 2.54,
+      "mem_used_gb_avg": 7.5,
+      "cpu_pct_avg": 55.5,
+      "heap_pressure_pct_avg": 56.0,
+      "heap_pressure_pct_max": 56.0,
+      "heap_after_gc_pct_avg": 51.0,
+      "gc_pause_pct_avg": 0.8,
+      "disk_use_pct_avg": 41.0,
+      "disk_free_gb_avg": 100.0,
+      "disk_write_mb_s_avg": 12.5,
+      "disk_write_await_ms_avg": 3.5,
+      "world_save_pulse": false,
+      "low_tps_flag": false
+    }
+  ],
+  "entity_after_unbind": {
+    "entities": 77,
+    "chunks": 33,
+    "light_dimensions": [
+      {
+        "id": "minecraft:overworld",
+        "entities": 60,
+        "chunks": 20
+      },
+      {
+        "id": "minecraft:the_nether",
+        "entities": 17,
+        "chunks": 13
+      }
+    ]
+  },
+  "tick_row": {
+    "source": "watchtower",
+    "tps": 20.0,
+    "mspt": 40.0,
+    "players_online": 3,
+    "max_players": 20,
+    "entities": 165,
+    "entities_age_sec": 0,
+    "chunks": 560,
+    "world_gb": 12.5,
+    "server_dir_gb": 14.25,
+    "by_dimension": [
+      {
+        "id": "minecraft:overworld",
+        "gb": 9.5
+      }
+    ],
+    "by_mods": [],
+    "mods_gb": 1.5
+  },
+  "after_tick": {
+    "entities": 165,
+    "chunks": 560,
+    "census": {
+      "census_at": "2023-11-14T22:13:20Z",
+      "dimensions": [
+        {
+          "id": "minecraft:overworld",
+          "entities": 120,
+          "items": 30,
+          "living": 60,
+          "loaded_chunks": 410,
+          "forced_chunks": 9,
+          "spawn_chunks": 4,
+          "mod_forced_chunks": 2,
+          "players": 3,
+          "unattended": false,
+          "top_types": [
+            {
+              "type": "minecraft:zombie",
+              "count": 40
+            },
+            {
+              "type": "minecraft:item",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "id": "minecraft:the_nether",
+          "entities": 45,
+          "items": 2,
+          "living": 20,
+          "loaded_chunks": 150,
+          "forced_chunks": 0,
+          "spawn_chunks": 0,
+          "mod_forced_chunks": 0,
+          "players": 0,
+          "unattended": true,
+          "top_types": [
+            {
+              "type": "minecraft:piglin",
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    "light_dimensions": []
+  }
+}

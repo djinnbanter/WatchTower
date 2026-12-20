@@ -1,0 +1,21 @@
+# Disk use is at the disk danger line (DISK_WARN_PCT), or the disk nudge is on.
+id: advice.restart.disk-critical
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: restart.disk_over_conf_warn
+      equals: true
+    - fact: restart.disk_nudge_active
+      equals: true
+result:
+  verdict: disk_critical
+  severity: critical
+  data:
+    family: restart.disk
+text:
+  title: The disk is nearly full
+  summary: "Disk use is at the danger line, or the disk nudge is active."

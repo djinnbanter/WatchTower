@@ -1,0 +1,20 @@
+# There are two hourly points, but they cover less than the minimum span, so a fill rate would be a guess.
+id: advice.disk.need-span
+shows_on: advice
+priority: 800
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: disk_projection.span_short
+  equals: true
+result:
+  verdict: insufficient
+  severity: info
+  data:
+    family: disk
+    reason: need_span
+text_id: text.advice.disk.need_span
+text:
+  title: Disk history is too short
+  summary: The disk history is too short to project a fill rate.

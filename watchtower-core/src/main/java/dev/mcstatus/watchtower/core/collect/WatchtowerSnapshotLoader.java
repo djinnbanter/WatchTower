@@ -1,13 +1,14 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.snapshot.CollectSupport;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.Gson;
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import dev.mcstatus.watchtower.core.util.Json;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
@@ -29,14 +30,22 @@ public final class WatchtowerSnapshotLoader {
      * @return snapshot object with {@code _native} blob, or null when unavailable
      */
     public static JsonObject loadWatchtowerSnapshot(String serverDir) {
-        Path path = WatchtowerFiles.snapshot(Path.of(serverDir));
-        if (!Files.isRegularFile(path)) {
+        String raw;
+        try {
+            raw = StorageHandles.snapshotStore(WatchtowerFiles.root(Path.of(serverDir))).read("snapshot");
+        } catch (IOException e) {
+            return null;
+        } catch (IllegalStateException e) { // a stopped world reads as no snapshot (D34)
+            dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(e);
+            return null;
+        }
+        if (raw == null) {
             return null;
         }
         JsonObject data;
         try {
-            data = GSON.fromJson(Files.readString(path, StandardCharsets.UTF_8), JsonObject.class);
-        } catch (IOException | com.google.gson.JsonSyntaxException e) {
+            data = GSON.fromJson(raw, JsonObject.class);
+        } catch (com.google.gson.JsonSyntaxException e) {
             return null;
         }
         if (data == null) {
@@ -51,7 +60,7 @@ public final class WatchtowerSnapshotLoader {
         }
 
         JsonObject result = new JsonObject();
-        result.addProperty("source", CollectSupport.getString(data, "source").isEmpty()
+        result.addProperty("source", Json.str(data, "source", "").isEmpty()
                 ? "watchtower" : data.get("source").getAsString());
         if (data.has("polled_at")) {
             result.add("polled_at", data.get("polled_at"));
@@ -147,14 +156,14 @@ public final class WatchtowerSnapshotLoader {
             JsonArray samples = state.getAsJsonArray("tps_samples");
             for (var el : samples) {
                 JsonObject sample = el.getAsJsonObject();
-                ZonedDateTime ts = CollectSupport.parseTime(CollectSupport.getString(sample, "time"));
+                ZonedDateTime ts = CollectSupport.parseTime(Json.str(sample, "time", ""));
                 if (ts != null && CollectSupport.epochSeconds(ts) >= cutoffTs
                         && sample.has("mspt") && !sample.get("mspt").isJsonNull()) {
                     double v = sample.get("mspt").getAsDouble();
                     if (v > peak) {
                         peak = v;
                     }
-                    String src = CollectSupport.getString(sample, "source");
+                    String src = Json.str(sample, "source", "");
                     sources.add(src.isEmpty() ? "watchtower" : src);
                 }
             }

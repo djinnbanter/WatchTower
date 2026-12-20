@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.exception": "cpw.mods.bootstraplauncher.BootstrapLauncher: the boot classpath is empty",
+    "crash.text.combined": "cpw.mods.bootstraplauncher.bootstraplauncher: the boot classpath is empty",
+    "crash.has_mod_frame": false,
+    "crash.text.scan": [
+      "Exception in thread \"main\" cpw.mods.bootstraplauncher.BootstrapLauncher: the boot classpath is empty"
+    ]
+  }
+}

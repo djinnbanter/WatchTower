@@ -23,11 +23,15 @@ public final class LiveSeriesRetention {
             return List.of();
         }
         long now = Instant.now().getEpochSecond();
-        long cutoff = now - (long) retentionHours * HOUR;
         List<Point> inWindow = new ArrayList<>();
-        for (Point p : points) {
-            if (p.epochSec() >= cutoff) {
-                inWindow.add(p);
+        if (retentionHours <= 0) {
+            inWindow.addAll(points);
+        } else {
+            long cutoff = now - (long) retentionHours * HOUR;
+            for (Point p : points) {
+                if (p.epochSec() >= cutoff) {
+                    inWindow.add(p);
+                }
             }
         }
         if (inWindow.isEmpty()) {
@@ -41,8 +45,13 @@ public final class LiveSeriesRetention {
     }
 
     static List<Point> downsample(List<Point> sorted, long nowSec) {
-        long rawCutoff = nowSec - DAY;
+        return downsample(sorted, nowSec, 24);
+    }
+
+    public static List<Point> downsample(List<Point> sorted, long nowSec, int rawHours) {
+        long rawCutoff = nowSec - (long) rawHours * HOUR;
         long midCutoff = nowSec - 7 * DAY;
+        boolean minuteTier = rawHours < 168;
 
         List<Point> raw = new ArrayList<>();
         List<Point> mid = new ArrayList<>();
@@ -51,7 +60,7 @@ public final class LiveSeriesRetention {
         for (Point p : sorted) {
             if (p.epochSec() >= rawCutoff) {
                 raw.add(p);
-            } else if (p.epochSec() >= midCutoff) {
+            } else if (minuteTier && p.epochSec() >= midCutoff) {
                 mid.add(p);
             } else {
                 old.add(p);

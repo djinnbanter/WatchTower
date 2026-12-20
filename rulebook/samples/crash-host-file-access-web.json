@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied",
+    "mods.installed_ids": [],
+    "crash.exception": "java.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied"
+  }
+}

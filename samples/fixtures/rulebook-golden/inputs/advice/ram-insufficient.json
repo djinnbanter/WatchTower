@@ -1,0 +1,12 @@
+{
+  "advisor": "ram_sizing",
+  "window": "7d",
+  "stats": {
+    "sufficient_data": false
+  },
+  "xmx_gb": 8,
+  "xmx_source": "live",
+  "gc_verdict": "healthy",
+  "host_mem_gb": null,
+  "ram_source": null
+}

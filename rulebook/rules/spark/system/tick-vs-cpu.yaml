@@ -1,0 +1,24 @@
+# Tick speed or tick time is past a critical limit while the server process uses under 55 percent of the CPU.
+id: spark.system.tick-vs-cpu
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: spark.system.tps_1m
+          below: {limit: limit.spark.tick_tps_critical}
+        - fact: spark.system.mspt_p95_1m
+          above: {limit: limit.spark.tick_mspt_critical}
+    - fact: spark.system.cpu_process_pct
+      below: 55
+result:
+  verdict: tick_vs_cpu
+  severity: info
+  data:
+    family: spark.system-tick-vs-cpu
+text:
+  title: Slow ticks with a quiet CPU
+  summary: "Ticks are slow although the CPU is not busy."

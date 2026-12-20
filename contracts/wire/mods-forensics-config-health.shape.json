@@ -1,0 +1,13 @@
+{
+  "route": "/api/mods/forensics/config-health",
+  "fields": {
+    "issues": ["array"],
+    "issues[]": ["object"],
+    "issues[].mod_id": ["string"],
+    "issues[].path": ["string"],
+    "issues[].reason": ["string"],
+    "issues[].severity": ["string"],
+    "refreshing": ["boolean"],
+    "scanned_at": ["string"]
+  }
+}

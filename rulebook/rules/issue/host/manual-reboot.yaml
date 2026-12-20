@@ -1,0 +1,18 @@
+# The machine rebooted inside the report's lookback window, as the journal shows.
+# This is the old report check MANUAL_REBOOT. The report raises it; the live scan never runs this rule. The row is
+# historical.
+id: issue.host.manual-reboot
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.host.reboot_count
+  above: 0
+result:
+  severity: warning
+  window: report
+text:
+  title: Machine rebooted
+  summary: The machine restarted during this period.

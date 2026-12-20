@@ -85,4 +85,27 @@ class DiskNudgeEvaluatorTest {
         JsonObject nudge = DiskNudgeEvaluator.evaluateBackup(backup, external, 7);
         assertFalse(nudge.get("active").getAsBoolean());
     }
+
+    @Test
+    void nudgeIgnoresAgeWhenFlagIsFalse() {
+        JsonObject backup = new JsonObject();
+        backup.addProperty("status", "success");
+        backup.addProperty("stale", false);
+        backup.addProperty("age_days", 10.0);
+
+        JsonObject nudge = DiskNudgeEvaluator.evaluateBackup(backup, 7);
+        assertFalse(nudge.get("active").getAsBoolean());
+    }
+
+    @Test
+    void nudgeFollowsFlagWhenAgeIsYoung() {
+        JsonObject backup = new JsonObject();
+        backup.addProperty("status", "success");
+        backup.addProperty("stale", true);
+        backup.addProperty("age_days", 1.0);
+
+        JsonObject nudge = DiskNudgeEvaluator.evaluateBackup(backup, 7);
+        assertTrue(nudge.get("active").getAsBoolean());
+        assertEquals("backup_stale", nudge.get("kind").getAsString());
+    }
 }

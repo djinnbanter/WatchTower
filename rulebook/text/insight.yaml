@@ -1,0 +1,108 @@
+# Sentences the Performance insight, correlation, context and baseline code write: insight cards, correlation callouts,
+# related-event titles, the disk-write lag card and the baseline regression card. The Java picks the entry; the values fill the gaps.
+- name: text.insight.sticky_title
+  text: "Sticky lag after players left"
+- name: text.insight.sticky_narrative
+  args: [minutes, peak]
+  text: "MSPT stayed above threshold for {minutes} min after players left (peak {peak} ms)"
+- name: text.insight.sticky_detail_default
+  text: "Elevated MSPT continued with no players online."
+- name: text.insight.busy_hours_title
+  args: [window]
+  text: "Typically busy hours ({window})"
+- name: text.insight.avg_players_suffix
+  args: [n]
+  text: " (avg {n} players)"
+- name: text.insight.quiet_hours_title
+  text: "Quietest hour"
+- name: text.insight.outlier_idle_title
+  text: "High MSPT with no players"
+- name: text.insight.outlier_idle_detail
+  args: [count]
+  text: "{count} minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs."
+- name: text.insight.player_correlation_title
+  text: "Ticks take longer with players online"
+- name: text.insight.player_correlation_detail
+  args: [idle, busy]
+  text: "Avg MSPT {idle} ms idle vs {busy} ms with more players online."
+- name: text.insight.outliers_up_title
+  text: "More slow minutes than the last period"
+- name: text.insight.outliers_up_detail
+  args: [pct, window]
+  text: "Outlier minutes up {pct}% vs prior {window} window."
+- name: text.insight.mspt_trend_title_up
+  text: "Average MSPT up vs prior period"
+- name: text.insight.mspt_trend_title_down
+  text: "Average MSPT down vs prior period"
+- name: text.insight.mspt_trend_detail
+  args: [now, prior]
+  text: "Avg MSPT {now} ms now vs {prior} ms prior window."
+- name: text.insight.idle_lag_title
+  text: "Repeated idle lag"
+- name: text.insight.idle_lag_detail
+  args: [count]
+  text: "{count} minutes with high MSPT and zero players — background work may be the cause."
+- name: text.insight.sticky_sessions_title
+  text: "Post-session sticky lag detected"
+- name: text.insight.sticky_sessions_detail
+  args: [count]
+  text: "{count} episode(s) where MSPT stayed high after players left."
+- name: text.insight.busy_hour_mspt_title
+  text: "Peak hours carry higher tick cost"
+- name: text.insight.busy_hour_mspt_detail
+  args: [label, ms]
+  text: "Busiest hour {label} averages {ms} ms MSPT."
+- name: text.insight.hour_label
+  args: [from, to]
+  text: "{from}:00–{to}:00 UTC"
+- name: text.insight.lag_incident_default
+  text: "Lag incident detected"
+- name: text.insight.pin_default
+  text: "Manual lag pin"
+- name: text.insight.lag_busy_hours_title
+  text: "Lag events cluster in busy hours"
+- name: text.insight.lag_busy_hours_detail
+  args: [pct]
+  text: "{pct}% of lag-related events in window fell in typically busy UTC hours."
+- name: text.insight.event_tick_lag
+  text: "Server tick lag"
+- name: text.insight.event_lag_incident
+  text: "Lag incident"
+- name: text.insight.event_pin
+  text: "Lag pin snapshot"
+- name: text.insight.disk_title
+  text: "Lag lined up with slow disk writes"
+- name: text.insight.disk_summary
+  args: [co, high]
+  text: "{co} of {high} high-MSPT minutes also showed elevated disk write latency."
+- name: text.insight.baseline_none_label
+  text: "No performance baseline yet"
+- name: text.insight.baseline_ready_label
+  text: "Baseline ready"
+- name: text.insight.baseline_ready_detail
+  text: "Need more live samples in the last 7 days to compare."
+- name: text.insight.baseline_on_pace_label
+  text: "On pace with baseline"
+- name: text.insight.baseline_on_pace_detail
+  args: [pct]
+  text: "Last 7 days are within {pct}% of your saved baseline."
+- name: text.insight.baseline_slower_label
+  text: "Slower than your baseline"
+- name: text.insight.baseline_jar_note
+  args: [jar, more]
+  text: "Jar change near regression onset: {jar}{more}."
+- name: text.insight.baseline_jar_more
+  args: [n]
+  text: " (+{n} more)"
+- name: text.insight.baseline_mspt_detail
+  args: [pct, base, now]
+  text: "MSPT p95 is {pct}% worse than baseline ({base}→{now} ms) over the last 7 days."
+- name: text.insight.baseline_heap_detail
+  args: [pct, base, now]
+  text: "Heap pressure p95 is {pct}% higher than baseline ({base}→{now}%) over the last 7 days."
+- name: text.insight.baseline_tps_detail
+  args: [pct, base, now]
+  text: "TPS p50 is {pct}% lower than baseline ({base}→{now}) over the last 7 days."
+- name: text.insight.baseline_other_detail
+  args: [pct, metric]
+  text: "{pct}% worse than baseline on {metric}."

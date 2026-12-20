@@ -1,0 +1,22 @@
+{
+  "engine": "sqlite",
+  "fullDetailChoices": [24, 72, 168],
+  "fullDetailHours": 24,
+  "health": { "state": "ok" },
+  "importSkipped": [],
+  "javaNativeAccessNote": false,
+  "latestBackup": { "at": "2026-10-31T03:00:12Z", "file": "latest.db" },
+  "migrationBackups": [{ "folder": "2026-10-17-091522", "bytes": 90177536 }],
+  "sqliteAvailable": true,
+  "sqliteUnavailableReason": "",
+  "usage": {
+    "backupBytes": 18874368,
+    "backupCount": 3,
+    "backupSkippedLowDisk": false,
+    "databaseBytes": 6291456,
+    "freeBytes": 414464000000,
+    "preMigrateBytes": 0,
+    "preMigrateCount": 0,
+    "totalBytes": 25165824
+  }
+}

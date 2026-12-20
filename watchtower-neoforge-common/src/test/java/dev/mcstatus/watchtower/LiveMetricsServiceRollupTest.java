@@ -22,9 +22,12 @@ class LiveMetricsServiceRollupTest {
         int unbind = text.indexOf("public void unbindServer()");
         assertTrue(unbind >= 0);
         String body = text.substring(unbind, Math.min(text.length(), unbind + 500));
-        assertFalse(body.contains("flushOpenRollupMinute(Instant.now().getEpochSecond())"),
+        assertTrue(body.contains("rollups.flushOpenMinute("), "unbind must close the open minute through LiveRollups");
+        assertFalse(body.contains("flushOpenMinute(Instant.now().getEpochSecond())"),
                 "unbind must not flush with raw epoch seconds");
-        assertTrue(body.contains("floorMinuteEpoch") || body.contains("openRollupMinuteEpoch"),
-                "unbind must flush floored or open minute");
+        assertTrue(body.contains("rollups.flushOpenMinute(minute)"),
+                "unbind must flush the minute it worked out, not another value");
+        assertTrue(body.contains("floorMinuteEpoch(") && body.contains("rollups.openMinute()"),
+                "unbind must flush the open minute, or the floored current minute when none is open");
     }
 }

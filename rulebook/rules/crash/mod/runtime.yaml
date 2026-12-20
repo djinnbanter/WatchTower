@@ -1,0 +1,34 @@
+# A mod threw an error while the game was running.
+# Any sign that a mod is involved counts: a linked mod, a mod file, a mod-loading phrase, a mod exception,
+# the word mod, mixin or contraption on its own in the description (a launcher package such as
+# cpw.mods.modlauncher does not count), or a mod frame in the stack.
+id: crash.mod.runtime
+shows_on: crashes
+priority: 820
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: crash.primary_mod_id
+      regex: '\S'
+    - fact: crash.mod_file_id
+      regex: '\S'
+    - fact: crash.text.combined
+      regex: 'modloadingcrash|mod loading has failed|modloadingexception|fmlmodloading'
+    - fact: crash.exception
+      regex: 'ModLoading|ModException'
+    - fact: crash.text.description
+      regex: '(?i)(?:^|[^\w.])(?:mods?|mixins?|contraptions?)(?:$|\W)'
+    - fact: crash.text.combined
+      regex: 'mod id\s+[''"]?[a-z]'
+result:
+  type: mod_runtime
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A mod crashed the server while it was running.
+tests:
+  - must_match: [crash-mod-runtime, crash-mod-runtime-description]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-loader-failed-near-miss-connection-reset, crash-loader-failed-near-miss-launcher-frame-only]

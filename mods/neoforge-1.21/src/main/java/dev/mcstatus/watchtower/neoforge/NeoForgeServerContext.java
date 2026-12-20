@@ -1,8 +1,12 @@
 package dev.mcstatus.watchtower.neoforge;
 
+import dev.mcstatus.watchtower.SparkAutoCaptureTrigger;
 import dev.mcstatus.watchtower.runtime.OnlinePlayerView;
 import dev.mcstatus.watchtower.runtime.ServerContext;
+import dev.mcstatus.watchtower.runtime.SparkCommand;
 import dev.mcstatus.watchtower.runtime.WatchtowerSample;
+import net.minecraft.commands.CommandSource;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
@@ -11,6 +15,7 @@ import org.slf4j.Logger;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * NeoForge {@link MinecraftServer}-backed {@link ServerContext}.
@@ -37,11 +42,11 @@ public final class NeoForgeServerContext implements ServerContext {
     }
 
     @Override
-    public boolean runConsoleCommand(String command) {
-        if (command == null || command.isBlank()) {
+    public boolean runSparkCommand(SparkCommand cmd) {
+        if (cmd == null) {
             return false;
         }
-        String trimmed = command.startsWith("/") ? command.substring(1) : command;
+        String trimmed = cmd.command();
         try {
             server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), trimmed);
             return true;
@@ -49,6 +54,57 @@ public final class NeoForgeServerContext implements ServerContext {
             WatchtowerMod.LOGGER.warn("Console command failed: {} ({})", trimmed, e.toString());
             return false;
         }
+    }
+
+    /**
+     * Sends the command through a source that also reads Spark's reply (D15). Spark answers on its own thread, so
+     * the result for {@code spark profiler start} may complete later: {@code ALREADY_RUNNING} on "Profiler is
+     * already running!", {@code STARTED} on "... is now running!". Every reply line still reaches the server log.
+     * Other commands complete {@code STARTED} once dispatched.
+     */
+    @Override
+    public CompletableFuture<SparkOutcome> sparkCommand(SparkCommand cmd) {
+        if (cmd == null) {
+            return CompletableFuture.completedFuture(SparkOutcome.FAILED);
+        }
+        CompletableFuture<SparkOutcome> outcome = new CompletableFuture<>();
+        boolean readReply = cmd == SparkCommand.PROFILER_START;
+        CommandSource replies = new CommandSource() {
+            @Override
+            public void sendSystemMessage(Component message) {
+                server.sendSystemMessage(message);
+                if (readReply) {
+                    SparkAutoCaptureTrigger.classifyStartReply(message.getString()).ifPresent(outcome::complete);
+                }
+            }
+
+            @Override
+            public boolean acceptsSuccess() {
+                return server.acceptsSuccess();
+            }
+
+            @Override
+            public boolean acceptsFailure() {
+                return server.acceptsFailure();
+            }
+
+            @Override
+            public boolean shouldInformAdmins() {
+                return server.shouldInformAdmins();
+            }
+        };
+        String trimmed = cmd.command();
+        try {
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSource(replies), trimmed);
+        } catch (Exception e) {
+            WatchtowerMod.LOGGER.warn("Console command failed: {} ({})", trimmed, e.toString());
+            outcome.complete(SparkOutcome.FAILED);
+            return outcome;
+        }
+        if (!readReply) {
+            outcome.complete(SparkOutcome.STARTED);
+        }
+        return outcome;
     }
 
     @Override
@@ -65,6 +121,11 @@ public final class NeoForgeServerContext implements ServerContext {
     }
 
     @Override
+    public int maxPlayers() {
+        return server.getMaxPlayers();
+    }
+
+    @Override
     public String modId() {
         return WatchtowerMod.MOD_ID;
     }
@@ -74,6 +135,23 @@ public final class NeoForgeServerContext implements ServerContext {
         return ModList.get().getModContainerById(WatchtowerMod.MOD_ID)
                 .map(c -> c.getModInfo().getVersion().toString())
                 .orElse("unknown");
+    }
+
+    @Override
+    public String loaderVersion() {
+        return ModList.get().getModContainerById("neoforge")
+                .map(c -> c.getModInfo().getVersion().toString())
+                .orElse("");
+    }
+
+    @Override
+    public String modVersionOf(String modId) {
+        if (modId == null || modId.isBlank()) {
+            return null;
+        }
+        return ModList.get().getModContainerById(modId)
+                .map(c -> c.getModInfo().getVersion().toString())
+                .orElse(null);
     }
 
     @Override
@@ -108,6 +186,8 @@ public final class NeoForgeServerContext implements ServerContext {
 
     @Override
     public WatchtowerSample.Sample collectSample() {
+        // The full sample reads live game state. Off the server thread callers use LiveMetricsService.lastSample().
+        dev.mcstatus.watchtower.core.util.ServerThread.requireCurrent("collectSample()");
         return WatchtowerSampler.collect(server);
     }
 

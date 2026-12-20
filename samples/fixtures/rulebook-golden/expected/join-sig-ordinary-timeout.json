@@ -1,0 +1,19 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "lines": [
+      {
+        "hit": null,
+        "line": "﻿[29Jul2026 20:18:04.001] [Server thread/INFO]: IdlePlayer lost connection: Timed out"
+      }
+    ]
+  },
+  "case": "join-sig-ordinary-timeout",
+  "kind": "join_signature",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

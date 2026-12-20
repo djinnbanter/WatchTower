@@ -1,0 +1,714 @@
+package dev.mcstatus.watchtower.core.collect.snapshot;
+
+import dev.mcstatus.watchtower.core.collect.ClientModDetector;
+import dev.mcstatus.watchtower.core.collect.CrashReportScanner;
+import dev.mcstatus.watchtower.core.collect.HostEnvironmentDetector;
+import dev.mcstatus.watchtower.core.collect.HostMetricsCollector;
+import dev.mcstatus.watchtower.core.collect.JvmHealthCollector;
+import dev.mcstatus.watchtower.core.collect.ModChangeDetector;
+import dev.mcstatus.watchtower.core.collect.ModsInventoryDiff;
+import dev.mcstatus.watchtower.core.collect.RconMetricsCollector;
+import dev.mcstatus.watchtower.core.collect.SparkCollector;
+import dev.mcstatus.watchtower.core.collect.SparkProfileBuilder;
+import dev.mcstatus.watchtower.core.collect.SparkProfileFacts;
+import dev.mcstatus.watchtower.core.collect.ThermalCollector;
+import dev.mcstatus.watchtower.core.collect.WatchtowerSnapshotLoader;
+import dev.mcstatus.watchtower.core.collect.log.GzipLineReader;
+import dev.mcstatus.watchtower.core.collect.log.HostEventScanner;
+import dev.mcstatus.watchtower.core.collect.log.LogScanner;
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader;
+import dev.mcstatus.watchtower.core.collect.mods.ModNesting;
+import dev.mcstatus.watchtower.core.collect.panel.CraftyCollector;
+import dev.mcstatus.watchtower.core.collect.panel.ExternalBackupDetector;
+import dev.mcstatus.watchtower.core.collect.world.DimensionStorageScanner;
+import dev.mcstatus.watchtower.core.collect.world.PlayerDirectoryCollector;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import dev.mcstatus.watchtower.core.WatchtowerFiles;
+import dev.mcstatus.watchtower.core.analyze.DiskProjectionAnalyzer;
+import dev.mcstatus.watchtower.core.analyze.WorldRiskAnalyzer;
+import dev.mcstatus.watchtower.core.panel.PanelLabels;
+import dev.mcstatus.watchtower.core.report.OverviewMetaBuilder;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.ReportProgress;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+
+import dev.mcstatus.watchtower.core.util.Json;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Orchestrates staging JSON construction (ported from {@code build_staging}).
+ */
+public final class StagingBuilder {
+
+    private StagingBuilder() {
+    }
+
+    public static JsonObject buildStaging(ReportConfig config, LimitResolver limits) {
+        return buildStaging(config, ReportProgress.NOOP, limits);
+    }
+
+    public static JsonObject buildStaging(ReportConfig config, ReportProgress progress, LimitResolver limits) {
+        ReportProgress p = progress != null ? progress : ReportProgress.NOOP;
+        double cutoff = config.windowStartEpoch();
+        String since = config.sinceString();
+
+        JsonObject staging = newStagingSkeleton(config, limits, cutoff);
+
+        final int collectTotal = 8;
+        int step = 0;
+        p.collectStep(++step, collectTotal, "Reading host CPU, memory, and disk…");
+        JsonObject system = HostMetricsCollector.collectSystemBasics(config.serverDir());
+        HostMetricsCollector.applyJavaProcessInfo(system, config);
+        HostMetricsCollector.collectCpuMetrics(system, config, since);
+        staging.add("system", system);
+
+        String serverDir = config.serverDir();
+        if (config.serverDirValid()) {
+            try {
+                p.collectStep(++step, collectTotal, "Scanning server logs…");
+                LogScanner.scanLogs(serverDir, staging, cutoff, config, p);
+            } catch (Exception e) {
+                CollectionWarnings.add(staging, "log scan failed — " + safeMessage(e));
+            }
+            try {
+                p.collectStep(++step, collectTotal, "Reading crash reports…");
+                CrashReportScanner.scanCrashReports(serverDir, staging, cutoff, p, crashAcks(config.stateFile(), staging));
+            } catch (Exception e) {
+                CollectionWarnings.add(staging, "crash report scan failed — " + safeMessage(e));
+            }
+            try {
+                p.collectStep(++step, collectTotal, "Scanning backup folders…");
+                CraftyCollector.scanBackups(staging, serverDir, cutoff, config);
+            } catch (Exception e) {
+                CollectionWarnings.add(staging, "backup scan failed — " + safeMessage(e));
+            }
+            try {
+                p.detail("[" + step + "/" + collectTotal + "] External backup heartbeat…");
+                JsonObject optional = staging.getAsJsonObject("optional");
+                optional.add("backup_external",
+                        ExternalBackupDetector.readForReport(serverDir, config, limits));
+            } catch (Exception e) {
+                CollectionWarnings.add(staging, "external backup heartbeat read failed — " + safeMessage(e));
+            }
+        } else {
+            step = 4; // skip ahead when no server dir
+        }
+
+        try {
+            p.collectStep(++step, collectTotal, "Reading panel audit / host events…");
+            CraftyCollector.scanCraftyAudit(staging, cutoff, config);
+        } catch (Exception e) {
+            CollectionWarnings.add(staging, "Crafty audit.log not readable — " + safeMessage(e));
+        }
+        try {
+            p.detail("[" + step + "/" + collectTotal + "] Host events…");
+            HostEventScanner.scanHostEvents(staging, since, cutoff);
+        } catch (Exception e) {
+            CollectionWarnings.add(staging, "journalctl unavailable — host events from auth.log only");
+        }
+
+        if (config.serverDirValid()) {
+            try {
+                p.collectStep(++step, collectTotal, "Collecting mods, players, storage, and Spark…");
+                applyV3Collectors(staging, serverDir, cutoff, config, p, limits);
+            } catch (Exception e) {
+                CollectionWarnings.add(staging, "extended collectors failed — " + safeMessage(e));
+            }
+        }
+
+        JsonObject optional = staging.getAsJsonObject("optional");
+        String panelId = staging.getAsJsonObject("meta").get("panel").getAsString();
+        optional.add("host_environment", HostEnvironmentDetector.detect(panelId));
+
+        try {
+            p.collectStep(++step, collectTotal, "Sampling JVM GC and flags…");
+            Double xmxHint = null;
+            if (system.has("java_xmx_gb") && !system.get("java_xmx_gb").isJsonNull()) {
+                xmxHint = system.get("java_xmx_gb").getAsDouble();
+            }
+            String dir = config.serverDirValid() ? config.serverDir() : null;
+            JsonObject jvmSample = JvmHealthCollector.sampleReport(dir, xmxHint, limits);
+            optional.add("jvm_health_sample", jvmSample);
+            if (dir != null) {
+                Path rollups = WatchtowerFiles.performanceRollups(Path.of(dir));
+                JsonObject l1 = JvmHealthCollector.averageL1JvmHealth(rollups, 1);
+                if (l1.has("heap_pressure_pct_avg") || l1.has("gc_pause_pct_avg")) {
+                    optional.add("jvm_health_l1", l1);
+                }
+                try {
+                    int lookback = Math.max(config.diskFillLookbackHours(), config.diskFillMinSpanHours());
+                    List<JsonObject> rows = StorageHandles.rollupSource(rollups).rollupsForHours(lookback + 1);
+                    Double freeGb = system.has("disk_free_gb") && !system.get("disk_free_gb").isJsonNull()
+                            ? system.get("disk_free_gb").getAsDouble() : null;
+                    Double usePct = system.has("disk_use_pct") && !system.get("disk_use_pct").isJsonNull()
+                            ? system.get("disk_use_pct").getAsDouble() : null;
+                    JsonObject storage = optional.has("storage") && optional.get("storage").isJsonObject()
+                            ? optional.getAsJsonObject("storage") : null;
+                    JsonObject projection = diskProjection(rows, freeGb, usePct, storage,
+                            config.diskFillLookbackHours(), config.diskFillMinSpanHours(),
+                            config.diskFillOutlierGb(), limits);
+                    optional.add("disk_projection", projection);
+                } catch (Exception ignoredDisk) {
+                }
+            }
+        } catch (Exception e) {
+            CollectionWarnings.add(staging, "JVM health sample failed — " + safeMessage(e));
+        }
+
+        p.collectStep(collectTotal, collectTotal, "Collection complete");
+        return staging;
+    }
+
+    /** The report's disk projection. The disk rules read their limits from {@code limits}. */
+    static JsonObject diskProjection(List<JsonObject> rows, Double freeGb, Double usePct, JsonObject storage,
+                                     int lookbackHours, int minSpanHours, double outlierGb, LimitResolver limits) {
+        return DiskProjectionAnalyzer.analyze(rows, freeGb, usePct, lookbackHours, minSpanHours, outlierGb, storage,
+                Instant.now(), limits);
+    }
+
+    /** The reviewed-crash list from the state file, or null when no state file is set or it cannot be read. */
+    static JsonObject crashAcks(String stateFile, JsonObject staging) {
+        if (stateFile == null || stateFile.isBlank()) {
+            return null;
+        }
+        try {
+            return dev.mcstatus.watchtower.core.report.state.StateManager.getAcknowledgedCrashes(Path.of(stateFile));
+        } catch (Exception e) {
+            CollectionWarnings.add(staging, "crash review state not readable — " + safeMessage(e)
+                    + "; crash reports older than the window were not checked");
+            return null;
+        }
+    }
+
+    private static String safeMessage(Throwable e) {
+        return e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+    }
+
+    private static JsonObject newStagingSkeleton(ReportConfig config, LimitResolver limits, double cutoff) {
+        ZonedDateTime now = ZonedDateTime.now(ZoneId.systemDefault());
+        ZonedDateTime windowStart = Instant.ofEpochSecond((long) cutoff).atZone(ZoneId.systemDefault());
+
+        JsonObject staging = new JsonObject();
+
+        JsonObject meta = new JsonObject();
+        meta.addProperty("generated", now.format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
+        meta.addProperty("hostname", config.hostname());
+        if (config.disasterRecovery()) {
+            meta.addProperty("report_mode", "dr");
+            meta.addProperty("lookback_minutes", config.lookbackMinutes());
+            meta.addProperty("lookback_hours", 0);
+        } else {
+            meta.addProperty("lookback_hours", config.lookbackHours());
+        }
+        meta.addProperty("window_start", windowStart.format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
+        meta.addProperty("incremental", config.incremental());
+        meta.addProperty("server_dir", config.serverDir());
+        if (config.stateFile() != null && !config.stateFile().isBlank()) {
+            meta.addProperty("state_file", config.stateFile());
+        }
+        String panelId = config.panelDetected();
+        meta.addProperty("panel", panelId);
+        meta.addProperty("panel_display_name", PanelLabels.displayName(panelId));
+        if (!config.hostId().isBlank()) {
+            meta.addProperty("host_id", config.hostId());
+            meta.addProperty("host_kind", config.hostKind());
+            meta.addProperty("host_name", config.hostName());
+            meta.addProperty("host_source", config.hostSource());
+        }
+        meta.addProperty("loader", config.loader());
+        if (!config.loaderVersion().isBlank()) {
+            meta.addProperty("loader_version", config.loaderVersion());
+        }
+        if (!config.watchtowerVersion().isBlank()) {
+            meta.addProperty("watchtower_version", config.watchtowerVersion());
+        }
+        meta.addProperty("modrinth_lookup", config.modrinthLookup());
+        meta.addProperty("modrinth_lookup_on_report", config.modrinthLookupOnReport());
+        meta.addProperty("modrinth_rate_limit", config.modrinthRateLimit());
+        meta.addProperty("mod_forensics_scan", config.modForensicsScan());
+        meta.addProperty("forensics_corrupt_jar_walk", config.forensicsCorruptJarWalk());
+        meta.addProperty("forensics_index_on_report", config.forensicsIndexOnReport());
+        meta.addProperty("forensics_stderr_paths", config.forensicsStderrPaths());
+        meta.addProperty("crash_rule_builtin", config.crashRuleBuiltin());
+        meta.addProperty("issue_suppressions", config.issueSuppressions());
+        meta.addProperty("issue_suppression_regex", config.issueSuppressionRegex());
+        meta.addProperty("config_audit_enabled", config.configAuditEnabled());
+        meta.addProperty("disaster_recovery", config.disasterRecovery());
+        meta.addProperty("backup_suppress_local_missing", config.backupSuppressLocalMissing());
+        meta.addProperty("backup_tracking_enabled", config.backupTrackingEnabled());
+        meta.addProperty("backup_cloud_ok", dev.mcstatus.watchtower.core.backup.source.BackupCloudCover.isOk(java.time.Instant.now()));
+        meta.addProperty("backup_local_configured", config.hasBackupDirs());
+        meta.addProperty("backup_external_configured", ExternalBackupDetector.isConfigured(config.serverDir(), config));
+        staging.add("meta", meta);
+
+        JsonObject flags = new JsonObject();
+        flags.addProperty("java_running", config.javaRunning());
+        if (config.javaRunningUnknown()) {
+            flags.addProperty("java_running_unknown", true);
+        }
+        flags.addProperty("panel_running", config.panelRunning());
+        if (config.panelRunningUnknown()) {
+            flags.addProperty("panel_running_unknown", true);
+        }
+        flags.addProperty("panel_has_daemon", PanelLabels.hasDaemon(panelId));
+        flags.addProperty("hosted_container", PanelLabels.shouldSuppressPanelDown(panelId));
+        staging.add("flags", flags);
+
+        JsonObject thresholds = new JsonObject();
+        thresholds.addProperty("disk_warn_pct", config.diskWarnPct());
+        thresholds.addProperty("disk_fill_warn_days", config.diskFillWarnDays());
+        thresholds.addProperty("disk_fill_lookback_hours", config.diskFillLookbackHours());
+        thresholds.addProperty("disk_fill_min_span_hours", config.diskFillMinSpanHours());
+        thresholds.addProperty("disk_fill_outlier_gb", config.diskFillOutlierGb());
+        thresholds.addProperty("disk_io_latency_warn_ms", config.diskIoLatencyWarnMs());
+        thresholds.addProperty("mem_warn_avail_gb", config.memWarnAvailGb());
+        thresholds.addProperty("log_stale_minutes", config.logStaleMinutes());
+        thresholds.addProperty("cant_keep_up_warn", config.cantKeepUpWarn());
+        thresholds.addProperty("mspt_warn", OverviewMetaBuilder.msptBand(limits, config));
+        thresholds.addProperty("tps_warn", OverviewMetaBuilder.tpsBand(limits, config));
+        thresholds.addProperty("cpu_throttle_pct", config.cpuThrottlePct());
+        thresholds.addProperty("tick_lag_throttle_ms", config.tickLagThrottleMs());
+        thresholds.addProperty("chunky_stall_minutes", config.chunkyStallMinutes());
+        thresholds.addProperty("chunky_degraded_cps", config.chunkyDegradedCps());
+        thresholds.addProperty("chunk_gen_fail_threshold", config.chunkGenFailThreshold());
+        thresholds.addProperty("chunk_gen_fail_window_min", config.chunkGenFailWindowMin());
+        staging.add("thresholds", thresholds);
+
+        staging.add("events", new JsonArray());
+
+        JsonObject mc = new JsonObject();
+        mc.addProperty("clean_shutdown_seen", false);
+        mc.addProperty("oom_in_logs", false);
+        mc.addProperty("cant_keep_up_count", 0);
+        mc.add("new_crash_reports", new JsonArray());
+        mc.add("last_log_line", null);
+        mc.add("last_log_time", null);
+        mc.addProperty("log_had_activity_in_window", false);
+        mc.add("tick_lag_evidence", new JsonArray());
+        mc.add("oom_evidence", new JsonArray());
+        mc.addProperty("worst_tick_lag_ms", 0);
+        staging.add("minecraft", mc);
+
+        staging.add("optional", new JsonObject());
+        staging.add("kernel_oom_evidence", new JsonArray());
+
+        return staging;
+    }
+
+    private static void applyV3Collectors(
+            JsonObject staging,
+            String serverDir,
+            double cutoff,
+            ReportConfig config,
+            ReportProgress progress,
+            LimitResolver limits) {
+        ReportProgress progressCb = progress != null ? progress : ReportProgress.NOOP;
+        JsonObject optional = staging.getAsJsonObject("optional");
+        JsonObject mc = staging.getAsJsonObject("minecraft");
+        JsonObject state = HostMetricsCollector.loadStateFile(config);
+        // A state file that had to be moved aside while it was read says so in this report.
+        CollectionWarnings.drainInto(staging);
+
+        progressCb.detail("Loading live TPS snapshot...");
+        JsonObject snapshotTps = WatchtowerSnapshotLoader.loadWatchtowerSnapshot(serverDir);
+        JsonObject nativeFromSnapshot = null;
+        if (snapshotTps != null && snapshotTps.has("_native") && snapshotTps.get("_native").isJsonObject()) {
+            nativeFromSnapshot = snapshotTps.getAsJsonObject("_native").deepCopy();
+        }
+        JsonObject tps = snapshotTps;
+        boolean snapshotFresh = isSnapshotFresh(serverDir, tps);
+        if (!config.disasterRecovery() && !snapshotFresh && RconMetricsCollector.isConfigured(config)) {
+            JsonObject rconTps = RconMetricsCollector.poll(config);
+            if (rconTps != null) {
+                tps = rconTps;
+            }
+        }
+        JsonObject nativeBlob = null;
+        if (tps != null && tps.has("_native") && tps.get("_native").isJsonObject()) {
+            nativeBlob = tps.getAsJsonObject("_native").deepCopy();
+            tps.remove("_native");
+        } else if (nativeFromSnapshot != null) {
+            // RCON (or other) TPS replaced a stale snapshot — keep native mods/MC from disk.
+            nativeBlob = nativeFromSnapshot;
+        }
+        if (nativeBlob != null) {
+            optional.add("watchtower_native", nativeBlob);
+        }
+        JsonObject meta = staging.getAsJsonObject("meta");
+        String mcVersion = null;
+        if (nativeBlob != null && nativeBlob.has("minecraft_version")
+                && nativeBlob.get("minecraft_version").isJsonPrimitive()) {
+            mcVersion = nativeBlob.get("minecraft_version").getAsString();
+        } else if (tps != null && tps.has("minecraft_version")
+                && tps.get("minecraft_version").isJsonPrimitive()) {
+            mcVersion = tps.get("minecraft_version").getAsString();
+        } else if (snapshotTps != null && snapshotTps.has("minecraft_version")
+                && snapshotTps.get("minecraft_version").isJsonPrimitive()) {
+            mcVersion = snapshotTps.get("minecraft_version").getAsString();
+        }
+        if (mcVersion == null || mcVersion.isBlank()) {
+            mcVersion = readPlatformMinecraftVersion(serverDir);
+        }
+        if (mcVersion != null && !mcVersion.isBlank()) {
+            meta.addProperty("minecraft_version", mcVersion.trim());
+            if (nativeBlob != null && !nativeBlob.has("minecraft_version")) {
+                nativeBlob.addProperty("minecraft_version", mcVersion.trim());
+            }
+        }
+        applyPlayers(mc, optional, tps, nativeBlob);
+        progressCb.detail("Diffing mod inventory...");
+        ModChangeDetector.apply(optional, nativeBlob, state);
+        JsonArray modsSnapshot = ModsInventoryDiff.buildSnapshot(serverDir);
+        optional.add("mods_inventory_snapshot", modsSnapshot);
+        ModsInventoryDiff.enrichModChanges(optional, modsSnapshot, ModsInventoryDiff.loadBaseline(state));
+        if (state.has("acknowledged_crashes")) {
+            optional.add("acknowledged_crashes", state.get("acknowledged_crashes").deepCopy());
+        }
+        if (state.has("ignored_client_mods")) {
+            optional.add("ignored_client_mods", state.get("ignored_client_mods").deepCopy());
+        }
+        progressCb.detail("Reading mod list and jar metadata...");
+        applyModsList(optional, nativeBlob, serverDir, config, progressCb, limits);
+
+        double peakLog = mc.has("worst_tick_lag_ms") ? mc.get("worst_tick_lag_ms").getAsDouble() : 0;
+
+        // With no live tick source the report has no tick time now. The largest "Can't keep up" value stays a past
+        // spike (worst_tick_lag_ms) for the cant-keep-up issue; it is never shown as current mspt or TPS (LL2 #2).
+        if (tps != null) {
+            JsonObject tpsForMc = new JsonObject();
+            for (String key : tps.keySet()) {
+                if (!List.of("entities", "chunks", "mod_count", "players_online").contains(key)) {
+                    tpsForMc.add(key, tps.get(key));
+                }
+            }
+            mc.add("tps", tpsForMc);
+
+            JsonObject ow = tps.has("overworld") ? tps.getAsJsonObject("overworld") : null;
+            if (ow != null && ow.has("mspt") && !ow.get("mspt").isJsonNull()) {
+                peakLog = Math.max(peakLog, ow.get("mspt").getAsDouble());
+            }
+
+            if (tps.has("entities") || tps.has("chunks")) {
+                JsonObject entityStats = new JsonObject();
+                if (tps.has("entities")) {
+                    entityStats.add("entities", tps.get("entities"));
+                } else {
+                    entityStats.add("entities", null);
+                }
+                if (tps.has("chunks")) {
+                    entityStats.add("chunks", tps.get("chunks"));
+                } else {
+                    entityStats.add("chunks", null);
+                }
+                entityStats.addProperty("source", Json.str(tps, "source", "").isEmpty()
+                        ? "watchtower" : tps.get("source").getAsString());
+                mc.add("entity_stats", entityStats);
+            }
+
+            if (tps.has("mod_count")) {
+                int modCount = tps.get("mod_count").getAsInt();
+                mc.addProperty("mod_count", modCount);
+                applyModCountDelta(mc, state, modCount);
+            }
+        }
+
+        double cutoffTs = config.lookbackMinutes() > 0
+                ? Instant.now().getEpochSecond() - (long) config.lookbackMinutes() * 60L
+                : Instant.now().getEpochSecond() - (long) config.lookbackHours() * 3600L;
+        WatchtowerSnapshotLoader.PeakMsptResult peakResult = WatchtowerSnapshotLoader.computePeakMspt(
+                peakLog, tps, nativeBlob, state, cutoffTs);
+
+        JsonObject tpsObj = mc.has("tps") ? mc.getAsJsonObject("tps") : new JsonObject();
+        if (!mc.has("tps")) {
+            mc.add("tps", tpsObj);
+        }
+        tpsObj.addProperty("peak_mspt_24h", Math.round(peakResult.peak() * 10.0) / 10.0);
+        if (!peakResult.source().isEmpty()) {
+            tpsObj.addProperty("peak_mspt_24h_source", peakResult.source());
+        }
+
+        JsonObject storage = config.dimensionStorageScan()
+                ? DimensionStorageScanner.scan(serverDir, true)
+                : ExtrasCollector.collectStorage(serverDir);
+        if (!storage.entrySet().isEmpty()) {
+            optional.add("storage", storage);
+            if (storage.has("world_bytes")) {
+                long wb = storage.get("world_bytes").getAsLong();
+                JsonArray history = state.has("world_size_history")
+                        ? state.getAsJsonArray("world_size_history") : new JsonArray();
+                Double delta24h = ExtrasCollector.storageDeltaMb(wb, history, 24.0);
+                if (delta24h != null) {
+                    storage.addProperty("delta_mb_24h", delta24h);
+                }
+                if (state.has("world_size_bytes")) {
+                    long lastWb = state.get("world_size_bytes").getAsLong();
+                    storage.addProperty("delta_mb_since_last",
+                            Math.round((wb - lastWb) / (1024.0 * 1024.0) * 10.0) / 10.0);
+                }
+            }
+        }
+
+        JsonObject diskIo = ExtrasCollector.collectDiskIo(serverDir);
+        if (diskIo != null) {
+            optional.add("disk_io", diskIo);
+        }
+
+        if (!mc.has("mod_count")) {
+            int modCount = ExtrasCollector.countMods(serverDir);
+            mc.addProperty("mod_count", modCount);
+            applyModCountDelta(mc, state, modCount);
+        }
+
+        if (!mc.has("entity_stats")) {
+            JsonObject entityStats = new JsonObject();
+            entityStats.add("entities", null);
+            entityStats.add("chunks", null);
+            mc.add("entity_stats", entityStats);
+        }
+
+        JsonObject dh = optional.has("dh_pregen") ? optional.getAsJsonObject("dh_pregen") : new JsonObject();
+        boolean pregenActive = dh.has("pregen_active") && dh.get("pregen_active").getAsBoolean();
+        JsonObject ps = mc.has("player_stats") ? mc.getAsJsonObject("player_stats") : new JsonObject();
+        Integer peakConcurrent = ps.has("peak_concurrent") ? ps.get("peak_concurrent").getAsInt() : null;
+        Integer concurrentAtWorstLag = ps.has("concurrent_at_worst_lag")
+                ? ps.get("concurrent_at_worst_lag").getAsInt() : null;
+        optional.add("load_attribution", ExtrasCollector.computeLoadAttribution(
+                pregenActive, peakConcurrent, concurrentAtWorstLag, null));
+
+        JsonObject trendState = new JsonObject();
+        trendState.addProperty("cpu_sample_count",
+                state.has("cpu_samples") ? state.getAsJsonArray("cpu_samples").size() : 0);
+        trendState.addProperty("tps_sample_count",
+                state.has("tps_samples") ? state.getAsJsonArray("tps_samples").size() : 0);
+        optional.add("trend_state", trendState);
+
+        String craftyApp = config.craftyApp();
+        String auditPath = craftyApp != null && !craftyApp.isBlank()
+                ? Path.of(craftyApp, "logs", "audit.log").toString() : "";
+        if (!auditPath.isEmpty() && !Path.of(auditPath).toFile().isFile()) {
+            auditPath = null;
+        }
+
+        List<String> logPaths = new ArrayList<>();
+        for (Path logPath : GzipLineReader.iterLogFiles(serverDir, config.logGzipCount(), cutoff)) {
+            logPaths.add(logPath.toString());
+        }
+        ZonedDateTime windowStartDt = Instant.ofEpochSecond((long) cutoff).atZone(ZoneId.systemDefault());
+        optional.add("security", ExtrasCollector.collectSecurity(
+                windowStartDt,
+                auditPath,
+                logPaths,
+                staging));
+
+        JsonObject net = ExtrasCollector.readProcNetDev();
+        if (net != null) {
+            optional.add("bandwidth", net);
+            if (state.has("bandwidth_sample")) {
+                JsonObject prev = state.getAsJsonObject("bandwidth_sample");
+                if (prev.has("rx_bytes") && !prev.get("rx_bytes").isJsonNull()) {
+                    long rxDelta = net.get("rx_bytes").getAsLong() - prev.get("rx_bytes").getAsLong();
+                    long txDelta = net.get("tx_bytes").getAsLong() - prev.get("tx_bytes").getAsLong();
+                    net.addProperty("rx_mb_since_last", Math.round(rxDelta / (1024.0 * 1024.0) * 10.0) / 10.0);
+                    net.addProperty("tx_mb_since_last", Math.round(txDelta / (1024.0 * 1024.0) * 10.0) / 10.0);
+                }
+            }
+        }
+
+        JsonObject thermal = ThermalCollector.collect(limits);
+        optional.add("thermal", thermal);
+
+        optional.add("player_directory", buildPlayerDirectory(serverDir, optional, mc));
+
+        if (config.sparkEnabled()) {
+            try {
+                progressCb.detail("Parsing Spark profiler data...");
+                SparkCollector.collect(serverDir, config).ifPresent(result -> {
+                    JsonObject profile = SparkProfileBuilder.build(result, serverDir, config, limits);
+                    if (profile != null) {
+                        optional.add(SparkProfileFacts.KEY, profile);
+                    }
+                });
+            } catch (LinkageError e) {
+                CollectionWarnings.add(staging, "spark profile parse unavailable — " + safeMessage(e));
+            }
+        }
+    }
+
+    private static JsonObject buildPlayerDirectory(String serverDir, JsonObject optional, JsonObject mc) {
+        List<PlayerDirectoryCollector.OnlinePlayer> online = new ArrayList<>();
+        if (optional.has("players_now")) {
+            for (JsonElement el : optional.getAsJsonArray("players_now")) {
+                if (!el.isJsonObject()) {
+                    continue;
+                }
+                JsonObject p = el.getAsJsonObject();
+                String name = Json.str(p, "name", "");
+                if (name.isEmpty()) {
+                    continue;
+                }
+                String uuid = Json.str(p, "uuid", "");
+                int ping = p.has("ping") && !p.get("ping").isJsonNull() ? p.get("ping").getAsInt() : 0;
+                String dimension = Json.str(p, "dimension", "");
+                online.add(new PlayerDirectoryCollector.OnlinePlayer(
+                        name,
+                        uuid.isEmpty() ? null : uuid,
+                        ping,
+                        dimension.isEmpty() ? null : dimension));
+            }
+        }
+        JsonObject directory = PlayerDirectoryCollector.collect(serverDir, online);
+        if (mc.has("player_stats")) {
+            directory.add("window_stats", mc.getAsJsonObject("player_stats").deepCopy());
+        }
+        return directory;
+    }
+
+    private static void applyModCountDelta(JsonObject mc, JsonObject state, int modCount) {
+        if (state.has("mod_count") && !state.get("mod_count").isJsonNull()) {
+            mc.addProperty("mod_count_delta", modCount - state.get("mod_count").getAsInt());
+        }
+    }
+
+    private static String readPlatformMinecraftVersion(String serverDir) {
+        if (serverDir == null || serverDir.isBlank()) {
+            return null;
+        }
+        String raw;
+        try {
+            raw = StorageHandles.snapshotStore(WatchtowerFiles.root(Path.of(serverDir))).read("platform");
+        } catch (IOException e) {
+            return null;
+        }
+        if (raw == null) {
+            return null;
+        }
+        try {
+            JsonObject obj = JsonParser.parseString(raw).getAsJsonObject();
+            if (obj.has("minecraft_version") && obj.get("minecraft_version").isJsonPrimitive()) {
+                String v = obj.get("minecraft_version").getAsString();
+                return v != null && !v.isBlank() ? v.trim() : null;
+            }
+        } catch (Exception ignored) {
+            // optional stamp
+        }
+        return null;
+    }
+
+    private static boolean isSnapshotFresh(String serverDir, JsonObject tps) {
+        if (tps == null) {
+            return false;
+        }
+        String source = Json.str(tps, "source", "");
+        if (!source.isEmpty() && !"watchtower".equals(source)) {
+            return false;
+        }
+        long nowSec = Instant.now().getEpochSecond();
+        String polledAt = Json.str(tps, "polled_at", "");
+        if (!polledAt.isEmpty()) {
+            Instant polled = dev.mcstatus.watchtower.core.util.TimeParse.parseTime(polledAt);
+            if (polled != null) {
+                return nowSec - polled.getEpochSecond() <= 300;
+            }
+        }
+        try {
+            long savedAtMs = StorageHandles.snapshotStore(WatchtowerFiles.root(Path.of(serverDir))).savedAtMs("snapshot");
+            if (savedAtMs >= 0) {
+                return nowSec - savedAtMs / 1000L <= 300;
+            }
+        } catch (IOException ignored) {
+            // fall through
+        }
+        return true;
+    }
+
+    static void applyPlayers(JsonObject mc, JsonObject optional, JsonObject tps, JsonObject nativeBlob) {
+        int online = 0;
+        // No source seen means no count: the key is left out, so a report fact reads it as unknown.
+        boolean sawSource = false;
+        if (tps != null && tps.has("players_online") && !tps.get("players_online").isJsonNull()) {
+            online = tps.get("players_online").getAsInt();
+            sawSource = true;
+        }
+        JsonArray playersNow = new JsonArray();
+        JsonArray names = new JsonArray();
+        if (nativeBlob != null && nativeBlob.has("players") && nativeBlob.get("players").isJsonArray()) {
+            for (var el : nativeBlob.getAsJsonArray("players")) {
+                if (!el.isJsonObject()) {
+                    continue;
+                }
+                JsonObject p = el.getAsJsonObject();
+                playersNow.add(p.deepCopy());
+                if (p.has("name") && !p.get("name").isJsonNull()) {
+                    names.add(p.get("name").getAsString());
+                }
+            }
+            if (tps == null || !tps.has("players_online")) {
+                online = playersNow.size();
+            }
+            sawSource = true;
+        }
+        if (sawSource) {
+            mc.addProperty("players_online_now", online);
+        }
+        mc.add("players_online_names", names);
+        if (!playersNow.isEmpty()) {
+            optional.add("players_now", playersNow);
+        }
+    }
+
+    private static void applyModsList(JsonObject optional, JsonObject nativeBlob, String serverDir,
+                                      ReportConfig config, ReportProgress progress,
+                                      LimitResolver limits) {
+        ReportProgress p = progress != null ? progress : ReportProgress.NOOP;
+        JsonArray mods = new JsonArray();
+        boolean fromNative = nativeBlob != null && nativeBlob.has("mods") && nativeBlob.get("mods").isJsonArray();
+        if (fromNative) {
+            List<JsonObject> sorted = new ArrayList<>();
+            for (var el : nativeBlob.getAsJsonArray("mods")) {
+                if (el.isJsonObject()) {
+                    sorted.add(el.getAsJsonObject().deepCopy());
+                }
+            }
+            sorted.sort((a, b) -> strId(a).compareTo(strId(b)));
+            sorted.forEach(mods::add);
+            p.found("jars", mods.size());
+            p.detail("Using " + mods.size() + " loaded mod" + (mods.size() == 1 ? "" : "s")
+                    + " from live inventory…");
+        } else {
+            mods = ModJarMetadataReader.listModsFromDir(serverDir, p);
+        }
+        if (!mods.isEmpty()) {
+            if (fromNative) {
+                p.detail("Enriching mod jar metadata…");
+                ModJarMetadataReader.enrichModArray(mods, serverDir, p);
+            } else {
+                ModJarMetadataReader.enrichModArray(mods, serverDir);
+            }
+            ModNesting.foldOptionalMods(mods, serverDir);
+            ModJarMetadataReader.mergeDisabledJarsFromDisk(mods, serverDir);
+            if (config != null && config.worldRiskEnabled()) {
+                Path serverPath = serverDir != null ? Path.of(serverDir) : null;
+                WorldRiskAnalyzer.attachToMods(mods, serverPath, Set.of());
+            }
+            optional.add("mods", mods);
+            ClientModDetector.apply(optional, config, serverDir, limits);
+            p.found("jars", mods.size());
+        }
+    }
+
+    private static String strId(JsonObject mod) {
+        return mod.has("id") ? mod.get("id").getAsString() : "";
+    }
+}

@@ -1,0 +1,35 @@
+# A grouped item keyed by player name. The rule fires from three different players. No time window: the list cannot express "within 5 minutes".
+id: issue.known.player-timeouts
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.player-timeouts
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      at_least: 3
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: info
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Several players timed out"
+  summary: "{silent_fail.count:plural:player:players} lost their connection with 'Timed out' in this log, for example {silent_fail.examples}."
+  fix_steps:
+    - "Look at what the server was doing at that time: a backup, a world save, pregeneration, or a long pause. Lines like \"Can't keep up!\" or a long GC pause point at the server."
+    - "If it was a backup or pregeneration, move it to a quiet hour and ask players to rejoin."
+    - "If nothing on the server explains it, the cause may be the network or the host (packet loss, a DDoS filter, a full uplink). Ask the host."
+    - "If players only time out while joining a very large modpack and the server speed is fine, install Packet Fixer on the server and on every client as a workaround."
+tests:
+  - must_match: [known-player-timeouts]
+  - must_not_match: [known-player-timeouts-near-miss]

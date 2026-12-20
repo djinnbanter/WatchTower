@@ -1,0 +1,18 @@
+# The capture saw at least one garbage collection.
+id: spark.system.gc-context
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.system.gc_collections
+  above: 0
+result:
+  verdict: gc_context
+  severity: info
+  data:
+    family: spark.system-gc-context
+text:
+  title: Garbage collections ran during the capture
+  summary: "For context: the Java garbage collector ran during the capture. This is background, not a problem on its own."

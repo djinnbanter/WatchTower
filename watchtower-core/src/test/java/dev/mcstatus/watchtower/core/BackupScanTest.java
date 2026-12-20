@@ -1,10 +1,12 @@
 package dev.mcstatus.watchtower.core;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.brief.BriefFormatters;
-import dev.mcstatus.watchtower.core.collect.CraftyCollector;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.panel.CraftyCollector;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -50,6 +52,36 @@ class BackupScanTest {
         assertTrue(last.has("volume_relation"));
         assertEquals("same", last.get("volume_relation").getAsString());
         assertTrue(last.get("same_volume").getAsBoolean());
+    }
+
+    @Test
+    void inventoryCapIsReportedWhenItCutTheList() throws Exception {
+        Path tmp = Files.createTempDirectory("wt-backup-cap");
+        Path backups = Files.createDirectories(tmp.resolve("backups"));
+        Path serverDir = Files.createDirectories(tmp.resolve("server-uuid1234"));
+        for (int i = 0; i < 17; i++) {
+            Path f = backups.resolve("server-uuid1234-world-" + i + ".tar.gz");
+            Files.writeString(f, "x" + i);
+            Files.setLastModifiedTime(f, java.nio.file.attribute.FileTime.fromMillis(
+                    System.currentTimeMillis() - i * 3_600_000L));
+        }
+        JsonObject staging = new JsonObject();
+        staging.add("optional", new JsonObject());
+        ReportConfig config = ReportConfig.builder()
+                .serverDir(serverDir.toString()).backupDirs(backups.toString()).lookbackHours(24 * 30).build();
+        CraftyCollector.scanBackups(staging, serverDir.toString(), 0, config);
+        JsonObject optional = staging.getAsJsonObject("optional");
+        assertEquals(15, optional.getAsJsonArray("backup_inventory").size());
+        assertTrue(optional.getAsJsonObject("last_backup").get("inventory_truncated").getAsBoolean());
+
+        JsonObject small = new JsonObject();
+        small.add("optional", new JsonObject());
+        Path few = Files.createDirectories(tmp.resolve("few"));
+        Files.writeString(few.resolve("server-uuid1234-a.tar.gz"), "x");
+        ReportConfig fewConfig = ReportConfig.builder()
+                .serverDir(serverDir.toString()).backupDirs(few.toString()).lookbackHours(24 * 30).build();
+        CraftyCollector.scanBackups(small, serverDir.toString(), 0, fewConfig);
+        assertFalse(small.getAsJsonObject("optional").getAsJsonObject("last_backup").has("inventory_truncated"));
     }
 
     @Test
@@ -105,11 +137,11 @@ class BackupScanTest {
         optional.add("last_backup", last);
         staging.add("optional", optional);
 
-        JsonObject facts = dev.mcstatus.watchtower.core.analyze.ReportPipeline.buildFacts(staging);
+        JsonObject facts = dev.mcstatus.watchtower.core.analyze.ReportPipeline.buildFacts(staging, limits());
         JsonArray issues = facts.getAsJsonArray("issues");
         boolean found = false;
         for (var el : issues) {
-            if ("BACKUP_NOT_FOUND".equals(el.getAsJsonObject().get("id").getAsString())) {
+            if ("issue.backup.not-found".equals(el.getAsJsonObject().get("id").getAsString())) {
                 found = true;
                 break;
             }
@@ -140,7 +172,7 @@ class BackupScanTest {
         optional.add("last_backup", last);
         staging.add("optional", optional);
 
-        JsonObject facts = dev.mcstatus.watchtower.core.analyze.ReportPipeline.buildFacts(staging);
+        JsonObject facts = dev.mcstatus.watchtower.core.analyze.ReportPipeline.buildFacts(staging, limits());
         JsonArray issues = facts.getAsJsonArray("issues");
         for (var el : issues) {
             String id = el.getAsJsonObject().get("id").getAsString();
@@ -452,10 +484,14 @@ class BackupScanTest {
         optional.add("backup_external", ext);
         staging.add("optional", optional);
 
-        JsonObject facts = dev.mcstatus.watchtower.core.analyze.ReportPipeline.buildFacts(staging);
+        JsonObject facts = dev.mcstatus.watchtower.core.analyze.ReportPipeline.buildFacts(staging, limits());
         JsonArray issues = facts.getAsJsonArray("issues");
         for (var el : issues) {
-            assertNotEquals("BACKUP_STALE", el.getAsJsonObject().get("id").getAsString());
+            assertNotEquals("issue.backup.stale", el.getAsJsonObject().get("id").getAsString());
         }
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

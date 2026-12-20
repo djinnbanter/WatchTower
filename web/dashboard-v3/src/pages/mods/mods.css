@@ -1,0 +1,205 @@
+/* Mods page shell: header, restart banner, tabs row, footer. Panels style themselves in mods-panels.css and mods-detail.css. */
+
+
+.mp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.mp-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mp-pack {
+  margin: 0;
+  color: var(--body);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.mp-head-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.mp-error {
+  margin: 0;
+  max-width: 360px;
+  color: var(--serious);
+  font-size: 13px;
+  text-align: right;
+}
+
+.mp-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-ink);
+  border-radius: var(--radius);
+  background: var(--s1);
+}
+
+.mp-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.mp-banner-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.mp-banner-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.mp-banner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-banner-text {
+  margin: 0;
+  color: var(--body);
+  font-size: 14px;
+}
+
+.mp-banner-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mp-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}
+
+.mp-note {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.mp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.mp-link:hover { text-decoration-color: var(--accent-ink); }
+
+.mp-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--hair);
+  min-width: 0;
+}
+
+.mp-tabs-row .k-tabs { border-bottom: none; }
+
+.mp-foot {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.mp-foot-link {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.mp-link:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .mp-head-actions { align-items: stretch; width: 100%; }
+  .mp-error { text-align: left; max-width: none; }
+}
+
+/* Restart owed: the changed mods as a tidy grid of name + new version, folded after a few. */
+.mp-restart-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 var(--sp-gap-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+.mp-restart-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-gap-2);
+  min-width: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.mp-restart-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.mp-restart-more {
+  justify-self: start;
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.mp-restart-more:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.mp-restart-ver {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mute);
+}

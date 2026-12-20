@@ -7,7 +7,8 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class StorageFilesystemCheckTest {
 
@@ -56,7 +57,10 @@ class StorageFilesystemCheckTest {
     }
 
     @Test
-    void typeOfReturnsSomethingForARealFolder(@TempDir Path dir) {
-        assertNotNull(StorageFilesystemCheck.typeOf(dir));
+    void typeOfReturnsSomethingForARealFolder(@TempDir Path dir) throws java.io.IOException {
+        // The type name differs by host (NTFS, ext4, ...), so the stable part is: it is the file store's own name.
+        assertEquals(java.nio.file.Files.getFileStore(dir).type(), StorageFilesystemCheck.typeOf(dir));
+        assertFalse(StorageFilesystemCheck.typeOf(dir).isBlank());
+        assertNull(StorageFilesystemCheck.typeOf(dir.resolve("missing-folder")));
     }
 }

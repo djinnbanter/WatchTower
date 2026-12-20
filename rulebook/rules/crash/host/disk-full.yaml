@@ -1,0 +1,31 @@
+# The machine had no free space for a file. The mod that was writing is not the cause, so no mod is named.
+# It reads the report's own exception and its root cause only, never other text, and only the words of the system itself:
+# the whole message, or after the path at its end. Ranks above the out-of-memory and the load rules.
+id: crash.host.disk-full
+shows_on: crashes
+priority: 985
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: crash.exception
+      regex: '^java\.(?:io\.IOException: |io\.FileNotFoundException: [^\n]+ \(|nio\.file\.\w+Exception: [^\n]+: )(?:No space left on device|There is not enough space on the disk|Disk quota exceeded)\)?\s*$'
+    - fact: crash.root_exception
+      regex: '^java\.(?:io\.IOException: |io\.FileNotFoundException: [^\n]+ \(|nio\.file\.\w+Exception: [^\n]+: )(?:No space left on device|There is not enough space on the disk|Disk quota exceeded)\)?\s*$'
+result:
+  type: host_resource
+  confidence: high
+meta:
+  family: host
+  blame: none
+text:
+  title: The disk is full
+  summary: A file could not be written because the disk has no free space or a storage limit was reached.
+  fix_steps:
+    - Check the free space on the disk that holds the server folder, and the storage limit of your host. On Linux, also check inodes with df -i.
+    - Back up the server first, to another disk, before you move or delete files.
+    - When there is free space again, start the server.
+tests:
+  - must_match: [crash-host-disk-full, crash-host-disk-full-quota]
+  - must_not_match: [crash-host-disk-full-near-miss, crash-host-disk-full-words, crash-other-unknown, crash-no-match-clean]

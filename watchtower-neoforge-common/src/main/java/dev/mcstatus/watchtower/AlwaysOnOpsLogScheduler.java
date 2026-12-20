@@ -1,13 +1,14 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.runtime.JobFailures;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 
 import dev.mcstatus.watchtower.runtime.ServerContext;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import dev.mcstatus.watchtower.runtime.JobHandle;
+import dev.mcstatus.watchtower.runtime.Owner;
+
+import java.time.Duration;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -16,12 +17,14 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class AlwaysOnOpsLogScheduler {
 
     private static final AlwaysOnOpsLogScheduler INSTANCE = new AlwaysOnOpsLogScheduler();
-    private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(r -> {
-        Thread t = new Thread(r, "watchtower-ops-log");
-        t.setDaemon(true);
-        return t;
-    });
-    private final AtomicReference<ScheduledFuture<?>> future = new AtomicReference<>();
+    static final String JOB = "ops-log";
+    /** The one early crash scan after bind, so an unreviewed crash grades Critical within seconds of boot. */
+    static final String EARLY_JOB = "ops-log-early";
+    private static final Duration EARLY_DELAY = Duration.ofSeconds(5);
+
+    /** The live schedule, a periodic world job on {@link CurrentJobs}; cancelling it ends its thread. */
+    private final AtomicReference<JobHandle> future = new AtomicReference<>();
+    private final AtomicReference<JobHandle> early = new AtomicReference<>();
     private volatile ServerContext server;
     private volatile int scanSec = 60;
 
@@ -32,22 +35,24 @@ public final class AlwaysOnOpsLogScheduler {
         return INSTANCE;
     }
 
-    public void bind(ServerContext server) {
+    public synchronized void bind(ServerContext server) {
         this.server = server;
+        OpsScanService.noteRotatedCatchUpStart(server);
         try {
             scanSec = ModReportConfig.forServer(server).opsLogScanSec();
         } catch (Exception e) {
             scanSec = 60;
         }
         startIfNeeded();
+        startEarlyScan();
     }
 
-    public void unbind() {
+    public synchronized void unbind() {
         stop();
         server = null;
     }
 
-    public void refreshSchedule() {
+    public synchronized void refreshSchedule() {
         ServerContext s = server;
         if (s == null) {
             stop();
@@ -72,8 +77,10 @@ public final class AlwaysOnOpsLogScheduler {
         if (future.get() != null) {
             return;
         }
-        ScheduledFuture<?> f = executor.scheduleAtFixedRate(
-                () -> {
+        JobHandle f;
+        try {
+            f = CurrentJobs.get().periodicAtFixedRate(JOB, Owner.WORLD,
+                    Duration.ofSeconds(scanSec), Duration.ofSeconds(scanSec), () -> {
                     ServerContext current = server;
                     if (current == null) {
                         stop();
@@ -81,23 +88,58 @@ public final class AlwaysOnOpsLogScheduler {
                     }
                     try {
                         ModJarMetadataCacheScheduler.checkFingerprint(current);
-                        OpsScanService.scanOpsLog(current);
+                        OpsScanService.scanOpsLog(current, true);
                         OpsScanService.scanRunningMods(current);
                         OpsScanService.scanCrashes(current);
                     } catch (Exception e) {
                         ModRuntime.logger().debug("Always-on ops log scan failed: {}", e.toString());
+                        throw JobFailures.unchecked(e);
                     }
-                },
-                scanSec,
-                scanSec,
-                TimeUnit.SECONDS);
+                });
+        } catch (RuntimeException refused) {
+            ModRuntime.logger().debug("Always-on ops log scan not scheduled: {}", refused.toString());
+            return;
+        }
         future.set(f);
     }
 
+    /** Runs the crash scan and the first mods inventory scan once, a few seconds after bind, off the tick thread. Later scans keep the normal interval. */
+    private void startEarlyScan() {
+        if (scanSec <= 0 || server == null) {
+            return;
+        }
+        JobHandle old = early.getAndSet(null);
+        if (old != null) {
+            old.cancel();
+        }
+        try {
+            early.set(CurrentJobs.get().once(EARLY_JOB, Owner.WORLD, EARLY_DELAY, () -> {
+                ServerContext current = server;
+                if (current == null) {
+                    return;
+                }
+                try {
+                    OpsScanService.scanCrashes(current);
+                    // First inventory scan now, so the start-up Modrinth scan begins about 5 s after start, not after the first 60 s check.
+                    OpsScanService.scanRunningMods(current);
+                } catch (Exception e) {
+                    ModRuntime.logger().debug("Early crash scan failed: {}", e.toString());
+                    throw JobFailures.unchecked(e);
+                }
+            }));
+        } catch (RuntimeException refused) {
+            ModRuntime.logger().debug("Early crash scan not scheduled: {}", refused.toString());
+        }
+    }
+
     private void stop() {
-        ScheduledFuture<?> f = future.getAndSet(null);
+        JobHandle e = early.getAndSet(null);
+        if (e != null) {
+            e.cancel();
+        }
+        JobHandle f = future.getAndSet(null);
         if (f != null) {
-            f.cancel(false);
+            f.cancel();
         }
     }
 }

@@ -1,0 +1,6 @@
+# D14 (Q3, D-45): an old rule id from a replaces line keeps working this many days after the
+# version date of the book that renamed it. A book whose version is not a date keeps its old ids.
+- name: limit.rulebook.alias_keep_days
+  value: 180
+  min: 0
+  max: 3650

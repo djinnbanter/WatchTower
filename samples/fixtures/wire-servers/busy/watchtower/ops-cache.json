@@ -1,0 +1,2921 @@
+{
+  "schema_version": 3,
+  "updated_at": "2026-06-20T05:59:07Z",
+  "ops_cache_seq": 64,
+  "activity": {
+    "updated_at": "2026-06-20T05:58:07Z",
+    "new_count": 7,
+    "events": [
+      {
+        "time": "2026-06-20T05:54:07Z",
+        "type": "mod_jar_added",
+        "detail": "create-1.21.1-6.0.0.jar",
+        "source": "scan",
+        "path": "create-1.21.1-6.0.0.jar"
+      },
+      {
+        "time": "2026-06-20T05:53:37Z",
+        "type": "config_changed",
+        "detail": "config/create-common.toml",
+        "source": "scan",
+        "path": "config/create-common.toml"
+      },
+      {
+        "time": "2026-06-20T05:53:07Z",
+        "type": "tick_lag",
+        "detail": "Can't keep up! Running 5000ms or 100 ticks behind",
+        "source": "scan",
+        "ms_behind": 5000
+      },
+      {
+        "time": "2026-06-20T05:51:22Z",
+        "type": "command",
+        "detail": "/chunky continue",
+        "source": "scan",
+        "player": "Admin"
+      },
+      {
+        "time": "2026-06-20T05:51:19Z",
+        "type": "player_join",
+        "detail": "Steve",
+        "source": "scan"
+      },
+      {
+        "time": "2026-06-20T05:51:19Z",
+        "type": "lag_incident",
+        "detail": "Lag spike captured",
+        "source": "scan",
+        "incident_id": "2026-06-22T14-03-12Z"
+      },
+      {
+        "time": "2026-06-20T05:50:07Z",
+        "type": "mod_disabled",
+        "detail": "dimdoors-1.21.jar → dimdoors-1.21.jar.disabled",
+        "source": "dashboard",
+        "path": "dimdoors-1.21.jar.disabled"
+      }
+    ]
+  },
+  "crashes": {
+    "updated_at": "2026-06-20T05:58:07Z",
+    "count": 4,
+    "unreviewed": 2,
+    "latest": {
+      "file": "crash-2026-06-20_06.53.26-server.txt",
+      "mtime": 1781934806,
+      "size": 360571,
+      "source": "report",
+      "fingerprint": "crash-2026-06-20_06.53.26-server.txt|1781934806|360571",
+      "display_label": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60000004.00 seconds (should be max 0.05)",
+      "failure_kind": "watchdog_pregen",
+      "primary_mod_id": "squaremap",
+      "stall_mod_id": "squaremap",
+      "rule_id": "crash.watchdog.pregen",
+      "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60000004.00 seconds (should be max 0.05)",
+      "plain_english": "Server tick hang — squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.",
+      "likely_cause": "Tick hang / pregen contention",
+      "confidence": "high",
+      "manual_review": false,
+      "fix_hints": [
+        "Pause Chunky / map pregen or reduce radius before changing RAM or other settings.",
+        "Defer squaremap full render until pregen completes.",
+        "Restart the server and watch MSPT before re-enabling pregen."
+      ],
+      "time": "2026-06-20T05:53:26Z",
+      "summary": "Watching Server",
+      "category": "host_resource",
+      "suspect_mod_id": "squaremap",
+      "historical": false,
+      "acknowledged": false
+    },
+    "latest_unreviewed": {
+      "file": "crash-2026-06-20_06.53.26-server.txt",
+      "mtime": 1781934806,
+      "size": 360571,
+      "source": "report",
+      "fingerprint": "crash-2026-06-20_06.53.26-server.txt|1781934806|360571",
+      "display_label": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60000004.00 seconds (should be max 0.05)",
+      "failure_kind": "watchdog_pregen",
+      "primary_mod_id": "squaremap",
+      "stall_mod_id": "squaremap",
+      "rule_id": "crash.watchdog.pregen",
+      "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60000004.00 seconds (should be max 0.05)",
+      "plain_english": "Server tick hang — squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.",
+      "likely_cause": "Tick hang / pregen contention",
+      "confidence": "high",
+      "manual_review": false,
+      "fix_hints": [
+        "Pause Chunky / map pregen or reduce radius before changing RAM or other settings.",
+        "Defer squaremap full render until pregen completes.",
+        "Restart the server and watch MSPT before re-enabling pregen."
+      ],
+      "time": "2026-06-20T05:53:26Z",
+      "summary": "Watching Server",
+      "category": "host_resource",
+      "suspect_mod_id": "squaremap",
+      "historical": false,
+      "acknowledged": false
+    },
+    "entries": [
+      {
+        "file": "crash-2026-06-20_06.53.26-server.txt",
+        "mtime": 1781934806,
+        "size": 360571,
+        "source": "report",
+        "fingerprint": "crash-2026-06-20_06.53.26-server.txt|1781934806|360571",
+        "display_label": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60000004.00 seconds (should be max 0.05)",
+        "failure_kind": "watchdog_pregen",
+        "primary_mod_id": "squaremap",
+        "stall_mod_id": "squaremap",
+        "rule_id": "crash.watchdog.pregen",
+        "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60000004.00 seconds (should be max 0.05)",
+        "plain_english": "Server tick hang — squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.",
+        "likely_cause": "Tick hang / pregen contention",
+        "confidence": "high",
+        "manual_review": false,
+        "fix_hints": [
+          "Pause Chunky / map pregen or reduce radius before changing RAM or other settings.",
+          "Defer squaremap full render until pregen completes.",
+          "Restart the server and watch MSPT before re-enabling pregen."
+        ],
+        "time": "2026-06-20T05:53:26Z",
+        "summary": "Watching Server",
+        "category": "host_resource",
+        "suspect_mod_id": "squaremap",
+        "historical": false,
+        "acknowledged": false
+      },
+      {
+        "file": "crash-2026-06-19_09.02.11-server.txt",
+        "mtime": 0,
+        "size": 1445,
+        "source": "scan",
+        "fingerprint": "crash-2026-06-19_09.02.11-server.txt|0|1445",
+        "display_label": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60000002.00 seconds (should be max 0.05)",
+        "failure_kind": "watchdog_pregen",
+        "primary_mod_id": "create",
+        "stall_mod_id": "create",
+        "rule_id": "crash.watchdog.pregen",
+        "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60000002.00 seconds (should be max 0.05)",
+        "plain_english": "Server tick hang — create blocked while Chunky pregen was active (~60s). Pause pregen or lower the pregen radius.",
+        "likely_cause": "Tick hang / pregen contention",
+        "confidence": "high",
+        "manual_review": false,
+        "fix_hints": [
+          "Pause Chunky / map pregen or reduce radius before changing RAM or other settings.",
+          "Check Create contraptions in the pregen area for runaway chunk loading.",
+          "Restart the server and watch MSPT before re-enabling pregen."
+        ],
+        "acknowledged": false
+      },
+      {
+        "file": "crash-2026-06-19_14.31.42-server.txt",
+        "mtime": 1781875902,
+        "size": 21860,
+        "source": "scan",
+        "fingerprint": "crash-2026-06-19_14.31.42-server.txt|1781875902|21860",
+        "display_label": "java.lang.ClassNotFoundException: dev.samstevens.totp.qr.QrGenerator",
+        "failure_kind": "mod_runtime",
+        "exception": "java.lang.ClassNotFoundException: dev.samstevens.totp.qr.QrGenerator",
+        "rule_id": "crash.world.ticking-block",
+        "rule_summary": "The block `create:encased_fluid_pipe` at -156, 215, -1534 crashed while it was running. Back up the world, then remove or replace that one block.",
+        "ticking": {
+          "kind": "block_entity",
+          "type": "create:encased_fluid_pipe",
+          "pos": "-156, 215, -1534",
+          "player": false
+        },
+        "acknowledged": true
+      },
+      {
+        "file": "crash-2026-06-18_21.05.17-server.txt",
+        "mtime": 1781813117,
+        "size": 18412,
+        "source": "scan",
+        "fingerprint": "crash-2026-06-18_21.05.17-server.txt|1781813117|18412",
+        "display_label": "Ticking player",
+        "failure_kind": "mod_runtime",
+        "exception": "java.lang.NullPointerException: Ticking player",
+        "rule_id": "crash.world.ticking-player",
+        "rule_summary": "The server crashed while it was updating the player Hana_Sky. Look at the mod named in the crash before you touch the world.",
+        "ticking": {
+          "kind": "entity",
+          "type": "minecraft:player",
+          "player": true,
+          "player_name": "Hana_Sky"
+        },
+        "acknowledged": true
+      }
+    ]
+  },
+  "scorecard": {
+    "low_tps_minutes_24h": 61,
+    "low_tps_minutes_7d": 322,
+    "mspt_p95_24h": 63.9,
+    "mspt_jitter_max_24h": 18.1,
+    "save_pulse_minutes_24h": 4
+  },
+  "lag_issues": {
+    "updated_at": "2026-06-20T05:58:07Z",
+    "active_count": 1,
+    "entries": [
+      {
+        "id": "LAG-2026-06-20T05-53-26Z",
+        "incident_id": "2026-06-20T05-53-26Z",
+        "severity": "critical",
+        "time": "2026-06-20T05:53:26Z",
+        "title": "Lag spike - server hang while pregen was running",
+        "narrative": "The server stopped answering for about 60 seconds and the watchdog saved crash-2026-06-20_06.53.26-server.txt. A Chunky pregen task was at 43.54% in the overworld. No players were online. \"Can't keep up\" appeared 61 times this session.",
+        "hints": [
+          "No players online - lag was background load (world generation)."
+        ],
+        "findings": [
+          {
+            "kind": "confirmed",
+            "category": "pregen",
+            "text": "Chunky pregen active at 43.54% (overworld)"
+          }
+        ],
+        "primary_suspect": "Chunky pregen in the overworld",
+        "metrics": {
+          "tps": 20,
+          "mspt": 48.6,
+          "players_online": 0
+        },
+        "players": [],
+        "resolved": false
+      }
+    ]
+  },
+  "mod_log_errors": {
+    "scanned_at": "2026-06-20T05:58:07Z",
+    "live_scanned_at": "2026-06-20T05:58:07Z",
+    "new_count": 3,
+    "entries": [
+      {
+        "mod_id": "client_noise",
+        "total": 541,
+        "top_category": "client_on_server",
+        "category_label": "client on server",
+        "by_category": {
+          "client_on_server": 541
+        },
+        "sample_line": "[20Jun2026 00:36:48.148] [main/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Options for invalid dist DEDICATED_SERVER",
+        "sample_lines": [
+          "[20Jun2026 00:36:48.148] [main/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Options for invalid dist DEDICATED_SERVER",
+          "[20Jun2026 00:36:48.148] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Options (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Options for invalid dist DEDI",
+          "[20Jun2026 00:36:48.248] [main/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVE"
+        ],
+        "source": "scan",
+        "last_seen_epoch": 1781933347
+      },
+      {
+        "mod_id": "pride",
+        "total": 14,
+        "top_category": "mod_corrupt",
+        "category_label": "corrupt jar",
+        "category_title": "Missing or unreadable file",
+        "by_category": {
+          "mod_corrupt": 14
+        },
+        "sample_line": "[20Jun2026 00:36:44.153] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!",
+        "sample_lines": [
+          "[20Jun2026 00:36:44.153] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!",
+          "[19Jun2026 21:38:10.413] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!",
+          "[19Jun2026 16:07:06.050] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!"
+        ],
+        "source": "scan",
+        "last_seen_epoch": 1781933347,
+        "reason_counts": {
+          "real_problem": 14
+        },
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "pride logged 14 errors at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "reason": "pride logged 14 errors at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "count": 14
+          }
+        ],
+        "display_name": "Pride"
+      },
+      {
+        "mod_id": "createaddition",
+        "total": 12,
+        "top_category": "recipe_missing_item",
+        "category_label": "missing item",
+        "category_title": "Recipes that need a missing item",
+        "points_at": [{"mod_id": "create", "installed": true, "lines": 3}, {"mod_id": "createdeco", "installed": false, "lines": 1}],
+        "by_category": {
+          "recipe_missing_item": 4,
+          "recipe_compat": 2,
+          "recipe_format": 2,
+          "loot_parse": 1,
+          "mod_version_mismatch": 1,
+          "registry_missing": 1,
+          "logger_error": 1
+        },
+        "sample_line": "[20Jun2026 00:37:12.441] [Worker-Main-12/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe createaddition:crafting/electric_motor",
+        "sample_lines": [
+          "[20Jun2026 00:37:12.441] [Worker-Main-12/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe createaddition:crafting/electric_motor",
+          "[20Jun2026 00:37:12.443] [Worker-Main-12/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe createaddition:rolling/copper_wire",
+          "[20Jun2026 00:37:12.447] [Worker-Main-9/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe createaddition:mixing/biomass_from_plants"
+        ],
+        "source": "scan",
+        "last_seen_epoch": 1781912232,
+        "data_files": [
+          {
+            "kind": "recipe",
+            "file": "createaddition:crafting/electric_motor",
+            "missing_kind": "item",
+            "missing": "examplemod:copper_gear",
+            "missing_mod": false,
+            "file_mod": true,
+            "day": "2026-06-20"
+          },
+          {
+            "kind": "recipe",
+            "file": "createaddition:rolling/copper_wire",
+            "part": "ingredient",
+            "file_mod": true,
+            "day": "2026-06-20"
+          },
+          {
+            "kind": "recipe",
+            "file": "createaddition:mixing/biomass_from_plants",
+            "form": true,
+            "file_mod": true,
+            "day": "2026-06-19"
+          },
+          {
+            "kind": "loot table",
+            "file": "createaddition:blocks/brass_casing",
+            "exception": true
+          }
+        ],
+        "data_files_over": true,
+        "config_file": "config/createaddition-common.toml",
+        "mod_loaded": true,
+        "unproven": [
+          "logger_error"
+        ],
+        "reason_counts": {
+          "broken_recipe": 7,
+          "version_mismatch": 1
+        },
+        "reason_groups": {
+          "version_mismatch": {
+            "create": 1
+          }
+        },
+        "data_files_over_count": 3,
+        "reason_kind": "broken_recipe",
+        "reason_title": "Broken recipe or loot table in the mod",
+        "reason": "7 recipes or loot tables in createaddition could not load. The game skips them and loads the rest.",
+        "verdict": "tell_author",
+        "verdict_label": "Tell the mod author",
+        "reasons": [
+          {
+            "reason_kind": "broken_recipe",
+            "reason_title": "Broken recipe or loot table in the mod",
+            "reason": "7 recipes or loot tables in createaddition could not load. The game skips them and loads the rest.",
+            "verdict": "tell_author",
+            "verdict_label": "Tell the mod author",
+            "count": 7
+          },
+          {
+            "reason_kind": "version_mismatch",
+            "reason_title": "Two mods disagree on versions",
+            "reason": "createaddition names something that create does not have. The two versions do not match.",
+            "verdict": "tell_author",
+            "verdict_label": "Tell the mod author",
+            "count": 1,
+            "with": [
+              {
+                "name": "create",
+                "namespace": "create",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "display_name": "Create Crafts & Additions"
+      }
+    ],
+    "summary": {
+      "mods": 2,
+      "lines": 26,
+      "needs_action": 1,
+      "worth_a_look": 1,
+      "safe_to_ignore": 0
+    }
+  },
+  "running_mods": {
+    "scanned_at": "2026-06-20T05:58:07Z",
+    "count": 296,
+    "mods": [
+      {
+        "id": "adventure_platform_fabric",
+        "version": "5.14.1",
+        "display_name": "adventure-platform-fabric"
+      },
+      {
+        "id": "aeronautics",
+        "version": "1.3.0",
+        "display_name": "Create Aeronautics"
+      },
+      {
+        "id": "aeronautics_bundled",
+        "version": "1.3.0",
+        "display_name": "Create Aeronautics"
+      },
+      {
+        "id": "aiimprovements",
+        "version": "0.5.3",
+        "display_name": "AI-Improvements"
+      },
+      {
+        "id": "aileron",
+        "version": "1.21.1-neoforge-1.1.4",
+        "display_name": "Aileron"
+      },
+      {
+        "id": "alloyed",
+        "version": "3.0.9+1.21.1",
+        "display_name": "Alloyed"
+      },
+      {
+        "id": "almanac",
+        "version": "1.5.2",
+        "display_name": "Almanac"
+      },
+      {
+        "id": "alternate_current",
+        "version": "1.9.0",
+        "display_name": "Alternate Current"
+      },
+      {
+        "id": "amendments",
+        "version": "1.21-2.0.15",
+        "display_name": "Amendments"
+      },
+      {
+        "id": "another_furniture",
+        "version": "4.0.2",
+        "display_name": "Another Furniture"
+      },
+      {
+        "id": "appleskin",
+        "version": "3.0.9+mc1.21",
+        "display_name": "AppleSkin"
+      },
+      {
+        "id": "architectury",
+        "version": "13.0.8",
+        "display_name": "Architectury"
+      },
+      {
+        "id": "armorstatues",
+        "version": "21.1.0",
+        "display_name": "Armor Statues"
+      },
+      {
+        "id": "asynclogger",
+        "version": "1.1.4+1.21.1-neoforge",
+        "display_name": "Async Logger"
+      },
+      {
+        "id": "athena",
+        "version": "4.0.6",
+        "display_name": "Athena"
+      },
+      {
+        "id": "automodpack_mod",
+        "version": "4.0.5",
+        "display_name": "AutoModpack"
+      },
+      {
+        "id": "axesareweapons",
+        "version": "1.10.2",
+        "display_name": "Axes Are Weapons"
+      },
+      {
+        "id": "balm",
+        "version": "21.0.58",
+        "display_name": "Balm"
+      },
+      {
+        "id": "bellsandwhistles",
+        "version": "0.4.7-1.21.1",
+        "display_name": "Create: Bells & Whistles"
+      },
+      {
+        "id": "better_lib",
+        "version": "1.0.109",
+        "display_name": "Better lib"
+      },
+      {
+        "id": "betterdeserttemples",
+        "version": "1.21.1-NeoForge-4.1.5",
+        "display_name": "YUNG's Better Desert Temples"
+      },
+      {
+        "id": "betterdungeons",
+        "version": "1.21.1-NeoForge-5.1.4",
+        "display_name": "YUNG's Better Dungeons"
+      },
+      {
+        "id": "betterendisland",
+        "version": "1.21.1-NeoForge-3.1.2",
+        "display_name": "YUNG's Better End Island"
+      },
+      {
+        "id": "betterfortresses",
+        "version": "1.21.1-NeoForge-3.1.5",
+        "display_name": "YUNG's Better Nether Fortresses"
+      },
+      {
+        "id": "bettermineshafts",
+        "version": "1.21.1-NeoForge-5.1.1",
+        "display_name": "YUNG's Better Mineshafts"
+      },
+      {
+        "id": "betteroceanmonuments",
+        "version": "1.21.1-NeoForge-4.1.2",
+        "display_name": "YUNG's Better Ocean Monuments"
+      },
+      {
+        "id": "betterstrongholds",
+        "version": "1.21.1-NeoForge-5.1.3",
+        "display_name": "YUNG's Better Strongholds"
+      },
+      {
+        "id": "betterwitchhuts",
+        "version": "1.21.1-NeoForge-4.1.1",
+        "display_name": "YUNG's Better Witch Huts"
+      },
+      {
+        "id": "biolith",
+        "version": "3.0.10",
+        "display_name": "Biolith"
+      },
+      {
+        "id": "bits_n_bobs",
+        "version": "0.0.44",
+        "display_name": "Create Bits 'n' Bobs"
+      },
+      {
+        "id": "bookshelf",
+        "version": "21.1.81",
+        "display_name": "Bookshelf"
+      },
+      {
+        "id": "bountiful",
+        "version": "8.0.0-beta.2",
+        "display_name": "Bountiful"
+      },
+      {
+        "id": "c2me",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine"
+      },
+      {
+        "id": "c2me_base",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Base)"
+      },
+      {
+        "id": "c2me_client_uncapvd",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Client/Uncap View Distance)"
+      },
+      {
+        "id": "c2me_fixes_chunkio_threading_issues",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Fixes/Chunk IO/Threading Issues)"
+      },
+      {
+        "id": "c2me_fixes_general_threading_issues",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Fixes/General/Threading Issues)"
+      },
+      {
+        "id": "c2me_fixes_worldgen_threading_issues",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Fixes/WorldGen/Threading Issues)"
+      },
+      {
+        "id": "c2me_fixes_worldgen_vanilla_bugs",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Fixes/WorldGen/Vanilla Bugs)"
+      },
+      {
+        "id": "c2me_notickvd",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (No Tick View Distance)"
+      },
+      {
+        "id": "c2me_opts_allocs",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Optimizations/Memory Allocations)"
+      },
+      {
+        "id": "c2me_opts_chunkio",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Optimizations/Chunk IO)"
+      },
+      {
+        "id": "c2me_opts_dfc",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Optimizations/Density Function Compiler)"
+      },
+      {
+        "id": "c2me_opts_math",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Optimizations/Math)"
+      },
+      {
+        "id": "c2me_opts_natives_math",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Optimizations/Natives Math)"
+      },
+      {
+        "id": "c2me_opts_scheduling",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Optimizations/Scheduling)"
+      },
+      {
+        "id": "c2me_opts_worldgen_general",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Optimizations/General WorldGen)"
+      },
+      {
+        "id": "c2me_opts_worldgen_vanilla",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Optimizations/Vanilla WorldGen)"
+      },
+      {
+        "id": "c2me_rewrites_chunk_serializer",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Rewrites/Chunk Serializer)"
+      },
+      {
+        "id": "c2me_rewrites_chunk_system",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Rewrites/Chunk System)"
+      },
+      {
+        "id": "c2me_rewrites_chunkio",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Rewrites/Chunk IO)"
+      },
+      {
+        "id": "c2me_server_utils",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Server Utils)"
+      },
+      {
+        "id": "c2me_threading_lighting",
+        "version": "0.3.0+alpha.0.93+1.21.1",
+        "display_name": "Concurrent Chunk Management Engine (Threading/Lighting)"
+      },
+      {
+        "id": "cardboarded_conveynience",
+        "version": "1.0.0",
+        "display_name": "Create: Cardboarded Conveynience"
+      },
+      {
+        "id": "cardinal_components_base",
+        "version": "6.1.1",
+        "display_name": "Cardinal Components API (base)"
+      },
+      {
+        "id": "cardinal_components_entity",
+        "version": "6.1.1",
+        "display_name": "Cardinal Components API (entities)"
+      },
+      {
+        "id": "cerulean",
+        "version": "1.0.0",
+        "display_name": "Cerulean"
+      },
+      {
+        "id": "chefsdelight",
+        "version": "1.0.5",
+        "display_name": "Chefs Delight"
+      },
+      {
+        "id": "chipped",
+        "version": "4.0.2",
+        "display_name": "Chipped"
+      },
+      {
+        "id": "chunky",
+        "version": "1.4.23",
+        "display_name": "Chunky"
+      },
+      {
+        "id": "cloth_config",
+        "version": "15.0.140",
+        "display_name": "Cloth Config v15 API"
+      },
+      {
+        "id": "cloud",
+        "version": "2.0.0-beta.9",
+        "display_name": "Cloud"
+      },
+      {
+        "id": "collective",
+        "version": "8.25",
+        "display_name": "Collective"
+      },
+      {
+        "id": "commongroovylibrary",
+        "version": "0.5.1",
+        "display_name": "CommonGroovyLibrary"
+      },
+      {
+        "id": "companion",
+        "version": "0.0NONE",
+        "display_name": "Companion"
+      },
+      {
+        "id": "conditional_mixin",
+        "version": "0.6.4",
+        "display_name": "conditional mixin"
+      },
+      {
+        "id": "connectiblechains",
+        "version": "2.1.0",
+        "display_name": "Reconnectible Chains"
+      },
+      {
+        "id": "connector",
+        "version": "2.0.0-beta.14+1.21.1",
+        "display_name": "Sinytra Connector"
+      },
+      {
+        "id": "connectorextras",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras"
+      },
+      {
+        "id": "connectorextras_emi_bridge",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras EMI Bridge"
+      },
+      {
+        "id": "connectorextras_energy_bridge",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras Energy Bridge"
+      },
+      {
+        "id": "connectorextras_jei_bridge",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras JEI Bridge"
+      },
+      {
+        "id": "connectorextras_kubejs_bridge",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras KubeJS Bridge"
+      },
+      {
+        "id": "connectorextras_modmenu_bridge",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras ModMenu Bridge"
+      },
+      {
+        "id": "connectorextras_pehkui_bridge",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras Pehkui Bridge"
+      },
+      {
+        "id": "connectorextras_rei_bridge",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras REI Bridge"
+      },
+      {
+        "id": "connectorextras_terrablender_bridge",
+        "version": "1.12.1+1.21.1",
+        "display_name": "Connector Extras Terrablender Bridge"
+      },
+      {
+        "id": "consolefilter",
+        "version": "1.21.1-4.0.0-neoforge",
+        "display_name": "Console Filter"
+      },
+      {
+        "id": "copycats",
+        "version": "3.0.4+mc.1.21.1-neoforge",
+        "display_name": "Create: Copycats+"
+      },
+      {
+        "id": "coroutil",
+        "version": "1.21.0-1.3.8",
+        "display_name": "CoroUtil"
+      },
+      {
+        "id": "create",
+        "version": "6.0.10",
+        "display_name": "Create"
+      },
+      {
+        "id": "create_bb",
+        "version": "1.0.7",
+        "display_name": "Create: Blocks & Bogies"
+      },
+      {
+        "id": "create_better_villagers",
+        "version": "1.3.2",
+        "display_name": "Create_Better_Villagers"
+      },
+      {
+        "id": "create_central_kitchen",
+        "version": "2.5.0",
+        "display_name": "Create: Central Kitchen"
+      },
+      {
+        "id": "create_confectionery",
+        "version": "1.1.2",
+        "display_name": "Create Confectionery"
+      },
+      {
+        "id": "create_connected",
+        "version": "1.2.2-mc1.21.1",
+        "display_name": "Create: Connected"
+      },
+      {
+        "id": "create_dragons_plus",
+        "version": "1.11.2b",
+        "display_name": "Create: Dragons Plus"
+      },
+      {
+        "id": "create_enchantment_industry",
+        "version": "2.4.2",
+        "display_name": "Create: Enchantment Industry"
+      },
+      {
+        "id": "create_factory",
+        "version": "0.7a-1.21.1",
+        "display_name": "Create: Factory"
+      },
+      {
+        "id": "create_ltab",
+        "version": "4.0.0",
+        "display_name": "Create Let The Adventure Begin"
+      },
+      {
+        "id": "create_pattern_schematics",
+        "version": "2.0.10",
+        "display_name": "Create: Pattern Schematics"
+      },
+      {
+        "id": "create_power_loader",
+        "version": "2.0.5-mc1.21.1",
+        "display_name": "Create: Power Loader"
+      },
+      {
+        "id": "create_submarine",
+        "version": "2.1.6",
+        "display_name": "Create Deep Seas"
+      },
+      {
+        "id": "create_ultimate_factory",
+        "version": "2.2.4",
+        "display_name": "Create: Ultimate Factory"
+      },
+      {
+        "id": "createaddition",
+        "version": "1.6.0",
+        "display_name": "Create Crafts & Additions"
+      },
+      {
+        "id": "createcasing",
+        "version": "1.8.1-ht1",
+        "display_name": "Create Encased"
+      },
+      {
+        "id": "createdeco",
+        "version": "2.1.3",
+        "display_name": "Create Deco"
+      },
+      {
+        "id": "createdieselgenerators",
+        "version": "1.21.1-1.3.13",
+        "display_name": "Create Diesel Generators"
+      },
+      {
+        "id": "createfood",
+        "version": "2.5.0",
+        "display_name": "Create: Food"
+      },
+      {
+        "id": "createframed",
+        "version": "1.7.3",
+        "display_name": "Create: Framed"
+      },
+      {
+        "id": "creategoggles",
+        "version": "6.1.1",
+        "display_name": "Create Goggles"
+      },
+      {
+        "id": "createprism",
+        "version": "1.2.2",
+        "display_name": "Create: Prismatic Shine"
+      },
+      {
+        "id": "createshufflefilter",
+        "version": "2.1.0",
+        "display_name": "Create Shuffle Filter"
+      },
+      {
+        "id": "cristellib",
+        "version": "3.1.7",
+        "display_name": "Cristel Lib"
+      },
+      {
+        "id": "croptopia",
+        "version": "4.2.4",
+        "display_name": "Croptopia"
+      },
+      {
+        "id": "croptopiadelight",
+        "version": "1.0.1",
+        "display_name": "Croptopia Delight"
+      },
+      {
+        "id": "ctov",
+        "version": "3.6.3",
+        "display_name": "ChoiceTheorem's Overhauled Village"
+      },
+      {
+        "id": "curios",
+        "version": "9.5.1+1.21.1",
+        "display_name": "Curios API"
+      },
+      {
+        "id": "cutthrough",
+        "version": "21.1.0",
+        "display_name": "Cut Through"
+      },
+      {
+        "id": "deeperdarker",
+        "version": "1.4.1",
+        "display_name": "Deeper and Darker"
+      },
+      {
+        "id": "delightfulcreators",
+        "version": "1.2",
+        "display_name": "Delightful Creators"
+      },
+      {
+        "id": "displaydelight",
+        "version": "1.6.0",
+        "display_name": "Display Delight"
+      },
+      {
+        "id": "distractingtrims",
+        "version": "21.1.1",
+        "display_name": "DistractingTrims"
+      },
+      {
+        "id": "dndecor",
+        "version": "2.2b",
+        "display_name": "Design n' Decor"
+      },
+      {
+        "id": "dndesires",
+        "version": "2.3a-BETA",
+        "display_name": "Create: Dreams n' Desires"
+      },
+      {
+        "id": "dsbg",
+        "version": "1.0",
+        "display_name": "Detected SetBlock Be Gone"
+      },
+      {
+        "id": "easyanvils",
+        "version": "21.1.0",
+        "display_name": "Easy Anvils"
+      },
+      {
+        "id": "ecologics",
+        "version": "2.3.6",
+        "display_name": "Ecologics"
+      },
+      {
+        "id": "emi",
+        "version": "1.1.24+1.21.1+neoforge",
+        "display_name": "EMI"
+      },
+      {
+        "id": "emi_create_schematics",
+        "version": "1.1.0",
+        "display_name": "Create: EMI Schematics"
+      },
+      {
+        "id": "emi_loot",
+        "version": "0.7.9+1.21+neoforge",
+        "display_name": "EMI Loot"
+      },
+      {
+        "id": "enchdesc",
+        "version": "21.1.10",
+        "display_name": "EnchantmentDescriptions"
+      },
+      {
+        "id": "ends_delight",
+        "version": "2.6+neoforge.1.21.1",
+        "display_name": "End's Delight"
+      },
+      {
+        "id": "epherolib",
+        "version": "1.2.0",
+        "display_name": "EpheroLib"
+      },
+      {
+        "id": "explosiveenhancement",
+        "version": "1.1.2",
+        "display_name": "Explosive Enhancement"
+      },
+      {
+        "id": "extendedwrenches",
+        "version": "2.0.2",
+        "display_name": "Extended Wrenches"
+      },
+      {
+        "id": "extra_mod_integrations",
+        "version": "1.0.3+1.21.1",
+        "display_name": "Extra Mod Integrations"
+      },
+      {
+        "id": "extra_mod_integrations_actually_additions",
+        "version": "1.0.3+1.21.1",
+        "display_name": "ExMI Actually Additions"
+      },
+      {
+        "id": "extra_mod_integrations_chipped",
+        "version": "1.0.3+1.21.1",
+        "display_name": "ExMI Chipped"
+      },
+      {
+        "id": "extra_mod_integrations_core",
+        "version": "1.0.3+1.21.1",
+        "display_name": "Extra Mod Integrations Core"
+      },
+      {
+        "id": "extra_mod_integrations_farmers_delight",
+        "version": "1.0.3+1.21.1",
+        "display_name": "ExMI Farmer's Delight"
+      },
+      {
+        "id": "extra_mod_integrations_irons_spellbooks",
+        "version": "1.0.3+1.21.1",
+        "display_name": "ExMI Iron's Spells 'n Spellbooks"
+      },
+      {
+        "id": "extra_mod_integrations_pneumaticcraft",
+        "version": "1.0.3+1.21.1",
+        "display_name": "ExMI PneumaticCraft"
+      },
+      {
+        "id": "extra_mod_integrations_rechiseled",
+        "version": "1.0.3+1.21.1",
+        "display_name": "ExMI Rechiseled"
+      },
+      {
+        "id": "extra_mod_integrations_reliquary",
+        "version": "1.0.3+1.21.1",
+        "display_name": "ExMI Reliquary"
+      },
+      {
+        "id": "fabric_api",
+        "version": "0.116.7+2.2.4+1.21.1",
+        "display_name": "Forgified Fabric API"
+      },
+      {
+        "id": "fabric_api_base",
+        "version": "0.4.42+d1308ded19",
+        "display_name": "Forgified Fabric API Base"
+      },
+      {
+        "id": "fabric_api_lookup_api_v1",
+        "version": "1.6.71+c290471319",
+        "display_name": "Forgified Fabric API Lookup API (v1)"
+      },
+      {
+        "id": "fabric_biome_api_v1",
+        "version": "13.0.31+1e62d33c19",
+        "display_name": "Forgified Fabric Biome API (v1)"
+      },
+      {
+        "id": "fabric_block_api_v1",
+        "version": "1.1.0+b0c22bb819",
+        "display_name": "Forgified Fabric Block API (v1)"
+      },
+      {
+        "id": "fabric_block_view_api_v2",
+        "version": "1.0.11+e9036fd419",
+        "display_name": "Forgified Fabric BlockView API (v2)"
+      },
+      {
+        "id": "fabric_blockrenderlayer_v1",
+        "version": "1.1.52+c290471319",
+        "display_name": "Forgified Fabric BlockRenderLayer Registration (v1)"
+      },
+      {
+        "id": "fabric_client_tags_api_v1",
+        "version": "1.1.15+e053909619",
+        "display_name": "Forgified Fabric Client Tags"
+      },
+      {
+        "id": "fabric_command_api_v2",
+        "version": "2.2.28+36d727be19",
+        "display_name": "Forgified Fabric Command API (v2)"
+      },
+      {
+        "id": "fabric_content_registries_v0",
+        "version": "8.0.19+5e0d320019",
+        "display_name": "Forgified Fabric Content Registries (v0)"
+      },
+      {
+        "id": "fabric_convention_tags_v1",
+        "version": "2.1.5+7f945d5b19",
+        "display_name": "Forgified Fabric Convention Tags"
+      },
+      {
+        "id": "fabric_convention_tags_v2",
+        "version": "2.11.1+87e5848019",
+        "display_name": "Forgified Fabric Convention Tags (v2)"
+      },
+      {
+        "id": "fabric_data_attachment_api_v1",
+        "version": "1.4.5+26d408aa19",
+        "display_name": "Forgified Fabric Data Attachment API (v1)"
+      },
+      {
+        "id": "fabric_data_generation_api_v1",
+        "version": "20.2.34+a4c3605619",
+        "display_name": "Forgified Fabric Data Generation API (v1)"
+      },
+      {
+        "id": "fabric_entity_events_v1",
+        "version": "1.8.0+5ede667619",
+        "display_name": "Forgified Fabric Entity Events (v1)"
+      },
+      {
+        "id": "fabric_events_interaction_v0",
+        "version": "0.7.13+86e0887119",
+        "display_name": "Forgified Fabric Events Interaction (v0)"
+      },
+      {
+        "id": "fabric_game_rule_api_v1",
+        "version": "1.0.53+36d727be19",
+        "display_name": "Forgified Fabric Game Rule API (v1)"
+      },
+      {
+        "id": "fabric_gametest_api_v1",
+        "version": "2.0.5+29f188ce19",
+        "display_name": "Forgified Fabric Game Test API (v1)"
+      },
+      {
+        "id": "fabric_item_api_v1",
+        "version": "11.2.0+0c57911319",
+        "display_name": "Forgified Fabric Item API (v1)"
+      },
+      {
+        "id": "fabric_item_group_api_v1",
+        "version": "4.1.7+e324903319",
+        "display_name": "Forgified Fabric Item Group API (v1)"
+      },
+      {
+        "id": "fabric_key_binding_api_v1",
+        "version": "1.0.47+62cc7ce119",
+        "display_name": "Forgified Fabric Key Binding API (v1)"
+      },
+      {
+        "id": "fabric_lifecycle_events_v1",
+        "version": "2.6.0+e40d8add19",
+        "display_name": "Forgified Fabric Lifecycle Events (v1)"
+      },
+      {
+        "id": "fabric_loot_api_v2",
+        "version": "3.0.15+a3ee712d19",
+        "display_name": "Forgified Fabric Loot API (v2)"
+      },
+      {
+        "id": "fabric_loot_api_v3",
+        "version": "1.0.3+333dfad919",
+        "display_name": "Forgified Fabric Loot API (v3)"
+      },
+      {
+        "id": "fabric_message_api_v1",
+        "version": "6.0.14+6a754fce19",
+        "display_name": "Forgified Fabric Message API (v1)"
+      },
+      {
+        "id": "fabric_model_loading_api_v1",
+        "version": "2.1.0+6e8f52c719",
+        "display_name": "Forgified Fabric Model Loading API (v1)"
+      },
+      {
+        "id": "fabric_networking_api_v1",
+        "version": "4.3.0+30a980d919",
+        "display_name": "Forgified Fabric Networking API (v1)"
+      },
+      {
+        "id": "fabric_object_builder_api_v1",
+        "version": "15.2.1+cc242efd19",
+        "display_name": "Forgified Fabric Object Builder API (v1)"
+      },
+      {
+        "id": "fabric_particles_v1",
+        "version": "4.0.2+824f924c19",
+        "display_name": "Forgified Fabric Particles (v1)"
+      },
+      {
+        "id": "fabric_permissions_api_v0",
+        "version": "0.3.1",
+        "display_name": "fabric-permissions-api"
+      },
+      {
+        "id": "fabric_recipe_api_v1",
+        "version": "5.0.15+59440bcc19",
+        "display_name": "Forgified Fabric Recipe API (v1)"
+      },
+      {
+        "id": "fabric_registry_sync_v0",
+        "version": "5.3.1+f9aace1619",
+        "display_name": "Forgified Fabric Registry Sync (v0)"
+      },
+      {
+        "id": "fabric_renderer_api_v1",
+        "version": "3.4.1+9125b6dc19",
+        "display_name": "Forgified Fabric Renderer API (v1)"
+      },
+      {
+        "id": "fabric_renderer_indigo",
+        "version": "1.7.1+9125b6dc19",
+        "display_name": "Forgified Fabric Renderer - Indigo"
+      },
+      {
+        "id": "fabric_rendering_data_attachment_v1",
+        "version": "0.3.49+73761d2e19",
+        "display_name": "Forgified Fabric Rendering Data Attachment (v1)"
+      },
+      {
+        "id": "fabric_rendering_fluids_v1",
+        "version": "3.1.6+a51883b219",
+        "display_name": "Forgified Fabric Rendering Fluids (v1)"
+      },
+      {
+        "id": "fabric_rendering_v1",
+        "version": "5.1.0+1a09bd5a19",
+        "display_name": "Forgified Fabric Rendering (v1)"
+      },
+      {
+        "id": "fabric_resource_conditions_api_v1",
+        "version": "4.3.0+5bdd099819",
+        "display_name": "Forgified Fabric Resource Conditions API (v1)"
+      },
+      {
+        "id": "fabric_resource_loader_v0",
+        "version": "1.3.1+4ea8954419",
+        "display_name": "Forgified Fabric Resource Loader (v0)"
+      },
+      {
+        "id": "fabric_screen_api_v1",
+        "version": "2.0.25+4228281319",
+        "display_name": "Forgified Fabric Screen API (v1)"
+      },
+      {
+        "id": "fabric_screen_handler_api_v1",
+        "version": "1.3.90+8dbc56dd19",
+        "display_name": "Forgified Fabric Screen Handler API (v1)"
+      },
+      {
+        "id": "fabric_sound_api_v1",
+        "version": "1.0.23+10b84f8419",
+        "display_name": "Forgified Fabric Sound API (v1)"
+      },
+      {
+        "id": "fabric_transfer_api_v1",
+        "version": "5.4.3+a25cb45619",
+        "display_name": "Forgified Fabric Transfer API (v1)"
+      },
+      {
+        "id": "fabric_transitive_access_wideners_v1",
+        "version": "6.2.0+6c854b6f19",
+        "display_name": "Forgified Fabric Transitive Access Wideners (v1)"
+      },
+      {
+        "id": "farmersdelight",
+        "version": "1.3.2",
+        "display_name": "Farmer's Delight"
+      },
+      {
+        "id": "fastsuite",
+        "version": "6.0.7",
+        "display_name": "Fast Suite"
+      },
+      {
+        "id": "ferritecore",
+        "version": "7.0.3",
+        "display_name": "Ferrite Core"
+      },
+      {
+        "id": "flywheel",
+        "version": "1.0.6",
+        "display_name": "Flywheel"
+      },
+      {
+        "id": "forgified_fabric_api",
+        "version": "0.116.7+2.2.4+1.21.1",
+        "display_name": "Forgified Fabric API (dummy)"
+      },
+      {
+        "id": "fusion",
+        "version": "1.2.12",
+        "display_name": "Fusion"
+      },
+      {
+        "id": "fxntstorage",
+        "version": "1.2.7",
+        "display_name": "Create: Storage"
+      },
+      {
+        "id": "fzzy_config",
+        "version": "0.7.6+1.21+neoforge",
+        "display_name": "Fzzy Config"
+      },
+      {
+        "id": "geckolib",
+        "version": "4.8.4",
+        "display_name": "GeckoLib 4"
+      },
+      {
+        "id": "geophilic",
+        "version": "3.5",
+        "display_name": "Geophilic"
+      },
+      {
+        "id": "gml",
+        "version": "6.0.2",
+        "display_name": "GroovyModLoader"
+      },
+      {
+        "id": "gpu_tape",
+        "version": "1.0.2",
+        "display_name": "GPUTape"
+      },
+      {
+        "id": "ichunutil",
+        "version": "1.0.3",
+        "display_name": "iChunUtil"
+      },
+      {
+        "id": "improved_village_placement",
+        "version": "1.1.2",
+        "display_name": "Improved Village Placement"
+      },
+      {
+        "id": "incendium",
+        "version": "5.4.3",
+        "display_name": "Incendium"
+      },
+      {
+        "id": "interiors",
+        "version": "0.6.1",
+        "display_name": "Create: Interiors"
+      },
+      {
+        "id": "jade",
+        "version": "15.10.5+neoforge",
+        "display_name": "Jade"
+      },
+      {
+        "id": "jadeaddons",
+        "version": "6.1.0+neoforge",
+        "display_name": "Jade Addons"
+      },
+      {
+        "id": "jademoddedentities",
+        "version": "1.3.1",
+        "display_name": "Jade Modded Entities"
+      },
+      {
+        "id": "kambrik",
+        "version": "8.0.0-beta.2",
+        "display_name": "Kambrik"
+      },
+      {
+        "id": "kerria",
+        "version": "1.3.0+1.21.1-neoforge",
+        "display_name": "Kerria"
+      },
+      {
+        "id": "kiwi",
+        "version": "15.8.4+neoforge",
+        "display_name": "Kiwi Library"
+      },
+      {
+        "id": "konkrete",
+        "version": "1.9.9",
+        "display_name": "Konkrete"
+      },
+      {
+        "id": "kotlinforforge",
+        "version": "5.11.0",
+        "display_name": "Kotlin For Forge"
+      },
+      {
+        "id": "kuma_api",
+        "version": "21.0.8",
+        "display_name": "KumaAPI"
+      },
+      {
+        "id": "lambdynlights",
+        "version": "4.8.8+1.21.1",
+        "display_name": "LambDynamicLights"
+      },
+      {
+        "id": "lambdynlights_api",
+        "version": "4.8.8+1.21.1",
+        "display_name": "LambDynamicLights (API)"
+      },
+      {
+        "id": "lambdynlights_runtime",
+        "version": "4.8.8+1.21.1",
+        "display_name": "LambDynamicLights (Runtime)"
+      },
+      {
+        "id": "letmedespawn",
+        "version": "1.5.0",
+        "display_name": "Let Me Despawn"
+      },
+      {
+        "id": "libraryferret",
+        "version": "4.0.0",
+        "display_name": "Library ferret"
+      },
+      {
+        "id": "lithium",
+        "version": "0.15.3+mc1.21.1",
+        "display_name": "Lithium"
+      },
+      {
+        "id": "lithostitched",
+        "version": "1.7.9",
+        "display_name": "Lithostitched"
+      },
+      {
+        "id": "lodestone",
+        "version": "1.8.2",
+        "display_name": "Lodestone"
+      },
+      {
+        "id": "lootr",
+        "version": "1.21.1-1.11.37.120",
+        "display_name": "Lootr"
+      },
+      {
+        "id": "midnightlib",
+        "version": "1.6.9",
+        "display_name": "MidnightLib"
+      },
+      {
+        "id": "minersdelight",
+        "version": "1.4.5",
+        "display_name": "Miners Delight"
+      },
+      {
+        "id": "modernfix",
+        "version": "5.27.12+mc1.21.1",
+        "display_name": "ModernFix"
+      },
+      {
+        "id": "modmenu",
+        "version": "11.0.1",
+        "display_name": "ModMenu (Connector Extras)"
+      },
+      {
+        "id": "moonlight",
+        "version": "1.21.1-3.0.17",
+        "display_name": "Moonlight Lib"
+      },
+      {
+        "id": "more_sounds",
+        "version": "1.21.x-0.3.0-beta",
+        "display_name": "More Sounds"
+      },
+      {
+        "id": "moredensityfunctions",
+        "version": "2.3.0",
+        "display_name": "MoreDensityFunctions"
+      },
+      {
+        "id": "mr_dungeons_andtaverns",
+        "version": "1-v4.4.4",
+        "display_name": "Dungeons and Taverns"
+      },
+      {
+        "id": "mr_lithosphere",
+        "version": "1.7",
+        "display_name": "Lithosphere"
+      },
+      {
+        "id": "mr_still_life",
+        "version": "1.0",
+        "display_name": "Still Life"
+      },
+      {
+        "id": "mru",
+        "version": "1.0.19+LTS+1.21.1+neoforge",
+        "display_name": "M.R.U"
+      },
+      {
+        "id": "mynethersdelight",
+        "version": "1.10.2",
+        "display_name": "My Nether's Delight"
+      },
+      {
+        "id": "naturalist",
+        "version": "1.0.2",
+        "display_name": "Naturalist"
+      },
+      {
+        "id": "neobeefix",
+        "version": "2.0.1",
+        "display_name": "Neo Bee Fix"
+      },
+      {
+        "id": "nerb",
+        "version": "0.4.3",
+        "display_name": "Not Enough Recipe Book"
+      },
+      {
+        "id": "netherite_horse_armor",
+        "version": "1.21.1-2.0a",
+        "display_name": "Netherite Horse Armor"
+      },
+      {
+        "id": "netherportalfix",
+        "version": "21.1.1",
+        "display_name": "NetherPortalFix"
+      },
+      {
+        "id": "noisium",
+        "version": "2.7.0+mc1.21-1.21.1",
+        "display_name": "Noisium"
+      },
+      {
+        "id": "numismatic_bounties",
+        "version": "2.0",
+        "display_name": "Numismatic Bounties"
+      },
+      {
+        "id": "numismatics",
+        "version": "1.0.20+neoforge-mc1.21.1",
+        "display_name": "Create: Numismatics"
+      },
+      {
+        "id": "octolib",
+        "version": "0.6.2",
+        "display_name": "OctoLib"
+      },
+      {
+        "id": "offroad",
+        "version": "1.3.0",
+        "display_name": "Create Offroad"
+      },
+      {
+        "id": "org_incendo_cloud_minecraft_modded_common_fabric_repack_",
+        "version": "2.0.0-beta.9",
+        "display_name": "cloud-minecraft-modded-common-fabric-repack"
+      },
+      {
+        "id": "packetfixer",
+        "version": "3.3.1",
+        "display_name": "PacketFixer"
+      },
+      {
+        "id": "percale",
+        "version": "1.0.0-beta.1",
+        "display_name": "Percale"
+      },
+      {
+        "id": "placebo",
+        "version": "9.9.1",
+        "display_name": "Placebo"
+      },
+      {
+        "id": "platform",
+        "version": "1.3.3",
+        "display_name": "Platform"
+      },
+      {
+        "id": "ponder",
+        "version": "1.0.82+mc1.21.1",
+        "display_name": "Ponder"
+      },
+      {
+        "id": "potionstacks",
+        "version": "1.0.0",
+        "display_name": "Potion Stacks"
+      },
+      {
+        "id": "prickle",
+        "version": "21.1.11",
+        "display_name": "PrickleMC"
+      },
+      {
+        "id": "pride",
+        "version": "1.2.4+1.21.1",
+        "display_name": "Pride Lib"
+      },
+      {
+        "id": "puzzleslib",
+        "version": "21.1.52",
+        "display_name": "Puzzles Lib"
+      },
+      {
+        "id": "quark",
+        "version": "4.1-480",
+        "display_name": "Quark"
+      },
+      {
+        "id": "quick_pack",
+        "version": "1.3.2",
+        "display_name": "quick-pack"
+      },
+      {
+        "id": "railways",
+        "version": "0.2.1+neoforge-mc1.21.1",
+        "display_name": "Create: Steam 'n' Rails 1.21.1"
+      },
+      {
+        "id": "rechiseled",
+        "version": "1.2.4",
+        "display_name": "Rechiseled"
+      },
+      {
+        "id": "rechiseled_chipped",
+        "version": "1.3",
+        "display_name": "Rechiseled: Chipped"
+      },
+      {
+        "id": "rechiseledcreate",
+        "version": "1.1.0",
+        "display_name": "Rechiseled: Create"
+      },
+      {
+        "id": "recipesforcreate",
+        "version": "1.2.1",
+        "display_name": "Recipes For Create"
+      },
+      {
+        "id": "regions_unexplored",
+        "version": "0.6.1",
+        "display_name": "Regions Unexplored"
+      },
+      {
+        "id": "reintegrated_chipped",
+        "version": "1.0.0",
+        "display_name": "Reintegrated Chipped"
+      },
+      {
+        "id": "resourcefulconfig",
+        "version": "3.0.11",
+        "display_name": "Resourcefulconfig"
+      },
+      {
+        "id": "resourcefullib",
+        "version": "3.0.12",
+        "display_name": "Resourceful Lib"
+      },
+      {
+        "id": "ritchiesprojectilelib",
+        "version": "2.1.2",
+        "display_name": "Ritchie's Projectile Library"
+      },
+      {
+        "id": "sable",
+        "version": "2.0.1",
+        "display_name": "Sable"
+      },
+      {
+        "id": "sablecompanion",
+        "version": "1.6.0",
+        "display_name": "Sable Companion"
+      },
+      {
+        "id": "sablephysicscompat",
+        "version": "1.3.0",
+        "display_name": "Sable: Physics Compat"
+      },
+      {
+        "id": "scholar",
+        "version": "1.2.0",
+        "display_name": "Scholar"
+      },
+      {
+        "id": "seamlesssleep",
+        "version": "2.5.3",
+        "display_name": "Seamless Sleep"
+      },
+      {
+        "id": "servercore",
+        "version": "1.5.17+1.21.1",
+        "display_name": "ServerCore"
+      },
+      {
+        "id": "simulated",
+        "version": "1.3.0",
+        "display_name": "Create Simulated"
+      },
+      {
+        "id": "sliceanddice",
+        "version": "4.2.4",
+        "display_name": "Create Slice & Dice"
+      },
+      {
+        "id": "smart_bounds",
+        "version": "1.0.0",
+        "display_name": "Create: Smart Bounds"
+      },
+      {
+        "id": "smarterfarmers",
+        "version": "1.21-2.2.4",
+        "display_name": "Smarter Farmers"
+      },
+      {
+        "id": "sound_physics_remastered",
+        "version": "1.21.1-1.5.1",
+        "display_name": "Sound Physics Remastered"
+      },
+      {
+        "id": "spruceui",
+        "version": "6.2.5+1.21.1",
+        "display_name": "SpruceUI"
+      },
+      {
+        "id": "squaremap",
+        "version": "1.3.2",
+        "display_name": "squaremap"
+      },
+      {
+        "id": "statuemenus",
+        "version": "21.1.0",
+        "display_name": "Statue Menus"
+      },
+      {
+        "id": "structure_layout_optimizer",
+        "version": "1.0.12",
+        "display_name": "Structure Layout Optimizer"
+      },
+      {
+        "id": "supermartijn642configlib",
+        "version": "1.1.8",
+        "display_name": "SuperMartijn642's Config Library"
+      },
+      {
+        "id": "supermartijn642corelib",
+        "version": "1.1.21",
+        "display_name": "SuperMartijn642's Core Lib"
+      },
+      {
+        "id": "supplementaries",
+        "version": "1.21.1-3.6.8",
+        "display_name": "Supplementaries"
+      },
+      {
+        "id": "t_and_t",
+        "version": "1.13.9",
+        "display_name": "Towns and Towers"
+      },
+      {
+        "id": "terrablender",
+        "version": "4.1.0.8",
+        "display_name": "TerraBlender"
+      },
+      {
+        "id": "trashslot",
+        "version": "21.1.11",
+        "display_name": "TrashSlot"
+      },
+      {
+        "id": "treechop",
+        "version": "0.19.3",
+        "display_name": "HT's TreeChop"
+      },
+      {
+        "id": "txnilib",
+        "version": "1.0.24",
+        "display_name": "TxniLib"
+      },
+      {
+        "id": "vanillabackport",
+        "version": "1.1.7.10",
+        "display_name": "VanillaBackport"
+      },
+      {
+        "id": "veil",
+        "version": "4.1.4",
+        "display_name": "Veil"
+      },
+      {
+        "id": "villagercurrency",
+        "version": "1.1.1",
+        "display_name": "Create: Numismatics: Villager Currency"
+      },
+      {
+        "id": "watchtower",
+        "version": "1.0.0",
+        "display_name": "Watchtower"
+      },
+      {
+        "id": "xaerolib",
+        "version": "1.1.15",
+        "display_name": "XaeroLib"
+      },
+      {
+        "id": "xaerominimap",
+        "version": "26.1.0",
+        "display_name": "Xaero's Minimap"
+      },
+      {
+        "id": "xaerotrainmap",
+        "version": "1.0.0",
+        "display_name": "Xaero Train Map"
+      },
+      {
+        "id": "xaeroworldmap",
+        "version": "1.41.0",
+        "display_name": "Xaero's World Map"
+      },
+      {
+        "id": "yeetusexperimentus",
+        "version": "87.0.0",
+        "display_name": "Yeetus Experimentus"
+      },
+      {
+        "id": "yet_another_config_lib_v3",
+        "version": "3.8.2+1.21.1-neoforge",
+        "display_name": "YetAnotherConfigLib"
+      },
+      {
+        "id": "yumi_mc_core",
+        "version": "1.0.0-beta.1+1.21.1",
+        "display_name": "Yumi Minecraft Libraries: Foundation"
+      },
+      {
+        "id": "yungsapi",
+        "version": "1.21.1-NeoForge-5.1.6",
+        "display_name": "YUNG's API"
+      },
+      {
+        "id": "yungsbridges",
+        "version": "1.21.1-NeoForge-5.1.1",
+        "display_name": "YUNG's Bridges"
+      },
+      {
+        "id": "yungsextras",
+        "version": "1.21.1-NeoForge-5.1.1",
+        "display_name": "YUNG's Extras"
+      },
+      {
+        "id": "zeta",
+        "version": "1.1-40",
+        "display_name": "Zeta"
+      },
+      {
+        "id": "zfastnoise",
+        "version": "1.0.11+2+1.21.1+neoforge",
+        "display_name": "Fast Noise Mod"
+      }
+    ]
+  },
+  "mod_issues": {
+    "updated_at": "2026-06-20T05:58:07Z",
+    "active_count": 2,
+    "entries": [
+      {
+        "id": "MOD-pride",
+        "mod_id": "pride",
+        "severity": "warning",
+        "time": "2026-06-20T05:29:07Z",
+        "title": "pride - failed to load",
+        "narrative": "Mod issue(s) detected: pride: pride may be a bad download — confirm by removing it and testing startup.",
+        "top_category": "mod_load_failed",
+        "source": "scan",
+        "resolved": false,
+        "hints": [
+          "Remove the jar, test startup, then reinstall a fresh download."
+        ],
+        "fix_steps": [
+          "Remove pride from mods/ and boot once to confirm."
+        ],
+        "summary": "The log says pride was found but could not be loaded. The log does not say why.",
+        "issue_steps": [
+          "Back up the server first.",
+          "Look at the log lines for pride and check that its jar is the right version for this game version."
+        ]
+      },
+      {
+        "id": "MOD-createaddition",
+        "mod_id": "createaddition",
+        "severity": "warning",
+        "time": "2026-06-20T05:29:07Z",
+        "title": "createaddition - 12 log errors (missing item)",
+        "narrative": "createaddition logged 12 errors, mostly recipes that name an item that is missing.",
+        "top_category": "recipe_missing_item",
+        "source": "scan",
+        "resolved": false,
+        "hints": [
+          "Check which mod adds the missing item."
+        ],
+        "reason_kind": "broken_recipe",
+        "reason_title": "Broken recipe or loot table in the mod",
+        "reason": "7 recipes or loot tables in createaddition could not load. The game skips them and loads the rest.",
+        "verdict": "tell_author",
+        "verdict_label": "Tell the mod author",
+        "reasons": [
+          {
+            "reason_kind": "broken_recipe",
+            "reason_title": "Broken recipe or loot table in the mod",
+            "reason": "7 recipes or loot tables in createaddition could not load. The game skips them and loads the rest.",
+            "verdict": "tell_author",
+            "verdict_label": "Tell the mod author",
+            "count": 7
+          },
+          {
+            "reason_kind": "version_mismatch",
+            "reason_title": "Two mods disagree on versions",
+            "reason": "createaddition names something that create does not have. The two versions do not match.",
+            "verdict": "tell_author",
+            "verdict_label": "Tell the mod author",
+            "count": 1,
+            "with": [
+              {
+                "name": "create",
+                "namespace": "create",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "display_name": "Create Crafts & Additions"
+      }
+    ]
+  },
+  "right_now": {
+    "updated_at": "2026-06-20T05:59:07Z",
+    "signals": [
+      {
+        "type": "lag",
+        "label": "1 active lag incident",
+        "severity": "warning",
+        "tab": "issues"
+      },
+      {
+        "type": "mod_errors",
+        "label": "3 mod log error groups",
+        "severity": "warning",
+        "tab": "mods"
+      },
+      {
+        "type": "join_clinic",
+        "label": "2 recent pack sync join failures",
+        "severity": "warning",
+        "detail": "SampleVisitor2 / SampleVisitor",
+        "tab": "session"
+      }
+    ]
+  },
+  "log_stale": {
+    "checked_at": "2026-06-20T05:59:07Z",
+    "active": false,
+    "gap_minutes": 5.2,
+    "last_mtime": "2026-06-20T06:53:30.047701811+01:00"
+  },
+  "backups_live": {
+    "updated_at": "2026-06-20T05:58:07Z",
+    "last_backup": {
+      "file": "2026-06-18_18-16-48.zip",
+      "path": "/srv/backups/example-server/2026-06-18_18-16-48.zip",
+      "mtime": 1781803277,
+      "size_mb": 14950,
+      "age_hours": 36.6
+    },
+    "inventory_summary": {
+      "file_count": 4,
+      "total_gb": 56.2
+    },
+    "inventory": [
+      {
+        "file": "2026-06-18_18-16-48.zip",
+        "path": "/srv/backups/example-server/2026-06-18_18-16-48.zip",
+        "size_mb": 14950,
+        "age_hours": 36.6,
+        "mtime": 1781803277,
+        "verify": {
+          "status": "verified",
+          "mode": "light",
+          "checked_at": "2026-06-20T00:59:07Z",
+          "findings": [
+            "archive_ok",
+            "has_level.dat",
+            "has_region_mca"
+          ]
+        },
+        "file_count": 61240,
+        "size_bytes": 15676211200
+      },
+      {
+        "file": "2026-06-17_01-06-30.zip",
+        "path": "/srv/backups/example-server/2026-06-17_01-06-30.zip",
+        "size_mb": 14234,
+        "age_hours": 77.8,
+        "mtime": 1781654900,
+        "verify": {
+          "status": "suspicious",
+          "mode": "light",
+          "checked_at": "2026-06-20T00:59:07Z",
+          "findings": [
+            "archive_ok",
+            "has_level.dat",
+            "missing:region_mca"
+          ]
+        },
+        "file_count": 58870,
+        "size_bytes": 14925430784
+      },
+      {
+        "file": "2026-06-16_01-06-30.zip",
+        "path": "/srv/backups/example-server/2026-06-16_01-06-30.zip",
+        "size_mb": 14100,
+        "age_hours": 101.8,
+        "mtime": 1781568500,
+        "verify": {
+          "status": "pending",
+          "mode": "light",
+          "findings": []
+        }
+      },
+      {
+        "file": "2026-06-20_08-00-00.zip",
+        "path": "/srv/backups/example-server/2026-06-20_08-00-00.zip",
+        "size_mb": 14300,
+        "mtime": 1781942347,
+        "age_unknown": true,
+        "verify": {
+          "status": "not_checked",
+          "mode": "light",
+          "checked_at": "2026-06-20T05:30:00Z",
+          "findings": [
+            "Could not read this backup to check it: the file is still being written."
+          ]
+        }
+      }
+    ]
+  },
+  "mods_inventory": {
+    "scanned_at": "2026-06-20T05:57:07Z",
+    "tldr": "1 added, 1 removed, 1 updated since last report",
+    "jar_count": 195,
+    "loader_hints": [
+      {
+        "jar": "sodium-fabric-0.5.11+mc1.21.jar",
+        "loader_hint": "fabric_in_neoforge_jar"
+      }
+    ],
+    "diff": {
+      "added": [
+        {
+          "jar": "create_ultimate_factory-2.2.4.jar",
+          "mod_id": "create_ultimate_factory",
+          "display_name": "Create: Ultimate Factory",
+          "version": "2.2.4",
+          "mtime": 1781934847,
+          "size": 1843217,
+          "change": "added"
+        }
+      ],
+      "removed": [
+        {
+          "jar": "clumps-neoforge-1.21.1-19.0.0.1.jar",
+          "mod_id": "clumps",
+          "display_name": "Clumps",
+          "version": "19.0.0.1",
+          "mtime": 1781390211,
+          "size": 43125,
+          "change": "removed"
+        }
+      ],
+      "changed": [
+        {
+          "jar": "create-6.0.10.jar",
+          "mod_id": "create",
+          "display_name": "Create",
+          "version": "6.0.10",
+          "mtime": 1781934847,
+          "size": 24310558,
+          "change": "changed",
+          "prev_version": "6.0.9",
+          "prev_jar": "create-6.0.9.jar",
+          "prev_size": 24297102,
+          "prev_mtime": 1781500321
+        }
+      ],
+      "drift": [],
+      "added_count": 1,
+      "removed_count": 1,
+      "changed_count": 1,
+      "drift_count": 0,
+      "has_changes": true
+    }
+  },
+  "disk_jump": {
+    "scanned_at": "2026-06-20T05:58:07Z",
+    "active": false,
+    "disk_use_pct": 82,
+    "baseline_disk_use_pct": 80.3,
+    "delta_pct": 1.7,
+    "delta_free_gb": 1.3
+  },
+  "external_kill": {
+    "detected_at": "2026-06-19T23:06:07Z",
+    "killed_at": "2026-06-19T20:29:07Z",
+    "failure_kind": "external_kill",
+    "subtype": "oom",
+    "confidence": "high",
+    "kernel_log_readable": true,
+    "display_label": "Killed by the OS out-of-memory killer",
+    "plain_english": "The server process was killed from outside the JVM by the OS or container out-of-memory killer. There is no Minecraft crash report because the process was terminated by the host, not by a mod exception.",
+    "likely_cause": "Container or host memory limit exceeded",
+    "fix_hints": [
+      "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
+      "Leave 1-2 GB above -Xmx for JVM overhead and the OS."
+    ],
+    "evidence": [
+      {
+        "file": "journalctl-k",
+        "line": null,
+        "quote": "Out of memory: Killed process 1234 (java) total-vm:8192000kB",
+        "time": "2026-06-19T20:29:09Z"
+      }
+    ],
+    "session_boot_at": "2026-06-19T23:05:07Z",
+    "recent": []
+  },
+  "mods_light": {
+    "updated_at": "2026-06-20T05:57:07Z",
+    "trigger": "jar_change",
+    "client_only_mods": [
+      {
+        "mod_id": "appleskin",
+        "version": "3.0.9+mc1.21",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Adds various food-related HUD improvements",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "AppleSkin",
+        "signals": [
+          "heuristic",
+          "toml"
+        ]
+      },
+      {
+        "mod_id": "connectorextras",
+        "version": "1.12.1+1.21.1",
+        "bucket": "test_remove",
+        "confidence": "low",
+        "reason": "'",
+        "removal_advice": "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.",
+        "display_name": "Connector Extras",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "connectorextras_emi_bridge",
+        "version": "1.12.1+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Typically client-only on a dedicated server",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Connector Extras EMI Bridge",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "connectorextras_jei_bridge",
+        "version": "1.12.1+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Typically client-only on a dedicated server",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Connector Extras JEI Bridge",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "connectorextras_kubejs_bridge",
+        "version": "1.12.1+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Typically client-only on a dedicated server",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Connector Extras KubeJS Bridge",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "connectorextras_modmenu_bridge",
+        "version": "1.12.1+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Typically client-only on a dedicated server",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Connector Extras ModMenu Bridge",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "connectorextras_pehkui_bridge",
+        "version": "1.12.1+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Typically client-only on a dedicated server",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Connector Extras Pehkui Bridge",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "connectorextras_rei_bridge",
+        "version": "1.12.1+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Typically client-only on a dedicated server",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Connector Extras REI Bridge",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "connectorextras_terrablender_bridge",
+        "version": "1.12.1+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Typically client-only on a dedicated server",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Connector Extras Terrablender Bridge",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "create",
+        "version": "6.0.10",
+        "bucket": "test_remove",
+        "confidence": "low",
+        "reason": "''Technology that empowers the player.''",
+        "removal_advice": "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.",
+        "display_name": "Create",
+        "signals": [
+          "heuristic"
+        ],
+        "dependents": [
+          "alloyed",
+          "cardboarded_conveynience",
+          "copycats",
+          "create_confectionery",
+          "create_connected",
+          "create_enchantment_industry",
+          "create_power_loader",
+          "create_submarine",
+          "createcasing",
+          "createdieselgenerators",
+          "createprism",
+          "createshufflefilter",
+          "dndecor",
+          "fxntstorage",
+          "interiors",
+          "numismatics",
+          "railways",
+          "sable",
+          "sliceanddice",
+          "supplementaries",
+          "xaerotrainmap"
+        ]
+      },
+      {
+        "mod_id": "emi",
+        "version": "1.1.24+1.21.1+neoforge",
+        "bucket": "test_remove",
+        "confidence": "low",
+        "reason": "'",
+        "removal_advice": "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.",
+        "display_name": "EMI",
+        "signals": [
+          "heuristic"
+        ],
+        "dependents": [
+          "emi_loot",
+          "extra_mod_integrations"
+        ]
+      },
+      {
+        "mod_id": "flywheel",
+        "version": "1.0.6",
+        "bucket": "test_remove",
+        "confidence": "low",
+        "reason": "Insufficient signals — test removal one mod at a time",
+        "removal_advice": "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.",
+        "display_name": "Flywheel",
+        "signals": [
+          "heuristic"
+        ],
+        "dependents": [
+          "dndecor",
+          "sable"
+        ]
+      },
+      {
+        "mod_id": "jade",
+        "version": "15.10.5+neoforge",
+        "bucket": "test_remove",
+        "confidence": "low",
+        "reason": "Minecraft mod shows what you are looking at. (Hwyla fork)",
+        "removal_advice": "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.",
+        "display_name": "Jade",
+        "signals": [
+          "heuristic"
+        ],
+        "dependents": [
+          "jadeaddons"
+        ]
+      },
+      {
+        "mod_id": "lambdynlights",
+        "version": "4.8.8+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "The most feature-complete dynamic lighting mod.",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "LambDynamicLights",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "lambdynlights_api",
+        "version": "4.8.8+1.21.1",
+        "bucket": "test_remove",
+        "confidence": "low",
+        "reason": "Insufficient signals — test removal one mod at a time",
+        "removal_advice": "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.",
+        "display_name": "LambDynamicLights (API)",
+        "signals": [
+          "heuristic"
+        ],
+        "dependents": [
+          "naturalist"
+        ]
+      },
+      {
+        "mod_id": "lambdynlights_runtime",
+        "version": "4.8.8+1.21.1",
+        "bucket": "test_remove",
+        "confidence": "low",
+        "reason": "Insufficient signals — test removal one mod at a time",
+        "removal_advice": "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.",
+        "display_name": "LambDynamicLights (Runtime)",
+        "signals": [
+          "heuristic"
+        ],
+        "dependents": [
+          "lambdynlights"
+        ]
+      },
+      {
+        "mod_id": "modmenu",
+        "version": "11.0.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Mod list menu — client UI only",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "ModMenu (Connector Extras)",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "ponder",
+        "version": "1.0.82+mc1.21.1",
+        "bucket": "uncertain",
+        "confidence": "medium",
+        "reason": "Other mods depend on this jar — review dependents before removing.",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Ponder",
+        "signals": [
+          "heuristic"
+        ],
+        "dependents": [
+          "create_submarine",
+          "dndecor"
+        ]
+      },
+      {
+        "mod_id": "sound_physics_remastered",
+        "version": "1.21.1-1.5.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "''Provides realistic sound attenuation, reverberation, and absorption through blocks.''",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Sound Physics Remastered",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "spruceui",
+        "version": "6.2.5+1.21.1",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Typically client-only on a dedicated server",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "SpruceUI",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "statuemenus",
+        "version": "21.1.0",
+        "bucket": "uncertain",
+        "confidence": "medium",
+        "reason": "Other mods depend on this jar — review dependents before removing.",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Statue Menus",
+        "signals": [
+          "heuristic"
+        ],
+        "dependents": [
+          "armorstatues"
+        ]
+      },
+      {
+        "mod_id": "trashslot",
+        "version": "21.1.11",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "''Adds a trash slot to the inventory screen that allows deletion of unwanted items.''",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "TrashSlot",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "veil",
+        "version": "4.1.4",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Client rendering/shaders",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Veil",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "xaerolib",
+        "version": "1.1.15",
+        "bucket": "test_remove",
+        "confidence": "low",
+        "reason": "Insufficient signals — test removal one mod at a time",
+        "removal_advice": "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.",
+        "display_name": "XaeroLib",
+        "signals": [
+          "heuristic"
+        ]
+      },
+      {
+        "mod_id": "xaerominimap",
+        "version": "26.1.0",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "Minimap UI — client only on dedicated servers",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Xaero's Minimap",
+        "signals": [
+          "heuristic",
+          "toml"
+        ]
+      },
+      {
+        "mod_id": "xaerotrainmap",
+        "version": "1.0.0",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "''Adds train map to xaero's world map just like in journey map''",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Xaero Train Map",
+        "signals": [
+          "heuristic",
+          "toml"
+        ]
+      },
+      {
+        "mod_id": "xaeroworldmap",
+        "version": "1.41.0",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "World map UI — client only on dedicated servers",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Xaero's World Map",
+        "signals": [
+          "heuristic",
+          "toml"
+        ],
+        "dependents": [
+          "xaerotrainmap"
+        ]
+      },
+      {
+        "mod_id": "yeetusexperimentus",
+        "version": "87.0.0",
+        "bucket": "likely_removable",
+        "confidence": "medium",
+        "reason": "'",
+        "removal_advice": "Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.",
+        "display_name": "Yeetus Experimentus",
+        "signals": [
+          "heuristic"
+        ]
+      }
+    ],
+    "client_only_mods_summary": {
+      "detected": 28,
+      "likely_removable_count": 18,
+      "test_remove_count": 8,
+      "client_warning_count": 541
+    }
+  },
+  "silent_fails": {
+    "scanned_at": "2026-06-20T05:44:07Z",
+    "new_count": 2,
+    "entries": [
+      {
+        "key": "kubejs|kubejs/server_scripts/machines.js:42",
+        "kind": "kubejs",
+        "severity": "warning",
+        "title": "KubeJS script error",
+        "path": "kubejs/server_scripts/machines.js",
+        "line": 42,
+        "sample_line": "[Server thread/ERROR] [KubeJS Server/]: Error running event handler (kubejs/server_scripts/machines.js:42): thermal:machine_furnace is not a valid recipe",
+        "first_seen": "2026-06-20T05:24:07Z",
+        "first_seen_epoch": 1781933047,
+        "last_seen": "2026-06-20T05:44:07Z",
+        "last_seen_epoch": 1781934247
+      },
+      {
+        "key": "reload_failed|abcdef01",
+        "kind": "reload_failed",
+        "severity": "info",
+        "title": "/reload command failed",
+        "sample_line": "[Server thread/ERROR]: Failed to execute reload",
+        "first_seen": "2026-06-20T05:34:07Z",
+        "first_seen_epoch": 1781933647,
+        "last_seen": "2026-06-20T05:44:07Z",
+        "last_seen_epoch": 1781934247
+      }
+    ]
+  },
+  "join_clinic": {
+    "scanned_at": "2026-06-20T05:58:07Z",
+    "new_count": 2,
+    "entries": [
+      {
+        "key": "mismatched_channel|SampleVisitor2|create,flywheel",
+        "kind": "mismatched_channel",
+        "platform": "neoforge",
+        "player": "SampleVisitor2",
+        "time": "2026-06-20T05:39:07Z",
+        "confidence": "high",
+        "reason": "mismatched channels",
+        "missing": [
+          {
+            "mod_id": "create",
+            "server_version": "6.0.0",
+            "display_name": "Create"
+          },
+          {
+            "mod_id": "flywheel",
+            "server_version": "1.0.0",
+            "display_name": "Flywheel"
+          }
+        ],
+        "extra": [],
+        "wrong_version": [],
+        "suppressed_client_only": [],
+        "vs_known_good": false,
+        "fix_copy": "Hey SampleVisitor2 - install create and flywheel.",
+        "sample_line": "SampleVisitor2 lost connection: mismatched channels: [create:main, flywheel:network]"
+      },
+      {
+        "key": "missing_mod|SampleVisitor|create,jei",
+        "kind": "missing_mod",
+        "platform": "neoforge",
+        "player": "SampleVisitor",
+        "time": "2026-06-20T05:34:07Z",
+        "confidence": "high",
+        "reason": "Mod Rejection: Missing required mods: [create, jei]",
+        "sample_line": "SampleVisitor lost connection: Mod Rejection: Missing required mods: [create, jei]",
+        "missing": [
+          {
+            "mod_id": "create",
+            "server_version": "6.0.0",
+            "display_name": "Create"
+          },
+          {
+            "mod_id": "jei",
+            "server_version": "19.21.1.247",
+            "display_name": "JEI"
+          }
+        ],
+        "extra": [],
+        "wrong_version": [],
+        "suppressed_client_only": [],
+        "vs_known_good": false,
+        "fix_copy": "Hey SampleVisitor - install create and jei on your client."
+      }
+    ]
+  },
+  "world_pressure": {
+    "updated_at": "2026-06-20T05:58:07Z",
+    "census_at": "2026-06-20T05:57:55Z",
+    "learning": false,
+    "correlated_with_mspt": false,
+    "classifiers": [
+      {
+        "kind": "pregen_active",
+        "dimension": "minecraft:overworld",
+        "sustained_scans": 6,
+        "first_seen": "2026-06-20T05:14:07Z",
+        "last_seen": "2026-06-20T05:53:25Z",
+        "headline": "Pregen running in Overworld",
+        "detail": "Chunky was at 43.54% (rate 12.5 chunks/s) when the server hung.",
+        "evidence": {
+          "loaded_chunks": 3221
+        },
+        "next_steps": [
+          "Pause the Chunky task and watch MSPT before resuming",
+          "Capture a Spark profile during pregen to see what blocks the tick"
+        ]
+      }
+    ],
+    "streaks": {
+      "pregen_active:minecraft:overworld": 6
+    },
+    "dimensions": [
+      {
+        "id": "minecraft:overworld",
+        "label": "Overworld",
+        "entities": 67,
+        "items": 0,
+        "living": 1,
+        "loaded_chunks": 3221,
+        "spawn_chunks": 0,
+        "forced_chunks": 0,
+        "mod_forced_chunks": 0,
+        "players": 0,
+        "unattended": true,
+        "top_types": [
+          {
+            "type": "minecraft:marker",
+            "count": 65
+          },
+          {
+            "type": "minecraft:trident",
+            "count": 1
+          },
+          {
+            "type": "minecraft:elder_guardian",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "minecraft:the_nether",
+        "label": "Nether",
+        "entities": 0,
+        "items": 0,
+        "living": 0,
+        "loaded_chunks": 0,
+        "spawn_chunks": 0,
+        "forced_chunks": 0,
+        "mod_forced_chunks": 0,
+        "players": 0,
+        "unattended": true,
+        "top_types": []
+      },
+      {
+        "id": "minecraft:the_end",
+        "label": "The End",
+        "entities": 0,
+        "items": 0,
+        "living": 0,
+        "loaded_chunks": 0,
+        "spawn_chunks": 0,
+        "forced_chunks": 0,
+        "mod_forced_chunks": 0,
+        "players": 0,
+        "unattended": true,
+        "top_types": []
+      },
+      {
+        "id": "deeperdarker:otherside",
+        "label": "Otherside",
+        "entities": 0,
+        "items": 0,
+        "living": 0,
+        "loaded_chunks": 0,
+        "spawn_chunks": 0,
+        "forced_chunks": 0,
+        "mod_forced_chunks": 0,
+        "players": 0,
+        "unattended": true,
+        "top_types": []
+      }
+    ]
+  },
+  "issues_live": [
+    {
+      "id": "issue.mod.wrong-loader.sodium-fabric-0-5-11-mc1-21-jar",
+      "key": "issue.mod.wrong-loader.sodium-fabric-0-5-11-mc1-21-jar",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "2026-06-20T05:54:07Z",
+      "last_seen": "2026-06-20T05:58:07Z",
+      "evidence_fingerprint": "issue.mod.wrong-loader",
+      "source": "ops",
+      "message": "`sodium-fabric-0.5.11+mc1.21.jar` is a Fabric or Quilt mod. NeoForge will not load it.",
+      "evidence_refs": [
+        "ops:mods_inventory"
+      ],
+      "fix_steps": [
+        "Find the NeoForge version of this mod, or remove the jar.",
+        "If you use a Fabric bridge such as Sinytra Connector, this jar may be meant to be there."
+      ],
+      "rule_id": "issue.mod.wrong-loader",
+      "rule_source": "builtin",
+      "rule_priority": 100,
+      "window": "live"
+    },
+    {
+      "id": "issue.crash.report-waiting",
+      "key": "issue.crash.report-waiting",
+      "severity": "critical",
+      "status": "open",
+      "first_seen": "2026-06-20T05:53:26Z",
+      "last_seen": "2026-06-20T05:58:07Z",
+      "evidence_fingerprint": "issue.crash.report-waiting",
+      "source": "ops",
+      "message": "New crash report(s) in lookback window: 1 not reviewed yet.",
+      "evidence_refs": [
+        "ops:crashes"
+      ],
+      "fix_steps": [
+        "Open Crashes and review the newest report."
+      ],
+      "rule_id": "issue.crash.report-waiting",
+      "rule_source": "builtin",
+      "rule_priority": 100,
+      "window": "report",
+      "legacy_key": "CRASH_REPORT"
+    },
+    {
+      "id": "issue.external.oom",
+      "key": "issue.external.oom",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "2026-06-19T23:06:07Z",
+      "last_seen": "2026-06-20T05:58:07Z",
+      "evidence_fingerprint": "issue.external.oom|2026-06-19T20:29:07Z",
+      "source": "ops",
+      "message": "Previous session was killed by the OS out-of-memory killer.",
+      "evidence_refs": [
+        "ops:external_kill"
+      ],
+      "fix_steps": [
+        "Raise the host memory limit or lower -Xmx."
+      ],
+      "rule_id": "issue.external.oom",
+      "rule_source": "builtin",
+      "rule_priority": 100,
+      "legacy_key": "EXTERNAL_KILL:oom"
+    },
+    {
+      "id": "issue.join.mismatched-channel.samplevisitor2",
+      "key": "issue.join.mismatched-channel.samplevisitor2",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "2026-06-20T05:39:07Z",
+      "last_seen": "2026-06-20T05:39:07Z",
+      "evidence_fingerprint": "issue.join.mismatched-channel",
+      "source": "ops",
+      "message": "SampleVisitor2 could not join: mismatched channels.",
+      "evidence_refs": [
+        "ops:join_clinic"
+      ],
+      "fix_steps": [
+        "Send the player the missing mod list from the Join clinic."
+      ],
+      "rule_id": "issue.join.mismatched-channel",
+      "rule_source": "builtin",
+      "rule_priority": 100,
+      "players": [
+        "SampleVisitor2"
+      ],
+      "legacy_key": "JOIN_SYNC:mismatched_channel|create,flywheel"
+    },
+    {
+      "id": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+      "key": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "2026-06-20T05:24:07Z",
+      "last_seen": "2026-06-20T05:44:07Z",
+      "evidence_fingerprint": "issue.script.kubejs",
+      "source": "ops",
+      "message": "KubeJS script error in kubejs/server_scripts/machines.js:42",
+      "evidence_refs": [
+        "ops:silent_fails"
+      ],
+      "fix_steps": [
+        "Open the script and fix the recipe id."
+      ],
+      "rule_id": "issue.script.kubejs",
+      "rule_source": "builtin",
+      "rule_priority": 100
+    },
+    {
+      "id": "STORAGE_FALLBACK",
+      "key": "STORAGE_FALLBACK",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "2026-06-20T05:53:26Z",
+      "last_seen": "2026-06-20T05:58:07Z",
+      "evidence_fingerprint": "storage:49865cd4c10ca9a6431d18c26f60bd1e6e0d19bc81e8410f58442ae6800e9124",
+      "source": "ops",
+      "message": "WatchTower found a database it did not make, so it used that database and did not copy the JSON files into it. The JSON files are still in the watchtower folder.",
+      "evidence_refs": [
+        "storage:boot_notice"
+      ],
+      "fix_steps": [
+        "Open the storage settings or watchtower.conf to see which engine is in use."
+      ]
+    },
+    {
+      "id": "issue.mod.createaddition",
+      "key": "issue.mod.createaddition",
+      "severity": "warning",
+      "status": "open",
+      "first_seen": "2026-06-20T05:54:07Z",
+      "last_seen": "2026-06-20T05:58:07Z",
+      "evidence_fingerprint": "issue.mod",
+      "source": "ops",
+      "message": "createaddition - 12 log errors (missing item): createaddition logged 12 errors, mostly recipes that name an item that is missing.",
+      "evidence_refs": [
+        "ops:mod_issues"
+      ],
+      "fix_steps": [
+        "Check which mod adds the missing item."
+      ],
+      "rule_id": "issue.mod",
+      "rule_source": "builtin",
+      "rule_priority": 100,
+      "window": "live",
+      "reason_kind": "broken_recipe",
+      "verdict": "tell_author"
+    }
+  ],
+  "issues_live_updated_at": "2026-06-20T05:58:07Z"
+}

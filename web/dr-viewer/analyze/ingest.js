@@ -2,6 +2,9 @@
  * Normalize user file picks into a bundle for analysis.
  */
 
+import { PACK_COPY_PATH, readPackCopy } from './rulebook/bundleSource.js';
+import { mapRow } from './legacyKindMap.js';
+
 const LOG_RE = /\.log$/i;
 const CRASH_RE = /crash-reports[/\\].+\.txt$/i;
 const MOD_RE = /mods[/\\].+\.jar$/i;
@@ -58,7 +61,7 @@ export async function ingestFileList(files) {
  * @param {ArrayBuffer} zipBuffer
  */
 export async function ingestZip(zipBuffer) {
-  const { unzipSync } = await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');
+  const { unzipSync, gunzipSync } = await import('../vendor/fflate/fflate.esm.js');
   const files = unzipSync(new Uint8Array(zipBuffer));
   const bundle = { logs: [], crashes: [], mods: [], priorFacts: null };
   const now = Math.floor(Date.now() / 1000);
@@ -79,6 +82,22 @@ export async function ingestZip(zipBuffer) {
         bundle.priorFacts = JSON.parse(text);
       } catch {
         /* skip */
+      }
+    } else if (rel === 'watchtower.conf' || rel.endsWith('/watchtower.conf')) {
+      bundle.confText = text;
+      bundle.confFromPack = false;
+    } else if (rel === 'conf-redacted.conf' || rel.endsWith('/conf-redacted.conf')) {
+      // A support pack carries the conf as watchtower/conf-redacted.conf (secrets masked,
+      // numbers kept). A real watchtower.conf in the same zip wins.
+      if (bundle.confText == null || bundle.confFromPack) {
+        bundle.confText = text;
+        bundle.confFromPack = true;
+      }
+    } else if (rel === PACK_COPY_PATH || rel.endsWith('/' + PACK_COPY_PATH)) {
+      try {
+        bundle.rulebookCopy = readPackCopy(data, gunzipSync);
+      } catch {
+        /* an unreadable copy is ignored; the shipped rulebook is used */
       }
     }
   }
@@ -139,6 +158,9 @@ export function parseFactsJson(text) {
   if (!data.health || typeof data.health !== 'object' || Array.isArray(data.health)) {
     throw new Error('Missing health object — is this a Watchtower facts file?');
   }
+  // Old saved crash rows with kinds oom / mod_load read as their new kinds. The input text is not changed.
+  const summaries = data.optional?.crash_summaries;
+  if (Array.isArray(summaries)) data.optional.crash_summaries = summaries.map(mapRow);
   return data;
 }
 

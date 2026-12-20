@@ -1,0 +1,34 @@
+{
+  "advisor": "restart_hygiene",
+  "input": {
+    "enabled": true,
+    "now": "2026-07-28T19:00:00Z",
+    "uptime_sec": 136800,
+    "current_stats": {
+      "sample_minutes": 720,
+      "gc_pause_pct_avg": 4.2,
+      "heap_pressure_pct_p95": 71
+    },
+    "prior_stats": {
+      "sample_minutes": 720,
+      "gc_pause_pct_avg": 2.8,
+      "heap_pressure_pct_p95": 69
+    },
+    "hour_of_week": [
+      {
+        "dow": 3,
+        "hour_utc": 3,
+        "avg_players": 0.2,
+        "avg_mspt": 24,
+        "sample_minutes": 42
+      },
+      {
+        "dow": 3,
+        "hour_utc": 4,
+        "avg_players": 0.2,
+        "avg_mspt": 24,
+        "sample_minutes": 42
+      }
+    ]
+  }
+}

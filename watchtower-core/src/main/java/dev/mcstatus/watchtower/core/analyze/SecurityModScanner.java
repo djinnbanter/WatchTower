@@ -2,6 +2,7 @@ package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 
 /**
  * Denylist scan for known malicious / backdoor mods (CA IrlandaCore).
@@ -9,15 +10,13 @@ import com.google.gson.JsonObject;
  */
 public final class SecurityModScanner {
 
-    private static final String[] DENYLIST = {"irlandacore"};
-
     private SecurityModScanner() {
     }
 
-    public static JsonArray scan(JsonArray mods) {
+    public static JsonArray scan(JsonArray mods, LimitResolver limits) {
         JsonArray out = new JsonArray();
-        ModListGate gate = ModListGate.fromMods(mods);
-        for (String id : DENYLIST) {
+        ModListGate gate = ModListGate.fromMods(mods, limits);
+        for (String id : limits.list("list.mods.security_denylist")) {
             if (!gate.requiresMod(id)) {
                 continue;
             }

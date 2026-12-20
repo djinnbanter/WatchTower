@@ -3,7 +3,10 @@
  * Scores mods for client-only likelihood using heuristics, TOML text, log warnings,
  * and dependency-graph protection (Create ecosystem + BFS depth 6).
  */
+import { isClientOnlyRow } from './modErrorCategory.js';
 
+// These literals are the fallback for a bundle that has no lists block. The rulebook's list.mods.* lists
+// win when present (useModLists). modLists.test.mjs pins them equal to rulebook/lists/*.yaml.
 export const SERVER_REQUIRED_IDS = new Set(['create', 'flywheel', 'registrate']);
 
 export const CREATE_ECOSYSTEM_IDS = new Set(['ponder', 'flywheel', 'registrate']);
@@ -11,25 +14,66 @@ export const CREATE_ECOSYSTEM_IDS = new Set(['ponder', 'flywheel', 'registrate']
 export const HYBRID_IDS = new Set(['xaerominimap', 'xaeroworldmap', 'xaerotrainmap']);
 
 export const LIKELY_REMOVABLE_IDS = new Set([
-  'modmenu', 'appleskin',
-  'lambdynlights', 'veil', 'spruceui', 'yeetusexperimentus',
-  'sound_physics_remastered', 'statuemenus', 'trashslot',
+  'modmenu',
+  'lambdynlights', 'spruceui', 'yeetusexperimentus',
+  'sound_physics_remastered', 'statuemenus', 'bocchud', 'smithingtemplateviewer', 'irisflw',
+  'sodium', 'embeddium', 'iris', 'oculus', 'flerovium', 'sodiumextra', 'reeses_sodium_options', 'sodiumdynamiclights',
+  'entityculling', 'immediatelyfast', 'dynamic_fps',
 ]);
 
+// The server libraries (patchouli, moonlight and others) are in list.mods.server_library: blame reads them, this scorer does not.
 export const LIBRARY_IDS = new Set([
-  'xaerolib', 'lambdynlights_api', 'lambdynlights_runtime', 'connectorextras',
+  'xaerolib', 'lambdynlights_api', 'lambdynlights_runtime', 'athena',
 ]);
 
-export const UNCERTAIN_IDS = new Set(['emi', 'jade', 'jei', 'rei']);
+export const UNCERTAIN_IDS = new Set(['emi', 'jade', 'jei', 'rei', 'veil']);
 
 export const EXCLUDE_IDS = new Set([
   'minecraft', 'neoforge', 'forge', 'fabric_api', 'forgified_fabric_api',
   'cloth_config', 'yet_another_config_lib_v3', 'c2me_client_uncapvd',
 ]);
 
+/** Which set the scorer reads. The module literals until useModLists gives it the bundle's lists. */
+const ACTIVE = {
+  SERVER_REQUIRED_IDS, CREATE_ECOSYSTEM_IDS, HYBRID_IDS, LIKELY_REMOVABLE_IDS, LIBRARY_IDS, UNCERTAIN_IDS, EXCLUDE_IDS,
+};
+
+/** Rulebook list name for each set, in the order of the literals above. */
+export const LIST_NAMES = {
+  SERVER_REQUIRED_IDS: 'list.mods.server_required',
+  CREATE_ECOSYSTEM_IDS: 'list.mods.create_ecosystem',
+  HYBRID_IDS: 'list.mods.hybrid',
+  LIKELY_REMOVABLE_IDS: 'list.mods.client_only',
+  LIBRARY_IDS: 'list.mods.library',
+  UNCERTAIN_IDS: 'list.mods.client_uncertain',
+  EXCLUDE_IDS: 'list.mods.excluded',
+};
+
+const LITERALS = {
+  SERVER_REQUIRED_IDS, CREATE_ECOSYSTEM_IDS, HYBRID_IDS, LIKELY_REMOVABLE_IDS, LIBRARY_IDS, UNCERTAIN_IDS, EXCLUDE_IDS,
+};
+
+/** True when the id is on the built-in client-only list (the Java side is ModListGate.isBuiltinClientOnly). */
+export function isBuiltinClientOnly(id) {
+  return id != null && ACTIVE.LIKELY_REMOVABLE_IDS.has(String(id).toLowerCase());
+}
+
+/**
+ * Point the scorer at a rulebook bundle's lists (the bundle's `lists` block, name to items). A set whose
+ * list is missing keeps its literal. Pass nothing to go back to the literals. Ids are lower-cased.
+ */
+export function useModLists(lists) {
+  for (const [key, listName] of Object.entries(LIST_NAMES)) {
+    const items = lists && Array.isArray(lists[listName]) ? lists[listName] : null;
+    ACTIVE[key] = items ? new Set(items.map((x) => String(x).toLowerCase())) : LITERALS[key];
+  }
+}
+
+
 const PROTECTION_DEPTH = 6;
 const TEST_REMOVE_ADVICE =
-  "We're not sure — remove from server mods/ one at a time, restart, and watch for errors before deleting from the pack.";
+  'WatchTower is not sure about this mod, and it can stay. Optional: back up the server first, then try without it, restart and watch for errors.';
+const CONTENT_REASON = 'Adds blocks or items to the world — removing it deletes them. Review before removing.';
 const HYBRID_REASON =
   'Client map UI — some packs sync waypoints via an optional server component. Verify before removing.';
 
@@ -137,7 +181,7 @@ export function buildDependencyGraph(mods) {
 }
 
 function isExcluded(id) {
-  if (EXCLUDE_IDS.has(id)) return true;
+  if (ACTIVE.EXCLUDE_IDS.has(id)) return true;
   const low = id.toLowerCase();
   return low.startsWith('fabric_') && !low.includes('bridge');
 }
@@ -151,12 +195,12 @@ function protectedIds(mods, graph) {
   for (const mod of mods || []) {
     const id = mod?.id;
     if (!id) continue;
-    if (SERVER_REQUIRED_IDS.has(id)) seeds.add(id);
+    if (ACTIVE.SERVER_REQUIRED_IDS.has(id)) seeds.add(id);
   }
   if (modPresent(mods, 'create')) {
     for (const mod of mods || []) {
       const id = mod?.id;
-      if (id && CREATE_ECOSYSTEM_IDS.has(id)) seeds.add(id);
+      if (id && ACTIVE.CREATE_ECOSYSTEM_IDS.has(id)) seeds.add(id);
     }
   }
   return graph.expandProtected(seeds, PROTECTION_DEPTH);
@@ -187,12 +231,11 @@ function logWarningsByMod(optional) {
 function clientWarningCount(optional) {
   const rows = optional?.mod_log_errors;
   if (!Array.isArray(rows)) return 0;
+  let sum = 0;
   for (const row of rows) {
-    if (row?.mod_id === 'client_noise') {
-      return typeof row.total === 'number' ? row.total : 0;
-    }
+    if (isClientOnlyRow(row)) sum += typeof row.total === 'number' ? row.total : 0;
   }
-  return 0;
+  return sum;
 }
 
 function mentionsClient(text) {
@@ -204,16 +247,16 @@ function mentionsClient(text) {
 }
 
 function bucketForKnown(id) {
-  if (LIBRARY_IDS.has(id)) return BUCKET.CLIENT_LIBRARY;
-  if (UNCERTAIN_IDS.has(id) || HYBRID_IDS.has(id) || id === 'ponder') return BUCKET.UNCERTAIN;
+  if (ACTIVE.LIBRARY_IDS.has(id)) return BUCKET.CLIENT_LIBRARY;
+  if (ACTIVE.UNCERTAIN_IDS.has(id) || ACTIVE.HYBRID_IDS.has(id) || id === 'ponder') return BUCKET.UNCERTAIN;
   return BUCKET.LIKELY_REMOVABLE;
 }
 
 function heuristicBucket(id, mod) {
   if (mod?.client_only === true) return bucketForKnown(id);
-  if (LIKELY_REMOVABLE_IDS.has(id)) return BUCKET.LIKELY_REMOVABLE;
-  if (LIBRARY_IDS.has(id)) return BUCKET.CLIENT_LIBRARY;
-  if (UNCERTAIN_IDS.has(id) || id === 'ponder') return BUCKET.UNCERTAIN;
+  if (ACTIVE.LIKELY_REMOVABLE_IDS.has(id)) return BUCKET.LIKELY_REMOVABLE;
+  if (ACTIVE.LIBRARY_IDS.has(id)) return BUCKET.CLIENT_LIBRARY;
+  if (ACTIVE.UNCERTAIN_IDS.has(id) || id === 'ponder') return BUCKET.UNCERTAIN;
   const low = id.toLowerCase();
   if (low.startsWith('fabric_') || low.startsWith('connectorextras_')) {
     if (low.includes('energy_bridge')) return null;
@@ -224,7 +267,7 @@ function heuristicBucket(id, mod) {
     return BUCKET.CLIENT_LIBRARY;
   }
   if (low.includes('minimap') || low.includes('worldmap') || low.includes('dynlights')
-    || low.includes('modmenu') || low.includes('appleskin')) {
+    || low.includes('modmenu')) {
     return BUCKET.LIKELY_REMOVABLE;
   }
   if (low.endsWith('_client') || low.includes('client_')) return BUCKET.CLIENT_LIBRARY;
@@ -234,7 +277,7 @@ function heuristicBucket(id, mod) {
 function removalAdviceFor(bucket) {
   switch (bucket) {
     case BUCKET.LIKELY_REMOVABLE:
-      return 'Safe to remove from server mods/ on a dedicated host — keep a backup of the jar.';
+      return 'A client-only mod that loads fine can stay. Optional: if no other mod needs it, back up the server first, then remove its jar from the server mods/ folder.';
     case BUCKET.CLIENT_LIBRARY:
       return 'Do not remove unless you know no other mods need it.';
     case BUCKET.UNCERTAIN:
@@ -249,15 +292,13 @@ function removalAdviceFor(bucket) {
 }
 
 function reasonFor(id, bucket, mod, warnCount) {
-  if (bucket === BUCKET.UNCERTAIN && HYBRID_IDS.has(id)) return HYBRID_REASON;
+  if (bucket === BUCKET.UNCERTAIN && ACTIVE.HYBRID_IDS.has(id)) return HYBRID_REASON;
   const desc = mod?.description;
   if (desc && String(desc).trim() && String(desc).length <= 120) return desc;
   switch (bucket) {
     case BUCKET.LIKELY_REMOVABLE:
       if (id === 'modmenu') return 'Mod list menu — client UI only';
-      if (id === 'appleskin') return 'Hunger/saturation HUD — client only';
       if (id === 'lambdynlights') return 'Dynamic lights — client rendering';
-      if (id === 'veil') return 'Client rendering/shaders';
       return warnCount > 0
         ? `Client classes referenced in logs (${warnCount} warnings)`
         : 'Typically client-only on a dedicated server';
@@ -281,7 +322,7 @@ function scoreMod(id, mod, logWarnings, _graph, scan = null) {
   const signals = [];
   let points = 0;
 
-  if (HYBRID_IDS.has(id)) {
+  if (ACTIVE.HYBRID_IDS.has(id)) {
     signals.push('heuristic');
     return {
       bucket: BUCKET.UNCERTAIN,
@@ -378,6 +419,7 @@ function toEntry(id, mod, score, graph) {
   if (mod?.display_name && String(mod.display_name).trim()) {
     entry.display_name = mod.display_name;
   }
+  if (mod?.registers_content === true) entry.registers_content = true;
   const dependents = graph.dependentsOf(id);
   if (dependents.length) entry.dependents = dependents;
   return entry;
@@ -421,8 +463,8 @@ export function applyModSideScoring(optional) {
 
     if (protectedSet.has(id)) {
       const signals = [];
-      if (SERVER_REQUIRED_IDS.has(id)) signals.push('SERVER_REQUIRED_IDS');
-      else if (CREATE_ECOSYSTEM_IDS.has(id) && modPresent(mods, 'create')) signals.push('ecosystem:create');
+      if (ACTIVE.SERVER_REQUIRED_IDS.has(id)) signals.push('SERVER_REQUIRED_IDS');
+      else if (ACTIVE.CREATE_ECOSYSTEM_IDS.has(id) && modPresent(mods, 'create')) signals.push('ecosystem:create');
       else signals.push('dependent_of:create');
       writeModFields(mod, BUCKET.SERVER_REQUIRED, signals, graph.dependentsCount(id));
       continue;
@@ -439,6 +481,17 @@ export function applyModSideScoring(optional) {
         bucket: BUCKET.UNCERTAIN,
         confidence: CONFIDENCE.MEDIUM,
         reason: 'Other mods depend on this jar — review dependents before removing.',
+      };
+    }
+
+    if (score.bucket === BUCKET.LIKELY_REMOVABLE && mod?.registers_content === true) {
+      score = {
+        ...score,
+        bucket: BUCKET.UNCERTAIN,
+        confidence: CONFIDENCE.MEDIUM,
+        signals: [...score.signals, 'registers_content'],
+        reason: CONTENT_REASON,
+        removalAdvice: removalAdviceFor(BUCKET.UNCERTAIN),
       };
     }
 

@@ -1,0 +1,25 @@
+# More than half of the minutes missed the warn limits for tick speed or tick time, and more than one did.
+id: spark.timeline.sustained-lag
+shows_on: advice
+priority: 200
+replaces: spark.timeline.isolated-lag
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.timeline.breached_windows
+      above: 1
+    - fact: spark.timeline.breached_majority
+      above: 0
+result:
+  verdict: sustained_lag
+  severity: warning
+  data:
+    family: spark.timeline-lag
+text:
+  title: Lag lasted through the capture
+  summary: "Most minutes of the capture missed the tick target."
+tests:
+  - must_match: [spark-lag-sustained]
+  - must_not_match: [spark-lag-calm]

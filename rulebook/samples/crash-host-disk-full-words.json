@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.report": "java.io.IOException: No space left on device for another backpack",
+    "mods.installed_ids": [],
+    "crash.exception": "java.io.IOException: No space left on device for another backpack"
+  }
+}

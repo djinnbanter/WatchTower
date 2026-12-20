@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "lookback_hours": 24,
+    "incremental": false,
+    "panel": "crafty",
+    "loader": "neoforge",
+    "generated": "2026-07-28T15:00:00Z",
+    "hostname": "golden-host",
+    "window_start": "2026-07-27T15:00:00Z",
+    "window_end": "2026-07-28T15:00:00Z"
+  },
+  "flags": {
+    "java_running": true,
+    "panel_running": true
+  },
+  "thresholds": {
+    "disk_warn_pct": 85,
+    "mem_warn_avail_gb": 2,
+    "log_stale_minutes": 15,
+    "cant_keep_up_warn": 5,
+    "mspt_warn": 50,
+    "tps_warn": 19.5,
+    "disk_fill_warn_days": 14,
+    "cpu_throttle_pct": 95,
+    "tick_lag_throttle_ms": 5000,
+    "chunky_stall_minutes": 10,
+    "chunky_degraded_cps": 5,
+    "chunk_gen_fail_threshold": 3
+  },
+  "system": {
+    "uptime_seconds": 5000,
+    "java_uptime_sec": 18000,
+    "mem_available_gb": 1,
+    "disk_use_pct": 5
+  },
+  "events": [],
+  "minecraft": {
+    "log_had_activity_in_window": true,
+    "last_log_time": "2026-07-28T14:59:00Z",
+    "cant_keep_up_count": 0,
+    "new_crash_reports": [],
+    "oom_in_logs": false,
+    "tick_lag_evidence": [],
+    "oom_evidence": [],
+    "clean_shutdown_seen": false,
+    "server_started": "2026-07-28T10:00:00Z"
+  },
+  "health_log_gap_minutes": 1,
+  "kernel_oom_evidence": [],
+  "optional": {
+    "jvm_health_sample": {
+      "heap": {
+        "used_mb": 4096,
+        "max_mb": 8192,
+        "committed_mb": 8192,
+        "pressure_pct": 50
+      },
+      "jvm_gc": {
+        "collectors": [
+          {
+            "name": "G1 Young Generation",
+            "count": 120,
+            "time_ms": 3600
+          },
+          {
+            "name": "G1 Old Generation",
+            "count": 0,
+            "time_ms": 0
+          }
+        ],
+        "pause_pct_of_wall": 0.4,
+        "pause_source": "uptime_cumulative"
+      },
+      "current_flags": "-Xms8G -Xmx8G",
+      "flags_source": "runtime_mxbean",
+      "flags": {
+        "flags_profile": "default",
+        "flags_matched": [],
+        "xms_equals_xmx": true,
+        "large_heap_overrides_ok": true,
+        "missing_flags": [],
+        "missing_flags_paste": []
+      },
+      "java_version": "21.0.6",
+      "java_major": 21,
+      "sampled_at": "2026-07-28T15:00:00Z"
+    }
+  }
+}

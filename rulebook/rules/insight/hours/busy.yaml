@@ -1,0 +1,20 @@
+# The window has at least one busy hour.
+id: insight.hours.busy
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: insights.busy.hour_count
+      above: 0
+    - fact: insights.busy.top_avg_players
+      at_least: 2
+    - fact: insights.busy.top_vs_median_ratio
+      at_least: 1.5
+result:
+  severity: info
+text:
+  title: Typically busy hours
+  summary: "Players cluster in a few hours of the week."

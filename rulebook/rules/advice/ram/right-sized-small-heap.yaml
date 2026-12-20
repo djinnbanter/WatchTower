@@ -1,0 +1,27 @@
+# Same as over-provisioned, but the soft target is not below the current Xmx, so the size is fine. Only the sentence differs from the plain right-sized answer.
+id: advice.ram.right-sized-small-heap
+shows_on: advice
+priority: 400
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: gc.verdict
+      equals: healthy
+    - fact: ram.peak_frac_of_xmx
+      at_most: {limit: limit.ram.over_peak_frac}
+    - fact: ram.pressure_p95_pct
+      at_most: {limit: limit.ram.over_pressure_p95_max}
+    - fact: ram.soft_target_at_or_above_xmx
+      equals: true
+result:
+  verdict: right_sized
+  severity: info
+  data:
+    family: ram
+    upgrade_blocked: false
+    sizing_note: fine
+text:
+  title: Heap size looks fine
+  summary: The heap is small, but the soft target is not below it, so the size is fine.

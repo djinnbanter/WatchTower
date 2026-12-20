@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "issues_live": [
+    {
+      "id": "disk.low",
+      "key": "disk.low",
+      "severity": "warning",
+      "status": "open",
+      "evidence_fingerprint": "",
+      "source": "ops",
+      "message": "Disk is filling",
+      "evidence_refs": [],
+      "fix_steps": []
+    },
+    {
+      "id": "mods.old",
+      "key": "mods.old",
+      "severity": "info",
+      "status": "open",
+      "evidence_fingerprint": "",
+      "source": "ops",
+      "message": "Two mods are old",
+      "evidence_refs": [],
+      "fix_steps": []
+    }
+  ],
+  "issues_live_updated_at": "\u003ctime\u003e",
+  "status": {
+    "status": "warning",
+    "grade": "degraded",
+    "grade_word": "Degraded",
+    "reasons": [
+      {
+        "code": "no_rollup_history",
+        "severity": "warning",
+        "message": "No performance history yet. The grade settles after the server has run for a while.",
+        "tab": "insights"
+      }
+    ],
+    "open_issue_count": 2,
+    "unreviewed_crashes": 0,
+    "needs_you_count": 1,
+    "issues_badge_count": 2,
+    "worst_open_severity": "warning",
+    "computed_at": "\u003ctime\u003e"
+  },
+  "backups_live": {
+    "stale_hours": 48.0,
+    "last_backup": {
+      "status": "ok",
+      "age_days": 9.0,
+      "age_hours": 216.0
+    },
+    "status": "ok",
+    "inventory": [],
+    "inventory_summary": {
+      "file_count": 0,
+      "total_gb": 0.0
+    }
+  }
+}

@@ -20,7 +20,8 @@ class DiagnosticsPackagerRemovalTest {
                 "mods/neoforge-1.21/src/main/java/dev/mcstatus/watchtower/neoforge/WatchtowerCommands.java"));
         assertTrue(runner.contains("ForensicsZipUtil.formatSize"));
         assertFalse(runner.contains("DiagnosticsPackager"));
-        assertTrue(commands.contains("ForensicsZipUtil.formatSize"));
+        // R49 T5: the commands hand the compose to the runner, which formats the size; they format nothing themselves.
+        assertTrue(commands.contains("SupportComposeRunner.runAsync"));
         assertFalse(commands.contains("DiagnosticsPackager"));
         assertFalse(Files.isRegularFile(resolve(
                 "src/main/java/dev/mcstatus/watchtower/DiagnosticsPackager.java",

@@ -324,9 +324,9 @@
       "id": "DISK_HIGH",
       "key": "DISK_HIGH",
       "severity": "warning",
-      "status": "resolved",
+      "status": "open",
       "first_seen": "<TS-SEED>",
-      "last_seen": "<TS>",
+      "last_seen": "<TS-SEED>",
       "last_evidence_at": "<TS-SEED>",
       "evidence_fingerprint": "disk_high:71",
       "source": "ops",
@@ -339,7 +339,9 @@
         "Move the world backups to another drive."
       ],
       "enriched_at": "<TS-SEED>",
-      "resolved_at": "<TS>"
+      "window": "live",
+      "clear_passes": 1,
+      "clear_since": "<TS>"
     },
     {
       "id": "BACKUP_STALE",
@@ -359,127 +361,10 @@
         "Check that the backup job is still running."
       ],
       "enriched_at": "<TS-SEED>",
-      "resolved_at": "<TS-SEED>"
-    },
-    {
-      "id": "MSPT_HIGH",
-      "key": "MSPT_HIGH",
-      "severity": "warning",
-      "status": "open",
-      "first_seen": "<TS>",
-      "last_seen": "<TS>",
-      "last_evidence_at": "<TS>",
-      "evidence_fingerprint": "lag:w",
-      "source": "live",
-      "message": "Tick lag detected",
-      "evidence_refs": [
-        "ops:lag_issues",
-        "incident:inc-seed-old"
-      ],
-      "fix_steps": []
-    },
-    {
-      "id": "MOD-examplecore-1",
-      "key": "MOD-examplecore-1",
-      "severity": "warning",
-      "status": "open",
-      "first_seen": "<TS>",
-      "last_seen": "<TS>",
-      "last_evidence_at": "<TS>",
-      "evidence_fingerprint": "mod:MOD-examplecore-1",
-      "source": "ops",
-      "message": "Mod issue detected",
-      "evidence_refs": [
-        "ops:mod_issues"
-      ],
-      "fix_steps": []
-    },
-    {
-      "id": "EXTERNAL_KILL:panel_watchdog",
-      "key": "EXTERNAL_KILL:panel_watchdog",
-      "severity": "warning",
-      "status": "open",
-      "first_seen": "<TS>",
-      "last_seen": "<TS>",
-      "last_evidence_at": "<TS>",
-      "evidence_fingerprint": "external_kill:panel_watchdog:<TS-SEED>",
-      "source": "ops",
-      "message": "Force-killed from outside the server",
-      "evidence_refs": [
-        "ops:external_kill"
-      ],
-      "fix_steps": [
-        "Raise the panel stop timeout."
-      ]
-    },
-    {
-      "id": "SOFT_HANG",
-      "key": "SOFT_HANG",
-      "severity": "critical",
-      "status": "open",
-      "first_seen": "<TS>",
-      "last_seen": "<TS>",
-      "last_evidence_at": "<TS>",
-      "evidence_fingerprint": "soft_hang:<TS-SEED>",
-      "source": "ops",
-      "message": "Server tick frozen for 48s (phase: ticking)",
-      "evidence_refs": [
-        "ops:soft_hang"
-      ],
-      "fix_steps": [
-        "Check whether a world save or pregen is stuck.",
-        "If hang dumps are enabled, open the file under watchtower/hangs/.",
-        "Build a Support pack for Discord or a bug report.",
-        "WatchTower will not restart the server for you."
-      ]
-    },
-    {
-      "id": "SILENT_FAIL:script_error|kubejs/server_scripts/example.js:12",
-      "key": "SILENT_FAIL:script_error|kubejs/server_scripts/example.js:12",
-      "severity": "warning",
-      "status": "open",
-      "first_seen": "<TS>",
-      "last_seen": "<TS>",
-      "last_evidence_at": "<TS>",
-      "evidence_fingerprint": "silent_fail:script_error|kubejs/server_scripts/example.js:12",
-      "source": "ops",
-      "message": "Script failed quietly — `kubejs/server_scripts/example.js:12`",
-      "evidence_refs": [
-        "ops:silent_fails"
-      ],
-      "fix_steps": []
-    },
-    {
-      "id": "SILENT_FAIL:script_error|kubejs/server_scripts/old.js:3",
-      "key": "SILENT_FAIL:script_error|kubejs/server_scripts/old.js:3",
-      "severity": "warning",
-      "status": "open",
-      "first_seen": "<TS>",
-      "last_seen": "<TS>",
-      "last_evidence_at": "<TS>",
-      "evidence_fingerprint": "silent_fail:script_error|kubejs/server_scripts/old.js:3",
-      "source": "ops",
-      "message": "Script failed quietly — `kubejs/server_scripts/old.js:3`",
-      "evidence_refs": [
-        "ops:silent_fails"
-      ],
-      "fix_steps": []
-    },
-    {
-      "id": "WORLD_PRESSURE:entity_cluster:minecraft:overworld",
-      "key": "WORLD_PRESSURE:entity_cluster:minecraft:overworld",
-      "severity": "warning",
-      "status": "open",
-      "first_seen": "<TS>",
-      "last_seen": "<TS>",
-      "last_evidence_at": "<TS>",
-      "evidence_fingerprint": "world_pressure:entity_cluster:minecraft:overworld",
-      "source": "ops",
-      "message": "World pressure in minecraft:overworld",
-      "evidence_refs": [
-        "ops:world_pressure"
-      ],
-      "fix_steps": []
+      "resolved_at": "<TS-SEED>",
+      "window": "live",
+      "clear_passes": 1,
+      "clear_since": "<TS>"
     }
   ],
   "issues_live_updated_at": "<TS>",
@@ -852,5 +737,24 @@
   "last_support_compose_at": "<TS-SEED>",
   "zz_future_section": {
     "kept": true
+  },
+  "status": {
+    "status": "critical",
+    "grade": "critical",
+    "grade_word": "Critical",
+    "reasons": [
+      {
+        "code": "unreviewed_crashes",
+        "severity": "critical",
+        "message": "2 unreviewed crash reports",
+        "tab": "crashes"
+      }
+    ],
+    "open_issue_count": 1,
+    "unreviewed_crashes": 2,
+    "needs_you_count": 2,
+    "issues_badge_count": 1,
+    "worst_open_severity": "warning",
+    "computed_at": "<TS>"
   }
 }

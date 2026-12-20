@@ -1,0 +1,82 @@
+/* Accounts list and Audit log. Values from DeskSettings.dc.html (Accounts and Audit log sections). */
+.ax-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.ax-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.ax-headline { margin: 0; font-family: var(--font-display); font-stretch: 100%; font-weight: 800; letter-spacing: -0.02em; font-size: 24px; line-height: 1.2; color: var(--ink); }
+
+/* Temporary password: shown once. */
+.ax-temp { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 18px; border: 1px solid var(--needs-line); border-radius: 4px; background: rgb(var(--needs-rgb) / 0.06); }
+.ax-temp-line { flex: 1 1 100%; margin: 0; font-size: 15px; color: var(--ink); }
+.ax-temp-pw { flex: 1 1 220px; padding: 10px 14px; background: var(--bg); border: 1px solid var(--hair); border-radius: 2px; font-family: var(--font-mono); font-size: 14px; color: var(--ink); overflow-wrap: anywhere; user-select: all; }
+
+/* New account form. */
+.ax-new { padding: 22px 24px; }
+.ax-new-grid { margin-top: 14px; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.2fr) auto; gap: 14px; align-items: end; }
+.ax-new-btns { display: flex; gap: 10px; }
+.ax-help { margin: 12px 0 0; font-size: 14px; color: var(--mute); }
+.ax-new .ac-select { width: 100%; }
+
+/* The table: Name, Role, Two-step, Last sign-in, chevron. */
+.ax-head, .ax-row { display: grid; grid-template-columns: minmax(0, 1fr) 100px 110px 190px 16px; gap: 14px; align-items: center; padding: 0 24px; }
+.ax-head { padding-top: 12px; padding-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--faint); }
+.ax-list { list-style: none; margin: 0; padding: 0; }
+.ax-item { border-top: 1px solid var(--hair); }
+.ax-row { width: 100%; min-height: 56px; padding-top: 8px; padding-bottom: 8px; box-sizing: border-box; text-align: left; font: inherit; color: var(--ink); background: transparent; border: none; cursor: pointer; transition: background 160ms ease; }
+.ax-row:hover { background: rgb(var(--ink-rgb) / 0.035); }
+.ax-row[aria-expanded='true'] { background: rgb(var(--ink-rgb) / 0.05); }
+.ax-name { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.ax-you { font-weight: 400; color: var(--mute); }
+.ax-role { font-size: 15px; color: var(--body); }
+.ax-step { font-size: 15px; font-weight: 600; color: var(--body); }
+.ax-step-needs { color: var(--needs); }
+.ax-step-serious { color: var(--serious); }
+.ax-last { font-size: 14px; color: var(--mute); }
+.ax-chev { flex: none; transition: transform 160ms ease; }
+.ax-row[aria-expanded='true'] .ax-chev { transform: rotate(90deg); }
+
+/* Open row. */
+.ax-open { padding: 4px 24px 22px; display: grid; gap: 16px; }
+.ax-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+.ax-fact { padding: 10px 0; border-top: 1px solid var(--hair); }
+.ax-fact dt { font-size: 14px; color: var(--mute); }
+.ax-fact dd { margin: 2px 0 0; font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.ax-extras { margin: 0; padding: 14px 18px 8px; border: 1px solid var(--hair); border-radius: 4px; min-width: 0; }
+.ax-extras legend { padding: 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.ax-ticks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px 18px; }
+.ax-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: var(--ink); cursor: pointer; }
+.ax-tick input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--amber); cursor: pointer; }
+.ax-own { margin: 0; font-size: 15px; color: var(--body); }
+.ax-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.ax-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 18px; border: 1px solid var(--needs-line); border-radius: 2px; }
+.ax-confirm-serious { border-color: rgb(var(--serious-rgb) / 0.55); }
+.ax-confirm span { flex: 1 1 300px; font-size: 15px; color: var(--ink); }
+.ax-confirm .ax-confirm-opt { flex: 1 1 100%; align-items: flex-start; padding-top: 2px; }
+.ax-confirm .ax-confirm-opt input { margin-top: 3px; }
+.ax-confirm .ax-confirm-opt span { flex: 1 1 auto; }
+.ax-confirm .ax-confirm-opt .ax-confirm-note { display: block; margin-top: 2px; font-size: 13px; color: var(--mute); }
+.ax-row-err { margin: 0; font-size: 15px; font-weight: 600; color: var(--serious); }
+.ax-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; color: var(--mute); }
+.ax-legend strong { color: var(--body); }
+
+/* Audit log. */
+.ax-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; }
+.ax-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ax-chip-n { font-family: var(--font-mono); font-size: 12px; opacity: 0.8; }
+.ax-search { display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.ax-search .ac-input { font-weight: 400; }
+.ax-entries { list-style: none; margin: -1px 0 0; padding: 0; }
+.ax-entry { display: grid; grid-template-columns: 120px 90px minmax(0, 1fr) auto; gap: 6px 18px; align-items: baseline; padding: 14px 24px; border-top: 1px solid var(--hair); }
+.ax-when { font-family: var(--font-mono); font-size: 13px; color: var(--mute); }
+.ax-actor { font-size: 15px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.ax-what { min-width: 0; font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.ax-event { font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+.ax-none { margin: 0; padding: 18px 24px; color: var(--body); }
+.ax-foot { margin: 0; font-size: 14px; color: var(--mute); }
+
+@media (max-width: 760px) {
+  .ax-head { display: none; }
+  .ax-row { grid-template-columns: minmax(0, 1fr) 16px; row-gap: 2px; }
+  .ax-role, .ax-step, .ax-last { grid-column: 1; }
+  .ax-chev { grid-column: 2; grid-row: 1; }
+  .ax-new-grid, .ax-facts { grid-template-columns: minmax(0, 1fr); }
+  .ax-entry { grid-template-columns: minmax(0, 1fr); }
+}

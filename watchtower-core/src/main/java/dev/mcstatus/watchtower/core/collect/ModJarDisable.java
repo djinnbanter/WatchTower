@@ -3,7 +3,7 @@ package dev.mcstatus.watchtower.core.collect;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -74,6 +74,10 @@ public final class ModJarDisable {
         if (resolved == null) {
             return Result.fail("invalid_jar", "Jar must be a top-level file under mods/");
         }
+        var allowed = dev.mcstatus.watchtower.core.mods.Mutations.allowed(resolved, modsDir);
+        if (!allowed.ok()) {
+            return Result.fail("not_allowed", allowed.message());
+        }
         String name = resolved.getFileName().toString();
         if (isDisabledName(name)) {
             return Result.success(name, name);
@@ -90,10 +94,12 @@ public final class ModJarDisable {
             return Result.fail("target_exists", "Disabled jar already exists: " + after);
         }
         try {
-            Files.move(resolved, target);
+            SafeFiles.moveNoReplace(resolved, target);
             return Result.success(name, after);
+        } catch (java.nio.file.FileAlreadyExistsException e) {
+            return Result.fail("target_exists", "Disabled jar already exists: " + after);
         } catch (IOException e) {
-            return Result.fail("io_error", e.getMessage() != null ? e.getMessage() : "rename failed");
+            return Result.fail("io_error", dev.mcstatus.watchtower.core.mods.Mutations.ioReason(e));
         }
     }
 
@@ -101,6 +107,10 @@ public final class ModJarDisable {
         Path resolved = ModJarPaths.resolveTopLevelJar(modsDir, jarBasename);
         if (resolved == null) {
             return Result.fail("invalid_jar", "Jar must be a top-level file under mods/");
+        }
+        var allowed = dev.mcstatus.watchtower.core.mods.Mutations.allowed(resolved, modsDir);
+        if (!allowed.ok()) {
+            return Result.fail("not_allowed", allowed.message());
         }
         String name = resolved.getFileName().toString();
         if (!isDisabledName(name)) {
@@ -119,15 +129,10 @@ public final class ModJarDisable {
             return Result.fail("target_exists", "Enabled jar already exists: " + after);
         }
         try {
-            Files.move(resolved, target, StandardCopyOption.ATOMIC_MOVE);
+            SafeFiles.move(resolved, target);
             return Result.success(name, after);
         } catch (IOException e) {
-            try {
-                Files.move(resolved, target);
-                return Result.success(name, after);
-            } catch (IOException e2) {
-                return Result.fail("io_error", e2.getMessage() != null ? e2.getMessage() : "rename failed");
-            }
+            return Result.fail("io_error", dev.mcstatus.watchtower.core.mods.Mutations.ioReason(e));
         }
     }
 }

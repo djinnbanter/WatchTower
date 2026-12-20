@@ -1,0 +1,10 @@
+# Log lines that count as server lag. One list, read by the full log scan and by the live tail.
+# Each item: <who> <how> <text>
+#   who: both = full scan and live tail count it; scan = only the full scan counts it
+#   how: contains = exact text; regex = case-insensitive pattern found anywhere in the line
+- name: list.log.lag_lines
+  items:
+    - "both contains Can't keep up"
+    - 'scan regex shtreimel\.lag'
+    - 'scan regex TabTPS.*MSPT|\bMSPT\b.*TabTPS'
+    - 'scan regex ServerHangWatchdog|\bwatchdog\b.*\bFATAL\b|\bFATAL\b.*\bwatchdog\b'

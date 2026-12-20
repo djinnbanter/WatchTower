@@ -1,0 +1,19 @@
+# The free space is not falling faster than the stable rate (0.01 GB a day). The full-disk check is decided first, so a full disk that is not shrinking reads full, not stable.
+id: advice.disk.stable
+shows_on: advice
+priority: 700
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: disk_projection.fill_rate_gb_per_day
+  at_most: {limit: limit.disk.stable_fill_gb_day}
+result:
+  verdict: stable
+  severity: info
+  data:
+    family: disk
+text_id: text.advice.disk.stable
+text:
+  title: Disk is stable
+  summary: Free disk space is not falling at the current growth.

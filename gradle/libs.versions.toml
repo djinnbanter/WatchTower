@@ -1,0 +1,35 @@
+# One place for every dependency version the build pins (R54). Build scripts read these as libs.<name>.
+# The root settings.gradle picks this file up on its own. buildSrc/settings.gradle imports it by path.
+
+[versions]
+junit = "5.11.4"
+totp = "1.7.1"
+zxing = "3.4.0"
+commons-codec = "1.13"
+slf4j = "2.0.16"
+snakeyaml = "2.2"
+tomlj = "1.1.1"
+re2j = "1.8"
+protobuf = "3.25.5"
+gson = "2.10.1"
+# The one SQLite JDBC version. The mod jar carries this driver as a private resource, and verifyModJar checks
+# that the jar's sqlite-jdbc.properties says the same version. Nothing else states it.
+sqlite-jdbc = "3.46.1.3"
+
+[libraries]
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+totp = { module = "dev.samstevens.totp:totp", version.ref = "totp" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+zxing-javase = { module = "com.google.zxing:javase", version.ref = "zxing" }
+commons-codec = { module = "commons-codec:commons-codec", version.ref = "commons-codec" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+snakeyaml = { module = "org.yaml:snakeyaml", version.ref = "snakeyaml" }
+tomlj = { module = "org.tomlj:tomlj", version.ref = "tomlj" }
+re2j = { module = "com.google.re2j:re2j", version.ref = "re2j" }
+protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protobuf" }
+protoc = { module = "com.google.protobuf:protoc", version.ref = "protobuf" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite-jdbc" }

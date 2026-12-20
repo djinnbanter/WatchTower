@@ -1,0 +1,41 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "is_verdict": true,
+    "verdict": {
+      "confidence": "high",
+      "detected_at": "2026-07-28T21:20:11Z",
+      "display_label": "Killed by the OS out-of-memory killer",
+      "evidence": [
+        {
+          "file": "journalctl-k",
+          "line": null,
+          "quote": "Out of memory: Killed process 1234 (java) total-vm:8192000kB",
+          "time": "2026-07-28T21:14:02"
+        }
+      ],
+      "failure_kind": "external_kill",
+      "fix_hints": [
+        "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+        "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
+        "Open Insights → Configs for the RAM sizing advisor before changing flags.",
+        "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
+      ],
+      "kernel_log_readable": true,
+      "killed_at": "2026-07-28T21:14:00Z",
+      "likely_cause": "Container or host memory limit exceeded",
+      "plain_english": "The server process was killed from outside the JVM by the OS or container out-of-memory killer. There is no Minecraft crash report because the process was terminated by the host, not by a mod exception.",
+      "recent": [],
+      "session_boot_at": "2026-07-28T18:00:00Z",
+      "subtype": "oom"
+    }
+  },
+  "case": "external-kill-oom-journal",
+  "kind": "external_kill",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

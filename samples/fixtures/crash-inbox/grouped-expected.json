@@ -4,44 +4,44 @@
   "unreviewed_groups": 12,
   "groups": [
     {
-      "fingerprint": "oom|-|java.lang.OutOfMemoryError|-",
-      "label": "Oom",
-      "failure_kind": "oom",
+      "fingerprint": "host_resource|-|java.lang.OutOfMemoryError|-",
+      "label": "Host resource",
+      "failure_kind": "host_resource",
       "count": 1
     },
     {
-      "fingerprint": "mod_load|sable|net.neoforged.fml.ModLoadingException|-",
-      "label": "Mod load",
-      "failure_kind": "mod_load",
+      "fingerprint": "mod_load_dependency|sable|net.neoforged.fml.ModLoadingException|-",
+      "label": "Mod load dependency",
+      "failure_kind": "mod_load_dependency",
       "count": 1
     },
     {
       "fingerprint": "mod_runtime|connectivity|java.lang.NoClassDefFoundError|-",
-      "label": "Mod crash (connectivity)",
+      "label": "mod_runtime",
       "failure_kind": "mod_runtime",
       "count": 1
     },
     {
-      "fingerprint": "mod_runtime|botania|java.lang.ClassCastException|botania",
-      "label": "Mod crash (botania)",
+      "fingerprint": "mod_runtime|botania|botania|botania",
+      "label": "mod_runtime",
       "failure_kind": "mod_runtime",
       "count": 1
     },
     {
-      "fingerprint": "mod_runtime|mekanism|java.lang.NullPointerException|mekanism",
-      "label": "Mod crash (mekanism)",
+      "fingerprint": "mod_runtime|mekanism|mekanism|mekanism",
+      "label": "mod_runtime",
       "failure_kind": "mod_runtime",
       "count": 1
     },
     {
-      "fingerprint": "mod_runtime|ae2|java.lang.IllegalStateException|ae2",
-      "label": "Mod crash (ae2)",
+      "fingerprint": "mod_runtime|ae2|ae2|ae2",
+      "label": "mod_runtime",
       "failure_kind": "mod_runtime",
       "count": 1
     },
     {
-      "fingerprint": "mod_runtime|kubejs|java.lang.RuntimeException|kubejs",
-      "label": "Mod crash (kubejs)",
+      "fingerprint": "mod_runtime|kubejs|kubejs|kubejs",
+      "label": "mod_runtime",
       "failure_kind": "mod_runtime",
       "count": 1
     },
@@ -53,25 +53,25 @@
     },
     {
       "fingerprint": "watchdog_followup|-|java.lang.Error|-",
-      "label": "Generic tick stall",
+      "label": "watchdog_followup",
       "failure_kind": "watchdog_followup",
       "count": 1
     },
     {
-      "fingerprint": "mod_runtime|create|java.lang.NullPointerException|create,neoforge",
-      "label": "Mod crash (create)",
+      "fingerprint": "mod_runtime|create|create|create,neoforge",
+      "label": "mod_runtime",
       "failure_kind": "mod_runtime",
       "count": 1
     },
     {
-      "fingerprint": "watchdog_pregen|squaremap|java.lang.Error|squaremap",
-      "label": "Pregen / map stall (squaremap)",
+      "fingerprint": "watchdog_pregen|squaremap|squaremap|squaremap",
+      "label": "watchdog_pregen",
       "failure_kind": "watchdog_pregen",
       "count": 1
     },
     {
       "fingerprint": "watchdog|-|java.lang.Error|-",
-      "label": "Generic tick stall",
+      "label": "watchdog",
       "failure_kind": "watchdog",
       "count": 5
     }

@@ -63,7 +63,7 @@ class InitialDiscoveryLookbackTest {
         }
 
         @Override
-        public boolean runConsoleCommand(String command) {
+        public boolean runSparkCommand(dev.mcstatus.watchtower.runtime.SparkCommand command) {
             return false;
         }
 

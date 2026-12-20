@@ -1,14 +1,14 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import com.google.protobuf.InvalidProtocolBufferException;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import dev.mcstatus.watchtower.core.spark.proto.SparkSamplerProtos;
 
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
+import dev.mcstatus.watchtower.core.fs.Durability;
 import java.io.IOException;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.util.Locale;
 
@@ -76,17 +76,10 @@ public final class SparkProfileUpload {
             return new Result.Err("write_failed", "Refusing to write outside spark-upload");
         }
 
-        Path temp = null;
         try {
             Files.createDirectories(uploadDir);
-            temp = Files.createTempFile(uploadDir, ".spark-upload-", ".tmp");
-            Files.write(temp, bytes);
-            try {
-                Files.move(temp, destination,
-                        StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-            } catch (AtomicMoveNotSupportedException ignored) {
-                Files.move(temp, destination, StandardCopyOption.REPLACE_EXISTING);
-            }
+            // D-62: a Spark profile is rebuildable from the live Spark capture, so no fsync.
+            SafeFiles.write(destination, bytes, Durability.NO_SYNC);
 
             Instant mtime = Files.getLastModifiedTime(destination).toInstant();
             Instant captured = SparkCaptureTimes.resolveSampler(data, mtime);
@@ -104,14 +97,6 @@ public final class SparkProfileUpload {
         } catch (IOException e) {
             return new Result.Err("write_failed",
                     e.getMessage() != null ? e.getMessage() : "Could not save Spark profile");
-        } finally {
-            if (temp != null) {
-                try {
-                    Files.deleteIfExists(temp);
-                } catch (IOException ignored) {
-                    // Best-effort cleanup; destination may already own the bytes.
-                }
-            }
         }
     }
 

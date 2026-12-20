@@ -1,0 +1,18 @@
+# The flags are an advanced set, so leave them as they are.
+id: advice.gc.keep-advanced
+shows_on: advice
+priority: 600
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: gc.flags_profile
+  in: [custom, zgc, zgc_meowice, g1_bruce, g1_meowice, graal_g1, openj9, shenandoah]
+result:
+  severity: info
+  data:
+    family: gc.action
+    action: keep_advanced
+text:
+  title: Keep the advanced flags
+  summary: The flags are an advanced set, so leave them as they are.

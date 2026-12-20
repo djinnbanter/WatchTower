@@ -1,0 +1,27 @@
+# The log shows "Can't keep up" at least as often as the warning limit (5 by default), in the current session or
+# in older logs. This is the report half of the old check TICK_LAG. The report raises it; the live scan never runs
+# this rule. The report picks the sentence: the current session's count when it is over the limit, else the older
+# logs' count (that row is historical).
+id: issue.lag.cant-keep-up
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: report.lag.cant_keep_up_session
+      at_least: {limit: limit.tick.cant_keep_up_warn}
+    - fact: report.lag.cant_keep_up_historical
+      at_least: {limit: limit.tick.cant_keep_up_warn}
+result:
+  severity: warning
+  link: live
+  window: report
+text:
+  title: Server can't keep up
+  summary: "'Can't keep up' appeared {report.lag.cant_keep_up_session} time(s) in the current session and {report.lag.cant_keep_up_historical} time(s) before it."
+  fix_steps:
+    - "Short stalls like this often come from a world loading or a player joining."
+    - "If it keeps happening, record only the slow ticks with Spark: run /spark profiler start --only-ticks-over 100, wait until the server has stalled a few times, then run /spark profiler stop and open the link it prints."
+    - "To see when the stalls happen first, run /spark tickmonitor and match the times to what players were doing."

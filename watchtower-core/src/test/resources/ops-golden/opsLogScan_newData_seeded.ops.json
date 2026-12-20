@@ -50,7 +50,7 @@
   "ops_cache_seq": 42,
   "ledger_seq": 8,
   "activity": {
-    "scanned_at": "<TS>",
+    "updated_at": "<TS>",
     "new_count": 1,
     "events": [
       {
@@ -83,6 +83,7 @@
   },
   "mod_log_errors": {
     "scanned_at": "<TS>",
+    "live_scanned_at": "<TS>",
     "new_count": 4,
     "entries": [
       {
@@ -90,10 +91,29 @@
         "top_category": "logger_error",
         "total": 5,
         "by_category": {
-          "logger_error": 3
+          "logger_error": 5
         },
         "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:gadget",
-        "last_seen_epoch": <EPOCH-SEED>
+        "last_seen_epoch": <EPOCH>,
+        "reason_counts": {
+          "real_problem": 3
+        },
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "Example Core logged 3 errors at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 3,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "Example Core logged 3 errors at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ],
+        "display_name": "Example Core"
       },
       {
         "mod_id": "samplelib",
@@ -103,7 +123,26 @@
           "missing_dependency": 1
         },
         "sample_line": "[main/ERROR] [samplelib/]: Missing optional dependency exampleapi",
-        "last_seen_epoch": <EPOCH-SEED>
+        "last_seen_epoch": <EPOCH-SEED>,
+        "reason_counts": {
+          "real_problem": 1
+        },
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "Sample Lib logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 1,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "Sample Lib logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ],
+        "display_name": "Sample Lib"
       },
       {
         "mod_id": "newmod",
@@ -113,7 +152,25 @@
           "recipe_missing_item": 1
         },
         "sample_line": "[Server thread/ERROR] [newmod/]: Missing item example:sprocket in recipe",
-        "last_seen_epoch": <EPOCH>
+        "last_seen_epoch": <EPOCH>,
+        "reason_counts": {
+          "broken_recipe": 1
+        },
+        "reason_kind": "broken_recipe",
+        "reason_title": "Broken recipe or loot table in the mod",
+        "reason": "1 recipe or loot table in newmod could not load. The game skips them and loads the rest.",
+        "verdict": "tell_author",
+        "verdict_label": "Tell the mod author",
+        "reasons": [
+          {
+            "reason_kind": "broken_recipe",
+            "reason_title": "Broken recipe or loot table in the mod",
+            "count": 1,
+            "verdict": "tell_author",
+            "verdict_label": "Tell the mod author",
+            "reason": "1 recipe or loot table in newmod could not load. The game skips them and loads the rest."
+          }
+        ]
       },
       {
         "mod_id": "oldmod",
@@ -123,73 +180,191 @@
           "logger_error": 1
         },
         "sample_line": "[Server thread/ERROR] [oldmod/]: Failed to read old data file again",
-        "last_seen_epoch": <EPOCH>
+        "last_seen_epoch": <EPOCH>,
+        "reason_counts": {
+          "real_problem": 1
+        },
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "oldmod logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 1,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "oldmod logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ]
       }
-    ]
+    ],
+    "summary": {
+      "mods": 4,
+      "lines": 8,
+      "needs_action": 3,
+      "worth_a_look": 1,
+      "safe_to_ignore": 0
+    }
   },
   "mod_issues": {
     "updated_at": "<TS>",
     "active_count": 4,
     "entries": [
       {
-        "id": "MOD-newmod-0",
+        "id": "MOD-newmod",
         "mod_id": "newmod",
-        "severity": "warning",
+        "severity": "info",
         "time": "<TS>",
         "title": "newmod — 1 log error (recipe missing item)",
         "narrative": "newmod logged 1 error line in the scan window (recipe missing item). Sample: [Server thread/ERROR] [newmod/]: Missing item example:sprocket in recipe",
         "top_category": "recipe_missing_item",
+        "summary": "The log has a line that names newmod. WatchTower cannot tell from this line if something is wrong.",
+        "issue_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
         "sample_line": "[Server thread/ERROR] [newmod/]: Missing item example:sprocket in recipe",
         "source": "scan",
         "resolved": false,
+        "reason_kind": "broken_recipe",
+        "reason_title": "Broken recipe or loot table in the mod",
+        "reason": "1 recipe or loot table in newmod could not load. The game skips them and loads the rest.",
+        "verdict": "tell_author",
+        "verdict_label": "Tell the mod author",
+        "reasons": [
+          {
+            "reason_kind": "broken_recipe",
+            "reason_title": "Broken recipe or loot table in the mod",
+            "count": 1,
+            "verdict": "tell_author",
+            "verdict_label": "Tell the mod author",
+            "reason": "1 recipe or loot table in newmod could not load. The game skips them and loads the rest."
+          }
+        ],
         "hints": [
-          "Recipe errors often mean a missing dependency mod or version mismatch — compare with a known-good pack.",
-          "Open Mods → Log errors for sample lines and recipe/item ids."
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
         ]
       },
       {
-        "id": "MOD-examplecore-1",
+        "id": "MOD-examplecore",
         "mod_id": "examplecore",
         "severity": "info",
         "time": "<TS>",
         "title": "examplecore — 5 log errors (logger error)",
         "narrative": "examplecore logged 5 error lines in the scan window (logger error). Sample: [Server thread/ERROR] [examplecore/]: Failed to load recipe example:gadget",
         "top_category": "logger_error",
+        "summary": "The log has an error line that names examplecore. WatchTower cannot tell from this line what caused it.",
+        "issue_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
         "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:gadget",
         "source": "scan",
         "resolved": false,
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "Example Core logged 3 errors at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 3,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "Example Core logged 3 errors at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ],
+        "display_name": "Example Core",
         "hints": [
-          "Open Mods → Log errors for sample lines and any fix steps from the latest report."
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
         ]
       },
       {
-        "id": "MOD-samplelib-2",
+        "id": "MOD-samplelib",
         "mod_id": "samplelib",
         "severity": "info",
         "time": "<TS>",
         "title": "samplelib — 1 log error (missing dependency)",
         "narrative": "samplelib logged 1 error line in the scan window (missing dependency). Sample: [main/ERROR] [samplelib/]: Missing optional dependency exampleapi",
         "top_category": "missing_dependency",
+        "summary": "The log has an error line that names samplelib. WatchTower cannot tell from this line what caused it.",
+        "issue_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
         "sample_line": "[main/ERROR] [samplelib/]: Missing optional dependency exampleapi",
         "source": "scan",
         "resolved": false,
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "Sample Lib logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 1,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "Sample Lib logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ],
+        "display_name": "Sample Lib",
         "hints": [
-          "Open Mods → Log errors for sample lines and any fix steps from the latest report."
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
         ]
       },
       {
-        "id": "MOD-oldmod-3",
+        "id": "MOD-oldmod",
         "mod_id": "oldmod",
         "severity": "info",
         "time": "<TS>",
         "title": "oldmod — 1 log error (logger error)",
         "narrative": "oldmod logged 1 error line in the scan window (logger error). Sample: [Server thread/ERROR] [oldmod/]: Failed to read old data file again",
         "top_category": "logger_error",
+        "summary": "The log has an error line that names oldmod. WatchTower cannot tell from this line what caused it.",
+        "issue_steps": [
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
+        ],
         "sample_line": "[Server thread/ERROR] [oldmod/]: Failed to read old data file again",
         "source": "scan",
         "resolved": false,
+        "reason_kind": "real_problem",
+        "reason_title": "Real problem",
+        "reason": "oldmod logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide.",
+        "verdict": "fix_this",
+        "verdict_label": "Fix this",
+        "reasons": [
+          {
+            "reason_kind": "real_problem",
+            "reason_title": "Real problem",
+            "count": 1,
+            "verdict": "fix_this",
+            "verdict_label": "Fix this",
+            "reason": "oldmod logged 1 error at start that WatchTower does not recognise as harmless. Read the line before you decide."
+          }
+        ],
         "hints": [
-          "Open Mods → Log errors for sample lines and any fix steps from the latest report."
+          "Find the line in latest.log and read the lines under it. They may name the cause.",
+          "If the server runs and nothing is missing in play, you do not have to do anything.",
+          "If something does not work, keep the line and the lines under it. You need them when you ask for help."
         ]
       }
     ]
@@ -879,5 +1054,24 @@
   "last_support_compose_at": "<TS-SEED>",
   "zz_future_section": {
     "kept": true
+  },
+  "status": {
+    "status": "critical",
+    "grade": "critical",
+    "grade_word": "Critical",
+    "reasons": [
+      {
+        "code": "unreviewed_crashes",
+        "severity": "critical",
+        "message": "2 unreviewed crash reports",
+        "tab": "crashes"
+      }
+    ],
+    "open_issue_count": 1,
+    "unreviewed_crashes": 2,
+    "needs_you_count": 2,
+    "issues_badge_count": 1,
+    "worst_open_severity": "warning",
+    "computed_at": "<TS>"
   }
 }

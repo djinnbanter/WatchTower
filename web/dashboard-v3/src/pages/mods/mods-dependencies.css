@@ -1,0 +1,49 @@
+/* Two capped dependency lists: detail page and Updates rows. Spacing from --sp-* only. */
+.md-deps { display: flex; flex-direction: column; gap: var(--sp-gap-3); min-width: 0; }
+.md-deps-headline { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.md-deps-search { display: block; max-width: 320px; }
+.md-deps-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-ctl-l);
+  align-items: start;
+}
+.md-deps-head { margin: 0 0 var(--sp-gap-2); font-size: 13px; font-weight: 600; color: var(--mute); }
+.md-deps-list { list-style: none; margin: 0; padding: 0; }
+.md-deps-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-gap-1) var(--sp-gap-2);
+  padding: var(--sp-row-dense) 0;
+  border-top: 1px solid var(--hair);
+  min-width: 0;
+}
+.md-deps-row:first-child { border-top: none; padding-top: 0; }
+.md-deps-name { font-size: 14px; color: var(--ink); overflow-wrap: anywhere; flex: 1 1 140px; min-width: 0; text-align: left; }
+.md-deps-name-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 3px;
+}
+.md-deps-name-btn:hover { text-decoration-color: var(--ink); }
+.md-deps-name-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.md-deps-ver { font-size: 12px; color: var(--mute); }
+.md-deps-tags { display: inline-flex; flex-wrap: wrap; gap: var(--sp-gap-1); }
+.md-deps-none { margin: 0; font-size: 14px; color: var(--mute); }
+
+@media (max-width: 900px) {
+  .md-deps-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Dependencies tab: every row, each list scrolls inside its own column. */
+.md-deps-full .md-deps-list { max-height: min(60vh, 520px); overflow-y: auto; padding-right: var(--sp-gap-2); }
+.md-deps-relations { display: flex; flex-direction: column; gap: var(--sp-gap-3); border-top: 1px solid var(--hair); padding-top: var(--sp-gap-3); }
+.md-deps-relation-section { min-width: 0; }

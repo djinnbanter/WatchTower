@@ -1,101 +1,115 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.status.DerivedTps;
+import dev.mcstatus.watchtower.core.config.ConfKeys;
+import dev.mcstatus.watchtower.core.config.WatchtowerConf;
+import dev.mcstatus.watchtower.live.LiveAdvice;
+import dev.mcstatus.watchtower.live.LiveCensus;
+import dev.mcstatus.watchtower.live.LiveConfig;
+import dev.mcstatus.watchtower.live.LiveEnvironmentScans;
+import dev.mcstatus.watchtower.live.LiveKeys;
+import dev.mcstatus.watchtower.live.LiveRollups;
+import dev.mcstatus.watchtower.live.LiveRows;
+import static dev.mcstatus.watchtower.live.LiveRows.copySystemFields;
+import static dev.mcstatus.watchtower.live.LiveRows.round1;
+import static dev.mcstatus.watchtower.live.LiveRows.round2;
+import dev.mcstatus.watchtower.live.LiveSink;
+import dev.mcstatus.watchtower.runtime.Jobs;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
+import dev.mcstatus.watchtower.runtime.Owner;
 
 import dev.mcstatus.watchtower.runtime.ServerContext;
 import dev.mcstatus.watchtower.runtime.WatchtowerSample;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import dev.mcstatus.watchtower.core.analyze.GcAdvisor;
 import dev.mcstatus.watchtower.core.analyze.PerformanceInsightEngine;
-import dev.mcstatus.watchtower.core.analyze.RamSizingAdvisor;
-import dev.mcstatus.watchtower.core.collect.DimensionStorageScanner;
 import dev.mcstatus.watchtower.core.ops.OpsCacheWriter;
-import dev.mcstatus.watchtower.core.collect.ExtrasCollector;
-import dev.mcstatus.watchtower.core.collect.HostEnvironmentDetector;
-import dev.mcstatus.watchtower.core.collect.HostMetricsCollector;
 import dev.mcstatus.watchtower.core.collect.CpuUsageSampler;
 import dev.mcstatus.watchtower.core.collect.JvmHealthCollector;
 import dev.mcstatus.watchtower.core.collect.LivePregenTailer;
-import dev.mcstatus.watchtower.core.collect.ThermalCollector;
 import dev.mcstatus.watchtower.core.live.WatchtowerSelfCost;
-import dev.mcstatus.watchtower.core.live.PerformanceRollupAccumulator;
 import dev.mcstatus.watchtower.core.live.JsonMetricsStore;
 import dev.mcstatus.watchtower.core.live.LiveHistoryStore;
+import dev.mcstatus.watchtower.core.live.InMemoryMetricsStore;
+import dev.mcstatus.watchtower.core.storage.StorageHandle;
+import dev.mcstatus.watchtower.core.storage.SwappableStores.Kind;
+import dev.mcstatus.watchtower.core.live.LiveRawWindow;
 import dev.mcstatus.watchtower.core.live.MetricsStore;
-import dev.mcstatus.watchtower.core.live.MetricsStores;
-import dev.mcstatus.watchtower.core.panel.PanelInfo;
-import dev.mcstatus.watchtower.core.panel.PanelResolver;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.OverviewMetaBuilder;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Per-server live metrics recording and history store.
+ * Per-server live metrics recording and history store. The service owns the bound store and handle and the
+ * public surface; the minute rollups, the entity census and the slow host scans live in the {@code live}
+ * package and hand finished points back through {@link LiveSink}.
  */
 public final class LiveMetricsService {
+    static final String SQLITE_BIND_LOG =
+            "Chart history and minute summaries are being saved in the database.";
+    static final String LIVE_RAW_HOURS_CLAMP_LOG =
+            "LIVE_RAW_HOURS is %d. This server keeps %d hours of full chart detail.";
+
     private static final LiveMetricsService INSTANCE = new LiveMetricsService();
 
-    private final MetricsStore metrics;
-    private final PerformanceRollupAccumulator rollupAccumulator = new PerformanceRollupAccumulator();
-    private ServerContext boundServer;
-    private volatile long lastEntityScanEpoch;
-    private long lastWorldCensusEpoch;
-    private long lastStorageScanEpoch;
-    private long lastThermalScanEpoch;
-    private long openRollupMinuteEpoch = -1;
-    private double tpsWarn = 19.5;
-    private boolean l1Enabled = true;
-    private boolean dimensionStorageScan = true;
-    private int rollupFlushCounter;
-    private boolean diskIoProbeEnabled = true;
-    private final LivePregenTailer pregenTailer = new LivePregenTailer();
-    private volatile long entities = -1;
-    private volatile long chunks = -1;
-    /**
-     * The last finished entity scan, published as one object so a reader on another thread never
-     * pairs one scan's entity total with another scan's chunks or rows. {@code census} is null when
-     * it was the 30s light count; then {@code lightDimensions} holds that count's three vanilla rows.
-     */
-    private record EntityScan(JsonObject census, long entities, long chunks,
-                              java.util.List<WatchtowerSample.DimensionSample> lightDimensions) {
+    /** Hours of full chart detail this run keeps, after the clamp. {@code LIVE_RAW_HOURS} is only read at start. */
+    static volatile int runningRawHours = 24;
+
+    /** Hours of full chart detail the running server keeps. */
+    public static int runningRawHours() {
+        return runningRawHours;
     }
 
-    private volatile EntityScan lastEntityScan;
-    private long lastCensusUnattendedChunks = -1;
-    private volatile JsonObject cachedWorldCensus;
-    private final AtomicReference<JsonObject> cachedStorage = new AtomicReference<>(new JsonObject());
-    private final AtomicReference<JsonObject> cachedThermal = new AtomicReference<>(new JsonObject());
-    private final AtomicReference<JsonObject> cachedSystemBasics = new AtomicReference<>(new JsonObject());
-    private volatile boolean systemBasicsScanRunning;
-    private long lastSystemBasicsScanEpoch;
-    private volatile String cachedPanelId = "unknown";
-    private volatile JsonObject cachedHostEnvironment;
-    private volatile boolean storageScanRunning;
-    private volatile boolean thermalScanRunning;
+    private volatile MetricsStore metrics;
+    private volatile ServerContext boundServer;
+    /** The world's storage handle while bound. Held, never its raw stores (D31). */
+    private volatile StorageHandle boundHandle;
+    /** True when this service made the current store; a store handed to the constructor is never swapped. */
+    private volatile boolean storeIsOwn;
+    /** True when the store this service made is the JSON one. Replaces a store-class check (D30). */
+    private volatile boolean ownStoreIsJson;
+    private volatile double tpsWarn = 18;
+    private volatile boolean dimensionStorageScan = true;
+    private volatile boolean diskIoProbeEnabled = true;
+    private final LivePregenTailer pregenTailer = new LivePregenTailer();
+    private volatile WatchtowerSample.Sample lastSample;
     private final AtomicBoolean liveFlushQueued = new AtomicBoolean(false);
     private final AtomicBoolean rollupFlushQueued = new AtomicBoolean(false);
     /** {@link WatchtowerDiskWriter#generation()} when each flag was last set. */
     private volatile int liveFlushGeneration;
     private volatile int rollupFlushGeneration;
 
-    /** Host thermal poll interval (seconds). Faster than the old 60s so Live temp charts move. */
-    private static final int THERMAL_SCAN_INTERVAL_SEC = 15;
+    /** The one place the live classes write to the store through. */
+    private final LiveSink sink = new LiveSink() {
+        @Override
+        public void appendRollup(JsonObject row) {
+            store().appendRollup(row);
+        }
 
-    /** Host basics poll interval (seconds). Keeps the df fork and /proc reads off the tick. */
-    private static final int SYSTEM_BASICS_SCAN_INTERVAL_SEC = 15;
+        @Override
+        public void appendThermal(long epochSec, Double packageC, Double ambientC) {
+            store().appendThermal(epochSec, packageC, ambientC);
+        }
+
+        @Override
+        public void appendSystemBasics(long epochSec, Double memAvailableGb, Double memUsedGb, Double memTotalGb,
+                                       Double diskUsePct) {
+            store().appendSystemBasics(epochSec, memAvailableGb, memUsedGb, memTotalGb, diskUsePct);
+        }
+    };
+    private final LiveRollups rollups = new LiveRollups(sink, this::requestRollupFlush);
+    private final LiveCensus census = new LiveCensus();
+    private final LiveEnvironmentScans environment = new LiveEnvironmentScans(sink, LiveMetricsService::launch);
 
     private LiveMetricsService() {
         this(new JsonMetricsStore());
@@ -109,39 +123,133 @@ public final class LiveMetricsService {
         return INSTANCE;
     }
 
+    /**
+     * The last full sample the server thread took ({@link WatchtowerScheduler}'s periodic sample, boot and stop),
+     * or null until the first one of this world. Off-thread readers use this instead of calling
+     * {@code collectSample()} themselves (D6).
+     */
+    public WatchtowerSample.Sample lastSample() {
+        return lastSample;
+    }
+
+    /** Keeps {@code sample} for {@link #lastSample()}. Called on the server thread, right after it was taken. */
+    void recordSample(WatchtowerSample.Sample sample) {
+        if (sample != null) {
+            lastSample = sample;
+        }
+    }
+
+    /** World caches go when the world stops (spec 3.2): census, entity scan, storage scan, the last sample. */
+    void registerWorldStop(Jobs jobs) {
+        jobs.onWorldStop("live-world-caches", this::clearWorldCaches);
+    }
+
+    private void clearWorldCaches() {
+        census.clear();
+        environment.clear();
+        lastSample = null;
+    }
+
+    void publishStorageForTest(JsonObject storage) {
+        environment.publishStorage(storage);
+    }
+
+    JsonObject storageForTest() {
+        return environment.storageCache();
+    }
+
+    void refreshSlowMetricsForTest(ServerContext server, long now) {
+        refreshSlowMetrics(server, now);
+    }
+
+    /** Starts {@code work} as the world job {@code job}. False when Jobs refused it (stopped world, no thread). */
+    private static boolean launch(String job, Runnable work) {
+        try {
+            CurrentJobs.get().once(job, Owner.WORLD, work);
+            return true;
+        } catch (RuntimeException refused) {
+            ModRuntime.logger().debug("Live job {} not started: {}", job, refused.toString());
+            return false;
+        }
+    }
+
+    /**
+     * The store the charts read and write now. Read from the handle's rollup slot each time (D31), so a rebind the
+     * handle did reaches this service at once. Falls back to the store this service made while no slot is bound.
+     */
     public MetricsStore metrics() {
+        return store();
+    }
+
+    private MetricsStore store() {
+        StorageHandle handle = boundHandle;
+        if (handle != null && handle.current(Kind.ROLLUPS) instanceof MetricsStore installed) {
+            return installed;
+        }
         return metrics;
     }
 
     public void bindServer(ServerContext server) {
+        // Server start: the disk writer stopped by the last server takes writes again (T4c moves this to the loader).
+        WatchtowerDiskWriter.start();
+        registerWorldStop(CurrentJobs.get());
+        lastSample = null;
         this.boundServer = server;
+        StorageHandle handle = server.storage();
+        this.boundHandle = handle;
+        handle.memoryObserver(this::rebindToMemory); // a degraded switch moves the charts too (no static hop)
         // A write dropped by an earlier stop never ran its finally. Start this server with both clear.
         liveFlushQueued.set(false);
         rollupFlushQueued.set(false);
         LagSpikeDetector.reset();
         LagSpikeDetector.seed(server);
+        MetricsStore made = handle.newMetricsStore();
+        if (made != null) {
+            // SQLITE gets the database store; MEMORY (degraded at boot) keeps charts in memory and writes no JSON (spec 4.5)
+            metrics = made;
+            storeIsOwn = true;
+            ownStoreIsJson = false;
+            if (handle.engine() == StorageHandle.Engine.SQLITE) {
+                ModRuntime.logger().info(SQLITE_BIND_LOG);
+            }
+        } else if (storeIsOwn && !ownStoreIsJson) {
+            // a second world on the JSON engine must not keep the memory or SQLite store the last world left behind
+            metrics = new JsonMetricsStore();
+            storeIsOwn = true;
+            ownStoreIsJson = true;
+        }
         Path path = WatchtowerPaths.liveHistoryPath(server);
-        int sampleSec = configInt(1, () -> ModRuntime.config().liveSampleIntervalSeconds());
-        int retention = configInt(2160, () -> ModRuntime.config().liveRetentionHours());
-        int flushSec = configInt(30, () -> ModRuntime.config().liveFlushIntervalSeconds());
+        int sampleSec = LiveConfig.configInt(1, () -> ModRuntime.config().liveSampleIntervalSeconds());
+        int retention = LiveConfig.configInt(2160, () -> ModRuntime.config().liveRetentionHours());
+        int flushSec = LiveConfig.configInt(30, () -> ModRuntime.config().liveFlushIntervalSeconds());
         metrics.configureLive(sampleSec, retention, flushSec, path);
         metrics.setLiveFlushListener(() -> requestLiveHistoryFlush(path));
         ZonedDateTime started = ZonedDateTime.now(ZoneId.systemDefault());
         pregenTailer.reset(server.serverDirectory(), started);
-        lastSystemBasicsScanEpoch = 0;
+        environment.resetBasicsScan();
         WatchtowerSelfCost.get().reset();
-        openRollupMinuteEpoch = -1;
-        rollupAccumulator.reset();
+        rollups.reset();
         loadRollupConfig(server);
-        MetricsStores.bind(WatchtowerPaths.performanceRollupsPath(server), metrics);
+        handle.install(Kind.ROLLUPS, metrics);
+        Map<String, String> conf = Map.of();
+        runningRawHours = 24;
         try {
-            Map<String, String> conf = WatchtowerConfWriter.readMap(WatchtowerPaths.confPath(server));
-            PanelInfo panel = PanelResolver.resolve(conf, server.serverDirectory());
-            cachedPanelId = panel.panelId();
-            cachedHostEnvironment = HostEnvironmentDetector.detect(cachedPanelId);
+            WatchtowerConf confNow = WatchtowerConfStore.forServerDir(server.serverDirectory()).currentFresh();
+            conf = confNow.present();
+            if (confNow.raw(ConfKeys.LIVE_RAW_HOURS.name()).isPresent()) {
+                int stored = confNow.integer(ConfKeys.LIVE_RAW_HOURS);
+                metrics.configureRawWindow(stored);
+                int clamped = handle.engine() == StorageHandle.Engine.SQLITE
+                        ? LiveRawWindow.clampSqlite(stored)
+                        : LiveRawWindow.clampJson(stored);
+                runningRawHours = clamped;
+                if (stored != clamped) {
+                    ModRuntime.logger().info(String.format(Locale.ROOT, LIVE_RAW_HOURS_CLAMP_LOG, stored, clamped));
+                }
+            }
+            environment.resolvePanel(conf, server.serverDirectory());
         } catch (Exception e) {
-            cachedPanelId = "unknown";
-            cachedHostEnvironment = HostEnvironmentDetector.detect("unknown");
+            environment.panelUnknown();
         }
         try {
             metrics.loadLive();
@@ -155,23 +263,60 @@ public final class LiveMetricsService {
             ModRuntime.logger().warn("Failed to load performance rollups: {}", e.toString());
         }
         refreshHostEnvironment(server);
-        LiveHostSampler.start(server, metrics, diskIoProbeEnabled);
+        LiveHostSampler.start(server, handle.metrics(), diskIoProbeEnabled);
+    }
+
+    /**
+     * Degraded mode: moves the live charts to an in-memory store, copying the current points and minute rollups
+     * when {@code copy} is true, and starts empty when it is false. The sampler and the rollups path follow the
+     * new store. A copy that throws changes nothing; the caller then asks again with {@code copy} false.
+     */
+    public synchronized void rebindToMemory(boolean copy) {
+        ServerContext server = boundServer;
+        if (server == null) {
+            return;
+        }
+        MetricsStore old = metrics;
+        InMemoryMetricsStore memory = new InMemoryMetricsStore();
+        if (copy) {
+            memory.copyFrom(old);
+        }
+        Path path = WatchtowerPaths.liveHistoryPath(server);
+        memory.configureLive(LiveConfig.configInt(1, () -> ModRuntime.config().liveSampleIntervalSeconds()),
+                LiveConfig.configInt(2160, () -> ModRuntime.config().liveRetentionHours()),
+                LiveConfig.configInt(30, () -> ModRuntime.config().liveFlushIntervalSeconds()), path);
+        memory.setLiveFlushListener(() -> requestLiveHistoryFlush(path));
+        old.setLiveFlushListener(null);
+        metrics = memory;
+        storeIsOwn = true;
+        ownStoreIsJson = false;
+        loadRollupConfig(server);
+        StorageHandle handle = boundHandle;
+        if (handle != null) {
+            handle.install(Kind.ROLLUPS, memory); // the sampler holds the handle's view, so it follows
+        }
+    }
+
+    /** The TPS warn line the rollups count against: conf first, then the live book, then the value read at bind. */
+    private double tpsWarnNow() {
+        double v = RulebookRuntime.limits().value("limit.band.tps.warn");
+        return Double.isNaN(v) ? tpsWarn : v;
     }
 
     private void loadRollupConfig(ServerContext server) {
         try {
             ReportConfig config = ModReportConfig.forServer(server);
-            tpsWarn = config.tpsWarn();
-            l1Enabled = config.l1RollupEnabled();
+            tpsWarn = config.tpsWarn(); // fallback only; the live band is read by tpsWarnNow()
+            rollups.enabled(config.l1RollupEnabled());
             dimensionStorageScan = config.dimensionStorageScan();
             diskIoProbeEnabled = config.diskIoProbeEnabled();
             metrics.configureRollups(
                     WatchtowerPaths.performanceRollupsPath(server),
                     config.l1RetentionDays(),
-                    l1Enabled);
+                    rollups.enabled());
         } catch (Exception e) {
-            tpsWarn = 19.5;
-            l1Enabled = true;
+            tpsWarn = 18;
+            rollups.enabled(true);
             dimensionStorageScan = true;
             diskIoProbeEnabled = true;
             metrics.configureRollups(WatchtowerPaths.performanceRollupsPath(server), 90, true);
@@ -179,17 +324,32 @@ public final class LiveMetricsService {
     }
 
     private void maybeBackfillRollups(ServerContext server) {
-        if (!l1Enabled || !metrics.rollupsEmpty()) {
+        if (!rollups.enabled()) {
             return;
         }
-        JsonObject liveHistory = LiveHistoryStore.toJson(metrics.snapshotForFlush());
+        if (dev.mcstatus.watchtower.core.util.ServerThread.isCurrent()) {
+            // On the Server thread the database answers "empty?" only from its cache, so the check is a world job.
+            if (!launch("live-rollup-backfill", () -> backfillRollupsNow())) {
+                ModRuntime.logger().debug("L1 backfill check not started");
+            }
+            return;
+        }
+        backfillRollupsNow();
+    }
+
+    void backfillRollupsNow() {
+        MetricsStore target = store(); // the slot, so a rebind between launch and run is followed (D31)
+        if (!target.rollupsEmpty()) {
+            return;
+        }
+        JsonObject liveHistory = LiveHistoryStore.toJson(target.snapshotForFlush());
         if (!liveHistory.has("series") || liveHistory.getAsJsonObject("series").size() == 0) {
             return;
         }
         try {
-            int added = metrics.backfillRollups(liveHistory, tpsWarn);
+            int added = target.backfillRollups(liveHistory, tpsWarnNow());
             if (added > 0) {
-                metrics.flushRollups();
+                target.flushRollups();
                 ModRuntime.logger().info("Backfilled {} minute rollups from live history", added);
             }
         } catch (Exception e) {
@@ -198,15 +358,7 @@ public final class LiveMetricsService {
     }
 
     private void refreshHostEnvironment(ServerContext server) {
-        try {
-            String serverDir = server.serverDirectory().toAbsolutePath().toString();
-            JsonObject sys = HostMetricsCollector.collectSystemBasics(serverDir);
-            cachedSystemBasics.set(sys);
-            recordSystemBasics(sys, Instant.now().getEpochSecond());
-            cachedHostEnvironment = HostEnvironmentDetector.detect(cachedPanelId, sys);
-        } catch (Exception e) {
-            cachedHostEnvironment = HostEnvironmentDetector.detect(cachedPanelId);
-        }
+        environment.refreshHostEnvironment(server);
     }
 
     /**
@@ -223,7 +375,7 @@ public final class LiveMetricsService {
         liveFlushGeneration = generation;
         if (!WatchtowerDiskWriter.submit("live-history", () -> {
             try {
-                metrics.writeLiveSnapshot();
+                store().writeLiveSnapshot();
             } finally {
                 liveFlushQueued.set(false);
             }
@@ -233,30 +385,29 @@ public final class LiveMetricsService {
     }
 
     public void unbindServer() {
-        ServerContext bound = boundServer;
-        Path rollupsPath = bound != null ? WatchtowerPaths.performanceRollupsPath(bound) : null;
+        StorageHandle handle = boundHandle;
         try {
-            long minute = openRollupMinuteEpoch >= 0
-                    ? openRollupMinuteEpoch
-                    : floorMinuteEpoch(Instant.now().getEpochSecond());
-            flushOpenRollupMinute(minute);
-            metrics.flushRollups();
+            long open = rollups.openMinute();
+            long minute = open >= 0 ? open : floorMinuteEpoch(Instant.now().getEpochSecond());
+            rollups.flushOpenMinute(minute);
+            store().flushRollups();
         } catch (Exception e) {
             ModRuntime.logger().debug("Performance rollup flush on stop: {}", e.toString());
         }
         // Detach first so the final flush below is synchronous and guaranteed, then drain
         // anything the tick thread already queued.
-        metrics.setLiveFlushListener(null);
-        WatchtowerDiskWriter.stop();
+        store().setLiveFlushListener(null);
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         try {
-            metrics.flushLive();
+            store().flushLive();
         } catch (Exception e) {
             ModRuntime.logger().debug("Live history flush on stop: {}", e.toString());
         }
-        if (rollupsPath != null) {
-            MetricsStores.unbind(rollupsPath);
+        if (handle != null) {
+            handle.unbind(Kind.ROLLUPS);
         }
         boundServer = null;
+        boundHandle = null;
     }
 
     /**
@@ -272,13 +423,13 @@ public final class LiveMetricsService {
 
     /** Last census or 30s light count. {@code entities == -1} until the first one. */
     public EntitySnapshot entitySnapshot() {
-        long scannedAt = lastEntityScanEpoch;
+        long scannedAt = census.scannedAt();
         long ageSec = scannedAt <= 0 ? -1L : Math.max(0L, Instant.now().getEpochSecond() - scannedAt);
-        EntityScan scan = lastEntityScan;
+        LiveCensus.Scan scan = census.scan();
         if (scan == null) {
-            return new EntitySnapshot(entities, chunks, null, ageSec);
+            return new EntitySnapshot(census.entities(), census.chunks(), null, ageSec);
         }
-        if (!configBool(true, () -> ModRuntime.config().countEntities())) {
+        if (!LiveConfig.configBool(true, () -> ModRuntime.config().countEntities())) {
             // Counting was switched off after a scan. Do not keep serving that scan as current.
             return new EntitySnapshot(-1, -1, null, -1L);
         }
@@ -305,43 +456,20 @@ public final class LiveMetricsService {
         return new EntitySnapshot(entityTotal, chunkTotal, copy, ageSec);
     }
 
-    private static boolean configBool(boolean fallback, java.util.function.BooleanSupplier value) {
-        try {
-            return value.getAsBoolean();
-        } catch (Exception e) {
-            return fallback;
-        }
-    }
-
     /** Test only. Records a finished 30s light count with its own dimension rows. */
     void publishLightScanForTest(long entityTotal, long chunkTotal,
                                  java.util.List<WatchtowerSample.DimensionSample> rows) {
-        this.entities = entityTotal;
-        this.chunks = chunkTotal;
-        this.lastEntityScan = new EntityScan(null, entityTotal, chunkTotal, java.util.List.copyOf(rows));
-        if (lastEntityScanEpoch <= 0) {
-            lastEntityScanEpoch = 1;
-        }
+        census.publishLight(entityTotal, chunkTotal, rows);
     }
 
     /** Test only. Records a finished entity scan without walking the world. */
-    void publishEntityScanForTest(long entityTotal, long chunkTotal, JsonObject census, boolean fromCensus) {
-        this.entities = entityTotal;
-        this.chunks = chunkTotal;
-        if (census != null) {
-            this.cachedWorldCensus = census;
-        }
-        this.lastEntityScan = new EntityScan(fromCensus ? this.cachedWorldCensus : null,
-                entityTotal, chunkTotal, java.util.List.of());
-        if (lastEntityScanEpoch <= 0) {
-            lastEntityScanEpoch = 1;
-        }
+    void publishEntityScanForTest(long entityTotal, long chunkTotal, JsonObject worldCensus, boolean fromCensus) {
+        census.publishScan(entityTotal, chunkTotal, worldCensus, fromCensus);
     }
 
     /** Latest world-pressure census JSON, or null if none yet. Safe to read off-thread. */
     public JsonObject latestWorldCensus() {
-        JsonObject c = cachedWorldCensus;
-        return c != null ? c.deepCopy() : null;
+        return census.latest();
     }
 
     /** Latest DH pregen peek, or null. Safe to read off-thread. */
@@ -363,7 +491,7 @@ public final class LiveMetricsService {
     }
 
     public JsonObject getLiveResponse() {
-        JsonObject body = metrics.latest();
+        JsonObject body = store().latest();
         JsonObject dh = pregenTailer.getDhPregen();
         if (dh != null) {
             body.add("dh_pregen", dh.deepCopy());
@@ -372,14 +500,15 @@ public final class LiveMetricsService {
         if (chunky != null) {
             body.add("chunky_pregen", chunky.deepCopy());
         }
-        if (cachedHostEnvironment != null) {
-            body.add("host_environment", cachedHostEnvironment.deepCopy());
+        JsonObject hostEnvironment = environment.hostEnvironment();
+        if (hostEnvironment != null) {
+            body.add("host_environment", hostEnvironment.deepCopy());
         }
-        JsonObject storage = cachedStorage.get();
+        JsonObject storage = environment.storageCache();
         if (storage != null && !storage.entrySet().isEmpty()) {
             body.add("storage", storage.deepCopy());
         }
-        JsonObject thermal = cachedThermal.get();
+        JsonObject thermal = environment.thermal();
         if (thermal != null && !thermal.entrySet().isEmpty()) {
             body.add("thermal", thermal.deepCopy());
         }
@@ -390,6 +519,10 @@ public final class LiveMetricsService {
         JsonObject diskIo = LiveHostSampler.diskIo();
         if (diskIo != null && diskIo.has("device")) {
             body.add("disk_io", diskIo.deepCopy());
+        }
+        // The fsync probe works without a device, so the latency goes out on its own as well.
+        if (diskIo != null && diskIo.has("write_await_ms") && diskIo.get("write_await_ms").isJsonPrimitive()) {
+            body.addProperty("disk_write_latency_ms", diskIo.get("write_await_ms").getAsDouble());
         }
         JsonObject perCore = LiveHostSampler.perCoreCpu();
         if (perCore != null && perCore.has("cores")) {
@@ -402,47 +535,8 @@ public final class LiveMetricsService {
         if (javaRssGb != null) {
             body.addProperty("java_rss_gb", javaRssGb);
         }
-        attachRamEnvelope(body);
+        LiveAdvice.attachRamEnvelope(body);
         return body;
-    }
-
-    private static void attachRamEnvelope(JsonObject body) {
-        if (body == null) {
-            return;
-        }
-        JsonObject latest = body.has("latest") && body.get("latest").isJsonObject()
-                ? body.getAsJsonObject("latest") : body;
-        double hostMem = Double.NaN;
-        double xmx = Double.NaN;
-        String ramSource = null;
-        if (latest.has("mem_total_gb") && !latest.get("mem_total_gb").isJsonNull()) {
-            hostMem = latest.get("mem_total_gb").getAsDouble();
-        }
-        if (latest.has("ram_source") && !latest.get("ram_source").isJsonNull()) {
-            ramSource = latest.get("ram_source").getAsString();
-        }
-        if (latest.has("java_xmx_gb") && !latest.get("java_xmx_gb").isJsonNull()) {
-            xmx = latest.get("java_xmx_gb").getAsDouble();
-        }
-        if (Double.isNaN(xmx) && latest.has("jvm_health_live") && latest.get("jvm_health_live").isJsonObject()) {
-            JsonObject jh = latest.getAsJsonObject("jvm_health_live");
-            if (jh.has("xmx_gb") && !jh.get("xmx_gb").isJsonNull()) {
-                xmx = jh.get("xmx_gb").getAsDouble();
-            } else if (jh.has("heap_max_gb") && !jh.get("heap_max_gb").isJsonNull()) {
-                xmx = jh.get("heap_max_gb").getAsDouble();
-            }
-        }
-        if (Double.isNaN(xmx) && latest.has("heap_mb") && latest.get("heap_mb").isJsonObject()) {
-            JsonObject heap = latest.getAsJsonObject("heap_mb");
-            if (heap.has("max") && !heap.get("max").isJsonNull()) {
-                xmx = heap.get("max").getAsDouble() / 1024.0;
-            }
-        }
-        JsonObject snap = RamSizingAdvisor.envelopeSnapshot(hostMem, xmx, ramSource);
-        if (snap.has("envelope")
-                && !RamSizingAdvisor.ENVELOPE_UNKNOWN.equals(snap.get("envelope").getAsString())) {
-            body.add("ram_envelope", snap);
-        }
     }
 
     public void recordTick(ServerContext server) {
@@ -450,7 +544,7 @@ public final class LiveMetricsService {
         refreshSlowMetrics(server, now);
 
         JsonObject snap = buildFastSnapshot(server, now);
-        metrics.appendLive(snap);
+        store().appendLive(snap);
         recordRollupSample(snap, now);
         if (snap.has("tps") && snap.has("mspt")) {
             LagSpikeDetector.onLiveSample(server, snap.get("tps").getAsDouble(), snap.get("mspt").getAsDouble());
@@ -458,80 +552,7 @@ public final class LiveMetricsService {
     }
 
     private void recordRollupSample(JsonObject snap, long now) {
-        if (!l1Enabled) {
-            return;
-        }
-        long minute = floorMinuteEpoch(now);
-        if (openRollupMinuteEpoch >= 0 && minute > openRollupMinuteEpoch) {
-            flushOpenRollupMinute(openRollupMinuteEpoch);
-            openRollupMinuteEpoch = minute;
-        } else if (openRollupMinuteEpoch < 0) {
-            openRollupMinuteEpoch = minute;
-        }
-
-        Double tps = snap.has("tps") && !snap.get("tps").isJsonNull() ? snap.get("tps").getAsDouble() : null;
-        Double mspt = snap.has("mspt") && !snap.get("mspt").isJsonNull() ? snap.get("mspt").getAsDouble() : null;
-        int players = snap.has("players_online") ? snap.get("players_online").getAsInt() : 0;
-        Double heapGb = null;
-        Double heapPressurePct = null;
-        if (snap.has("heap_mb") && snap.get("heap_mb").isJsonObject()) {
-            JsonObject heap = snap.getAsJsonObject("heap_mb");
-            if (heap.has("used")) {
-                heapGb = heap.get("used").getAsDouble() / 1024.0;
-            }
-            if (heap.has("pressure_pct") && !heap.get("pressure_pct").isJsonNull()) {
-                heapPressurePct = heap.get("pressure_pct").getAsDouble();
-            }
-        }
-        Double memUsed = snap.has("mem_used_gb") && !snap.get("mem_used_gb").isJsonNull()
-                ? snap.get("mem_used_gb").getAsDouble() : null;
-        Double cpu = snap.has("host_cpu_pct") && !snap.get("host_cpu_pct").isJsonNull()
-                ? snap.get("host_cpu_pct").getAsDouble() : null;
-        Double gcPausePct = null;
-        if (snap.has("jvm_gc") && snap.get("jvm_gc").isJsonObject()) {
-            JsonObject gc = snap.getAsJsonObject("jvm_gc");
-            if (gc.has("pause_pct_of_wall") && !gc.get("pause_pct_of_wall").isJsonNull()) {
-                gcPausePct = gc.get("pause_pct_of_wall").getAsDouble();
-            }
-        }
-        Double diskUse = snap.has("disk_use_pct") && !snap.get("disk_use_pct").isJsonNull()
-                ? snap.get("disk_use_pct").getAsDouble() : null;
-        Double diskFree = snap.has("disk_free_gb") && !snap.get("disk_free_gb").isJsonNull()
-                ? snap.get("disk_free_gb").getAsDouble() : null;
-        Double diskWriteMbS = snap.has("disk_write_mb_s") && !snap.get("disk_write_mb_s").isJsonNull()
-                ? snap.get("disk_write_mb_s").getAsDouble() : null;
-        Double diskWriteAwait = snap.has("disk_write_await_ms") && !snap.get("disk_write_await_ms").isJsonNull()
-                ? snap.get("disk_write_await_ms").getAsDouble() : null;
-        if (diskWriteMbS == null || diskWriteAwait == null) {
-            JsonObject diskIo = LiveHostSampler.diskIo();
-            if (diskIo != null) {
-                if (diskWriteMbS == null && diskIo.has("write_mb_s") && !diskIo.get("write_mb_s").isJsonNull()) {
-                    diskWriteMbS = diskIo.get("write_mb_s").getAsDouble();
-                }
-                if (diskWriteAwait == null && diskIo.has("write_await_ms") && !diskIo.get("write_await_ms").isJsonNull()) {
-                    diskWriteAwait = diskIo.get("write_await_ms").getAsDouble();
-                }
-            }
-        }
-        rollupAccumulator.addSample(tps, mspt, players, heapGb, memUsed, cpu, tpsWarn,
-                heapPressurePct, gcPausePct, diskUse, diskFree, diskWriteMbS, diskWriteAwait,
-                entities >= 0 ? (double) entities : null,
-                chunks >= 0 ? (double) chunks : null,
-                lastCensusUnattendedChunks >= 0 ? (double) lastCensusUnattendedChunks : null);
-    }
-
-    private void flushOpenRollupMinute(long minuteEpoch) {
-        if (!l1Enabled || rollupAccumulator.isEmpty()) {
-            rollupAccumulator.reset();
-            return;
-        }
-        metrics.appendRollup(rollupAccumulator.finalizeRow(minuteEpoch));
-        rollupAccumulator.reset();
-        rollupFlushCounter++;
-        if (rollupFlushCounter >= 5) {
-            rollupFlushCounter = 0;
-            requestRollupFlush();
-        }
+        rollups.record(snap, now, tpsWarnNow(), census.entities(), census.chunks(), census.unattendedChunks());
     }
 
     /**
@@ -548,7 +569,7 @@ public final class LiveMetricsService {
         rollupFlushGeneration = generation;
         if (!WatchtowerDiskWriter.submit("performance-rollups", () -> {
             try {
-                metrics.flushRollups();
+                store().flushRollups();
                 maybeRecordStickyLagEpisodes();
             } finally {
                 rollupFlushQueued.set(false);
@@ -558,20 +579,30 @@ public final class LiveMetricsService {
         }
     }
 
+    /**
+     * The analysis the sticky-lag hook reads, for the running server: the live limits and the server's scope
+     * (R15b spec 5.9). The hook only reads {@code sticky_lag}; the cards in it follow the same rules as the route's.
+     */
+    static JsonObject stickyLagAnalysis(List<JsonObject> rows, ReportConfig config, ServerContext server) {
+        return PerformanceInsightEngine.analyze(
+                rows, "7d", OverviewMetaBuilder.msptBand(RulebookRuntime.limits(), config),
+                OverviewMetaBuilder.tpsBand(RulebookRuntime.limits(), config), Instant.now(), RulebookRuntime.limits(),
+                PerformanceInsightEngine.metaOf(RuleCards.scopeOf(server)));
+    }
+
     private void maybeRecordStickyLagEpisodes() {
         ServerContext server = boundServer;
-        if (server == null || !l1Enabled) {
+        if (server == null || !rollups.enabled()) {
             return;
         }
         try {
             ReportConfig config = ModReportConfig.forServer(server);
             // Memory is the live copy. Re-reading the file would parse the whole document.
-            List<com.google.gson.JsonObject> rows = metrics.rollupsForHours(24);
-            JsonObject insights = PerformanceInsightEngine.analyze(
-                    rows, "7d", config.msptWarn(), config.tpsWarn());
+            List<com.google.gson.JsonObject> rows = store().rollupsForHours(24);
+            JsonObject insights = stickyLagAnalysis(rows, config, server);
             if (insights.has("sticky_lag")) {
                 OpsCacheWriter.applyPerformanceSpikeEvents(
-                        WatchtowerStores.ops(server),
+                        server.storage().ops(),
                         insights.getAsJsonArray("sticky_lag"));
             }
         } catch (Exception e) {
@@ -589,133 +620,13 @@ public final class LiveMetricsService {
     }
 
     private void refreshSlowMetrics(ServerContext server, long now) {
-        int censusInterval = configInt(60, () -> ModRuntime.config().liveWorldCensusIntervalSeconds());
-        long censusAge = now - lastWorldCensusEpoch;
-        // Back off the full world census while Watchtower is over its own tick budget, but never
-        // starve it for more than four intervals.
-        boolean censusDue = ModRuntime.config().countEntities()
-                && censusAge >= censusInterval
-                && (!WatchtowerSelfCost.get().isOverBudget() || censusAge >= censusInterval * 4L);
-        if (censusDue) {
-            lastWorldCensusEpoch = now;
-            try {
-                WatchtowerSample.WorldCensus census = server.collectWorldCensus();
-                cachedWorldCensus = worldCensusToJson(census);
-                long entitySum = 0;
-                long chunkSum = 0;
-                long unattended = 0;
-                for (WatchtowerSample.DimensionCensus d : census.dimensions()) {
-                    entitySum += d.entities();
-                    chunkSum += d.loadedChunks();
-                    if (d.players() == 0) {
-                        unattended += d.loadedChunks();
-                    }
-                }
-                entities = entitySum;
-                chunks = chunkSum;
-                lastCensusUnattendedChunks = unattended;
-                lastEntityScan = new EntityScan(cachedWorldCensus, entitySum, chunkSum, java.util.List.of());
-                lastEntityScanEpoch = now; // supersede plain entity scan, only once the census has finished
-            } catch (Exception e) {
-                ModRuntime.logger().debug("Live world census failed: {}", e.toString());
-            }
-        } else {
-            int entityInterval = configInt(30, () -> ModRuntime.config().liveCountEntitiesIntervalSeconds());
-            if (now - lastEntityScanEpoch >= entityInterval && ModRuntime.config().countEntities()) {
-                lastEntityScanEpoch = now;
-                try {
-                    WatchtowerSample.Sample sample = server.collectSampleLight();
-                    entities = sample.entities();
-                    chunks = sample.chunks();
-                    lastEntityScan = new EntityScan(null, sample.entities(), sample.chunks(),
-                            sample.dimensions() == null
-                                    ? java.util.List.of() : java.util.List.copyOf(sample.dimensions()));
-                } catch (Exception e) {
-                    ModRuntime.logger().debug("Live entity scan failed: {}", e.toString());
-                }
-            }
-        }
-
-        int storageInterval = configInt(300, () -> ModRuntime.config().liveStorageIntervalSeconds());
-        if (now - lastStorageScanEpoch >= storageInterval && !storageScanRunning) {
-            lastStorageScanEpoch = now;
-            storageScanRunning = true;
-            String serverDir = server.serverDirectory().toAbsolutePath().toString();
-            boolean dimScan = dimensionStorageScan;
-            Thread.ofVirtual().name("watchtower-live-storage").start(() -> {
-                try {
-                    JsonObject storage = dimScan
-                            ? DimensionStorageScanner.scan(serverDir, true)
-                            : ExtrasCollector.collectStorage(serverDir);
-                    cachedStorage.set(storage);
-                } catch (Exception e) {
-                    ModRuntime.logger().debug("Live storage scan failed: {}", e.toString());
-                } finally {
-                    storageScanRunning = false;
-                }
-            });
-        }
-
-        if (now - lastThermalScanEpoch >= THERMAL_SCAN_INTERVAL_SEC && !thermalScanRunning) {
-            lastThermalScanEpoch = now;
-            thermalScanRunning = true;
-            // lm-sensors can block briefly — keep it off the live tick thread.
-            Thread.ofVirtual().name("watchtower-live-thermal").start(() -> {
-                try {
-                    JsonObject thermal = ThermalCollector.collect();
-                    cachedThermal.set(thermal);
-                    Double packageC = thermal.has("package_c") && !thermal.get("package_c").isJsonNull()
-                            ? thermal.get("package_c").getAsDouble() : null;
-                    Double ambientC = thermal.has("ambient_c") && !thermal.get("ambient_c").isJsonNull()
-                            ? thermal.get("ambient_c").getAsDouble() : null;
-                    if (packageC != null || ambientC != null) {
-                        metrics.appendThermal(now, packageC, ambientC);
-                    }
-                } catch (Exception e) {
-                    ModRuntime.logger().debug("Live thermal scan failed: {}", e.toString());
-                } finally {
-                    thermalScanRunning = false;
-                }
-            });
-        }
-
-        if (now - lastSystemBasicsScanEpoch >= SYSTEM_BASICS_SCAN_INTERVAL_SEC && !systemBasicsScanRunning) {
-            lastSystemBasicsScanEpoch = now;
-            systemBasicsScanRunning = true;
-            String basicsDir = server.serverDirectory().toAbsolutePath().toString();
-            // collectSystemBasics forks df and reads /proc — never on the server tick thread.
-            Thread.ofVirtual().name("watchtower-live-system").start(() -> {
-                try {
-                    JsonObject basics = HostMetricsCollector.collectSystemBasics(basicsDir);
-                    cachedSystemBasics.set(basics);
-                    // The epoch is when the reading finished, not when this thread was started.
-                    recordSystemBasics(basics, Instant.now().getEpochSecond());
-                } catch (Exception e) {
-                    ModRuntime.logger().debug("Live system basics scan failed: {}", e.toString());
-                } finally {
-                    systemBasicsScanRunning = false;
-                }
-            });
-        }
+        census.refresh(server, now);
+        environment.refresh(server, now, dimensionStorageScan);
     }
 
-    /** One chart-history point per finished host reading (memory and disk), not one per second. */
+    /** Test only. Records one finished host reading the way the system scan does. */
     void recordSystemBasics(JsonObject sys, long epochSec) {
-        Double memAvailable = readNumber(sys, "mem_available_gb");
-        Double memUsed = readNumber(sys, "mem_used_gb");
-        Double memTotal = readNumber(sys, "mem_total_gb");
-        Double diskUse = readNumber(sys, "disk_use_pct");
-        if (memAvailable == null && memUsed == null && memTotal == null && diskUse == null) {
-            return;
-        }
-        metrics.appendSystemBasics(epochSec, memAvailable, memUsed, memTotal, diskUse);
-    }
-
-    private static Double readNumber(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsDouble();
+        environment.recordSystemBasics(sys, epochSec);
     }
 
     private JsonObject buildFastSnapshot(ServerContext server, long now) {
@@ -725,10 +636,17 @@ public final class LiveMetricsService {
         o.add("watchtower_self", WatchtowerSelfCost.get().toJson());
 
         double mspt = server.smoothedMspt();
-        double tps = Math.min(20.0, 1000.0 / Math.max(mspt, 0.001));
-        o.addProperty("tps", round2(tps));
-        o.addProperty("mspt", round1(mspt));
+        if (!Double.isNaN(mspt)) {
+            // No reading yet means no tps and no mspt in the snapshot: a missing value is never drawn as a number.
+            double tps = DerivedTps.fromMspt(mspt);
+            o.addProperty("tps", round2(tps));
+            o.addProperty("mspt", round1(mspt));
+        }
         o.addProperty("players_online", server.playerCount());
+        int maxPlayers = server.maxPlayers();
+        if (maxPlayers > 0) {
+            o.addProperty("max_players", maxPlayers);
+        }
 
         WatchtowerSample.HeapMb heap = WatchtowerSample.sampleHeapOnly();
         Double xmxHint = null;
@@ -738,82 +656,42 @@ public final class LiveMetricsService {
             heapMb.addProperty("max", heap.max());
             if (heap.max() > 0) {
                 double pressure = Math.min(100.0, (heap.used() * 100.0) / heap.max());
-                heapMb.addProperty("pressure_pct", round1(pressure));
+                heapMb.addProperty(LiveKeys.PRESSURE_PCT, round1(pressure));
             }
-            o.add("heap_mb", heapMb);
+            o.add(LiveKeys.HEAP_MB, heapMb);
             if (heap.max() > 0) {
                 xmxHint = heap.max() / 1024.0;
             }
         }
 
         try {
-            JsonObject jvmSample = JvmHealthCollector.sampleLive(xmxHint);
-            if (jvmSample.has("jvm_gc")) {
-                o.add("jvm_gc", jvmSample.get("jvm_gc"));
+            JsonObject jvmSample = JvmHealthCollector.sampleLive(xmxHint, RulebookRuntime.limits());
+            if (jvmSample.has(LiveKeys.JVM_GC)) {
+                o.add(LiveKeys.JVM_GC, jvmSample.get(LiveKeys.JVM_GC));
             }
             // Prefer MemoryMXBean pressure when available.
             if (jvmSample.has("heap") && jvmSample.get("heap").isJsonObject()) {
                 JsonObject h = jvmSample.getAsJsonObject("heap");
-                if (o.has("heap_mb") && h.has("pressure_pct")) {
-                    o.getAsJsonObject("heap_mb").addProperty("pressure_pct", h.get("pressure_pct").getAsDouble());
+                if (o.has(LiveKeys.HEAP_MB) && h.has(LiveKeys.PRESSURE_PCT)) {
+                    o.getAsJsonObject(LiveKeys.HEAP_MB)
+                            .addProperty(LiveKeys.PRESSURE_PCT, h.get(LiveKeys.PRESSURE_PCT).getAsDouble());
+                }
+                // The minute rollup averages this reading (heap_after_gc_pct_avg); absent when the JVM gave none.
+                if (o.has(LiveKeys.HEAP_MB) && h.has("after_gc_pct") && !h.get("after_gc_pct").isJsonNull()) {
+                    o.getAsJsonObject(LiveKeys.HEAP_MB).addProperty("after_gc_pct", h.get("after_gc_pct").getAsDouble());
                 }
                 if (h.has("max_mb") && h.get("max_mb").getAsDouble() > 0) {
                     xmxHint = h.get("max_mb").getAsDouble() / 1024.0;
                 }
             }
-            JsonObject advisorIn = new JsonObject();
-            if (jvmSample.has("java_major")) {
-                advisorIn.add("java_major", jvmSample.get("java_major"));
-            }
-            if (jvmSample.has("flags") && jvmSample.get("flags").isJsonObject()) {
-                JsonObject flags = jvmSample.getAsJsonObject("flags");
-                if (flags.has("flags_profile")) {
-                    advisorIn.add("flags_profile", flags.get("flags_profile"));
-                }
-                if (flags.has("xms_equals_xmx")) {
-                    advisorIn.add("xms_equals_xmx", flags.get("xms_equals_xmx"));
-                }
-                if (flags.has("large_heap_overrides_ok")) {
-                    advisorIn.add("large_heap_overrides_ok", flags.get("large_heap_overrides_ok"));
-                }
-                if (flags.has("xmx_gb")) {
-                    advisorIn.add("xmx_gb", flags.get("xmx_gb"));
-                } else if (xmxHint != null) {
-                    advisorIn.addProperty("xmx_gb", round2(xmxHint));
-                }
-                if (flags.has("missing_flags")) {
-                    advisorIn.add("missing_flags", flags.get("missing_flags").deepCopy());
-                }
-                if (flags.has("flags_coverage")) {
-                    advisorIn.add("flags_coverage", flags.get("flags_coverage").deepCopy());
-                }
-            }
-            if (o.has("heap_mb") && o.getAsJsonObject("heap_mb").has("pressure_pct")) {
-                advisorIn.add("heap_pressure_pct", o.getAsJsonObject("heap_mb").get("pressure_pct"));
-            }
-            if (o.has("jvm_gc") && o.getAsJsonObject("jvm_gc").has("pause_pct_of_wall")) {
-                advisorIn.add("gc_pause_pct_of_wall", o.getAsJsonObject("jvm_gc").get("pause_pct_of_wall"));
-            }
-            if (o.has("jvm_gc") && o.getAsJsonObject("jvm_gc").has("pause_source")) {
-                advisorIn.add("pause_source", o.getAsJsonObject("jvm_gc").get("pause_source"));
-            }
-            advisorIn.addProperty("mspt", mspt);
-            if (o.has("cpu_count") && !o.get("cpu_count").isJsonNull()) {
-                advisorIn.add("cpu_count", o.get("cpu_count"));
-            }
-            if (server != null) {
-                String mcVer = server.minecraftVersion();
-                if (mcVer != null && !mcVer.isBlank()) {
-                    advisorIn.addProperty("mc_version", mcVer);
-                }
-            }
-            advisorIn.addProperty("loader", "neoforge");
+            String mcVer = server == null ? null : server.minecraftVersion();
+            JsonObject advisorIn = advisorInputFor(environment.systemBasics(), jvmSample, o, xmxHint, mspt, mcVer);
             // Same payload shape as report optional.jvm_health (avoid live/report drift).
-            JsonObject liveHealth = GcAdvisor.buildJvmHealth(jvmSample, advisorIn);
+            JsonObject liveHealth = GcAdvisor.buildJvmHealth(jvmSample, advisorIn, RulebookRuntime.limits());
             o.add("jvm_health_live", liveHealth);
-            if (o.has("jvm_gc") && jvmSample.getAsJsonObject("jvm_gc").has("pause_pct_of_wall")) {
+            if (o.has(LiveKeys.JVM_GC) && jvmSample.getAsJsonObject(LiveKeys.JVM_GC).has(LiveKeys.PAUSE_PCT_OF_WALL)) {
                 o.addProperty("gc_pause_pct",
-                        jvmSample.getAsJsonObject("jvm_gc").get("pause_pct_of_wall").getAsDouble());
+                        jvmSample.getAsJsonObject(LiveKeys.JVM_GC).get(LiveKeys.PAUSE_PCT_OF_WALL).getAsDouble());
             }
         } catch (Exception e) {
             ModRuntime.logger().debug("Live JVM health sample failed: {}", e.toString());
@@ -833,7 +711,7 @@ public final class LiveMetricsService {
             o.addProperty("cpu_limit_cores", round2(cpu.limitCores()));
         }
 
-        JsonObject sys = cachedSystemBasics.get();
+        JsonObject sys = environment.systemBasics();
         copySystemFields(o, sys);
         if (cpu.cpuSource() != null && !cpu.cpuSource().isBlank()) {
             o.addProperty("cpu_source", cpu.cpuSource());
@@ -860,108 +738,19 @@ public final class LiveMetricsService {
             o.add("metric_states", metricStates);
         }
 
-        if (entities >= 0) {
-            o.addProperty("entities", entities);
-            o.addProperty("entities_age_sec", Math.max(0, now - lastEntityScanEpoch));
-        }
-        if (chunks >= 0) {
-            o.addProperty("chunks", chunks);
-        }
-
-        JsonObject storage = cachedStorage.get();
-        if (storage.has("world_gb")) {
-            o.add("world_gb", storage.get("world_gb"));
-        }
-        if (storage.has("server_dir_gb")) {
-            o.add("server_dir_gb", storage.get("server_dir_gb"));
-        }
-        if (storage.has("by_dimension")) {
-            o.add("by_dimension", storage.getAsJsonArray("by_dimension").deepCopy());
-        }
-        if (storage.has("by_mods")) {
-            o.add("by_mods", storage.getAsJsonArray("by_mods").deepCopy());
-        }
-        if (storage.has("mods_gb")) {
-            o.add("mods_gb", storage.get("mods_gb"));
-        }
-        if (lastStorageScanEpoch > 0) {
-            o.addProperty("storage_age_sec", Math.max(0, now - lastStorageScanEpoch));
-        }
+        LiveRows.addWorldFields(o, census, environment, now);
 
         return o;
     }
 
-    private static void copySystemFields(JsonObject target, JsonObject sys) {
-        for (String key : List.of(
-                "mem_available_gb", "disk_use_pct", "disk_free_gb", "disk_total_gb", "disk_available",
-                "load_avg", "cpu_count", "load_1m_per_core", "mem_used_gb", "mem_total_gb",
-                "cpu_limit_cores", "ram_source", "cpu_source", "java_uptime_sec", "java_xmx_gb")) {
-            if (sys.has(key) && !sys.get(key).isJsonNull()) {
-                target.add(key, sys.get(key));
-            }
-        }
-    }
-
-    private static int configInt(int fallback, java.util.function.Supplier<Integer> supplier) {
-        try {
-            return supplier.get();
-        } catch (IllegalStateException e) {
-            return fallback;
-        }
-    }
-
-    /** Map glue census DTO → JSON for ops-cache / analyzer (no Minecraft types). */
-    static JsonObject worldCensusToJson(WatchtowerSample.WorldCensus census) {
-        JsonObject out = new JsonObject();
-        if (census == null) {
-            out.add("dimensions", new JsonArray());
-            return out;
-        }
-        if (census.takenAt() != null) {
-            out.addProperty("census_at", census.takenAt().toString());
-        }
-        JsonArray dims = new JsonArray();
-        for (WatchtowerSample.DimensionCensus d : census.dimensions()) {
-            JsonObject row = new JsonObject();
-            row.addProperty("id", d.id());
-            row.addProperty("entities", d.entities());
-            row.addProperty("items", d.items());
-            row.addProperty("living", d.living());
-            row.addProperty("loaded_chunks", d.loadedChunks());
-            row.addProperty("forced_chunks", d.forcedChunks());
-            row.addProperty("spawn_chunks", d.spawnChunks());
-            row.addProperty("mod_forced_chunks", d.modForcedChunks());
-            row.addProperty("players", d.players());
-            row.addProperty("unattended", d.players() == 0 && d.loadedChunks() > 0);
-            JsonArray top = new JsonArray();
-            if (d.topTypes() != null) {
-                for (WatchtowerSample.TypeCount tc : d.topTypes()) {
-                    JsonObject t = new JsonObject();
-                    t.addProperty("type", tc.type());
-                    t.addProperty("count", tc.count());
-                    top.add(t);
-                }
-            }
-            row.add("top_types", top);
-            dims.add(row);
-        }
-        out.add("dimensions", dims);
-        return out;
-    }
-
-    private static double round1(double v) {
-        return Math.round(v * 10.0) / 10.0;
-    }
-
-    private static double round2(double v) {
-        return Math.round(v * 100.0) / 100.0;
+    /** The GC advisor's input for the live snapshot; same shape the report path builds. */
+    static JsonObject advisorInputFor(JsonObject sys, JsonObject jvmSample, JsonObject o, Double xmxHint,
+                                      double mspt, String mcVer) {
+        return LiveAdvice.advisorInput(sys, jvmSample, o, xmxHint, mspt, mcVer);
     }
 
     /** Floor epoch seconds to the start of its UTC minute. */
     static long floorMinuteEpoch(long epochSec) {
-        if (epochSec < 0) {
-            return epochSec - ((epochSec % 60) + 60) % 60;
-        }
-        return epochSec - (epochSec % 60);
+        return LiveRollups.floorMinuteEpoch(epochSec);
     }
 }

@@ -1,0 +1,5 @@
+/* Black theme: places that told things apart by panel fill get a line instead.
+   Loaded after the page styles; the attribute selector keeps it above them. */
+[data-theme='black'] .pl-track { box-shadow: inset 0 0 0 1px var(--hair); }
+[data-theme='black'] .pl-head { box-shadow: 0 0 0 1px var(--hair); }
+[data-theme='black'] .k-dialog { border-color: var(--line); box-shadow: 0 0 0 1px var(--hair); }

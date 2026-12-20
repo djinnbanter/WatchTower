@@ -1,0 +1,18 @@
+# The spectatorsGenerateChunks game rule is on in at least one world.
+id: spark.context.spectators-generate-chunks
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.context.spectators_enabled
+  equals: true
+result:
+  verdict: spectators_generate_chunks
+  severity: info
+  data:
+    family: spark.context-spectators-generate-chunks
+text:
+  title: Spectators can generate chunks
+  summary: "For context: the spectator game rule lets spectators load new chunks. This is background, not a problem on its own."

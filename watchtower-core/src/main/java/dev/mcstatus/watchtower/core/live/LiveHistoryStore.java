@@ -8,14 +8,16 @@ import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -142,6 +144,14 @@ public final class LiveHistoryStore {
         this.clock = epochSec;
     }
 
+    /** The clock a window read counts back from. Separate from {@link #clock}, which stamps appended points. */
+    private volatile LongSupplier windowClock = () -> Instant.now().getEpochSecond();
+
+    /** Test seam: the time a window read counts back from. */
+    void setWindowClockForTest(LongSupplier epochSec) {
+        this.windowClock = epochSec;
+    }
+
     /** Test seam: seconds between full rewrites. */
     void setFullRewriteIntervalForTest(int sec) {
         lock.writeLock().lock();
@@ -241,7 +251,11 @@ public final class LiveHistoryStore {
         }
     }
 
+    /** Counts full-series copies, so a test can show a hot path does not make one. */
+    final java.util.concurrent.atomic.AtomicInteger snapshotCopiesForTest = new java.util.concurrent.atomic.AtomicInteger();
+
     public FlushSnapshot snapshotForFlush() {
+        snapshotCopiesForTest.incrementAndGet();
         lock.readLock().lock();
         try {
             return snapshotUnlocked();
@@ -282,14 +296,13 @@ public final class LiveHistoryStore {
         if (diskPath == null) {
             return;
         }
-        // One writer at a time: the temp file name is fixed, so two writers would tear it.
+        // One writer at a time. SafeFiles gives each write its own temp name; a rebuildable cache skips the fsync.
         synchronized (WRITE_LOCK) {
-            Files.createDirectories(diskPath.getParent());
-            Path tmp = diskPath.resolveSibling(diskPath.getFileName() + ".tmp");
-            try (Writer writer = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
-                writeTo(writer, snap);
-            }
-            Files.move(tmp, diskPath, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            SafeFiles.writeStream(diskPath, out -> {
+                try (Writer writer = new OutputStreamWriter(out, StandardCharsets.UTF_8)) {
+                    writeTo(writer, snap);
+                }
+            }, Durability.NO_SYNC);
         }
     }
 
@@ -331,6 +344,25 @@ public final class LiveHistoryStore {
             this.retentionHours = retentionHours;
             this.flushIntervalSec = flushIntervalSec;
             this.diskPath = diskPath;
+        } finally {
+            lock.writeLock().unlock();
+        }
+    }
+
+    /** Replaces every series and the latest sample with a copy of {@code snap}. */
+    public void restoreFrom(FlushSnapshot snap) {
+        lock.writeLock().lock();
+        try {
+            sampleIntervalSec = snap.sampleIntervalSec();
+            retentionHours = snap.retentionHours();
+            latest = snap.latest().deepCopy();
+            for (Map.Entry<String, List<LiveSeriesRetention.Point>> e : seriesByName.entrySet()) {
+                e.getValue().clear();
+                List<LiveSeriesRetention.Point> points = snap.series().get(e.getKey());
+                if (points != null) {
+                    e.getValue().addAll(points);
+                }
+            }
         } finally {
             lock.writeLock().unlock();
         }
@@ -473,14 +505,17 @@ public final class LiveHistoryStore {
         return new LiveSeriesRetention.Point(Instant.parse(t).getEpochSecond(), v);
     }
 
-    public void append(JsonObject snapshot) {
+    /** Stamps every in-memory series with one clock reading and returns that epoch second. */
+    public long append(JsonObject snapshot) {
         long epoch = clock.getAsLong();
         lock.writeLock().lock();
         try {
             latest = snapshot.deepCopy();
-            double mspt = snapshot.has("mspt") ? snapshot.get("mspt").getAsDouble() : 0;
-            LiveSeriesRetention.appendPoint(msptSeries, epoch, mspt, retentionHours, MAX_SERIES_POINTS, false);
-            queuePending("mspt", epoch, mspt);
+            if (snapshot.has("mspt") && !snapshot.get("mspt").isJsonNull()) {
+                double mspt = snapshot.get("mspt").getAsDouble();
+                LiveSeriesRetention.appendPoint(msptSeries, epoch, mspt, retentionHours, MAX_SERIES_POINTS, false);
+                queuePending("mspt", epoch, mspt);
+            }
             if (snapshot.has("tps") && !snapshot.get("tps").isJsonNull()) {
                 double v = snapshot.get("tps").getAsDouble();
                 LiveSeriesRetention.appendPoint(tpsSeries, epoch, v, retentionHours, MAX_SERIES_POINTS, false);
@@ -520,6 +555,7 @@ public final class LiveHistoryStore {
         } finally {
             lock.writeLock().unlock();
         }
+        return epoch;
     }
 
     /**
@@ -847,51 +883,97 @@ public final class LiveHistoryStore {
     }
 
     private JsonObject getSamplesForWindow(long windowSec, Integer hoursLabel, Integer minutesLabel, int maxPoints) {
-        long cutoff = Instant.now().getEpochSecond() - windowSec;
+        int cap = Math.max(100, Math.min(5000, maxPoints));
+        int width = LiveBuckets.widthSec(windowSec, cap);
+        long cutoff = LiveBuckets.alignedCutoff(windowClock.getAsLong(), windowSec, width);
+        Map<String, List<LiveSeriesRetention.Point>> slices = new java.util.LinkedHashMap<>();
         lock.readLock().lock();
         try {
-            JsonObject out = new JsonObject();
-            int cap = Math.max(100, Math.min(5000, maxPoints));
             for (Map.Entry<String, List<LiveSeriesRetention.Point>> e : seriesByName.entrySet()) {
-                out.add(e.getKey(), cappedSeriesArray(e.getValue(), cutoff, cap));
+                slices.put(e.getKey(), sliceFrom(e.getValue(), cutoff));
             }
-            out.addProperty("max_points", cap);
-            if (minutesLabel != null) {
-                out.addProperty("minutes", minutesLabel);
+        } finally {
+            lock.readLock().unlock();
+        }
+        Runnable hook = afterSliceHookForTest;
+        if (hook != null) {
+            hook.run();
+        }
+        JsonObject out = new JsonObject();
+        for (Map.Entry<String, List<LiveSeriesRetention.Point>> e : slices.entrySet()) {
+            LiveBuckets.Accumulator acc = new LiveBuckets.Accumulator(width);
+            for (LiveSeriesRetention.Point p : e.getValue()) {
+                acc.addRaw(p.epochSec(), p.value());
             }
-            if (hoursLabel != null) {
-                out.addProperty("hours", hoursLabel);
+            out.add(e.getKey(), acc.toJson());
+        }
+        out.addProperty("bucket_sec", width);
+        out.addProperty("max_points", cap);
+        if (minutesLabel != null) {
+            out.addProperty("minutes", minutesLabel);
+        }
+        if (hoursLabel != null) {
+            out.addProperty("hours", hoursLabel);
+        }
+        return out;
+    }
+
+    /** First index whose point is at or after the cutoff; series are kept in time order. */
+    private static List<LiveSeriesRetention.Point> sliceFrom(List<LiveSeriesRetention.Point> series, long cutoff) {
+        int lo = 0;
+        int hi = series.size();
+        while (lo < hi) {
+            int mid = (lo + hi) >>> 1;
+            if (series.get(mid).epochSec() < cutoff) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
             }
-            return out;
+        }
+        return new ArrayList<>(series.subList(lo, series.size()));
+    }
+
+    /** Test seam: runs after the slice is copied and the read lock is released. */
+    volatile Runnable afterSliceHookForTest;
+
+    /**
+     * Slice live series in {@code [endEpoch - minutes, endEpoch]} for pre-crash context.
+     */
+    public JsonObject getWindowBefore(long endEpochSec, int minutes) {
+        lock.readLock().lock();
+        try {
+            return windowBefore(endEpochSec, minutes, retentionHours, tpsSeries, msptSeries, playersSeries);
         } finally {
             lock.readLock().unlock();
         }
     }
 
     /**
-     * Slice live series in {@code [endEpoch - minutes, endEpoch]} for pre-crash context.
+     * The pre-crash window built from time-ordered points, so a store that keeps its history elsewhere
+     * gives the same shape as {@link #getWindowBefore}.
      */
-    public JsonObject getWindowBefore(long endEpochSec, int minutes) {
+    public static JsonObject windowBefore(
+            long endEpochSec,
+            int minutes,
+            int retentionHours,
+            List<LiveSeriesRetention.Point> tpsPoints,
+            List<LiveSeriesRetention.Point> msptPoints,
+            List<LiveSeriesRetention.Point> playersPoints) {
         long startEpoch = endEpochSec - (long) minutes * 60L;
-        lock.readLock().lock();
-        try {
-            JsonObject out = new JsonObject();
-            out.addProperty("window_minutes", minutes);
-            out.addProperty("retention_hours", retentionHours);
-            JsonObject tps = windowSeriesStats(tpsSeries, startEpoch, endEpochSec, 60, true);
-            JsonObject mspt = windowSeriesStats(msptSeries, startEpoch, endEpochSec, 0, false);
-            JsonObject players = windowLastStats(playersSeries, startEpoch, endEpochSec);
-            out.add("tps", tps);
-            out.add("mspt", mspt);
-            out.add("players", players);
-            boolean hasSamples = tps.has("points") && tps.getAsJsonArray("points").size() > 0;
-            if (!hasSamples) {
-                out.addProperty("unavailable_reason", "no_live_samples");
-            }
-            return out;
-        } finally {
-            lock.readLock().unlock();
+        JsonObject out = new JsonObject();
+        out.addProperty("window_minutes", minutes);
+        out.addProperty("retention_hours", retentionHours);
+        JsonObject tps = windowSeriesStats(tpsPoints, startEpoch, endEpochSec, 60, true);
+        JsonObject mspt = windowSeriesStats(msptPoints, startEpoch, endEpochSec, 0, false);
+        JsonObject players = windowLastStats(playersPoints, startEpoch, endEpochSec);
+        out.add("tps", tps);
+        out.add("mspt", mspt);
+        out.add("players", players);
+        boolean hasSamples = tps.has("points") && tps.getAsJsonArray("points").size() > 0;
+        if (!hasSamples) {
+            out.addProperty("unavailable_reason", "no_live_samples");
         }
+        return out;
     }
 
     private static JsonObject windowSeriesStats(
@@ -972,16 +1054,6 @@ public final class LiveHistoryStore {
 
     private static double round2(double v) {
         return Math.round(v * 100.0) / 100.0;
-    }
-
-    private static JsonArray cappedSeriesArray(List<LiveSeriesRetention.Point> series, long cutoff, int maxPoints) {
-        List<LiveSeriesRetention.Point> window = new ArrayList<>();
-        for (LiveSeriesRetention.Point p : series) {
-            if (p.epochSec() >= cutoff) {
-                window.add(p);
-            }
-        }
-        return downsamplePoints(window, maxPoints);
     }
 
     private static JsonArray seriesArray(List<LiveSeriesRetention.Point> series, long cutoff) {

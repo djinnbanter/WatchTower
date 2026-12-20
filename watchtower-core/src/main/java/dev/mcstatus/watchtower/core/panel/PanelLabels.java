@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.panel;
 
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -63,7 +65,8 @@ public final class PanelLabels {
     }
 
     public static String panelDownMessage(String panelId) {
-        return DOWN_MESSAGES.getOrDefault(panelId, "Management panel is not running.");
+        String own = panelId == null ? null : DOWN_MESSAGES.get(panelId);
+        return own != null ? own : RulebookText.say("text.brief.panel_down", RulebookText.values());
     }
 
     public static String glanceStatus(String panelId, boolean panelRunning) {

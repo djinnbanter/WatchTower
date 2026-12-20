@@ -1,0 +1,44 @@
+{
+  "file": "crash-2026-10-30_07.44.12-server.txt",
+  "minutes": 10,
+  "pre_crash": {
+    "window_minutes": 10,
+    "retention_hours": 168,
+    "tps": {
+      "last": 19.8,
+      "min": 17.6,
+      "max": 20.0,
+      "points": [
+        { "t": "2026-10-30T07:35:00Z", "v": 20.0 },
+        { "t": "2026-10-30T07:38:00Z", "v": 19.9 },
+        { "t": "2026-10-30T07:41:00Z", "v": 17.6 },
+        { "t": "2026-10-30T07:44:00Z", "v": 19.8 }
+      ]
+    },
+    "mspt": {
+      "last": 46,
+      "max": 64,
+      "points": [
+        { "t": "2026-10-30T07:35:00Z", "v": 29 },
+        { "t": "2026-10-30T07:38:00Z", "v": 33 },
+        { "t": "2026-10-30T07:41:00Z", "v": 64 },
+        { "t": "2026-10-30T07:44:00Z", "v": 46 }
+      ]
+    },
+    "players": {
+      "last": 2
+    },
+    "chunk_gen": {
+      "active": true,
+      "last_line": "[07:43:50] [Worker-Main-4/INFO]: [Chunky] Task running for minecraft:overworld (41.2%)",
+      "pct": 41.2,
+      "source": "chunky"
+    },
+    "log_tail": [
+      "[07:43:48] [Server thread/INFO]: NordWind entered chunk 50, -138",
+      "[07:43:50] [Worker-Main-4/INFO]: [Chunky] Task running for minecraft:overworld (41.2%)",
+      "[07:44:12] [Server thread/ERROR]: Encountered an unexpected exception",
+      "[07:44:12] [Server thread/ERROR]: This crash report has been saved to: crash-reports/crash-2026-10-30_07.44.12-server.txt"
+    ]
+  }
+}

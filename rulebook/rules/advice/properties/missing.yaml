@@ -1,0 +1,21 @@
+# The row has no value, or a blank one, for a key that always shows a row. The entity broadcast row has no missing answer: a blank value reads as one that cannot be read.
+id: advice.properties.missing
+shows_on: advice
+priority: 900
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: properties.row.blank
+      equals: true
+    - fact: properties.row.key
+      in: [view-distance, simulation-distance, max-tick-time, network-compression-threshold, sync-chunk-writes]
+result:
+  verdict: missing
+  severity: info
+  data:
+    family: properties.audit
+text:
+  title: Setting is not set
+  summary: The startup check found no value for this setting.

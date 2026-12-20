@@ -1,10 +1,13 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.mods.ModSideScorer;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
@@ -42,13 +45,27 @@ class ModSideScorerGoldenTest {
             optional.add("ignored_client_mods", input.getAsJsonObject("ignored_client_mods").deepCopy());
         }
 
-        ModSideScorer.apply(optional, ReportConfig.builder().build(), "");
+        ModSideScorer.apply(optional, ReportConfig.builder().build(), "", limits());
 
         JsonObject expectedScores = root.getAsJsonObject("expected_side_scores");
         for (Map.Entry<String, JsonElement> e : expectedScores.entrySet()) {
             String id = e.getKey();
             String want = e.getValue().getAsString();
             assertEquals(want, sideScore(optional, id), "side_score for " + id);
+        }
+
+        // Maintainer, 15 Dec findings: Create and its add-ons are kept on the server by a flag, not given a side.
+        if (root.has("expected_keep_on_server")) {
+            for (String id : stringList(root.getAsJsonArray("expected_keep_on_server"))) {
+                JsonObject mod = null;
+                for (JsonElement el : optional.getAsJsonArray("mods")) {
+                    if (id.equals(el.getAsJsonObject().get("id").getAsString())) {
+                        mod = el.getAsJsonObject();
+                    }
+                }
+                assertTrue(mod != null && mod.has("keep_on_server") && mod.get("keep_on_server").getAsBoolean(),
+                        id + " should be kept on the server");
+            }
         }
 
         Set<String> clientIds = clientOnlyIds(optional);
@@ -132,5 +149,9 @@ class ModSideScorerGoldenTest {
             }
         }
         return null;
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

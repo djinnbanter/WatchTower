@@ -1,0 +1,19 @@
+{
+  "route": "/api/audit-log",
+  "fields": {
+    "entries": ["array"],
+    "entries[]": ["object"],
+    "entries[].actor": ["string"],
+    "entries[].actorId": {"types":["string"],"optional":true},
+    "entries[].at": ["string"],
+    "entries[].detail": {"types":["string"],"optional":true},
+    "entries[].event": ["string"],
+    "entries[].ip": ["string"],
+    "entries[].result": ["string"],
+    "entries[].role": {"types":["string"],"optional":true},
+    "entries[].target": {"types":["string"],"optional":true},
+    "max_entries": ["number"],
+    "retention_days": ["number"],
+    "truncated": ["boolean"]
+  }
+}

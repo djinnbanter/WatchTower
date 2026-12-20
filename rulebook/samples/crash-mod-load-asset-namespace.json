@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "net.minecraft.util.ResourceLocationException: Non [a-z0-9_.-] character in namespace of location: 'thermal:silver_nugget'"
+    ]
+  }
+}

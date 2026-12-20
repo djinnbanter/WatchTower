@@ -1,7 +1,10 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.spark.SparkParser;
+import dev.mcstatus.watchtower.core.collect.spark.SparkRecommendationBuilder;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 
 import java.time.Duration;
 
@@ -13,11 +16,12 @@ public final class SparkProfileBuilder {
     private SparkProfileBuilder() {
     }
 
-    public static JsonObject build(SparkCollectResult result, String serverDir, ReportConfig config) {
+    public static JsonObject build(SparkCollectResult result, String serverDir, ReportConfig config,
+            LimitResolver limits) {
         if (result == null) {
             return null;
         }
-        JsonObject profile = SparkParser.toFacts(result, config);
+        JsonObject profile = SparkParser.toFacts(result, config, limits);
         if (profile == null) {
             return null;
         }
@@ -33,7 +37,7 @@ public final class SparkProfileBuilder {
                 }
             });
         }
-        SparkRecommendationBuilder.enrich(profile);
+        SparkRecommendationBuilder.enrich(profile, limits);
         return profile;
     }
 }

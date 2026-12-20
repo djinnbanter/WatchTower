@@ -1,0 +1,21 @@
+# The limit on chained neighbor updates is above the default of 1,000,000, or below 0 (cap off).
+id: spark.context.chained-neighbor-updates
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: spark.context.chained_updates
+      at_least: 1000001
+    - fact: spark.context.chained_updates
+      below: 0
+result:
+  verdict: chained_neighbor_updates
+  severity: info
+  data:
+    family: spark.context-chained-neighbor-updates
+text:
+  title: The chained update limit is high
+  summary: "The chained neighbor update limit is set very high."

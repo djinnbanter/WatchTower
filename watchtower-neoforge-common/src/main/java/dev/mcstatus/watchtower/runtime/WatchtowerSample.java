@@ -29,7 +29,35 @@ public final class WatchtowerSample {
             List<TypeCount> topTypes) {
     }
 
-    public record WorldCensus(Instant takenAt, List<DimensionCensus> dimensions) {
+    /**
+     * One pile of loose entities in one chunk: where its centre is and how many entities sit there.
+     * {@code type} is a Boyer-Moore candidate: the leading item when one item makes up more than half the
+     * pile, otherwise any one of the most common items, or null.
+     */
+    public record Pile(
+            String dimension,
+            String kind,
+            String type,
+            int chunkX,
+            int chunkZ,
+            int x,
+            int y,
+            int z,
+            int count) {
+    }
+
+    /**
+     * The world census. {@code piles} is null when the census skipped the pile table (WatchTower was over
+     * its own tick budget), and an empty list when it counted and found none. {@code pilesTruncated} means
+     * a dimension had more chunks with items than the table tracks, so a later pile may be missing from the
+     * list, the biggest one included.
+     */
+    public record WorldCensus(
+            Instant takenAt, List<DimensionCensus> dimensions, List<Pile> piles, boolean pilesTruncated) {
+        public WorldCensus(Instant takenAt, List<DimensionCensus> dimensions) {
+            this(takenAt, dimensions, null, false);
+        }
+
         public static WorldCensus empty() {
             return new WorldCensus(null, List.of());
         }

@@ -1,0 +1,26 @@
+# No backup is on record, or the check for one failed. Priority 400 over stale and aging.
+# A backup setup that found nothing stays critical. No setup in sight at all is a warning.
+id: advice.restart.backup-missing
+shows_on: advice
+priority: 400
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: restart.backup_unconfigured
+      equals: true
+    - fact: restart.backup_missing_status
+      equals: true
+result:
+  verdict: backup_missing
+  severity:
+    cases:
+      - when: {fact: restart.backup_setup_seen, equals: true}
+        severity: critical
+    else: warning
+  data:
+    family: restart.backup
+text:
+  title: The last backup is missing
+  summary: "No usable backup is known: none is configured, or the backup check found nothing, so a restart has no safety net."

@@ -2,6 +2,7 @@ package dev.mcstatus.watchtower.cli;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.Locale;
 
 /**
@@ -12,6 +13,12 @@ final class DrOptions {
     static final int DEFAULT_MINUTES = 1440;
     private static final int MIN_MINUTES = 1;
     private static final int MAX_MINUTES = 1440;
+
+    static final CliArgs SPEC = CliArgs.spec("dr")
+            .flag("--server", true, "Server folder (auto when run from mods/)")
+            .flag("--minutes", true, "Log fallback window in minutes (default 1440)")
+            .flag("--out", true, "Write the zip to this folder or .zip path on the host")
+            .build();
 
     private final String serverDir;
     private final int minutes;
@@ -51,45 +58,15 @@ final class DrOptions {
     }
 
     static DrOptions parse(String[] args, int startIndex) {
-        String serverDir = null;
-        int minutes = DEFAULT_MINUTES;
-        String outArg = null;
-        boolean outExplicit = false;
-
-        for (int i = startIndex; i < args.length; i++) {
-            String arg = args[i];
-            switch (arg) {
-                case "--server" -> {
-                    if (++i >= args.length) {
-                        throw new IllegalArgumentException("--server requires a path");
-                    }
-                    serverDir = args[i];
-                }
-                case "--minutes" -> {
-                    if (++i >= args.length) {
-                        throw new IllegalArgumentException("--minutes requires a number");
-                    }
-                    try {
-                        minutes = Integer.parseInt(args[i]);
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("--minutes must be an integer");
-                    }
-                    if (minutes < MIN_MINUTES || minutes > MAX_MINUTES) {
-                        throw new IllegalArgumentException(
-                                "--minutes must be between " + MIN_MINUTES + " and " + MAX_MINUTES);
-                    }
-                }
-                case "--out" -> {
-                    if (++i >= args.length) {
-                        throw new IllegalArgumentException("--out requires a directory or .zip path");
-                    }
-                    outArg = args[i];
-                    outExplicit = true;
-                }
-                case "--help", "-h" -> throw new HelpRequested();
-                default -> throw new IllegalArgumentException("Unknown option: " + arg);
-            }
+        CliArgs.Parsed p = SPEC.parse(Arrays.copyOfRange(args, startIndex, args.length));
+        if (p.help()) {
+            throw new HelpRequested();
         }
+        String serverDir = p.value("--server");
+        Integer given = p.integer("--minutes", MIN_MINUTES, MAX_MINUTES);
+        int minutes = given != null ? given : DEFAULT_MINUTES;
+        String outArg = p.value("--out");
+        boolean outExplicit = p.has("--out");
 
         if (serverDir == null || serverDir.isBlank()) {
             serverDir = inferServerFromCwd();
@@ -103,9 +80,11 @@ final class DrOptions {
         Path outputDir;
         Path zipFile = null;
         if (outArg == null || outArg.isBlank()) {
-            outputDir = Path.of("").toAbsolutePath().normalize();
+            outputDir = CliOutputPaths.drDefault(serverPath);
         } else {
             Path outPath = Path.of(outArg).toAbsolutePath().normalize();
+            CliOutputPaths.refuseInsideMods(serverPath, outPath);
+            CliOutputPaths.refuseLiveFolder(serverPath, outPath);
             if (isZipPath(outPath)) {
                 zipFile = outPath;
                 Path parent = outPath.getParent();

@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -67,7 +69,7 @@ class PerformanceDashboardBuilderTest {
             row.addProperty("tps_avg", 19.0);
             all.add(row);
         }
-        JsonObject dash = PerformanceDashboardBuilder.build(all, "7d", 50, 19.5, null);
+        JsonObject dash = PerformanceDashboardBuilder.build(all, "7d", 50, 19.5, null, limits());
         JsonObject compare = dash.getAsJsonObject("period_compare");
         assertTrue(compare.has("deltas"));
         JsonObject msptDelta = compare.getAsJsonObject("deltas").getAsJsonObject("mspt_avg");
@@ -92,6 +94,24 @@ class PerformanceDashboardBuilderTest {
         JsonArray related = PerformanceContextMerger.buildRelatedEvents(ctx);
         assertFalse(related.isEmpty());
         assertTrue("performance_spike".equals(related.get(0).getAsJsonObject().get("type").getAsString()));
+    }
+
+    @Test
+    void fixedNowOverloadIsDeterministicAndStampsGivenInstant() {
+        Instant fixedNow = Instant.parse("2026-07-28T15:00:00Z");
+        List<JsonObject> all = new ArrayList<>();
+        for (int i = 0; i < 3 * 24 * 60; i++) {
+            JsonObject row = new JsonObject();
+            row.addProperty("ts", fixedNow.minus(i, ChronoUnit.MINUTES).toString());
+            row.addProperty("mspt_avg", 12.0);
+            row.addProperty("players_max", 2);
+            row.addProperty("tps_avg", 19.9);
+            all.add(row);
+        }
+        JsonObject a = PerformanceDashboardBuilder.build(all, "7d", 50, 19.5, null, fixedNow, limits());
+        JsonObject b = PerformanceDashboardBuilder.build(all, "7d", 50, 19.5, null, fixedNow, limits());
+        assertEquals("2026-07-28T15:00:00Z", a.get("generated_at").getAsString());
+        assertEquals(a, b);
     }
 
     @Test
@@ -120,7 +140,7 @@ class PerformanceDashboardBuilderTest {
                 row.addProperty("ts", shifted.toString());
             }
         }
-        JsonObject dash = PerformanceDashboardBuilder.build(rows, "7d", 50, 19.5, null);
+        JsonObject dash = PerformanceDashboardBuilder.build(rows, "7d", 50, 19.5, null, limits());
         assertTrue(dash.getAsJsonArray("hour_of_week").size() > 0);
         assertTrue(dash.getAsJsonArray("insights").size() > 0);
         assertTrue(dash.has("summary_extended"));
@@ -140,7 +160,7 @@ class PerformanceDashboardBuilderTest {
             row.addProperty("tps_avg", 19.0);
             all.add(row);
         }
-        JsonObject dash = PerformanceDashboardBuilder.build(all, "7d", 50, 19.5, null);
+        JsonObject dash = PerformanceDashboardBuilder.build(all, "7d", 50, 19.5, null, limits());
         JsonObject peakDelta = dash.getAsJsonObject("period_compare")
                 .getAsJsonObject("deltas")
                 .getAsJsonObject("players_peak");
@@ -162,7 +182,7 @@ class PerformanceDashboardBuilderTest {
             }
             rows.add(row);
         }
-        JsonObject dash = PerformanceDashboardBuilder.build(rows, "7d", 50, 19.5, null);
+        JsonObject dash = PerformanceDashboardBuilder.build(rows, "7d", 50, 19.5, null, limits());
         JsonArray outliers = dash.getAsJsonArray("outlier_minutes");
         assertFalse(outliers.isEmpty());
         boolean hasMem = false;
@@ -210,7 +230,7 @@ class PerformanceDashboardBuilderTest {
 
         long windowStart = Instant.now().minus(7, ChronoUnit.DAYS).getEpochSecond();
         PerformanceContext ctx = new PerformanceContext(ops, List.of(), null, windowStart);
-        JsonObject dash = PerformanceDashboardBuilder.build(rows, "7d", 50, 19.5, ctx);
+        JsonObject dash = PerformanceDashboardBuilder.build(rows, "7d", 50, 19.5, ctx, limits());
 
         JsonArray correlations = dash.getAsJsonArray("correlations");
         boolean found = false;
@@ -220,5 +240,9 @@ class PerformanceDashboardBuilderTest {
             }
         }
         assertTrue(found);
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 }

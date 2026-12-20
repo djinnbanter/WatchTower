@@ -1,0 +1,33 @@
+# Disk write latency stays above the warning line while no pregeneration runs, so chunk saves look backed up.
+# This is the old live check WORLD_PRESSURE:chunk_save_backlog:<dimension>. It is critical (the -critical rule) at three
+# times the warning line.
+id: issue.world.chunk-save-backlog-critical
+group: WORLD_PRESSURE_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: world.save_streak
+      at_least: {limit: limit.world.chunk_write_scans}
+    - fact: world.pregen_active
+      equals: false
+    - fact: world.write_await_over_warn_ratio
+      at_least: {limit: limit.world.write_latency_warn_multiple}
+    - fact: world.write_await_over_warn_ratio
+      at_least: {limit: limit.world.write_latency_critical_multiple}
+    - fact: world.save_summary
+      present: true
+result:
+  severity: critical
+  link: insights.world
+  key_suffix: [world_pressure.dimension]
+text:
+  title: Chunk save backlog (writes very slow)
+  summary: "{world.save_summary}"
+  fix_steps:
+    - "Wait for world saves to finish before restarting."
+    - "Avoid restarting mid-flush when the disk is this busy."
+    - "If this keeps happening, pause heavy worldgen."

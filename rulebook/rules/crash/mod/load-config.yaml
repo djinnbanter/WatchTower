@@ -1,0 +1,42 @@
+# A server or mod config file is broken or could not be written, or a mod queried ModConfigSpec before config load.
+# Three forms: the Forge ConfigLoadingException "Failed loading config file", NeoForge's fatal "Failed to recreate / create default
+# config file", and the early read. The NeoForge WARN "Failed to load config ... Attempting to recreate" is not a crash and is not matched.
+# The first two are narrated by CrashClassifier.classifyServerConfig (its own fix steps).
+# ModConfigSpec early-access crashes have no Java check, so they narrate from the title, summary and fix_steps here.
+# The summary also lands on corrupt-file crash rows (rule_summary), so it names both causes and blames no file.
+id: crash.mod.load-config
+shows_on: crashes
+priority: 940
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+        - fact: crash.text.scan
+          regex: '(?i)ConfigLoadingException:\s*Failed (?:loading|to load) config file\s+\S+\.toml\s+of type \w+ for mod(?:id)?\s+\S+'
+        - any:
+            - fact: crash.text.scan
+              regex: 'ParsingException'
+            - fact: crash.text.scan
+              regex: '(?i)com\.electronwill\.nightconfig'
+    - fact: crash.text.scan
+      regex: '(?i)Failed to (?:recreate|create default) config file\s+\S+\.toml\s+of type \w+ for modid\s+\S+'
+    - fact: crash.text.scan
+      regex: 'Cannot get config value before config is loaded'
+result:
+  type: mod_load_config
+  confidence: high
+meta:
+  family: mod
+  category: mod
+text:
+  title: A mod config could not be used
+  summary: A mod read a config value before its config was loaded, or a config file could not be read or rewritten.
+  fix_steps:
+    - Look in latest.log for an earlier mod loading error. A mod that reads its config too early is often a side effect of that first error.
+    - Back up the server first. If the crash names a config file, copy that file somewhere safe, then delete it so the mod writes a new one with default settings. If the mod still cannot write it, check that the file is not read-only, that the user running the server may write to the folder, and that the disk is not full.
+    - Back up the server first. Then update the mod named in the stack just below ModConfigSpec$ConfigValue.get, or report the early config read to its author.
+tests:
+  - must_match: [crash-mod-load-config, crash-mod-load-config-early, crash-mod-load-config-neoforge, crash-mod-load-config-neoforge-default]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-load-config-early-near-miss, crash-mod-load-config-recreate-warn]

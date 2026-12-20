@@ -1,0 +1,177 @@
+/* Account panels. Values from DeskAccount.dc.html (panels, rows, inputs, tags, theme cards, chips, segments). */
+.ac-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* Panel head with a hairline under it (DeskAccount panels: padding 18 24 16). */
+.ac-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 18px 24px 16px; border-bottom: 1px solid var(--hair); }
+.ac-head-main { display: flex; align-items: center; gap: 12px; }
+.ac-h { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+/* Panel body without a head rule (password and theme panels: padding 22 24). */
+.ac-pad { padding: 22px 24px; }
+.ac-body { padding: 20px 24px 24px; }
+
+/* Rows: grid minmax(0,1fr) auto, gap 8 32, padding 18 24, hairline between. */
+.ac-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; padding: 18px 24px; }
+.ac-row + .ac-row { border-top: 1px solid var(--hair); }
+.ac-row-label { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.ac-row-err { margin: 6px 0 0; font-size: 14px; font-weight: 600; color: var(--serious); }
+.ac-value { justify-self: end; font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.ac-mono { font-family: var(--font-mono); font-size: 15px; }
+
+/* Inputs and selects (the board styles every input the same way). */
+.ac-input, .ac-select {
+  display: block;
+  min-height: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.ac-input { width: 100%; }
+.ac-input::placeholder { color: var(--faint); }
+.ac-input[aria-invalid='true'] { border-color: var(--serious); }
+.ac-input:disabled, .ac-select:disabled { color: var(--faint); border-color: var(--hair); cursor: not-allowed; }
+.ac-select { min-width: 240px; }
+.ac-code { width: 180px; font-family: var(--font-mono); letter-spacing: 0.2em; }
+.ac-label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: var(--ink); min-width: 0; }
+.ac-label > .ac-input { font-weight: 400; }
+/* base.css styles bare inputs with a higher selector; repeat the type so these sizes win. DeskAccount: password fields 16 px, two-step fields 15 px, all regular weight. */
+input.ac-input { font-size: 15px; font-weight: 400; }
+input.ac-mono, input.ac-code { font-family: var(--font-mono); }
+.ac-fields input.ac-input { font-size: 16px; }
+
+/* Change password: three fields in a row, then the error, then the button. */
+.ac-fields { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ac-err { margin: 12px 0 0; font-size: 15px; font-weight: 600; color: var(--serious); }
+.ac-after { margin: 16px 0 0; }
+.ac-actions-after { margin-top: 14px; }
+.ac-intro, .ac-off { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+.ac-para { margin: 0; font-size: 15px; color: var(--body); }
+.ac-lead { margin: 14px 0 0; font-size: 15px; color: var(--ink); }
+
+/* Two-step setup: QR on the left, steps on the right. */
+.ac-setup { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.ac-qr { flex: none; padding: 12px; background: var(--cream); border-radius: 2px; }
+.ac-qr img { display: block; width: 140px; height: 140px; image-rendering: pixelated; }
+.ac-steps { flex: 1 1 320px; display: grid; gap: 14px; min-width: 0; }
+.ac-step { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.ac-key-line { margin: 0; font-size: 15px; color: var(--body); }
+.ac-key-line code { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+.ac-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ac-on { margin: 16px 0 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.ac-on svg { flex: none; }
+.ac-codes { list-style: none; margin: 14px 0 0; padding: 14px 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px; background: var(--bg); border: 1px solid var(--hair); border-radius: 4px; }
+.ac-codes li { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+.ac-note, .ac-row-help { margin: 0; font-size: 14px; color: var(--mute); }
+.ac-row-help { margin-top: 3px; }
+
+/* Quiet links (DeskAccount .d-quiet): underlined ink text, no box. */
+.ac-links { padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.ac-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ac-quiet:hover { text-decoration-color: var(--accent-ink); }
+
+/* Theme cards: four across, selected card gets a 2px accent border. */
+.ac-themes { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ac-theme {
+  display: block;
+  width: 100%;
+  margin: 1px;
+  padding: 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.ac-theme[aria-pressed='true'] { margin: 0; border: 2px solid var(--accent-ink); }
+.ac-prev { position: relative; display: block; height: 66px; overflow: hidden; border: 1px solid var(--hair); border-radius: 2px; }
+.ac-prev-card { position: absolute; left: 10px; top: 10px; width: 60%; height: 22px; border-radius: 2px; border: 1px solid var(--hair); }
+.ac-prev-line { position: absolute; left: 10px; top: 42px; width: 40%; height: 4px; border-radius: 2px; }
+.ac-prev-dot { position: absolute; right: 10px; top: 10px; width: 14px; height: 14px; border-radius: 2px; background: var(--amber); }
+.ac-theme-name { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; }
+.ac-theme-sub { display: block; font-size: 13px; color: var(--mute); }
+/* Font cards: two across, each with a sample line set in that font. */
+.ac-fonts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-gap-3); }
+.ac-font {
+  display: block;
+  width: 100%;
+  margin: 1px;
+  padding: var(--sp-ctl-m);
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.ac-font[aria-pressed='true'] { margin: 0; border: 2px solid var(--accent-ink); }
+.ac-font-sample { display: block; margin-top: var(--sp-gap-2); font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.ac-font-sample[data-font-sample='watchtower'] { font-family: 'Inter Variable', system-ui, sans-serif; }
+.ac-font-sample[data-font-sample='system'] { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+.ac-font-sample[data-font-sample='atkinson'] { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+.ac-font-sample[data-font-sample='opendyslexic'] { font-family: 'OpenDyslexic', 'Comic Sans MS', system-ui, sans-serif; }
+.ac-accent-note { margin: 6px 0 14px; font-size: 15px; color: var(--body); }
+.ac-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-swatch { flex: none; width: 16px; height: 16px; border-radius: 2px; }
+
+/* Display rows: label and help on the left, a segmented control on the right. */
+.ac-disp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 16px 24px; border-top: 1px solid var(--hair); }
+.ac-seg { display: inline-flex; padding: 3px; border: 1px solid var(--hair); border-radius: 2px; }
+.ac-seg button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 2px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+}
+.ac-seg button[aria-pressed='true'] { background: var(--ink); color: var(--s1); }
+.ac-zone { flex: 1 1 360px; min-width: 0; }
+
+@media (max-width: 760px) {
+  .ac-fields, .ac-off { grid-template-columns: minmax(0, 1fr); }
+  .ac-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-fonts { grid-template-columns: minmax(0, 1fr); }
+  .ac-codes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-row { grid-template-columns: minmax(0, 1fr); }
+  .ac-value { justify-self: start; }
+}
+
+/* Reading and motion: three Segmented rows, each with a live sample. */
+.ac-display { display: flex; flex-direction: column; gap: var(--sp-gap-4); }
+.ac-display-row { display: grid; gap: var(--sp-gap-2); justify-items: start; }
+.ac-display-sample { margin: 0; max-width: 46em; padding: var(--sp-gap-3); width: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--hair); border-radius: var(--radius-ctl); font-size: 15px; color: var(--body); overflow-wrap: anywhere; }
+.ac-display-sample[data-spacing-sample='roomy'] { line-height: 1.75; }
+.ac-display-sample[data-spacing-sample='normal'] { line-height: 1.55; }
+.ac-motion-sample { display: flex; align-items: center; gap: var(--sp-gap-3); }
+.ac-motion-bar { flex: none; width: 48px; height: 6px; background: var(--accent-ink); transform-origin: left; animation: ac-bar-grow 1600ms ease-in-out infinite alternate; }
+.ac-motion-sample[data-motion-sample='reduce'] .ac-motion-bar { animation: none; }
+@keyframes ac-bar-grow { from { transform: scaleX(0.2); } to { transform: scaleX(1); } }
+.ac-density-sample { list-style: none; display: flex; flex-direction: column; padding: 0; }
+.ac-density-sample li { display: flex; justify-content: space-between; gap: var(--sp-gap-3); padding: var(--sp-gap-3); }
+.ac-density-sample li + li { border-top: 1px solid var(--hair); }
+.ac-density-sample li span { color: var(--mute); }
+.ac-density-sample[data-density-sample='compact'] li { padding-top: var(--sp-gap-1); padding-bottom: var(--sp-gap-1); }

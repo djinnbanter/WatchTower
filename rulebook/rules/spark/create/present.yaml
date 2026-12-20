@@ -1,0 +1,23 @@
+# Create is in the profile but takes a small share.
+id: spark.create.present
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.source.is_create
+      equals: true
+    - fact: spark.source.own_pct
+      above: 0
+    - fact: spark.source.own_pct
+      below: {limit: limit.spark.own_share_pct}
+result:
+  verdict: create_present
+  severity: info
+  data:
+    family: spark.create-presence
+text:
+  title: Create is in the profile
+  summary: "Create showed up in the profile, but it takes a small share of server time."

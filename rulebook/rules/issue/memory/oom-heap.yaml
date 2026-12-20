@@ -1,0 +1,26 @@
+# A crash report shows an out-of-memory error that is not a native or Metaspace one, so the Java heap ran out.
+# This is the old report check OOM_HEAP. The report raises it; the live scan never runs this rule.
+id: issue.memory.oom-heap
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.memory.oom_kind
+      present: true
+    - fact: report.memory.oom_kind
+      not_equals: native
+    - fact: report.memory.oom_kind
+      not_equals: metaspace
+    - fact: report.host.memory_steps
+      present: true
+result:
+  severity: critical
+  window: report
+text:
+  title: Ran out of heap memory
+  summary: "Java ran out of heap memory (the game's main memory)."
+  fix_steps:
+    - "{report.host.memory_steps}"

@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "silent_fail.kind": "known.kubejs-recipe-json",
+    "silent_fail.mod": "examplemod:filling",
+    "silent_fail.severity": "warning",
+    "silent_fail.location": "examplemod:filling",
+    "silent_fail.count": 2,
+    "silent_fail.examples": "examplemod:filling, othermod:press"
+  }
+}

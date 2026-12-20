@@ -1,0 +1,24 @@
+# A file or world folder is locked by another process or another server.
+id: crash.env.lock
+shows_on: crashes
+priority: 850
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.text.scan
+  regex: '(?i)(?:java\.nio\.file\.FileSystemException:\s*.+?:\s*The process cannot access the file because it is being used by|session\.lock: already locked)'
+result:
+  type: env_lock
+  confidence: high
+meta:
+  family: host
+text:
+  summary: The server cannot lock a file or world folder it needs. Another server or program is probably using it.
+  fix_steps:
+    - Copy the world folder somewhere safe first.
+    - Stop the other server or program that uses this folder, then start again.
+    - Do not delete session.lock unless you are sure nothing else is running.
+tests:
+  - must_match: [crash-env-lock, crash-env-lock-session-lock, crash-env-lock-session-lock-paper]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-env-lock-session-lock-near-miss]

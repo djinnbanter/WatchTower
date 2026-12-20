@@ -3,7 +3,9 @@ package dev.mcstatus.watchtower.core.analyze;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.collect.KernelOomProbe;
+import dev.mcstatus.watchtower.core.collect.host.KernelOomProbe;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.util.Json;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -48,19 +50,19 @@ public final class ExternalKillDetector {
         if (prevSession == null || prevSession.size() == 0) {
             return empty;
         }
-        String bootAt = str(prevSession, "boot_at");
+        String bootAt = Json.str(prevSession, "boot_at", null);
         if (bootAt == null || bootAt.isBlank()) {
             return empty;
         }
-        String postmortemFor = str(prevSession, "postmortem_for");
+        String postmortemFor = Json.str(prevSession, "postmortem_for", null);
         if (postmortemFor != null && postmortemFor.equals(bootAt)) {
             return empty;
         }
-        String cleanStopAt = str(prevSession, "clean_stop_at");
+        String cleanStopAt = Json.str(prevSession, "clean_stop_at", null);
         if (cleanStopAt != null && !cleanStopAt.isBlank()) {
             return empty;
         }
-        String lastAliveAt = str(prevSession, "last_alive_at");
+        String lastAliveAt = Json.str(prevSession, "last_alive_at", null);
         if (lastAliveAt == null || lastAliveAt.isBlank()) {
             return empty;
         }
@@ -123,7 +125,12 @@ public final class ExternalKillDetector {
 
         // Suppressed (crash present) returns early above; empty "not detected" is size 0.
         // A real verdict always has failure_kind.
-        return buildVerdict(subtype, confidence, kernelReadable, evidence, killedAt, bootAt, nowIso);
+        JsonObject verdict = buildVerdict(subtype, confidence, kernelReadable, evidence, killedAt, bootAt, nowIso);
+        // B17: the last memory split the heartbeat saw, so the board can show who held the RAM.
+        if (prevSession.has("host_memory") && prevSession.get("host_memory").isJsonObject()) {
+            verdict.add("host_memory", prevSession.getAsJsonObject("host_memory").deepCopy());
+        }
+        return verdict;
     }
 
     /**
@@ -132,7 +139,7 @@ public final class ExternalKillDetector {
     public static boolean isVerdict(JsonObject result) {
         return result != null
                 && result.has("failure_kind")
-                && CrashClassifier.FK_EXTERNAL_KILL.equals(str(result, "failure_kind"));
+                && CrashClassifier.FK_EXTERNAL_KILL.equals(Json.str(result, "failure_kind", null));
     }
 
     private static JsonObject buildVerdict(
@@ -155,20 +162,14 @@ public final class ExternalKillDetector {
         v.add("recent", new JsonArray());
 
         if (SUBTYPE_OOM.equals(subtype)) {
-            v.addProperty("display_label", "Killed by the OS out-of-memory killer");
-            v.addProperty("plain_english",
-                    "The server process was killed from outside the JVM by the OS or container "
-                            + "out-of-memory killer. There is no Minecraft crash report because the "
-                            + "process was terminated by the host, not by a mod exception.");
-            v.addProperty("likely_cause", "Container or host memory limit exceeded");
+            v.addProperty("display_label", RulebookText.say("text.issue.external_kill_oom", RulebookText.values()));
+            v.addProperty("plain_english", RulebookText.say("text.crash.external_kill.oom_plain", RulebookText.values()));
+            v.addProperty("likely_cause", RulebookText.say("text.crash.external_kill.oom_cause", RulebookText.values()));
             v.add("fix_hints", CrashClassifier.hintsExternalKillOom());
         } else {
-            v.addProperty("display_label", "Force-killed from outside the server");
-            v.addProperty("plain_english",
-                    "The server stopped abruptly with no clean shutdown and no Minecraft crash report. "
-                            + "This usually means a hosting panel watchdog, stop timeout, or external "
-                            + "SIGKILL terminated the process.");
-            v.addProperty("likely_cause", "Panel watchdog or external force-kill");
+            v.addProperty("display_label", RulebookText.say("text.issue.external_kill_panel", RulebookText.values()));
+            v.addProperty("plain_english", RulebookText.say("text.crash.external_kill.panel_plain", RulebookText.values()));
+            v.addProperty("likely_cause", RulebookText.say("text.crash.external_kill.panel_cause", RulebookText.values()));
             v.add("fix_hints", CrashClassifier.hintsExternalKillPanel(kernelReadable));
         }
         return v;
@@ -210,13 +211,13 @@ public final class ExternalKillDetector {
             if (!el.isJsonObject()) {
                 continue;
             }
-            String time = str(el.getAsJsonObject(), "time");
+            String time = Json.str(el.getAsJsonObject(), "time", null);
             if (time == null) {
-                time = str(el.getAsJsonObject(), "at");
+                time = Json.str(el.getAsJsonObject(), "at", null);
             }
             if (time == null) {
-                // Untimed kill event near an abrupt stop still counts as high-confidence panel signal.
-                return true;
+                // An event with no time cannot be placed near the stop, so it proves nothing.
+                continue;
             }
             try {
                 Instant t = Instant.parse(time);
@@ -224,21 +225,10 @@ public final class ExternalKillDetector {
                     return true;
                 }
             } catch (Exception ignored) {
-                return true;
+                // An unreadable time counts as no time.
             }
         }
         return false;
-    }
-
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        try {
-            return o.get(key).getAsString();
-        } catch (Exception e) {
-            return null;
-        }
     }
 
     private static long longOr(JsonObject o, String key, long def) {

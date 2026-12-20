@@ -1,0 +1,18 @@
+# The host has some swap in use. The warning row wins when RAM is also high.
+id: spark.system.swap-pressure
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.system.swap_used_gb
+  above: 0
+result:
+  verdict: swap_pressure
+  severity: info
+  data:
+    family: spark.system-swap-pressure
+text:
+  title: The host is using swap
+  summary: "The host has pushed memory out to swap."

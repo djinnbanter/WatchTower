@@ -1,18 +1,22 @@
 package dev.mcstatus.watchtower.core.collect;
 
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import dev.mcstatus.watchtower.core.spark.proto.SparkSamplerProtos;
 
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.net.Internet;
+import dev.mcstatus.watchtower.core.net.Outbound;
+import dev.mcstatus.watchtower.core.net.OutboundCalls;
+import dev.mcstatus.watchtower.core.net.OutboundRefused;
 import java.io.IOException;
 import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.time.Instant;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -32,8 +36,6 @@ public final class SparkBytebinImport {
             "spark-usercontent.lucko.me"
     );
     private static final String BYTEBIN_BASE = "https://spark-usercontent.lucko.me/";
-    private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
-    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(30);
     /** Reject oversized downloads before write (profiles are typically a few MB). */
     public static final int MAX_DOWNLOAD_BYTES = 64 * 1024 * 1024;
 
@@ -103,7 +105,13 @@ public final class SparkBytebinImport {
     }
 
     public static Result importFromUrl(String serverDir, ReportConfig config, String urlOrKey) {
-        return importFromUrl(serverDir, config, urlOrKey, SparkBytebinImport::httpDownload);
+        return importFromUrl(serverDir, config, urlOrKey, Internet.outbound());
+    }
+
+    /** As above, sending the one request through {@code outbound} (the "spark-bytebin" call). */
+    public static Result importFromUrl(String serverDir, ReportConfig config, String urlOrKey, Outbound outbound) {
+        Objects.requireNonNull(outbound, "outbound");
+        return importFromUrl(serverDir, config, urlOrKey, key -> httpDownload(outbound, key));
     }
 
     public static Result importFromUrl(
@@ -135,12 +143,17 @@ public final class SparkBytebinImport {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             return new Result.Err("fetch_interrupted", "Download interrupted");
+        } catch (OutboundRefused e) {
+            return e.reason() == OutboundRefused.Reason.OFF
+                    ? new Result.Err("turned_off", OutboundRefused.OFF_COPY)
+                    : new Result.Err("fetch_failed", e.getMessage());
         } catch (IOException e) {
             String msg = e.getMessage() != null ? e.getMessage() : "download failed";
             if (msg.contains("HTTP 404") || msg.toLowerCase(Locale.ROOT).contains("not found")) {
                 return new Result.Err("not_found", "Profile not found on spark bytebin (expired or invalid key)");
             }
-            if (msg.toLowerCase(Locale.ROOT).contains("too large") || msg.contains("MAX_DOWNLOAD")) {
+            if (msg.toLowerCase(Locale.ROOT).contains("too large") || msg.contains("MAX_DOWNLOAD")
+                    || msg.contains("is larger than")) {
                 return new Result.Err("too_large", "Spark profile exceeds maximum download size");
             }
             return new Result.Err("fetch_failed", msg);
@@ -179,7 +192,7 @@ public final class SparkBytebinImport {
             return new Result.Err("write_failed", "Refusing to write outside spark-upload");
         }
         try {
-            Files.write(dest, bytes);
+            SafeFiles.write(dest, bytes, Durability.NO_SYNC);
         } catch (IOException e) {
             return new Result.Err("write_failed", "Could not write profile file");
         }
@@ -211,16 +224,11 @@ public final class SparkBytebinImport {
         return SparkPaths.uploadDir(root, config);
     }
 
-    static byte[] httpDownload(String key) throws IOException, InterruptedException {
-        HttpClient client = HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BYTEBIN_BASE + key))
-                .timeout(REQUEST_TIMEOUT)
-                .header("Accept", "application/x-spark-sampler, application/octet-stream, */*")
-                .header("User-Agent", "Watchtower-SparkImport")
-                .GET()
-                .build();
-        HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+    static byte[] httpDownload(Outbound outbound, String key) throws IOException {
+        HttpResponse<byte[]> response = outbound.get(OutboundCalls.SPARK_BYTEBIN.name(),
+                URI.create(BYTEBIN_BASE + key),
+                Map.of("Accept", "application/x-spark-sampler, application/octet-stream, */*",
+                        "User-Agent", "Watchtower-SparkImport"));
         int code = response.statusCode();
         if (code == 404) {
             throw new IOException("HTTP 404 not found");

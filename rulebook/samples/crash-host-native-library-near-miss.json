@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "unsatisfiedlinkerror-fix"
+    ],
+    "crash.text.scan": [
+      "Loading mod unsatisfiedlinkerror-fix"
+    ]
+  }
+}

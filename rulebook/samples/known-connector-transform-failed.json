@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "silent_fail.kind": "known.connector-transform-failed",
+    "silent_fail.severity": "warning",
+    "silent_fail.mod": "example-mod-1.0.jar",
+    "silent_fail.location": "example-mod-1.0.jar",
+    "silent_fail.count": 2,
+    "silent_fail.examples": "example-mod-1.0.jar, other-mod-2.0.jar"
+  }
+}

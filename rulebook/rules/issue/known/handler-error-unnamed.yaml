@@ -1,0 +1,36 @@
+# The same line as issue.known.handler-error with no mod proven: code of mods is in the stack and it does not show which one
+# failed. Comes from the known-issue entry handler-error (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.handler-error-unnamed
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.handler-error
+    - fact: silent_fail.mod
+      present: false
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: An error in the server log, the mod is not known
+  summary: The server logged an error while it handled an event, a task or a packet. The log does not prove which mod failed.
+  fix_steps:
+    - "WatchTower cannot tell from this log which mod failed. Seen at least {silent_fail.count:plural:time:times} in the part of latest.log that was read."
+    - "Look for the error in latest.log and read the stack under it. If it goes on, note what players do when it comes."
+tests:
+  - must_match: [known-handler-error-unnamed]
+  - must_not_match: [known-handler-error-near-miss]
+  - must_not_match_rule:
+      - { sample: known-handler-error, rule: issue.known.handler-error-unnamed }

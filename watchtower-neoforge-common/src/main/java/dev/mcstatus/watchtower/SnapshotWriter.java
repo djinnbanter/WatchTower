@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
+import dev.mcstatus.watchtower.core.WatchtowerFiles;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 import dev.mcstatus.watchtower.runtime.ServerContext;
 import dev.mcstatus.watchtower.runtime.WatchtowerSample;
@@ -8,13 +10,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.util.WatchtowerPathLocks;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 
 public final class SnapshotWriter {
@@ -23,21 +20,14 @@ public final class SnapshotWriter {
     private SnapshotWriter() {
     }
 
-    public static Path snapshotPath(ServerContext server) {
-        return WatchtowerPaths.snapshotPath(server);
-    }
-
     public static void write(ServerContext server, WatchtowerSample.Sample sample) throws IOException {
-        Path path = snapshotPath(server);
-        Files.createDirectories(path.getParent());
-
         JsonObject root = new JsonObject();
         root.addProperty("source", "watchtower");
         root.addProperty("polled_at", Instant.now().toString());
 
         JsonObject overworld = new JsonObject();
-        overworld.addProperty("tps", round2(sample.tps()));
-        overworld.addProperty("mspt", round1(sample.mspt()));
+        putIfKnown(overworld, "tps", sample.tps(), 100.0);
+        putIfKnown(overworld, "mspt", sample.mspt(), 10.0);
         root.add("overworld", overworld);
 
         if (!sample.dimensions().isEmpty()) {
@@ -45,8 +35,8 @@ public final class SnapshotWriter {
             for (WatchtowerSample.DimensionSample d : sample.dimensions()) {
                 JsonObject dim = new JsonObject();
                 dim.addProperty("id", d.id());
-                dim.addProperty("tps", round2(d.tps()));
-                dim.addProperty("mspt", round1(d.mspt()));
+                putIfKnown(dim, "tps", d.tps(), 100.0);
+                putIfKnown(dim, "mspt", d.mspt(), 10.0);
                 dim.addProperty("entities", d.entities());
                 dim.addProperty("chunks", d.chunks());
                 dims.add(dim);
@@ -135,33 +125,31 @@ public final class SnapshotWriter {
             root.add("mods", mods);
         }
 
-        writeAtomically(path, GSON.toJson(root) + System.lineSeparator());
+        StorageHandles.snapshotStore(WatchtowerFiles.root(server.serverDirectory())).write("snapshot", GSON.toJson(root) + System.lineSeparator());
         writePlatformStamp(server, mcVersion);
     }
 
     /** Small sidecar so reports/scans can read MC+loader even if snapshot shape drifts. */
     private static void writePlatformStamp(ServerContext server, String mcVersion) {
         try {
-            Path platform = WatchtowerPaths.platformPath(server);
             JsonObject stamp = new JsonObject();
             stamp.addProperty("loader", "neoforge");
             if (mcVersion != null && !mcVersion.isBlank()) {
                 stamp.addProperty("minecraft_version", mcVersion.strip());
             }
             stamp.addProperty("polled_at", Instant.now().toString());
-            writeAtomically(platform, GSON.toJson(stamp) + System.lineSeparator());
+            StorageHandles.snapshotStore(WatchtowerFiles.root(server.serverDirectory())).write("platform", GSON.toJson(stamp) + System.lineSeparator());
         } catch (Exception e) {
             ModRuntime.logger().debug("Failed to write platform.json: {}", e.toString());
         }
     }
 
-    private static void writeAtomically(Path path, String content) throws IOException {
-        Files.createDirectories(path.getParent());
-        synchronized (WatchtowerPathLocks.lockFor(path)) {
-            Path tmp = path.resolveSibling(path.getFileName() + ".tmp");
-            Files.writeString(tmp, content, StandardCharsets.UTF_8);
-            Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+    /** Writes the reading rounded to {@code scale}, or nothing when there is no reading (NaN). */
+    private static void putIfKnown(JsonObject o, String key, double value, double scale) {
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            return;
         }
+        o.addProperty(key, Math.round(value * scale) / scale);
     }
 
     private static double round1(double value) {

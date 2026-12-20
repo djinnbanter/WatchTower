@@ -1,0 +1,21 @@
+# The entity broadcast range is 100 percent or more with a view distance of 16 or more.
+id: spark.context.entity-broadcast
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.context.broadcast_pct
+      at_least: 100
+    - fact: spark.context.view_distance
+      at_least: 16
+result:
+  verdict: entity_broadcast
+  severity: info
+  data:
+    family: spark.context-entity-broadcast
+text:
+  title: Entities are sent at full range
+  summary: "Entity broadcast range is high."

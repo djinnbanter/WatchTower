@@ -1,0 +1,167 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "brief": "================================================================================\nMINECRAFT SERVER — HEALTH REPORT\nGenerated: 2026-07-28 15:00:00  |  Host: golden-host\nWindow: full 24h since 2026-07-27 15:00:00  |  Overall: OK  |  Now: WARNING\nOverall ok; current session status is warning.\nServer: [not detected]\nPanel: crafty  |  Loader: neoforge\n================================================================================\n\nTL;DR\n----------------------------------------\n  Server is up and logging normally.\n\nAT A GLANCE\n----------------------------------------\n  Java: RUNNING (up 5.0h)   Panel: RUNNING   Logs: fresh (just now)\n  Issues: open 0 critical / 1 warning · reviewed 0 critical / 0 warning\n  Note: Overall/Issues open counts are continuous open issues only — not Overview scorecard grade.\n  Players: 0 online\n\nSUMMARY\n----------------------------------------\nJava process: RUNNING\nPanel process: RUNNING\nLast log activity: 2026-07-28 14:59:00 (1 min ago)\nMachine uptime: 1.4 hours\nRAM available: 10 GB  |  Disk used: 5%\nPlayers: 0 online\nLookback: 0 crash report(s), no OOM, 0 tick-lag warning(s)\n\nPLAYER ACTIVITY\n----------------------------------------\n  Players: 0 online\n  No joins in lookback window.\n\nSERVER LIFECYCLE\n----------------------------------------\n  Current session started: 2026-07-28 10:00:00\n  Start events in window: 0  |  Clean stops: 0\n\nIN-GAME PERFORMANCE\n----------------------------------------\n  TPS (overworld): 17.25  |  MSPT: 40 ms now\n  Tick health: OK (<50 ms)\n  Source: unknown\n\nPERFORMANCE\n----------------------------------------\n  CPU\n  Host utilization: unavailable (install sysstat or run reports on a schedule)\n\nRESOURCE PRESSURE\n----------------------------------------\n  RAM available: 10 GB (warn < 2 GB)\n  Disk used: 5% (warn >= 85%)\n  Swap used: 0 MB\n\nNOTABLE TIMELINE\n----------------------------------------\n  [no notable events in window]\n\nISSUES\n----------------------------------------\n  ACTIVE\n    [WARNING] Current TPS is 17.25 (warn < 19.5).\n\n\nRECOMMENDED ACTIONS\n----------------------------------------\n  - TPS is below 20 — investigate tick time (MSPT), entity counts, and chunk loaders.\n\n================================================================================\nLog and system sources on disk: logs/latest.log | crash-reports/ | Crafty audit.log\n================================================================================\n",
+    "facts": {
+      "events": [],
+      "health": {
+        "current_status": "warning",
+        "java_running": true,
+        "last_log_time": "2026-07-28T14:59:00Z",
+        "log_gap_minutes": 1.0,
+        "panel_running": true,
+        "status": "ok",
+        "status_note": "Overall ok; current session status is warning."
+      },
+      "issues": [
+        {
+          "historical": false,
+          "id": "issue.lag.tps-low",
+          "message": "Current TPS is 17.25 (warn < 19.5).",
+          "severity": "warning"
+        }
+      ],
+      "meta": {
+        "generated": "2026-07-28T15:00:00Z",
+        "hostname": "golden-host",
+        "incremental": false,
+        "loader": "neoforge",
+        "lookback_hours": 24,
+        "panel": "crafty",
+        "window_end": "2026-07-28T15:00:00Z",
+        "window_start": "2026-07-27T15:00:00Z"
+      },
+      "minecraft": {
+        "cant_keep_up_count": 0,
+        "clean_shutdown_seen": false,
+        "last_log_time": "2026-07-28T14:59:00Z",
+        "log_had_activity_in_window": true,
+        "new_crash_reports": [],
+        "oom_evidence": [],
+        "oom_in_logs": false,
+        "server_started": "2026-07-28T10:00:00Z",
+        "tick_lag_evidence": [],
+        "tps": {
+          "overworld": {
+            "mspt": 40,
+            "tps": 17.25
+          }
+        }
+      },
+      "optional": {
+        "active_suppressions": {
+          "conf_ids": [],
+          "merged": [],
+          "state": []
+        },
+        "jvm_health": {
+          "advice": "You are on plain default Java settings. Java 21 and newer run well on their default settings. Only add tuned flags if Spark shows long garbage collection pauses. WatchTower has no after-cleanup memory readings, so it did not check how full memory is.",
+          "baseline_name": "Aikar / flags.sh G1",
+          "baseline_variant": "standard",
+          "context": {
+            "java_major": 21,
+            "loader": "neoforge"
+          },
+          "current_flags": "-Xms8G -Xmx8G",
+          "flags_matched": [],
+          "flags_profile": "default",
+          "flags_source": "runtime_mxbean",
+          "gc_pause_pct_of_wall": 0.4,
+          "heap_max_gb": 8.0,
+          "heap_pressure_pct": 50,
+          "heap_used_gb": 4.0,
+          "java_major": 21,
+          "java_version": "21.0.6",
+          "large_heap_overrides_ok": true,
+          "missing_flags": [],
+          "missing_flags_paste": [],
+          "raise_gc_pressure_issue": false,
+          "recommend_action": "defaults_ok",
+          "recommended_flags": null,
+          "sampled_at": "2026-07-28T15:00:00Z",
+          "verdict": "healthy",
+          "xms_equals_xmx": true
+        },
+        "mod_forensics": {
+          "class_index_status": "idle",
+          "corrupt_jars": [],
+          "scan_config": {
+            "corrupt_jar_walk": false,
+            "index_on_report": false,
+            "mod_forensics_scan": true
+          },
+          "stderr_sources": []
+        },
+        "safe_restart": {
+          "checked_at": "2026-07-28T15:00:00Z",
+          "context": {
+            "disk_use_pct": 5.0,
+            "players_online": 0,
+            "pregen_active": false
+          },
+          "headline": "Restart with caution",
+          "reasons": [
+            {
+              "detail": "No backup archive found in the configured search paths.",
+              "id": "backup_missing",
+              "label": "No usable backup",
+              "severity": "caution",
+              "tab": "backups",
+              "tab_params": null
+            }
+          ],
+          "summary": "No usable backup — No backup archive found in the configured search paths.",
+          "verdict": "caution"
+        }
+      },
+      "system": {
+        "disk_use_pct": 5,
+        "java_uptime_sec": 18000,
+        "mem_available_gb": 10,
+        "uptime_seconds": 5000
+      },
+      "thresholds": {
+        "cant_keep_up_warn": 5,
+        "chunk_gen_fail_threshold": 3,
+        "chunky_degraded_cps": 5,
+        "chunky_stall_minutes": 10,
+        "cpu_throttle_pct": 95,
+        "disk_fill_warn_days": 14,
+        "disk_warn_pct": 85,
+        "log_stale_minutes": 15,
+        "mem_warn_avail_gb": 2,
+        "mspt_warn": 50,
+        "tick_lag_throttle_ms": 5000,
+        "tps_warn": 19.5
+      }
+    },
+    "tldr": "Server is up and logging normally."
+  },
+  "case": "staging-tps-low",
+  "kind": "staging",
+  "limits": {
+    "cant_keep_up_warn": 5,
+    "chunk_gen_fail_threshold": 3,
+    "chunky_degraded_cps": 5,
+    "chunky_stall_minutes": 10,
+    "cpu_throttle_pct": 95,
+    "disk_fill_warn_days": 14,
+    "disk_warn_pct": 85,
+    "log_stale_minutes": 15,
+    "mem_warn_avail_gb": 2,
+    "mspt_warn": 50,
+    "tick_lag_throttle_ms": 5000,
+    "tps_warn": 19.5
+  },
+  "normalised": [],
+  "now": "2026-07-28T15:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

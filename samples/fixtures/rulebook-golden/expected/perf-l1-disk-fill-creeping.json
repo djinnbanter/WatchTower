@@ -1,0 +1,712 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "baseline_metrics": {
+      "mspt_p50": 28.0,
+      "mspt_p95": 80.0,
+      "players_peak": 4,
+      "sample_minutes": 33,
+      "tps_p50": 19.8,
+      "tps_p95": 19.8
+    },
+    "dashboard": {
+      "baseline_regression": {
+        "active": false,
+        "can_set_baseline": true,
+        "detail": "WatchTower will capture one after a healthy stretch, or set one manually.",
+        "has_baseline": false,
+        "label": "No performance baseline yet",
+        "threshold_pct": 10.0
+      },
+      "busy_quiet": {
+        "busy_hours": [],
+        "quiet_hours": []
+      },
+      "correlations": [
+        {
+          "detail": "8 of 8 high-MSPT minutes also showed elevated disk write latency.",
+          "id": "insight.lag.disk-io",
+          "severity": "warning",
+          "title": "Lag lined up with slow disk writes"
+        }
+      ],
+      "daily_series": [
+        {
+          "date": "2026-07-19",
+          "low_tps_minutes": 0,
+          "minutes": 10,
+          "mspt_avg": 28.0,
+          "mspt_p95": 35.0,
+          "players_peak": 4,
+          "tps_avg": 19.8
+        },
+        {
+          "date": "2026-07-20",
+          "low_tps_minutes": 8,
+          "minutes": 23,
+          "mspt_avg": 46.1,
+          "mspt_p95": 120.0,
+          "players_peak": 4,
+          "tps_avg": 19.35
+        }
+      ],
+      "disk_projection": {
+        "confidence": "insufficient",
+        "lookback_hours": 24,
+        "message": "Not enough disk history to project fill rate.",
+        "sample_minutes": 0,
+        "verdict": "insufficient"
+      },
+      "enabled": true,
+      "generated_at": "2026-07-20T14:00:00Z",
+      "hour_of_week": [
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 14,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 15,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 16,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 17,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 18,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 19,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 20,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 21,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 22,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 0,
+          "hour_utc": 23,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 0,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 1,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 2,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 3,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 4,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 5,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 6,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 7,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 8,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 9,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 10,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 11,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 28.0,
+          "avg_players": 4.0,
+          "avg_tps": 19.8,
+          "dow": 1,
+          "hour_utc": 12,
+          "low_tps_minutes": 0,
+          "sample_minutes": 1
+        },
+        {
+          "avg_mspt": 73.5,
+          "avg_players": 2.25,
+          "avg_tps": 18.66,
+          "dow": 1,
+          "hour_utc": 13,
+          "low_tps_minutes": 7,
+          "sample_minutes": 8
+        },
+        {
+          "avg_mspt": 54.0,
+          "avg_players": 3.0,
+          "avg_tps": 19.15,
+          "dow": 1,
+          "hour_utc": 14,
+          "low_tps_minutes": 1,
+          "sample_minutes": 2
+        }
+      ],
+      "hours": 168,
+      "insights": [
+        {
+          "co_occur_minutes": 8,
+          "detail": "8 of 8 high-MSPT minutes also showed elevated disk write latency.",
+          "high_mspt_minutes": 8,
+          "id": "insight.lag.disk-io",
+          "severity": "warning",
+          "summary": "8 of 8 high-MSPT minutes also showed elevated disk write latency.",
+          "tab": "performance",
+          "title": "Lag lined up with slow disk writes"
+        }
+      ],
+      "mspt_warn": 50.0,
+      "outlier_minutes": [
+        {
+          "mspt_avg": 80.0,
+          "players_max": 2,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-20T14:00:00Z"
+        }
+      ],
+      "period_compare": {
+        "current": {
+          "low_tps_minutes": 8,
+          "mspt_avg": 40.6,
+          "mspt_p95": 120.0,
+          "outlier_count": 1,
+          "players_peak": 4,
+          "sample_minutes": 33,
+          "sticky_episode_count": 0,
+          "tps_avg": 19.48
+        },
+        "deltas": {},
+        "prior": {
+          "sample_minutes": 0
+        },
+        "window": "7d"
+      },
+      "player_bins": [
+        {
+          "cpu_avg_pct": null,
+          "heap_avg_gb": null,
+          "low_tps_minutes": 8,
+          "minutes": 8,
+          "mspt_avg": 80.0,
+          "mspt_p95": 120.0,
+          "players_band": "2",
+          "tps_avg": 18.5
+        },
+        {
+          "cpu_avg_pct": null,
+          "heap_avg_gb": null,
+          "low_tps_minutes": 0,
+          "minutes": 25,
+          "mspt_avg": 28.0,
+          "mspt_p95": 35.0,
+          "players_band": "3-4",
+          "tps_avg": 19.8
+        }
+      ],
+      "players_band_scale": 4,
+      "players_band_scale_source": "observed_peak",
+      "ram_sizing": {
+        "advice": "Need at least 7 days of live heap history before WatchTower can right-size -Xmx.",
+        "envelope": "unknown",
+        "gc_verdict": "single_thread_bound",
+        "gc_verdict_source": "window",
+        "ram_upgrade_blocked": false,
+        "sample_minutes": 33,
+        "span_days": 0.0,
+        "sufficient_data": false,
+        "verdict": "insufficient_data",
+        "window": "7d",
+        "xmx_source": "unknown"
+      },
+      "related_event_count": 0,
+      "related_events": [],
+      "sticky_lag": [],
+      "sufficient_data": false,
+      "summary_extended": {
+        "low_tps_minutes": 8,
+        "mspt_avg": 40.6,
+        "mspt_p95": 120.0,
+        "outlier_count": 1,
+        "players_peak": 4,
+        "sample_minutes": 33,
+        "sticky_episode_count": 0,
+        "tps_avg": 19.48
+      },
+      "tps_warn": 19.5,
+      "window": "7d",
+      "world_pressure_compare": {
+        "busy": {
+          "chunks_p95": 0.0,
+          "entities_p50": 0.0,
+          "entities_p95": 0.0,
+          "hours_utc": [],
+          "sample_minutes": 0
+        },
+        "method": "quiet=p95 during Schedule quiet hours; busy=p95 during busy hours; peak=max minute in window",
+        "peak": {
+          "chunks_max": 0.0,
+          "entities_max": 0.0
+        },
+        "quiet": {
+          "chunks_p95": 0.0,
+          "entities_p50": 0.0,
+          "entities_p95": 0.0,
+          "hours_utc": [],
+          "sample_minutes": 0
+        },
+        "window": "7d"
+      }
+    },
+    "disk_projection": {
+      "confidence": "ok",
+      "days_until_full": 2.0,
+      "disk_free_gb": 24.0,
+      "disk_use_pct": 76.0,
+      "fill_rate_gb_per_day": 12.0,
+      "lookback_hours": 24,
+      "message": "≈2 days until full at current growth",
+      "sample_minutes": 33,
+      "verdict": "filling"
+    },
+    "hour_of_week": [
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 14,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 15,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 16,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 17,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 18,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 19,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 20,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 21,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 22,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 0,
+        "hour_utc": 23,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 0,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 1,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 2,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 3,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 4,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 5,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 6,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 7,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 8,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 9,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 10,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 11,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 28.0,
+        "avg_players": 4.0,
+        "avg_tps": 19.8,
+        "dow": 1,
+        "hour_utc": 12,
+        "low_tps_minutes": 0,
+        "sample_minutes": 1
+      },
+      {
+        "avg_mspt": 73.5,
+        "avg_players": 2.25,
+        "avg_tps": 18.66,
+        "dow": 1,
+        "hour_utc": 13,
+        "low_tps_minutes": 7,
+        "sample_minutes": 8
+      },
+      {
+        "avg_mspt": 54.0,
+        "avg_players": 3.0,
+        "avg_tps": 19.15,
+        "dow": 1,
+        "hour_utc": 14,
+        "low_tps_minutes": 1,
+        "sample_minutes": 2
+      }
+    ],
+    "insights": {
+      "busy_quiet": {
+        "busy_hours": [],
+        "quiet_hours": []
+      },
+      "enabled": true,
+      "generated_at": "2026-07-20T14:00:00Z",
+      "hours": 168,
+      "insights": [],
+      "mspt_warn": 50.0,
+      "outlier_minutes": [
+        {
+          "mspt_avg": 80.0,
+          "players_max": 2,
+          "reason": "high_mspt_vs_hour_median",
+          "ts": "2026-07-20T14:00:00Z"
+        }
+      ],
+      "player_bins": [
+        {
+          "cpu_avg_pct": null,
+          "heap_avg_gb": null,
+          "low_tps_minutes": 8,
+          "minutes": 8,
+          "mspt_avg": 80.0,
+          "mspt_p95": 120.0,
+          "players_band": "2",
+          "tps_avg": 18.5
+        },
+        {
+          "cpu_avg_pct": null,
+          "heap_avg_gb": null,
+          "low_tps_minutes": 0,
+          "minutes": 25,
+          "mspt_avg": 28.0,
+          "mspt_p95": 35.0,
+          "players_band": "3-4",
+          "tps_avg": 19.8
+        }
+      ],
+      "players_band_scale": 4,
+      "players_band_scale_source": "observed_peak",
+      "sticky_lag": [],
+      "sufficient_data": false,
+      "tps_warn": 19.5,
+      "window": "7d"
+    },
+    "ram_sizing_stats": {
+      "mspt_avg": 40.6,
+      "mspt_p95": 120.0,
+      "sample_minutes": 33,
+      "span_days": 0.0,
+      "sufficient_data": false
+    },
+    "window_gc_input": {
+      "mspt": 120.0,
+      "tick_lag": true
+    }
+  },
+  "case": "perf-l1-disk-fill-creeping",
+  "kind": "perf_insight",
+  "limits": {
+    "disk_free_gb": 24,
+    "disk_use_pct": 76
+  },
+  "normalised": [],
+  "now": "2026-07-20T14:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

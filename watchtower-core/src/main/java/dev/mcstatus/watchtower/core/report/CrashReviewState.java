@@ -1,7 +1,8 @@
 package dev.mcstatus.watchtower.core.report;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.util.WatchtowerPathLocks;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -26,39 +27,55 @@ public final class CrashReviewState {
             String by,
             String category,
             String plainEnglish) throws IOException {
+        acknowledgeCrash(statePath, crashFile, when, by, null, category, plainEnglish);
+    }
+
+    /** Like the six-argument form, and the record keeps the id of the rule that matched the crash. */
+    public static void acknowledgeCrash(
+            Path statePath,
+            String crashFile,
+            Instant when,
+            String by,
+            String ruleId,
+            String category,
+            String plainEnglish) throws IOException {
         if (crashFile == null || crashFile.isBlank()) {
             return;
         }
-        synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-            JsonObject state = StateFile.load(statePath);
+        StateManager.batch(statePath, e -> {
+            JsonObject state = e.document();
             JsonObject acks = state.has("acknowledged_crashes")
                     ? state.getAsJsonObject("acknowledged_crashes")
                     : new JsonObject();
-            JsonObject record = buildAckRecord(when, by, category, plainEnglish);
+            JsonObject record = buildAckRecord(when, by, ruleId, category, plainEnglish);
             storeAckKeys(acks, crashFile, record);
             state.add("acknowledged_crashes", acks);
-            StateFile.writeUnlocked(statePath, state);
-        }
+        });
     }
 
     public static void unacknowledgeCrash(Path statePath, String crashFile) throws IOException {
         if (crashFile == null || crashFile.isBlank()) {
             return;
         }
-        synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-            JsonObject state = StateFile.load(statePath);
+        StateManager.batch(statePath, e -> {
+            JsonObject state = e.document();
             if (!state.has("acknowledged_crashes")) {
+                e.skipWrite();
                 return;
             }
             JsonObject acks = state.getAsJsonObject("acknowledged_crashes");
+            int before = acks.size();
             removeAckKeys(acks, crashFile);
+            if (acks.size() == before) {
+                e.skipWrite();
+                return;
+            }
             state.add("acknowledged_crashes", acks);
-            StateFile.writeUnlocked(statePath, state);
-        }
+        });
     }
 
     public static JsonObject getAcknowledgedCrashes(Path statePath) throws IOException {
-        JsonObject state = StateFile.load(statePath);
+        JsonObject state = StorageHandles.stateStore(statePath).read();
         if (!state.has("acknowledged_crashes")) {
             return new JsonObject();
         }
@@ -76,13 +93,14 @@ public final class CrashReviewState {
         if (crashFiles == null || crashFiles.isEmpty()) {
             return 0;
         }
-        synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-            JsonObject state = StateFile.load(statePath);
+        int[] added = new int[1];
+        Instant at = when != null ? when : Instant.now();
+        StateManager.batch(statePath, e -> {
+            added[0] = 0;
+            JsonObject state = e.document();
             JsonObject acks = state.has("acknowledged_crashes")
                     ? state.getAsJsonObject("acknowledged_crashes")
                     : new JsonObject();
-            int n = 0;
-            Instant at = when != null ? when : Instant.now();
             for (String crashFile : crashFiles) {
                 if (crashFile == null || crashFile.isBlank()) {
                     continue;
@@ -90,15 +108,16 @@ public final class CrashReviewState {
                 if (isCrashAcked(acks, crashFile)) {
                     continue;
                 }
-                storeAckKeys(acks, crashFile, buildAckRecord(at, by, null, null));
-                n++;
+                storeAckKeys(acks, crashFile, buildAckRecord(at, by, null, null, null));
+                added[0]++;
             }
-            if (n > 0) {
+            if (added[0] > 0) {
                 state.add("acknowledged_crashes", acks);
-                StateFile.writeUnlocked(statePath, state);
+            } else {
+                e.skipWrite();
             }
-            return n;
-        }
+        });
+        return added[0];
     }
 
     public static void recordAcknowledgedGroup(
@@ -110,24 +129,32 @@ public final class CrashReviewState {
         if (fingerprint == null || fingerprint.isBlank()) {
             return;
         }
-        synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-            JsonObject state = StateFile.load(statePath);
+        Instant at = when != null ? when : Instant.now();
+        StateManager.batch(statePath, e -> {
+            JsonObject state = e.document();
             JsonObject groups = state.has("acknowledged_groups")
                     ? state.getAsJsonObject("acknowledged_groups")
                     : new JsonObject();
             JsonObject record = new JsonObject();
-            Instant at = when != null ? when : Instant.now();
-            record.addProperty("ackedAt", at.atZone(ZoneId.systemDefault()).format(ISO));
+            AckRecords.putTime(record, at.atZone(ZoneId.systemDefault()).format(ISO));
             record.addProperty("by", by != null && !by.isBlank() ? by : "dashboard");
             record.addProperty("member_count", memberCount);
             groups.add(fingerprint, record);
             state.add("acknowledged_groups", groups);
-            StateFile.writeUnlocked(statePath, state);
+        });
+    }
+
+    /** The reviewed crash groups with who and when, or an empty object. */
+    public static JsonObject getAcknowledgedGroups(Path statePath) throws IOException {
+        JsonObject state = StorageHandles.stateStore(statePath).read();
+        if (!state.has("acknowledged_groups") || !state.get("acknowledged_groups").isJsonObject()) {
+            return new JsonObject();
         }
+        return state.getAsJsonObject("acknowledged_groups").deepCopy();
     }
 
     public static JsonObject getInboxDismissals(Path statePath) throws IOException {
-        JsonObject state = StateFile.load(statePath);
+        JsonObject state = StorageHandles.stateStore(statePath).read();
         if (!state.has("inbox_dismissals")) {
             return new JsonObject();
         }
@@ -136,26 +163,86 @@ public final class CrashReviewState {
 
     public static void dismissInboxItem(Path statePath, String itemId, Instant when, String by)
             throws IOException {
+        dismissInboxItem(statePath, itemId, when, by, "", "", "");
+    }
+
+    public static void dismissInboxItem(
+            Path statePath,
+            String itemId,
+            Instant when,
+            String by,
+            String title,
+            String body,
+            String latestVersion) throws IOException {
         if (itemId == null || itemId.isBlank()) {
             return;
         }
-        synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-            JsonObject state = StateFile.load(statePath);
+        Instant at = when != null ? when : Instant.now();
+        StateManager.batch(statePath, e -> {
+            JsonObject state = e.document();
             JsonObject dismissals = state.has("inbox_dismissals")
                     ? state.getAsJsonObject("inbox_dismissals")
                     : new JsonObject();
             JsonObject record = new JsonObject();
-            Instant at = when != null ? when : Instant.now();
             record.addProperty("dismissedAt", at.atZone(ZoneId.systemDefault()).format(ISO));
             record.addProperty("by", by != null && !by.isBlank() ? by : "dashboard");
+            record.addProperty("title", title != null ? title : "");
+            record.addProperty("body", body != null ? body : "");
+            record.addProperty("latest_version", latestVersion != null ? latestVersion : "");
             dismissals.add(itemId, record);
             state.add("inbox_dismissals", dismissals);
-            StateFile.writeUnlocked(statePath, state);
+        });
+    }
+
+    public static void clearInboxItem(Path statePath, String itemId) throws IOException {
+        if (itemId == null || itemId.isBlank()) {
+            return;
         }
+        StateManager.batch(statePath, e -> {
+            JsonObject state = e.document();
+            if (!state.has("inbox_dismissals") || !state.get("inbox_dismissals").isJsonObject()) {
+                e.skipWrite();
+                return;
+            }
+            JsonObject dismissals = state.getAsJsonObject("inbox_dismissals");
+            if (!dismissals.has(itemId)) {
+                e.skipWrite();
+                return;
+            }
+            dismissals.remove(itemId);
+            state.add("inbox_dismissals", dismissals);
+        });
+    }
+
+    /** A dismissal covers the item until 30 days pass or the stored title, body, or latest version differs. */
+    public static boolean dismissalHolds(
+            JsonObject record, Instant now, String title, String body, String latestVersion) {
+        if (record == null || now == null || !record.has("dismissedAt")) {
+            return false;
+        }
+        Instant at;
+        try {
+            at = java.time.OffsetDateTime.parse(record.get("dismissedAt").getAsString()).toInstant();
+        } catch (RuntimeException e) {
+            return false;
+        }
+        if (now.isAfter(at.plus(java.time.Duration.ofDays(30)))) {
+            return false;
+        }
+        return sameText(record, "title", title)
+                && sameText(record, "body", body)
+                && sameText(record, "latest_version", latestVersion);
+    }
+
+    private static boolean sameText(JsonObject record, String field, String current) {
+        String stored = record.has(field) && !record.get(field).isJsonNull()
+                ? record.get(field).getAsString() : "";
+        String live = current != null ? current : "";
+        return stored.equals(live);
     }
 
     public static Map<String, Long> getCrashMtimeIndex(Path statePath) throws IOException {
-        JsonObject state = StateFile.load(statePath);
+        JsonObject state = StorageHandles.stateStore(statePath).read();
         Map<String, Long> index = new HashMap<>();
         if (!state.has("crash_mtime_index")) {
             return index;
@@ -168,7 +255,7 @@ public final class CrashReviewState {
     }
 
     public static Map<String, String> getCrashFingerprintIndex(Path statePath) throws IOException {
-        JsonObject state = StateFile.load(statePath);
+        JsonObject state = StorageHandles.stateStore(statePath).read();
         Map<String, String> index = new HashMap<>();
         if (!state.has("crash_fp_index") || !state.get("crash_fp_index").isJsonObject()) {
             return index;
@@ -183,29 +270,11 @@ public final class CrashReviewState {
     }
 
     public static void updateCrashMtimeIndex(Path statePath, Map<String, Long> index) throws IOException {
-        synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-            JsonObject state = StateFile.load(statePath);
-            JsonObject obj = new JsonObject();
-            for (Map.Entry<String, Long> e : index.entrySet()) {
-                obj.addProperty(e.getKey(), e.getValue());
-            }
-            state.add("crash_mtime_index", obj);
-            StateFile.writeUnlocked(statePath, state);
-        }
+        StateManager.batch(statePath, e -> e.updateCrashMtimeIndex(index));
     }
 
     public static void updateCrashFingerprintIndex(Path statePath, Map<String, String> index) throws IOException {
-        synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-            JsonObject state = StateFile.load(statePath);
-            JsonObject obj = new JsonObject();
-            for (Map.Entry<String, String> e : index.entrySet()) {
-                if (e.getValue() != null) {
-                    obj.addProperty(e.getKey(), e.getValue());
-                }
-            }
-            state.add("crash_fp_index", obj);
-            StateFile.writeUnlocked(statePath, state);
-        }
+        StateManager.batch(statePath, e -> e.updateCrashFingerprintIndex(index));
     }
 
     public static boolean isCrashAcked(JsonObject acks, String crashFile) {
@@ -216,10 +285,23 @@ public final class CrashReviewState {
         return acks.has(bare) || acks.has("crash-reports/" + bare) || acks.has(crashFile);
     }
 
-    private static JsonObject buildAckRecord(Instant when, String by, String category, String plainEnglish) {
+    private static JsonObject buildAckRecord(Instant when, String by, String ruleId, String category,
+                                             String plainEnglish) {
+        return ackRecord(by, when.atZone(ZoneId.systemDefault()).format(ISO), ruleId, category, plainEnglish);
+    }
+
+    /**
+     * One saved crash review. {@code rule_id} is the rule that matched the crash when it was reviewed, so a
+     * later rule rename can move the review to the new id. It is left out when unknown.
+     */
+    public static JsonObject ackRecord(String by, String atIso, String ruleId, String category,
+                                       String plainEnglish) {
         JsonObject record = new JsonObject();
-        record.addProperty("ackedAt", when.atZone(ZoneId.systemDefault()).format(ISO));
+        AckRecords.putTime(record, atIso);
         record.addProperty("by", by != null && !by.isBlank() ? by : "dashboard");
+        if (ruleId != null && !ruleId.isBlank()) {
+            record.addProperty("rule_id", ruleId.trim());
+        }
         if (category != null && !category.isBlank()) {
             record.addProperty("category", category);
         }

@@ -1,0 +1,22 @@
+# Two mods patch the same game code and clash.
+# Reads the crash.mixin.conflict-line signal. The check pairs a conflict phrase, mixin config names and a package on one line,
+# and drops lines about vanilla packages. The rule language matches whole text, not one line at a time, so this needs code.
+id: crash.mod.load-mixin-conflict
+shows_on: crashes
+priority: 950
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.signals
+  contains: crash.mixin.conflict-line
+result:
+  type: mod_load_mixin_conflict
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: Two mods patch the same game code and clash.
+tests:
+  - must_match: [crash-mod-load-mixin-conflict]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]

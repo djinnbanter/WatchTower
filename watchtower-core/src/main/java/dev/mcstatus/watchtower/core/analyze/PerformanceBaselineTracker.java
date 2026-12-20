@@ -1,11 +1,14 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import java.util.Locale;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.mcstatus.watchtower.core.live.PerformanceRollupAccumulator;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.util.Json;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -45,9 +48,7 @@ public final class PerformanceBaselineTracker {
     }
 
     public static void saveBaseline(Path statePath, JsonObject baseline) throws IOException {
-        JsonObject state = StateManager.loadStateObject(statePath);
-        state.add(STATE_KEY, baseline.deepCopy());
-        StateManager.writeStateObject(statePath, state);
+        StateManager.batch(statePath, e -> e.document().add(STATE_KEY, baseline.deepCopy()));
     }
 
     /**
@@ -138,8 +139,8 @@ public final class PerformanceBaselineTracker {
         out.addProperty("threshold_pct", thresholdPct);
         if (baseline == null || !baseline.has("metrics")) {
             out.addProperty("has_baseline", false);
-            out.addProperty("label", "No performance baseline yet");
-            out.addProperty("detail", "Watchtower will capture one after a healthy stretch, or set one manually.");
+            out.addProperty("label", RulebookText.say("text.insight.baseline_none_label", RulebookText.values()));
+            out.addProperty("detail", RulebookText.say("text.common.perf_no_baseline_detail", RulebookText.values()));
             return out;
         }
         out.addProperty("has_baseline", true);
@@ -161,8 +162,8 @@ public final class PerformanceBaselineTracker {
         out.add("baseline_metrics", baseline.getAsJsonObject("metrics").deepCopy());
 
         if (current.get("sample_minutes").getAsInt() < 60) {
-            out.addProperty("label", "Baseline ready");
-            out.addProperty("detail", "Need more live samples in the last 7 days to compare.");
+            out.addProperty("label", RulebookText.say("text.insight.baseline_ready_label", RulebookText.values()));
+            out.addProperty("detail", RulebookText.say("text.insight.baseline_ready_detail", RulebookText.values()));
             return out;
         }
 
@@ -203,8 +204,9 @@ public final class PerformanceBaselineTracker {
         out.add("deltas_pct", deltas);
 
         if (!active) {
-            out.addProperty("label", "On pace with baseline");
-            out.addProperty("detail", "Last 7 days are within " + (int) thresholdPct + "% of your saved baseline.");
+            out.addProperty("label", RulebookText.say("text.insight.baseline_on_pace_label", RulebookText.values()));
+            out.addProperty("detail", RulebookText.say("text.insight.baseline_on_pace_detail",
+                    RulebookText.values("pct", String.valueOf((int) thresholdPct))));
             out.addProperty("severity", "ok");
             return out;
         }
@@ -213,7 +215,7 @@ public final class PerformanceBaselineTracker {
         out.addProperty("severity", "warn");
         out.addProperty("worst_metric", worstMetric);
         out.addProperty("worst_delta_pct", round1(worstMag));
-        out.addProperty("label", "Slower than your baseline");
+        out.addProperty("label", RulebookText.say("text.insight.baseline_slower_label", RulebookText.values()));
         out.addProperty("detail", formatRegressionDetail(worstMetric, worstMag, baseM, current));
 
         String since = estimateSince(currentRows, baseM, worstMetric, thresholdPct);
@@ -306,29 +308,36 @@ public final class PerformanceBaselineTracker {
             arr.add(jars.get(i));
         }
         out.add("jars", arr);
-        out.addProperty("note", "Jar change near regression onset: " + jars.getFirst()
-                + (jars.size() > 1 ? " (+" + (jars.size() - 1) + " more)" : "") + ".");
+        out.addProperty("note", RulebookText.say("text.insight.baseline_jar_note", RulebookText.values(
+                "jar", String.valueOf(jars.getFirst()),
+                "more", jars.size() > 1
+                        ? RulebookText.say("text.insight.baseline_jar_more", RulebookText.values("n", String.valueOf(jars.size() - 1)))
+                        : "")));
         return out;
     }
 
     private static String formatRegressionDetail(
             String metric, double deltaPct, JsonObject baseM, JsonObject current) {
         if ("mspt_p95".equals(metric)) {
-            return String.format(
-                    "MSPT p95 is %.0f%% worse than baseline (%.0f→%.0f ms) over the last 7 days.",
-                    deltaPct, dbl(baseM, "mspt_p95"), dbl(current, "mspt_p95"));
+            return RulebookText.say("text.insight.baseline_mspt_detail", RulebookText.values(
+                    "pct", String.format(Locale.ROOT, "%.0f", deltaPct),
+                    "base", String.format(Locale.ROOT, "%.0f", Json.num(baseM, "mspt_p95", Double.NaN)),
+                    "now", String.format(Locale.ROOT, "%.0f", Json.num(current, "mspt_p95", Double.NaN))));
         }
         if ("heap_pressure_pct_p95".equals(metric)) {
-            return String.format(
-                    "Heap pressure p95 is %.0f%% higher than baseline (%.0f→%.0f%%) over the last 7 days.",
-                    deltaPct, dbl(baseM, "heap_pressure_pct_p95"), dbl(current, "heap_pressure_pct_p95"));
+            return RulebookText.say("text.insight.baseline_heap_detail", RulebookText.values(
+                    "pct", String.format(Locale.ROOT, "%.0f", deltaPct),
+                    "base", String.format(Locale.ROOT, "%.0f", Json.num(baseM, "heap_pressure_pct_p95", Double.NaN)),
+                    "now", String.format(Locale.ROOT, "%.0f", Json.num(current, "heap_pressure_pct_p95", Double.NaN))));
         }
         if ("tps_p50".equals(metric)) {
-            return String.format(
-                    "TPS p50 is %.0f%% lower than baseline (%.1f→%.1f) over the last 7 days.",
-                    deltaPct, dbl(baseM, "tps_p50"), dbl(current, "tps_p50"));
+            return RulebookText.say("text.insight.baseline_tps_detail", RulebookText.values(
+                    "pct", String.format(Locale.ROOT, "%.0f", deltaPct),
+                    "base", String.format(Locale.ROOT, "%.1f", Json.num(baseM, "tps_p50", Double.NaN)),
+                    "now", String.format(Locale.ROOT, "%.1f", Json.num(current, "tps_p50", Double.NaN))));
         }
-        return String.format("%.0f%% worse than baseline on %s.", deltaPct, metric);
+        return RulebookText.say("text.insight.baseline_other_detail", RulebookText.values(
+                "pct", String.format(Locale.ROOT, "%.0f", deltaPct), "metric", String.valueOf(metric)));
     }
 
     /** Rough onset: first day in the 7d window where the metric crosses threshold vs baseline. */
@@ -337,7 +346,7 @@ public final class PerformanceBaselineTracker {
         if (rows == null || rows.isEmpty() || metric == null) {
             return null;
         }
-        double base = dbl(baseM, metric);
+        double base = Json.num(baseM, metric, Double.NaN);
         // For daily estimate use mspt_avg / tps_avg / heap avg
         String rowKey = switch (metric) {
             case "mspt_p95" -> "mspt_avg";
@@ -373,8 +382,8 @@ public final class PerformanceBaselineTracker {
     }
 
     private static Double pctDeltaHigherWorse(JsonObject base, JsonObject cur, String key) {
-        double b = dbl(base, key);
-        double c = dbl(cur, key);
+        double b = Json.num(base, key, Double.NaN);
+        double c = Json.num(cur, key, Double.NaN);
         if (Double.isNaN(b) || Double.isNaN(c) || Math.abs(b) < 1e-6) {
             return null;
         }
@@ -382,8 +391,8 @@ public final class PerformanceBaselineTracker {
     }
 
     private static Double pctDeltaLowerWorse(JsonObject base, JsonObject cur, String key) {
-        double b = dbl(base, key);
-        double c = dbl(cur, key);
+        double b = Json.num(base, key, Double.NaN);
+        double c = Json.num(cur, key, Double.NaN);
         if (Double.isNaN(b) || Double.isNaN(c) || Math.abs(b) < 1e-6) {
             return null;
         }
@@ -402,17 +411,6 @@ public final class PerformanceBaselineTracker {
             }
         }
         return out;
-    }
-
-    private static double dbl(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return Double.NaN;
-        }
-        try {
-            return o.get(key).getAsDouble();
-        } catch (Exception e) {
-            return Double.NaN;
-        }
     }
 
     private static double round1(double v) {

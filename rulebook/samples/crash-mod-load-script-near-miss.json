@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.mod_load_signal": true,
+    "crash.text.combined": "subscriptionmod could not load: invalid description in mods.toml",
+    "crash.failure_message": "Subscription Mod (subscriptionmod) encountered an error while dispatching the example setup event",
+    "crash.text.failure": [
+      "java.lang.IllegalStateException: invalid description"
+    ]
+  }
+}

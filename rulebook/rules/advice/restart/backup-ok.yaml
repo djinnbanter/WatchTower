@@ -1,0 +1,21 @@
+# A pass row: safe verdict and a known backup age.
+id: advice.restart.backup-ok
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: safe_restart.fold
+      equals: safe
+    - fact: restart.backup_age_hours
+      present: true
+result:
+  verdict: backup_ok
+  severity: info
+  data:
+    family: restart.backup_ok
+text:
+  title: The last backup is recent
+  summary: "The verdict is safe and the newest backup age is known."

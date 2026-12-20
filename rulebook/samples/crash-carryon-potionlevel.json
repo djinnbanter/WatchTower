@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "carryon",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.NullPointerException: Cannot invoke a value because the item data is null\n\tat tschipp.carryon.common.carry.CarryOnCommon.potionLevel(CarryOnCommon.java:30)"
+    ]
+  }
+}

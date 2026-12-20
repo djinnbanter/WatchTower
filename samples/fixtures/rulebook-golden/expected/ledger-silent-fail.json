@@ -1,0 +1,164 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "loaded": [],
+    "missed_pass": [],
+    "pass1": [
+      {
+        "evidence_fingerprint": "issue.script.kubejs",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Back up the server first. Then open the script at the reported path and fix the line it names.",
+          "Run /kubejs reload server-scripts (or /reload, which also reloads recipes and tags) after fixing it. On 1.20.1 and older the command is /kubejs reload server_scripts. Errors in startup scripts need /kubejs reload startup-scripts or a server restart. Then open logs/kubejs/server.log to confirm the error is gone."
+        ],
+        "id": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "key": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:kubejs|kubejs/server_scripts/machines.js:42",
+        "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+        "rule_id": "issue.script.kubejs",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      },
+      {
+        "evidence_fingerprint": "issue.script.reload-failed",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Check the log lines immediately above this one for the underlying error.",
+          "Back up the server first. Then fix the reported file and re-run /reload."
+        ],
+        "id": "issue.script.reload-failed.abcdef01",
+        "key": "issue.script.reload-failed.abcdef01",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:reload_failed|abcdef01",
+        "message": "/reload command failed",
+        "rule_id": "issue.script.reload-failed",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "pass2_evidence_gone": [
+      {
+        "evidence_fingerprint": "issue.script.kubejs",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Back up the server first. Then open the script at the reported path and fix the line it names.",
+          "Run /kubejs reload server-scripts (or /reload, which also reloads recipes and tags) after fixing it. On 1.20.1 and older the command is /kubejs reload server_scripts. Errors in startup scripts need /kubejs reload startup-scripts or a server restart. Then open logs/kubejs/server.log to confirm the error is gone."
+        ],
+        "id": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "key": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:kubejs|kubejs/server_scripts/machines.js:42",
+        "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+        "rule_id": "issue.script.kubejs",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      },
+      {
+        "evidence_fingerprint": "issue.script.reload-failed",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Check the log lines immediately above this one for the underlying error.",
+          "Back up the server first. Then fix the reported file and re-run /reload."
+        ],
+        "id": "issue.script.reload-failed.abcdef01",
+        "key": "issue.script.reload-failed.abcdef01",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:reload_failed|abcdef01",
+        "message": "/reload command failed",
+        "rule_id": "issue.script.reload-failed",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "pass3_inputs_cleared": [
+      {
+        "clear_passes": 1,
+        "clear_since": "2026-07-22T12:10:00Z",
+        "evidence_fingerprint": "issue.script.kubejs",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Back up the server first. Then open the script at the reported path and fix the line it names.",
+          "Run /kubejs reload server-scripts (or /reload, which also reloads recipes and tags) after fixing it. On 1.20.1 and older the command is /kubejs reload server_scripts. Errors in startup scripts need /kubejs reload startup-scripts or a server restart. Then open logs/kubejs/server.log to confirm the error is gone."
+        ],
+        "id": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "key": "issue.script.kubejs.kubejs-server-scripts-machines-js-42",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:kubejs|kubejs/server_scripts/machines.js:42",
+        "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+        "rule_id": "issue.script.kubejs",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "warning",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      },
+      {
+        "clear_passes": 1,
+        "clear_since": "2026-07-22T12:10:00Z",
+        "evidence_fingerprint": "issue.script.reload-failed",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [
+          "Check the log lines immediately above this one for the underlying error.",
+          "Back up the server first. Then fix the reported file and re-run /reload."
+        ],
+        "id": "issue.script.reload-failed.abcdef01",
+        "key": "issue.script.reload-failed.abcdef01",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "SILENT_FAIL:reload_failed|abcdef01",
+        "message": "/reload command failed",
+        "rule_id": "issue.script.reload-failed",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "info",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "soft_hang_detected": []
+  },
+  "case": "ledger-silent-fail",
+  "kind": "ledger",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-21T12:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

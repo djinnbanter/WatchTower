@@ -1,0 +1,24 @@
+# No tuned flag set is in use, so adopt the baseline.
+id: advice.gc.adopt-baseline
+shows_on: advice
+priority: 400
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: gc.flags_profile
+      in: [default, unknown]
+    - all:
+        - fact: gc.flags_profile
+          equals: other
+        - fact: gc.material_missing_flags
+          equals: false
+result:
+  severity: info
+  data:
+    family: gc.action
+    action: adopt_baseline
+text:
+  title: Adopt the baseline flags
+  summary: No tuned flag set is in use, so adopt the baseline.

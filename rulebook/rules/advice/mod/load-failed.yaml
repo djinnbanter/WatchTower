@@ -1,0 +1,25 @@
+# A mod failed to load. Rank 5. The three steps run in order.
+id: advice.mod.load-failed
+shows_on: advice
+priority: 190
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: mod_load_failed
+result:
+  verdict: needs_attention
+  severity: warning
+  data:
+    family: mod
+    why: text.dradvice.log_why_load
+    fix: text.dradvice.log_step_match
+    steps: [text.dradvice.log_step_load, text.dradvice.log_step_match, text.dradvice.log_step_author]
+    worry_level: critical
+    action_needed: true
+    should_worry: text.dradvice.mod_worry_blocked
+    explains: true
+text:
+  title: A mod failed to load
+  summary: A mod failed to load, so read the lines under the error and check the version of the mod.

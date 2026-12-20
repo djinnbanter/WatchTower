@@ -44,12 +44,12 @@
     "crash_count": 0,
     "top_action_null": true,
     "summary_contains": [
-      "grade Healthy",
-      "0 crashes"
+      "No crashes this week."
     ],
     "summary_excludes": [
-      "MSPT",
-      "disk"
+      "grade",
+      "Do this",
+      "UTC"
     ]
   }
 }

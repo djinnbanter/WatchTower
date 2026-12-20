@@ -4,18 +4,22 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.mcstatus.watchtower.core.panel.ProcessChecks;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 
-import java.io.BufferedReader;
+import dev.mcstatus.watchtower.core.fs.ProcessResult;
+import dev.mcstatus.watchtower.core.fs.ProcessRunner;
+
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
+import java.util.Map;
 import java.util.stream.Stream;
 
 /**
@@ -24,17 +28,23 @@ import java.util.stream.Stream;
 public final class ThermalCollector {
 
     private static final Path SYSFS_HWMON = Path.of("/sys/class/hwmon");
-    private static final int WARN_THRESHOLD_C = 85;
     private static final int SENSOR_TIMEOUT_SEC = 3;
 
     private ThermalCollector() {
     }
 
-    public static JsonObject collect() {
-        return collect(SYSFS_HWMON);
+    /** The thermal read with the book's own warn and danger temperatures (D17). */
+    public static JsonObject collect(LimitResolver limits) {
+        return collect(SYSFS_HWMON, limits);
     }
 
     static JsonObject collect(Path hwmonRoot) {
+        return collect(hwmonRoot, LimitResolver.bookOnly(RulebookService.builtinBook()));
+    }
+
+    static JsonObject collect(Path hwmonRoot, LimitResolver limits) {
+        double warnC = limits.value("limit.band.thermal_c.warn");
+        double dangerC = limits.value("limit.band.thermal_c.danger");
         if (ProcessChecks.isDockerContainer()) {
             JsonObject unavailable = new JsonObject();
             unavailable.addProperty("available", false);
@@ -44,12 +54,12 @@ public final class ThermalCollector {
             return unavailable;
         }
         if (SYSFS_HWMON.equals(hwmonRoot)) {
-            JsonObject fromSensors = tryLmSensors();
+            JsonObject fromSensors = tryLmSensors(warnC, dangerC);
             if (fromSensors != null) {
                 return fromSensors;
             }
         }
-        JsonObject fromSysfs = readSysfs(hwmonRoot);
+        JsonObject fromSysfs = readSysfs(hwmonRoot, warnC, dangerC);
         if (fromSysfs != null) {
             return fromSysfs;
         }
@@ -67,37 +77,35 @@ public final class ThermalCollector {
         return unavailable;
     }
 
-    private static JsonObject tryLmSensors() {
+    private static JsonObject tryLmSensors(double warnC, double dangerC) {
         if (!isLinux()) {
             return null;
         }
-        try {
-            Process proc = new ProcessBuilder("sensors", "-j")
-                    .redirectErrorStream(true)
-                    .start();
-            if (!proc.waitFor(SENSOR_TIMEOUT_SEC, TimeUnit.SECONDS)) {
-                proc.destroyForcibly();
-                return null;
-            }
-            if (proc.exitValue() != 0) {
-                return null;
-            }
-            String json;
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
-                json = reader.lines().reduce("", (a, b) -> a + b);
-            }
-            if (json.isBlank()) {
-                return null;
-            }
-            return parseSensorsJson(json);
-        } catch (IOException | InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return null;
-        }
+        return runSensors(ProcessRunner.shared(), warnC, dangerC);
     }
 
-    private static JsonObject parseSensorsJson(String json) {
+    /** Pinned by a test: sensors stderr is merged into the output. */
+    static final boolean MERGE_ERRORS = true;
+
+    static JsonObject runSensors(ProcessRunner runner) {
+        LimitResolver book = LimitResolver.bookOnly(RulebookService.builtinBook());
+        return runSensors(runner, book.value("limit.band.thermal_c.warn"), book.value("limit.band.thermal_c.danger"));
+    }
+
+    static JsonObject runSensors(ProcessRunner runner, double warnC, double dangerC) {
+        ProcessResult r = runner.run(List.of("sensors", "-j"), Duration.ofSeconds(SENSOR_TIMEOUT_SEC),
+                ProcessRunner.DEFAULT_MAX_BYTES, Map.of(), MERGE_ERRORS);
+        if (r.unavailable() || r.timedOut() || r.exit() != 0) {
+            return null;
+        }
+        String json = r.stdout().lines().reduce("", (a, b) -> a + b);
+        if (json.isBlank()) {
+            return null;
+        }
+        return parseSensorsJson(json, warnC, dangerC);
+    }
+
+    private static JsonObject parseSensorsJson(String json, double warnC, double dangerC) {
         try {
             var root = JsonParser.parseString(json).getAsJsonObject();
             List<Zone> zones = new ArrayList<>();
@@ -135,13 +143,13 @@ public final class ThermalCollector {
             if (packageC == null) {
                 packageC = zones.stream().max(Comparator.comparingDouble(z -> z.c)).map(z -> z.c).orElse(null);
             }
-            return buildResult(packageC, zones, "lm-sensors");
+            return buildResult(packageC, zones, "lm-sensors", warnC, dangerC);
         } catch (Exception e) {
             return null;
         }
     }
 
-    private static JsonObject readSysfs(Path hwmonRoot) {
+    private static JsonObject readSysfs(Path hwmonRoot, double warnC, double dangerC) {
         if (!Files.isDirectory(hwmonRoot)) {
             return null;
         }
@@ -152,22 +160,28 @@ public final class ThermalCollector {
                 String chipName = readFirstLine(hwmon.resolve("name"));
                 try (Stream<Path> temps = Files.list(hwmon)) {
                     for (Path temp : temps.filter(p -> p.getFileName().toString().matches("temp\\d+_input")).toList()) {
-                        String input = Files.readString(temp, StandardCharsets.UTF_8).trim();
-                        long milli = Long.parseLong(input);
-                        double c = milli / 1000.0;
-                        String idx = temp.getFileName().toString().replace("_input", "");
-                        Path labelPath = hwmon.resolve(idx + "_label");
-                        String label = Files.isRegularFile(labelPath)
-                                ? Files.readString(labelPath, StandardCharsets.UTF_8).trim()
-                                : (chipName != null ? chipName : idx);
-                        String id = sanitizeId((chipName != null ? chipName : hwmon.getFileName().toString()) + "_" + idx);
-                        zones.add(new Zone(id, label, c));
-                        if (label.toLowerCase(Locale.ROOT).contains("package")
-                                || label.toLowerCase(Locale.ROOT).contains("tdie")
-                                || label.toLowerCase(Locale.ROOT).contains("tctl")) {
-                            packageC = c;
+                        try {
+                            String input = Files.readString(temp, StandardCharsets.UTF_8).trim();
+                            long milli = Long.parseLong(input);
+                            double c = milli / 1000.0;
+                            String idx = temp.getFileName().toString().replace("_input", "");
+                            Path labelPath = hwmon.resolve(idx + "_label");
+                            String label = Files.isRegularFile(labelPath)
+                                    ? Files.readString(labelPath, StandardCharsets.UTF_8).trim()
+                                    : (chipName != null ? chipName : idx);
+                            String id = sanitizeId((chipName != null ? chipName : hwmon.getFileName().toString()) + "_" + idx);
+                            zones.add(new Zone(id, label, c));
+                            if (label.toLowerCase(Locale.ROOT).contains("package")
+                                    || label.toLowerCase(Locale.ROOT).contains("tdie")
+                                    || label.toLowerCase(Locale.ROOT).contains("tctl")) {
+                                packageC = c;
+                            }
+                        } catch (IOException | NumberFormatException skipSensor) {
+                            // one unreadable sensor must not hide the others
                         }
                     }
+                } catch (IOException skipChip) {
+                    // one unreadable chip must not hide the others
                 }
             }
         } catch (IOException | NumberFormatException e) {
@@ -179,17 +193,24 @@ public final class ThermalCollector {
         if (packageC == null) {
             packageC = zones.stream().max(Comparator.comparingDouble(z -> z.c)).map(z -> z.c).orElse(null);
         }
-        return buildResult(packageC, zones, "sysfs");
+        return buildResult(packageC, zones, "sysfs", warnC, dangerC);
     }
 
-    private static JsonObject buildResult(Double packageC, List<Zone> zones, String source) {
+    /** 85 prints as 85, not 85.0, so the wire keeps the shape it had when the threshold was a whole number. */
+    private static Number wholeOrDecimal(double v) {
+        return v == Math.rint(v) ? (Number) Long.valueOf((long) v) : (Number) Double.valueOf(v);
+    }
+
+    private static JsonObject buildResult(Double packageC, List<Zone> zones, String source, double warnC,
+                                          double dangerC) {
         JsonObject out = new JsonObject();
         out.addProperty("available", true);
         if (packageC != null) {
             out.addProperty("package_c", Math.round(packageC * 10.0) / 10.0);
         }
         out.addProperty("source", source);
-        out.addProperty("warn_threshold_c", WARN_THRESHOLD_C);
+        out.addProperty("warn_threshold_c", wholeOrDecimal(warnC));
+        out.addProperty("danger_threshold_c", wholeOrDecimal(dangerC));
         JsonArray zoneArr = new JsonArray();
         for (Zone z : zones.stream().limit(64).toList()) {
             JsonObject row = new JsonObject();

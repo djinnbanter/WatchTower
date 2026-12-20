@@ -1,25 +1,60 @@
 // Root aggregator — subprojects: watchtower-core, watchtower-cli, neoforge-1.21
 
 def modVersion = rootProject.findProperty('mod_version') ?: '1.0.0'
+
+// The version a build stamps inside its jars (mod metadata, manifest). A jar handed out is built with -Prelease and
+// carries mod_version as it is. Any other build is a dev build: <mod_version>+dev.<short commit>, or +dev.local when
+// git cannot say. Build metadata after '+' does not change the order, so a dev build compares as the number before
+// it. Jar file names keep the plain mod_version, because the release, VM and audit tools find jars by name.
+def devCommit = { ->
+    try {
+        def out = providers.exec {
+            commandLine 'git', 'rev-parse', '--short=8', 'HEAD'
+            ignoreExitValue = true
+        }
+        def sha = out.standardOutput.asText.get().trim()
+        return out.result.get().exitValue == 0 && sha ==~ /[0-9a-f]{7,40}/ ? sha : 'local'
+    } catch (Exception ignored) {
+        return 'local'
+    }
+}
+ext.wtBuildVersion = providers.gradleProperty('release').isPresent() ? modVersion : "${modVersion}+dev.${devCommit()}"
 def releasesRoot = layout.projectDirectory.dir('releases')
 def versionedReleaseDir = releasesRoot.dir(modVersion)
 def latestReleaseDir = releasesRoot.dir('latest')
 
+// One entry per loader that ships a mod jar: the task name stem and its Gradle project. A new loader (Fabric,
+// NeoForge 1.20.x) adds one line here and gets its own build step and its own copy step.
+def releaseLoaders = [
+        Neoforge121: ':neoforge-1.21',
+]
+
 tasks.register('copyReleaseJars') {
     group = 'distribution'
     description = 'Build and copy mod + CLI JARs to releases/<version>/ and releases/latest/'
-    dependsOn ':neoforge-1.21:build', ':watchtower-cli:fatJar'
+    dependsOn releaseLoaders.values().collect { "${it}:build".toString() }
+    dependsOn ':watchtower-cli:fatJar'
 }
 
-tasks.register('copyModReleaseJar', Copy) {
-    group = 'distribution'
-    dependsOn tasks.named('copyReleaseJars')
-    dependsOn ':neoforge-1.21:jar'
-    from(project(':neoforge-1.21').tasks.named('jar', Jar).get().archiveFile)
-    into(versionedReleaseDir)
-    doLast {
-        logger.lifecycle("Copied mod JAR to ${versionedReleaseDir.asFile}")
+releaseLoaders.each { stem, projectPath ->
+    tasks.register("copy${stem}ReleaseJar", Copy) {
+        group = 'distribution'
+        description = "Copy the ${projectPath} mod JAR to releases/<version>/"
+        dependsOn tasks.named('copyReleaseJars')
+        dependsOn "${projectPath}:jar".toString()
+        from(project(projectPath).tasks.named('jar', Jar).get().archiveFile)
+        into(versionedReleaseDir)
+        doLast {
+            logger.lifecycle("Copied ${projectPath} mod JAR to ${versionedReleaseDir.asFile}")
+        }
     }
+}
+
+// All loaders' mod jars. Kept under its old name.
+tasks.register('copyModReleaseJar') {
+    group = 'distribution'
+    description = 'Copy every loader mod JAR to releases/<version>/'
+    dependsOn releaseLoaders.keySet().collect { "copy${it}ReleaseJar".toString() }
 }
 
 tasks.register('copyCliReleaseJar', Copy) {

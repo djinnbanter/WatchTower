@@ -1,0 +1,25 @@
+# Experience orbs and items are at least 40 percent of the entities, or the automation share is at least 50 percent.
+id: spark.entity.composition-xp
+shows_on: advice
+priority: 110
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.context.world_entities
+      at_least: 500
+    - any:
+        - fact: spark.entity.xp_items_pct
+          at_least: 40
+        - fact: spark.entity.automation_pct
+          at_least: 50
+result:
+  verdict: entity_composition
+  severity: warning
+  data:
+    family: spark.entity-composition
+    variant: xp
+text:
+  title: Orbs, items or machines make up most entities
+  summary: "Experience orbs, dropped items or machine entities are a large share."

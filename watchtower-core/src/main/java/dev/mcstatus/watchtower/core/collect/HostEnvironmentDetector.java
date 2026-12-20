@@ -1,15 +1,18 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.fs.ProcessResult;
+import dev.mcstatus.watchtower.core.fs.ProcessRunner;
 import dev.mcstatus.watchtower.core.panel.PanelLabels;
 import dev.mcstatus.watchtower.core.panel.ProcessChecks;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Detects deployment context (bare metal, container, VPS) for metric trust labeling.
@@ -24,7 +27,19 @@ public final class HostEnvironmentDetector {
     private HostEnvironmentDetector() {
     }
 
+    /** Test seam: {docker, cgroupMemory, virtualized} to use instead of probing this host. Null in production. */
+    private static volatile boolean[] probesForTest;
+
+    /** Pins what the host probes answer, so a test sees the same deployment on every OS. Null restores them. */
+    public static void setProbesForTest(boolean[] dockerCgroupVirtualized) {
+        probesForTest = dockerCgroupVirtualized == null ? null : dockerCgroupVirtualized.clone();
+    }
+
     public static JsonObject detect(String panelId) {
+        boolean[] pinned = probesForTest;
+        if (pinned != null) {
+            return detect(panelId, pinned[0], pinned[1], pinned[2]);
+        }
         return detect(panelId, ProcessChecks.isDockerContainer(), CgroupProbe.cgroupMemoryReadable());
     }
 
@@ -170,18 +185,12 @@ public final class HostEnvironmentDetector {
     }
 
     private static boolean detectVps() {
-        try {
-            Process proc = new ProcessBuilder("systemd-detect-virt", "-q")
-                    .redirectErrorStream(true)
-                    .start();
-            if (!proc.waitFor(2, TimeUnit.SECONDS)) {
-                proc.destroyForcibly();
-                return false;
-            }
-            return proc.exitValue() == 0;
-        } catch (Exception e) {
+        ProcessResult r = ProcessRunner.shared().run(List.of("systemd-detect-virt", "-q"), Duration.ofSeconds(2), true);
+        if (r.unavailable()) {
+            // no systemd-detect-virt here: same DMI fallback as a failed start
             return readDmiProductIndicatesVm();
         }
+        return !r.timedOut() && r.exit() == 0;
     }
 
     private static Double jsonDouble(JsonObject o, String key) {

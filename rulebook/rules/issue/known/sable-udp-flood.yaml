@@ -1,0 +1,34 @@
+# The UDP channel of Sable received packets it does not know ("Received an invalid packet ID"), often from a port scan or a
+# client of another version. Not the native library crash (crash.host.native-library-sable). Comes from the grouped
+# known-issue entry sable-udp-flood.
+id: issue.known.sable-udp-flood
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.sable-udp-flood
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Sable received unknown network packets"
+  summary: "The UDP port of Sable got packets it could not read ({silent_fail.count:plural:time:times}). This is often a port scan from the internet or a player with another Sable version."
+  fix_steps:
+    - "Check that every player uses the same Sable version as the server."
+    - "If the server is open to the internet, allow the Sable UDP port only from your players, or put it behind your host panel firewall."
+    - "If the lines keep coming, open config/sable-common.toml and set disable_udp_pipeline = true, then restart. This may help: Sable falls back to TCP, so sub-level movement syncs a little slower."
+tests:
+  - must_match: [known-sable-udp-flood]
+  - must_not_match: [known-sable-udp-flood-near-miss]

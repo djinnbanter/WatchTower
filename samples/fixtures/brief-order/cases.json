@@ -1,0 +1,49 @@
+{
+  "note": "Shared by BriefWriterTest.sharedOrderCases (Java) and web/dr-viewer/analyze/briefWriter.order.test.mjs. Order: severity rank high to low (critical 3, warning 2, info 1, other 0), then rule_priority high to low (absent = 0), ties keep stored order.",
+  "cases": [
+    {
+      "name": "severity beats stored order",
+      "input": [
+        {"id": "A", "severity": "warning"},
+        {"id": "B", "severity": "critical"},
+        {"id": "C", "severity": "info"}
+      ],
+      "expected": ["B", "A", "C"]
+    },
+    {
+      "name": "ties keep stored order",
+      "input": [
+        {"id": "A", "severity": "warning"},
+        {"id": "B", "severity": "warning"},
+        {"id": "C", "severity": "warning"}
+      ],
+      "expected": ["A", "B", "C"]
+    },
+    {
+      "name": "priority breaks a severity tie, absent counts as 0",
+      "input": [
+        {"id": "A", "severity": "warning"},
+        {"id": "B", "severity": "warning", "rule_priority": 5},
+        {"id": "C", "severity": "warning", "rule_priority": 2},
+        {"id": "D", "severity": "critical", "rule_priority": 1}
+      ],
+      "expected": ["D", "B", "C", "A"]
+    },
+    {
+      "name": "severity beats priority",
+      "input": [
+        {"id": "A", "severity": "info", "rule_priority": 99},
+        {"id": "B", "severity": "warning"}
+      ],
+      "expected": ["B", "A"]
+    },
+    {
+      "name": "unknown severity sorts last",
+      "input": [
+        {"id": "A", "severity": "odd"},
+        {"id": "B", "severity": "info"}
+      ],
+      "expected": ["B", "A"]
+    }
+  ]
+}

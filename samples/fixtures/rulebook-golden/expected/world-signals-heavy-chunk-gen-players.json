@@ -1,0 +1,126 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "scans": [
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 100,
+            "players": 4,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 8.0,
+            "write_mb_s": 0.5,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {
+            "heavy_chunk_generation:minecraft:overworld": 1
+          },
+          "classifiers": [],
+          "meters": {
+            "chunk_growth_label": "+100",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 900,
+            "write_await_ms": 8.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 1
+      },
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 100,
+            "players": 4,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 8.0,
+            "write_mb_s": 0.5,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {
+            "heavy_chunk_generation:minecraft:overworld": 2
+          },
+          "classifiers": [],
+          "meters": {
+            "chunk_growth_label": "+100",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 1000,
+            "write_await_ms": 8.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 2
+      },
+      {
+        "block": {
+          "chunk_write": {
+            "dimension": "minecraft:overworld",
+            "growth": 100,
+            "players": 4,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "write_await_ms": 8.0,
+            "write_mb_s": 0.5,
+            "write_warn_ms": 50.0
+          },
+          "chunk_write_streaks": {
+            "heavy_chunk_generation:minecraft:overworld": 3
+          },
+          "classifiers": [
+            {
+              "detail": "Loaded chunks grew by 100 in Overworld while players are online.",
+              "dimension": "minecraft:overworld",
+              "evidence": {
+                "chunk_growth": 100,
+                "growth_hot_chunks": 48,
+                "loaded_chunks": 1100,
+                "players": 4
+              },
+              "headline": "Heavy chunk generation while players are online",
+              "kind": "heavy_chunk_generation",
+              "next_steps": [
+                "Pause pregen or slow exploration bursts while players are on.",
+                "Check view distance and worldgen load — WatchTower will not name a mod without evidence.",
+                "Prefer waiting for chunk load to settle before restarting."
+              ],
+              "sustained_scans": 3
+            }
+          ],
+          "meters": {
+            "chunk_growth_label": "+100",
+            "growth_hot_chunks": 48,
+            "pregen_active": false,
+            "pregen_label": "Pregen",
+            "pregen_rate": null,
+            "prev_loaded_chunks": 1100,
+            "write_await_ms": 8.0,
+            "write_warn_ms": 50.0
+          },
+          "streaks": {}
+        },
+        "scan": 3
+      }
+    ]
+  },
+  "case": "world-signals-heavy-chunk-gen-players",
+  "kind": "world_signals",
+  "limits": {
+    "growth_per_scan": 100
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

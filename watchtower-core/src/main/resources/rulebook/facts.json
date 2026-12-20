@@ -1,0 +1,4059 @@
+{
+ "facts": [
+  {
+   "name": "crash.summary",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true
+  },
+  {
+   "name": "crash.mod_file",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true
+  },
+  {
+   "name": "crash.exception",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true
+  },
+  {
+   "name": "crash.description",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.failure_message",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true
+  },
+  {
+   "name": "crash.root_exception",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true
+  },
+  {
+   "name": "crash.caused_by",
+   "type": "LIST",
+   "unit": "text",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.watchdog_tick_ms",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.primary_mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": true,
+   "description": "The mod the crash is linked to: the parsed mod, else the first mod seen in a transformer line. Empty when none. Filled by the crash path."
+  },
+  {
+   "name": "crash.frames[].mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.frames[].method",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.frames[].source",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.file",
+   "type": "TEXT",
+   "unit": "path",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.time",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.quote",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.type",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.importance",
+   "type": "NUMBER",
+   "unit": "rank",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.failure_kind",
+   "type": "TEXT",
+   "unit": "enum (§1c)",
+   "drComputable": true,
+   "description": "The kind a stored crash row already carries, with old kinds read as their new names. Empty for a fresh crash report: the rules decide its kind. Filled by the crash path."
+  },
+  {
+   "name": "crash.category",
+   "type": "TEXT",
+   "unit": "enum",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.suspect_mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.stall_mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": true,
+   "description": "The mod the server watchdog saw stalling the tick, or empty. Filled by the crash path."
+  },
+  {
+   "name": "crash.fix_hints",
+   "type": "LIST",
+   "unit": "text",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.boot_failed",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "True when the server failed to boot. Filled by the crash path; the Desk twin cannot work it out."
+  },
+  {
+   "name": "crash.oom_kind",
+   "type": "TEXT",
+   "unit": "heap/native",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.mixin_config",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.exception_detail",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.mixin_config_conflict",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.conflict_mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.config_file",
+   "type": "TEXT",
+   "unit": "path",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.config_path",
+   "type": "TEXT",
+   "unit": "path",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.config_type",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.invalid_location",
+   "type": "TEXT",
+   "unit": "resource id",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.required_provider",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.ecosystem",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.create_version",
+   "type": "VERSION",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.railways_version",
+   "type": "VERSION",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.related_mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.ecosystem_issue",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.class_name",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.compiled_java",
+   "type": "NUMBER",
+   "unit": "Java major",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.runtime_java",
+   "type": "NUMBER",
+   "unit": "Java major",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.owning_jar",
+   "type": "TEXT",
+   "unit": "file",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.inner_path",
+   "type": "TEXT",
+   "unit": "path",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.locked_path",
+   "type": "TEXT",
+   "unit": "path",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.exception_class",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.create_issue",
+   "type": "TEXT",
+   "unit": "enum",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.detail.hot_frame",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.is_watchdog",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "True when the server watchdog stopped the server: its words in the crash text, or ServerHangWatchdog in the exception. Filled by the crash path."
+  },
+  {
+   "name": "crash.ticking.kind",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "entity or block_entity, from the first ticking section of the crash report. Left out when the report has none."
+  },
+  {
+   "name": "crash.ticking.type",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "Type id of the entity or block entity that was being ticked, for example create:encased_fluid_pipe. Left out when the report has no ticking section."
+  },
+  {
+   "name": "crash.ticking.pos",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "Whole-block position of the ticking entity or block entity as x, y, z. Left out when the report has no ticking section or no position."
+  },
+  {
+   "name": "crash.ticking.player",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "True when the entity being ticked is a player. Left out when the report has no ticking section."
+  },
+  {
+   "name": "crash.ticking.player_name",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "Name of the player being ticked. Set only when the entity is a player. Support packs show a player token instead."
+  },
+  {
+   "name": "crash.is_oom",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.plain_english",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.likely_cause",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.confidence",
+   "type": "TEXT",
+   "unit": "high/medium/low",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.manual_review",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.fingerprint",
+   "type": "TEXT",
+   "unit": "`kind\\",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.group.label",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.group.display_label",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.group.count",
+   "type": "NUMBER",
+   "unit": "crashes",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.group.first_at",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.group.last_at",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.group.incident_id",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "The incident a crash belongs to once a watchdog stop is paired with the crash before it. Empty until the pairing has run. Filled by the crash path."
+  },
+  {
+   "name": "crash.group.acknowledged",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crashes.count",
+   "type": "NUMBER",
+   "unit": "crashes",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crashes.unreviewed",
+   "type": "NUMBER",
+   "unit": "crashes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crashes.unreviewed_groups",
+   "type": "NUMBER",
+   "unit": "groups",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.mtime_failure_kind",
+   "type": "TEXT",
+   "unit": "enum",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "crash.mtime_stall_mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "external_kill.subtype",
+   "type": "TEXT",
+   "unit": "oom/panel_watchdog",
+   "drComputable": false
+  },
+  {
+   "name": "external_kill.killed_at",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": false
+  },
+  {
+   "name": "external_kill.confidence",
+   "type": "TEXT",
+   "unit": "high/medium/low",
+   "drComputable": false
+  },
+  {
+   "name": "external_kill.kernel_log_readable",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "external_kill.likely_cause",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "issue.id",
+   "type": "TEXT",
+   "unit": "issue id",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "issue.severity",
+   "type": "TEXT",
+   "unit": "critical/warning/info",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "issue.status",
+   "type": "TEXT",
+   "unit": "enum",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "issue.first_seen",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "issue.last_seen",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "issue.source",
+   "type": "TEXT",
+   "unit": "enum",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "issue.evidence_fingerprint",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "issues.open_count",
+   "type": "NUMBER",
+   "unit": "issues",
+   "drComputable": false
+  },
+  {
+   "name": "flags.java_running",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "flags.panel_running",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "flags.hosted_container",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "meta.panel",
+   "type": "TEXT",
+   "unit": "panel name",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "meta.generated",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "meta.hostname",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "mc.log_had_activity_in_window",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.clean_shutdown_seen",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.health_log_gap_minutes",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.last_log_time",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.server_started",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.new_crash_reports",
+   "type": "LIST",
+   "unit": "crash rows",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.oom_in_logs",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.cant_keep_up_count",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.cant_keep_up_session_count",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.cant_keep_up_historical_count",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.worst_tick_lag_ms",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.concurrent_at_worst_lag",
+   "type": "NUMBER",
+   "unit": "players",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mc.tps.overworld.mspt",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "mc.tps.overworld.tps",
+   "type": "NUMBER",
+   "unit": "ticks/s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "events[].type",
+   "type": "TEXT",
+   "unit": "kernel_oom / session_close / reboot / …",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "optional.disk_projection.days_until_full",
+   "type": "NUMBER",
+   "unit": "days",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "optional.acknowledged_crashes",
+   "type": "LIST",
+   "unit": "file → ack",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "health.status",
+   "type": "TEXT",
+   "unit": "ok/warning/critical",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "insights.sufficient_data",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "insights.generated_at",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": false
+  },
+  {
+   "name": "insights.sticky.episode_count",
+   "type": "NUMBER",
+   "unit": "episodes",
+   "drComputable": false
+  },
+  {
+   "name": "insights.busy.hour_count",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false
+  },
+  {
+   "name": "insights.quiet.hour_count",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false
+  },
+  {
+   "name": "insights.busy.top_avg_players",
+   "type": "NUMBER",
+   "unit": "players",
+   "drComputable": false,
+   "description": "Average players in the busiest hour. Absent when there is no busy hour."
+  },
+  {
+   "name": "insights.busy.top_vs_median_ratio",
+   "type": "NUMBER",
+   "unit": "ratio",
+   "drComputable": false,
+   "description": "The busiest hour average MSPT divided by the median hour. Absent when the median is 0."
+  },
+  {
+   "name": "insights.quiet.bottom_avg_players",
+   "type": "NUMBER",
+   "unit": "players",
+   "drComputable": false,
+   "description": "Average players in the quietest hour. Absent when there is no quiet hour."
+  },
+  {
+   "name": "insights.outlier_idle.count",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false
+  },
+  {
+   "name": "insights.players.busy_idle_ratio",
+   "type": "NUMBER",
+   "unit": "× idle MSPT",
+   "drComputable": false
+  },
+  {
+   "name": "insights.players.busy_mspt",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "description": "Average MSPT while players are online. Absent when there is no idle or busy reading."
+  },
+  {
+   "name": "insights.outliers.delta",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false
+  },
+  {
+   "name": "insights.outliers.prior",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false
+  },
+  {
+   "name": "insights.mspt.delta_abs",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "insights.mspt_trend.severity",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "insights.idle_outliers.count",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false
+  },
+  {
+   "name": "insights.busy.top_avg_mspt",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "insights.correlations.count",
+   "type": "NUMBER",
+   "unit": "cards",
+   "drComputable": false
+  },
+  {
+   "name": "insights.disk_io.co_occur_minutes",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false
+  },
+  {
+   "name": "insights.max_cards",
+   "type": "NUMBER",
+   "unit": "cards",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "insights.spike_factor",
+   "type": "NUMBER",
+   "unit": "× hour median",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "insights.hour_of_week",
+   "type": "LIST",
+   "unit": "168 cells",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "scorecard.grade",
+   "type": "TEXT",
+   "unit": "critical/degraded/healthy",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "scorecard.grade_reasons",
+   "type": "LIST",
+   "unit": "codes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "scorecard.performance.low_tps_minutes_24h",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false
+  },
+  {
+   "name": "scorecard.performance.low_tps_minutes_7d",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "scorecard.performance.save_pulse_minutes_24h",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "scorecard.performance.mspt_p95_24h",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "scorecard.performance.mspt_jitter_max_24h",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "scorecard.crashes.unreviewed",
+   "type": "NUMBER",
+   "unit": "crashes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.grade",
+   "type": "TEXT",
+   "unit": "enum",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.grade_prev",
+   "type": "TEXT",
+   "unit": "enum",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.grade_trend",
+   "type": "TEXT",
+   "unit": "up/down/same/unknown",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.disk.use_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.disk.days_until_full",
+   "type": "NUMBER",
+   "unit": "days",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.disk.growth_gb_7d_est",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.mspt_avg",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.mspt_avg_prior",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.mspt_delta_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.low_tps_minutes",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.low_tps_minutes_prior",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.performance_trend",
+   "type": "TEXT",
+   "unit": "better/worse/steady/insufficient",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.top_mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.top_mod_count",
+   "type": "NUMBER",
+   "unit": "crashes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.mods.added",
+   "type": "LIST",
+   "unit": "mod ids",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.mods.changed",
+   "type": "LIST",
+   "unit": "mod ids",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.mods.removed",
+   "type": "LIST",
+   "unit": "mod ids",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.top_action.code",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "baseline.healthy_minutes",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "baseline.regression_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "world_pressure.kind",
+   "type": "TEXT",
+   "unit": "item_storm/mob_spike",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "world_pressure.dimension",
+   "type": "TEXT",
+   "unit": "dim id",
+   "drComputable": false
+  },
+  {
+   "name": "world_pressure.severity",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "world_pressure.items",
+   "type": "NUMBER",
+   "unit": "entities",
+   "drComputable": false
+  },
+  {
+   "name": "world_pressure.living",
+   "type": "NUMBER",
+   "unit": "entities",
+   "drComputable": false
+  },
+  {
+   "name": "world_pressure.learning",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "chunk_write.kind",
+   "type": "TEXT",
+   "unit": "chunk_save_backlog / pregen_outrunning_disk / heavy_chunk_generation",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "chunk_write.severity",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "disk_projection.verdict",
+   "type": "TEXT",
+   "unit": "filling/stable/insufficient",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.days_until_full",
+   "type": "NUMBER",
+   "unit": "days",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.fill_rate_gb_per_day",
+   "type": "NUMBER",
+   "unit": "GB/day",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.confidence",
+   "type": "TEXT",
+   "unit": "ok/low",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.sample_minutes",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.kept_hours",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.span_hours",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.min_span_hours",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.span_short",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "disk_projection.free_now_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false
+  },
+  {
+   "name": "properties.row.key",
+   "type": "TEXT",
+   "unit": "server.properties key",
+   "drComputable": false
+  },
+  {
+   "name": "properties.row.blank",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "properties.row.parse_ok",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "properties.row.value_num",
+   "type": "NUMBER",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "properties.row.value_bool",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "properties.row.over_plan",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "properties.row.source",
+   "type": "TEXT",
+   "unit": "config_audit or settings_advice",
+   "drComputable": false
+  },
+  {
+   "name": "abnormal_stop.active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "The server stopped with no clean shutdown in the log. The report check sets it on its own row; the live scan never does."
+  },
+  {
+   "name": "abnormal_stop.summary",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "The sentence for the stop: the report check's own message, else the standard one. Absent when the block is absent."
+  },
+  {
+   "name": "soft_hang.active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "soft_hang.stall_seconds",
+   "type": "NUMBER",
+   "unit": "s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "soft_hang.effective_threshold_seconds",
+   "type": "NUMBER",
+   "unit": "s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "soft_hang.likely_cause",
+   "type": "TEXT",
+   "unit": "entity_tick / …",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.heap_after_gc_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "gc.pause_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "gc.mspt",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "gc.tick_lag",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "gc.sustained_heap_pressure",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "gc.flags_profile",
+   "type": "TEXT",
+   "unit": "aikars / g1_basic / g1_bruce / default / unknown / other",
+   "drComputable": false
+  },
+  {
+   "name": "gc.large_heap_overrides_ok",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "gc.xms_equals_xmx",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "gc.material_missing_flags",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "gc.java_major",
+   "type": "NUMBER",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "gc.xmx_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false
+  },
+  {
+   "name": "gc.cpu_count",
+   "type": "NUMBER",
+   "unit": "cores",
+   "drComputable": false
+  },
+  {
+   "name": "gc.zgc_eligible",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "gc.verdict",
+   "type": "TEXT",
+   "unit": "heap_bound/gc_bound/single_thread_bound/healthy",
+   "drComputable": false
+  },
+  {
+   "name": "gc.action",
+   "type": "TEXT",
+   "unit": "fix_java_first / adopt_baseline / complete_baseline / apply_large_overrides / keep / keep_advanced / optional_zgc / defaults_ok",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "gc.missing_flags",
+   "type": "LIST",
+   "unit": "flags",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "ram.verdict",
+   "type": "TEXT",
+   "unit": "insufficient_data / over_provisioned / under_provisioned / right_sized / envelope_tight",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "ram.envelope",
+   "type": "TEXT",
+   "unit": "ok/low/critical/unknown",
+   "drComputable": false
+  },
+  {
+   "name": "ram.safe_xmx_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false
+  },
+  {
+   "name": "ram.sufficient_data",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "ram.pressure_p95_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "ram.peak_frac_of_xmx",
+   "type": "NUMBER",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "ram.safe_xmx_below_xmx",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "ram.soft_target_at_or_above_xmx",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "launch.verdict",
+   "type": "TEXT",
+   "unit": "fine / consider_lowering / consider_raising / missing / unknown",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "launch.view_distance",
+   "type": "NUMBER",
+   "unit": "chunks",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "launch.simulation_distance",
+   "type": "NUMBER",
+   "unit": "chunks",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "props.advised_keys",
+   "type": "LIST",
+   "unit": "13 keys",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "restart_hygiene.verdict",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "safe_restart.verdict",
+   "type": "TEXT",
+   "unit": "safe/caution/wait",
+   "drComputable": false
+  },
+  {
+   "name": "safe_restart.reasons[].severity",
+   "type": "TEXT",
+   "unit": "pass/info/caution/blocker",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "restart.backup_age_hours",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false
+  },
+  {
+   "name": "restart.backup_over_warn",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.backup_over_soft",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.backup_unconfigured",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.backup_missing_status",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.backup_setup_seen",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Restart only. True when a backup setup was found: a backup status that is not 'unconfigured', or an external backup that is configured."
+  },
+  {
+   "name": "restart.pregen_active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.pregen_paused",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.players_online",
+   "type": "NUMBER",
+   "unit": "players",
+   "drComputable": false
+  },
+  {
+   "name": "restart.disk_use_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "restart.disk_over_conf_warn",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.disk_nudge_active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.crash_age_hours",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false
+  },
+  {
+   "name": "restart.crash_within_lookback",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.crash_undated",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "restart.health_critical",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "safe_restart.fold",
+   "type": "TEXT",
+   "unit": "safe/caution/wait",
+   "drComputable": false
+  },
+  {
+   "name": "restart.gc_rise_abs",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "restart.gc_rise_rel",
+   "type": "NUMBER",
+   "unit": "ratio",
+   "drComputable": false
+  },
+  {
+   "name": "restart.heap_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "restart.heap_rise",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.source.own_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.source.involvement_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.source.is_create",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.source.create_present",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.source.log_hits",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": false
+  },
+  {
+   "name": "spark.source.log_severe",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.capture.is_allocation",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.tick.tps_1m",
+   "type": "NUMBER",
+   "unit": "ticks/s",
+   "drComputable": false
+  },
+  {
+   "name": "spark.tick.mspt_p95_1m",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "spark.tick.mspt_max_5m",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "spark.quality.duration_sec",
+   "type": "NUMBER",
+   "unit": "seconds",
+   "drComputable": false
+  },
+  {
+   "name": "spark.quality.is_fresh",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.quality.tick_threshold_ms",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "spark.timeline.breached_windows",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false
+  },
+  {
+   "name": "spark.timeline.worst_mspt",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "description": "The longest tick of the capture, from its own timeline. Absent without a timeline."
+  },
+  {
+   "name": "spark.timeline.total_windows",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false,
+   "description": "How many windows the capture timeline has. Absent without a timeline."
+  },
+  {
+   "name": "spark.timeline.breached_majority",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false
+  },
+  {
+   "name": "spark.timeline.entities_at_worst",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.timeline.entities_rise_excess",
+   "type": "NUMBER",
+   "unit": "entities",
+   "drComputable": false
+  },
+  {
+   "name": "spark.timeline.chunks_at_worst",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.timeline.chunks_rise_excess",
+   "type": "NUMBER",
+   "unit": "chunks",
+   "drComputable": false
+  },
+  {
+   "name": "spark.capacity.idle_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.xp_items_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.glue_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.automation_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.marker_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.custom_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.custom_count",
+   "type": "NUMBER",
+   "unit": "entities",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.world_grade",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.mspt_typical",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.mspt_p95",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.top20_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.hotspot_top_count",
+   "type": "NUMBER",
+   "unit": "entities",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.hotspot_total",
+   "type": "NUMBER",
+   "unit": "entities",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.hotspot_is_marker",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.distant_count",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.worst_distance",
+   "type": "NUMBER",
+   "unit": "chunks",
+   "drComputable": false
+  },
+  {
+   "name": "spark.entity.unattended_count",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false
+  },
+  {
+   "name": "spark.datapacks.total",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false
+  },
+  {
+   "name": "spark.datapacks.world_or_unknown",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false
+  },
+  {
+   "name": "spark.attribution.unresolved_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.system.cpu_process_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.system.cpu_host_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.system.cpu_gap_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.system.tps_1m",
+   "type": "NUMBER",
+   "unit": "tps",
+   "drComputable": false
+  },
+  {
+   "name": "spark.system.mspt_p95_1m",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false
+  },
+  {
+   "name": "spark.system.swap_used_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false
+  },
+  {
+   "name": "spark.system.swap_share_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.system.ram_used_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "description": "Physical RAM in use as a share of the RAM there is. Absent when the profile does not report RAM."
+  },
+  {
+   "name": "spark.system.gc_collections",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false
+  },
+  {
+   "name": "spark.context.players",
+   "type": "NUMBER",
+   "unit": "players",
+   "drComputable": false
+  },
+  {
+   "name": "spark.context.view_distance",
+   "type": "NUMBER",
+   "unit": "chunks",
+   "drComputable": false
+  },
+  {
+   "name": "spark.context.simulation_distance",
+   "type": "NUMBER",
+   "unit": "chunks",
+   "drComputable": false
+  },
+  {
+   "name": "spark.context.idle_timeout",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false
+  },
+  {
+   "name": "spark.context.broadcast_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false
+  },
+  {
+   "name": "spark.context.chained_updates",
+   "type": "NUMBER",
+   "unit": "updates",
+   "drComputable": false
+  },
+  {
+   "name": "spark.context.world_entities",
+   "type": "NUMBER",
+   "unit": "entities",
+   "drComputable": false
+  },
+  {
+   "name": "spark.context.spectators_enabled",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "spark.key_findings",
+   "type": "LIST",
+   "unit": "text",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.fix_steps",
+   "type": "LIST",
+   "unit": "text",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.entity_hotspots",
+   "type": "LIST",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.automation_share_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.glue_share_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.why_watchtower_says_this",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.verdict.grade",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.target_mspt",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.target_tps",
+   "type": "NUMBER",
+   "unit": "ticks/s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.tick_length_threshold",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.memory.used_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.total_entities",
+   "type": "NUMBER",
+   "unit": "entities",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "spark.fresh",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "mod.id",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true
+  },
+  {
+   "name": "mod.version",
+   "type": "VERSION",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mod.side",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mod.mod_type",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mod.is_mcreator",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mod.loader_hint",
+   "type": "TEXT",
+   "unit": "fabric_in_neoforge_jar or forge_in_neoforge_jar",
+   "drComputable": true,
+   "description": "What the jar metadata says about the loader. Set to fabric_in_neoforge_jar when the jar has Fabric or Quilt metadata and no NeoForge or Forge metadata, and to forge_in_neoforge_jar when it has only the Forge file META-INF/mods.toml. Absent on every other jar, including one that ships both a NeoForge and a Forge file."
+  },
+  {
+   "name": "mod.nested_path",
+   "type": "TEXT",
+   "unit": "path",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mod.side_bucket",
+   "type": "TEXT",
+   "unit": "likely_removable / client_library / uncertain / test_remove / server_required",
+   "drComputable": true
+  },
+  {
+   "name": "mod.side_confidence",
+   "type": "TEXT",
+   "unit": "high/medium/low",
+   "drComputable": true
+  },
+  {
+   "name": "mod.side_signals",
+   "type": "LIST",
+   "unit": "SERVER_REQUIRED_IDS, ecosystem:create, dependent_of:create, modrinth:*, heuristic, toml, log_client_refs, bytecode_scan",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mod.bytecode_client_ratio",
+   "type": "NUMBER",
+   "unit": "0–1",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "mod.error_category",
+   "type": "TEXT",
+   "unit": "16 values (below)",
+   "drComputable": true,
+   "description": "The category of one mod's log errors (the top one), or engine_missing for the engine-missing crash row. Filled by the mod advice."
+  },
+  {
+   "name": "mod.tech_log_category",
+   "type": "TEXT",
+   "unit": "kubejs_script / create_contraption / ae2_grid",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mod.hint_category",
+   "type": "TEXT",
+   "unit": "recipe_compat / recipe_missing_item / mod_load_failed / mod_corrupt / registry_missing",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mod.security_denylisted",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "mod.connector_present",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "silent_fail.kind",
+   "type": "TEXT",
+   "unit": "kubejs / crafttweaker / datapack_json / datapack_registry / datapack_vanilla / reload_failed",
+   "drComputable": false
+  },
+  {
+   "name": "join.rejection_signature",
+   "type": "TEXT",
+   "unit": "mismatched_channel / missing_mod / unknown_pack / wrong_version",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "join.entry.mod_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "mods.client_only_ids",
+   "type": "LIST",
+   "unit": "mod ids",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "mods.jar_drift",
+   "type": "LIST",
+   "unit": "jars",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "startup.total_sec",
+   "type": "NUMBER",
+   "unit": "s",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "startup.delta_sec",
+   "type": "NUMBER",
+   "unit": "s",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "startup.direction",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "startup.vanilla_done_sec",
+   "type": "NUMBER",
+   "unit": "s",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "startup.modernfix_sec",
+   "type": "NUMBER",
+   "unit": "s",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "startup.warning_event_count",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "fml.issues",
+   "type": "LIST",
+   "unit": "blocks",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "brief.tldr",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "brief.at_a_glance",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "brief.overall",
+   "type": "TEXT",
+   "unit": "status",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "brief.current_status",
+   "type": "TEXT",
+   "unit": "status",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "brief.generated",
+   "type": "TEXT",
+   "unit": "ISO time",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "brief.crash_count",
+   "type": "NUMBER",
+   "unit": "crashes",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "timeline.event_importance",
+   "type": "NUMBER",
+   "unit": "0–10",
+   "drComputable": true,
+   "planned": true
+  },
+  {
+   "name": "incident_story.count",
+   "type": "NUMBER",
+   "unit": "stories",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "incident_story.rule_matches",
+   "type": "LIST",
+   "unit": "e.g. backup_after_downtime",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "lag_spike.severity",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "lag_spike.primary_suspect",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "lag_spike.narrative",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.cpu_count",
+   "type": "NUMBER",
+   "unit": "cores",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.uptime_seconds",
+   "type": "NUMBER",
+   "unit": "s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.load_1m_per_core",
+   "type": "NUMBER",
+   "unit": "load",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.java_version",
+   "type": "VERSION",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.disk_use_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "description": "Disk use percent from the disk-jump check (disk_jump.disk_use_pct). Absent until that check has a baseline, so a server with no disk-jump baseline has no value. Use live.disk_use_pct for the current host reading."
+  },
+  {
+   "name": "system.disk_free_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.disk_total_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.host_cpu_pct_now",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.java_cpu_pct_avg",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.host_cpu_pct_avg",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.mem_available_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.swap_used_mb",
+   "type": "NUMBER",
+   "unit": "MB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.java_xms_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.java_xmx_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.java_rss_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.java_uptime_sec",
+   "type": "NUMBER",
+   "unit": "s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "cgroup.cpu_limit_cores",
+   "type": "NUMBER",
+   "unit": "cores",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "cgroup.mem_total_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "cgroup.mem_used_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "cgroup.ram_source",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.java_major",
+   "type": "NUMBER",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.max_mb",
+   "type": "NUMBER",
+   "unit": "MB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.pause_pct_of_wall",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.heap_pressure_pct_avg",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.gc_pause_pct_avg",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.allocation_rate_mb_s",
+   "type": "NUMBER",
+   "unit": "MB/s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.used_mb",
+   "type": "NUMBER",
+   "unit": "MB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.flags_profile",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.xms_equals_xmx",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.large_heap_overrides_ok",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.java_upgrade_needed",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false
+  },
+  {
+   "name": "jvm.arm_x86_simd_risk",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "thermal.package_c",
+   "type": "NUMBER",
+   "unit": "°C",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "thermal.warn_threshold_c",
+   "type": "NUMBER",
+   "unit": "°C",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "thermal.danger_threshold_c",
+   "type": "NUMBER",
+   "unit": "°C",
+   "drComputable": false,
+   "planned": true,
+   "description": "The temperature the rulebook calls too hot. Absent when thermal is not readable."
+  },
+  {
+   "name": "thermal.ambient_c",
+   "type": "NUMBER",
+   "unit": "°C",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "storage.world_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "storage.server_dir_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "storage.logs_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "storage.mods_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.mspt",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.tps",
+   "type": "NUMBER",
+   "unit": "ticks/s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.host_cpu",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.cpu_cores",
+   "type": "NUMBER",
+   "unit": "cores used",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.players",
+   "type": "NUMBER",
+   "unit": "players",
+   "drComputable": false
+  },
+  {
+   "name": "live.heap_mb",
+   "type": "NUMBER",
+   "unit": "MB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.gc_pause_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.mem_available_gb / mem_used_gb / mem_total_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.disk_use_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "description": "Disk use percent from the live host sample (disk_projection.disk_use_pct). It is the current reading, not the disk-jump one; system.disk_use_pct is that one."
+  },
+  {
+   "name": "live.net_rx_mbps / net_tx_mbps",
+   "type": "NUMBER",
+   "unit": "Mbit/s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.disk_read_mb_s / disk_write_mb_s",
+   "type": "NUMBER",
+   "unit": "MB/s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.thermal_package / thermal_ambient",
+   "type": "NUMBER",
+   "unit": "°C",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.external_kill (DR)",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "mc.log_gap_abnormal_minutes",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "disk_projection.urgent_days",
+   "type": "NUMBER",
+   "unit": "days",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "system.cpu_throttle_breach",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "live.heap_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "jvm.heap_pressure_pct_now",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "digest.tps_low_threshold",
+   "type": "NUMBER",
+   "unit": "ticks/s",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.kind_legacy",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "lag.streak_seconds",
+   "type": "NUMBER",
+   "unit": "seconds",
+   "drComputable": false
+  },
+  {
+   "name": "crash.title",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.fix_headline",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.fix_headline_first",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.fix_steps",
+   "type": "LIST",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.confidence_label",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.rule_id",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.mixin_owner_mod",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.fml_mod_id",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "planned": true
+  },
+  {
+   "name": "crash.mod_load_signal",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "True when the shared mod-load check fires: the crash names a mod-loading failure. Filled by the crash path and the Desk twin."
+  },
+  {
+   "name": "crash.has_mod_frame",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "True when a mod is linked to the crash or the stack holds a frame outside the framework prefixes (game, loader and library classes). Filled by the crash path and the Desk twin."
+  },
+  {
+   "name": "crash.oom",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "True when the crash is an out-of-memory error, Java or native. Filled by the crash path."
+  },
+  {
+   "name": "crash.text.combined",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "The six crash fields joined with single spaces and lower-cased: exception, mod file, summary, description, failure message, root exception. Filled by the crash path."
+  },
+  {
+   "name": "crash.text.scan",
+   "type": "LIST",
+   "unit": "text",
+   "drComputable": true,
+   "description": "The text the crash checks scan, in original case: quote, exception, causes, failure message, stack and log excerpt joined, at most the last 1000 lines. A text longer than one regex search may read comes in overlapping parts cut at line ends, so a rule sees all of it. Filled by the crash path."
+  },
+  {
+   "name": "crash.text.failure",
+   "type": "LIST",
+   "unit": "text",
+   "drComputable": true,
+   "description": "The part of crash.text.scan that is the failure itself. For a crash report it is the same text. For a crash read from latest.log it is the row's own fields and the fatal log entries only, so a chat line or a later caught error is not in it. Cut into parts like crash.text.scan. Filled by the crash path."
+  },
+  {
+   "name": "crash.mod_file_id",
+   "type": "TEXT",
+   "unit": "mod id",
+   "drComputable": true,
+   "description": "The mod file named in the crash, reduced to a mod id. Empty when it is only a placeholder. Filled by the crash path."
+  },
+  {
+   "name": "mods.installed_ids",
+   "type": "LIST",
+   "unit": "mod ids",
+   "drComputable": true,
+   "description": "Lower-case ids of every installed mod. mod.installed reads this."
+  },
+  {
+   "name": "mods.installed_versions",
+   "type": "LIST",
+   "unit": "",
+   "drComputable": true,
+   "description": "One entry per installed mod written as id=version, for example create=0.5.1. mod.version_below reads this."
+  },
+  {
+   "name": "server.minecraft_version",
+   "type": "VERSION",
+   "unit": "",
+   "drComputable": true,
+   "description": "Minecraft version of the server, for example 1.21.1. Empty scope leaves it out."
+  },
+  {
+   "name": "server.loader",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "Mod loader of the server, for example neoforge or fabric. Empty scope leaves it out."
+  },
+  {
+   "name": "server.loader_version",
+   "type": "VERSION",
+   "unit": "",
+   "drComputable": true,
+   "description": "Version of the mod loader, for example 21.1.233. Empty scope leaves it out."
+  },
+  {
+   "name": "server.watchtower_version",
+   "type": "VERSION",
+   "unit": "",
+   "drComputable": true,
+   "description": "Version of WatchTower that is running, for example 2.0.0. Empty scope leaves it out."
+  },
+  {
+   "name": "crash.text.report",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "Crash report text as the old crash rules see it: summary, description, exception, raw text and stack, then the summary row. Filled by the crash path."
+  },
+  {
+   "name": "crash.text.stack",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "Stack trace text of the crash: stack, stack_trace and each stack frame, one per line."
+  },
+  {
+   "name": "crash.text.description",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "The description line of the crash report. Old-format crash rules read it with source: description."
+  },
+  {
+   "name": "log.latest_excerpt",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "Excerpt of latest.log kept for the crash path."
+  },
+  {
+   "name": "log.stderr_excerpt",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "Excerpt of the standard-error log kept for the crash path."
+  },
+  {
+   "name": "log.pre_crash_excerpt",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": true,
+   "description": "Log lines from just before the crash, kept for the crash path."
+  },
+  {
+   "name": "fml.issue_mod_ids",
+   "type": "LIST",
+   "unit": "mod id",
+   "drComputable": true,
+   "description": "Mod id named by each loader (FML) load issue, in order. Issues with no mod id are left out."
+  },
+  {
+   "name": "fml.issue_messages",
+   "type": "LIST",
+   "unit": "text",
+   "drComputable": true,
+   "description": "Message of each loader (FML) load issue, in order. An issue with no message gives its raw line."
+  },
+  {
+   "name": "fml.issue_files",
+   "type": "LIST",
+   "unit": "file",
+   "drComputable": true,
+   "description": "Mod file named by each loader (FML) load issue, in order. Issues with no file are left out."
+  },
+  {
+   "name": "crash.signals",
+   "type": "LIST",
+   "unit": "text",
+   "drComputable": true,
+   "description": "Ids of the few signals that need code to work out: counting matches, pairing text on one line, comparing mod versions. Filled by the crash path."
+  },
+  {
+   "name": "log.gap_minutes",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false,
+   "description": "Minutes since latest.log was last written, from the file time. Absent when the server is not running or there is no log. Lines inside the log never shorten it."
+  },
+  {
+   "name": "disk.jump_active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Whether the disk jumped since the saved baseline. Absent before there is a baseline."
+  },
+  {
+   "name": "backup.status",
+   "type": "TEXT",
+   "unit": "ok/stale/missing/failed",
+   "drComputable": false,
+   "description": "Status of the newest backup check. Absent when backups are not checked."
+  },
+  {
+   "name": "backup.age_hours",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false,
+   "description": "Age of the newest backup in hours. Absent when there is none."
+  },
+  {
+   "name": "backup.stale",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Whether the backup check marked the newest backup as stale."
+  },
+  {
+   "name": "log.stale",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "True when the live log check says the log has gone quiet for longer than the stale-minutes limit. It uses the exact gap, not the rounded one. Absent when the log is not checked."
+  },
+  {
+   "name": "log.stale_summary",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "The sentence for a stale log: the live check's own message, else the standard one. Absent when the log is not checked."
+  },
+  {
+   "name": "report.server.java_down",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "Report only. True when the Java process is known not to be running; false when it runs or its state is unknown."
+  },
+  {
+   "name": "report.server.java_running",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "Report only. True when the report found the Java process running."
+  },
+  {
+   "name": "report.server.log_activity",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "Report only. True when the server log was written to inside the report's lookback window."
+  },
+  {
+   "name": "report.server.clean_stop",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "Report only. True when the log shows a clean shutdown message."
+  },
+  {
+   "name": "report.log.gap_minutes",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": true,
+   "description": "Report only. Minutes since the last log line, never below 0. Absent when the report could not tell."
+  },
+  {
+   "name": "report.players.online",
+   "type": "NUMBER",
+   "unit": "players",
+   "drComputable": true,
+   "description": "Report only. Players online when the report was made, or -1 when no source knew."
+  },
+  {
+   "name": "report.log.last_time_seen",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the report knows the time of the last log line."
+  },
+  {
+   "name": "report.session.close_count",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": false,
+   "description": "Report only. How many user-session close events the report found in its window."
+  },
+  {
+   "name": "report.session.su_crafty_count",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": false,
+   "description": "Report only. How many of those session closes were the Crafty panel's su session."
+  },
+  {
+   "name": "report.memory.oom_in_log",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the server log shows an out-of-memory error."
+  },
+  {
+   "name": "report.memory.kernel_oom_count",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": false,
+   "description": "Report only. How many kernel out-of-memory kills the report found in the journal."
+  },
+  {
+   "name": "report.crash.unreviewed_count",
+   "type": "NUMBER",
+   "unit": "reports",
+   "drComputable": false,
+   "description": "Report only. How many crash reports in the window the admin has not reviewed yet."
+  },
+  {
+   "name": "report.disk.use_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "description": "Report only. How full the server volume is. Absent when the report could not read it."
+  },
+  {
+   "name": "report.memory.available_gb",
+   "type": "NUMBER",
+   "unit": "GB",
+   "drComputable": false,
+   "description": "Report only. Free RAM on the machine. Absent when the report could not read it."
+  },
+  {
+   "name": "report.memory.available_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "description": "Report only. Free RAM as a share of the machine's total RAM. Absent when the total could not be read, or when RAM comes from a cgroup limit."
+  },
+  {
+   "name": "report.lag.cant_keep_up_session",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false,
+   "description": "Report only. How many times \"Can't keep up\" appeared in the current session's log."
+  },
+  {
+   "name": "report.lag.cant_keep_up_historical",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false,
+   "description": "Report only. How many times \"Can't keep up\" appeared in older logs, before the current session."
+  },
+  {
+   "name": "report.lag.mspt_now",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "description": "Report only. The overworld tick time when the report ran. Absent when the report had no tick numbers."
+  },
+  {
+   "name": "report.lag.tps_now",
+   "type": "NUMBER",
+   "unit": "tps",
+   "drComputable": false,
+   "description": "Report only. The overworld TPS when the report ran. Absent when the report had no tick numbers."
+  },
+  {
+   "name": "report.panel.has_daemon",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the server's host panel runs a daemon WatchTower can check."
+  },
+  {
+   "name": "report.panel.running",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the host panel's daemon was seen running."
+  },
+  {
+   "name": "report.panel.suppressed",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the game runs in a container that cannot see the panel daemon, so a down panel is not raised."
+  },
+  {
+   "name": "report.host.reboot_count",
+   "type": "NUMBER",
+   "unit": "events",
+   "drComputable": false,
+   "description": "Report only. How many machine reboots the report found in the journal, one per second at most."
+  },
+  {
+   "name": "report.disk.projection_verdict",
+   "type": "TEXT",
+   "unit": "filling/stable/insufficient",
+   "drComputable": false,
+   "description": "Report only. The disk projection's verdict. Absent when there is no projection."
+  },
+  {
+   "name": "report.disk.days_until_full",
+   "type": "NUMBER",
+   "unit": "days",
+   "drComputable": false,
+   "description": "Report only. Days until the disk is full at the current fill rate. Absent when the projection has no number."
+  },
+  {
+   "name": "report.disk.projection_confidence",
+   "type": "TEXT",
+   "unit": "ok/low/insufficient",
+   "drComputable": false,
+   "description": "Report only. How sure the disk projection is. Absent when the projection does not say."
+  },
+  {
+   "name": "report.memory.oom_kind",
+   "type": "TEXT",
+   "unit": "heap/native",
+   "drComputable": false,
+   "description": "Report only. The kind of out-of-memory a crash report shows. Absent when no crash report shows one."
+  },
+  {
+   "name": "report.host.memory_steps",
+   "type": "TEXT",
+   "unit": "lines",
+   "drComputable": false,
+   "description": "Report only. The steps for raising memory, worded for the setup the owner chose or WatchTower found (a panel or a host), one step per line. Always present: the unknown steps when the setup is not known."
+  },
+  {
+   "name": "report.gc.pressure",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the JVM health check says garbage collection is holding the server back."
+  },
+  {
+   "name": "report.backup.tracking",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when backup tracking is on (BACKUP_TRACKING_ENABLED)."
+  },
+  {
+   "name": "report.backup.configured",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the report knows whether a local folder or an external heartbeat is set up for backups."
+  },
+  {
+   "name": "report.backup.mode",
+   "type": "TEXT",
+   "unit": "none/local_only/external_only/hybrid",
+   "drComputable": false,
+   "description": "Report only. How backups are tracked: no source, a local folder, an external heartbeat, or both."
+  },
+  {
+   "name": "report.backup.local_status",
+   "type": "TEXT",
+   "unit": "success/stale/not_found/unconfigured",
+   "drComputable": false,
+   "description": "Report only. The status of the newest local backup check. Absent when the report has no local check or it gave no status."
+  },
+  {
+   "name": "report.backup.external_status",
+   "type": "TEXT",
+   "unit": "success/running/stale/missing/failed",
+   "drComputable": false,
+   "description": "Report only. The status the external backup heartbeat gives. Absent when no external backup is set up or it gave no status."
+  },
+  {
+   "name": "report.backup.suppress_local_not_found",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when a fresh external backup hides the missing-local-backup warning (BACKUP_SUPPRESS_LOCAL_MISSING)."
+  },
+  {
+   "name": "report.backup.local_fresh",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the newest local backup succeeded and is not stale."
+  },
+  {
+   "name": "report.backup.external_fresh",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when an external backup is set up, succeeded or is running, and is not stale."
+  },
+  {
+   "name": "report.backup.external_stale",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the external backup is flagged stale or its status is stale. Absent when no external backup is set up."
+  },
+  {
+   "name": "report.backup.local_stale",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the newest local backup is flagged stale."
+  },
+  {
+   "name": "report.backup.local_age_hours",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false,
+   "description": "Report only. The age of the newest local backup. Absent when the local check gives no age."
+  },
+  {
+   "name": "report.pregen.dh_hours_since",
+   "type": "NUMBER",
+   "unit": "hours",
+   "drComputable": false,
+   "description": "Report only. Hours since Distant Horizons last logged pregen progress (0 when it gives none). Absent when the game is not running or there is no Distant Horizons pregen block."
+  },
+  {
+   "name": "report.pregen.dh_paused",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the Distant Horizons pregen says it is paused. Absent when the game is not running or there is no Distant Horizons pregen block."
+  },
+  {
+   "name": "report.pregen.dh_active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the Distant Horizons pregen says it is running. Absent when the game is not running or there is no Distant Horizons pregen block."
+  },
+  {
+   "name": "report.pregen.post_restart_pause",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the Distant Horizons pregen is paused only because the server restarted: its last progress line is from before the start, or less than 10 minutes before it. Absent when the game is not running or there is no Distant Horizons pregen block."
+  },
+  {
+   "name": "report.pregen.chunky_active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the Chunky pregen says it is running. Absent when the game is not running or there is no Chunky pregen block."
+  },
+  {
+   "name": "report.pregen.chunky_paused",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the Chunky pregen says it is paused. Absent when the game is not running or there is no Chunky pregen block."
+  },
+  {
+   "name": "report.pregen.chunky_minutes_since",
+   "type": "NUMBER",
+   "unit": "minutes",
+   "drComputable": false,
+   "description": "Report only. Minutes since Chunky last logged pregen progress (0 when it gives none). Absent when the game is not running or there is no Chunky pregen block."
+  },
+  {
+   "name": "report.pregen.chunky_has_last",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Report only. True when the report has Chunky's last progress line. Absent when the game is not running or there is no Chunky pregen block."
+  },
+  {
+   "name": "report.pregen.chunky_rate",
+   "type": "NUMBER",
+   "unit": "chunks/s",
+   "drComputable": false,
+   "description": "Report only. The rate on Chunky's last progress line (its rate, else its cps). Absent when there is no such line or it gives no rate."
+  },
+  {
+   "name": "report.pregen.chunky_avg_rate",
+   "type": "NUMBER",
+   "unit": "chunks/s",
+   "drComputable": false,
+   "description": "Report only. Chunky's recent average rate. Absent when the Chunky pregen block gives none."
+  },
+  {
+   "name": "report.pregen.chunky_rate_to_avg",
+   "type": "NUMBER",
+   "unit": "ratio",
+   "drComputable": false,
+   "description": "Report only. Chunky's last rate divided by its recent average. Absent unless both are known and the average is above 0."
+  },
+  {
+   "name": "report.pregen.chunk_fail_count",
+   "type": "NUMBER",
+   "unit": "failures",
+   "drComputable": false,
+   "description": "Report only. How many chunk generation failures were logged during the Chunky pregen. Absent when the game is not running or there is no Chunky pregen block."
+  },
+  {
+   "name": "report.host.cpu_pct",
+   "type": "NUMBER",
+   "unit": "%",
+   "drComputable": false,
+   "description": "Report only. The machine's CPU use now, as the report read it. Absent when the report has no CPU number."
+  },
+  {
+   "name": "report.lag.worst_ms",
+   "type": "NUMBER",
+   "unit": "ms",
+   "drComputable": false,
+   "description": "Report only. The worst tick lag in the log window (0 when the report has none)."
+  },
+  {
+   "name": "report.mod.severe_count",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "Report only. How many severe mod problems the mod log advice found (a mod that failed to load, a corrupt jar, a missing engine). 0 when there are none."
+  },
+  {
+   "name": "report.mod.first_severe_rank",
+   "type": "NUMBER",
+   "unit": "0 to 5",
+   "drComputable": false,
+   "description": "Report only. How serious the first severe mod problem is, from 0 to 5 (5: the mod failed to load, or the engine is missing). Absent when there is none."
+  },
+  {
+   "name": "report.mod.update_conflict_count",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "Report only. How many mod recommendations are a version or compat conflict, or ask for an update. Put only when the report has mod recommendations."
+  },
+  {
+   "name": "report.mod.update_conflict_confirmed",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "Report only. How many of those mods a crash of this report names, or failed to load. Put only when the report has mod recommendations."
+  },
+  {
+   "name": "report.mod.backdoor_count",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "Report only. How many installed mods are on the known backdoor list. 0 when there are none."
+  },
+  {
+   "name": "disk.jump_summary",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "The sentence for a sudden drop in free disk space: the live check's own message, else the standard one. Absent when the disk jump is not checked."
+  },
+  {
+   "name": "disk_projection.severity",
+   "type": "TEXT",
+   "unit": "warning/info",
+   "drComputable": false,
+   "description": "How urgent a disk that is filling is: warning when it fills within the warning edge (3 days), info when it is further off. Absent when there is no days-until-full figure."
+  },
+  {
+   "name": "disk_projection.summary",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "The sentence for a disk that is filling: the projection's own message, else the standard one. Absent when there is no disk projection."
+  },
+  {
+   "name": "backup.not_found",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "True when the live checks find no backup: the local archive is not found (unless a fresh external backup hides that), the external heartbeat is missing while only an external backup is tracked, or the external backup failed and no fresh local one exists. Absent when backups are not checked."
+  },
+  {
+   "name": "backup.not_found_summary",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "The sentence for a missing backup: the words of the branch that holds (the standard not-found text, the missing-heartbeat text, or the failed external backup's detail), else the standard one. Absent when backups are not checked."
+  },
+  {
+   "name": "backup.stale_summary",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "The sentence for an old backup: the check's own message, else one that says the stale-hours limit. Absent when backups are not checked."
+  },
+  {
+   "name": "backup.verify_status",
+   "type": "TEXT",
+   "unit": "broken/suspicious",
+   "drComputable": false,
+   "description": "What the light check found in the newest backup file. Absent unless it found a problem."
+  },
+  {
+   "name": "backup.verify_summary",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "The sentence for a backup file that failed its check, with the file name when there is one. Absent unless the check found a problem."
+  },
+  {
+   "name": "lag.open",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false,
+   "description": "Number of open (unresolved) lag incidents. Absent when lag is not checked."
+  },
+  {
+   "name": "lag.critical",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "Whether any open lag incident is critical."
+  },
+  {
+   "name": "lag.incident.last_message",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "Title of the newest open lag incident. Absent when none is open."
+  },
+  {
+   "name": "lag.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The sentence on the lag row: the title of the newest open lag incident, or the default when it has none. Absent when lag is not checked."
+  },
+  {
+   "name": "soft_hang.started_at",
+   "type": "TEXT",
+   "unit": "time",
+   "drComputable": false,
+   "description": "When the current server freeze started, as the hang watch wrote it. A new freeze has a new start."
+  },
+  {
+   "name": "soft_hang.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The sentence on the freeze row: how long, the phase, and the likely cause or a saved hang dump. Absent unless a freeze is active."
+  },
+  {
+   "name": "soft_hang.first_step",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "First fix step for a freeze, chosen by the likely cause. Absent unless a freeze is active."
+  },
+  {
+   "name": "soft_hang.suspect_step",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The fix step that names the suspect mod, or empty when none. Absent unless a freeze is active."
+  },
+  {
+   "name": "soft_hang.dump_step",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The fix step about the hang dump file. Absent unless a freeze is active."
+  },
+  {
+   "name": "world.entities_over_p95_ratio",
+   "type": "NUMBER",
+   "unit": "ratio",
+   "drComputable": false,
+   "description": "This dimension's entity count divided by its own usual high (the p95 the world check learned). Absent while the usual high is zero or not learned yet."
+  },
+  {
+   "name": "world.item_share",
+   "type": "NUMBER",
+   "unit": "0-1",
+   "drComputable": false,
+   "description": "Share of this dimension's entities that are dropped items. Absent when the dimension has no entities."
+  },
+  {
+   "name": "world.mspt_correlated",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "The world check found entity count and tick time moving together lately. Same value on every dimension."
+  },
+  {
+   "name": "world.item_streak",
+   "type": "NUMBER",
+   "unit": "scans",
+   "drComputable": false,
+   "description": "Scans in a row this dimension has counted as an item storm. 0 when it is not one."
+  },
+  {
+   "name": "world.mob_streak",
+   "type": "NUMBER",
+   "unit": "scans",
+   "drComputable": false,
+   "description": "Scans in a row this dimension has counted as a mob spike. 0 when it is not one."
+  },
+  {
+   "name": "world.players",
+   "type": "NUMBER",
+   "unit": "players",
+   "drComputable": false,
+   "description": "Players in this dimension at the last world scan. On the chunk write bag, players in every dimension."
+  },
+  {
+   "name": "world.write_await_over_warn_ratio",
+   "type": "NUMBER",
+   "unit": "ratio",
+   "drComputable": false,
+   "description": "Latest disk write latency divided by the warning line for it. Only on the chunk write bag, and absent when the disk gave no latency reading."
+  },
+  {
+   "name": "world.chunk_growth",
+   "type": "NUMBER",
+   "unit": "chunks",
+   "drComputable": false,
+   "description": "Loaded chunks gained since the last world scan, summed over every dimension. 0 with no earlier scan. Only on the chunk write bag."
+  },
+  {
+   "name": "world.pregen_active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "A pregeneration tool (Chunky or Distant Horizons) is running. Only on the chunk write bag."
+  },
+  {
+   "name": "world.pregen_streak",
+   "type": "NUMBER",
+   "unit": "scans",
+   "drComputable": false,
+   "description": "Scans in a row the disk was too slow while a pregeneration ran. 0 when it is not. Only on the chunk write bag."
+  },
+  {
+   "name": "world.save_streak",
+   "type": "NUMBER",
+   "unit": "scans",
+   "drComputable": false,
+   "description": "Scans in a row the disk was too slow with no pregeneration running. 0 when it is not. Only on the chunk write bag."
+  },
+  {
+   "name": "world.heavy_streak",
+   "type": "NUMBER",
+   "unit": "scans",
+   "drComputable": false,
+   "description": "Scans in a row loaded chunks grew fast. 0 when they did not. Only on the chunk write bag."
+  },
+  {
+   "name": "world.item_summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one line of an item storm row: the headline and the detail with the counts. Only on a dimension bag."
+  },
+  {
+   "name": "world.item_steps",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The fix steps of an item storm row, one per line, naming the dimension. Only on a dimension bag."
+  },
+  {
+   "name": "world.mob_summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one line of a mob spike row: the headline and the detail with the counts. Only on a dimension bag."
+  },
+  {
+   "name": "world.mob_steps",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The fix steps of a mob spike row, one per line, naming the dimension. Only on a dimension bag."
+  },
+  {
+   "name": "world.pregen_summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one line of a pregeneration-outrunning-the-disk row: the tool and the write latency. Only on the chunk write bag."
+  },
+  {
+   "name": "world.save_summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one line of a chunk save backlog row: the write latency and, when known, the write speed. Only on the chunk write bag."
+  },
+  {
+   "name": "world.heavy_summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one line of a heavy chunk generation row: the chunks gained and the dimension. Only on the chunk write bag."
+  },
+  {
+   "name": "join.group.kind",
+   "type": "TEXT",
+   "unit": "mismatched_channel / missing_mod / wrong_version / registry",
+   "drComputable": false,
+   "description": "Kind of one join-problem group (the same kind and mod set, any number of players)."
+  },
+  {
+   "name": "join.group.missing_count",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "Most mods any one player in the group is missing."
+  },
+  {
+   "name": "join.group.wrong_version_count",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "Most mods any one player in the group has at the wrong version."
+  },
+  {
+   "name": "join.group.extra_count",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "Most extra mods any one player in the group has."
+  },
+  {
+   "name": "join.group.severity",
+   "type": "TEXT",
+   "unit": "warning/info",
+   "drComputable": false,
+   "description": "warning when any player in the group is missing a mod or has the wrong version, info when they only have extras."
+  },
+  {
+   "name": "join.group.mods_hash",
+   "type": "TEXT",
+   "unit": "12 hex",
+   "drComputable": false,
+   "description": "The last part of the group row key (JOIN_SYNC:<kind>|<hash>): a short hash of the mod set."
+  },
+  {
+   "name": "mod.issue.severity",
+   "type": "TEXT",
+   "unit": "warning/info/critical",
+   "drComputable": false,
+   "description": "Severity of the mod problem row."
+  },
+  {
+   "name": "mod.jar_file",
+   "type": "TEXT",
+   "unit": "file name",
+   "drComputable": false,
+   "description": "Jar file name of the mod the row is about (a drifted jar, or a disabled jar)."
+  },
+  {
+   "name": "mod.world_risk",
+   "type": "TEXT",
+   "unit": "high/medium/low",
+   "drComputable": false,
+   "description": "How likely it is that a disabled mod left world data behind."
+  },
+  {
+   "name": "mod.disabled",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "True when the mod jar is switched off."
+  },
+  {
+   "name": "mod.log.step_1",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "Step 1 of 3 on a mod problem row: from what the log line proves, else what to look at. Absent unless a mod has a problem entry."
+  },
+  {
+   "name": "mod.log.step_2",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "Step 2 of 3 on a mod problem row: from what the log line proves, else what to look at. Absent unless a mod has a problem entry."
+  },
+  {
+   "name": "mod.log.step_3",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "Step 3 of 3 on a mod problem row: from what the log line proves, else what to look at. Absent unless a mod has a problem entry."
+  },
+  {
+   "name": "mod.log.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The sentence on a mod problem row: the log entry's message or summary, else the default words. Absent unless a mod has a problem entry."
+  },
+  {
+   "name": "mod.jar_drifted",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "True on the row of a jar that changed without a version change. It tells that row apart from a disabled-mod row, which also carries a jar file."
+  },
+  {
+   "name": "mod.jar_clash",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "A short tag on a changed jar whose name cleans up to the same key as another changed jar. It keeps the two rows apart. Absent when the name is unique."
+  },
+  {
+   "name": "mod.client.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The sentence on a client-only mod row: the mod's name and the reason it can go, or the default words. Absent unless a client-only mod is likely removable."
+  },
+  {
+   "name": "mod.client.advice",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The removal step on a client-only mod row: the scan's own advice, else the default step. Absent unless a client-only mod is likely removable."
+  },
+  {
+   "name": "mod.registers_content",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "planned": true,
+   "description": "The mod's jar ships block or item resources (blockstates, block or item models, block loot tables), so removing it deletes blocks or items from the world. A mod like that is never scored above uncertain. A mod that adds only entities is not caught."
+  },
+  {
+   "name": "silent_fail.key",
+   "type": "TEXT",
+   "unit": "",
+   "drComputable": false,
+   "description": "Stable key of one silent-failure entry (kind, path and line)."
+  },
+  {
+   "name": "silent_fail.path",
+   "type": "TEXT",
+   "unit": "path",
+   "drComputable": false,
+   "description": "File the silent failure was found in."
+  },
+  {
+   "name": "external_kill.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one-line words of the external-kill row: the verdict's own label, else the default for the kill type. Absent unless there is an external kill."
+  },
+  {
+   "name": "external_kill.steps",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The fix steps of the external-kill row, one per line: the verdict's hints, else the default step."
+  },
+  {
+   "name": "external_kill.host_steps",
+   "type": "TEXT",
+   "unit": "lines",
+   "drComputable": false,
+   "description": "The steps for raising memory, worded for the setup the owner chose or WatchTower found, one step per line. Baked in when the kill was found; an older kill reads the unknown steps."
+  },
+  {
+   "name": "silent_fail.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one-line words of a script failure row: its title, with the file and line when the log scan found them."
+  },
+  {
+   "name": "silent_fail.location",
+   "type": "TEXT",
+   "unit": "path",
+   "drComputable": false,
+   "description": "The file and line after the kind in the failure's key. It is the end of the row id. Absent when the failure has no file."
+  },
+  {
+   "name": "silent_fail.severity",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The severity word the log scan gave the failure. Absent when it gave none, and the row is a warning."
+  },
+  {
+   "name": "silent_fail.mod",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The mod id the log scan tied to the failure, for example the mod a known log-line problem names. Absent when it named none."
+  },
+  {
+   "name": "silent_fail.count",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false,
+   "description": "How many different ids a grouped known log-line problem named, for example the recipes KubeJS skipped. Absent on a row that is not grouped. On the client-code row it is how many mods it names."
+  },
+  {
+   "name": "silent_fail.examples",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The first three ids a grouped known log-line problem named, separated by commas. Absent on a row that is not grouped."
+  },
+  {
+   "name": "join.group.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one-line words of a join group row: who cannot join, the mods named (four at most) and the kind."
+  },
+  {
+   "name": "join.group.players",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The players of a join group, one per line, newest first, twenty at most. The row lists them."
+  },
+  {
+   "name": "data_files.count",
+   "type": "NUMBER",
+   "unit": "count",
+   "drComputable": false,
+   "description": "How many mods have data files the game could not load (recipes, loot tables). Absent when no mod has."
+  },
+  {
+   "name": "data_files.mods",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The names of those mods, worst first, six at most, then how many more."
+  },
+  {
+   "name": "data_files.severity",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "warning when a mod misses something it needs, else info."
+  },
+  {
+   "name": "data_files.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one-line words of the data-files row: how many mods, which ones and that the world still loads."
+  },
+  {
+   "name": "data_files.lines",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "One line per mod, worst first: its log lines of the latest boot and its first broken file. The row lists them as evidence."
+  },
+  {
+   "name": "mod.risk.summary",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The one-line words of a disabled-mod world risk row: the mod, and its jar file when the mod list has one."
+  },
+  {
+   "name": "mod.category_rank",
+   "type": "NUMBER",
+   "unit": "0 to 5",
+   "drComputable": true,
+   "description": "How serious the error category is, 0 (client-only noise) to 5 (the mod blocks start). Filled by the mod advice."
+  },
+  {
+   "name": "mod.error_count",
+   "type": "NUMBER",
+   "unit": "errors",
+   "drComputable": true,
+   "description": "How many errors the mod logged in the lookback window. Filled by the mod advice."
+  },
+  {
+   "name": "mod.boot_only",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "The mod's errors were all logged while the server was starting. Filled by the mod advice."
+  },
+  {
+   "name": "mod.priority_crash",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": true,
+   "description": "An unacknowledged runtime or watchdog crash exists, so boot-only mod notes are demoted. Filled by the mod advice."
+  },
+  {
+   "name": "report.forensics.corrupt_jar_count",
+   "type": "NUMBER",
+   "unit": "jars",
+   "drComputable": false,
+   "description": "How many corrupt mod jars the report's forensics scan found (log lines, startup stderr and the mods-folder walk). One issue row per jar. Filled by the report's forensics scan."
+  },
+  {
+   "name": "report.forensics.corrupt_config_count",
+   "type": "NUMBER",
+   "unit": "files",
+   "drComputable": false,
+   "description": "How many broken config files the report's config health scan found. One issue row per file. Filled by the report's forensics scan."
+  },
+  {
+   "name": "report.forensics.index_stale",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "The class index was rebuilt for this report and is already out of date with the mods folder. Filled by the report's forensics scan."
+  },
+  {
+   "name": "report.forensics.runtime_crash_active",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "An unreviewed watchdog or mod runtime crash exists, so corrupt jar and config rows show as info. Filled by the report's forensics scan."
+  },
+  {
+   "name": "report.dr.restart_attempts",
+   "type": "NUMBER",
+   "unit": "attempts",
+   "drComputable": false,
+   "description": "How many restart attempts the DR bundle window holds since the last successful start. Filled by the DR command's crash-loop check."
+  },
+  {
+   "name": "report.dr.failure_attempts",
+   "type": "NUMBER",
+   "unit": "attempts",
+   "drComputable": false,
+   "description": "How many of those restart attempts show failure signals in their logs or crash reports. Filled by the DR command's crash-loop check."
+  },
+  {
+   "name": "report.dr.logs_only_failures",
+   "type": "NUMBER",
+   "unit": "attempts",
+   "drComputable": false,
+   "description": "How many failed restart attempts left failure lines in the logs but no crash report. Filled by the DR command's crash-loop check."
+  },
+  {
+   "name": "report.dr.mods_added",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "How many mods the latest failed attempt loaded that the last successful start did not. Filled by the DR command's mod list diff."
+  },
+  {
+   "name": "report.dr.mods_removed",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "How many mods the last successful start loaded that the latest failed attempt did not. Filled by the DR command's mod list diff."
+  },
+  {
+   "name": "report.dr.mods_updated",
+   "type": "NUMBER",
+   "unit": "mods",
+   "drComputable": false,
+   "description": "How many mods changed version between the last successful start and the latest failed attempt. Filled by the DR command's mod list diff."
+  },
+  {
+   "name": "report.dr.changed_mod_in_issue",
+   "type": "YES_NO",
+   "unit": "",
+   "drComputable": false,
+   "description": "An added or updated mod is named in an issue the report already raised. Filled by the DR command's mod list diff."
+  },
+  {
+   "name": "mod.risk.evidence",
+   "type": "TEXT",
+   "unit": "text",
+   "drComputable": false,
+   "description": "The evidence steps of a world risk row, one per line: each reason the world check gave."
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "route": "/api/fs/roots",
+  "fields": {
+    "roots": ["array"],
+    "roots[]": ["object"],
+    "roots[].archive_count": ["number"],
+    "roots[].label": ["string"],
+    "roots[].path": ["string"]
+  }
+}

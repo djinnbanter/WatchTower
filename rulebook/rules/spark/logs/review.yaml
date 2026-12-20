@@ -1,0 +1,18 @@
+# The log scan rates this mod's own advice as a warning or worse, so Spark adds a review card for it.
+id: spark.logs.review
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: spark.source.log_severe
+  equals: true
+result:
+  verdict: log_review
+  severity: warning
+  data:
+    family: spark.logs-review
+text:
+  title: Review this mod from the log
+  summary: "The log scan rated advice for this mod as a warning or worse."

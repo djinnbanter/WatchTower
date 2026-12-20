@@ -2,14 +2,25 @@ package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.findings.AdviceDecision;
+import dev.mcstatus.watchtower.core.findings.AdviceFallback;
+import dev.mcstatus.watchtower.core.findings.AdviceRules;
+import dev.mcstatus.watchtower.core.rulebook.FactCatalogue;
+import dev.mcstatus.watchtower.core.rulebook.Facts;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.util.Json;
 import dev.mcstatus.watchtower.core.util.TimeParse;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Safe-to-restart checklist (1.1.2). Pure evaluation over existing signals — informational only.
@@ -25,12 +36,47 @@ public final class SafeRestartAdvisor {
     public static final String SEV_CAUTION = "caution";
     public static final String SEV_BLOCKER = "blocker";
 
-    public static final double DISK_UI_WARN_PCT = 75.0;
-    public static final double BACKUP_SOFT_MULT = 1.5;
-
     private static final int MAX_REASONS = 5;
 
     private SafeRestartAdvisor() {
+    }
+
+    /** The six reason families, in the order their rows were emitted before the rules took over. */
+    private static List<String> reasonFamilies() {
+        return List.of("restart.backup", "restart.pregen",
+            "restart.players", "restart.disk", "restart.crash", "restart.health");
+    }
+
+    /** The two families of the pass rows (answered after the verdict is folded). */
+    private static List<String> clearFamilies() {
+        return List.of("restart.backup_ok", "restart.pregen_clear");
+    }
+
+    /** The reason ids each family may answer. Any other word makes the family fall back to the frozen answer. */
+    private static Map<String, Set<String>> allowed() {
+        return Map.of(
+            "restart.backup", Set.of("backup_missing", "backup_stale", "backup_aging"),
+            "restart.pregen", Set.of("pregen_active", "pregen_paused"),
+            "restart.players", Set.of("players_online"),
+            "restart.disk", Set.of("disk_critical", "disk_warn"),
+            "restart.crash", Set.of("recent_crash", "unreviewed_crashes"),
+            "restart.health", Set.of("health_critical"),
+            "restart.backup_ok", Set.of("backup_ok"),
+            "restart.pregen_clear", Set.of("pregen_clear"));
+    }
+
+    /**
+     * The facts the advice bags carry. Set here, not by a fact producer, so the fact-supply check reads this
+     * list. The backup facts are only set when backup tracking is on; the age facts only when an age is known.
+     */
+    public static Set<String> factNames() {
+        return Set.of("restart.backup_age_hours", "restart.backup_over_warn", "restart.backup_over_soft",
+                "restart.backup_unconfigured", "restart.backup_missing_status", "restart.backup_setup_seen",
+                "restart.pregen_active",
+                "restart.pregen_paused", "restart.players_online", "restart.disk_use_pct",
+                "restart.disk_over_conf_warn", "restart.disk_nudge_active", "restart.crash_age_hours",
+                "restart.crash_within_lookback", "restart.crash_undated", "restart.health_critical",
+                "safe_restart.fold");
     }
 
     /**
@@ -39,113 +85,40 @@ public final class SafeRestartAdvisor {
      * players_online, disk_use_pct, disk_nudge, crashes {unreviewed, latest_at},
      * scorecard_grade, health_status, backup_warn_days, disk_warn_pct, lookback_hours,
      * backup_tracking_enabled, now (ISO instant for tests).
+     *
+     * <p>The reasons come from the {@code advice.restart.*} rules (one family each); the verdict fold, the sort,
+     * the cap and the words stay here. If no rule answers a family, or a rule answers with a word the family
+     * does not allow, or an input is not a finite number, the frozen answer of that family decides.
      */
-    public static JsonObject evaluate(JsonObject input) {
+    public static JsonObject evaluate(JsonObject input, LimitResolver limits) {
+        return evaluate(input, limits, null);
+    }
+
+    /** Same, and every family's decision is also put in {@code sink} when it is not null. */
+    static JsonObject evaluate(JsonObject input, LimitResolver limits, Map<String, AdviceDecision> sink) {
         if (input == null) {
             input = new JsonObject();
         }
-        Instant now = parseNow(input);
-        int warnDays = (int) dbl(input, "backup_warn_days", 7);
-        double diskWarnPct = dbl(input, "disk_warn_pct", 85);
-        double lookbackHours = dbl(input, "lookback_hours", 24);
-        boolean tracking = bool(input, "backup_tracking_enabled", true);
+        Ctx c = new Ctx(input, limits);
+        Instant now = c.now;
+        int warnDays = c.warnDays;
+        boolean tracking = c.tracking;
+        BackupAge backup = c.backup;
+        int players = c.players;
+        Double diskPct = c.diskPct;
+        boolean pregenActive = c.pregenActive;
+        String latestCrashAt = c.latestCrashAt;
 
+        Map<String, AdviceDecision> decisions = decide(c, limits, reasonFamilies(), null);
+        if (sink != null) {
+            sink.putAll(decisions);
+        }
         List<Reason> reasons = new ArrayList<>();
-
-        BackupAge backup = resolveBackupAge(input);
-        evaluateBackup(reasons, backup, warnDays, tracking, input);
-
-        boolean pregenActive = false;
-        boolean pregenPaused = false;
-        JsonObject chunky = obj(input, "chunky_pregen");
-        JsonObject dh = obj(input, "dh_pregen");
-        if (chunky != null) {
-            if (bool(chunky, "pregen_active", false)) {
-                pregenActive = true;
+        for (String family : reasonFamilies()) {
+            Reason r = reasonOf(c, family, decisions.get(family));
+            if (r != null) {
+                reasons.add(r);
             }
-            if (bool(chunky, "pregen_paused", false)) {
-                pregenPaused = true;
-            }
-        }
-        if (dh != null) {
-            if (bool(dh, "pregen_active", false)) {
-                pregenActive = true;
-            }
-            if (bool(dh, "pregen_paused", false)) {
-                pregenPaused = true;
-            }
-        }
-        if (pregenActive) {
-            reasons.add(reason("pregen_active", SEV_BLOCKER, "Pregen running",
-                    "Chunky or Distant Horizons is mid-run — a restart would waste progress.",
-                    "live", null));
-        } else if (pregenPaused) {
-            reasons.add(reason("pregen_paused", SEV_CAUTION, "Pregen paused",
-                    "A pregen job is paused. Confirm before restarting if you meant to resume it.",
-                    "live", null));
-        }
-
-        int players = (int) dbl(input, "players_online", 0);
-        if (players > 0) {
-            reasons.add(reason("players_online", SEV_INFO,
-                    players == 1 ? "1 player online" : players + " players online",
-                    players == 1
-                            ? "1 player will be disconnected on restart."
-                            : players + " players will be disconnected on restart.",
-                    "session", null));
-        }
-
-        Double diskPct = jsonDouble(input, "disk_use_pct");
-        JsonObject diskNudge = obj(input, "disk_nudge");
-        boolean diskNudgeActive = diskNudge != null && bool(diskNudge, "active", false);
-        if (diskNudgeActive || (diskPct != null && diskPct >= diskWarnPct)) {
-            String detail = diskNudgeActive && diskNudge.has("message")
-                    ? diskNudge.get("message").getAsString()
-                    : String.format(Locale.US, "Disk is %.0f%% full (warn at %.0f%%).",
-                    diskPct != null ? diskPct : diskWarnPct, diskWarnPct);
-            reasons.add(reason("disk_critical", SEV_BLOCKER, "Disk too full", detail, "insights", null));
-        } else if (diskPct != null && diskPct >= DISK_UI_WARN_PCT) {
-            reasons.add(reason("disk_warn", SEV_CAUTION, "Disk getting full",
-                    String.format(Locale.US, "Disk is %.0f%% full.", diskPct),
-                    "insights", null));
-        }
-
-        JsonObject crashes = obj(input, "crashes");
-        int unreviewed = crashes != null ? (int) dbl(crashes, "unreviewed", 0) : 0;
-        String latestCrashAt = crashes != null ? str(crashes, "latest_unreviewed_at") : null;
-        if (latestCrashAt == null && crashes != null) {
-            // Do not fall back to latest_at — that may be an acknowledged crash.
-            latestCrashAt = null;
-        }
-        if (unreviewed > 0 && latestCrashAt != null) {
-            Instant crashAt = parseInstant(latestCrashAt);
-            if (crashAt != null) {
-                double hoursAgo = Duration.between(crashAt, now).toMinutes() / 60.0;
-                if (hoursAgo >= 0 && hoursAgo <= lookbackHours) {
-                    reasons.add(reason("recent_crash", SEV_CAUTION, "Recent unreviewed crash",
-                            String.format(Locale.US, "Unreviewed crash about %.0fh ago — review before restarting if unsure.",
-                                    (double) Math.max(0, Math.round(hoursAgo))),
-                            "crashes", null));
-                } else if (hoursAgo > lookbackHours) {
-                    reasons.add(reason("unreviewed_crashes", SEV_CAUTION, "Unreviewed crashes",
-                            "There are unreviewed crashes older than the lookback window — review before restarting if unsure.",
-                            "crashes", null));
-                }
-            }
-        } else if (unreviewed > 0) {
-            reasons.add(reason("unreviewed_crashes", SEV_CAUTION, "Unreviewed crashes",
-                    "There are unreviewed crashes — review them on Crashes before restarting if unsure.",
-                    "crashes", null));
-        }
-
-        String grade = str(input, "scorecard_grade");
-        String health = str(input, "health_status");
-        if ("critical".equalsIgnoreCase(grade)
-                || "critical".equalsIgnoreCase(health)
-                || "F".equalsIgnoreCase(grade)) {
-            reasons.add(reason("health_critical", SEV_CAUTION, "Server health critical",
-                    "Overview health is critical — check Issues before you restart.",
-                    "issues", null));
         }
 
         String verdict = VERDICT_SAFE;
@@ -169,15 +142,17 @@ public final class SafeRestartAdvisor {
         }
         if (VERDICT_SAFE.equals(verdict)) {
             // Keep card useful when everything is clear.
-            if (backup.ageHours != null && tracking) {
-                visible.add(0, reason("backup_ok", SEV_PASS, "Fresh backup",
-                        formatBackupAgeDetail(backup.ageHours, warnDays),
-                        "backups", null));
+            Map<String, AdviceDecision> clear = decide(c, limits, clearFamilies(), verdict);
+            if (sink != null) {
+                sink.putAll(clear);
             }
-            if (!pregenActive) {
-                visible.add(reason("pregen_clear", SEV_PASS, "No active pregen",
-                        "Chunky / Distant Horizons are not mid-run.",
-                        "live", null));
+            Reason ok = reasonOf(c, "restart.backup_ok", clear.get("restart.backup_ok"));
+            if (ok != null) {
+                visible.add(0, ok);
+            }
+            Reason pc = reasonOf(c, "restart.pregen_clear", clear.get("restart.pregen_clear"));
+            if (pc != null) {
+                visible.add(pc);
             }
         }
 
@@ -189,14 +164,18 @@ public final class SafeRestartAdvisor {
         String summary;
         Reason lead = firstNonPass(reasons);
         if (VERDICT_WAIT.equals(verdict)) {
-            headline = "Wait before restarting";
-            summary = lead != null ? lead.label + " — " + lead.detail : "Something Watchtower watches says wait.";
+            headline = RulebookText.say("text.advice.restart.headline_wait", RulebookText.values());
+            summary = lead != null
+                    ? RulebookText.say("text.advice.restart.lead_summary", RulebookText.values("label", lead.label, "detail", lead.detail))
+                    : RulebookText.say("text.common.restart_wait_fallback", RulebookText.values());
         } else if (VERDICT_CAUTION.equals(verdict)) {
-            headline = "Restart with caution";
-            summary = lead != null ? lead.label + " — " + lead.detail : "You can restart, but check the notes first.";
+            headline = RulebookText.say("text.advice.restart.headline_caution", RulebookText.values());
+            summary = lead != null
+                    ? RulebookText.say("text.advice.restart.lead_summary", RulebookText.values("label", lead.label, "detail", lead.detail))
+                    : RulebookText.say("text.advice.restart.caution_fallback", RulebookText.values());
         } else {
-            headline = "Safe to restart";
-            summary = "Nothing Watchtower watches is blocking a restart.";
+            headline = RulebookText.say("text.advice.restart.headline_safe", RulebookText.values());
+            summary = RulebookText.say("text.common.restart_safe_summary", RulebookText.values());
         }
 
         JsonObject out = new JsonObject();
@@ -209,11 +188,11 @@ public final class SafeRestartAdvisor {
         String checkedAt = now.toString();
         JsonObject previous = obj(input, "previous");
         if (previous != null
-                && verdict.equals(str(previous, "verdict"))
-                && headline.equals(str(previous, "headline"))
-                && summary.equals(str(previous, "summary"))
+                && verdict.equals(Json.str(previous, "verdict", null))
+                && headline.equals(Json.str(previous, "headline", null))
+                && summary.equals(Json.str(previous, "summary", null))
                 && reasonsFingerprint(visible).equals(reasonsFingerprint(previousReasons(previous)))) {
-            String prevAt = str(previous, "checked_at");
+            String prevAt = Json.str(previous, "checked_at", null);
             if (prevAt != null && !prevAt.isBlank()) {
                 checkedAt = prevAt;
             }
@@ -242,49 +221,348 @@ public final class SafeRestartAdvisor {
         return out;
     }
 
-    private static void evaluateBackup(
-            List<Reason> reasons, BackupAge backup, int warnDays, boolean tracking, JsonObject input) {
-        if (!tracking) {
-            return;
+    // ---- the rule pass ----------------------------------------------------------------------------------
+
+    /**
+     * One answer per family. The rules decide, with the caller's limits; the frozen answer decides a family when
+     * no rule does, and every family when an input number is not finite (a bag cannot hold it).
+     */
+    private static Map<String, AdviceDecision> decide(Ctx c, LimitResolver limits, List<String> families,
+                                                      String fold) {
+        AdviceFallback frozen = (family, facts) -> frozenAnswer(c, family);
+        Map<String, AdviceDecision> out = new LinkedHashMap<>();
+        if (c.nonFinite) {
+            for (String family : families) {
+                out.put(family, frozen.answer(family, null));
+            }
+            return out;
         }
-        double warnHours = warnDays * 24.0;
-        double softHours = warnHours * BACKUP_SOFT_MULT;
+        Facts bag = fold == null ? reasonBag(c) : clearBag(c, fold);
+        return AdviceRules.decideAll(bag, new java.util.LinkedHashSet<>(families), frozen, limits);
+    }
 
-        String status = backup.status;
-        boolean unconfigured = "unconfigured".equals(status);
-        boolean missing = "not_found".equals(status) || "missing".equals(status) || "failed".equals(status);
+    /** The advice bag for the six reason families. */
+    static Facts reasonBag(JsonObject input, LimitResolver limits) {
+        return reasonBag(new Ctx(input == null ? new JsonObject() : input, limits));
+    }
 
-        if (backup.ageHours == null) {
-            boolean externalConfigured = false;
+    /** The advice bag for the two pass families: the reason bag plus the folded verdict. */
+    static Facts clearBag(JsonObject input, LimitResolver limits, String fold) {
+        return clearBag(new Ctx(input == null ? new JsonObject() : input, limits), fold);
+    }
+
+    private static Facts clearBag(Ctx c, String fold) {
+        return reasonBag(c).toBuilder(FactCatalogue.builtin()).put("safe_restart.fold", fold).build();
+    }
+
+    private static Facts reasonBag(Ctx c) {
+        Facts.Builder b = Facts.builder(FactCatalogue.builtin())
+                .put("restart.pregen_active", c.pregenActive)
+                .put("restart.pregen_paused", c.pregenPaused)
+                .put("restart.health_critical", c.healthCritical)
+                .put("restart.disk_nudge_active", c.diskNudgeActive)
+                .put("restart.disk_over_conf_warn", c.diskPct != null && c.diskPct >= c.diskWarnPct)
+                .put("restart.crash_undated", c.unreviewed > 0 && c.latestCrashAt == null);
+        AdviceBags.putFinite(b, "restart.players_online", c.players);
+        if (c.diskPct != null) {
+            AdviceBags.putFinite(b, "restart.disk_use_pct", c.diskPct);
+        }
+        if (c.tracking) {
+            if (c.backup.ageHours != null) {
+                double age = c.backup.ageHours;
+                AdviceBags.putFinite(b, "restart.backup_age_hours", age);
+                b.put("restart.backup_over_warn", age > c.warnHours);
+                b.put("restart.backup_over_soft",
+                        c.backup.stale || age >= c.softHours || "stale".equals(c.backup.status));
+            } else {
+                b.put("restart.backup_unconfigured", c.unconfiguredNoExternal);
+                b.put("restart.backup_missing_status", c.missing || c.backup.status == null || c.unconfigured);
+                b.put("restart.backup_setup_seen", c.backupSetupSeen());
+            }
+        }
+        if (c.unreviewed > 0 && c.hoursAgo != null) {
+            AdviceBags.putFinite(b, "restart.crash_age_hours", c.hoursAgo);
+            if (c.hoursAgo >= 0 && c.hoursAgo <= c.lookbackHours) {
+                b.put("restart.crash_within_lookback", true);
+            } else if (c.hoursAgo > c.lookbackHours) {
+                b.put("restart.crash_within_lookback", false);
+            }
+        }
+        return b.build();
+    }
+
+    /**
+     * Today's reason for each family, frozen. It is the answer of last resort for the rule pass and the reference
+     * the grid test compares the rules against. It goes with the Java audit (R15).
+     */
+    private static AdviceDecision frozenAnswer(Ctx c, String family) {
+        return switch (family) {
+            case "restart.backup" -> {
+                if (!c.tracking) {
+                    yield AdviceDecision.none();
+                }
+                if (c.backup.ageHours == null) {
+                    yield c.unconfiguredNoExternal || c.missing || c.backup.status == null || c.unconfigured
+                            ? frozen("backup_missing", c.backupSetupSeen() ? "critical" : "warn") : AdviceDecision.none();
+                }
+                if (c.backup.stale || c.backup.ageHours >= c.softHours || "stale".equals(c.backup.status)) {
+                    yield frozen("backup_stale", "critical");
+                }
+                yield c.backup.ageHours > c.warnHours ? frozen("backup_aging", "warn") : AdviceDecision.none();
+            }
+            case "restart.pregen" -> c.pregenActive ? frozen("pregen_active", "critical")
+                    : c.pregenPaused ? frozen("pregen_paused", "warn") : AdviceDecision.none();
+            case "restart.players" -> c.players > 0 ? frozen("players_online", "info") : AdviceDecision.none();
+            case "restart.disk" -> {
+                if (c.diskNudgeActive || (c.diskPct != null && c.diskPct >= c.diskWarnPct)) {
+                    yield frozen("disk_critical", "critical");
+                }
+                yield c.diskPct != null && c.diskPct >= c.diskBandWarn
+                        ? frozen("disk_warn", "warn") : AdviceDecision.none();
+            }
+            case "restart.crash" -> {
+                if (c.unreviewed > 0 && c.latestCrashAt != null) {
+                    if (c.hoursAgo != null) {
+                        if (c.hoursAgo >= 0 && c.hoursAgo <= c.lookbackHours) {
+                            yield frozen("recent_crash", "warn");
+                        } else if (c.hoursAgo > c.lookbackHours) {
+                            yield frozen("unreviewed_crashes", "warn");
+                        }
+                    }
+                    yield AdviceDecision.none();
+                }
+                yield c.unreviewed > 0 ? frozen("unreviewed_crashes", "warn") : AdviceDecision.none();
+            }
+            case "restart.health" -> c.healthCritical ? frozen("health_critical", "warn") : AdviceDecision.none();
+            case "restart.backup_ok" -> c.backup.ageHours != null && c.tracking
+                    ? frozen("backup_ok", "info") : AdviceDecision.none();
+            case "restart.pregen_clear" -> !c.pregenActive ? frozen("pregen_clear", "info") : AdviceDecision.none();
+            default -> AdviceDecision.none();
+        };
+    }
+
+    private static AdviceDecision frozen(String verdict, String severity) {
+        return new AdviceDecision(AdviceDecision.FALLBACK_ID, verdict, "", Map.of("severity", severity));
+    }
+
+    /** Whether the row can be written from this answer: the word is the family's and the inputs it prints exist. */
+    private static boolean usable(Ctx c, String family, AdviceDecision d) {
+        Set<String> allowed = allowed().get(family);
+        if (allowed == null || !allowed.contains(d.verdict())) {
+            return false;
+        }
+        if (!clearFamilies().contains(family) && sevOf(d) == null) {
+            return false;
+        }
+        return switch (d.verdict()) {
+            case "backup_missing" -> c.tracking && c.backup.ageHours == null;
+            case "backup_stale", "backup_aging", "backup_ok" -> c.tracking && c.backup.ageHours != null;
+            case "players_online" -> c.players > 0;
+            case "disk_warn" -> c.diskPct != null;
+            case "recent_crash" -> c.hoursAgo != null;
+            default -> true;
+        };
+    }
+
+    private static String sevOf(AdviceDecision d) {
+        Object s = d.data().get("severity");
+        if ("critical".equals(s)) {
+            return SEV_BLOCKER;
+        }
+        if ("warn".equals(s)) {
+            return SEV_CAUTION;
+        }
+        if ("info".equals(s)) {
+            return SEV_INFO;
+        }
+        return null;
+    }
+
+    /** The row for a family's answer, or null when the family has nothing to say. */
+    private static Reason reasonOf(Ctx c, String family, AdviceDecision answered) {
+        AdviceDecision d = answered != null && usable(c, family, answered) ? answered : frozenAnswer(c, family);
+        if (d.verdict().isEmpty()) {
+            return null;
+        }
+        String severity = clearFamilies().contains(family) ? SEV_PASS : sevOf(d);
+        return build(c, d.verdict(), severity);
+    }
+
+    /** One row, worded as before the rules took over. */
+    private static Reason build(Ctx c, String id, String severity) {
+        switch (id) {
+            case "backup_missing":
+                if (c.unconfiguredNoExternal) {
+                    return reason(id, severity,
+                            RulebookText.say("text.advice.restart.backup_missing_label", RulebookText.values()),
+                            RulebookText.say("text.advice.restart.backup_missing_unconfigured_detail", RulebookText.values()),
+                            "settings", panelBackupsParams());
+                }
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.backup_missing_label", RulebookText.values()),
+                        c.missing && "failed".equals(c.backup.status)
+                                ? RulebookText.say("text.advice.restart.backup_missing_failed_detail", RulebookText.values())
+                                : RulebookText.say("text.advice.restart.backup_missing_not_found_detail", RulebookText.values()),
+                        c.unconfigured ? "settings" : "backups",
+                        c.unconfigured ? panelBackupsParams() : null);
+            case "backup_stale":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.backup_stale_label", RulebookText.values()),
+                        formatBackupAgeDetail(c.backup.ageHours, c.warnDays), "backups", null);
+            case "backup_aging":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.backup_aging_label", RulebookText.values()),
+                        formatBackupAgeDetail(c.backup.ageHours, c.warnDays), "backups", null);
+            case "backup_ok":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.backup_ok_label", RulebookText.values()),
+                        formatBackupAgeDetail(c.backup.ageHours, c.warnDays), "backups", null);
+            case "pregen_active":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.pregen_active_label", RulebookText.values()),
+                        RulebookText.say("text.advice.restart.pregen_active_detail", RulebookText.values()),
+                        "live", null);
+            case "pregen_paused":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.pregen_paused_label", RulebookText.values()),
+                        RulebookText.say("text.advice.restart.pregen_paused_detail", RulebookText.values()),
+                        "live", null);
+            case "pregen_clear":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.pregen_clear_label", RulebookText.values()),
+                        RulebookText.say("text.advice.restart.pregen_clear_detail", RulebookText.values()),
+                        "live", null);
+            case "players_online":
+                return reason(id, severity,
+                        c.players == 1
+                                ? RulebookText.say("text.advice.restart.players_one_label", RulebookText.values())
+                                : RulebookText.say("text.advice.restart.players_many_label", RulebookText.values("n", String.valueOf(c.players))),
+                        c.players == 1
+                                ? RulebookText.say("text.advice.restart.players_one_detail", RulebookText.values())
+                                : RulebookText.say("text.advice.restart.players_many_detail", RulebookText.values("n", String.valueOf(c.players))),
+                        "session", null);
+            case "disk_critical": {
+                String detail = c.diskNudgeActive && c.diskNudge.has("message")
+                        ? c.diskNudge.get("message").getAsString()
+                        : RulebookText.say("text.advice.restart.disk_critical_detail", RulebookText.values(
+                        "pct", String.format(Locale.US, "%.0f", c.diskPct != null ? c.diskPct : c.diskWarnPct),
+                        "warn", String.format(Locale.US, "%.0f", c.diskWarnPct)));
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.disk_critical_label", RulebookText.values()),
+                        detail, "insights", null);
+            }
+            case "disk_warn":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.disk_warn_label", RulebookText.values()),
+                        RulebookText.say("text.advice.restart.disk_warn_detail",
+                                RulebookText.values("pct", String.format(Locale.US, "%.0f", c.diskPct))),
+                        "insights", null);
+            case "recent_crash":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.recent_crash_label", RulebookText.values()),
+                        RulebookText.say("text.advice.restart.recent_crash_detail", RulebookText.values(
+                                "hours", String.format(Locale.US, "%.0f", (double) Math.max(0, Math.round(c.hoursAgo))))),
+                        "crashes", null);
+            case "unreviewed_crashes":
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.unreviewed_crashes_label", RulebookText.values()),
+                        c.hoursAgo != null && c.hoursAgo > c.lookbackHours
+                                ? RulebookText.say("text.advice.restart.unreviewed_crashes_old_detail", RulebookText.values())
+                                : RulebookText.say("text.advice.restart.unreviewed_crashes_detail", RulebookText.values()),
+                        "crashes", null);
+            default:
+                return reason(id, severity,
+                        RulebookText.say("text.advice.restart.health_critical_label", RulebookText.values()),
+                        RulebookText.say("text.advice.restart.health_critical_detail", RulebookText.values()),
+                        "issues", null);
+        }
+    }
+
+    /** Every input the reasons read, worked out once. */
+    private static final class Ctx {
+        final Instant now;
+        final int warnDays;
+        final double diskWarnPct;
+        final double lookbackHours;
+        final boolean tracking;
+        final BackupAge backup;
+        final double warnHours;
+        final double softHours;
+        final double diskBandWarn;
+        final boolean unconfigured;
+        final boolean missing;
+        final boolean unconfiguredNoExternal;
+        final boolean externalConfigured;
+        final boolean pregenActive;
+        final boolean pregenPaused;
+        final int players;
+        final Double diskPct;
+        final JsonObject diskNudge;
+        final boolean diskNudgeActive;
+        final int unreviewed;
+        final String latestCrashAt;
+        final Double hoursAgo;
+        final boolean healthCritical;
+        final boolean nonFinite;
+
+        /** A backup setup was found: a status that is not 'unconfigured', or an external backup that is configured. */
+        boolean backupSetupSeen() {
+            return (backup.status != null && !unconfigured) || externalConfigured;
+        }
+
+        Ctx(JsonObject input, LimitResolver limits) {
+            now = parseNow(input);
+            warnDays = (int) Json.num(input, "backup_warn_days", 7);
+            // D8 (R21): the restart disk line is the book's disk danger line; the input's disk_warn_pct is still
+            // written by the caller (contract) but no longer read here.
+            diskWarnPct = limits.value("limit.band.disk_pct.danger");
+            lookbackHours = Json.num(input, "lookback_hours", 24);
+            tracking = Json.bool(input, "backup_tracking_enabled", true);
+            backup = resolveBackupAge(input);
+            warnHours = warnDays * 24.0;
+            softHours = warnHours * limits.value("limit.restart.backup_soft_mult");
+            diskBandWarn = limits.value("limit.band.disk_pct.warn");
+            String status = backup.status;
+            unconfigured = "unconfigured".equals(status);
+            missing = "not_found".equals(status) || "missing".equals(status) || "failed".equals(status);
             JsonObject ext = obj(input, "backup_external");
-            if (ext != null && bool(ext, "configured", false)) {
-                externalConfigured = true;
-            }
-            if (unconfigured && !externalConfigured) {
-                reasons.add(reason("backup_missing", SEV_BLOCKER, "No usable backup",
-                        "Backup tracking is on but no backup folder is configured.",
-                        "settings", panelBackupsParams()));
-                return;
-            }
-            if (missing || status == null || unconfigured) {
-                reasons.add(reason("backup_missing", SEV_BLOCKER, "No usable backup",
-                        missing && "failed".equals(status)
-                                ? "Backup is missing or failed."
-                                : "No backup archive found in the configured search paths.",
-                        unconfigured ? "settings" : "backups",
-                        unconfigured ? panelBackupsParams() : null));
-            }
-            return;
-        }
+            externalConfigured = ext != null && Json.bool(ext, "configured", false);
+            unconfiguredNoExternal = backup.ageHours == null && unconfigured && !externalConfigured;
 
-        if (backup.stale || backup.ageHours >= softHours || "stale".equals(status)) {
-            reasons.add(reason("backup_stale", SEV_BLOCKER, "Backup too old",
-                    formatBackupAgeDetail(backup.ageHours, warnDays),
-                    "backups", null));
-        } else if (backup.ageHours > warnHours) {
-            reasons.add(reason("backup_aging", SEV_CAUTION, "Backup getting old",
-                    formatBackupAgeDetail(backup.ageHours, warnDays),
-                    "backups", null));
+            boolean active = false;
+            boolean paused = false;
+            for (String key : new String[] {"chunky_pregen", "dh_pregen"}) {
+                JsonObject p = obj(input, key);
+                if (p != null) {
+                    active |= Json.bool(p, "pregen_active", false);
+                    paused |= Json.bool(p, "pregen_paused", false);
+                }
+            }
+            pregenActive = active;
+            pregenPaused = paused;
+
+            players = (int) Json.num(input, "players_online", 0);
+            diskPct = jsonDouble(input, "disk_use_pct");
+            diskNudge = obj(input, "disk_nudge");
+            diskNudgeActive = diskNudge != null && Json.bool(diskNudge, "active", false);
+
+            JsonObject crashes = obj(input, "crashes");
+            unreviewed = crashes != null ? (int) Json.num(crashes, "unreviewed", 0) : 0;
+            // Do not fall back to latest_at: that may be an acknowledged crash.
+            latestCrashAt = crashes != null ? Json.str(crashes, "latest_unreviewed_at", null) : null;
+            Instant crashAt = unreviewed > 0 ? parseInstant(latestCrashAt) : null;
+            hoursAgo = crashAt != null ? Duration.between(crashAt, now).toMinutes() / 60.0 : null;
+
+            String grade = Json.str(input, "scorecard_grade", null);
+            String health = Json.str(input, "health_status", null);
+            healthCritical = "critical".equalsIgnoreCase(grade)
+                    || "critical".equalsIgnoreCase(health)
+                    || "F".equalsIgnoreCase(grade);
+
+            nonFinite = !Double.isFinite(diskWarnPct) || !Double.isFinite(lookbackHours)
+                    || (diskPct != null && !Double.isFinite(diskPct))
+                    || (backup.ageHours != null && !Double.isFinite(backup.ageHours))
+                    || !Double.isFinite(softHours) || !Double.isFinite(diskBandWarn);
         }
     }
 
@@ -297,10 +575,11 @@ public final class SafeRestartAdvisor {
     private static String formatBackupAgeDetail(double ageHours, int warnDays) {
         if (ageHours < 48) {
             int hours = (int) Math.max(0, Math.round(ageHours));
-            return String.format(Locale.US, "Newest archive is %dh old (warn at %dd).", hours, warnDays);
+            return RulebookText.say("text.advice.restart.backup_age_hours_detail",
+                    RulebookText.values("hours", String.valueOf(hours), "days", String.valueOf(warnDays)));
         }
-        return String.format(Locale.US, "Newest archive is %.1f days old (warn at %dd).",
-                ageHours / 24.0, warnDays);
+        return RulebookText.say("text.advice.restart.backup_age_days_detail", RulebookText.values(
+                "age", String.format(Locale.US, "%.1f", ageHours / 24.0), "days", String.valueOf(warnDays)));
     }
 
     /**
@@ -324,9 +603,9 @@ public final class SafeRestartAdvisor {
         }
 
         JsonObject ext = obj(input, "backup_external");
-        if (ext != null && bool(ext, "configured", false)) {
-            String extStatus = str(ext, "status");
-            boolean extStale = bool(ext, "stale", false) || "stale".equals(extStatus);
+        if (ext != null && Json.bool(ext, "configured", false)) {
+            String extStatus = Json.str(ext, "status", null);
+            boolean extStale = Json.bool(ext, "stale", false) || "stale".equals(extStatus);
             boolean extUsable = ("success".equals(extStatus) || "running".equals(extStatus)) && !extStale;
             Double hours = ageHoursOf(ext);
             if (extUsable && hours != null) {
@@ -347,8 +626,8 @@ public final class SafeRestartAdvisor {
 
         JsonObject last = obj(input, "last_backup");
         if (last != null) {
-            String status = str(last, "status");
-            boolean stale = bool(last, "stale", false) || "stale".equals(status);
+            String status = Json.str(last, "status", null);
+            boolean stale = Json.bool(last, "stale", false) || "stale".equals(status);
             boolean missing = "not_found".equals(status) || "missing".equals(status);
             boolean unconfigured = "unconfigured".equals(status);
             Double hours = ageHoursOf(last);
@@ -410,11 +689,11 @@ public final class SafeRestartAdvisor {
             }
             JsonObject row = el.getAsJsonObject();
             out.add(reason(
-                    str(row, "id") != null ? str(row, "id") : "",
-                    str(row, "severity") != null ? str(row, "severity") : "",
-                    str(row, "label") != null ? str(row, "label") : "",
-                    str(row, "detail") != null ? str(row, "detail") : "",
-                    str(row, "tab"),
+                    Json.str(row, "id", null) != null ? Json.str(row, "id", null) : "",
+                    Json.str(row, "severity", null) != null ? Json.str(row, "severity", null) : "",
+                    Json.str(row, "label", null) != null ? Json.str(row, "label", null) : "",
+                    Json.str(row, "detail", null) != null ? Json.str(row, "detail", null) : "",
+                    Json.str(row, "tab", null),
                     null));
         }
         return out;
@@ -460,7 +739,7 @@ public final class SafeRestartAdvisor {
     }
 
     private static Instant parseNow(JsonObject input) {
-        String raw = str(input, "now");
+        String raw = Json.str(input, "now", null);
         if (raw != null) {
             Instant parsed = parseInstant(raw);
             if (parsed != null) {
@@ -494,33 +773,6 @@ public final class SafeRestartAdvisor {
             return null;
         }
         return o.getAsJsonObject(key);
-    }
-
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        try {
-            return o.get(key).getAsString();
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
-    private static boolean bool(JsonObject o, String key, boolean def) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return def;
-        }
-        try {
-            return o.get(key).getAsBoolean();
-        } catch (Exception e) {
-            return def;
-        }
-    }
-
-    private static double dbl(JsonObject o, String key, double def) {
-        Double v = jsonDouble(o, key);
-        return v != null ? v : def;
     }
 
     private static Double jsonDouble(JsonObject o, String key) {

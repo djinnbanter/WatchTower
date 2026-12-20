@@ -228,6 +228,48 @@ class SqliteDriverLoaderTest {
     }
 
     @Test
+    void unsupportedPlatformGivesPlainLibraryBadReason() {
+        // the real driver throws this Error when it has no native library for the machine
+        Driver noNative = new Driver() {
+            public Connection connect(String url, Properties info) {
+                throw new UnsatisfiedLinkError("no native library for linux/aarch64 (musl)");
+            }
+
+            public boolean acceptsURL(String url) {
+                return true;
+            }
+
+            public DriverPropertyInfo[] getPropertyInfo(String url, Properties info) {
+                return new DriverPropertyInfo[0];
+            }
+
+            public int getMajorVersion() {
+                return 1;
+            }
+
+            public int getMinorVersion() {
+                return 0;
+            }
+
+            public boolean jdbcCompliant() {
+                return false;
+            }
+
+            public Logger getParentLogger() {
+                return Logger.getAnonymousLogger();
+            }
+        };
+        SqliteStartException e = assertThrows(SqliteStartException.class, () -> SqliteDriverLoader.probe(noNative));
+        // LIBRARY_BAD is the reason WatchtowerStorage turns into "SQLite could not start on this system."
+        // plus "WatchTower is using the JSON files." (see StorageOpenFailureDegradedTest.firstSwitchWithNoDatabaseStillFallsBackToJson)
+        assertEquals(SqliteStartException.Reason.LIBRARY_BAD, e.reason());
+        assertEquals("the SQLite library did not start", e.getMessage());
+        assertFalse(e.getMessage().contains("UnsatisfiedLinkError"));
+        assertFalse(e.getMessage().contains("aarch64"));
+        assertTrue(e.getCause() instanceof UnsatisfiedLinkError);
+    }
+
+    @Test
     void loadReturnsPrivateWorkingDriverAndCachesIt() throws Exception {
         Driver d = SqliteTestSupport.loadRealDriver();
         assertNotNull(d);

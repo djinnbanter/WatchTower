@@ -1,8 +1,9 @@
 package dev.mcstatus.watchtower.core.ops;
 
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -123,7 +124,7 @@ public final class ActivityGapBackfill {
             Path opsCachePath,
             ReportConfig config
     ) throws IOException {
-        return runWake(serverDir, statePath, OpsStores.at(opsCachePath, statePath), config);
+        return runWake(serverDir, statePath, StorageHandles.opsStore(opsCachePath, statePath), config);
     }
 
     private static void markBackfillStarted(Path statePath, Path logPath, GapStatus gap) throws IOException {

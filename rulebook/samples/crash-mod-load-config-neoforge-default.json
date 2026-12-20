@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod"
+    ],
+    "crash.text.scan": [
+      "java.lang.RuntimeException: Failed to create default config file examplemod-server.toml of type SERVER for modid examplemod\nCaused by: java.io.IOException: No space left on device"
+    ]
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "grouped": {
+      "count": 16,
+      "groups": [
+        {
+          "count": 1,
+          "failure_kind": "host_resource",
+          "fingerprint": "host_resource|-|java.lang.OutOfMemoryError|-",
+          "first_at": "2026-06-07T09:00:00+01:00",
+          "incident_ids": [],
+          "label": "The host ran out of memory or another resource",
+          "last_at": "2026-06-07T09:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "jvm",
+              "display_label": "Out of memory",
+              "exception": "java.lang.OutOfMemoryError: Java heap space",
+              "failure_kind": "host_resource",
+              "file": "crash-2026-06-07_09.00.00-server.txt",
+              "plain_english": "The JVM ran out of heap.",
+              "time": "2026-06-07T09:00:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "mod_load_dependency",
+          "fingerprint": "mod_load_dependency|sable|net.neoforged.fml.ModLoadingException|-",
+          "first_at": "2026-06-06T16:00:00+01:00",
+          "incident_ids": [],
+          "label": "A mod is missing a dependency",
+          "last_at": "2026-06-06T16:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "mod",
+              "display_label": "Mod load failure",
+              "exception": "net.neoforged.fml.ModLoadingException: Mod sable failed to load",
+              "failure_kind": "mod_load_dependency",
+              "file": "crash-2026-06-06_16.00.00-fml.txt",
+              "plain_english": "Sable failed during mod loading.",
+              "primary_mod_id": "sable",
+              "suspect_mod_id": "sable",
+              "time": "2026-06-06T16:00:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "mod_runtime",
+          "fingerprint": "mod_runtime|connectivity|java.lang.NoClassDefFoundError|-",
+          "first_at": "2026-06-05T14:00:00+01:00",
+          "incident_ids": [],
+          "label": "A mod crashed while the server was running",
+          "last_at": "2026-06-05T14:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "mod",
+              "display_label": "Connectivity crash",
+              "exception": "java.lang.NoClassDefFoundError: org/spongepowered/asm/mixin/transformer/meta/MixinMerged",
+              "failure_kind": "mod_runtime",
+              "file": "crash-2026-06-05_14.00.00-server.txt",
+              "plain_english": "Connectivity failed with a missing mixin class.",
+              "primary_mod_id": "connectivity",
+              "suspect_mod_id": "connectivity",
+              "time": "2026-06-05T14:00:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "mod_runtime",
+          "fingerprint": "mod_runtime|botania|botania|botania",
+          "first_at": "2026-06-05T13:00:00+01:00",
+          "incident_ids": [],
+          "label": "A mod crashed while the server was running",
+          "last_at": "2026-06-05T13:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "mod",
+              "display_label": "Botania crash",
+              "exception": "java.lang.ClassCastException: class net.minecraft.world.level.block.AirBlock cannot be cast",
+              "failure_kind": "mod_runtime",
+              "file": "crash-2026-06-05_13.00.00-server.txt",
+              "plain_english": "Botania ClassCastException in a generating flower.",
+              "primary_mod_id": "botania",
+              "suspect_mod_id": "botania",
+              "time": "2026-06-05T13:00:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "mod_runtime",
+          "fingerprint": "mod_runtime|mekanism|mekanism|mekanism",
+          "first_at": "2026-06-05T12:00:00+01:00",
+          "incident_ids": [],
+          "label": "A mod crashed while the server was running",
+          "last_at": "2026-06-05T12:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "mod",
+              "display_label": "Mekanism crash",
+              "exception": "java.lang.NullPointerException: Cannot read field \"heat\" because \"tile\" is null",
+              "failure_kind": "mod_runtime",
+              "file": "crash-2026-06-05_12.00.00-server.txt",
+              "plain_english": "Mekanism NPE in a boiler tile.",
+              "primary_mod_id": "mekanism",
+              "suspect_mod_id": "mekanism",
+              "time": "2026-06-05T12:00:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "mod_runtime",
+          "fingerprint": "mod_runtime|ae2|ae2|ae2",
+          "first_at": "2026-06-05T11:00:00+01:00",
+          "incident_ids": [],
+          "label": "A mod crashed while the server was running",
+          "last_at": "2026-06-05T11:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "mod",
+              "display_label": "AE2 crash",
+              "exception": "java.lang.IllegalStateException: AE2 channel overflow",
+              "failure_kind": "mod_runtime",
+              "file": "crash-2026-06-05_11.00.00-server.txt",
+              "plain_english": "Applied Energistics 2 hit an illegal state.",
+              "primary_mod_id": "ae2",
+              "suspect_mod_id": "ae2",
+              "time": "2026-06-05T11:00:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "mod_runtime",
+          "fingerprint": "mod_runtime|kubejs|kubejs|kubejs",
+          "first_at": "2026-06-05T10:00:00+01:00",
+          "incident_ids": [],
+          "label": "A mod crashed while the server was running",
+          "last_at": "2026-06-05T10:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "mod",
+              "display_label": "KubeJS crash",
+              "exception": "java.lang.RuntimeException: KubeJS script failed",
+              "failure_kind": "mod_runtime",
+              "file": "crash-2026-06-05_10.00.00-server.txt",
+              "plain_english": "A KubeJS script threw at runtime.",
+              "primary_mod_id": "kubejs",
+              "suspect_mod_id": "kubejs",
+              "time": "2026-06-05T10:00:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "world_nbt_corrupt",
+          "fingerprint": "world_nbt_corrupt|-|java.io.EOFException|-",
+          "first_at": "2026-06-04T08:30:00+01:00",
+          "incident_ids": [],
+          "label": "Corrupt world data",
+          "last_at": "2026-06-04T08:30:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "world",
+              "display_label": "Corrupt world NBT",
+              "exception": "java.io.EOFException: Unexpected end of ZLIB input stream",
+              "failure_kind": "world_nbt_corrupt",
+              "file": "crash-2026-06-04_08.30.00-server.txt",
+              "plain_english": "A region or player NBT file looks corrupt.",
+              "time": "2026-06-04T08:30:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "watchdog_followup",
+          "fingerprint": "watchdog_followup|-|java.lang.Error|-",
+          "first_at": "2026-06-03T15:01:02+01:00",
+          "incident_ids": [
+            "inc-crash-2026-06-03_15.00.00-server.txt"
+          ],
+          "label": "Crash right after a watchdog stop",
+          "last_at": "2026-06-03T15:01:02+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "watchdog",
+              "display_label": "Watchdog follow-up",
+              "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 62.00 seconds",
+              "failure_kind": "watchdog_followup",
+              "file": "crash-2026-06-03_15.01.02-server.txt",
+              "incident_id": "inc-crash-2026-06-03_15.00.00-server.txt",
+              "paired_primary_file": "crash-2026-06-03_15.00.00-server.txt",
+              "plain_english": "Watchdog follow-up after the Create crash.",
+              "time": "2026-06-03T15:01:02+01:00",
+              "watchdog_tick_ms": 62000
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "mod_runtime",
+          "fingerprint": "mod_runtime|create|create|create,neoforge",
+          "first_at": "2026-06-03T15:00:00+01:00",
+          "incident_ids": [
+            "inc-crash-2026-06-03_15.00.00-server.txt"
+          ],
+          "label": "A mod crashed while the server was running",
+          "last_at": "2026-06-03T15:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "mod",
+              "display_label": "Create NPE",
+              "exception": "java.lang.NullPointerException: Cannot invoke \"Object.hashCode()\" because \"o\" is null",
+              "failure_kind": "mod_runtime",
+              "file": "crash-2026-06-03_15.00.00-server.txt",
+              "incident_id": "inc-crash-2026-06-03_15.00.00-server.txt",
+              "plain_english": "Create crashed with a NullPointerException during a tick.",
+              "primary_mod_id": "create",
+              "suspect_mod_id": "create",
+              "time": "2026-06-03T15:00:00+01:00"
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 1
+        },
+        {
+          "count": 1,
+          "failure_kind": "watchdog_pregen",
+          "fingerprint": "watchdog_pregen|squaremap|squaremap|squaremap",
+          "first_at": "2026-06-02T09:00:00+01:00",
+          "incident_ids": [],
+          "label": "The server stopped responding during pregeneration",
+          "last_at": "2026-06-02T09:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "watchdog",
+              "display_label": "Pregen / map stall",
+              "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 120.00 seconds",
+              "failure_kind": "watchdog_pregen",
+              "file": "crash-2026-06-02_09.00.00-server.txt",
+              "plain_english": "Map rendering (squaremap) stalled the server tick.",
+              "stall_mod_id": "squaremap",
+              "suspect_mod_id": "squaremap",
+              "time": "2026-06-02T09:00:00+01:00",
+              "watchdog_tick_ms": 120000
+            }
+          ],
+          "stall_mod_id": "squaremap",
+          "unreviewed": 1
+        },
+        {
+          "count": 5,
+          "failure_kind": "watchdog",
+          "fingerprint": "watchdog|-|java.lang.Error|-",
+          "first_at": "2026-06-01T10:00:00+01:00",
+          "incident_ids": [],
+          "label": "The server stopped responding",
+          "last_at": "2026-06-01T14:00:00+01:00",
+          "members": [
+            {
+              "acknowledged": false,
+              "category": "watchdog",
+              "display_label": "ServerHangWatchdog",
+              "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds",
+              "failure_kind": "watchdog",
+              "file": "crash-2026-06-01_14.00.00-server.txt",
+              "plain_english": "The server tick hung for about a minute.",
+              "time": "2026-06-01T14:00:00+01:00",
+              "watchdog_tick_ms": 60000
+            },
+            {
+              "acknowledged": false,
+              "category": "watchdog",
+              "display_label": "ServerHangWatchdog",
+              "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds",
+              "failure_kind": "watchdog",
+              "file": "crash-2026-06-01_13.00.00-server.txt",
+              "plain_english": "The server tick hung for about a minute.",
+              "time": "2026-06-01T13:00:00+01:00",
+              "watchdog_tick_ms": 60000
+            },
+            {
+              "acknowledged": false,
+              "category": "watchdog",
+              "display_label": "ServerHangWatchdog",
+              "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds",
+              "failure_kind": "watchdog",
+              "file": "crash-2026-06-01_12.00.00-server.txt",
+              "plain_english": "The server tick hung for about a minute.",
+              "time": "2026-06-01T12:00:00+01:00",
+              "watchdog_tick_ms": 60000
+            },
+            {
+              "acknowledged": false,
+              "category": "watchdog",
+              "display_label": "ServerHangWatchdog",
+              "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds",
+              "failure_kind": "watchdog",
+              "file": "crash-2026-06-01_11.00.00-server.txt",
+              "plain_english": "The server tick hung for about a minute.",
+              "time": "2026-06-01T11:00:00+01:00",
+              "watchdog_tick_ms": 60000
+            },
+            {
+              "acknowledged": false,
+              "category": "watchdog",
+              "display_label": "ServerHangWatchdog",
+              "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds",
+              "failure_kind": "watchdog",
+              "file": "crash-2026-06-01_10.00.00-server.txt",
+              "plain_english": "The server tick hung for about a minute.",
+              "time": "2026-06-01T10:00:00+01:00",
+              "watchdog_tick_ms": 60000
+            }
+          ],
+          "stall_mod_id": null,
+          "unreviewed": 5
+        }
+      ],
+      "unreviewed": 16,
+      "unreviewed_groups": 12
+    }
+  },
+  "case": "crash-group-inbox",
+  "kind": "crash_group",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

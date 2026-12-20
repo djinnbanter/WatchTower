@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "backups_live": {
+    "stale_hours": 72.0,
+    "last_backup": {
+      "status": "ok",
+      "age_days": 0.5,
+      "age_hours": 12.0
+    },
+    "status": "ok",
+    "inventory": [
+      {
+        "path": "/srv/backups/world-a.zip",
+        "size_gb": 2.46,
+        "age_days": 0.5
+      },
+      {
+        "path": "/srv/backups/world-b.zip",
+        "size_gb": 2.4,
+        "age_days": 1.5,
+        "verify": {
+          "ok": true,
+          "entries": 41
+        }
+      }
+    ],
+    "inventory_summary": {
+      "file_count": 2,
+      "total_gb": 4.9
+    }
+  },
+  "status": {
+    "status": "warning",
+    "grade": "degraded",
+    "grade_word": "Degraded",
+    "reasons": [
+      {
+        "code": "no_rollup_history",
+        "severity": "warning",
+        "message": "No performance history yet. The grade settles after the server has run for a while.",
+        "tab": "insights"
+      }
+    ],
+    "open_issue_count": 0,
+    "unreviewed_crashes": 0,
+    "needs_you_count": 0,
+    "issues_badge_count": 0,
+    "computed_at": "\u003ctime\u003e"
+  },
+  "backup_external": {
+    "provider": "s3",
+    "status": "ok",
+    "age_hours": 5
+  }
+}

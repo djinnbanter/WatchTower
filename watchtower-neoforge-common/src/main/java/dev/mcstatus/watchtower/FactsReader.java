@@ -1,6 +1,7 @@
 package dev.mcstatus.watchtower;
 
 import dev.mcstatus.watchtower.core.ops.IssuesLiveSchema;
+import dev.mcstatus.watchtower.core.ops.issues.IssueLifecycle;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 
 import com.google.gson.JsonArray;
@@ -14,7 +15,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public final class FactsReader {
     public record IssueSummary(String id, String severity, String message, String detailLine) {
@@ -76,9 +76,7 @@ public final class FactsReader {
             if (status == null || status.isBlank()) {
                 status = IssuesLiveSchema.STATUS_OPEN;
             }
-            String statusLower = status.toLowerCase(Locale.ROOT);
-            if (IssuesLiveSchema.STATUS_RESOLVED.equals(statusLower)
-                    || IssuesLiveSchema.STATUS_SUPPRESSED.equals(statusLower)) {
+            if (!IssueLifecycle.isActiveStatus(status)) {
                 continue;
             }
             String id = stringField(row, IssuesLiveSchema.ID);
@@ -147,7 +145,7 @@ public final class FactsReader {
                 String id = issue.has("id") ? issue.get("id").getAsString() : null;
                 String severity = issue.has("severity") ? issue.get("severity").getAsString() : "info";
                 String message = issue.has("message") ? issue.get("message").getAsString() : "";
-                String detail = "CRASH_REPORT".equals(id) ? crashDetail : null;
+                String detail = "issue.crash.report-waiting".equals(id) ? crashDetail : null;
                 activeList.add(new IssueSummary(id, severity, message, detail));
             }
         }

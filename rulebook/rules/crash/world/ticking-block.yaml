@@ -1,0 +1,23 @@
+# A block entity crashed while the world was ticking it. Not a kind: the result has no type, so the
+# classifier keeps its own kind and this rule only names the block and where it is.
+id: crash.world.ticking-block
+shows_on: crashes
+priority: 60
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.ticking.kind
+      equals: block_entity
+    - fact: crash.ticking.type
+      present: true
+    - fact: crash.ticking.pos
+      present: true
+result:
+  confidence: high
+text:
+  summary: The block `{crash.ticking.type}` at {crash.ticking.pos} crashed while it was running. That is where it happened, which does not prove the cause.
+tests:
+  - must_match: [crash-world-ticking-block]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-world-ticking-near-miss]

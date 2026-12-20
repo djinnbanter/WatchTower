@@ -1,0 +1,149 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — alloyed failed to load. The log says: \"Alloyed (alloyed) encountered an error while dispatching the net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event; java.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385\"\n    → Back up the server first. Then update or temporarily remove mod 'alloyed', and restart.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): fml-alloyed-load.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "facts": {
+  "collection_warnings": [
+   "No log files found — add logs/latest.log for best results."
+  ],
+  "events": [
+   {
+    "detail": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod… (alloyed-3.0.9+1.21.1-neoforge.jar)",
+    "importance": 10,
+    "source": "upload",
+    "time": "2026-06-18T12:00:00.000Z",
+    "type": "crash_report"
+   }
+  ],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "critical",
+   "status_note": "Analyzed from uploaded export (server was not running)."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "NO_LOG_ACTIVITY",
+    "message": "No log activity found in the uploaded files.",
+    "severity": "warning"
+   },
+   {
+    "historical": false,
+    "id": "CRASH_REPORT",
+    "message": "New crash report(s): fml-alloyed-load.txt",
+    "severity": "critical"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [
+    "No log files found — add logs/latest.log for best results."
+   ],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "log_had_activity_in_window": false,
+   "new_crash_reports": [
+    {
+     "description": "Mod loading failures have occurred; consult the issue messages for more details",
+     "display_label": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod… (alloyed-3.0.9+1.21.1-neoforge.jar)",
+     "exception": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed",
+     "failure_detail": "alloyed: java.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385\njava.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385",
+     "failure_message": "Alloyed (alloyed) encountered an error while dispatching the net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event",
+     "file": "fml-alloyed-load.txt",
+     "mod_file": "alloyed-3.0.9+1.21.1-neoforge.jar",
+     "primary_mod_id": "alloyed",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed",
+     "stack_frames": [
+      {
+       "location": "SteelKnifeDispenseBehaviour.java:9",
+       "method": "TRANSFORMER/alloyed@3.0.9+1.21.1/com.molybdenum.alloyed.common.compat.farmersdelight.SteelKnifeDispenseBehaviour.register",
+       "mod_id": "alloyed"
+      }
+     ],
+     "summary": "Mod loading failures have occurred; consult the issue messages for more details",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [
+    {
+     "category": "mod",
+     "confidence": "high",
+     "description": "Mod loading failures have occurred; consult the issue messages for more details",
+     "display_label": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod… (alloyed-3.0.9+1.21.1-neoforge.jar)",
+     "exception": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed",
+     "failure_detail": "alloyed: java.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385\njava.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385",
+     "failure_kind": "mod_load_failed",
+     "failure_message": "Alloyed (alloyed) encountered an error while dispatching the net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event",
+     "file": "fml-alloyed-load.txt",
+     "fix_hints": [
+      "Back up the server first. Then update or temporarily remove mod 'alloyed', and restart."
+     ],
+     "historical": false,
+     "likely_cause": "Mod failed to load",
+     "manual_review": false,
+     "matched_pack_id": "builtin",
+     "mod_file": "alloyed-3.0.9+1.21.1-neoforge.jar",
+     "plain_english": "alloyed failed to load. The log says: \"Alloyed (alloyed) encountered an error while dispatching the net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event; java.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385\"",
+     "primary_mod_id": "alloyed",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed",
+     "rule_id": "crash.mod.load-error",
+     "stack_frames": [
+      {
+       "location": "SteelKnifeDispenseBehaviour.java:9",
+       "method": "TRANSFORMER/alloyed@3.0.9+1.21.1/com.molybdenum.alloyed.common.compat.farmersdelight.SteelKnifeDispenseBehaviour.register",
+       "mod_id": "alloyed"
+      }
+     ],
+     "summary": "Mod loading failures have occurred; consult the issue messages for more details",
+     "suspect_mod_id": "alloyed",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "mod_log_errors": [],
+   "mod_recommendations": [],
+   "startup_profile": {
+    "done_at": null,
+    "errors": [],
+    "phases": [],
+    "slowest": [],
+    "status": "incomplete",
+    "total_sec": null,
+    "warnings": []
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": [
+  "No log files found — add logs/latest.log for best results."
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "[28Nov2026 10:00:02.200] [main/ERROR] [mixin/]: Mixin apply failed examplemod.mixins.json:ExampleMixin from mod othermod -> net.minecraft.world.level.Level\n[28Nov2026 10:00:02.300] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+    ]
+  }
+}

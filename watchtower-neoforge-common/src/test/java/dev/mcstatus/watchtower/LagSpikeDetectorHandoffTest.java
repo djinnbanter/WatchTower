@@ -39,6 +39,7 @@ class LagSpikeDetectorHandoffTest {
     void tearDown() {
         LagSpikeDetector.reset();
         WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.start();
     }
 
     @Test
@@ -137,12 +138,12 @@ class LagSpikeDetectorHandoffTest {
         writeConf();
         writeState(0, 0, 0);
         LagSpikeDetector.seed(server);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         for (int i = 0; i < 3; i++) {
             // The live sample says 90. The incident records the smoothed 80 copied on the tick, as it always has.
             LagSpikeDetector.onLiveSample(server, 20.0, 90.0);
         }
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
 
         assertFalse(playersReadOnWriter.get(),
                 "the writer must not call onlinePlayers() or playerCount()");
@@ -180,7 +181,7 @@ class LagSpikeDetectorHandoffTest {
         for (int i = 0; i < 3; i++) {
             LagSpikeDetector.onLiveSample(server, 20.0, 80.0);
         }
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
 
         JsonObject state = readState();
         assertEquals(0, state.get("lag_breach_streak").getAsInt(),
@@ -205,6 +206,19 @@ class LagSpikeDetectorHandoffTest {
     }
 
     @Test
+    void streakReadsZeroWhenTheLagCheckIsOff() throws Exception {
+        // Behaviour test (T16): replaces the source-text check. A live streak is zeroed once the check is off.
+        ServerContext server = seeded(3, 0, 0);
+        assertEquals(3, LagSpikeDetector.breachStreak(), "the seeded streak is live");
+        Path conf = serverDir.resolve("watchtower").resolve("watchtower.conf");
+        Files.writeString(conf, Files.readString(conf, StandardCharsets.UTF_8)
+                .replace("LAG_INCIDENT_ENABLED=true", "LAG_INCIDENT_ENABLED=false"), StandardCharsets.UTF_8);
+        LagSpikeDetector.refreshConfig(server);
+        LagSpikeDetector.onLiveSample(server, 20.0, 80.0);
+        assertEquals(0, LagSpikeDetector.breachStreak(), "with the lag check off lag.streak_seconds reads 0");
+    }
+
+    @Test
     void lagConfigLoadsOffTheTickAndWaitsForTheTtl() throws Exception {
         LagSpikeDetector.reset();
         writeConf();
@@ -217,6 +231,11 @@ class LagSpikeDetectorHandoffTest {
         Path conf = serverDir.resolve("watchtower").resolve("watchtower.conf");
         Files.writeString(conf, Files.readString(conf, StandardCharsets.UTF_8).replace("MSPT_WARN=50", "MSPT_WARN=70"),
                 StandardCharsets.UTF_8);
+        // The edit has the same length as the old text. The conf store tells a changed file by its mtime and size, and
+        // Linux filesystems stamp mtime in coarse ticks, so two writes a few ms apart can look alike. A person's edit
+        // comes later than that: move the stamp on the way a later edit would.
+        Files.setLastModifiedTime(conf, java.nio.file.attribute.FileTime.fromMillis(
+                Files.getLastModifiedTime(conf).toMillis() + 5_000L));
         LagSpikeDetector.refreshConfigIfStale(server);
         assertEquals(50.0, LagSpikeDetector.config(server).msptWarn(), "no reload inside the 10s window");
         LagSpikeDetector.refreshConfig(server);
@@ -231,9 +250,9 @@ class LagSpikeDetectorHandoffTest {
         ServerContext server = new StubContext(serverDir);
         LagSpikeDetector.failSeedsForTest(new IllegalStateException("state unreadable"), 3);
         LagSpikeDetector.seed(server);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         LagSpikeDetector.onLiveSample(server, 20.0, 10.0);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         JsonObject state = readState();
         assertEquals(1, state.get("lag_healthy_streak").getAsInt(),
                 "a failed seed must not leave detection off, and must not keep the unread streak");
@@ -249,9 +268,9 @@ class LagSpikeDetectorHandoffTest {
         ServerContext server = new StubContext(serverDir);
         LagSpikeDetector.failSeedsForTest(new IllegalStateException("busy for a moment"), 1);
         LagSpikeDetector.seed(server);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         LagSpikeDetector.onLiveSample(server, 20.0, 10.0);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         assertEquals(8, readState().get("lag_healthy_streak").getAsInt(),
                 "one failed read must not throw away the saved streak");
     }
@@ -279,9 +298,9 @@ class LagSpikeDetectorHandoffTest {
         ServerContext server = new StubContext(serverDir);
         LagSpikeDetector.setResolveConfirmDelayForTest(0);
         LagSpikeDetector.seed(server);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         LagSpikeDetector.onLiveSample(server, 20.0, 10.0);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
 
         JsonObject after = JsonParser.parseString(Files.readString(ops, StandardCharsets.UTF_8)).getAsJsonObject();
         assertTrue(after.getAsJsonObject("lag_issues").getAsJsonArray("entries").get(0).getAsJsonObject()
@@ -292,7 +311,7 @@ class LagSpikeDetectorHandoffTest {
         for (int i = 0; i < 5; i++) {
             LagSpikeDetector.onLiveSample(server, 20.0, 10.0);
         }
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         assertEquals(settled, Files.readString(ops, StandardCharsets.UTF_8),
                 "once every issue is resolved the calm path goes back to writing nothing");
     }
@@ -344,11 +363,11 @@ class LagSpikeDetectorHandoffTest {
         ServerContext server = new StubContext(serverDir);
         LagSpikeDetector.setResolveConfirmDelayForTest(0);
         LagSpikeDetector.seed(server);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
 
         // First pass: stamps when the issue cleared. It is not resolved yet.
         LagSpikeDetector.onLiveSample(server, 20.0, 10.0);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         JsonObject stamped = lagEntry(ops);
         assertTrue(stamped.has("resolved_at_epoch"), "the first pass stamps the clear time");
         assertFalse(stamped.get("resolved").getAsBoolean());
@@ -356,7 +375,7 @@ class LagSpikeDetectorHandoffTest {
         // A minute passes (the stamp is moved back instead of waiting).
         writeLagEntry(now - 120);
         LagSpikeDetector.onLiveSample(server, 20.0, 10.0);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         assertTrue(lagEntry(ops).get("resolved").getAsBoolean(),
                 "the first pass must ask for the second one, or the issue stays open until restart");
     }
@@ -371,9 +390,55 @@ class LagSpikeDetectorHandoffTest {
         assertFalse(lagEntry(ops).has("resolved_at_epoch"));
 
         LagSpikeDetector.onLiveSample(server, 20.0, 10.0);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         assertTrue(lagEntry(ops).has("resolved_at_epoch"),
                 "a pinned incident on a calm server must not stay an open lag issue until restart");
+    }
+
+    @Test
+    void aManualPinIsResolvedWhenTheLagCheckIsOff() throws Exception {
+        // RC A8 (tidy-up L89): with LAG_INCIDENT_ENABLED=false the pinned incident's lag issue stayed open for good.
+        ServerContext server = seededWithTheLagCheckOff();
+        JsonObject incident = OpsScanService.buildManualIncident(server, "pin", "manual");
+        OpsScanService.writeIncident(server, incident);
+        Path ops = serverDir.resolve(WatchtowerFiles.ROOT).resolve(WatchtowerFiles.OPS_CACHE_FILENAME);
+        assertFalse(lagEntry(ops).has("resolved_at_epoch"));
+
+        LagSpikeDetector.onLiveSample(server, 20.0, 10.0);
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
+        assertTrue(lagEntry(ops).has("resolved_at_epoch"),
+                "a pinned incident on a calm server resolves even with the lag check off");
+        assertEquals(0, LagSpikeDetector.breachStreak(), "the check stays off: no streak");
+    }
+
+    @Test
+    void aManualPinStaysOpenWhileLaggingWithTheLagCheckOff() throws Exception {
+        ServerContext server = seededWithTheLagCheckOff();
+        JsonObject incident = OpsScanService.buildManualIncident(server, "pin", "manual");
+        OpsScanService.writeIncident(server, incident);
+        Path ops = serverDir.resolve(WatchtowerFiles.ROOT).resolve(WatchtowerFiles.OPS_CACHE_FILENAME);
+
+        for (int i = 0; i < 5; i++) {
+            LagSpikeDetector.onLiveSample(server, 20.0, 400.0);
+        }
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
+        assertFalse(lagEntry(ops).has("resolved_at_epoch"), "a lagging server does not resolve the pin");
+        assertEquals(0, LagSpikeDetector.breachStreak(), "the check stays off: no streak");
+        try (Stream<Path> files = Files.list(serverDir.resolve(WatchtowerFiles.ROOT)
+                .resolve(WatchtowerFiles.INCIDENTS_DIR))) {
+            assertEquals(1, files.filter(p -> p.getFileName().toString().endsWith(".json")).count(),
+                    "the check stays off: no auto incident");
+        }
+    }
+
+    private ServerContext seededWithTheLagCheckOff() throws Exception {
+        ServerContext server = seeded(0, 11, 0);
+        Path conf = serverDir.resolve("watchtower").resolve("watchtower.conf");
+        Files.writeString(conf, Files.readString(conf, StandardCharsets.UTF_8)
+                .replace("LAG_INCIDENT_ENABLED=true", "LAG_INCIDENT_ENABLED=false"), StandardCharsets.UTF_8);
+        LagSpikeDetector.refreshConfig(server);
+        LagSpikeDetector.setResolveConfirmDelayForTest(0);
+        return server;
     }
 
     private Path writeLagEntry(Long resolvedAtEpoch) throws Exception {
@@ -429,7 +494,7 @@ class LagSpikeDetectorHandoffTest {
         writeState(breach, healthy, lastIncident);
         ServerContext server = new StubContext(serverDir);
         LagSpikeDetector.seed(server);
-        WatchtowerDiskWriter.stop();
+        WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         return server;
     }
 
@@ -445,7 +510,7 @@ class LagSpikeDetectorHandoffTest {
             whileHeld.run();
         } finally {
             release.countDown();
-            WatchtowerDiskWriter.stop();
+            WatchtowerDiskWriter.flush(java.time.Duration.ofSeconds(10));
         }
     }
 
@@ -540,7 +605,7 @@ class LagSpikeDetectorHandoffTest {
         }
 
         @Override
-        public boolean runConsoleCommand(String command) {
+        public boolean runSparkCommand(dev.mcstatus.watchtower.runtime.SparkCommand command) {
             return false;
         }
 

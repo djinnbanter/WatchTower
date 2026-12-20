@@ -1,0 +1,33 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "is_verdict": true,
+    "verdict": {
+      "confidence": "medium",
+      "detected_at": "2026-07-28T12:35:00Z",
+      "display_label": "Force-killed from outside the server",
+      "evidence": [],
+      "failure_kind": "external_kill",
+      "fix_hints": [
+        "The server was terminated from outside the JVM with no clean shutdown and no crash report.",
+        "Raise the panel stop / watchdog timeout so a slow world save is not force-killed.",
+        "Check panel logs around the kill time for stop / kill / restart commands."
+      ],
+      "kernel_log_readable": true,
+      "killed_at": "2026-07-28T12:30:00Z",
+      "likely_cause": "Panel watchdog or external force-kill",
+      "plain_english": "The server stopped abruptly with no clean shutdown and no Minecraft crash report. This usually means a hosting panel watchdog, stop timeout, or external SIGKILL terminated the process.",
+      "recent": [],
+      "session_boot_at": "2026-07-28T10:00:00Z",
+      "subtype": "panel_watchdog"
+    }
+  },
+  "case": "external-kill-panel-watchdog-no-evidence",
+  "kind": "external_kill",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

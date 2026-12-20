@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.mod_load_signal": true,
+    "crash.text.combined": "examplemod failed while loading java.lang.nullpointerexception: value is null",
+    "crash.failure_message": "Example Mod (examplemod) encountered an error while dispatching the example setup event",
+    "crash.text.failure": [
+      "java.lang.NullPointerException: value is null"
+    ]
+  }
+}

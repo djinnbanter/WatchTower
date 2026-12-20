@@ -20,7 +20,7 @@ public final class NeoForgeModRuntimeConfig implements ModRuntimeConfig {
         try {
             return WatchtowerConfig.DASHBOARD_BIND_HOST.get();
         } catch (IllegalStateException e) {
-            return "0.0.0.0";
+            return "127.0.0.1";
         }
     }
 
@@ -60,8 +60,9 @@ public final class NeoForgeModRuntimeConfig implements ModRuntimeConfig {
         }
     }
 
+    /** The NeoForge config value. Only the first-start copy into watchtower.conf reads it. */
     @Override
-    public int lookbackHours() {
+    public int tomlLookbackHours() {
         try {
             return WatchtowerConfig.LOOKBACK_HOURS.get();
         } catch (IllegalStateException e) {
@@ -69,8 +70,9 @@ public final class NeoForgeModRuntimeConfig implements ModRuntimeConfig {
         }
     }
 
+    /** The NeoForge config value. Only the first-start copy into watchtower.conf reads it. */
     @Override
-    public boolean incremental() {
+    public boolean tomlIncremental() {
         try {
             return WatchtowerConfig.INCREMENTAL.get();
         } catch (IllegalStateException e) {
@@ -96,8 +98,9 @@ public final class NeoForgeModRuntimeConfig implements ModRuntimeConfig {
         }
     }
 
+    /** The NeoForge config value. Only the first-start copy into watchtower.conf reads it. */
     @Override
-    public int liveRetentionHours() {
+    public int tomlLiveRetentionHours() {
         try {
             return WatchtowerConfig.LIVE_RETENTION_HOURS.get();
         } catch (IllegalStateException e) {

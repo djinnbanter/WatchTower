@@ -1,0 +1,13 @@
+{
+  "route": "/api/mods/configs",
+  "fields": {
+    "files": ["array"],
+    "files[]": ["object"],
+    "files[].has_backup": ["boolean"],
+    "files[].mtime": ["number"],
+    "files[].owner_mod_id": {"types":["string"],"optional":true},
+    "files[].path": ["string"],
+    "files[].secret_hint": ["boolean"],
+    "files[].size": ["number"]
+  }
+}

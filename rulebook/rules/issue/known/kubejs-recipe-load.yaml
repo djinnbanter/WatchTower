@@ -1,0 +1,38 @@
+# KubeJS skipped recipes because the type is unknown or the file is not a JSON object. Comes from the grouped known-issue
+# entry kubejs-recipe-load (rulebook/lists/log-known-issues.yaml), so it is not shown as a script error. One row for all
+# skipped recipes, with a count and the first three ids.
+id: issue.known.kubejs-recipe-load
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.kubejs-recipe-load
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+    - fact: silent_fail.count
+      present: true
+    - fact: silent_fail.examples
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "KubeJS skipped {silent_fail.count:plural:recipe:recipes}"
+  summary: "KubeJS skipped {silent_fail.count:plural:recipe:recipes} because the type is unknown or the file is broken. For example {silent_fail.examples}."
+  fix_steps:
+    - "Back up the server first."
+    - "Install or update the mod that adds this recipe type."
+    - "If you do not need that recipe, remove it from your datapack or KubeJS files."
+tests:
+  - must_match: [known-kubejs-recipe-load]
+  - must_not_match: [known-kubejs-recipe-load-near-miss]

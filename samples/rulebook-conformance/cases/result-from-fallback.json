@@ -1,0 +1,86 @@
+{
+  "name": "result-from-fallback",
+  "rule_yaml": "id: \"crash.conf.mod-fallback\"\nshows_on: \"crashes\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"crash.boot_failed\"\n  equals: true\nresult:\n  type: \"mod-conflict\"\n  mod:\n    from: \"crash.primary_mod_id\"\n    fallback: \"crash.mod_file\"\n  confidence: \"high\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "crash.boot_failed",
+        "type": "YES_NO",
+        "unit": "",
+        "drComputable": true
+      },
+      {
+        "name": "crash.mod_file",
+        "type": "TEXT",
+        "unit": "",
+        "drComputable": true
+      },
+      {
+        "name": "crash.primary_mod_id",
+        "type": "TEXT",
+        "unit": "mod id",
+        "drComputable": true
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/crash/conf/mod-fallback.yaml",
+        "rule": {
+          "id": "crash.conf.mod-fallback",
+          "shows_on": "crashes",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "crash.boot_failed",
+            "equals": true
+          },
+          "result": {
+            "type": "mod-conflict",
+            "mod": {
+              "from": "crash.primary_mod_id",
+              "fallback": "crash.mod_file"
+            },
+            "confidence": "high"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "crash.boot_failed": true,
+    "crash.mod_file": "create.jar"
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[{\"data\":{},\"matchedFacts\":{\"crash.boot_failed\":\"true\"},\"priority\":50,\"result\":{\"confidence\":\"high\",\"mod\":\"create.jar\",\"type\":\"mod-conflict\"},\"ruleId\":\"crash.conf.mod-fallback\",\"rulebookVersion\":\"1\",\"showsOn\":\"crashes\",\"source\":\"OFFICIAL\",\"text\":{\"detail\":\"\",\"fixSteps\":[],\"summary\":\"Conformance summary\",\"title\":\"Conformance title\"}}]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

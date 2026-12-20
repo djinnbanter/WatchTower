@@ -1,0 +1,25 @@
+# An out-of-memory error is in the server log, or the kernel journal shows an out-of-memory kill.
+# This is the old report check OOM. It has no group switch: issue.external.oom is a different, live check.
+id: issue.memory.oom
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: report.memory.oom_in_log
+          equals: true
+        - fact: report.memory.kernel_oom_count
+          above: 0
+    - fact: report.host.memory_steps
+      present: true
+result:
+  severity: critical
+  window: report
+text:
+  title: Ran out of memory
+  summary: Out-of-memory condition detected in logs or kernel journal.
+  fix_steps:
+    - "{report.host.memory_steps}"

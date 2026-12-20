@@ -1,0 +1,46 @@
+# The backup check found no backup. This is the old check BACKUP_NOT_FOUND, in both windows. When the live row is
+# raised, the stale and failed-check rules stay quiet, as the old check returned here before looking at age or
+# files. The live branch reads the local backup check and the external heartbeat, and holds in the same three cases
+# the report branches do. The report branches read the report's own facts, with
+# tracking on: no local archive (unless a fresh external backup hides that), no heartbeat yet when only an
+# external backup is tracked, or a failed external backup with no fresh local one. The report keeps one row per
+# id, the first branch's.
+id: issue.backup.not-found
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - all:
+        - fact: backup.not_found
+          equals: true
+        - fact: backup.not_found_summary
+          present: true
+    - all:
+        - fact: report.backup.tracking
+          equals: true
+        - any:
+            - all:
+                - fact: report.backup.local_status
+                  equals: not_found
+                - fact: report.backup.suppress_local_not_found
+                  equals: false
+            - all:
+                - fact: report.backup.external_status
+                  equals: missing
+                - fact: report.backup.mode
+                  equals: external_only
+            - all:
+                - fact: report.backup.external_status
+                  equals: failed
+                - fact: report.backup.local_fresh
+                  equals: false
+result:
+  severity: warning
+  link: backups
+  window: both
+text:
+  title: No backup found
+  summary: "{backup.not_found_summary}"

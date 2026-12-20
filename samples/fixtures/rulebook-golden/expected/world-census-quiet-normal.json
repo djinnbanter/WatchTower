@@ -1,0 +1,108 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "analyze_no_rollups": {
+      "census_at": "2026-07-29T00:11:58Z",
+      "classifiers": [],
+      "correlated_with_mspt": false,
+      "correlation": {
+        "correlated": false,
+        "minutes": 0
+      },
+      "dimensions": [
+        {
+          "baseline": {
+            "chunks_p95": 0.0,
+            "entities_p50": 0.0,
+            "entities_p95": 0.0,
+            "sample_minutes": 0
+          },
+          "entities": 420,
+          "forced_chunks": 2,
+          "id": "minecraft:overworld",
+          "items": 40,
+          "items_baseline": 40.0,
+          "label": "Overworld",
+          "living": 300,
+          "loaded_chunks": 180,
+          "players": 1,
+          "top_types": [
+            {
+              "count": 80,
+              "type": "minecraft:cow"
+            },
+            {
+              "count": 40,
+              "type": "minecraft:item"
+            }
+          ],
+          "unattended": false
+        }
+      ],
+      "learning": true,
+      "streaks": {}
+    },
+    "rich_baseline_scans": [
+      {
+        "classifiers": [],
+        "scan": 1,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 2,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 3,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 4,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 5,
+        "streaks": {}
+      }
+    ],
+    "thin_baseline_learning_scans": [
+      {
+        "classifiers": [],
+        "scan": 1,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 2,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 3,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 4,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 5,
+        "streaks": {}
+      }
+    ]
+  },
+  "case": "world-census-quiet-normal",
+  "kind": "world_census",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

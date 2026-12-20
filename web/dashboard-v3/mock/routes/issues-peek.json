@@ -1,0 +1,70 @@
+{
+  "lag_issues": [
+    {
+      "id": "lag-2026-10-31-2058",
+      "incident_id": "lag-2026-10-31-2058",
+      "severity": "warning",
+      "resolved": false,
+      "time": "2026-10-31T20:58:00Z",
+      "started_at": "2026-10-31T20:58:00Z",
+      "title": "Dropped items are slowing every tick",
+      "narrative": "Ticks have run slow since 20:58. About 2,200 loose dropped items are piled near the farms.",
+      "players": [],
+      "hints": ["Items are 43% of all entities in the Overworld."],
+      "findings": [
+        { "category": "entities", "kind": "item", "text": "2,200 item entities at chunk -22,73 in the Overworld." },
+        { "category": "ticks", "kind": "mspt", "text": "Tick time rose from 31 ms to 52 ms." }
+      ],
+      "metrics": { "players_online": 27, "tps": 18.8, "mspt": 52 }
+    }
+  ],
+  "mod_issues": [
+    {
+      "id": "jei-duplicate",
+      "mod_id": "jei",
+      "severity": "warning",
+      "resolved": false,
+      "source": "mods_scan",
+      "time": "2026-10-27T07:51:00Z",
+      "title": "Two copies of JEI are in mods/",
+      "narrative": "NeoForge loads only one of the two jars and may pick the old one.",
+      "top_category": "duplicate_jar",
+      "doc_url": "https://modrinth.com/mod/jei",
+      "tech_hint_id": "duplicate_mod_jar",
+      "hints": ["The second jar landed on Tuesday 27 October."],
+      "fix_steps": [
+        "Stop the server at a quiet moment.",
+        "Move jei-1.21.1-neoforge-19.19.1.jar out of mods/.",
+        "Start the server and check that JEI loads once."
+      ]
+    }
+  ],
+  "log_stale": {
+    "active": false,
+    "checked_at": "2026-10-31T21:46:00Z",
+    "gap_minutes": 6,
+    "id": "log-stale",
+    "last_mtime": "2026-10-31T21:40:00Z",
+    "narrative": "No new lines for 6 minutes. The server is still answering, so this is probably a lull.",
+    "severity": "info",
+    "title": "latest.log has gone quiet"
+  },
+  "source": "ops_cache",
+  "stale_report": false,
+  "status": {
+    "computed_at": "2026-10-31T21:46:00Z",
+    "grade": "degraded",
+    "grade_word": "Degraded",
+    "open_issue_count": 7,
+    "needs_you_count": 4,
+    "issues_badge_count": 3,
+    "reasons": [
+      { "code": "low_tps_24h", "message": "48 low-TPS minutes in the last 24h", "severity": "warning", "tab": "insights" },
+      { "code": "mspt_p95_24h", "message": "MSPT p95 58ms exceeds warn threshold", "severity": "warning", "tab": "insights" }
+    ],
+    "status": "warning",
+    "unreviewed_crash_groups": 1,
+    "unreviewed_crashes": 1,
+    "worst_open_severity": "warning"
+  }
+}

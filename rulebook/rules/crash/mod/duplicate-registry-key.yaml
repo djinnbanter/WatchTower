@@ -1,0 +1,28 @@
+# A mod registered the same registry key twice. NeoForge 21.1.237 and newer refuse this; older builds let it pass.
+# Ranks above crash.mod.load-dependency (840), which would otherwise take the boot failure. The key's namespace names the
+# registry's owner, not the mod that added the second entry, so no mod is blamed.
+id: crash.mod.duplicate-registry-key
+shows_on: crashes
+priority: 850
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-mod-duplicate-registry-key]
+  - must_not_match: [crash-duplicate-key-other-near-miss, crash-other-unknown, crash-no-match-clean]
+when:
+  fact: crash.text.scan
+  regex: 'Adding duplicate key .ResourceKey\[[a-z0-9_.:/-]+ / [a-z0-9_.-]+:[a-z0-9_./-]+\]. to registry'
+result:
+  type: mod_runtime
+  confidence: high
+meta:
+  family: mod
+  blame: none
+text:
+  title: A mod registered the same key twice
+  summary: A mod registered the same key twice. The line names the key.
+  fix_steps:
+    - Back up the server first.
+    - The line names the key that was added twice. Two mods, or two copies of one mod, add the same entry. NeoForge 21.1.237 and newer refuse a duplicate key. Older builds let it pass.
+    - If the mods folder has two copies of one mod, remove one. If not, look for another version of the mod in the crash frames, or send the line to its author.

@@ -1,0 +1,57 @@
+# The mod error explainer: one reason, one verdict and one short sentence per mod in mod_log_errors
+# (core/analyze/ModLogExplainer.java). The pages show these words as they are. {mod} is the name of the mod, {count} how many
+# files or lines, {names} the mods the files are for, up to four.
+- name: text.explainer.title.extras_missing_mod
+  text: "Extras for mods you don't have"
+- name: text.explainer.title.leftover_files
+  text: "Leftover files in the mod"
+- name: text.explainer.title.broken_recipe
+  text: "Broken recipe or loot table in the mod"
+- name: text.explainer.title.version_mismatch
+  text: "Two mods disagree on versions"
+- name: text.explainer.title.jar_packaging
+  text: "A file is missing from the mod's jar"
+- name: text.explainer.title.pack_missing_mod
+  text: "A data pack names a mod you don't have"
+- name: text.explainer.title.real_problem
+  text: "Real problem"
+- name: text.explainer.title.client_code
+  text: "Harmless client code"
+- name: text.explainer.verdict.nothing_to_do
+  text: "Nothing to do"
+- name: text.explainer.verdict.tell_author
+  text: "Tell the mod author"
+- name: text.explainer.verdict.fix_this
+  text: "Fix this"
+- name: text.explainer.reason.extras_missing_mod
+  args: [mod, count, names]
+  text: "{mod} ships {count:plural:file:files} for {names}, which you don't have installed. The game skips them."
+- name: text.explainer.reason.extras_missing_mod_any
+  args: [mod, count]
+  text: "{mod} ships {count:plural:file:files} for mods you don't have installed. The game skips them."
+- name: text.explainer.reason.leftover_files
+  args: [mod, count]
+  text: "{mod} has {count:plural:file:files} for items it no longer has. The game skips them."
+- name: text.explainer.reason.broken_recipe
+  args: [mod, count]
+  text: "{count:plural:recipe or loot table:recipes or loot tables} in {mod} could not load. The game skips them and loads the rest."
+- name: text.explainer.reason.version_mismatch
+  args: [mod, names]
+  text: "{mod} names something that {names} does not have. The two versions do not match."
+- name: text.explainer.reason.version_mismatch_any
+  args: [mod]
+  text: "{mod} names something that another installed mod does not have. The two versions do not match."
+- name: text.explainer.reason.jar_packaging
+  args: [mod]
+  text: "{mod} lists a file that its jar does not include. NeoForge skips it and keeps loading."
+- name: text.explainer.reason.pack_missing_mod
+  args: [names]
+  text: "A data pack or script of yours names {names}, which is not installed. Install the mod or fix the file."
+- name: text.explainer.reason.real_problem
+  args: [mod, count]
+  text: "{mod} logged {count:plural:error:errors} at start that WatchTower does not recognise as harmless. Read the line before you decide."
+- name: text.explainer.reason.client_code
+  text: "A mod tried to use code that only exists on a player's computer. The server ignores it."
+- name: text.explainer.names_more
+  args: [names, more]
+  text: "{names} and {more} more"

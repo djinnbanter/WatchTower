@@ -1,0 +1,28 @@
+# The server is slow with 2000 or more entities, view-distance 14 or more and an entity broadcast range of 100 percent or more.
+id: spark.compare.entity-broadcast
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: spark.system.tps_1m
+          below: {limit: limit.spark.tick_tps_warn}
+        - fact: spark.system.mspt_p95_1m
+          above: {limit: limit.spark.tick_mspt_warn}
+    - fact: spark.context.broadcast_pct
+      at_least: 100
+    - fact: spark.context.view_distance
+      at_least: 14
+    - fact: spark.context.world_entities
+      at_least: 2000
+result:
+  verdict: entity_broadcast
+  severity: warning
+  data:
+    family: spark.rec-entity-broadcast
+text:
+  title: Compare a lower entity broadcast range
+  summary: "Suggests testing a lower entity-broadcast-range-percentage."

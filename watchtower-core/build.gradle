@@ -5,7 +5,8 @@ plugins {
 }
 
 group = 'dev.mcstatus.watchtower'
-version = '2.0.6'
+// Same version as the other modules: the nested core jar in the mod jar is named from it.
+version = rootProject.findProperty('mod_version') ?: '1.0.0'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -23,7 +24,7 @@ configurations {
 
 protobuf {
     protoc {
-        artifact = 'com.google.protobuf:protoc:3.25.5'
+        artifact = "com.google.protobuf:protoc:${libs.versions.protobuf.get()}"
     }
     generateProtoTasks {
         all().each { task ->
@@ -43,30 +44,50 @@ configurations {
     yamlRuntime
     // TomlJ for config form editor — shaded to avoid ANTLR clashes.
     tomlRuntime
+    // RE2/J for rulebook regexes (linear time) — shaded and relocated.
+    regexRuntime
 }
 
 dependencies {
-    api 'com.google.code.gson:gson:2.10.1'
-    api 'dev.samstevens.totp:totp:1.7.1'
+    api libs.gson
+    api libs.totp
     // Compile against protobuf; runtime is shaded+relocated into this module's JAR
     // so JPMS mods that shadow com.google.protobuf (e.g. GriefLogger via MySQL) do not break Spark parse.
-    compileOnly 'com.google.protobuf:protobuf-javalite:3.25.5'
-    protobufRuntime 'com.google.protobuf:protobuf-javalite:3.25.5'
-    testImplementation 'com.google.protobuf:protobuf-javalite:3.25.5'
-    compileOnly 'org.yaml:snakeyaml:2.2'
-    yamlRuntime 'org.yaml:snakeyaml:2.2'
-    testImplementation 'org.yaml:snakeyaml:2.2'
-    compileOnly 'org.tomlj:tomlj:1.1.1'
-    tomlRuntime('org.tomlj:tomlj:1.1.1') {
+    compileOnly libs.protobuf.javalite
+    protobufRuntime libs.protobuf.javalite
+    testImplementation libs.protobuf.javalite
+    compileOnly libs.snakeyaml
+    yamlRuntime libs.snakeyaml
+    testImplementation libs.snakeyaml
+    compileOnly libs.tomlj
+    tomlRuntime(libs.tomlj) {
         // Annotations only. NeoForge already ships org.checkerframework.checker.qual as a module;
         // shading a second copy into core makes the dedicated server fail module resolution on boot.
         exclude group: 'org.checkerframework', module: 'checker-qual'
     }
-    testImplementation 'org.tomlj:tomlj:1.1.1'
-    testImplementation platform('org.junit:junit-bom:5.11.4')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    sqliteDriverTest "org.xerial:sqlite-jdbc:${rootProject.property('sqlite_jdbc_version')}"
+    testImplementation libs.tomlj
+    compileOnly libs.re2j
+    regexRuntime libs.re2j
+    testImplementation libs.re2j
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
+    sqliteDriverTest libs.sqlite.jdbc
+}
+
+// Test-only seam into the storage package (R51 T4c). StorageTestHooks lives here, in the same package as the
+// storage classes, so it reaches their package-private controls. Production code carries no test-named API.
+// Core's own tests and the common module's tests put its output on their classpath; the jar never ships it.
+sourceSets {
+    storageHooks {
+        java.srcDir 'src/testFixtures/java'
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+    test {
+        compileClasspath += sourceSets.storageHooks.output
+        runtimeClasspath += sourceSets.storageHooks.output
+    }
 }
 
 // Passes the resolved driver jar and a build-folder native dir to the test JVM (configuration-cache safe).
@@ -94,10 +115,20 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('test', Test).configure {
     useJUnitPlatform()
+    // CollectSupport caches ZoneId.systemDefault() in static formatters, so the whole test JVM must start in UTC for the rulebook golden corpus.
+    systemProperty 'user.timezone', 'UTC'
+    ['rulebook.golden.dir', 'rulebook.narrator.write'].each { k -> if (System.getProperty(k)) { systemProperty k, System.getProperty(k) } }
     jvmArgumentProviders.add(objects.newInstance(SqliteTestArgs).tap {
         driver.from(configurations.sqliteDriverTest)
         nativeDir.set(layout.buildDirectory.dir('sqlite-test-native'))
     })
+    // -PcoreTestForks=N runs the core tests in N JVMs at once (default 1). Every fork gets the same
+    // watchtower.test.nativeDir (Gradle resolves the argument providers once for all forks), so with more than one
+    // fork SqliteTestSupport.nativeDir() adds the fork's org.gradle.test.worker id to it: a shared folder breaks,
+    // because SqliteNativeDir.prepare deletes another fork's half-written .part files and old native libraries.
+    def coreTestForks = Math.max(1, providers.gradleProperty('coreTestForks').map { it as int }.getOrElse(1))
+    maxParallelForks = coreTestForks
+    systemProperty 'watchtower.test.forks', coreTestForks
 }
 
 tasks.named('jar', Jar) {
@@ -116,12 +147,14 @@ tasks.named('shadowJar', com.github.jengelman.gradle.plugins.shadow.tasks.Shadow
     configurations = [
             project.configurations.protobufRuntime,
             project.configurations.yamlRuntime,
-            project.configurations.tomlRuntime
+            project.configurations.tomlRuntime,
+            project.configurations.regexRuntime
     ]
     relocate 'com.google.protobuf', 'dev.mcstatus.watchtower.core.internal.protobuf'
     relocate 'org.yaml.snakeyaml', 'dev.mcstatus.watchtower.core.internal.yaml'
     relocate 'org.tomlj', 'dev.mcstatus.watchtower.core.internal.tomlj'
     relocate 'org.antlr', 'dev.mcstatus.watchtower.core.internal.antlr'
+    relocate 'com.google.re2j', 'dev.mcstatus.watchtower.core.internal.re2j'
     exclude 'module-info.class'
     mergeServiceFiles()
     manifest {
@@ -156,6 +189,163 @@ tasks.named('build') {
     dependsOn tasks.named('shadowJar')
 }
 
+// The built-in rulebook. bundleRulebook checks the repo-root rulebook/ folder (rules, their own tests, header)
+// and packs it to rulebook/builtin.json.gz. It runs from the compiled classes (compileJava), not from
+// 'classes', because 'classes' depends on processResources and processResources depends on this task.
+// The bundle goes to its own generated folder; processResources copies it into build/resources/main.
+def rulebookDirProp = providers.gradleProperty('rulebook.dir')
+        .orElse(rootProject.layout.projectDirectory.dir('rulebook').asFile.absolutePath)
+def rulebookBundleFile = layout.buildDirectory.file('generated/rulebook/rulebook/builtin.json.gz')
+
+def bundleRulebookTask = tasks.register('bundleRulebook', JavaExec) {
+    group = 'build'
+    description = 'Check the rulebook folder and pack it into rulebook/builtin.json.gz (fails on any rule error)'
+    dependsOn tasks.named('compileJava')
+    classpath = files(tasks.named('compileJava').map { it.destinationDirectory },
+            sourceSets.main.resources.srcDirs,
+            configurations.runtimeClasspath, configurations.yamlRuntime, configurations.regexRuntime)
+    mainClass = 'dev.mcstatus.watchtower.core.tools.BundleRulebookMain'
+    workingDir = projectDir
+    systemProperty 'user.timezone', 'UTC'
+    // Declared only when the folder exists. A missing folder must reach BundleRulebookMain, which says so plainly,
+    // instead of stopping on Gradle's own input check.
+    if (new File(rulebookDirProp.get()).isDirectory()) {
+        inputs.dir(rulebookDirProp).withPropertyName('rulebookDir')
+    }
+    outputs.file(rulebookBundleFile).withPropertyName('bundle')
+    doFirst {
+        // A failed check must leave no bundle behind, not a stale one.
+        rulebookBundleFile.get().asFile.delete()
+        args = [rulebookDirProp.get(), rulebookBundleFile.get().asFile.absolutePath]
+    }
+}
+
+tasks.named('processResources') {
+    dependsOn bundleRulebookTask
+    from(bundleRulebookTask.map { rulebookBundleFile.get().asFile.parentFile.parentFile }) {
+        include 'rulebook/builtin.json.gz'
+    }
+}
+
+// The DR viewer ships a copy of the built-in rulebook bundle (web/dr-viewer/rulebook/). This build does not write
+// into web/dr-viewer: a build that edits tracked files in another module dirties the tree on every run. After the
+// rulebook changes, run `node tools/copy-dr-rulebook.mjs` by hand; the gate's hash-rulebook-dr check fails while
+// the copy is out of date.
+
+// An id may leave the shipped list only if a rule names it under replaces. Also checks the id grammar and
+// the right-hand side of id-map.tsv. -PupdateShippedIds adds new ids to rulebook/shipped-ids.txt first.
+// -Prulebook.dir=<folder> points it at another folder (used to prove the check fails).
+def checkRulebookIdsTask = tasks.register('checkRulebookIds', JavaExec) {
+    group = 'verification'
+    description = 'Fail if a shipped rule id disappeared without a replaces, or an id breaks the grammar'
+    dependsOn tasks.named('compileJava')
+    classpath = files(tasks.named('compileJava').map { it.destinationDirectory },
+            sourceSets.main.resources.srcDirs,
+            configurations.runtimeClasspath, configurations.yamlRuntime, configurations.regexRuntime)
+    mainClass = 'dev.mcstatus.watchtower.core.tools.RulebookIdCheck'
+    workingDir = projectDir
+    systemProperty 'user.timezone', 'UTC'
+    def updateShipped = providers.gradleProperty('updateShippedIds').isPresent()
+    doFirst {
+        def a = []
+        if (updateShipped) { a << '--update' }
+        a << rulebookDirProp.get()
+        args = a
+    }
+}
+tasks.named('check') {
+    dependsOn checkRulebookIdsTask
+}
+
+// Publish check for the rulebook folder: loads it, runs every rule against every other rule's samples, times
+// every regex on the largest file under samples/fixtures, and repeats the shipped-id check.
+// -Prulebook.dir=<folder> points it at another folder.
+def rulebookFixturesDir = rootProject.layout.projectDirectory.dir('samples/fixtures').asFile
+def builtinRulebookDir = rootProject.file('rulebook').canonicalFile
+tasks.register('rulebookCheck', JavaExec) {
+    group = 'verification'
+    description = 'Publish check for the rulebook folder (cross samples, regex timing, ids, placeholders)'
+    dependsOn tasks.named('compileJava')
+    classpath = files(tasks.named('compileJava').map { it.destinationDirectory },
+            sourceSets.main.resources.srcDirs,
+            configurations.runtimeClasspath, configurations.yamlRuntime, configurations.regexRuntime)
+    mainClass = 'dev.mcstatus.watchtower.core.tools.RulebookCheck'
+    workingDir = projectDir
+    systemProperty 'user.timezone', 'UTC'
+    // Inputs: the rulebook folder, the fixture tree it times regexes on, and the compiled tool (the classpath).
+    // The stamp is the output, so an unchanged rulebook is up to date instead of rerunning on every build.
+    // Declared only when the folder exists, so a missing folder still reaches RulebookCheck and says so itself.
+    if (new File(rulebookDirProp.get()).isDirectory()) {
+        inputs.dir(rulebookDirProp).withPropertyName('rulebookDir')
+    }
+    if (rulebookFixturesDir.isDirectory()) {
+        inputs.dir(rulebookFixturesDir).withPropertyName('fixturesDir')
+    }
+    def rulebookCheckStamp = layout.buildDirectory.file('rulebook-check/passed.stamp')
+    outputs.file(rulebookCheckStamp).withPropertyName('stamp')
+    doFirst {
+        rulebookCheckStamp.get().asFile.delete()
+    }
+    doLast {
+        def stamp = rulebookCheckStamp.get().asFile
+        stamp.parentFile.mkdirs()
+        stamp.text = 'rulebookCheck passed\n'
+    }
+    doFirst {
+        def folder = new File(rulebookDirProp.get())
+        def fixtures = rulebookFixturesDir
+        File largest = null
+        if (fixtures.isDirectory()) {
+            fixtures.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                if (largest == null || f.length() > largest.length()) { largest = f }
+            }
+        }
+        if (largest == null) {
+            throw new GradleException("No file found under ${fixtures} to time the regexes on.")
+        }
+        args = [folder.absolutePath, new File(folder, 'shipped-ids.txt').absolutePath, largest.absolutePath]
+        // Only the repo's own rulebook/ folder is the built-in book and must carry the lag-line list.
+        if (folder.canonicalFile == builtinRulebookDir) {
+            args = args + ['--builtin']
+        }
+    }
+}
+
+// Packs any rulebook folder to any .json.gz. Used by tools/rulebook/bundle.mjs. Unlike bundleRulebook it does
+// not touch the built-in bundle. -Prulebook.dir=<folder> -Prulebook.out=<file>.
+tasks.register('rulebookBundle', JavaExec) {
+    group = 'build'
+    description = 'Check a rulebook folder and pack it to the file named by -Prulebook.out'
+    dependsOn tasks.named('compileJava')
+    classpath = files(tasks.named('compileJava').map { it.destinationDirectory },
+            sourceSets.main.resources.srcDirs,
+            configurations.runtimeClasspath, configurations.yamlRuntime, configurations.regexRuntime)
+    mainClass = 'dev.mcstatus.watchtower.core.tools.BundleRulebookMain'
+    workingDir = projectDir
+    systemProperty 'user.timezone', 'UTC'
+    outputs.upToDateWhen { false }
+    def outProp = providers.gradleProperty('rulebook.out')
+    doFirst {
+        if (!outProp.isPresent()) {
+            throw new GradleException('Pass -Prulebook.out=<file.json.gz>.')
+        }
+        args = [new File(rulebookDirProp.get()).absolutePath, new File(outProp.get()).absolutePath]
+    }
+}
+
+tasks.register('rulebookGoldenRecord', JavaExec) {
+    group = 'verification'
+    description = 'Record the rulebook golden corpus (writes only with -Drulebook.golden.write=true)'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.mcstatus.watchtower.core.rulebook.RulebookGoldenRecorder'
+    workingDir = projectDir
+    systemProperty 'user.timezone', 'UTC'
+    ['rulebook.golden.write', 'rulebook.golden.dir', 'rulebook.golden.commit'].each { k ->
+        if (System.getProperty(k)) { systemProperty k, System.getProperty(k) }
+    }
+}
+
 tasks.register('sparkAuditFixtures', JavaExec) {
     group = 'verification'
     description = 'Parse Spark example fixtures and write expected-*.json golden files'
@@ -164,4 +354,57 @@ tasks.register('sparkAuditFixtures', JavaExec) {
     mainClass = 'dev.mcstatus.watchtower.core.collect.SparkFixtureAuditor'
     args = [rootProject.projectDir.absolutePath]
     systemProperty 'spark.audit.write', 'true'
+}
+
+// Prints every watchtower.conf key as JSON on stdout. tools/gen-conf-keys.mjs runs it with -q.
+tasks.register('printConfKeys', JavaExec) {
+    group = 'documentation'
+    description = 'Print ConfKeys.ALL as JSON (used by tools/gen-conf-keys.mjs)'
+    dependsOn tasks.named('compileJava')
+    classpath = files(tasks.named('compileJava').map { it.destinationDirectory }, configurations.runtimeClasspath)
+    mainClass = 'dev.mcstatus.watchtower.core.config.ConfKeysJson'
+    outputs.upToDateWhen { false }
+}
+
+// Prints the SQLite table and column layout as JSON on stdout. tools/gen-sqlite-data-map.mjs runs it with -q.
+tasks.register('printSqliteDataMap', JavaExec) {
+    group = 'documentation'
+    description = 'Print the SQLite schema layout as JSON (used by tools/gen-sqlite-data-map.mjs)'
+    dependsOn tasks.named('compileJava')
+    classpath = files(tasks.named('compileJava').map { it.destinationDirectory }, configurations.runtimeClasspath)
+    mainClass = 'dev.mcstatus.watchtower.core.storage.SqliteDataMapJson'
+    jvmArgumentProviders.add(objects.newInstance(DataMapArgs).tap { driver.from(configurations.sqliteDriverTest) })
+    outputs.upToDateWhen { false }
+}
+
+abstract class DataMapArgs implements CommandLineArgumentProvider {
+    @InputFiles
+    @PathSensitive(PathSensitivity.NONE)
+    abstract ConfigurableFileCollection getDriver()
+
+    @Override
+    Iterable<String> asArguments() {
+        return ["-Dwatchtower.dataMap.driverJar=" + driver.singleFile.absolutePath]
+    }
+}
+
+// Writes web/dashboard-archive-2026-12/data/preview-knowledge.json: the server-made words for the Desk preview rows.
+// tools/rulebook/gen-preview.mjs merges that file into the preview data; --check runs this with -PpreviewKnowledgeOut=<tmp>.
+tasks.register('previewKnowledge', JavaExec) {
+    group = 'verification'
+    description = 'Write the preview knowledge lookup (crash words and settings advice) for the Desk preview'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.mcstatus.watchtower.core.analyze.PreviewKnowledgeWriter'
+    workingDir = projectDir
+    systemProperty 'user.timezone', 'UTC'
+    outputs.upToDateWhen { false }
+    def pkData = providers.gradleProperty('previewKnowledgeData').orElse(
+            rootProject.file('web/dashboard-archive-2026-12/data').absolutePath)
+    def pkOut = providers.gradleProperty('previewKnowledgeOut')
+    doFirst {
+        def dataDir = new File(pkData.get()).absolutePath
+        def outFile = pkOut.isPresent() ? pkOut.get() : new File(dataDir, 'preview-knowledge.json').absolutePath
+        args = [dataDir, new File(outFile).absolutePath]
+    }
 }

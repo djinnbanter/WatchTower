@@ -1,0 +1,63 @@
+{
+  "sha256": "34082ffdca55d196d8bcd4c82755636006d7bf05d5c61a9dbca891c63212e17f",
+  "keys": [
+    "analysis_version",
+    "captured_at",
+    "source_file",
+    "source_kind",
+    "source_path",
+    "fresh",
+    "mod_catalog",
+    "window",
+    "platform",
+    "context",
+    "system",
+    "capture",
+    "engine",
+    "mode",
+    "timeline",
+    "threads_analyzed",
+    "call_tree",
+    "top_methods",
+    "deep",
+    "mod_rollups",
+    "mod_hints",
+    "source_rollups",
+    "verdict"
+  ],
+  "sections": {
+    "analysis_version": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "captured_at": "5634e9747eb57e524f1c7f9cf5d6b8792846157932f7471b1de7b57cd12c22ee",
+    "source_file": "e088b39495d9cce114bfa2999faf1b264f5c1ccbbf5e42909af21142fcf473c0",
+    "source_kind": "33dc0d8c40fddaa746328b778dec4447132aa3713262789d7fdafece8a9ff736",
+    "source_path": "e088b39495d9cce114bfa2999faf1b264f5c1ccbbf5e42909af21142fcf473c0",
+    "fresh": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+    "mod_catalog": "8491e82b1803f1092a19bc57f83e01ae91cdc49789824f65e34f49a367dbc4f3",
+    "window": "7b191b232e40848e22cd0d0327b46bb36ba8fe75c29bcd6c21cb7625caa9ef0b",
+    "platform": "328530cd978b2baa909ecd6ed8353766c0b54ac5584541d49b5c295e3151728b",
+    "context": "8c084551ee21d8251d2d098d7cafd03e46623b769e565c51ae93c3a5f5ad77c3",
+    "system": "f99e892bea04844e893f47adc0463de40f5e7c2e3f71787144f24f49c01553d8",
+    "capture": "55f9ce12eb71552a63b16937f89dfa3ddbff4c96b23588cf3ca1f2da2b491dfe",
+    "engine": "50845f3a45dd5f50230ae506ae36cd1f03ee37285cc102066ede810fc57b4cad",
+    "mode": "5f17e83816561dbd8d659774e55f931ac528524973c72ac559daac58cd23f74f",
+    "timeline": "04f5d7d19d0ccb65e17fd3ee6adff16803976ad6a55e1bfb5f0d662302b22293",
+    "threads_analyzed": "dee3bb567f4e6f79f5d4a14d451d316ace016e048846e95faf519377d54b897c",
+    "call_tree": "3c59143ceaf716990aeee8081bc8cd15ef12db19a3db56e00827a8a9ea4efb8e",
+    "top_methods": "b93a8041e1b8434e97fe7c70a8860580fffc68cde30036a8565f53b8817046f4",
+    "deep": "1337cbbb44a771ea8534e6f01d2218ab7adfd67fc52c3e614d3e09fb796ee843",
+    "mod_rollups": "2b196a2162187f42e559a38455fe9b180bf30725c24b3b4c7ce5c50ed00ce555",
+    "mod_hints": "3a37d8e757f35fe7b8861b423c10ae8bc10a629ddb69dd1d99341a20813b6461",
+    "source_rollups": "aef93945dc3f681bba51f8bfff13df1d8f516783bdda7306ae0bf091af935bbd",
+    "verdict": "84930534a5ff47d14c472032c0024d7512ce55821900e9ac05939dce9c1ba626"
+  },
+  "verdict": {
+    "grade": "critical",
+    "headline": "Your server was lagging — start with the findings below",
+    "summary": "TPS 12.0 · typical tick 82 ms · slow ticks (p95) 123 ms · worst tick 778 ms in the last 5 minutes (may have happened before this capture started) · 5 players · 2951 entities"
+  },
+  "enriched_verdict": {
+    "grade": "critical",
+    "headline": "Your server was lagging — start with the findings below",
+    "summary": "TPS 12.0 · typical tick 82 ms · slow ticks (p95) 123 ms · worst tick 778 ms in the last 5 minutes (may have happened before this capture started) · 5 players · 2951 entities"
+  }
+}

@@ -1,0 +1,703 @@
+
+.lg-answer-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.lg-answer-sub {
+  max-width: 46em;
+  font-size: 16px;
+  color: var(--body);
+}
+
+.lg-jump-wrap {
+  margin-top: 8px;
+}
+
+.lg-filebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px var(--sp-ctl-m);
+  padding: var(--sp-ctl-m) var(--sp-panel-x);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.lg-filebar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  min-width: 0;
+}
+
+.lg-bar-main {
+  border-top: 1px solid var(--hair);
+  row-gap: var(--sp-gap-2);
+}
+
+.lg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px var(--sp-ctl-s);
+  padding: var(--sp-ctl-m) var(--sp-panel-x);
+  border-bottom: 1px solid var(--hair);
+}
+
+.lg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-ctl);
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lg-chip:hover {
+  background: rgb(var(--ink-rgb) / 0.05);
+  color: var(--ink);
+}
+
+.lg-chip[aria-pressed='true'] {
+  background: rgb(var(--ink-rgb) / 0.08);
+  border-color: rgb(var(--ink-rgb) / 0.4);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lg-chip-n {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.lg-select {
+  min-height: 40px;
+  padding: 0 34px 0 12px;
+  appearance: none;
+  background: var(--s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23A8A297' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.lg-select-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.lg-tail-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.lg-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 1.5px solid var(--mute);
+}
+
+.lg-live-dot {
+  margin-right: 8px;
+}
+
+.lg-live-dot-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  animation: lg-live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes lg-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+[data-motion='reduce'] .lg-live-dot-on { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lg-live-dot-on { animation: none; }
+}
+
+/* Pattern and column checkboxes: DeskLogs draws an 18 px box in the lantern yellow. */
+.lg-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 15px;
+  color: var(--body);
+  cursor: pointer;
+}
+
+.lg-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--needs-fill);
+  cursor: pointer;
+}
+
+.lg-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 200px;
+}
+
+.lg-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mute);
+  pointer-events: none;
+}
+
+.lg-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px 0 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  background: var(--s2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.lg-search-input::placeholder {
+  color: var(--faint);
+}
+
+.lg-match-count {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--mute);
+  min-width: 64px;
+  white-space: nowrap;
+}
+
+.lg-match-miss {
+  color: var(--serious);
+}
+
+.lg-cols-pop {
+  position: relative;
+}
+
+.lg-cols-summary {
+  list-style: none;
+}
+
+.lg-cols-summary::-webkit-details-marker {
+  display: none;
+}
+
+.lg-cols-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 4;
+  width: 280px;
+  padding: 8px 14px;
+  background: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  box-shadow: 0 20px 40px -20px color-mix(in srgb, black 90%, transparent);
+  display: flex;
+  flex-direction: column;
+}
+
+.lg-cols-menu .lg-check {
+  width: 100%;
+}
+
+.lg-cols-menu .lg-select {
+  width: 100%;
+}
+
+.lg-menu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.lg-menu-head {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.lg-menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Search box, its match count and the two step buttons stay together when the bar wraps. */
+.lg-find {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.lg-find .lg-search-wrap {
+  flex: 1 1 200px;
+}
+
+.lg-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lg-live .k-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lg-live-note {
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.lg-lvl-info {
+  color: var(--faint);
+}
+
+.lg-alert {
+  margin: 0;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 15px;
+  color: var(--serious);
+}
+
+.lg-notice {
+  margin: 0;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--hair);
+  background: rgb(var(--needs-rgb) / 0.06);
+  font-size: 14px;
+  color: var(--body);
+}
+
+.lg-paused {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 8px 24px;
+  border-top: 1px solid var(--needs-line);
+  background: rgb(var(--needs-rgb) / 0.06);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.lg-quiet-btn {
+  min-height: 40px;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.lg-quiet-btn:hover {
+  text-decoration-color: var(--accent-ink);
+}
+
+.lg-meta-line {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px var(--sp-panel-x);
+  border-bottom: 1px solid var(--hair);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.lg-meta-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+/* Fills the window under the page head and controls; the header row below stays put. */
+.lg-scroll {
+  height: calc(100dvh - 300px);
+  min-height: 360px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 40px;
+}
+
+.lg-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--lg-cols, minmax(0, 1fr));
+  gap: 14px;
+  padding: var(--sp-gap-2) var(--sp-panel-x);
+  background: var(--s2);
+  border-bottom: 1px solid var(--hair);
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lg-nowrap .lg-head,
+.lg-nowrap .lg-list {
+  width: max-content;
+  min-width: 100%;
+}
+
+.lg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* A whole log can be tens of thousands of lines: the browser only lays out the ones on screen. */
+.lg-list > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 28px;
+}
+
+/* Every second entry is faintly striped. Error, warning and active tints below win over it. */
+.lg-row--alt {
+  background: var(--row-alt);
+}
+
+/* A 3 px edge marks warn and error rows; the tag in the gutter says which. */
+.lg-item-error {
+  background: rgb(var(--serious-rgb) / 0.07);
+  box-shadow: inset 3px 0 0 var(--serious);
+}
+
+.lg-item-warn {
+  box-shadow: inset 3px 0 0 var(--needs);
+}
+
+.lg-item-active {
+  background: rgb(var(--accent-rgb) / 0.08);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.lg-row {
+  display: grid;
+  grid-template-columns: var(--lg-cols, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  padding: 6px var(--sp-panel-x);
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.lg-col-time {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-col-lvl {
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.9;
+  color: var(--mute);
+}
+
+.lg-lvl-error { color: var(--serious); }
+.lg-lvl-warn { color: var(--needs); }
+
+.lg-col-thread {
+  color: var(--mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-msg {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.lg-msg-chat { color: var(--body); }
+.lg-msg-quiet { color: var(--mute); }
+.lg-item-quiet .lg-col-time,
+.lg-item-quiet .lg-col-thread { color: var(--faint); }
+
+.lg-nowrap .lg-msg {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* The short logger name is a button: hover for the full name, click to copy it. */
+.lg-logger {
+  margin: 0 8px 0 0;
+  padding: 0 4px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-ctl);
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: copy;
+}
+
+.lg-logger:hover,
+.lg-logger:focus-visible {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.lg-count {
+  margin-left: 10px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  background: rgb(var(--ink-rgb) / 0.06);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.lg-count:hover {
+  background: rgb(var(--ink-rgb) / 0.12);
+}
+
+.lg-times {
+  margin: 0 var(--sp-panel-x) var(--sp-gap-2) var(--lg-indent, var(--sp-panel-x));
+  color: var(--mute);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lg-similar {
+  list-style: none;
+  margin: 0 var(--sp-panel-x) var(--sp-gap-2) var(--lg-indent, var(--sp-panel-x));
+  padding: 0;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.lg-similar li {
+  display: flex;
+  gap: var(--sp-gap-3);
+  padding: 2px 0;
+}
+
+.lg-similar li > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lg-similar-time {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-gap-3);
+  padding: var(--sp-gap-2) var(--sp-panel-x);
+  color: var(--mute);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lg-divider::before,
+.lg-divider::after {
+  content: '';
+  height: 1px;
+  background: var(--line);
+}
+
+.lg-divider::before { flex: 0 0 var(--sp-gap-4); }
+.lg-divider::after { flex: 1 1 auto; }
+.lg-divider-start { color: var(--ink); }
+.lg-divider-stop { color: var(--needs); }
+
+.lg-hit {
+  background: rgb(var(--accent-rgb) / 0.3);
+  color: var(--ink);
+  padding: 0 2px;
+  border-radius: var(--radius-ctl);
+}
+
+.lg-hit-active {
+  background: var(--amber);
+  color: var(--on-fill);
+}
+
+.lg-stack {
+  margin: 0 var(--sp-panel-x) var(--sp-gap-3) var(--lg-indent, var(--sp-panel-x));
+  padding: var(--sp-gap-3) var(--sp-ctl-m);
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-ctl);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--faint);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Exception line and mod frames stay bright; JDK, loader and vanilla frames dim. */
+.lg-st-head { color: var(--ink); }
+.lg-st-mod { color: var(--body); }
+.lg-nowrap .lg-stack { white-space: pre; overflow-wrap: normal; }
+
+.lg-st-tag {
+  margin-left: var(--sp-gap-3);
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.lg-st-toggle {
+  margin-top: var(--sp-gap-1);
+  min-height: 32px;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.lg-empty {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 20px 24px;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.lg-footer-note {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+@media (max-width: 720px) {
+  .lg-filebar,
+  .lg-bar,
+  .lg-alert,
+  .lg-notice,
+  .lg-paused,
+  .lg-meta-line,
+  .lg-empty {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .lg-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .lg-msg {
+    flex: 1 0 100%;
+  }
+  .lg-stack {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+  .lg-select {
+    width: 100%;
+  }
+  .lg-search-wrap {
+    flex-basis: 100%;
+  }
+}
+
+/* Board sizes on desktop, 44 px on touch screens. */
+@media (pointer: coarse) {
+  .lg-chip,
+  .lg-select,
+  .lg-check,
+  .lg-quiet-btn,
+  .lg-row-btn,
+  .lg-filebar .k-btn,
+  .lg-bar .k-btn,
+  .lg-meta-line .k-btn,
+  .lg-cols-summary {
+    min-height: 44px;
+  }
+}

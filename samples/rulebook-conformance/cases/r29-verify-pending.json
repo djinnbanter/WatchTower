@@ -1,0 +1,114 @@
+{
+  "name": "r29-verify-pending",
+  "rule_yaml": "# The light check of the newest backup file found it broken or suspicious.\n# This is the old live check BACKUP_VERIFY_FAILED. The row's fingerprint carries the status, so a file that\n# goes from suspicious to broken reopens a reviewed row.\nid: issue.backup.verify-failed\nshows_on: issues\npriority: 80\napplies_to:\n  minecraft: [all versions]\n  loader: [all loaders]\nwhen:\n  all:\n    - any:\n        - fact: backup.status\n          present: false\n        - not:\n            fact: backup.status\n            in: [missing, not_found, unconfigured]\n    - fact: backup.verify_status\n      in: [broken, suspicious]\n    - fact: backup.verify_summary\n      present: true\nresult:\n  severity: warning\n  fingerprint: [backup.verify_status]\ntext:\n  title: Backup file failed its check\n  summary: \"{backup.verify_summary}\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {},
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "backup.status",
+        "type": "TEXT",
+        "unit": "ok/stale/missing/failed",
+        "drComputable": false
+      },
+      {
+        "name": "backup.verify_status",
+        "type": "TEXT",
+        "unit": "broken/suspicious",
+        "drComputable": false
+      },
+      {
+        "name": "backup.verify_summary",
+        "type": "TEXT",
+        "unit": "",
+        "drComputable": false
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/backup/verify-failed.yaml",
+        "rule": {
+          "id": "issue.backup.verify-failed",
+          "shows_on": "issues",
+          "priority": 80,
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "fact": "backup.status",
+                    "present": false
+                  },
+                  {
+                    "not": {
+                      "fact": "backup.status",
+                      "in": [
+                        "missing",
+                        "not_found",
+                        "unconfigured"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "fact": "backup.verify_status",
+                "in": [
+                  "broken",
+                  "suspicious"
+                ]
+              },
+              {
+                "fact": "backup.verify_summary",
+                "present": true
+              }
+            ]
+          },
+          "result": {
+            "severity": "warning",
+            "fingerprint": [
+              "backup.verify_status"
+            ]
+          },
+          "text": {
+            "title": "Backup file failed its check",
+            "summary": "{backup.verify_summary}"
+          }
+        }
+      }
+    ]
+  },
+  "book": {
+    "limits": {},
+    "lists": {}
+  },
+  "facts": {
+    "backup.status": "ok",
+    "backup.verify_status": "pending",
+    "backup.verify_summary": "The backup check is queued."
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[]",
+  "expected_skipped": [],
+  "expected_partial": false
+}

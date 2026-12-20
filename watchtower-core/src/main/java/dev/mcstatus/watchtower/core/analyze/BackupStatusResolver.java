@@ -1,8 +1,9 @@
 package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.collect.ExternalBackupDetector;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.panel.ExternalBackupDetector;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.util.Json;
 
 /**
  * Combines local disk backup scan results with external heartbeat signals.
@@ -59,15 +60,17 @@ public final class BackupStatusResolver {
 
         suppress = suppress && externalConfigured && isExternalFresh(backupExternal);
 
-        boolean localNotFound = lastBackup != null && "not_found".equals(str(lastBackup, "status"));
-        boolean localStale = lastBackup != null && (bool(lastBackup, "stale", false) || "stale".equals(str(lastBackup, "status")));
-        boolean localOk = lastBackup != null && "success".equals(str(lastBackup, "status")) && !localStale;
+        boolean localNotFound = lastBackup != null && "not_found".equals(Json.str(lastBackup, "status", null));
+        boolean localStale = lastBackup != null && (Json.bool(lastBackup, "stale", false) || "stale".equals(Json.str(lastBackup, "status", null)));
+        boolean localOk = lastBackup != null && "success".equals(Json.str(lastBackup, "status", null)) && !localStale;
 
-        boolean extStale = backupExternal != null && bool(backupExternal, "stale", false);
-        boolean extMissing = backupExternal != null && "missing".equals(str(backupExternal, "status"));
-        boolean extFailed = backupExternal != null && "failed".equals(str(backupExternal, "status"));
-        boolean extRunning = backupExternal != null && "running".equals(str(backupExternal, "status"));
-        boolean extOk = backupExternal != null && "success".equals(str(backupExternal, "status")) && !extStale;
+        boolean extRunning = backupExternal != null && "running".equals(Json.str(backupExternal, "status", null));
+        // A running job past its limit carries stale=true so its row can say "may be stuck". That is not an
+        // out-of-date backup, so it is not stale here (R17).
+        boolean extStale = backupExternal != null && Json.bool(backupExternal, "stale", false) && !extRunning;
+        boolean extMissing = backupExternal != null && "missing".equals(Json.str(backupExternal, "status", null));
+        boolean extFailed = backupExternal != null && "failed".equals(Json.str(backupExternal, "status", null));
+        boolean extOk = backupExternal != null && "success".equals(Json.str(backupExternal, "status", null)) && !extStale;
 
         boolean overallOk;
         boolean overallStale;
@@ -76,7 +79,7 @@ public final class BackupStatusResolver {
         switch (mode) {
             case EXTERNAL_ONLY -> {
                 overallOk = extOk || extRunning;
-                overallStale = extStale || ("stale".equals(str(backupExternal, "status")));
+                overallStale = extStale || ("stale".equals(Json.str(backupExternal, "status", null)));
                 overallMissing = extMissing && !extRunning;
             }
             case LOCAL_ONLY -> {
@@ -88,7 +91,7 @@ public final class BackupStatusResolver {
                 overallOk = extOk || extRunning || localOk;
                 // Stale only when no fresh source exists
                 overallStale = !overallOk && (extStale || localStale
-                        || ("stale".equals(str(backupExternal, "status"))));
+                        || ("stale".equals(Json.str(backupExternal, "status", null))));
                 overallMissing = !suppress && localNotFound && !extOk && !extRunning;
                 if (extMissing && !localOk) {
                     overallMissing = true;
@@ -166,28 +169,15 @@ public final class BackupStatusResolver {
         if (backupExternal != null && backupExternal.has("configured")) {
             return backupExternal.get("configured").getAsBoolean();
         }
-        return config != null && ExternalBackupDetector.isConfigured(config);
+        return config != null && ExternalBackupDetector.isConfigured(config.serverDir(), config);
     }
 
     private static boolean isExternalFresh(JsonObject backupExternal) {
         if (backupExternal == null) {
             return false;
         }
-        String status = str(backupExternal, "status");
-        return ("success".equals(status) || "running".equals(status)) && !bool(backupExternal, "stale", false);
+        String status = Json.str(backupExternal, "status", null);
+        return ("success".equals(status) || "running".equals(status)) && !Json.bool(backupExternal, "stale", false);
     }
 
-    private static String str(JsonObject o, String key) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return null;
-        }
-        return o.get(key).getAsString();
-    }
-
-    private static boolean bool(JsonObject o, String key, boolean defaultValue) {
-        if (o == null || !o.has(key) || o.get(key).isJsonNull()) {
-            return defaultValue;
-        }
-        return o.get(key).getAsBoolean();
-    }
 }

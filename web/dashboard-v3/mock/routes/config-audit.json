@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "read_only": false,
+  "source": "server.properties",
+  "path": "server.properties",
+  "updated_at": "2026-10-31T21:45:00Z",
+  "summary": {
+    "fine": 4,
+    "consider": 2,
+    "missing": 0
+  },
+  "jvm": {
+    "advice": "Heap stays near 74% after saves; GC pauses remain healthy at 1.8%.",
+    "flags_profile": "aikar",
+    "java_major": 21,
+    "tab_link": "insights",
+    "tab_params": { "view": "configs" },
+    "verdict": "consider"
+  },
+  "properties": [
+    {
+      "key": "view-distance",
+      "title": "View distance",
+      "value": "10",
+      "value_num": 10,
+      "recommended": "8 to 10",
+      "verdict": "fine",
+      "detail": "Lowered from 16 to 10 on Mon 26 Oct; fits a 14 GB heap with 27 to 34 players.",
+      "tab_link": "insights"
+    },
+    {
+      "key": "simulation-distance",
+      "title": "Simulation distance",
+      "value": "8",
+      "value_num": 8,
+      "recommended": "6 to 8",
+      "verdict": "fine",
+      "detail": "Keeps ticking chunks focused near active players.",
+      "tab_link": "insights"
+    },
+    {
+      "key": "sync-chunk-writes",
+      "title": "Sync chunk writes",
+      "value": "true",
+      "recommended": "true",
+      "verdict": "fine",
+      "detail": "sync-chunk-writes=true is the safe default: it protects the world if the server crashes. Turning it off can make saves faster on a slow disk, but a crash or power cut can then damage chunks. Only consider it if saves are lagging and you take regular backups.",
+      "tab_link": "insights"
+    },
+    {
+      "key": "entity-broadcast-range-percentage",
+      "title": "Entity broadcast range",
+      "value": "100",
+      "value_num": 100,
+      "recommended": "75 to 100",
+      "verdict": "consider",
+      "detail": "Lowering to 80 reduces packet load when many entities sit near farms.",
+      "tab_link": "insights"
+    },
+    {
+      "key": "max-tick-time",
+      "title": "Watchdog max tick time",
+      "value": "60000",
+      "value_num": 60000,
+      "recommended": "60000",
+      "verdict": "fine",
+      "detail": "Matches the 60-second watchdog limit.",
+      "tab_link": "insights"
+    },
+    {
+      "key": "network-compression-threshold",
+      "title": "Network compression threshold",
+      "value": "256",
+      "value_num": 256,
+      "recommended": "256",
+      "verdict": "fine",
+      "detail": "Standard compression threshold for modded servers.",
+      "tab_link": "insights"
+    }
+  ]
+}

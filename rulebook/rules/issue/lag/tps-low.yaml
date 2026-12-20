@@ -1,0 +1,19 @@
+# The overworld TPS was under the TPS warning limit (18 by default) when the report ran.
+# This is the old report check TPS_LOW. The report raises it; the live scan never runs this rule, and no live rule
+# has this id.
+id: issue.lag.tps-low
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: report.lag.tps_now
+  below: {limit: limit.band.tps.warn}
+result:
+  severity: warning
+  link: live
+  window: report
+text:
+  title: TPS is low
+  summary: "Current TPS is {report.lag.tps_now}."

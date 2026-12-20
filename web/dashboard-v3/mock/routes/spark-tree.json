@@ -1,0 +1,302 @@
+{
+  "analysis_version": 2,
+  "source_path": "watchtower/spark-upload/spark-homestead-latest.json",
+  "max_nodes": 250000,
+  "min_share": 0,
+  "returned_nodes": 10,
+  "truncated": false,
+  "tree": {
+    "bounded": true,
+    "max_children_per_node": 25,
+    "max_depth": 18,
+    "max_nodes": 250000,
+    "nodes_emitted": 10,
+    "normalization": "server_thread",
+    "normalization_value": 1000,
+    "query_applied": false,
+    "time_windows": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "truncated": false,
+    "value_unit": "ms",
+    "threads": [
+      {
+        "id": "t-server",
+        "name": "Server thread",
+        "selected": true,
+        "inclusive_weight": 1000,
+        "self_weight": 0,
+        "involvement_pct": 100,
+        "own_pct": 0,
+        "inclusive_by_window": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "self_by_window": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "t-server.0",
+            "parent_id": "t-server",
+            "class": "net.minecraft.server.MinecraftServer",
+            "method": "tickServer",
+            "method_desc": "()V",
+            "mod_id": "minecraft",
+            "inclusive_weight": 880,
+            "self_weight": 60,
+            "involvement_pct": 88,
+            "own_pct": 6,
+            "inclusive_by_window": [
+              169,
+              172,
+              176,
+              180,
+              183
+            ],
+            "self_by_window": [
+              12,
+              12,
+              12,
+              12,
+              12
+            ],
+            "children": [
+              {
+                "id": "t-server.0.0",
+                "parent_id": "t-server.0",
+                "class": "net.minecraft.server.level.ServerLevel",
+                "method": "tick",
+                "method_desc": "()V",
+                "mod_id": "minecraft",
+                "inclusive_weight": 720,
+                "self_weight": 50,
+                "involvement_pct": 72,
+                "own_pct": 5,
+                "inclusive_by_window": [
+                  138,
+                  141,
+                  144,
+                  147,
+                  150
+                ],
+                "self_by_window": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ],
+                "children": [
+                  {
+                    "id": "t-server.0.0.0",
+                    "parent_id": "t-server.0.0",
+                    "class": "net.minecraft.world.level.entity.EntityTickList",
+                    "method": "forEach",
+                    "method_desc": "()V",
+                    "mod_id": "minecraft",
+                    "inclusive_weight": 550,
+                    "self_weight": 20,
+                    "involvement_pct": 55,
+                    "own_pct": 2,
+                    "inclusive_by_window": [
+                      106,
+                      108,
+                      110,
+                      112,
+                      114
+                    ],
+                    "self_by_window": [
+                      4,
+                      4,
+                      4,
+                      4,
+                      4
+                    ],
+                    "children": [
+                      {
+                        "id": "t-server.0.0.0.0",
+                        "parent_id": "t-server.0.0.0",
+                        "class": "net.minecraft.world.entity.item.ItemEntity",
+                        "method": "tick",
+                        "method_desc": "()V",
+                        "mod_id": "minecraft",
+                        "inclusive_weight": 380,
+                        "self_weight": 90,
+                        "involvement_pct": 38,
+                        "own_pct": 9,
+                        "inclusive_by_window": [
+                          73,
+                          74,
+                          76,
+                          78,
+                          79
+                        ],
+                        "self_by_window": [
+                          17,
+                          18,
+                          18,
+                          18,
+                          19
+                        ],
+                        "children": [
+                          {
+                            "id": "t-server.0.0.0.0.0",
+                            "parent_id": "t-server.0.0.0.0",
+                            "class": "net.minecraft.world.entity.item.ItemEntity",
+                            "method": "mergeWithNeighbours",
+                            "method_desc": "()V",
+                            "mod_id": "minecraft",
+                            "inclusive_weight": 290,
+                            "self_weight": 290,
+                            "involvement_pct": 29,
+                            "own_pct": 29,
+                            "inclusive_by_window": [
+                              56,
+                              57,
+                              58,
+                              59,
+                              60
+                            ],
+                            "self_by_window": [
+                              56,
+                              57,
+                              58,
+                              59,
+                              60
+                            ],
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "t-server.0.0.0.1",
+                        "parent_id": "t-server.0.0.0",
+                        "class": "com.simibubi.create.content.contraptions.AbstractContraptionEntity",
+                        "method": "tick",
+                        "method_desc": "()V",
+                        "mod_id": "create",
+                        "inclusive_weight": 140,
+                        "self_weight": 110,
+                        "involvement_pct": 14,
+                        "own_pct": 11,
+                        "inclusive_by_window": [
+                          27,
+                          27,
+                          28,
+                          29,
+                          29
+                        ],
+                        "self_by_window": [
+                          21,
+                          22,
+                          22,
+                          22,
+                          23
+                        ],
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "t-server.0.0.1",
+                    "parent_id": "t-server.0.0",
+                    "class": "net.minecraft.world.level.Level",
+                    "method": "tickBlockEntities",
+                    "method_desc": "()V",
+                    "mod_id": "minecraft",
+                    "inclusive_weight": 120,
+                    "self_weight": 30,
+                    "involvement_pct": 12,
+                    "own_pct": 3,
+                    "inclusive_by_window": [
+                      23,
+                      24,
+                      24,
+                      24,
+                      25
+                    ],
+                    "self_by_window": [
+                      6,
+                      6,
+                      6,
+                      6,
+                      6
+                    ],
+                    "children": [
+                      {
+                        "id": "t-server.0.0.1.0",
+                        "parent_id": "t-server.0.0.1",
+                        "class": "appeng.me.service.GridNode",
+                        "method": "tick",
+                        "method_desc": "()V",
+                        "mod_id": "ae2",
+                        "inclusive_weight": 90,
+                        "self_weight": 90,
+                        "involvement_pct": 9,
+                        "own_pct": 9,
+                        "inclusive_by_window": [
+                          17,
+                          18,
+                          18,
+                          18,
+                          19
+                        ],
+                        "self_by_window": [
+                          17,
+                          18,
+                          18,
+                          18,
+                          19
+                        ],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "t-server.0.1",
+                "parent_id": "t-server.0",
+                "class": "net.minecraft.server.level.ServerChunkCache",
+                "method": "tick",
+                "method_desc": "()V",
+                "mod_id": "minecraft",
+                "inclusive_weight": 80,
+                "self_weight": 80,
+                "involvement_pct": 8,
+                "own_pct": 8,
+                "inclusive_by_window": [
+                  15,
+                  16,
+                  16,
+                  16,
+                  17
+                ],
+                "self_by_window": [
+                  15,
+                  16,
+                  16,
+                  16,
+                  17
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

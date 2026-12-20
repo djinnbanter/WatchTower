@@ -1,0 +1,310 @@
+{
+  "count": 5,
+  "unreviewed": 1,
+  "unreviewed_groups": 1,
+  "scanned_at": "2026-10-31T21:45:00Z",
+  "groups": [
+    {
+      "fingerprint": "mod_runtime|create|create:ContraptionCollider.collideBlocks|create",
+      "copy_commands": [
+        {
+          "label": "Teleport to the spot",
+          "text": "/tp @s 812 64 -2210",
+          "kind": "teleport"
+        }
+      ],
+      "label": "Create contraption ticking crash",
+      "failure_kind": "mod_runtime",
+      "count": 1,
+      "unreviewed": 1,
+      "first_at": "2026-10-30T07:44:12Z",
+      "last_at": "2026-10-30T07:44:12Z",
+      "incident_ids": [],
+      "members": [
+        {
+          "file": "crash-2026-10-30_07.44.12-server.txt",
+          "time": "2026-10-30T07:44:12Z",
+          "acknowledged": false,
+          "title": "A Create contraption crashed the server, and it is still in the world",
+          "display_label": "Ticking entity (Create contraption)",
+          "plain_english": "A moving contraption hit a block it could not handle and stopped the tick. The contraption is still placed, so it can crash the server again when its chunk loads.",
+          "category": "mod_runtime",
+          "failure_kind": "mod_runtime",
+          "confidence_label": "High confidence",
+          "exception": "java.lang.IllegalStateException: Contraption collision on unloaded block",
+          "primary_mod_id": "create",
+          "suspect_mod_id": "create",
+          "mod_file": "create-1.21.1-6.0.6.jar",
+          "stack_frames": [
+            {
+              "method": "com.simibubi.create.content.contraptions.ContraptionCollider.collideBlocks(ContraptionCollider.java:214)",
+              "mod_id": "create",
+              "source": "mod"
+            },
+            {
+              "method": "com.simibubi.create.content.contraptions.AbstractContraptionEntity.tick(AbstractContraptionEntity.java:302)",
+              "mod_id": "create",
+              "source": "mod"
+            }
+          ],
+          "rule_id": "crash.create.contraption_collider",
+          "rule_source": "builtin",
+          "rule_summary": "Create contraption collision threw IllegalStateException while ticking.",
+          "ticking": {
+            "kind": "entity",
+            "type": "create:contraption",
+            "pos": "812 64 -2210",
+            "player": false,
+            "dimension": "minecraft:overworld"
+          },
+          "mod_fix": {
+            "modrinth_compatible_version_number": "6.0.10"
+          },
+          "fix_headline": "Go to 812 64 -2210 and break the contraption controller.",
+          "fix_headline_first": true,
+          "fix_steps": [
+            "Go to 812 64 -2210 and break the contraption controller. Its parts drop as blocks.",
+            "Update Create from 6.0.6 to 6.0.10. Its changelog lists this crash as fixed."
+          ],
+          "fix_hints": [
+            "The ticking entity is a Create contraption at 812 64 -2210.",
+            "Update Create to 6.0.10 after removing the stuck contraption."
+          ],
+          "fix_plan": {
+            "chip_label": "Mod crash",
+            "chip_tone": "danger",
+            "family": "mod",
+            "filters": [
+              "mod"
+            ],
+            "headline": "Go to 812 64 -2210 and break the contraption controller.",
+            "steps": [
+              "Go to 812 64 -2210 and break the contraption controller. Its parts drop as blocks.",
+              "Update Create from 6.0.6 to 6.0.10. Its changelog lists this crash as fixed."
+            ]
+          },
+          "page_file": "crash-2026-10-30_07.44.12-server.html"
+        }
+      ]
+    },
+    {
+      "fingerprint": "host_resource|-|java.lang.OutOfMemoryError|-",
+      "label": "Out of heap memory",
+      "failure_kind": "host_resource",
+      "count": 2,
+      "unreviewed": 0,
+      "first_at": "2026-10-12T20:31:14Z",
+      "last_at": "2026-10-20T21:12:37Z",
+      "incident_ids": [],
+      "members": [
+        {
+          "file": "crash-2026-10-20_21.12.37-server.txt",
+          "time": "2026-10-20T21:12:37Z",
+          "acknowledged": true,
+          "title": "Java ran out of heap memory",
+          "display_label": "Out of heap memory",
+          "plain_english": "The 10 GB heap filled up during busy evening play. Java stopped, and the host restarted the server.",
+          "category": "memory",
+          "failure_kind": "host_resource",
+          "confidence_label": "High confidence",
+          "exception": "java.lang.OutOfMemoryError: Java heap space",
+          "rule_id": "crash.jvm.oom_heap",
+          "rule_source": "builtin",
+          "rule_summary": "JVM threw OutOfMemoryError: Java heap space.",
+          "fix_headline": "Raise the Java heap limit above 10 GB.",
+          "fix_headline_first": true,
+          "fix_steps": [
+            "Raise -Xmx from 10 GB to 14 GB in user_jvm_args.txt.",
+            "Restart the server so the new heap limit takes effect."
+          ],
+          "fix_hints": [
+            "Heap limit was 10 GB at the time of the crash."
+          ],
+          "fix_plan": {
+            "chip_label": "Out of memory",
+            "chip_tone": "danger",
+            "family": "memory",
+            "filters": [
+              "mem"
+            ],
+            "headline": "Raise the Java heap limit above 10 GB.",
+            "steps": [
+              "Raise -Xmx from 10 GB to 14 GB in user_jvm_args.txt.",
+              "Restart the server so the new heap limit takes effect."
+            ]
+          },
+          "page_file": "crash-2026-10-20_21.12.37-server.html"
+        },
+        {
+          "file": "crash-2026-10-12_20.31.14-server.txt",
+          "time": "2026-10-12T20:31:14Z",
+          "acknowledged": true,
+          "title": "Java ran out of heap memory",
+          "display_label": "Out of heap memory",
+          "plain_english": "The 10 GB heap filled up during busy evening play. Java stopped, and the host restarted the server.",
+          "category": "memory",
+          "failure_kind": "host_resource",
+          "confidence_label": "High confidence",
+          "exception": "java.lang.OutOfMemoryError: Java heap space",
+          "rule_id": "crash.jvm.oom_heap",
+          "rule_source": "builtin",
+          "rule_summary": "JVM threw OutOfMemoryError: Java heap space.",
+          "fix_headline": "Raise the Java heap limit above 10 GB.",
+          "fix_headline_first": true,
+          "fix_steps": [
+            "Raise -Xmx from 10 GB to 14 GB in user_jvm_args.txt."
+          ],
+          "fix_hints": [
+            "Heap limit was 10 GB at the time of the crash."
+          ],
+          "fix_plan": {
+            "chip_label": "Out of memory",
+            "chip_tone": "danger",
+            "family": "memory",
+            "filters": [
+              "mem"
+            ],
+            "headline": "Raise the Java heap limit above 10 GB.",
+            "steps": [
+              "Raise -Xmx from 10 GB to 14 GB in user_jvm_args.txt."
+            ]
+          },
+          "page_file": "crash-2026-10-12_20.31.14-server.html"
+        }
+      ],
+      "heap_raised": {
+        "at": "2026-10-21T09:05:00Z",
+        "from_gb": 10,
+        "to_gb": 14
+      }
+    },
+    {
+      "fingerprint": "watchdog_pregen|chunky|org.popcraft.chunky.GenerationTask|chunky",
+      "label": "Server froze during Chunky pregen",
+      "failure_kind": "watchdog_pregen",
+      "stall_mod_id": "chunky",
+      "count": 1,
+      "unreviewed": 0,
+      "first_at": "2026-10-10T04:12:18Z",
+      "last_at": "2026-10-10T04:12:18Z",
+      "incident_ids": [],
+      "members": [
+        {
+          "file": "crash-2026-10-10_04.12.18-server.txt",
+          "time": "2026-10-10T04:12:18Z",
+          "acknowledged": true,
+          "title": "The server froze for 60 seconds while Chunky was generating chunks",
+          "display_label": "Server tick hang (Chunky)",
+          "plain_english": "One tick took longer than the 60 second watchdog limit while Chunky was generating chunks, so the server stopped itself.",
+          "category": "watchdog",
+          "failure_kind": "watchdog_pregen",
+          "confidence_label": "High confidence",
+          "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds",
+          "primary_mod_id": "chunky",
+          "stall_mod_id": "chunky",
+          "mod_file": "Chunky-1.4.27.jar",
+          "stack_frames": [
+            {
+              "method": "org.popcraft.chunky.GenerationTask.run(GenerationTask.java:198)",
+              "mod_id": "chunky",
+              "source": "mod"
+            },
+            {
+              "method": "net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1042)",
+              "source": "mc"
+            }
+          ],
+          "watchdog_tick_ms": 60000,
+          "rule_id": "crash.watchdog.chunky_pregen",
+          "rule_source": "builtin",
+          "rule_summary": "Server thread stalled inside Chunky chunk generation for 60 seconds.",
+          "fix_headline": "Pause Chunky pregeneration or lower its chunk rate during busy hours.",
+          "fix_headline_first": true,
+          "fix_steps": [
+            "Pause Chunky pregeneration or schedule it outside peak hours."
+          ],
+          "fix_hints": [
+            "The stuck thread was inside org.popcraft.chunky.GenerationTask."
+          ],
+          "fix_plan": {
+            "chip_label": "Server hang",
+            "chip_tone": "warning",
+            "family": "hang",
+            "filters": [
+              "hang"
+            ],
+            "headline": "Pause Chunky pregeneration or lower its chunk rate during busy hours.",
+            "steps": [
+              "Pause Chunky pregeneration or schedule it outside peak hours."
+            ]
+          },
+          "page_file": "crash-2026-10-10_04.12.18-server.html"
+        }
+      ]
+    },
+    {
+      "fingerprint": "watchdog|ae2|appeng.me.service.PathingService|ae2",
+      "label": "Server froze while AE2 network rebuilt",
+      "failure_kind": "watchdog",
+      "stall_mod_id": "ae2",
+      "count": 1,
+      "unreviewed": 0,
+      "first_at": "2026-09-26T20:41:55Z",
+      "last_at": "2026-09-26T20:41:55Z",
+      "incident_ids": [],
+      "members": [
+        {
+          "file": "crash-2026-09-26_20.41.55-server.txt",
+          "time": "2026-09-26T20:41:55Z",
+          "acknowledged": true,
+          "title": "The server froze for 60 seconds while a large AE2 network rebuilt",
+          "display_label": "Server tick hang (AE2)",
+          "plain_english": "Rebuilding a split ME network took longer than the 60 second watchdog limit, so the server stopped itself.",
+          "category": "watchdog",
+          "failure_kind": "watchdog",
+          "confidence_label": "High confidence",
+          "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds",
+          "primary_mod_id": "ae2",
+          "stall_mod_id": "ae2",
+          "mod_file": "appliedenergistics2-19.2.1.jar",
+          "stack_frames": [
+            {
+              "method": "appeng.me.service.PathingService.recalculate(PathingService.java:142)",
+              "mod_id": "ae2",
+              "source": "mod"
+            },
+            {
+              "method": "appeng.me.Grid.tick(Grid.java:411)",
+              "mod_id": "ae2",
+              "source": "mod"
+            }
+          ],
+          "watchdog_tick_ms": 60000,
+          "rule_id": "crash.watchdog.ae2_pathing",
+          "rule_source": "builtin",
+          "rule_summary": "Server thread stalled inside AE2 PathingService for 60 seconds.",
+          "fix_headline": "Break very large ME networks into smaller subnets with P2P tunnels.",
+          "fix_headline_first": true,
+          "fix_steps": [
+            "Check the ME network at base and split large storage loops into subnets."
+          ],
+          "fix_hints": [
+            "The stuck thread was inside appeng.me.service.PathingService."
+          ],
+          "fix_plan": {
+            "chip_label": "Server hang",
+            "chip_tone": "warning",
+            "family": "hang",
+            "filters": [
+              "hang"
+            ],
+            "headline": "Break very large ME networks into smaller subnets with P2P tunnels.",
+            "steps": [
+              "Check the ME network at base and split large storage loops into subnets."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

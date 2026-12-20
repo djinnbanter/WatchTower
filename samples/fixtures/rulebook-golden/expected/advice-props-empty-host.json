@@ -1,0 +1,56 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "server_properties",
+    "result": [
+      {
+        "band": "6–10",
+        "detail": "View distance 10 matches the adaptive target for this capture.",
+        "drivers": [],
+        "key": "view-distance",
+        "recommended": "10",
+        "title": "View distance",
+        "value": "10",
+        "verdict": "fine"
+      },
+      {
+        "band": "4–8",
+        "detail": "Simulation distance 10 is fine. The usual range is 4–8.",
+        "drivers": [],
+        "key": "simulation-distance",
+        "recommended": "10",
+        "title": "Simulation distance",
+        "value": "10",
+        "verdict": "fine"
+      },
+      {
+        "band": "true",
+        "detail": "sync-chunk-writes=true is the safe default: it protects the world if the server crashes. Turning it off can make saves faster on a slow disk, but a crash or power cut can then damage chunks. Only consider it if saves are lagging and you take regular backups.",
+        "drivers": [],
+        "key": "sync-chunk-writes",
+        "recommended": "true",
+        "title": "Sync chunk writes",
+        "value": "true",
+        "verdict": "fine"
+      },
+      {
+        "band": "60000 or -1",
+        "detail": "Watchdog headroom looks fine for modded dedicated servers.",
+        "drivers": [],
+        "key": "max-tick-time",
+        "recommended": "60000",
+        "title": "Max tick time",
+        "value": "60000",
+        "verdict": "fine"
+      }
+    ]
+  },
+  "case": "advice-props-empty-host",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

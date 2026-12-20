@@ -1,0 +1,32 @@
+# The loader says a mod failed to load, and no rule above proved why. The row names the mod only when the log names it as
+# failed, and repeats the loader's own words. Nothing about a missing mod is said.
+# A config event while the server unloads or reloads its configs is not a failed load, so the rule stays out.
+# Script text goes to crash.mod.load-script, which ranks just below.
+id: crash.mod.load-error
+shows_on: crashes
+priority: 835
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.mod_load_signal
+      equals: true
+    - not:
+        fact: crash.text.combined
+        regex: 'kubejs|\bscripts?\b|\.js\b'
+    - not:
+        fact: crash.text.failure
+        regex: 'ModConfigEvent\$(?:Unloading|Reloading)'
+result:
+  type: mod_load_failed
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A mod failed to load, and no known cause was proven.
+tests:
+  - must_match: [crash-mod-load-dependency, crash-mod-load-error, crash-mod-load-script-near-miss]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]
+  - must_not_match_rule:
+      - { sample: crash-mod-load-error-config-near-miss, rule: crash.mod.load-error }

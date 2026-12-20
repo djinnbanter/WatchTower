@@ -1,0 +1,70 @@
+/* Settings > About: three cards (WatchTower, This server, Rulebook). */
+
+/* ---- Rulebook card ---- */
+/* The heading takes focus only from a link to the rulebook (tabindex -1, never a Tab stop), so the jump draws no ring. */
+.rb-card .en-h[tabindex='-1']:focus { outline: none; }
+.rb-sw { display: inline-flex; align-items: center; gap: 12px; }
+.rb-sw-label { font-size: 14px; color: var(--mute); }
+.rb-lead { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.rb-version { font-family: var(--font-mono); font-size: 28px; font-weight: 600; line-height: 1.15; color: var(--ink); overflow-wrap: anywhere; }
+.rb-meta { font-size: 15px; color: var(--body); }
+.rb-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.rb-meta-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rb-meta-row > button { flex: none; }
+.rb-lead > .en-err { margin: 4px 0 0; }
+.rb-meta-muted { color: var(--mute); }
+.rb-meta-serious { color: var(--serious); font-weight: 600; }
+.rb-status:empty { display: none; }
+.rb-status { margin-top: var(--sp-gap-3); }
+.rb-adv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 40px; align-items: start; padding-top: 6px; }
+.rb-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0 24px; }
+.rb-facts > div { padding: 8px 0; border-top: 1px solid var(--hair); min-width: 0; }
+.rb-facts dt { font-size: 14px; color: var(--mute); }
+.rb-facts dd { margin: 2px 0 0; font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.rb-acts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.rb-act { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 14px; }
+.rb-act-help { font-size: 14px; color: var(--mute); }
+.rb-viewonly { margin: 8px 0 0; }
+.rb-pin-block { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.rb-pin-text { flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rb-pin-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.rb-pin-help { font-size: 14px; color: var(--mute); }
+.rb-pin { margin: 0; display: flex; align-items: center; gap: 8px; }
+.rb-pin-input { width: 180px; min-height: 36px; font-family: var(--font-body); font-size: 15px; }
+.rb-pin-err { flex: 1 1 100%; margin: 0; }
+
+/* ---- Cards ---- */
+.ab-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.ab-wide { grid-column: 1 / -1; min-width: 0; }
+.ab-card { min-width: 0; }
+.ab-ver { font-family: var(--font-mono); font-weight: 500; color: var(--body); }
+.ab-bind { margin: 16px 24px 4px; }
+.ab-facts { margin: 0; padding: 6px 24px 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.ab-facts > div { padding: 10px 0; border-top: 1px solid var(--hair); min-width: 0; }
+.ab-facts > div:nth-child(-n + 2) { border-top: 0; }
+.ab-facts dt { font-size: 14px; color: var(--mute); }
+.ab-facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.ab-setup { padding: 14px 24px 16px; border-top: 1px solid var(--hair); }
+.ab-setup-row { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.ab-setup-row > span { flex: 1 1 240px; font-size: 14px; color: var(--mute); }
+.ab-setup .st-warn { margin-top: 10px; }
+
+@media (max-width: 900px) {
+  .ab-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .rb-adv { grid-template-columns: minmax(0, 1fr); }
+  .rb-act { grid-template-columns: minmax(0, 1fr); }
+  .ab-facts { padding: 6px 16px 14px; }
+  .ab-facts > div:nth-child(2) { border-top: 1px solid var(--hair); }
+  .ab-bind { margin: 12px 16px 4px; }
+  .ab-setup { padding: 12px 16px 14px; }
+}
+@media (max-width: 420px) {
+  .ab-facts { grid-template-columns: minmax(0, 1fr); }
+  .ab-facts > div:nth-child(2) { border-top: 1px solid var(--hair); }
+  .rb-pin { flex: 1 1 100%; }
+  .rb-pin-input { flex: 1 1 auto; width: auto; min-width: 0; }
+  .rb-version { font-size: 24px; }
+  .rb-meta-row { flex-wrap: wrap; }
+}

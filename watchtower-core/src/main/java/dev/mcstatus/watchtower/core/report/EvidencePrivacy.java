@@ -5,7 +5,11 @@ import com.google.gson.JsonObject;
 public enum EvidencePrivacy {
     REDACTED(
             "redacted",
-            "Privacy: text artifacts are redacted (secrets, IPs, UUIDs). Spark profiles are binary and unredacted."),
+            "Privacy: text artifacts are redacted (secrets, IPs, UUIDs). Spark profiles are binary and are never included."),
+    /** The DR bundle: text is redacted, raw database copies under storage/ are not. */
+    DR_REDACTED(
+            "redacted",
+            "Privacy: text files are redacted (secrets, IPs, UUIDs). Database copies under storage/ are not redacted; the note beside them lists them."),
     RAW(
             "raw",
             "Privacy: these files were not scrubbed. They can contain player addresses. A support pack from the dashboard is the one to share.");

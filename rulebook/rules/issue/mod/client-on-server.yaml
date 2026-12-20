@@ -1,0 +1,31 @@
+# A mod for the game client is on the dedicated server and did not fail: plain information, nothing to fix. When the log or a
+# crash proves that the mod failed, the mod makes no facts here and the rows of that failure tell it. This is the old live check
+# CLIENT_ON_SERVER:<mod>: one row per mod. The switch is CLIENT_ON_SERVER_ISSUES_ENABLED. The mod list can leave a
+# mod out of this check.
+id: issue.mod.client-on-server
+group: CLIENT_ON_SERVER_ISSUES_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: mod.side_bucket
+      equals: likely_removable
+    - fact: mod.side_confidence
+      equals: high
+    - fact: mod.client.summary
+      present: true
+    - fact: mod.client.advice
+      present: true
+result:
+  severity: info
+  link: mods.client
+  key_suffix: [mod.id]
+text:
+  title: Client-only mod on the server
+  summary: "{mod.client.summary}"
+  fix_steps:
+    - "No fix is needed. Mods → Overview (Client filter) shows this mod."
+    - "{mod.client.advice}"

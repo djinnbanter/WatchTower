@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "examplelib"
+    ],
+    "crash.text.scan": [
+      "Exception in thread \"main\" java.lang.module.ResolutionException: Modules com.example.shadedjson and examplelib export package com.example.shadedjson.impl to module examplemod\n\tat java.base/java.lang.module.Resolver.resolveFail(Unknown Source)"
+    ]
+  }
+}

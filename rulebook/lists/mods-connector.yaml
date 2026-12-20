@@ -1,0 +1,2 @@
+- name: list.mods.connector
+  items: [connector, connectormod]

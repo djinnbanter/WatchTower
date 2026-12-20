@@ -1,0 +1,18 @@
+# An unreviewed crash is newer than the lookback window.
+id: advice.restart.recent-crash
+shows_on: advice
+priority: 200
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.crash_within_lookback
+  equals: true
+result:
+  verdict: recent_crash
+  severity: warning
+  data:
+    family: restart.crash
+text:
+  title: A recent crash is unreviewed
+  summary: "A crash inside the lookback window has not been reviewed."

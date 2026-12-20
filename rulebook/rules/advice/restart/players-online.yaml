@@ -1,0 +1,18 @@
+# At least one player is online.
+id: advice.restart.players-online
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.players_online
+  above: 0
+result:
+  verdict: players_online
+  severity: info
+  data:
+    family: restart.players
+text:
+  title: Players are online
+  summary: "Players are connected, so a restart would drop them."

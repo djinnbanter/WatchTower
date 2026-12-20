@@ -1,0 +1,173 @@
+{
+  "schema": "legacy-kind-map-v1",
+  "note": "Read-time map for crash rows stored before R10. Stored files are never rewritten. Shared by LegacyKindMapTest (Java) and tools/test-legacy-kind-map.mjs (DR).",
+  "rows": [
+    {
+      "name": "oom_bare",
+      "kind": "oom",
+      "expected": "host_resource"
+    },
+    {
+      "name": "oom_with_rule_id",
+      "kind": "oom",
+      "rule_id": "crash.host.oom",
+      "expected": "host_resource"
+    },
+    {
+      "name": "mod_load_bare",
+      "kind": "mod_load",
+      "expected": "mod_load_dependency"
+    },
+    {
+      "name": "mod_load_blank_rule_id",
+      "kind": "mod_load",
+      "rule_id": "  ",
+      "expected": "mod_load_dependency"
+    },
+    {
+      "name": "mod_load_with_rule_id",
+      "kind": "mod_load",
+      "rule_id": "crash.mod_load.example",
+      "expected": "unknown"
+    },
+    {
+      "name": "mod_load_with_old_matched_rule_id",
+      "kind": "mod_load",
+      "matched_rule_id": "mypack/x",
+      "expected": "unknown"
+    },
+    {
+      "name": "mod_load_blank_rule_id_then_old_matched_rule_id",
+      "kind": "mod_load",
+      "rule_id": "",
+      "matched_rule_id": "mypack/x",
+      "expected": "unknown"
+    },
+    {
+      "name": "mod_load_blank_old_matched_rule_id",
+      "kind": "mod_load",
+      "matched_rule_id": " ",
+      "expected": "mod_load_dependency"
+    },
+    {
+      "name": "keeps_mod_runtime",
+      "kind": "mod_runtime",
+      "expected": "mod_runtime"
+    },
+    {
+      "name": "keeps_mod_load_failed",
+      "kind": "mod_load_failed",
+      "expected": "mod_load_failed"
+    },
+    {
+      "name": "keeps_mod_load_dependency",
+      "kind": "mod_load_dependency",
+      "expected": "mod_load_dependency"
+    },
+    {
+      "name": "keeps_mod_load_script",
+      "kind": "mod_load_script",
+      "expected": "mod_load_script"
+    },
+    {
+      "name": "keeps_mod_load_mixin",
+      "kind": "mod_load_mixin",
+      "expected": "mod_load_mixin"
+    },
+    {
+      "name": "keeps_mod_load_mixin_conflict",
+      "kind": "mod_load_mixin_conflict",
+      "expected": "mod_load_mixin_conflict"
+    },
+    {
+      "name": "keeps_mod_load_duplicate",
+      "kind": "mod_load_duplicate",
+      "expected": "mod_load_duplicate"
+    },
+    {
+      "name": "keeps_mod_load_config",
+      "kind": "mod_load_config",
+      "expected": "mod_load_config"
+    },
+    {
+      "name": "keeps_mod_load_asset",
+      "kind": "mod_load_asset",
+      "expected": "mod_load_asset"
+    },
+    {
+      "name": "keeps_mod_load_worldgen",
+      "kind": "mod_load_worldgen",
+      "expected": "mod_load_worldgen"
+    },
+    {
+      "name": "keeps_mod_load_compat",
+      "kind": "mod_load_compat",
+      "expected": "mod_load_compat"
+    },
+    {
+      "name": "keeps_mod_load_ecosystem",
+      "kind": "mod_load_ecosystem",
+      "expected": "mod_load_ecosystem"
+    },
+    {
+      "name": "keeps_platform_mismatch",
+      "kind": "platform_mismatch",
+      "expected": "platform_mismatch"
+    },
+    {
+      "name": "keeps_env_lock",
+      "kind": "env_lock",
+      "expected": "env_lock"
+    },
+    {
+      "name": "keeps_world_nbt_corrupt",
+      "kind": "world_nbt_corrupt",
+      "expected": "world_nbt_corrupt"
+    },
+    {
+      "name": "keeps_watchdog",
+      "kind": "watchdog",
+      "expected": "watchdog"
+    },
+    {
+      "name": "keeps_watchdog_followup",
+      "kind": "watchdog_followup",
+      "expected": "watchdog_followup"
+    },
+    {
+      "name": "keeps_watchdog_pregen",
+      "kind": "watchdog_pregen",
+      "expected": "watchdog_pregen"
+    },
+    {
+      "name": "keeps_host_resource",
+      "kind": "host_resource",
+      "expected": "host_resource"
+    },
+    {
+      "name": "keeps_external_kill",
+      "kind": "external_kill",
+      "expected": "external_kill"
+    },
+    {
+      "name": "keeps_loader",
+      "kind": "loader",
+      "expected": "loader"
+    },
+    {
+      "name": "keeps_unknown",
+      "kind": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "keeps_unlisted_kind",
+      "kind": "something_new",
+      "expected": "something_new"
+    },
+    {
+      "name": "null_kind",
+      "kind": null,
+      "expected": null
+    }
+  ]
+}

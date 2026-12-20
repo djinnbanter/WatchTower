@@ -1,0 +1,7 @@
+---- Minecraft Crash Report ----
+Description: Ticking entity
+
+java.lang.NullPointerException: Cannot invoke "Object.toString()" because "x" is null
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.MapDecoder$$Lambda/0x000071e75f9e0450.apply(Unknown Source)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel$$Lambda/0x000071e75f9e0450.accept(Unknown Source)
+	at TRANSFORMER/supermartijn642configlib@1.1.8/com.supermartijn642.configlib.toml.TomlConfigFile$$Lambda/0x00007f590d7a4f48.run(Unknown Source)

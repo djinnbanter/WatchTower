@@ -1,0 +1,21 @@
+{
+  "route": "/api/mods/mutate/backups",
+  "fields": {
+    "backups": ["array"],
+    "backups[]": {"types":["object"],"optional":true,"source":"live"},
+    "backups[].actor_id": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].actor_name": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].backup_id": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].created_at": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].from_version": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].jar_basename": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].job_id": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].kind": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].mod_id": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].relative_dir": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].sha512": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].swapped_in_basename": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].swapped_in_sha256": {"types":["string"],"optional":true,"source":"live"},
+    "backups[].to_version": {"types":["string"],"optional":true,"source":"live"}
+  }
+}

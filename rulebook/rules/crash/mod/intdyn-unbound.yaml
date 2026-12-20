@@ -1,0 +1,38 @@
+# An unbound registry value (any mod, any registry). The mod is usually not the cause: an earlier load error leaves the registry entry empty.
+# Ranks above crash.mod.load-dependency (840), which would otherwise take it. No mod is blamed.
+# A minecraft: value is not matched: the text says another mod failed earlier, which a vanilla value does not show.
+# Only the unquoted form ("unbound value: ResourceKey[") is this cascade. The quoted form that FeatureSorter throws for a
+# placed feature a biome lists is crash.mod.worldgen-feature-cycle (LL5 Patch 5).
+# meta.category makes the row narrate from the title, summary and fix steps below (LL5 Seam 1).
+id: crash.mod.intdyn-unbound
+shows_on: crashes
+priority: 845
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+tests:
+  - must_match: [crash-intdyn-unbound]
+  - must_not_match: [crash-unbound-value-other-near-miss, crash-unbound-vanilla-near-miss, crash-other-unknown, crash-no-match-clean]
+when:
+  all:
+    - fact: crash.text.scan
+      regex: 'Trying to access unbound value:\s*ResourceKey\[[a-z0-9_.:/-]+\s*/\s*[a-z0-9_.-]+:'
+    - not:
+        fact: crash.text.scan
+        regex: 'Trying to access unbound value:\s*ResourceKey\[[a-z0-9_.:/-]+\s*/\s*minecraft:'
+result:
+  type: mod_runtime
+  confidence: medium
+meta:
+  family: mod
+  category: mod
+  blame: none
+text:
+  title: A registry value was never registered
+  summary: A registry value was used before it was registered. This error often comes from another mod that failed to load earlier. It can also come from the mod that read the value.
+  fix_steps:
+    - Back up the server first.
+    - Look for the first error earlier in the log or the crash report and fix that mod first. This line is often only a side effect of it.
+    - If ModernFix is installed, update it, and update the mod named in the line and its library mod together (for example Integrated Dynamics with CyclopsCore). Mismatched versions leave entries like this empty.
+    - If there is no earlier error, find the mod that asked for the value in the stack. Update it, or go back to the version that worked before, and check the mod named in the line is the version it was built for.
+    - To narrow it down, test on a copy of the server and remove one mod at a time.

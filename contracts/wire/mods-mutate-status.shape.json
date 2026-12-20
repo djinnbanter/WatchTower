@@ -1,0 +1,17 @@
+{
+  "route": "/api/mods/mutate/status",
+  "fields": {
+    "actor": {"types":["string"],"optional":true},
+    "actor_id": {"types":["string"],"optional":true},
+    "busy": ["boolean"],
+    "job_id": {"types":["string"],"optional":true},
+    "kind": {"types":["string"],"optional":true},
+    "live_server": ["boolean"],
+    "mod_id": {"types":["string"],"optional":true},
+    "needs_restart": ["boolean"],
+    "needs_restart_detail": ["object"],
+    "needs_restart_detail.active": ["boolean"],
+    "needs_restart_detail.jars": ["array"],
+    "state": {"types":["string"],"optional":true}
+  }
+}

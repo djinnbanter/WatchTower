@@ -79,4 +79,19 @@ class SessionManagerTest {
         assertNotNull(sessions.get(mine.sessionId()));
         assertNull(sessions.get(theirs.sessionId()));
     }
+
+    @Test
+    void sweepExpiredRemovesOld() throws Exception {
+        SessionManager sessions = new SessionManager(new AuthKeyStore(tempDir.resolve(".auth-key")));
+        SessionManager.SessionState shortLived = sessions.createSession(
+                "acc_1", "a", AccountRole.OWNER, false, false, true, 10);
+        SessionManager.SessionState longLived = sessions.createSession(
+                "acc_2", "b", AccountRole.VIEWER, false, false, true, 3600);
+
+        assertEquals(0, sessions.sweepExpired(java.time.Instant.now()));
+        assertEquals(1, sessions.sweepExpired(java.time.Instant.now().plusSeconds(60)));
+        assertEquals(0, sessions.sweepExpired(java.time.Instant.now().plusSeconds(60)));
+        assertNull(sessions.get(shortLived.sessionId()));
+        assertNotNull(sessions.get(longLived.sessionId()));
+    }
 }

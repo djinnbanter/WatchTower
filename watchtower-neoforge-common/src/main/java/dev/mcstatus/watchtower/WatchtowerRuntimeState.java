@@ -2,14 +2,31 @@ package dev.mcstatus.watchtower;
 
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.collect.ModMutateJob;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.runtime.JobExecutorFactory;
+import dev.mcstatus.watchtower.runtime.Jobs;
+import dev.mcstatus.watchtower.runtime.JobsStopped;
+import dev.mcstatus.watchtower.runtime.Owner;
+import dev.mcstatus.watchtower.runtime.SingleFlight;
+import org.slf4j.LoggerFactory;
 
+import java.time.Clock;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.function.Consumer;
 
 public final class WatchtowerRuntimeState {
+    /** The message a lock ends with when the server stopped before its work ran or finished. */
+    public static final String STOPPED_MESSAGE = "Interrupted because the server stopped.";
+
+    private volatile Jobs jobs;
     private volatile Instant lastReportStarted;
     private volatile Instant lastReportFinished;
     private volatile boolean lastReportSuccess;
@@ -120,15 +137,30 @@ public final class WatchtowerRuntimeState {
     }
 
     /**
-     * Best-effort clear of discovery/report busy flags when the server stops or unbinds
-     * mid-audit. Idempotent. Does not write a successful last-report result.
+     * Best-effort clear of the report, discovery, Modrinth scan and mod mutate locks when the server stops or
+     * unbinds mid-run. A mutate job that had not finished is marked failed. Idempotent. Does not write a successful
+     * last result.
      */
     public synchronized void releaseRunningLocksOnStop() {
         if (reportRunning) {
-            finishReport(false, "Interrupted because the server stopped.", null, null, null, null);
+            finishReport(false, STOPPED_MESSAGE, null, null, null, null);
         }
         if (discoveryRunning) {
-            finishDiscovery(false, "Interrupted because the server stopped.", null);
+            finishDiscovery(false, STOPPED_MESSAGE, null);
+        }
+        if (modrinthScanRunning) {
+            finishModrinthScan(false, STOPPED_MESSAGE, null);
+        }
+        ModMutateJob mutate = activeMutateJob;
+        if (mutate != null) {
+            if (!mutate.isTerminal()) {
+                mutate.error_code = "server_stopped";
+                mutate.error = STOPPED_MESSAGE;
+                mutate.retryable = true;
+                mutate.transition(ModMutateJob.STATE_FAILED);
+            }
+            rememberMutateJob(mutate);
+            activeMutateJob = null;
         }
     }
 
@@ -484,5 +516,99 @@ public final class WatchtowerRuntimeState {
             return;
         }
         recentMutateJobs.put(job.id, job);
+    }
+
+    /** This server start's {@link Jobs}, once the loader has bound one (ledger D12 item 2). Null until then. */
+    private static volatile Jobs serverJobs;
+
+    /**
+     * Marks {@code started} as this server start's {@code Jobs}. From then on a caller with no state, or a state
+     * with nothing bound (a late caller after {@code ModRuntime.clear()}), reads it instead of the shared unbound
+     * one: after the stop it refuses, so nothing starts a thread once the server has stopped. The loader calls this
+     * at each server start; null forgets it (tests).
+     */
+    public static void bindServerJobs(Jobs started) {
+        serverJobs = started;
+    }
+
+    /** The server's {@link Jobs}, bound by the loader at server start. Null unbinds. */
+    public void bindJobs(Jobs serverJobs) {
+        this.jobs = serverJobs;
+    }
+
+    /**
+     * The bound {@link Jobs}. With none bound on this state it is the last server start's {@code Jobs} (stopped,
+     * so it refuses, once that server has stopped); before any server start marked one (unit tests), it is one
+     * shared {@code Jobs} on real threads with no server executor, so server-thread handoffs are refused.
+     */
+    public Jobs jobs() {
+        Jobs bound = jobs;
+        return bound != null ? bound : fallback();
+    }
+
+    /**
+     * {@link #jobs()} of {@code state}. With no state: the last server start's {@code Jobs} once one was marked
+     * ({@link #bindServerJobs}), else the shared unbound one.
+     */
+    public static Jobs jobsOf(WatchtowerRuntimeState state) {
+        return state != null ? state.jobs() : fallback();
+    }
+
+    /** The last server start's {@code Jobs} once one was bound; before that (unit tests) the shared unbound one. */
+    private static Jobs fallback() {
+        Jobs server = serverJobs;
+        return server != null ? server : UnboundJobs.INSTANCE;
+    }
+
+    /**
+     * True while {@code begun}, the {@code Jobs} a run captured when it took its begin lock, is still this state's
+     * {@code Jobs}. A finish from a run that began under an earlier server start must not end this start's lock.
+     */
+    public boolean sameStart(Jobs begun) {
+        return jobs() == begun;
+    }
+
+    /**
+     * Hands {@code work} to the server thread (D12). When the handoff is refused (no server, {@code execute} threw,
+     * or world jobs stopped before it ran), {@code release} runs once instead, so the caller's begin lock ends.
+     * False when it was refused before this returned.
+     */
+    public boolean handOff(String job, Runnable work, Runnable release) {
+        return jobs().onServerThread(job, work, release);
+    }
+
+    /**
+     * Starts {@code work} as the world single-flight job {@code job}, on a Jobs thread. Its future fails the way
+     * {@code CompletableFuture.supplyAsync} did: wrapped in a {@link CompletionException}. When it cannot start,
+     * {@code refused} gets the reason and the answer is null: {@link #STOPPED_MESSAGE} when jobs are stopped or the
+     * executor refused, the "still finishing" text when an earlier run of {@code job} is still going.
+     */
+    public <T> CompletableFuture<T> startJob(String job, Callable<T> work, Consumer<String> refused) {
+        SingleFlight.Start<T> start;
+        try {
+            SingleFlight<T> flight = jobs().singleFlight(job, Owner.WORLD);
+            start = flight.start(work);
+        } catch (JobsStopped | RejectedExecutionException e) {
+            refused.accept(STOPPED_MESSAGE);
+            return null;
+        }
+        if (!(start instanceof SingleFlight.Started<T> started)) {
+            refused.accept(RulebookText.say("text.common.job_still_running", Map.of()));
+            return null;
+        }
+        CompletableFuture<T> out = new CompletableFuture<>();
+        started.result().whenComplete((value, err) -> {
+            if (err == null) {
+                out.complete(value);
+            } else {
+                out.completeExceptionally(err instanceof CompletionException ? err : new CompletionException(err));
+            }
+        });
+        return out;
+    }
+
+    private static final class UnboundJobs {
+        static final Jobs INSTANCE = new Jobs(Clock.systemUTC(), JobExecutorFactory.real(),
+                LoggerFactory.getLogger("watchtower"));
     }
 }

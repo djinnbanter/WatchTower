@@ -1,0 +1,17 @@
+# The loader stopped because a mod failed to load. Not a kind, so the result has no type and the classifier keeps its own.
+id: crash.mod.load-failed
+shows_on: crashes
+priority: 60
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.text.scan
+  regex: '(?i)Mod loading has failed|ModLoadingCrashException|ModLoadingException'
+result:
+  confidence: medium
+text:
+  summary: The loader stopped because a mod failed to load.
+tests:
+  - must_match: [crash-mod-load-failed]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-load-failed-near-miss, crash-log-only-recovered-near-miss]

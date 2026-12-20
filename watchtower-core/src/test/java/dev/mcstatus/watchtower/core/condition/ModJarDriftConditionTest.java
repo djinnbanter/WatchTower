@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import dev.mcstatus.watchtower.core.intel.IntelligencePackCatalog;
 import dev.mcstatus.watchtower.core.intel.IntelligencePackSchema;
 import dev.mcstatus.watchtower.core.ops.IssuesLiveRecord;
+import dev.mcstatus.watchtower.core.ops.LiveRuleSupport;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -19,13 +20,14 @@ class ModJarDriftConditionTest {
     @Test
     void detectEmitsDriftKey() throws Exception {
         JsonObject cache = loadFixture("samples/fixtures/issues-live/mod-jar-drift.json");
-        List<IssuesLiveRecord> rows = ModJarDriftCondition.detect(cache);
-        assertEquals("MOD_JAR_DRIFT:SWAP.JAR", rows.get(0).normalizedKey());
-        assertEquals("warning", rows.get(0).severity());
+        List<IssuesLiveRecord> rows = LiveRuleSupport.raise(cache);
+        IssuesLiveRecord row = LiveRuleSupport.one(rows, "issue.mod.jar-drift.swap-jar");
+        assertEquals("MOD_JAR_DRIFT:SWAP.JAR", row.legacyKey().toUpperCase(java.util.Locale.ROOT));
+        assertEquals("warning", row.severity());
     }
 
     @Test
-    void packReplacesModJarDriftWords() throws Exception {
+    void packNoLongerReplacesModJarDriftWords() throws Exception {
         IntelligencePackCatalog.install(new IntelligencePackSchema.LoadResult(
                 "published", "2",
                 java.util.List.of(new IntelligencePackSchema.Rule(
@@ -34,10 +36,11 @@ class ModJarDriftConditionTest {
                 java.util.List.of()));
         try {
             JsonObject cache = loadFixture("samples/fixtures/issues-live/mod-jar-drift.json");
-            List<IssuesLiveRecord> rows = ModJarDriftCondition.detect(cache);
-            assertEquals("MOD_JAR_DRIFT:SWAP.JAR", rows.get(0).normalizedKey());
-            assertEquals("warning", rows.get(0).severity());
-            assertEquals("Pack summary.", rows.get(0).message());
+            List<IssuesLiveRecord> rows = LiveRuleSupport.raise(cache);
+            IssuesLiveRecord row = LiveRuleSupport.one(rows, "issue.mod.jar-drift.swap-jar");
+            assertEquals("MOD_JAR_DRIFT:SWAP.JAR", row.legacyKey().toUpperCase(java.util.Locale.ROOT));
+            assertEquals("warning", row.severity());
+            assertEquals("`swap.jar` changed without a version bump — verify this was intentional.", row.message());
         } finally {
             IntelligencePackCatalog.clearActive();
         }

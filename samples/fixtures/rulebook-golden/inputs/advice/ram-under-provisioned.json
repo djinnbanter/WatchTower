@@ -1,0 +1,19 @@
+{
+  "advisor": "ram_sizing",
+  "window": "7d",
+  "stats": {
+    "sufficient_data": true,
+    "span_days": 7.5,
+    "sample_minutes": 10000,
+    "heap_used_gb_avg": 9.9,
+    "heap_used_gb_p95": 11,
+    "heap_used_gb_peak": 11,
+    "heap_pressure_pct_avg": 82.8,
+    "heap_pressure_pct_p95": 92
+  },
+  "xmx_gb": 12,
+  "xmx_source": "live",
+  "gc_verdict": "heap_bound",
+  "host_mem_gb": null,
+  "ram_source": null
+}

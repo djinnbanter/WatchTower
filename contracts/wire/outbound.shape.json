@@ -1,0 +1,15 @@
+{
+  "route": "/api/outbound",
+  "fields": {
+    "calls": ["array"],
+    "calls[]": ["object"],
+    "calls[].conf_key": ["string"],
+    "calls[].default_on": ["boolean"],
+    "calls[].hosts": ["array"],
+    "calls[].hosts[]": ["string"],
+    "calls[].name": ["string"],
+    "calls[].on": ["boolean"],
+    "calls[].sends": ["string"],
+    "off_copy": ["string"]
+  }
+}

@@ -199,7 +199,9 @@
       }
     ]
   },
-  "scorecard": {},
+  "scorecard": {
+    "sample_minutes_24h": 0
+  },
   "disk_jump": {
     "active": false,
     "disk_use_pct": 71,
@@ -420,8 +422,27 @@
   "crashes": {
     "scanned_at": "<TS>",
     "count": 2,
-    "unreviewed": 1,
+    "unreviewed": 2,
     "entries": [
+      {
+        "file": "crash-c.txt",
+        "mtime": 1780003000,
+        "size": 6144,
+        "source": "scan",
+        "fingerprint": "crash-c.txt|1780003000|6144",
+        "display_label": "Example crash in samplelib",
+        "failure_kind": "mod_exception",
+        "primary_mod_id": "samplelib",
+        "exception": "java.lang.NullPointerException: sample",
+        "plain_english": "A mod hit an unexpected null value.",
+        "likely_cause": "samplelib",
+        "confidence": "medium",
+        "manual_review": false,
+        "fix_hints": [
+          "Update samplelib to the newest build."
+        ],
+        "acknowledged": false
+      },
       {
         "file": "crash-a.txt",
         "mtime": 1780002000,
@@ -442,48 +463,48 @@
         "fix_hints": [
           "Update examplecore to the newest build."
         ],
-        "fingerprint": "crash-a.txt|1780001000|5120"
-      },
-      {
-        "file": "crash-c.txt",
-        "mtime": 1780003000,
-        "size": 6144,
-        "source": "scan",
-        "fingerprint": "crash-c.txt|1780003000|6144",
-        "display_label": "Example crash in samplelib",
-        "failure_kind": "mod_exception",
-        "primary_mod_id": "samplelib",
-        "exception": "java.lang.NullPointerException: sample",
-        "plain_english": "A mod hit an unexpected null value.",
-        "likely_cause": "samplelib",
-        "confidence": "medium",
-        "manual_review": false,
-        "fix_hints": [
-          "Update samplelib to the newest build."
-        ]
+        "fingerprint": "crash-a.txt|1780001000|5120",
+        "acknowledged": false
       }
     ],
     "latest": {
-      "file": "crash-a.txt",
-      "mtime": 1780002000,
-      "size": 5200,
+      "file": "crash-c.txt",
+      "mtime": 1780003000,
+      "size": 6144,
       "source": "scan",
+      "fingerprint": "crash-c.txt|1780003000|6144",
+      "display_label": "Example crash in samplelib",
       "failure_kind": "mod_exception",
-      "exception": "java.lang.IllegalStateException: example failure",
-      "confidence": "low",
-      "display_label": "Example crash in examplecore",
-      "primary_mod_id": "examplecore",
-      "stall_mod_id": "samplelib",
-      "summary": "Example summary from the earlier scan",
-      "plain_english": "A mod stopped the server while loading.",
-      "category": "mod_load",
-      "suspect_mod_id": "examplecore",
-      "likely_cause": "examplecore",
-      "manual_review": true,
+      "primary_mod_id": "samplelib",
+      "exception": "java.lang.NullPointerException: sample",
+      "plain_english": "A mod hit an unexpected null value.",
+      "likely_cause": "samplelib",
+      "confidence": "medium",
+      "manual_review": false,
       "fix_hints": [
-        "Update examplecore to the newest build."
+        "Update samplelib to the newest build."
       ],
-      "fingerprint": "crash-a.txt|1780001000|5120"
+      "acknowledged": false
+    },
+    "unreviewed_groups": 2,
+    "latest_unreviewed": {
+      "file": "crash-c.txt",
+      "mtime": 1780003000,
+      "size": 6144,
+      "source": "scan",
+      "fingerprint": "crash-c.txt|1780003000|6144",
+      "display_label": "Example crash in samplelib",
+      "failure_kind": "mod_exception",
+      "primary_mod_id": "samplelib",
+      "exception": "java.lang.NullPointerException: sample",
+      "plain_english": "A mod hit an unexpected null value.",
+      "likely_cause": "samplelib",
+      "confidence": "medium",
+      "manual_review": false,
+      "fix_hints": [
+        "Update samplelib to the newest build."
+      ],
+      "acknowledged": false
     }
   },
   "player_directory": {
@@ -710,5 +731,25 @@
   "last_support_compose_at": "<TS-SEED>",
   "zz_future_section": {
     "kept": true
+  },
+  "status": {
+    "status": "critical",
+    "grade": "critical",
+    "grade_word": "Critical",
+    "reasons": [
+      {
+        "code": "unreviewed_crashes",
+        "severity": "critical",
+        "message": "2 unreviewed crash reports",
+        "tab": "crashes"
+      }
+    ],
+    "open_issue_count": 1,
+    "unreviewed_crashes": 2,
+    "needs_you_count": 2,
+    "issues_badge_count": 1,
+    "unreviewed_crash_groups": 2,
+    "worst_open_severity": "warning",
+    "computed_at": "<TS>"
   }
 }

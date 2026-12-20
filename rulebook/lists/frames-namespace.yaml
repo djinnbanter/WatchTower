@@ -1,0 +1,25 @@
+# Package names that belong to a mod author or studio instead of one mod. A crash line often names a class such as
+# dev.examplevendor.core.Thing, and the word examplevendor is not a mod id. This list says which installed mod ids
+# that word can mean.
+# Each item: the package word first, then one or more mod ids, all lower case, joined with spaces and nothing else.
+#   caffeinemc sodium lithium
+# WatchTower uses an item only for mods that are installed on this server. If two of the listed mods are installed,
+# it names none of them, because the word alone cannot tell them apart. A hint is never proof, only a clue.
+# The first word of a package (com, net, dev, io) is never read.
+- name: list.frames.namespaces
+  items:
+    - 'caffeinemc sodium lithium'
+    - 'embeddedt modernfix embeddium'
+    - 'mehvahdjukaar supplementaries amendments'
+    - 'irisshaders iris'
+
+# Package words that mark compatibility code. A class such as com.othermod.compat.examplemod.Thing is code of
+# othermod that works with examplemod, so examplemod is not the mod that owns it. WatchTower reads the package words of
+# a crash line from the left and stops at the first word on this list. That word and every word after it are never
+# read as a mod. Each item is one word, lower case, letters, digits or _.
+- name: list.frames.namespace_stops
+  items:
+    - 'compat'
+    - 'compatibility'
+    - 'integration'
+    - 'integrations'

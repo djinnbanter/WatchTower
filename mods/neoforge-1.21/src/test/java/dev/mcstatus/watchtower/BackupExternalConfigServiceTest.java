@@ -1,9 +1,10 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.config.WatchtowerConf;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
-import dev.mcstatus.watchtower.core.collect.ExternalBackupDetector;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.collect.panel.ExternalBackupDetector;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -31,7 +32,7 @@ class BackupExternalConfigServiceTest {
         req.addProperty("trackingEnabled", false);
         BackupExternalConfigService.apply(conf, req);
 
-        Map<String, String> map = WatchtowerConfWriter.readMap(conf);
+        Map<String, String> map = WatchtowerConf.read(conf).present();
         assertEquals("false", map.get(BackupExternalConfigService.KEY_TRACKING_ENABLED));
         assertEquals("", map.get(BackupExternalConfigService.KEY_MARKER));
         assertEquals("", map.get(BackupExternalConfigService.KEY_WEBHOOK_TOKEN));
@@ -40,6 +41,21 @@ class BackupExternalConfigServiceTest {
         assertFalse(config.backupTrackingEnabled());
         assertTrue(config.hasBackupDirs());
         assertFalse(config.isExternalBackupConfigured());
+    }
+
+    @Test
+    void markerWithLineBreakIsRefusedBeforeAnyWrite() throws Exception {
+        Path conf = temp.resolve(WatchtowerFiles.CONF_FILENAME);
+        String before = "BACKUP_WEBHOOK_TOKEN=old-token\r\n# keep\r\n";
+        Files.writeString(conf, before);
+
+        JsonObject req = new JsonObject();
+        req.addProperty("trackingMode", "marker");
+        req.addProperty("backupExternalMarker", "a/b\nPORT=1");
+        WatchtowerConfWriter.ConfValueRefused refused = assertThrows(WatchtowerConfWriter.ConfValueRefused.class,
+                () -> BackupExternalConfigService.apply(conf, req));
+        assertTrue(WatchtowerConfWriter.isLineBreakRefusal(refused));
+        assertEquals(before, Files.readString(conf));
     }
 
     @Test
@@ -52,7 +68,7 @@ class BackupExternalConfigServiceTest {
         req.addProperty("trackingMode", "off");
         BackupExternalConfigService.apply(conf, req);
 
-        Map<String, String> map = WatchtowerConfWriter.readMap(conf);
+        Map<String, String> map = WatchtowerConf.read(conf).present();
         assertEquals("true", map.get(BackupExternalConfigService.KEY_TRACKING_ENABLED));
         assertTrue(ReportConfig.fromMap(map).backupTrackingEnabled());
     }
@@ -69,7 +85,7 @@ class BackupExternalConfigServiceTest {
         req.addProperty("trackingMode", "off");
         BackupExternalConfigService.apply(conf, req);
 
-        Map<String, String> map = WatchtowerConfWriter.readMap(conf);
+        Map<String, String> map = WatchtowerConf.read(conf).present();
         assertEquals("", map.get(BackupExternalConfigService.KEY_MARKER));
         assertEquals("", map.get(BackupExternalConfigService.KEY_WEBHOOK_TOKEN));
         ReportConfig config = ReportConfig.fromMap(map);
@@ -89,9 +105,29 @@ class BackupExternalConfigServiceTest {
 
         assertTrue(result.hasGeneratedToken());
         assertNotNull(result.generatedToken());
-        Map<String, String> map = WatchtowerConfWriter.readMap(conf);
+        Map<String, String> map = WatchtowerConf.read(conf).present();
         assertEquals(result.generatedToken(), map.get(BackupExternalConfigService.KEY_WEBHOOK_TOKEN));
         assertEquals("", map.get(BackupExternalConfigService.KEY_MARKER));
+    }
+
+    @Test
+    void postWithoutFlagKeepsToken() throws Exception {
+        Path conf = temp.resolve(WatchtowerFiles.CONF_FILENAME);
+        Files.writeString(conf, "BACKUP_WEBHOOK_TOKEN=abc\n");
+
+        JsonObject req = new JsonObject();
+        req.addProperty("trackingMode", "webhook");
+        BackupExternalConfigService.ApplyResult result = BackupExternalConfigService.apply(conf, req);
+
+        assertFalse(result.hasGeneratedToken());
+        assertEquals("abc", WatchtowerConf.read(conf).present().get(BackupExternalConfigService.KEY_WEBHOOK_TOKEN));
+
+        JsonObject rotate = new JsonObject();
+        rotate.addProperty("trackingMode", "webhook");
+        rotate.addProperty("generateWebhookToken", true);
+        BackupExternalConfigService.ApplyResult rotated = BackupExternalConfigService.apply(conf, rotate);
+        assertTrue(rotated.hasGeneratedToken());
+        assertNotEquals("abc", WatchtowerConf.read(conf).present().get(BackupExternalConfigService.KEY_WEBHOOK_TOKEN));
     }
 
     @Test
@@ -103,7 +139,7 @@ class BackupExternalConfigServiceTest {
         req.addProperty("trackingMode", "marker");
         BackupExternalConfigService.apply(conf, req);
 
-        Map<String, String> map = WatchtowerConfWriter.readMap(conf);
+        Map<String, String> map = WatchtowerConf.read(conf).present();
         assertEquals(ExternalBackupDetector.DEFAULT_MARKER_REL, map.get(BackupExternalConfigService.KEY_MARKER));
         assertEquals("", map.get(BackupExternalConfigService.KEY_WEBHOOK_TOKEN));
         ReportConfig config = ReportConfig.fromMap(map);
@@ -121,7 +157,7 @@ class BackupExternalConfigServiceTest {
         BackupExternalConfigService.ApplyResult result = BackupExternalConfigService.apply(conf, req);
 
         assertTrue(result.hasGeneratedToken());
-        Map<String, String> map = WatchtowerConfWriter.readMap(conf);
+        Map<String, String> map = WatchtowerConf.read(conf).present();
         assertEquals("watchtower/custom-heartbeat.json", map.get(BackupExternalConfigService.KEY_MARKER));
         assertEquals(result.generatedToken(), map.get(BackupExternalConfigService.KEY_WEBHOOK_TOKEN));
     }
@@ -134,7 +170,7 @@ class BackupExternalConfigServiceTest {
         req.addProperty("backupSuppressLocalMissing", false);
         BackupExternalConfigService.apply(conf, req);
 
-        Map<String, String> map = WatchtowerConfWriter.readMap(conf);
+        Map<String, String> map = WatchtowerConf.read(conf).present();
         assertEquals("false", map.get(BackupExternalConfigService.KEY_SUPPRESS_LOCAL_MISSING));
     }
 

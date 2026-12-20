@@ -1,0 +1,30 @@
+# A datapack or another mod's loot table names an item from a mod that is not installed. The log says "Unknown registry key",
+# which is not a JSON mistake. Severity comes from the log scan (info).
+# The same log lines are counted per mod, so EntityFacts raises no row for this kind: issue.mod.data-files names the mods.
+id: issue.script.datapack-registry
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: datapack_registry
+    - fact: silent_fail.summary
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.location]
+text:
+  title: Datapack names something that is not installed
+  summary: "{silent_fail.summary}"
+  fix_steps:
+    - "The files are fine. They mention an item or block from a mod that is not on this server."
+    - "Back up the server first. Then add that mod if you want its content, or leave it: the world still loads."

@@ -1,0 +1,215 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-19T23:30:02.100Z — These mods failed to load: examplemod: Missing dependency: cloth_config; othermod: Missing dependency: architectury version 13.0.0 or above; thirdmod: File provided by mod thirdmod does not exist! (corrupt or incomplete jar)\n    → Back up the server first. Then fix the problem named for each mod and start the server again.\n\nMod recommendations:\n  • thirdmod: Back up the server first. Then find the line in latest.log. It names the file. Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.\n\nIssues:\n  [critical] ABNORMAL_STOP: The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup.\n  [critical] CRASH_REPORT: New crash report(s): latest-20260620-003002.log\n  [warning] MOD_LOAD_FAILED: Back up the server first. Then find the line in latest.log. It names the file. Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+ "facts": {
+  "collection_warnings": [
+   "No crash reports found — diagnosis will rely on logs only."
+  ],
+  "events": [],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "critical",
+   "status_note": "Analyzed from uploaded export (server was not running)."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "ABNORMAL_STOP",
+    "message": "The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup.",
+    "severity": "critical",
+    "title": "Server stopped without a clean shutdown"
+   },
+   {
+    "historical": false,
+    "id": "MOD_LOAD_FAILED",
+    "message": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+    "mod_id": "thirdmod",
+    "severity": "warning"
+   },
+   {
+    "historical": false,
+    "id": "CRASH_REPORT",
+    "message": "New crash report(s): latest-20260620-003002.log",
+    "severity": "critical"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [
+    "No crash reports found — diagnosis will rely on logs only."
+   ],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "health_log_gap_minutes": 0,
+   "last_log_file": "logs/latest.log",
+   "last_log_line": "[20Jun2026 00:30:03.000] [main/FATAL] [net.neoforged.fml.ModLoader/]: Aborting server start due to mod loading failures",
+   "last_log_line_no": 26,
+   "last_log_time": "2026-06-19T23:30:03.000Z",
+   "log_had_activity_in_window": true,
+   "new_crash_reports": [
+    {
+     "description": "Mod loading has failed",
+     "exception": "Mod loading has failed",
+     "file": "latest-20260620-003002.log",
+     "log_excerpt": "[20Jun2026 00:30:02.100] [main/ERROR] [net.neoforged.fml.ModLoader/]: Mod loading has failed\n[20Jun2026 00:30:02.200] [main/ERROR] [net.neoforged.fml.ModLoader/]: Detected 3 mod loading issues\n\n-- Mod loading issue for: examplemod --\nDetails:\n\tMod File: /mods/examplemod-1.0.jar\n\tMod ID: examplemod\n\tFailure message: Missing dependency: cloth_config\n\tIssue kind: mod_load_dependency\n\n-- Mod loading issue for: othermod --\nDetails:\n\tMod File: /mods/othermod-2.1.jar\n\tMod ID: othermod\n\tFailure message: Missing dependency: architectury version 13.0.0 or above\n\tIssue kind: mod_load_dependency\n\n-- Mod loading issue for: thirdmod --\nDetails:\n\tMod File: /mods/thirdmod-0.9.jar\n\tMod ID: thirdmod\n\tFailure message: File provided by mod thirdmod does not exist! (corrupt or incomplete jar)\n\tIssue kind: mod_corrupt\n\n[20Jun2026 00:30:03.000] [main/FATAL] [net.neoforged.fml.ModLoader/]: Aborting server start due to mod loading failures\n",
+     "quote": "[20Jun2026 00:30:02.100] [main/ERROR] [net.neoforged.fml.ModLoader/]: Mod loading has failed",
+     "source": "latest_log",
+     "summary": "Mod loading has failed",
+     "time": "2026-06-19T23:30:02.100Z"
+    }
+   ],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [
+    {
+     "category": "mod",
+     "confidence": "high",
+     "description": "Mod loading has failed",
+     "exception": "Mod loading has failed",
+     "failure_kind": "mod_load_failed",
+     "file": "latest-20260620-003002.log",
+     "fix_hints": [
+      "Back up the server first. Then fix the problem named for each mod and start the server again."
+     ],
+     "historical": false,
+     "likely_cause": "Mod failed to load",
+     "log_excerpt": "[20Jun2026 00:30:02.100] [main/ERROR] [net.neoforged.fml.ModLoader/]: Mod loading has failed\n[20Jun2026 00:30:02.200] [main/ERROR] [net.neoforged.fml.ModLoader/]: Detected 3 mod loading issues\n\n-- Mod loading issue for: examplemod --\nDetails:\n\tMod File: /mods/examplemod-1.0.jar\n\tMod ID: examplemod\n\tFailure message: Missing dependency: cloth_config\n\tIssue kind: mod_load_dependency\n\n-- Mod loading issue for: othermod --\nDetails:\n\tMod File: /mods/othermod-2.1.jar\n\tMod ID: othermod\n\tFailure message: Missing dependency: architectury version 13.0.0 or above\n\tIssue kind: mod_load_dependency\n\n-- Mod loading issue for: thirdmod --\nDetails:\n\tMod File: /mods/thirdmod-0.9.jar\n\tMod ID: thirdmod\n\tFailure message: File provided by mod thirdmod does not exist! (corrupt or incomplete jar)\n\tIssue kind: mod_corrupt\n\n[20Jun2026 00:30:03.000] [main/FATAL] [net.neoforged.fml.ModLoader/]: Aborting server start due to mod loading failures\n",
+     "manual_review": false,
+     "matched_pack_id": "builtin",
+     "plain_english": "These mods failed to load: examplemod: Missing dependency: cloth_config; othermod: Missing dependency: architectury version 13.0.0 or above; thirdmod: File provided by mod thirdmod does not exist! (corrupt or incomplete jar)",
+     "quote": "[20Jun2026 00:30:02.100] [main/ERROR] [net.neoforged.fml.ModLoader/]: Mod loading has failed",
+     "rule_id": "crash.mod.load-error",
+     "source": "latest_log",
+     "summary": "Mod loading has failed",
+     "time": "2026-06-19T23:30:02.100Z"
+    }
+   ],
+   "fml_issues": [
+    {
+     "file": "examplemod-1.0.jar",
+     "jar_names": [
+      "examplemod-1.0.jar"
+     ],
+     "kind": "mod_load_dependency",
+     "message": "Missing dependency: cloth_config",
+     "mod_id": "examplemod",
+     "mod_ids": [
+      "examplemod"
+     ],
+     "rank": 1
+    },
+    {
+     "file": "othermod-2.1.jar",
+     "jar_names": [
+      "othermod-2.1.jar"
+     ],
+     "kind": "mod_load_dependency",
+     "message": "Missing dependency: architectury version 13.0.0 or above",
+     "mod_id": "othermod",
+     "mod_ids": [
+      "othermod"
+     ],
+     "rank": 2
+    },
+    {
+     "file": "thirdmod-0.9.jar",
+     "jar_names": [
+      "thirdmod-0.9.jar"
+     ],
+     "kind": "mod_corrupt",
+     "message": "File provided by mod thirdmod does not exist! (corrupt or incomplete jar) [20Jun2026 00:30:03.000] [main/FATAL] [net.neoforged.fml.ModLoader/]: Aborting server start due to mod loading failures",
+     "mod_id": "thirdmod",
+     "mod_ids": [
+      "thirdmod"
+     ],
+     "rank": 3
+    }
+   ],
+   "mod_log_errors": [
+    {
+     "by_category": {
+      "mod_corrupt": 1
+     },
+     "mod_id": "thirdmod",
+     "sample_line": "Failure message: File provided by mod thirdmod does not exist! (corrupt or incomplete jar)",
+     "total": 1
+    }
+   ],
+   "mod_recommendations": [
+    {
+     "by_category": {
+      "mod_corrupt": 1
+     },
+     "category": "mod_corrupt",
+     "count": 1,
+     "fix": "Back up the server first. Then find the line in latest.log. It names the file. Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+     "fix_steps": [
+      "Back up the server first. Then find the line in latest.log. It names the file.",
+      "Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+      "If something does not work, send the line and the lines under it to the author of thirdmod."
+     ],
+     "mod_id": "thirdmod",
+     "sample_line": "Failure message: File provided by mod thirdmod does not exist! (corrupt or incomplete jar)",
+     "severity": "warning",
+     "why": "The log says that a file which thirdmod lists does not exist. WatchTower cannot tell from this line if the jar is damaged or was built that way."
+    }
+   ],
+   "startup_profile": {
+    "done_at": null,
+    "errors": [
+     {
+      "blocking": true,
+      "kind": "mod_load_failed",
+      "mod_id": "unknown"
+     },
+     {
+      "blocking": true,
+      "kind": "mod_corrupt",
+      "mod_id": "thirdmod"
+     }
+    ],
+    "phases": [
+     {
+      "id": "construct",
+      "label": "Mod construct"
+     }
+    ],
+    "slowest": [],
+    "status": "errors",
+    "total_sec": null,
+    "warnings": []
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": [
+  "No crash reports found — diagnosis will rely on logs only."
+ ]
+}

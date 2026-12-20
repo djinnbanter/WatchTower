@@ -1,131 +1,88 @@
-# World pressure
+# World Pressure
 
-**Farms, item storms, and chunk loaders** often look like “the server needs more RAM” when the real problem is vanilla entity/chunk pressure. Watchtower keeps a continuous per-dimension census and raises plain-English classifiers when pressure holds — without replacing Spark’s per-chunk proof.
+Farms, item storms and chunk loaders often look like "the server needs more RAM" when the real cause is too many entities or loaded chunks. World pressure is WatchTower's per-dimension census. It raises a plain issue when the load holds, and it points you to the area to check. It is for an admin who sees lag with no crash.
 
-Watchtower **never** kills entities or unloads chunks for you.
-
----
+WatchTower never kills entities or unloads chunks. For exact chunk coordinates, use a Spark profile. See [[Spark]].
 
 ## What the census measures
 
-About once a minute (default `liveWorldCensusIntervalSeconds=60`), on the server tick thread, Watchtower walks loaded entities **once** (folded into the existing entity count) and records, per dimension (including mod dimensions, capped at 24):
+About once a minute, WatchTower counts the loaded entities in each dimension, mod dimensions included (up to 24). The census interval is `liveWorldCensusIntervalSeconds` in `config/watchtower-server.toml`. The default is 60 seconds and the range is 30 to 600.
 
 | Field | Meaning |
 |-------|---------|
-| **entities** | Total loaded entities |
-| **items** / **living** | ItemEntity vs LivingEntity split |
-| **top_types** | Top 8 entity type ids by count |
-| **loaded_chunks** | `getLoadedChunksCount()` |
-| **forced_chunks** | Vanilla `/forceload` set size |
-| **spawn_chunks** | Estimated spawn ticket footprint from `spawnChunkRadius` (Overworld only; 0 elsewhere) |
-| **mod_forced_chunks** | Unique chunks in NeoForge `ForcedChunksSavedData` block/entity force-load trackers |
-| **players** | Players currently in that dimension |
-| **unattended** | Loaded chunks with zero players (UI context only) |
+| entities | Total loaded entities. |
+| items and living | Item entities against living entities. |
+| top types | The eight most common entity types. |
+| loaded chunks | Chunks currently loaded. |
+| forced chunks | Chunks kept by vanilla `/forceload`. |
+| spawn chunks | An estimate of the spawn area kept loaded (Overworld only). |
+| mod force-loads | Chunks kept by mod chunk loaders. |
+| players | Players in that dimension. |
 
-Counting must stay on the tick thread (Minecraft world state is not thread-safe). All baseline math, classifiers, and Issues merge run **off-thread** on the usual ops scan cadence.
+The count runs on the server tick thread, because world state is not safe to read from elsewhere. The comparing and the issue logic run off that thread.
 
-L1 performance rollups also store `entities_max`, `chunks_max`, and `unattended_chunks_max` per minute so Insights can compare live load against busy hours and the window peak. Quiet-hour percentiles still drive Issue classifiers only.
+Loaded chunks can stay high with no players online. Spawn, `/forceload` and mod loaders keep areas awake.
 
-### Chunk-load buckets (not the same thing)
+## The comparison bars
 
-| Bucket | What it is | What it is not |
-|--------|------------|----------------|
-| **Spawn** | Estimate of vanilla START tickets around world spawn | Live ticket walk; non-Overworld dims |
-| **Vanilla /forceload** | `ServerLevel.getForcedChunks()` | Mod loaders |
-| **Mod force-loads** | NeoForge TicketController / `ForcedChunksSavedData` trackers | Every custom `DistanceManager` ticket or per-mod brand name |
+On **Insights**, open the **World** view. Each classifier card compares four values.
 
-Loaded can stay high with **0 players** because spawn + these force-load sources (and other tickets) keep areas awake.
+| Bar | Meaning |
+|-----|---------|
+| Now | The live count for that dimension. |
+| **Quiet Hours (p95)** | The 95th percentile of entities in the hours your server is usually quiet. |
+| **Busy Hours (p95)** | The same for the hours it is usually busy. |
+| Peak | The highest single minute in the chosen window, 7 or 30 days. |
 
----
+While WatchTower is still learning your quiet hours, the view shows a short note in place of these bars. Learning needs 360 minutes of samples.
 
-## Comparison bars (Insights → World)
+## The classifiers
 
-Alert cards show four bars:
+| Kind | Fires when | Held for |
+|------|-----------|----------|
+| `item_storm` | 1200 or more items, and items are 40% or more of all entities or entities are 2 times the quiet-hours p95. | 3 scans |
+| `mob_spike` | 900 or more living entities, and entities are 2 times the quiet-hours p95. | 3 scans |
+| `pregen_outrunning_disk` | Pregeneration is running and disk write latency is at or above `DISK_IO_LATENCY_WARN_MS`. | `CHUNK_WRITE_SUSTAINED_SCANS` scans |
+| `chunk_save_backlog` | Disk write latency stays high with no pregeneration. | `CHUNK_WRITE_SUSTAINED_SCANS` scans |
+| `heavy_chunk_generation` | Players are online and loaded chunks grew by `CHUNK_WRITE_GROWTH_CHUNKS` or more since the last scan. | `CHUNK_WRITE_SUSTAINED_SCANS` scans |
 
-| Bar | Meaning | Source |
-|-----|---------|--------|
-| **Now** | Live census for that dimension / classifier evidence | `ops-cache` → `world_pressure` |
-| **Quiet hours (p95)** | 95th percentile of `entities_max` during Schedule’s typically quiet UTC hours | `GET /api/performance/dashboard` → `world_pressure_compare.quiet` |
-| **Busy hours (p95)** | 95th percentile of `entities_max` during Schedule’s typically busy UTC hours | `world_pressure_compare.busy` |
-| **{7d\|30d} peak** | Highest single minute in the selected Insights window | `world_pressure_compare.peak` |
+An `item_storm` turns critical at 3000 items, or when entity load tracks MSPT (milliseconds per tick) across the busiest and quietest quarters of a day. While quiet hours are still being learned, `mob_spike` stays silent. An item storm can still fire without the "times quiet" wording.
 
-The Insights **7d / 30d** toggle refreshes `world_pressure_compare` with the same window split as Schedule.
+The held-for count keeps short bursts, such as a TNT farm, from opening an issue.
 
----
+The chunk-write classifiers watch disk write latency, because WatchTower cannot read the save queue. Their settings:
 
-## Dimension cards
+| Key | Default | Range |
+|-----|---------|-------|
+| `CHUNK_WRITE_PRESSURE_ENABLED` | true | |
+| `DISK_IO_LATENCY_WARN_MS` | 50 | 1 to 5000 |
+| `CHUNK_WRITE_GROWTH_CHUNKS` | 48 | 8 to 2000 |
+| `CHUNK_WRITE_SUSTAINED_SCANS` | 3 | 1 to 30 |
 
-Each **By dimension** card is labeled **`Dimension · {name}`** so custom worlds (e.g. Mining) read as places.
-
-| Element | Meaning |
-|---------|---------|
-| **0 players** pill | That dimension currently has zero players online |
-| **Chunk-load bar** | Stacked **Spawn · /forceload · Mod loaders** share of loaded (scaled if counts overlap) |
-| **Force-kept flag** | UI-only when `(vanilla + mod) ≥ 8` **and** `(vanilla + mod) / loaded ≥ 5%` — spawn excluded; not an Issue |
-| **Entity mix pie** | Top entity types in that dimension |
-| **Players gauge** | Player count in that dimension (scale at least 8) |
-
-Hero **Force-kept** = sum of vanilla `/forceload` + mod force-loads across dimensions.
-
----
-
-## Classifiers
-
-| Kind | When it fires | Sustained |
-|------|---------------|-----------|
-| **item_storm** | ≥1200 items **and** (items ≥40% of entities **or** entities ≥2× quiet-hours p95) | ≥3 scans |
-| **mob_spike** | ≥900 living **and** entities ≥2× quiet-hours p95 | ≥3 scans |
-| **pregen_outrunning_disk** | Pregen (Chunky/DH) active **and** disk write latency ≥ `DISK_IO_LATENCY_WARN_MS` | ≥ `CHUNK_WRITE_SUSTAINED_SCANS` (default 3) |
-| **chunk_save_backlog** | Disk write latency sustained high **without** active pregen | ≥ `CHUNK_WRITE_SUSTAINED_SCANS` (default 3) |
-| **heavy_chunk_generation** | Players online **and** loaded chunks grew by ≥ `CHUNK_WRITE_GROWTH_CHUNKS` (default 48) vs last scan | ≥ `CHUNK_WRITE_SUSTAINED_SCANS` (default 3) |
-
-**Chunk write / pregen (1.1.23):** WatchTower also watches disk write latency and Chunky/DH pregen. Sustained save backlog, pregen outrunning disk, or heavy chunk growth while players are online raise Issues with advice to pause pregen and wait for saves — WatchTower will not pause pregen for you. Insights → World shows a **disk write pressure** bar (latency vs warn / ~3× critical) plus write/pregen evidence when `CHUNK_WRITE_PRESSURE_ENABLED` is on (default). WatchTower cannot read JVM save-queue depth — latency is the signal.
-
-Tune thresholds in **Settings → Alerts → Chunk write / pregen** (or conf):
-
-| Setting | Conf key | Default |
-|---------|----------|---------|
-| Enable classifiers | `CHUNK_WRITE_PRESSURE_ENABLED` | `true` |
-| Disk write latency warn | `DISK_IO_LATENCY_WARN_MS` | `50` |
-| Heavy growth (chunks / scan) | `CHUNK_WRITE_GROWTH_CHUNKS` | `48` |
-| Sustained scans before Issue | `CHUNK_WRITE_SUSTAINED_SCANS` | `3` |
-
-`item_storm` becomes **critical** when items ≥3000 **or** entity load correlates with MSPT (top vs bottom entity quartile over ~24h of rollups).
-
-While Watchtower is still **learning** quiet hours (&lt;360 sample minutes with entity columns), baseline-only classifiers like `mob_spike` stay quiet; absolute item-share storms can still fire, without “× quiet normal” wording.
-
-Temporary bursts (TNT farms, brief mob waves) should not open Issues — that is what the sustained-scan windows are for.
-
----
+WatchTower will not pause pregeneration for you. The advice is to pause it and let saves catch up.
 
 ## Where you see it
 
-- [[Dashboard-Tabs]] → Insights → **World** — hero totals, classifier cards, per-dimension cards (chunk-load breakdown + players gauge)
-- [[Issues]] → Active → **Warning** (item storms / mob spikes land here by severity)
-- Primary action: **Open World pressure** (`tab=insights&view=world`)
-- Issue id shape: `WORLD_PRESSURE:{kind}:{dimension}`
+- **Insights**, **World** view: totals, classifier cards, **CHUNK LOADING FORENSICS** and the entity table. The link **Inspect Dimension in Spark →** opens the profile view.
+- **Issues**: the Active list, by severity. The action is **Open World pressure**.
+- Issue ids look like `issue.world.item-storm.minecraft-overworld`. A critical row adds `-critical` to the kind for item storms, chunk save backlogs and pregeneration outrunning the disk. Mob spikes and heavy chunk generation have no critical twin. One mute covers both. An old `WORLD_PRESSURE` id in `watchtower.conf` still mutes these rows.
 
-For precise busy-chunk coordinates, open a Spark profile → **World** (Watchtower deep-links there from the classifier card). Per-chunk hotspots remain Spark’s job.
+## Work through a world pressure issue
 
----
+1. Read the issue detail: the dimension, the counts and, when shown, the ratio to quiet hours.
+2. Use the bars to see whether load is above a normal quiet or busy hour, or near the peak.
+3. Go to the busy area. Check hoppers, spawners, `/forceload` and mod chunk loaders.
+4. Capture a Spark profile if you need proof at chunk level.
+5. Mark the issue **Reviewed** or hide it once it is handled.
 
-## What to do
+## Turn it off
 
-1. Read the classifier detail (dimension + counts + quiet-hours ratio in the Issue copy when available)
-2. Use the Now / Quiet / Busy / Peak bars to see whether entity load is above a typical quiet or busy evening, or near the window peak
-3. On dimension cards, check spawn / /forceload / mod loader share and player count
-4. Fly to the busy area / check hoppers, spawners, `/forceload`, and mod chunk loaders
-5. Capture Spark if you need chunk-level proof
-6. Mark the Issue **Reviewed** or **Hide** once handled
-
-Kill-switch: `WORLD_PRESSURE_ENABLED` (default `true`) — see [[Configuration]].
-
----
+`WORLD_PRESSURE_ENABLED` is true by default. See [[Configuration]].
 
 ## Related
 
 - [[Issues]]
 - [[Insights]]
+- [[Spark]]
 - [[Dashboard-Tabs]]
 - [[Configuration]]
-- Spark World (dashboard Spark tab)

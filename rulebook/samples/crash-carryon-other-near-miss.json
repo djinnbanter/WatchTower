@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "carryon",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "java.lang.NullPointerException: example value was missing\n\tat tschipp.carryon.common.carry.CarryOnExample.pickup(CarryOnExample.java:70)"
+    ]
+  }
+}

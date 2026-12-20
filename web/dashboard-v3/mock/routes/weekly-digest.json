@@ -1,0 +1,282 @@
+{
+  "updated_at": "2026-10-31T06:00:00Z",
+  "history": [
+    {
+      "id": "digest-2026-10-31",
+      "made_by": {"jar": "1.0.0-beta.22", "rulebook": "2026.12.16"},
+      "generated_at": "2026-10-31T06:00:00Z",
+      "period_start": "2026-10-24T06:00:00Z",
+      "period_end": "2026-10-31T06:00:00Z",
+      "window_days": 7,
+      "trigger": "schedule",
+      "grade": "degraded",
+      "grade_prev": "good",
+      "grade_trend": "down",
+      "grade_word": "Degraded",
+      "summary": "1 crash report from 30 Oct still needs a look, so the server grade is Degraded. 1 new crash this week.",
+      "crashes": {
+        "count": 1,
+        "top_mod_id": "create",
+        "top_mod_count": 1
+      },
+      "disk": {
+        "use_pct": 61.3,
+        "days_until_full": 19.2,
+        "growth_gb_7d_est": 140.7
+      },
+      "mods": {
+        "added": 0,
+        "changed": 3,
+        "removed": 0
+      },
+      "performance": {
+        "low_tps_minutes": 48,
+        "low_tps_minutes_prior": 21,
+        "mspt_avg": 31,
+        "mspt_avg_prior": 29,
+        "mspt_delta_pct": 7,
+        "sample_minutes": 10080,
+        "sample_minutes_prior": 10080,
+        "trend": "worse"
+      },
+      "top_action": {
+        "code": "crash.unreviewed",
+        "severity": "warning",
+        "message": "Review the crash report on the Crashes page.",
+        "tab_link": "crashes"
+      },
+      "days": [
+        {
+          "date": "2026-10-25",
+          "mspt_avg": 28,
+          "low_tps_minutes": 0,
+          "crashes": 0,
+          "peak_players": 31,
+          "world_growth_gb": 0.5,
+          "notes": []
+        },
+        {
+          "date": "2026-10-26",
+          "mspt_avg": 30,
+          "low_tps_minutes": 2,
+          "crashes": 0,
+          "peak_players": 28,
+          "world_growth_gb": 0.4,
+          "notes": [
+            "Mod added: jei-1.21.1-neoforge-19.21.0.243"
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "mspt_avg": 29,
+          "low_tps_minutes": 0,
+          "crashes": 0,
+          "peak_players": 29,
+          "world_growth_gb": 0.6,
+          "notes": []
+        },
+        {
+          "date": "2026-10-28",
+          "mspt_avg": 31,
+          "low_tps_minutes": 6,
+          "crashes": 0,
+          "peak_players": 30,
+          "world_growth_gb": 0.5,
+          "notes": [
+            "Mod updated: supplementaries-1.21-3.1.10-neoforge",
+            "Mod updated: moonlight-1.21-2.13.4-neoforge",
+            "Mod updated: FarmersDelight-1.21.1-1.2.6"
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "mspt_avg": 33,
+          "low_tps_minutes": 9,
+          "crashes": 0,
+          "peak_players": 32,
+          "world_growth_gb": 0.4,
+          "notes": []
+        },
+        {
+          "date": "2026-10-30",
+          "mspt_avg": 36,
+          "low_tps_minutes": 31,
+          "crashes": 1,
+          "peak_players": 34,
+          "world_growth_gb": 0.8,
+          "notes": []
+        },
+        {
+          "date": "2026-10-31",
+          "mspt_avg": 30,
+          "low_tps_minutes": 0,
+          "crashes": 0,
+          "peak_players": 4,
+          "world_growth_gb": 0.3,
+          "notes": []
+        }
+      ],
+      "headline": "1 crash report from 30 Oct still needs a look, so the server grade is Degraded. 1 new crash this week.",
+      "lines": [
+        {
+          "area": "crashes",
+          "text": "1 not reviewed yet, 1 new this week, blamed on Create",
+          "number": 1
+        },
+        {
+          "area": "startup",
+          "text": "289 warnings while the server started, from 12 mods",
+          "number": 289
+        },
+        {
+          "area": "mod_errors",
+          "text": "289 log lines from 12 mods, 1 needs a look",
+          "number": 289
+        },
+        {
+          "area": "performance",
+          "text": "Tick time averaged 31 ms, up 7% on last week, 48 slow minutes",
+          "number": 31
+        },
+        {
+          "area": "disk",
+          "text": "61% full, grew about 140.7 GB this week, about 19 days until full",
+          "number": 61.3
+        },
+        {
+          "area": "mods",
+          "text": "3 updated",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "digest-2026-10-24",
+      "generated_at": "2026-10-24T06:00:00Z",
+      "period_start": "2026-10-17T06:00:00Z",
+      "period_end": "2026-10-24T06:00:00Z",
+      "window_days": 7,
+      "trigger": "schedule",
+      "grade": "good",
+      "grade_prev": "good",
+      "grade_trend": "flat",
+      "grade_word": "Good",
+      "summary": "No crashes this week. More than 40 data files had errors, so the reasons of 40 were kept.",
+      "crashes": {
+        "count": 0
+      },
+      "disk": {
+        "use_pct": 55.1,
+        "days_until_full": 26,
+        "growth_gb_7d_est": 112
+      },
+      "mods": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0,
+        "tracked": 58,
+        "baseline": true
+      },
+      "performance": {
+        "low_tps_minutes": 21,
+        "low_tps_minutes_prior": 25,
+        "mspt_avg": 29,
+        "mspt_avg_prior": 30,
+        "mspt_delta_pct": -3,
+        "sample_minutes": 10080,
+        "sample_minutes_prior": 10080,
+        "trend": "steady"
+      },
+      "days": [
+        {
+          "date": "2026-10-18",
+          "mspt_avg": 27.4,
+          "low_tps_minutes": 2,
+          "crashes": 0,
+          "peak_players": 28,
+          "world_growth_gb": 0.4,
+          "notes": []
+        },
+        {
+          "date": "2026-10-19",
+          "mspt_avg": 28,
+          "low_tps_minutes": 3,
+          "crashes": 0,
+          "peak_players": 29,
+          "world_growth_gb": 0.5,
+          "notes": []
+        },
+        {
+          "date": "2026-10-20",
+          "mspt_avg": 33,
+          "low_tps_minutes": 9,
+          "crashes": 0,
+          "peak_players": 32,
+          "world_growth_gb": 0.4,
+          "notes": []
+        },
+        {
+          "date": "2026-10-21",
+          "mspt_avg": 28.9,
+          "low_tps_minutes": 0,
+          "crashes": 0,
+          "peak_players": 27,
+          "world_growth_gb": 0.5,
+          "notes": []
+        },
+        {
+          "date": "2026-10-22",
+          "mspt_avg": 27.8,
+          "low_tps_minutes": 0,
+          "crashes": 0,
+          "peak_players": 30,
+          "world_growth_gb": 0.6,
+          "notes": [
+            "Heap limit raised from 10 GB to 14 GB"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "mspt_avg": 28.1,
+          "low_tps_minutes": 7,
+          "crashes": 0,
+          "peak_players": 31,
+          "world_growth_gb": 0.4,
+          "notes": []
+        },
+        {
+          "date": "2026-10-24",
+          "mspt_avg": 29.8,
+          "low_tps_minutes": 0,
+          "crashes": 0,
+          "peak_players": 5,
+          "world_growth_gb": 0.2,
+          "notes": []
+        }
+      ],
+      "headline": "No crashes this week. More than 40 data files had errors, so the reasons of 40 were kept.",
+      "lines": [
+        {
+          "area": "crashes",
+          "text": "None this week",
+          "number": 0
+        },
+        {
+          "area": "performance",
+          "text": "Tick time averaged 29 ms, steady against last week, 21 slow minutes",
+          "number": 29
+        },
+        {
+          "area": "disk",
+          "text": "55% full, grew about 112 GB this week, about 26 days until full",
+          "number": 55.1
+        },
+        {
+          "area": "mods",
+          "text": "WatchTower started tracking 58 mods",
+          "number": 58
+        }
+      ]
+    }
+  ]
+}

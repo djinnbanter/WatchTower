@@ -1,0 +1,13 @@
+[21Nov2026 08:00:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Done (13.8s)! For help, type "help"
+[21Nov2026 08:10:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Alice joined the game
+[21Nov2026 08:12:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Bob joined the game
+[21Nov2026 08:14:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Carol joined the game
+[21Nov2026 08:40:00.000] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Alice lost connection: Disconnected
+[21Nov2026 08:40:00.010] [Server thread/INFO] [minecraft/MinecraftServer]: Alice left the game
+[21Nov2026 09:00:00.000] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Bob lost connection: Timed out
+[21Nov2026 09:00:00.010] [Server thread/INFO] [minecraft/MinecraftServer]: Bob left the game
+[21Nov2026 09:10:00.000] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dave lost connection: You are not whitelisted on this server!
+[21Nov2026 09:20:00.000] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Carol lost connection: Kicked by an operator
+[21Nov2026 09:20:00.010] [Server thread/INFO] [minecraft/MinecraftServer]: Carol left the game
+[21Nov2026 09:30:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Erin joined the game
+[21Nov2026 09:50:00.000] [Server thread/INFO] [minecraft/MinecraftServer]: Erin left the game

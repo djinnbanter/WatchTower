@@ -185,6 +185,19 @@ public final class SessionManager {
         return updated;
     }
 
+    /** Removes every expired session and returns how many went. Called about once a minute. */
+    public int sweepExpired(Instant now) {
+        long nowSec = now.getEpochSecond();
+        int removed = 0;
+        for (Iterator<Map.Entry<String, SessionState>> it = sessions.entrySet().iterator(); it.hasNext(); ) {
+            if (it.next().getValue().isExpired(nowSec)) {
+                it.remove();
+                removed++;
+            }
+        }
+        return removed;
+    }
+
     public int fullyAuthenticatedCount() {
         long now = Instant.now().getEpochSecond();
         int count = 0;

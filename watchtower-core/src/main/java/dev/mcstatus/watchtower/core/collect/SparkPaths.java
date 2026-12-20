@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.collect;
 
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
 
 import java.nio.file.Path;
 

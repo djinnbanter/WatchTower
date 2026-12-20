@@ -1,0 +1,200 @@
+{
+ "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — create needs flywheel 1.0.0 or newer, but the server has flywheel 0.11.3.\n    → Back up the server first.\n    → Update flywheel to 1.0.0 or newer (the server has 0.11.3), then restart.\n    → Or put back the create version that worked before.\n\nMod recommendations:\n  • create: Update flywheel to 1.0.0 or newer, or go back to the create version that worked.\n\nIssues:\n  [critical] ABNORMAL_STOP: The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup.\n  [critical] CRASH_REPORT: New crash report(s): crash-2026-06-17_09.15.08-server.txt\n  [warning] MOD_LOAD_FAILED: Update flywheel to 1.0.0 or newer, or go back to the create version that worked.",
+ "facts": {
+  "collection_warnings": [],
+  "events": [
+   {
+    "detail": "net.neoforged.fml.ModLoadingException: Mod create has failed to load correctly (create-6.0.0.jar)",
+    "importance": 10,
+    "source": "upload",
+    "time": "2026-06-18T12:00:00.000Z",
+    "type": "crash_report"
+   }
+  ],
+  "health": {
+   "current_status": "critical",
+   "java_running": false,
+   "panel_running": null,
+   "status": "critical",
+   "status_note": "Analyzed from uploaded export (server was not running)."
+  },
+  "issues": [
+   {
+    "historical": false,
+    "id": "ABNORMAL_STOP",
+    "message": "The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup.",
+    "severity": "critical",
+    "title": "Server stopped without a clean shutdown"
+   },
+   {
+    "historical": false,
+    "id": "MOD_LOAD_FAILED",
+    "message": "Update flywheel to 1.0.0 or newer, or go back to the create version that worked.",
+    "mod_id": "create",
+    "severity": "warning"
+   },
+   {
+    "historical": false,
+    "id": "CRASH_REPORT",
+    "message": "New crash report(s): crash-2026-06-17_09.15.08-server.txt",
+    "severity": "critical"
+   }
+  ],
+  "meta": {
+   "collection_warnings": [],
+   "engine": "dr-browser",
+   "engine_version": "0.1.0",
+   "generated": "2026-06-18T12:00:00.000Z",
+   "hostname": "local-export",
+   "incremental": false,
+   "loader": "neoforge",
+   "lookback_hours": 168,
+   "panel": "dr",
+   "panel_display_name": "Disaster Recovery",
+   "server_dir": "(uploaded export)",
+   "window_start": "2026-06-11T12:00:00.000Z"
+  },
+  "minecraft": {
+   "cant_keep_up_count": 0,
+   "clean_shutdown_seen": false,
+   "health_log_gap_minutes": 1664.8566666666666,
+   "last_log_file": "logs/latest.log",
+   "last_log_line": "[17Jun2026 09:15:08.600] [main/ERROR] [net.minecraft.server.Main/]: Failed to start the minecraft server",
+   "last_log_line_no": 8,
+   "last_log_time": "2026-06-17T08:15:08.600Z",
+   "log_had_activity_in_window": true,
+   "new_crash_reports": [
+    {
+     "caused_by": "net.neoforged.fml.ModLoadingException: Mod create has failed to load correctly",
+     "description": "Mod loading error has occurred",
+     "display_label": "net.neoforged.fml.ModLoadingException: Mod create has failed to load correctly (create-6.0.0.jar)",
+     "exception": "net.neoforged.fml.ModLoadingException: Mod create has failed to load correctly",
+     "failure_message": "Mod create requires flywheel 1.0.0 or above. Currently, flywheel is 0.11.3",
+     "file": "crash-2026-06-17_09.15.08-server.txt",
+     "mod_file": "create-6.0.0.jar",
+     "primary_mod_id": "create",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.RuntimeException: Mod loading has failed",
+     "summary": "Mod loading error has occurred",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "oom_evidence": [],
+   "oom_in_logs": false,
+   "tick_lag_evidence": [],
+   "tps": null,
+   "worst_tick_lag_ms": 0
+  },
+  "optional": {
+   "crash_summaries": [
+    {
+     "category": "mod",
+     "caused_by": "net.neoforged.fml.ModLoadingException: Mod create has failed to load correctly",
+     "confidence": "high",
+     "description": "Mod loading error has occurred",
+     "display_label": "net.neoforged.fml.ModLoadingException: Mod create has failed to load correctly (create-6.0.0.jar)",
+     "exception": "net.neoforged.fml.ModLoadingException: Mod create has failed to load correctly",
+     "failure_kind": "mod_load_dependency",
+     "failure_message": "Mod create requires flywheel 1.0.0 or above. Currently, flywheel is 0.11.3",
+     "file": "crash-2026-06-17_09.15.08-server.txt",
+     "fix_hints": [
+      "Back up the server first.",
+      "Update flywheel to 1.0.0 or newer (the server has 0.11.3), then restart.",
+      "Or put back the create version that worked before."
+     ],
+     "historical": false,
+     "likely_cause": "Required mod too old",
+     "linked_mod_id": "create",
+     "manual_review": false,
+     "matched_pack_id": "builtin",
+     "mod_file": "create-6.0.0.jar",
+     "mod_fix": {
+      "action": "install",
+      "fix": "Update flywheel to 1.0.0 or newer, or go back to the create version that worked."
+     },
+     "plain_english": "create needs flywheel 1.0.0 or newer, but the server has flywheel 0.11.3.",
+     "primary_mod_id": "create",
+     "quote": "---- Minecraft Crash Report ----",
+     "root_exception": "java.lang.RuntimeException: Mod loading has failed",
+     "rule_id": "crash.mod.load-dependency",
+     "summary": "Mod loading error has occurred",
+     "suspect_mod_id": "create",
+     "time": "2026-06-18T12:00:00.000Z"
+    }
+   ],
+   "mod_log_errors": [
+    {
+     "by_category": {
+      "mod_load_failed": 1
+     },
+     "missing_dependencies": [
+      {
+       "installed": "0.11.3",
+       "min_version": "1.0.0",
+       "mod_id": "flywheel"
+      }
+     ],
+     "mod_id": "create",
+     "sample_line": "[17Jun2026 09:15:08.500] [modloading-worker-0/ERROR] [create/]: Mod create requires flywheel 1.0.0 or above",
+     "total": 1
+    }
+   ],
+   "mod_recommendations": [
+    {
+     "action": "install",
+     "action_detail": "Update flywheel to 1.0.0 or newer.",
+     "by_category": {
+      "mod_load_failed": 1
+     },
+     "category": "mod_load_failed",
+     "count": 1,
+     "fix": "Update flywheel to 1.0.0 or newer, or go back to the create version that worked.",
+     "fix_steps": [
+      "Back up the server first.",
+      "Download flywheel 1.0.0 or newer for your Minecraft and NeoForge version (Modrinth/CurseForge).",
+      "Put it in your server mods/ folder and remove the old flywheel 0.11.3 jar.",
+      "Start the server and wait for \"Done!\".",
+      "If you would rather not update flywheel, put back the create version that worked before, or remove create."
+     ],
+     "missing_dependencies": [
+      {
+       "installed": "0.11.3",
+       "min_version": "1.0.0",
+       "mod_id": "flywheel"
+      }
+     ],
+     "mod_id": "create",
+     "sample_line": "[17Jun2026 09:15:08.500] [modloading-worker-0/ERROR] [create/]: Mod create requires flywheel 1.0.0 or above",
+     "severity": "warning",
+     "why": "create needs flywheel 1.0.0 or newer, but the server has flywheel 0.11.3."
+    }
+   ],
+   "startup_profile": {
+    "done_at": null,
+    "errors": [
+     {
+      "blocking": true,
+      "kind": "mod_load_failed",
+      "mod_id": "unknown"
+     }
+    ],
+    "phases": [],
+    "slowest": [],
+    "status": "errors",
+    "total_sec": null,
+    "warnings": []
+   }
+  },
+  "system": {
+   "disk_use_pct": null,
+   "mem_available_gb": null,
+   "note": "Host metrics unavailable in DR mode."
+  },
+  "thresholds": {
+   "disk_warn_pct": 85,
+   "log_stale_minutes": 15,
+   "mem_warn_avail_gb": 2
+  }
+ },
+ "warnings": []
+}

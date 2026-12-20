@@ -1,0 +1,21 @@
+# Unreviewed crashes exist that are older than the lookback window or undated.
+id: advice.restart.unreviewed-crashes
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: restart.crash_within_lookback
+      equals: false
+    - fact: restart.crash_undated
+      equals: true
+result:
+  verdict: unreviewed_crashes
+  severity: warning
+  data:
+    family: restart.crash
+text:
+  title: Crashes are waiting for review
+  summary: "There are unreviewed crashes older than the lookback window, or with no date."

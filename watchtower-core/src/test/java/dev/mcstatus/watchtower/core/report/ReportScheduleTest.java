@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.report;
 
+import dev.mcstatus.watchtower.core.report.engine.ReportSchedule;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;

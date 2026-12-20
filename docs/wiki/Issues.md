@@ -1,71 +1,74 @@
 # Issues
 
-**Issues** is your fix inbox — live peeks, scanning ledger, boot findings, and crash pointers in one place.
+**Issues** is the fix queue. It lists what WatchTower found while Watching and Scanning: live problems, boot findings, pack changes and crash pointers. This page is for anyone working through what is wrong with the server.
 
----
+## What you see
 
-## When to open it
+The page is called **Fix Queue & Incidents**. It has three views.
 
-- Daily check after Overview
-- Something feels wrong but you are not sure where to start
-- Boot or lag cards appeared in Overview’s attention queue
+| View | What it holds |
+|------|---------------|
+| **Active Queue** | Open problems to work, grouped by severity: Critical, then Warning, then Info |
+| **Reviewed / Parked** | Items you already handled |
+| **Tools** | Bulk actions |
 
----
+Pick a card to open its case file. The file has a **Recommended Fix** with a **Step-by-Step Remediation Guide**, a raw evidence log, and buttons to **Copy Fix Steps** and **Copy Raw Log**. Press `j` and `k` to step through cards. **Mark Case Reviewed & Advance** moves a card to **Reviewed / Parked** and opens the next one. **Move Back to Active Queue** undoes it. **Filter Severity** narrows the list. **Suppress Rule** records a server rule that mutes that issue by its id. The card stays in **Active Queue** until the next scan updates it or you mark it reviewed. An account that can only view sees the button greyed out.
 
-## What you’ll see
+Reviewing a card only clears it from your queue. It never deletes crash files or mod jars.
 
-| View | Job |
-|------|-----|
-| **Active** | Open problems to work |
-| **Reviewed** | Items you already handled |
-| **Tools** | Filters and inbox utilities |
+## Kinds of finding
 
-On a card, open **Fix** for recommended next steps or **Details** for evidence. Boot-related filters help when Startup flagged config or launch problems.
+| Finding | Usual severity | What it means |
+|---------|----------------|---------------|
+| Mod jar changed | Warning | A jar kept its file name and version but its checksum changed since the last baseline. Check the swap was on purpose. See [[Mods]] |
+| Client-only jars | Info | Mods that very likely belong on a client, not on this server. See [[Mods]] |
+| Script and datapack failures | Warning | KubeJS, CraftTweaker or datapack errors in the live log. See [[Script-Failed-Silently]] |
+| World pressure | Warning | Item storms, mob spikes or heavy chunk writes. See [[World-Pressure]] |
+| Join clinic | Warning or Info | Players rejected at join because of pack sync. See [[Join-Clinic]] |
+| Server tick frozen | Critical | The process is up but ticks have stopped |
 
-Active groups by severity only (**Critical** → **Warning** → **Info**). Pack-trust findings still appear in those bands by their severity:
+Each detector has an on/off key in `watchtower/watchtower.conf`: `WORLD_PRESSURE_ENABLED`, `CLIENT_ON_SERVER_ISSUES_ENABLED`, `JOIN_CLINIC_ENABLED`, `SILENT_FAIL_DETECT_ENABLED`, `EXTERNAL_KILL_DETECT_ENABLED` and `WORLD_RISK_ENABLED`. See [[Configuration]].
 
-| Finding | Typical severity | Meaning |
-|---------|------------------|---------|
-| **Jar drift** | Warning | Same jar filename + version, different checksum since last baseline — verify the file swap was intentional ([[Mods]] → Changes) |
-| **Client-only jars** | Info | High-confidence likely-removable client mods on this dedicated server ([[Mods]] → Overview, Client filter) |
-| **Script & datapack failures** | Warning | KubeJS / CraftTweaker / datapack JSON / `/reload` silent fails from the live log — see [[Script-Failed-Silently]] |
-| **World pressure** | Warning | Sustained item storms, mob spikes, and chunk write / pregen disk pressure — see [[World-Pressure]] |
-| **Join clinic** | Warning / Info | Pack sync join rejections (`JOIN_SYNC`) — see [[Join-Clinic]] |
-| **Server tick frozen** | Critical | Process up but ticks stalled (`SOFT_HANG`) - optional dump under `watchtower/hangs/` when `SOFT_HANG_THREAD_DUMP=true` |
+### Server tick frozen
 
-Kill-switches: `WORLD_PRESSURE_ENABLED`, `CLIENT_ON_SERVER_ISSUES_ENABLED`, `JOIN_CLINIC_ENABLED`, `SILENT_FAIL_DETECT_ENABLED`, `EXTERNAL_KILL_DETECT_ENABLED`, `WORLD_RISK_ENABLED` in `watchtower.conf` — see [[Configuration]].
-
-
-If the server process is up but ticks stop, WatchTower raises **Server tick frozen** (`SOFT_HANG`) with phase and how long it has been stuck. Optional hang dumps land under `watchtower/hangs/` when `SOFT_HANG_THREAD_DUMP=true`. When a hang dump is available, WatchTower also shows a likely cause category and may hint at a suspect mod — treat that as a lead, not proof. WatchTower never restarts the server for you.
----
+The finding is `issue.server.soft-hang`. It shows the phase and how long the server has been stuck. Set `SOFT_HANG_THREAD_DUMP=true` to save a thread dump under `watchtower/hangs/`. When a dump exists, an **Open hang dump** button appears on the card, and WatchTower may name a likely cause and a suspect mod. Treat that as a lead, not proof. WatchTower never restarts the server.
 
 ## What to do next
 
-1. Sort by severity — tackle Active top cards first
-2. Follow **Fix** links into [[Crashes]], [[Mods]], [[Live-Charts]], or [[Sources]] as needed
-3. Mark reviewed when done so the inbox stays honest
+1. Start at the top of **Active Queue**.
+2. Read **Recommended Fix**. Follow its links into [[Crashes]], [[Mods]], [[Live-Charts]] or [[Sources]] when it points there.
+3. Mark the card reviewed when you are done, so the queue stays honest.
 
-Dismissing / reviewing does **not** delete underlying crash files or mod jars — it only clears your inbox state.
+**Bulk Acknowledge All Active Issues** on the **Tools** view parks every open issue at once. Use it to clear a queue you have already read.
 
----
+## Issue ids
 
-## Healthy vs problem
+Every finding has an id such as `issue.disk.high` or `issue.world.item-storm.minecraft-overworld`. The id is the word `issue`, the area, what happened, and sometimes the mod, dimension or script involved. You see it on the card and in `/watchtower issues`.
+
+Older versions used ids such as `DISK_HIGH` and `JOIN_SYNC:...`. Your reviews, acknowledgements and mutes carried over to the new ids. An old id in `ISSUE_SUPPRESSIONS` in `watchtower.conf`, such as `DISK_HIGH`, still mutes the matching new row. WatchTower never rewrites your `watchtower.conf` to do this.
+
+## Issues from the health report
+
+A health report raises a few issues of its own, such as low free memory, a nearly full disk, server down, and backup or pregeneration stalls. The rulebook decides them, so a rule you switch off raises no issue when a report runs. In the game, a full report runs only during the initial check in the setup wizard. The DR CLI `report` command runs one too. See [[Rulebook]].
+
+Four report issues close on their own a short while after the report, once Watching is running: `issue.disk.high`, `issue.lag.cant-keep-up`, `issue.lag.mspt-now` and `issue.lag.tps-low`. A clean report does not close them, and the live checks do not test these conditions. A closed `issue.disk.high` therefore does not prove the disk has room. Check free space yourself. If the server still lags, a live lag issue takes the place of the report's lag issues.
+
+
+## How long closed issues are kept
+
+Closed issues stay in the list so you can see what was fixed. By default WatchTower removes one after 30 days. Choose 7, 30 or 90 days, or Forever, in the setup wizard, under **Settings → Alerts** in **Closed Issues**, or with `ISSUE_KEEP_RESOLVED_DAYS` in `watchtower.conf`. Open, reviewed and muted issues are always kept. The list holds at most 500 closed issues, even with Forever, and the oldest go first.
+
+## Healthy and problem states
 
 | Healthy | Problem |
 |---------|---------|
-| Active empty or only low-noise items | Repeated high-severity lag, crash, disk, or backup cards |
-| Fresh Scanning on [[Sources]] | Stale Sources while Issues look empty |
+| **Active Queue** is empty, or holds only Info cards | Repeated Critical or Warning cards for lag, crashes, disk or backups |
+| [[Sources]] shows Watching and Scanning fresh | [[Sources]] is stale while Issues looks empty |
 
-Issues is not a replacement for deep crash work ([[Crashes]]) or mod forensics ([[Mods]]).
+Issues does not replace crash work on [[Crashes]] or mod checks on [[Mods]].
 
----
+## See also
 
-## Related
-
-- [[Crashes]]
-- [[Mods]]
-- [[Sources]]
-- [[Script-Failed-Silently]]
-- [[Troubleshooting]]
-- [[Dashboard-Overview]]
-- [[Startup]]
+- [[Crashes]] for crash groups and evidence
+- [[Startup]] for boot findings
+- [[Troubleshooting]] for symptoms by name

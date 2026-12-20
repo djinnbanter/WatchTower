@@ -14,6 +14,7 @@ const DrDashboard = {
     bundleLogs: null,
     correlation: [],
     manifest: null,
+    rulebook: null,
     gunzipSync: null,
     logView: { category: 'regular', fileIndex: 0, search: '', highlightLine: null },
     logLoading: false,
@@ -26,7 +27,8 @@ const DrDashboard = {
   esc(s) {
     const d = document.createElement('div');
     d.textContent = s ?? '';
-    return d.innerHTML;
+    // innerHTML leaves quotes alone, and esc() is also used inside attribute values.
+    return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   },
 
   escAttr(s) {
@@ -131,6 +133,7 @@ const DrDashboard = {
     this.state.bundleLogs = options.bundleLogs || null;
     this.state.gunzipSync = options.gunzipSync || null;
     this.state.manifest = options.manifest || null;
+    this.state.rulebook = options.rulebook || null;
     this.state.correlation = options.correlation
       || facts?.optional?.dr_log_correlation
       || [];
@@ -297,7 +300,7 @@ const DrDashboard = {
 
     const bCls = this.backupPillClass(backup);
     const bMod = bCls === 'green' ? 'healthy' : 'danger';
-    pills.push(`<span class="wt-status-pill wt-status-pill--${bMod}"><i data-lucide="database-backup" width="14" height="14"></i>${this.esc(Labels.backupPillLabel(backup))}</span>`);
+    pills.push(`<span class="wt-status-pill wt-status-pill--${this.esc(bMod)}"><i data-lucide="database-backup" width="14" height="14"></i>${this.esc(Labels.backupPillLabel(backup))}</span>`);
 
     return pills.join('');
   },
@@ -316,7 +319,7 @@ const DrDashboard = {
       <div class="wt-signal-grid vitals-static-only">
         <div class="wt-signal">
           <span class="wt-signal__question">Disk used</span>
-          <div class="wt-signal__value ${diskPct != null && diskPct >= 85 ? 'wt-signal__value--warn' : ''}">${diskPct != null ? `${Math.round(diskPct)}%` : '—'}</div>
+          <div class="wt-signal__value ${this.esc(diskPct != null && diskPct >= 85 ? 'wt-signal__value--warn' : '')}">${diskPct != null ? `${Math.round(diskPct)}%` : '—'}</div>
         </div>
         <div class="wt-signal">
           <span class="wt-signal__question">Mods</span>
@@ -324,11 +327,11 @@ const DrDashboard = {
         </div>
         <div class="wt-signal">
           <span class="wt-signal__question">Crash reports</span>
-          <div class="wt-signal__value ${crashCount ? 'wt-signal__value--warn' : ''}">${crashCount}</div>
+          <div class="wt-signal__value ${this.esc(crashCount ? 'wt-signal__value--warn' : '')}">${crashCount}</div>
         </div>
         <div class="wt-signal">
           <span class="wt-signal__question">Java process</span>
-          <div class="wt-signal__value ${javaCls}">${this.esc(javaText)}</div>
+          <div class="wt-signal__value ${this.esc(javaCls)}">${this.esc(javaText)}</div>
         </div>
       </div>`;
   },
@@ -357,22 +360,22 @@ const DrDashboard = {
     return `
       <div class="wt-bento wt-enter">
         <section class="wt-brief wt-bento__brief">
-          <div class="wt-brief__gradient wt-brief__gradient--${briefGrad}" aria-hidden="true"></div>
+          <div class="wt-brief__gradient wt-brief__gradient--${this.esc(briefGrad)}" aria-hidden="true"></div>
           <div class="wt-brief__pills">${this.renderStatusPills(f)}</div>
           <div class="wt-brief__tldr-label"><i data-lucide="zap" width="14" height="14"></i> TLDR</div>
           <p class="wt-brief__tldr">${tldrHtml}</p>
           ${health.statusNote ? `<p class="wt-text-caption wt-text-tertiary">${this.esc(health.statusNote)}</p>` : ''}
           <p class="wt-text-caption wt-text-tertiary">Report generated ${this.fmtTime(f.meta?.generated)}</p>
         </section>
-        <aside class="wt-verdict wt-verdict--${verdictMod} wt-bento__verdict">
+        <aside class="wt-verdict wt-verdict--${this.esc(verdictMod)} wt-bento__verdict">
           <span class="wt-verdict__label">Global Health State</span>
           <div class="wt-verdict__status">
-            <span class="wt-beacon wt-beacon--lg wt-beacon--pulse ${beaconCls}" aria-hidden="true"></span>
-            <span class="wt-verdict__word wt-verdict__word--${verdictMod}">${this.esc(effectiveWord)}${this.esc(ackSuffix)}</span>
+            <span class="wt-beacon wt-beacon--lg wt-beacon--pulse ${this.esc(beaconCls)}" aria-hidden="true"></span>
+            <span class="wt-verdict__word wt-verdict__word--${this.esc(verdictMod)}">${this.esc(effectiveWord)}${this.esc(ackSuffix)}</span>
           </div>
         </aside>
         <div class="wt-bento__session">
-          <span class="wt-session-chip wt-session-chip--${statusCls}">
+          <span class="wt-session-chip wt-session-chip--${this.esc(statusCls)}">
             <i data-lucide="alert-triangle" width="14" height="14"></i>
             ${this.esc(sessionBadge)}
           </span>
@@ -445,6 +448,11 @@ const DrDashboard = {
       items.push(`<strong>${activeIssues.length}</strong> active issue${activeIssues.length === 1 ? '' : 's'} detected in this bundle.`);
     }
 
+    const localRules = this.state.manifest?.rulebook?.local;
+    if (Array.isArray(localRules) && localRules.length > 0) {
+      items.push(`This server has ${localRules.length} local ${localRules.length === 1 ? 'rule' : 'rules'}; answers here may differ.`);
+    }
+
     const modErrs = (opt.mod_log_errors ?? []).filter((e) => e.mod_id !== 'client_noise');
     if (modErrs.length) {
       const names = modErrs.slice(0, 4).map((e) => Labels.modFriendlyName(e.mod_id)).join(', ');
@@ -476,6 +484,12 @@ const DrDashboard = {
       items.push(this.esc(h.status_note));
     }
 
+    const rb = this.state.rulebook;
+    if (rb?.version) {
+      const note = rb.signature === 'not checked' ? ' Signature not checked.' : '';
+      items.push(`Rulebook ${this.esc(rb.version)} (${this.esc(rb.source)}).${note}`);
+    }
+
     return items;
   },
 
@@ -497,7 +511,7 @@ const DrDashboard = {
 
     const issueList = sortedIssues.slice(0, 5).map((i) => {
       const sev = i.severity || 'warning';
-      return `<li class="dr-report-issue severity-${sev}"><span class="dr-report-issue-id">${this.esc(Labels.issueSummary(i))}</span>${i.message ? `<span class="dr-report-issue-msg">${this.esc(i.message)}</span>` : ''}</li>`;
+      return `<li class="dr-report-issue severity-${this.esc(sev)}"><span class="dr-report-issue-id">${this.esc(Labels.issueSummary(i))}</span>${i.message ? `<span class="dr-report-issue-msg">${this.esc(i.message)}</span>` : ''}</li>`;
     }).join('');
 
     if (issueList) {
@@ -596,13 +610,13 @@ const DrDashboard = {
     const evidence = top ? this.renderIssueEvidence(top) : '';
 
     return `
-      <section class="wt-panel dr-mini-report severity-${gradCls}">
+      <section class="wt-panel dr-mini-report severity-${this.esc(gradCls)}">
         <header class="dr-mini-report-head">
           <div>
             <p class="dr-mini-report-kicker"><i data-lucide="file-search" width="14" height="14"></i> DR report</p>
             <h2 class="dr-mini-report-title">What happened &amp; how to fix it</h2>
           </div>
-          <span class="dr-mini-report-status wt-verdict__word wt-verdict__word--${verdictMod}">${this.esc(Labels.healthStatus(effective))}</span>
+          <span class="dr-mini-report-status wt-verdict__word wt-verdict__word--${this.esc(verdictMod)}">${this.esc(Labels.healthStatus(effective))}</span>
         </header>
 
         <div class="dr-report-grid">
@@ -641,7 +655,7 @@ const DrDashboard = {
     const diffBlock = modDiff?.has_changes ? this.renderModDiffSummary(modDiff) : '';
 
     const others = sorted.slice(1, 6).map((i) => `
-      <details class="action-queue-row severity-${i.severity}">
+      <details class="action-queue-row severity-${this.esc(i.severity)}">
         <summary><strong>${this.esc(Labels.issueSummary(i))}</strong></summary>
         <p>${this.esc(i.message || '')}</p>
         ${this.renderIssueEvidence(i)}
@@ -658,7 +672,7 @@ const DrDashboard = {
     if (!issue.evidence?.length) return '';
     return `<div class="dr-evidence-list">${issue.evidence.map((e) => {
       const loc = e.file ? `${e.file}${e.line ? ':' + e.line : ''}` : '';
-      return `<button type="button" class="dr-evidence-link" data-log-goto="${this.escAttr(e.file || '')}" data-log-line="${e.line || ''}">
+      return `<button type="button" class="dr-evidence-link" data-log-goto="${this.escAttr(e.file || '')}" data-log-line="${this.esc(e.line || '')}">
         <code>${this.esc(loc)}</code> ${e.quote ? this.esc(String(e.quote).slice(0, 120)) : ''}
       </button>`;
     }).join('')}</div>`;
@@ -759,11 +773,11 @@ const DrDashboard = {
           const logPath = (s.regular_logs || [])[0] || (s.crash_reports || [])[0] || '';
           const logName = logPath ? logPath.split('/').pop() : 'No log file';
           const crashName = (s.crash_reports || [])[0]?.split('/').pop();
-          return `<button type="button" class="dr-attempt-card ${meta.cardClass}" data-attempt-log="${this.escAttr(logPath)}">
+          return `<button type="button" class="dr-attempt-card ${this.esc(meta.cardClass)}" data-attempt-log="${this.escAttr(logPath)}">
             <div class="dr-attempt-head">
               <span class="dr-attempt-num">Attempt #${s.attempt || '?'}</span>
               <span class="dr-attempt-time">${this.esc(this.fmtTime(s.started_at))}</span>
-              <span class="dr-corr-badge ${meta.badgeClass}">${this.esc(meta.label)}</span>
+              <span class="dr-corr-badge ${this.esc(meta.badgeClass)}">${this.esc(meta.label)}</span>
             </div>
             <p class="dr-attempt-summary">${this.esc(meta.short)}</p>
             <div class="dr-attempt-files">
@@ -782,7 +796,7 @@ const DrDashboard = {
       const all = [...(s.regular_logs || []), ...(s.debug_logs || []), ...(s.crash_reports || [])];
       if (!all.includes(filePath)) continue;
       const meta = this.attemptStatusMeta(s);
-      return `<span class="dr-corr-badge ${meta.badgeClass}">${this.esc(meta.label)}</span>`;
+      return `<span class="dr-corr-badge ${this.esc(meta.badgeClass)}">${this.esc(meta.label)}</span>`;
     }
     return '';
   },
@@ -882,11 +896,11 @@ const DrDashboard = {
       const cls = lineNo === hl ? ' log-line-highlight'
         : i === lastErr ? ' log-line-error'
         : (/\b(ERROR|FATAL)\b/i.test(line) ? ' log-line-warn' : '');
-      return `<div class="log-line${cls}" id="log-line-${lineNo}" data-line="${lineNo}"><span class="log-ln">${lineNo}</span>${this.esc(line)}</div>`;
+      return `<div class="log-line${this.esc(cls)}" id="log-line-${this.esc(lineNo)}" data-line="${this.esc(lineNo)}"><span class="log-ln">${lineNo}</span>${this.esc(line)}</div>`;
     }).join('');
 
     const fileOpts = files.map((f, i) =>
-      `<option value="${i}" ${i === idx ? 'selected' : ''}>${this.esc(f.name.split('/').pop())}</option>`).join('');
+      `<option value="${this.esc(i)}" ${i === idx ? 'selected' : ''}>${this.esc(f.name.split('/').pop())}</option>`).join('');
 
     return `
       <section class="wt-panel dr-logs-panel">
@@ -894,7 +908,7 @@ const DrDashboard = {
         <div class="dr-logs-toolbar">
           <div class="dr-logs-tabs">
             ${['regular', 'debug', 'crashes'].map((c) => `
-              <button type="button" class="wt-btn wt-btn--sm ${cat === c ? 'wt-btn--primary' : 'wt-btn--ghost'}" data-log-cat="${c}">
+              <button type="button" class="wt-btn wt-btn--sm ${this.esc(cat === c ? 'wt-btn--primary' : 'wt-btn--ghost')}" data-log-cat="${this.esc(c)}">
                 ${c === 'crashes' ? 'Crash' : c.charAt(0).toUpperCase() + c.slice(1)}
                 <span class="text-caption">(${(logs[c] || []).length})</span>
               </button>`).join('')}
@@ -970,14 +984,14 @@ const DrDashboard = {
       : '';
 
     return `
-      <details class="action-queue-row severity-${item.severity}" data-tier="${this.esc(item.tier)}">
+      <details class="action-queue-row severity-${this.esc(item.severity)}" data-tier="${this.esc(item.tier)}">
         <summary class="action-queue-summary">
-          <span class="action-queue-icon"><i data-lucide="${icon}" width="16" height="16"></i></span>
+          <span class="action-queue-icon"><i data-lucide="${this.esc(icon)}" width="16" height="16"></i></span>
           <span class="action-queue-head">
             <span class="action-queue-title">${this.esc(item.title)}</span>
             <span class="action-queue-oneline">${this.esc(item.summary)}</span>
           </span>
-          <span class="severity-pill ${item.severity}">${this.esc(item.severity)}</span>
+          <span class="severity-pill ${this.esc(item.severity)}">${this.esc(item.severity)}</span>
           ${cta}
         </summary>
         <div class="action-queue-body">
@@ -1016,7 +1030,7 @@ const DrDashboard = {
       <section class="wt-panel issue-inbox-header">
         <div class="issue-inbox-head-row">
           <h2><i data-lucide="inbox" width="16" height="16"></i> Issues inbox</h2>
-          <span class="health-status-pill severity-${health.effective}">${this.esc(effectiveWord)}</span>
+          <span class="health-status-pill severity-${this.esc(health.effective)}">${this.esc(effectiveWord)}</span>
         </div>
         <p class="issue-inbox-status">
           ${attentionCount
@@ -1097,7 +1111,7 @@ const DrDashboard = {
     const plain = c.plain_english || label;
     const confLabel = Labels.crashConfidenceLabel(c.confidence, manualReview);
     const confCls = Labels.crashConfidenceClass(c.confidence, manualReview);
-    const ruleId = c.matched_rule_id
+    const ruleId = c.rule_id || c.matched_rule_id
       || (this.state.facts?.optional?.crash_rule_hits || []).find((h) =>
         h && (h.crash_file === c.file || (h.crash_file || '').endsWith(fname)))?.rule_id;
     const hintList = hints.length
@@ -1115,14 +1129,13 @@ const DrDashboard = {
       : '';
 
     return `
-      <div class="crash-card wt-panel${acked ? ' acked' : ''}${c.historical ? ' historical' : ''}">
+      <div class="crash-card wt-panel${this.esc(acked ? ' acked' : '')}">
         <div class="crash-card-head">
           <label><input type="checkbox" class="crash-ack" data-crash-file="${this.escAttr(c.file)}" data-crash-category="${this.escAttr(category)}" data-crash-plain="${this.escAttr(c.plain_english || '')}" ${acked ? 'checked' : ''}> Reviewed</label>
           <span class="crash-filename mono-cell" title="${this.escAttr(c.file)}">${this.esc(fname)}</span>
-          <span class="crash-category-pill ${Labels.crashCategoryClass(category)}">${this.esc(Labels.crashCategoryLabel(category))}</span>
+          <span class="crash-category-pill ${this.esc(Labels.crashCategoryClass(category))}">${this.esc(Labels.crashCategoryLabel(category))}</span>
           ${ruleId ? `<span class="severity-pill info" title="Matched rule">rule:${this.esc(ruleId)}</span>` : ''}
-          <span class="severity-pill ${confCls}">${this.esc(confLabel)}</span>
-          ${c.historical ? '<span class="severity-pill info">Historical</span>' : ''}
+          <span class="severity-pill ${this.esc(confCls)}">${this.esc(confLabel)}</span>
         </div>
         <div class="crash-card-body">
           <p class="crash-cause"><strong>What happened:</strong> ${this.esc(plain)}</p>
@@ -1169,10 +1182,10 @@ const DrDashboard = {
           <div class="issue-stat warn"><span class="issue-stat-val">${unacked.length}</span><span class="issue-stat-label">Needs review</span></div>
         </div>
         <div class="wt-segment crash-filters">
-          <button type="button" class="${filterCls('all')}" data-crash-filter="all">All</button>
-          <button type="button" class="${filterCls('unacked')}" data-crash-filter="unacked">Needs review</button>
-          <button type="button" class="${filterCls('mod')}" data-crash-filter="mod">Mod-related</button>
-          <button type="button" class="${filterCls('host')}" data-crash-filter="host">Host / resource</button>
+          <button type="button" class="${this.esc(filterCls('all'))}" data-crash-filter="all">All</button>
+          <button type="button" class="${this.esc(filterCls('unacked'))}" data-crash-filter="unacked">Needs review</button>
+          <button type="button" class="${this.esc(filterCls('mod'))}" data-crash-filter="mod">Mod-related</button>
+          <button type="button" class="${this.esc(filterCls('host'))}" data-crash-filter="host">Host / resource</button>
         </div>
       </section>
       ${filtered.length
@@ -1198,13 +1211,13 @@ const DrDashboard = {
       ? `<div class="mod-problem-section"><span class="mod-problem-label">Sample log</span><code class="mod-sample-line">${this.esc(String(samples[0]).slice(0, 160))}</code></div>`
       : '';
     return `
-      <div class="issue-card mod-problem-card severity-${r.severity || 'warning'}">
+      <div class="issue-card mod-problem-card severity-${this.esc(r.severity || 'warning')}">
         <div class="mod-problem-head">
           <div>
             <strong>${this.esc(Labels.modProblemTitle(r))}</strong>
             ${r.category ? `<span class="mod-category-pill">${this.esc(Labels.modCategoryLabel(r.category))}</span>` : ''}
           </div>
-          <span class="mod-worry-badge ${worry.cls}">${this.esc(worry.text)}</span>
+          <span class="mod-worry-badge ${this.esc(worry.cls)}">${this.esc(worry.text)}</span>
         </div>
         <div class="mod-problem-section"><span class="mod-problem-label">What happened</span><p>${this.esc(r.why || r.explanation || '')}</p></div>
         ${actionLine}
@@ -1299,7 +1312,8 @@ const DrDashboard = {
     const recModIds = new Set(recs.map((r) => r.mod_id));
     const conflictRecs = recs.filter((r) =>
       ['recipe_compat', 'mod_load_failed', 'registry_missing'].includes(r.category) || r.action);
-    const problemRecs = recs.filter((r) => !conflictRecs.includes(r));
+    // A client-only mod that loads fine is not a mod to fix.
+    const problemRecs = recs.filter((r) => !conflictRecs.includes(r) && r.category !== 'client_on_server');
     const allProblems = [...conflictRecs, ...problemRecs].sort(
       (a, b) => this.modSeverityRank(a.severity) - this.modSeverityRank(b.severity)
         || String(a.mod_id).localeCompare(String(b.mod_id))
@@ -1323,8 +1337,8 @@ const DrDashboard = {
     const clientSummary = opt.client_only_mods_summary;
     const clientOnlySection = clientOnly.length
       ? `<section class="wt-panel dr-client-only-mods">
-          <h2><i data-lucide="monitor" width="16" height="16"></i> Likely client-only on server</h2>
-          <p class="text-caption">${clientSummary?.detected ?? clientOnly.length} candidate${(clientSummary?.detected ?? clientOnly.length) === 1 ? '' : 's'}${clientSummary?.likely_removable_count ? ` · ${clientSummary.likely_removable_count} likely removable` : ''} — verify before deleting jars.</p>
+          <h2><i data-lucide="monitor" width="16" height="16"></i> Mods for the game client</h2>
+          <p class="text-caption">${clientSummary?.detected ?? clientOnly.length} candidate${(clientSummary?.detected ?? clientOnly.length) === 1 ? '' : 's'}${clientSummary?.likely_removable_count ? ` · ${clientSummary.likely_removable_count} look client-only` : ''}. One that loads fine can stay. Removing is optional: back up the server first.</p>
           <ul class="dr-client-only-list">
             ${clientOnly.map((m) => {
               const name = showTech ? m.mod_id : Labels.modFriendlyName(m.mod_id);
@@ -1362,9 +1376,9 @@ const DrDashboard = {
             <span class="text-caption">${filtered.length} matching</span>
           </div>
           <div class="wt-segment dr-mod-filters">
-            <button type="button" class="${filterCls('all')}" data-dr-mod-filter="all">All (${mods.length})</button>
-            <button type="button" class="${filterCls('errors')}" data-dr-mod-filter="errors">Has errors (${errorCount})</button>
-            ${changedCount ? `<button type="button" class="${filterCls('changed')}" data-dr-mod-filter="changed">Changed (${changedCount})</button>` : ''}
+            <button type="button" class="${this.esc(filterCls('all'))}" data-dr-mod-filter="all">All (${mods.length})</button>
+            <button type="button" class="${this.esc(filterCls('errors'))}" data-dr-mod-filter="errors">Has errors (${errorCount})</button>
+            ${changedCount ? `<button type="button" class="${this.esc(filterCls('changed'))}" data-dr-mod-filter="changed">Changed (${changedCount})</button>` : ''}
           </div>
           <div class="mod-list-wrap dr-mod-list-wrap">
             <table class="mod-table mod-table-zebra dr-mod-table">
@@ -1372,7 +1386,7 @@ const DrDashboard = {
               <tbody>${filtered.map((m) => {
                 const hasErr = errorModIds.has(m.id) || recModIds.has(m.id);
                 const name = showTech ? m.id : Labels.modFriendlyName(m.id);
-                return `<tr class="${hasErr ? 'row-error dr-mod-row-error' : ''}">
+                return `<tr class="${this.esc(hasErr ? 'row-error dr-mod-row-error' : '')}">
                   <td>${this.esc(name)}${m.synthetic ? ' <span class="text-caption">(from logs)</span>' : ''}${hasErr ? ' <span class="dr-mod-flag">!</span>' : ''}</td>
                   <td class="mono-cell">${this.esc(m.version || '—')}</td>
                   ${this.modErrorRowForManifest(m.id, modErrs, recs)}
@@ -1398,7 +1412,7 @@ const DrDashboard = {
       <div class="mods-summary wt-panel dr-mods-summary">
         <div class="mods-summary-stats">
           <span><strong>${mods.length}</strong> mods in list</span>
-          <span class="${errorModIds.size ? 'dr-stat-warn' : ''}"><strong>${errorModIds.size}</strong> with log errors</span>
+          <span class="${this.esc(errorModIds.size ? 'dr-stat-warn' : '')}"><strong>${errorModIds.size}</strong> with log errors</span>
           ${clientOnly.length ? `<span><strong>${clientOnly.length}</strong> client-only candidates</span>` : ''}
           ${changedCount ? `<span><strong>${changedCount}</strong> changed since last boot</span>` : ''}
           <span class="text-caption">Report ${this.fmtTime(f.meta?.generated)}</span>

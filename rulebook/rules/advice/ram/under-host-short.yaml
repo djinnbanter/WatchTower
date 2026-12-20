@@ -1,0 +1,26 @@
+# The heap is under pressure, but the host cannot spare more: the safe cap is already below the current Xmx. This is the host story, so it reads as an envelope verdict.
+id: advice.ram.under-host-short
+shows_on: advice
+priority: 650
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - any:
+        - fact: gc.verdict
+          equals: heap_bound
+        - fact: ram.pressure_p95_pct
+          at_least: {limit: limit.ram.under_pressure_p95_min}
+    - fact: ram.peak_frac_of_xmx
+      present: true
+    - fact: ram.safe_xmx_below_xmx
+      equals: true
+result:
+  verdict: envelope_tight
+  severity: warning
+  data:
+    family: ram
+text:
+  title: Host cannot spare more heap
+  summary: The heap is under pressure, but this host cannot spare more RAM for it.

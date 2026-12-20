@@ -3,16 +3,36 @@ package dev.mcstatus.watchtower.core.ops;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.rulebook.Rule;
+import dev.mcstatus.watchtower.core.rulebook.Rulebook;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
 public final class DetectorCheckCatalog {
 
-    public record Check(String key, String name) {}
+    /**
+     * A detector switch and the name Settings shows for it. A check tied to a rule ({@code titleRule}) has no
+     * fixed name: its name is that rule's title in the live rulebook, read on each call.
+     */
+    public record Check(String key, String fixedName, String titleRule) {
+
+        public Check(String key, String name) {
+            this(key, name, null);
+        }
+
+        static Check titled(String key, String ruleId) {
+            return new Check(key, null, ruleId);
+        }
+
+        public String name() {
+            return titleRule == null ? fixedName : ruleTitle(titleRule);
+        }
+    }
 
     public static final List<Check> CHECKS = List.of(
             new Check("WORLD_PRESSURE_ENABLED", "Overloaded world"),
@@ -20,12 +40,36 @@ public final class DetectorCheckCatalog {
             new Check("JOIN_CLINIC_ENABLED", "Player cannot join"),
             new Check("SILENT_FAIL_DETECT_ENABLED", "Quiet script failure"),
             new Check("EXTERNAL_KILL_DETECT_ENABLED", "Host killed the process"),
-            new Check("WORLD_RISK_ENABLED", "Disabled mod still tied to the world"));
+            Check.titled("WORLD_RISK_ENABLED", "issue.world.risk-disabled"));
 
     private static final Set<String> KNOWN_KEYS = Set.copyOf(
             CHECKS.stream().map(Check::key).toList());
 
     private DetectorCheckCatalog() {}
+
+    /**
+     * A rule's title from the book whose words are live ({@link RulebookText#installedBook}), else from the
+     * built-in book, else the rule id. Read on each call, so a rulebook reload reaches Settings.
+     */
+    static String ruleTitle(String ruleId) {
+        String title = titleIn(RulebookText.installedBook(), ruleId);
+        if (title.isEmpty()) {
+            title = titleIn(RulebookService.builtinBook(), ruleId);
+        }
+        return title.isEmpty() ? ruleId : title;
+    }
+
+    private static String titleIn(Rulebook book, String ruleId) {
+        if (book == null) {
+            return "";
+        }
+        for (Rule rule : book.rules()) {
+            if (ruleId.equals(rule.id())) {
+                return rule.title();
+            }
+        }
+        return "";
+    }
 
     public static boolean known(String key) {
         return KNOWN_KEYS.contains(key);
@@ -63,13 +107,8 @@ public final class DetectorCheckCatalog {
         return out;
     }
 
-    /** Missing or blank is true; {@code 1}, {@code true}, and {@code yes} are true. */
+    /** Missing or blank takes the key default; {@code 1}, {@code true}, and {@code yes} are true. */
     private static boolean readBool(Map<String, String> map, String key) {
-        String raw = map.get(key);
-        if (raw == null || raw.isBlank()) {
-            return true;
-        }
-        String v = raw.toLowerCase(Locale.ROOT);
-        return v.equals("1") || v.equals("true") || v.equals("yes");
+        return dev.mcstatus.watchtower.core.config.ConfSwitch.onNamed(map.get(key), key);
     }
 }

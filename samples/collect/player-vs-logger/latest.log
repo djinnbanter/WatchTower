@@ -1,0 +1,7 @@
+[16Nov2026 10:00:00.000] [Server thread/INFO] [net.minecraft.server.network.ServerLoginPacketListenerImpl/]: RealPlayer lost connection: Mod Rejection: Missing required mods: [create]
+[16Nov2026 10:01:00.000] [Server thread/INFO] [net.minecraft.server.network.ServerLoginPacketListenerImpl/]: net.minecraft.server.network.ServerLoginPacketListenerImpl lost connection: Mod Rejection: Missing required mods: [create]
+[16Nov2026 10:02:00.000] [Server thread/INFO] [net.minecraft.server.network.ServerLoginPacketListenerImpl/]: com.mojang.authlib.GameProfile@1a2b3c[id=<null>,name=ProfilePlayer,properties={},legacy=false] (/10.0.0.5:51234) lost connection: Mod Rejection: Missing required mods: [create]
+[16Nov2026 10:03:00.000] [Server thread/INFO]: .BedrockPlayer lost connection: Mod Rejection: Missing required mods: [create]
+[16Nov2026 10:05:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: RealPlayer issued server command: /gamemode creative
+[16Nov2026 10:06:00.000] [Server thread/INFO]: OldStylePlayer issued server command: /stop
+[16Nov2026 10:07:00.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running command /save-all

@@ -1,13 +1,16 @@
 package dev.mcstatus.watchtower.neoforge;
 
+import dev.mcstatus.watchtower.core.status.DerivedTps;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforgespi.language.IModInfo;
@@ -18,7 +21,8 @@ import com.google.gson.JsonObject;
 
 import dev.mcstatus.watchtower.LiveMetricsService;
 import dev.mcstatus.watchtower.core.collect.ModJarMetadataCache;
-import dev.mcstatus.watchtower.core.collect.ModNesting;
+import dev.mcstatus.watchtower.core.collect.mods.ModNesting;
+import dev.mcstatus.watchtower.live.PileCounter;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 import dev.mcstatus.watchtower.runtime.WatchtowerSample;
 
@@ -27,6 +31,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -45,7 +50,7 @@ public final class WatchtowerSampler {
 
     public static WatchtowerSample.Sample collect(MinecraftServer server) {
         double mspt = TickMetrics.smoothedMspt();
-        double tps = Math.min(20.0, 1000.0 / Math.max(mspt, 0.001));
+        double tps = DerivedTps.fromMspt(mspt);
         int players = server.getPlayerCount();
         LiveMetricsService.EntitySnapshot cached = LiveMetricsService.get().entitySnapshot();
         long entities;
@@ -129,7 +134,7 @@ public final class WatchtowerSampler {
      */
     public static WatchtowerSample.Sample collectLight(MinecraftServer server) {
         double mspt = TickMetrics.smoothedMspt();
-        double tps = Math.min(20.0, 1000.0 / Math.max(mspt, 0.001));
+        double tps = DerivedTps.fromMspt(mspt);
         int players = server.getPlayerCount();
         long entities = -1;
         long chunks = -1;
@@ -185,6 +190,8 @@ public final class WatchtowerSampler {
             return WatchtowerSample.WorldCensus.empty();
         }
         List<WatchtowerSample.DimensionCensus> rows = new ArrayList<>();
+        // Null when WatchTower is over its own tick budget: this census then skips the item pile table.
+        PileCounter piles = PileCounter.startIfAffordable();
         for (ServerLevel level : server.getAllLevels()) {
             String dimId = level.dimension().location().toString();
             long entities = 0;
@@ -193,14 +200,22 @@ public final class WatchtowerSampler {
             Map<String, Long> byType = new HashMap<>();
             for (Entity e : level.getAllEntities()) {
                 entities++;
-                if (e instanceof ItemEntity) {
+                if (e instanceof ItemEntity itemEntity) {
                     items++;
+                    if (piles != null) {
+                        piles.add(Mth.floor(itemEntity.getX()) >> 4, Mth.floor(itemEntity.getZ()) >> 4,
+                                itemEntity.getX(), itemEntity.getY(), itemEntity.getZ(),
+                                itemEntity.getItem().getItem());
+                    }
                 } else if (e instanceof LivingEntity) {
                     living++;
                 }
                 ResourceLocation rl = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
                 String typeKey = rl != null ? rl.toString() : "unknown";
                 byType.merge(typeKey, 1L, Long::sum);
+            }
+            if (piles != null) {
+                piles.finishDimension(dimId, WatchtowerSampler::itemTypeName);
             }
             long loadedChunks = level.getChunkSource().getLoadedChunksCount();
             ChunkLoadBreakdown.Counts load = ChunkLoadBreakdown.collect(level);
@@ -237,7 +252,23 @@ public final class WatchtowerSampler {
             kept.sort(Comparator.comparingLong(WatchtowerSample.DimensionCensus::entities).reversed());
             rows = kept;
         }
-        return new WatchtowerSample.WorldCensus(Instant.now(), List.copyOf(rows));
+        if (piles == null) {
+            return new WatchtowerSample.WorldCensus(Instant.now(), List.copyOf(rows));
+        }
+        Set<String> keptDimensions = new HashSet<>();
+        for (WatchtowerSample.DimensionCensus row : rows) {
+            keptDimensions.add(row.id());
+        }
+        List<WatchtowerSample.Pile> top = piles.top().stream()
+                .filter(p -> keptDimensions.contains(p.dimension()))
+                .toList();
+        return new WatchtowerSample.WorldCensus(Instant.now(), List.copyOf(rows), top, piles.truncated());
+    }
+
+    /** The registry name of an item, for the five rows that make the pile table. */
+    private static String itemTypeName(Object item) {
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey((Item) item);
+        return rl != null ? rl.toString() : null;
     }
 
     private static List<WatchtowerSample.TypeCount> topN(Map<String, Long> byType, int n) {

@@ -1,0 +1,28 @@
+# Comes from the known-issue entry missing-system-library (rulebook/lists/log-known-issues.yaml). One row per server.
+id: issue.known.missing-system-library
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.missing-system-library
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.kind]
+text:
+  title: "A native library could not load"
+  summary: "The server stopped because Java could not load a native library that the operating system should provide."
+  fix_steps:
+    - "Look at the mod named in the lines under this error. If that mod is client-only (a graphics, sound or menu mod), remove it from the server's mods folder; players keep it. If it is a normal content mod, the server needs the missing system library: install the package that provides it (on Debian and Ubuntu, libXrender.so.1 is in libxrender1 and libXtst.so.6 is in libxtst6), or use a full Java runtime instead of the headless one. Stop the server before you change the mods folder, and keep a copy of any file you remove."
+tests:
+  - must_match: [known-missing-system-library]
+  - must_not_match: [known-missing-system-library-near-miss]

@@ -106,4 +106,66 @@ class CgroupProbeTest {
         assertNotNull(nanos);
         assertEquals(5_000_000_000L, nanos);
     }
+
+    private static final long GIB = 1024L * 1024L * 1024L;
+
+    private Path v2(long max, long current, String stat) throws Exception {
+        Path cgroupRoot = temp.resolve("cgroup");
+        Path slice = cgroupRoot.resolve("docker/c1");
+        Files.createDirectories(slice);
+        Files.writeString(slice.resolve("memory.max"), Long.toString(max), StandardCharsets.UTF_8);
+        Files.writeString(slice.resolve("memory.current"), Long.toString(current), StandardCharsets.UTF_8);
+        if (stat != null) {
+            Files.writeString(slice.resolve("memory.stat"), stat, StandardCharsets.UTF_8);
+        }
+        Path self = temp.resolve("self.cgroup");
+        Files.writeString(self, "0::/docker/c1\n");
+        return self;
+    }
+
+    private Path v1(long limit, long usage, String stat) throws Exception {
+        Path cgroupRoot = temp.resolve("cgroup");
+        Path dir = cgroupRoot.resolve("memory/docker/c1");
+        Files.createDirectories(dir);
+        Files.writeString(dir.resolve("memory.limit_in_bytes"), Long.toString(limit), StandardCharsets.UTF_8);
+        Files.writeString(dir.resolve("memory.usage_in_bytes"), Long.toString(usage), StandardCharsets.UTF_8);
+        if (stat != null) {
+            Files.writeString(dir.resolve("memory.stat"), stat, StandardCharsets.UTF_8);
+        }
+        Path self = temp.resolve("self.cgroup");
+        Files.writeString(self, "4:memory:/docker/c1\n");
+        return self;
+    }
+
+    private CgroupProbe.MemoryReading read(Path self) {
+        return CgroupProbe.readMemory(self, temp.resolve("cgroup"), temp.resolve("meminfo"));
+    }
+
+    @Test
+    void v2SubtractsInactiveFile() throws Exception {
+        Path self = v2(4 * GIB, 39 * GIB / 10, "anon 1000\ninactive_file " + (3 * GIB) + "\nactive_file 5\n");
+        CgroupProbe.MemoryReading m = read(self);
+        assertEquals("cgroup_v2", m.ramSource());
+        assertEquals(0.9, m.usedGb(), 0.01);
+    }
+
+    @Test
+    void v1SubtractsTotalInactiveFile() throws Exception {
+        Path self = v1(4 * GIB, 39 * GIB / 10, "cache 7\ntotal_inactive_file " + (3 * GIB) + "\ninactive_file 5\n");
+        CgroupProbe.MemoryReading m = read(self);
+        assertEquals("cgroup_v1", m.ramSource());
+        assertEquals(0.9, m.usedGb(), 0.01);
+    }
+
+    @Test
+    void inactiveLargerThanUsageClampsToZero() throws Exception {
+        Path self = v2(4 * GIB, GIB, "inactive_file " + (2 * GIB) + "\n");
+        assertEquals(0.0, read(self).usedGb(), 0.0001);
+    }
+
+    @Test
+    void missingStatKeepsRaw() throws Exception {
+        Path self = v2(4 * GIB, 3 * GIB, null);
+        assertEquals(3.0, read(self).usedGb(), 0.01);
+    }
 }

@@ -15,6 +15,8 @@ public final class WatchtowerFiles {
     /** Support-compose artifacts — excluded from BAU {@link dev.mcstatus.watchtower.core.collect.ReportArtifactFinder}. */
     public static final String SUPPORT_FACTS_INFIX = "-support-";
     public static final String OPS_CACHE_FILENAME = "ops-cache.json";
+    /** The ops document's entry name inside a Support pack (a zip entry, not a disk path). Same name as the file. */
+    public static final String OPS_ZIP_ENTRY = OPS_CACHE_FILENAME;
     public static final String SNAPSHOT_FILENAME = "snapshot.json";
     public static final String PLATFORM_FILENAME = "platform.json";
     public static final String LIVE_HISTORY_FILENAME = "live-history.json";
@@ -169,6 +171,33 @@ public final class WatchtowerFiles {
 
     public static Path intelStatus(Path serverDir) {
         return root(serverDir).resolve(INTEL_DIR).resolve(INTEL_STATUS_FILENAME).normalize();
+    }
+
+    /** Folder for the signed rulebook: current, previous, import and incoming sit under it. */
+    public static final String RULEBOOK_DIR = "rulebook";
+
+    public static Path rulebookDir(Path serverDir) {
+        return root(serverDir).resolve(RULEBOOK_DIR).normalize();
+    }
+
+    public static Path rulebookCurrent(Path serverDir) {
+        return rulebookDir(serverDir).resolve("current").normalize();
+    }
+
+    public static Path rulebookPrevious(Path serverDir) {
+        return rulebookDir(serverDir).resolve("previous").normalize();
+    }
+
+    public static Path rulebookImport(Path serverDir) {
+        return rulebookDir(serverDir).resolve("import").normalize();
+    }
+
+    public static Path rulebookIncoming(Path serverDir) {
+        return rulebookDir(serverDir).resolve("incoming").normalize();
+    }
+
+    public static Path rulebookStatus(Path serverDir) {
+        return rulebookDir(serverDir).resolve("status.json").normalize();
     }
 
     public static String relativeHangDump(String fileName) {

@@ -1,0 +1,23 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "warnings": [
+      {
+        "blocking": false,
+        "boot_only": true,
+        "kind": "connector_present",
+        "message": "Sinytra Connector loaded — Fabric mods can be unstable.",
+        "mod_id": "connector",
+        "severity": "info"
+      }
+    ]
+  },
+  "case": "connector-hygiene-sodium",
+  "kind": "connector_hygiene",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

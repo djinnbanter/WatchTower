@@ -1,0 +1,50 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "mod",
+      "details": {
+        "create_version": "6.0.4",
+        "ecosystem": "create6",
+        "ecosystem_issue": "create_railways_mismatch",
+        "railways_version": "1.6.5",
+        "related_mod_id": "railways"
+      },
+      "failureKind": "mod_load_ecosystem",
+      "fixHints": [
+        "Update Create Steam 'n' Rails (Railways) to ≥ 1.6.10 for Create 6.x (or align Create major with your Railways build).",
+        "Align Create addons to the same Create major version, then restart."
+      ],
+      "primaryModId": "create",
+      "stallModId": null,
+      "suspectModId": "railways"
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Update Create Steam 'n' Rails (Railways) to ≥ 1.6.10 for Create 6.x (or align Create major with your Railways build).",
+        "Align Create addons to the same Create major version, then restart."
+      ],
+      "likelyCause": "Mod ecosystem mismatch",
+      "manualReview": false,
+      "plainEnglish": "Ecosystem mismatch for railways. Align Create/Railways/addon versions or update the gated mod."
+    }
+  },
+  "case": "crash-ca09-create-railways",
+  "kind": "crash_ca_parity",
+  "limits": {
+    "boot_failed": true,
+    "exception": "NoClassDefFoundError"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

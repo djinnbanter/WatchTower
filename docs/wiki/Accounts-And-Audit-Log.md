@@ -1,110 +1,125 @@
 # Accounts and audit log
 
-Named logins for people who share a dashboard, plus a short ledger of who changed what. Three roles only — not a full permission matrix.
+WatchTower has named logins for people who share a dashboard, and a short record of who changed what. There are three roles. This is not a full permission matrix.
 
 ---
 
 ## Roles
 
-| Role | Can do |
-|------|--------|
-| **owner** | Everything, including add / change / remove accounts |
-| **admin** | Operate the dashboard (settings, acks, suppressions, scans). Cannot manage accounts |
-| **viewer** | Read-only. Any write returns 403 `read_only_account` |
+| Role | What it can do |
+|------|----------------|
+| **Owner** | Everything, including adding, changing and removing accounts. |
+| **Admin** | Operate the dashboard: settings, acknowledgements, suppressions, scans. Cannot manage accounts. Starts with no extra powers (see below). |
+| **Viewer** | Read only. Any write is refused with `read_only_account`. Viewers cannot make a support pack. |
 
-Viewers do not see **Settings → Accounts** or **Settings → Audit log**. Admins see the audit log but not Accounts.
+An admin starts with none of these powers. The owner ticks the ones to allow, per admin, in **Settings → Accounts**:
 
-Only the **owner** runs the full setup wizard. Other accounts sign in, change their temporary password, and go straight to the dashboard.
+| Checkbox | Lets the admin |
+|----------|----------------|
+| **Allow mod jar changes** | Download or replace mod jars (only when mod downloads are on) |
+| **Allow disable / enable** | Disable and enable mods |
+| **Allow mod config edits** | Edit mod config files |
+| **Allow crash review** | Acknowledge crashes and issues |
+| **Allow support compose** | Make a support pack |
+
+The owner has all of them. Only the owner runs the full setup wizard. Other accounts sign in, change their temporary password, and go straight to the dashboard.
 
 The bottom of the side rail shows who is signed in. Use **Sign out** when you are done, especially on a shared PC.
 
 ---
 
-## Adding someone
+## Add someone
 
-1. Sign in as **owner**.
-2. Open **Settings → Accounts**.
-3. Pick a username and role (`admin` or `viewer`; you can promote to `owner` later).
-4. Watchtower shows a **temporary password once**. Copy it and hand it to that person out of band (chat, password manager share — not the public server log).
-5. They sign in, change the password, and optionally set up 2FA under **Settings → Security**.
+1. Sign in as the owner.
+2. Open **Settings → Accounts** and select **Add User**.
+3. In **Create New Dashboard Account**, pick a username and a role, then select **Create Account**.
+4. WatchTower shows **Temporary password for** that user once. Copy it and hand it over outside WatchTower, for example in a password manager share. Do not post it in a public chat. Select **Dismiss** when done.
+5. The new user signs in, changes the password, and can turn on 2FA under **Settings → Security & 2FA**.
 
-Changing someone’s role (or disabling them) ends that person’s sessions immediately. They must sign in again.
-
----
-
-## Minecraft player link
-
-You can link a Minecraft player to a dashboard account. The side rail then shows that player's skin. Linking is optional and does not replace the dashboard password.
-
-- **Owner:** **Settings → Accounts** — pick a player from the server roster for any account.
-- **Anyone:** **Settings → Security** — link or clear your own player.
-
-Skins load from Crafthead using the linked UUID. If the image fails, the rail falls back to a letter mark.
+Changing someone's role, or disabling them, ends their sessions straight away. They must sign in again.
 
 ---
 
-## Recover the owner
+## Reset, disable or remove an account
 
-Forgot the owner password, or locked out of 2FA:
+Each account in **Settings → Accounts** has three buttons. Each one asks you to confirm first, with **Confirm** and **Cancel**. Your own row has no buttons.
+
+| Button | Effect |
+|--------|--------|
+| **Reset password** | Gives that user a new temporary password, shown once. They must change it at the next sign-in. |
+| **Disable** / **Enable** | Stops or allows sign-in without removing the account. A disabled account shows a **Disabled** badge. |
+| **Delete** | Removes the account. The question reads "Remove <user>?" |
+
+Your own row shows a **You** badge. An account with 2FA on shows **2FA Enforced**.
+
+---
+
+## Link a Minecraft player
+
+You can link your account to a Minecraft player. The side rail then shows that player's skin. This is optional and does not change how you sign in.
+
+Open **Settings → General** and use the **Minecraft player** link there. Pick a player or clear the link.
+
+Heads come through your server, which fetches each one and keeps it for 24 hours. Only players the server has seen get a head. Heads are off until the owner turns them on in **Settings → Internet use**. When they are off, or an image fails, the rail shows a letter instead.
+
+---
+
+## Get the owner back in
 
 | Situation | What to do |
 |-----------|------------|
-| Password forgotten, 2FA off | OP 4: `/watchtower dashboard reset-password` |
-| Lost authenticator | Recovery code at login, or OP 4: `/watchtower dashboard reset-password clear-2fa` |
-| Last resort | Stop the server, delete `watchtower/dashboard-auth.json`, start again — default `watchtower` / `password` returns and must be changed |
+| You forgot the owner password | Someone with OP level 4 runs `/watchtower dashboard reset-password`. A new random password goes to `watchtower/first-password.txt`. You must change it at the next sign-in. |
+| You lost the authenticator app | Sign in with your password, then use a recovery code in place of the authenticator code. Or run `/watchtower dashboard reset-password clear-2fa`. |
+| Nothing else works | Stop the server, delete `watchtower/dashboard-auth.json` and start again. The `watchtower` account comes back with a new random password in `watchtower/first-password.txt`. |
 
-Reset rebuilds a usable owner. Extra accounts may need adding again if the auth file was wiped.
+A recovery code replaces the authenticator code only. You still type the password first.
 
-See also [[Security-and-Access]].
+If you wipe the auth file, other accounts are gone and need adding again. See [[Security-and-Access]] for the full lockout table.
 
 ---
 
 ## Audit log
 
-**Settings → Audit log** (owner and admin). Newest first.
+Open **Settings → Audit Log**. The owner and admins can see it. Viewers cannot. Entries are newest first, and you can filter by all, changes, accounts, sign-ins and blocked, or search by actor or event.
 
 It records:
 
 - Settings saves
-- Issue / crash acknowledgements and suppressions
-- Account create / role change / disable / delete / password reset
-- Sign-ins and failures, logout, 2FA enable/disable, password change
-- Blocked writes (`write_denied` when a viewer tries a POST)
+- Issue and crash acknowledgements and suppressions
+- Account created, role changed, disabled, deleted and password reset
+- Sign-ins and failures, sign-outs, 2FA turned on or off, password changes
+- Blocked writes, such as a viewer trying to change something
 
-Retention: newest **2000** entries, max age **90 days**. Older rows are pruned when a new row is appended.
+WatchTower keeps the newest 2000 entries and drops anything older than 90 days. Old rows are pruned when a new one is added.
 
-File: `watchtower/audit-log.jsonl` (one JSON object per line). Do not put this in support packs — it holds usernames and client IPs.
+The log is the file `watchtower/audit-log.jsonl`, one entry per line. It holds user names and client IP addresses, so it never goes into a support pack.
 
 ---
 
-## File locations
+## Files
 
 | Path | Purpose |
 |------|---------|
-| `watchtower/dashboard-auth.json` | Schema 2 accounts (hashed passwords, roles, optional 2FA). Do not edit by hand |
-| `watchtower/dashboard-auth.json.pre-1.1.18.bak` | One-time copy of the pre-upgrade credential file |
-| `watchtower/audit-log.jsonl` | Append-only audit ledger |
-| `watchtower/.auth-key` | Encrypts TOTP secrets — keep with the auth file |
+| `watchtower/dashboard-auth.json` | Accounts: hashed passwords, roles, optional 2FA. Do not edit it by hand. |
+| `watchtower/audit-log.jsonl` | The audit log. |
+| `watchtower/.auth-key` | Encrypts the 2FA secrets. Keep it with the auth file. |
 
-Use **Settings → Security** for your own password / 2FA, and **Settings → Accounts** for other people.
-
----
-
-## Updating from an older Watchtower
-
-Your existing username and password keep working. That account becomes the **owner**. No config edit and no password reset.
-
-Everyone signs in again after the restart (sessions are in memory — same as any restart).
-
-Before the first schema 2 write, Watchtower copies the old file to `dashboard-auth.json.pre-1.1.18.bak` once (never overwritten if it already exists).
-
-**Rollback caveat:** a rolled-back (pre-1.1.18) jar can still log in the owner because schema 2 keeps a top-level mirror of the owner credential. If you then **change the password on the old jar**, that build rewrites the file without the `accounts` list. Extra accounts are gone. After you upgrade again, only the owner is recovered — add the others once more.
+Use **Settings → Security & 2FA** for your own password and 2FA. Use **Settings → Accounts** for other people.
 
 ---
 
-## Related
+## When you upgrade from an old WatchTower
 
-- [[Security-and-Access]] — first login, 2FA, SSH tunnel
-- [[Configuration]] — Settings panels
-- [[On-disk-Files]] — auth + audit paths
-- [[HTTP-API]] — `/api/accounts`, `/api/audit-log`, role 403 codes
+Your existing user name and password keep working, and that account becomes the owner. Everyone signs in again after the restart. Before it first rewrites the credential file in the new layout, WatchTower copies the old file once to a `.bak` file next to it and never overwrites that copy.
+
+If you roll back to an old WatchTower build and change the password there, the old build rewrites the file without the account list. Extra accounts are lost. After you upgrade again only the owner comes back, so add the others again.
+
+---
+
+## See also
+
+- [[Security-and-Access]] for first sign-in, 2FA and the SSH tunnel
+- [[Build-a-Support-Pack]]
+- [[Configuration]]
+- [[On-disk-Files]]
+- [[HTTP-API]] for `/api/accounts`, `/api/audit-log` and the role refusal codes

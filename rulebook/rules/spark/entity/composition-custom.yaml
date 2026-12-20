@@ -1,0 +1,38 @@
+# One custom entity type is at least 8 percent of the entities and at least 80 of them, and no other share is high.
+id: spark.entity.composition-custom
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - all:
+        - fact: spark.entity.custom_pct
+          at_least: 8
+        - fact: spark.entity.custom_count
+          at_least: 80
+    - any:
+        - fact: spark.entity.xp_items_pct
+          below: 40
+        - fact: spark.entity.xp_items_pct
+          present: false
+    - any:
+        - fact: spark.entity.automation_pct
+          below: 50
+        - fact: spark.entity.automation_pct
+          present: false
+    - any:
+        - fact: spark.entity.glue_pct
+          below: 15
+        - fact: spark.entity.glue_pct
+          present: false
+result:
+  verdict: entity_composition
+  severity: warning
+  data:
+    family: spark.entity-composition
+    variant: custom
+text:
+  title: One entity type makes up a large share
+  summary: "A single modded entity type has many entities."

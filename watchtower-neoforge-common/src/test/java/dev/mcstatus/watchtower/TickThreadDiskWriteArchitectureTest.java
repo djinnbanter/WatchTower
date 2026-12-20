@@ -44,13 +44,16 @@ class TickThreadDiskWriteArchitectureTest {
         assertTrue(text.contains("private void sampleBlocking(ServerContext server)"),
                 "a synchronous path must remain for boot/stop");
         String body = between(text, "public void sampleNow(ServerContext server)", "\n    private ReportSchedule");
-        assertTrue(body.contains("WatchtowerDiskWriter.stop()"),
+        // R49 T4a (D4): named rewrite. sampleNow drains with flush(Duration), which keeps the writer; stop() now
+        // means stop. Same order assertion.
+        assertTrue(body.contains("WatchtowerDiskWriter.flush("),
                 "sampleNow must drain queued snapshot writes before the synchronous path");
+        assertFalse(body.contains("WatchtowerDiskWriter.stop()"), "sampleNow must not stop the writer");
         assertTrue(body.contains("sampleBlocking(server)"),
                 "sampleNow must use the synchronous path so files exist at boot and stop");
-        int stopIdx = body.indexOf("WatchtowerDiskWriter.stop()");
+        int stopIdx = body.indexOf("WatchtowerDiskWriter.flush(");
         int blockIdx = body.indexOf("sampleBlocking(server)");
-        assertTrue(stopIdx >= 0 && blockIdx > stopIdx, "stop must precede sampleBlocking");
+        assertTrue(stopIdx >= 0 && blockIdx > stopIdx, "the flush must precede sampleBlocking");
     }
 
     @Test
@@ -71,7 +74,7 @@ class TickThreadDiskWriteArchitectureTest {
     @Test
     void buildFastSnapshotReadsCachedHostCpu() throws Exception {
         String text = read("src/main/java/dev/mcstatus/watchtower/LiveMetricsService.java");
-        String body = between(text, "private JsonObject buildFastSnapshot", "private static void copySystemFields");
+        String body = between(text, "private JsonObject buildFastSnapshot", "static long floorMinuteEpoch");
         assertFalse(body.contains("HostCpuProbe.sample"),
                 "buildFastSnapshot must not read /proc or cgroup on the tick thread");
         assertTrue(body.contains("LiveHostSampler.cpu()"),
@@ -91,30 +94,42 @@ class TickThreadDiskWriteArchitectureTest {
     @Test
     void liveSnapshotUsesCachedSystemBasicsInsteadOfForkingDf() throws Exception {
         String text = read("src/main/java/dev/mcstatus/watchtower/LiveMetricsService.java");
-        String body = between(text, "private JsonObject buildFastSnapshot", "private static void copySystemFields");
+        String body = between(text, "private JsonObject buildFastSnapshot", "static long floorMinuteEpoch");
         assertFalse(body.contains("HostMetricsCollector.collectSystemBasics"),
                 "buildFastSnapshot runs every live tick and must not fork df / read /proc inline");
-        assertTrue(body.contains("cachedSystemBasics.get()"),
+        assertTrue(body.contains("environment.systemBasics()"),
                 "buildFastSnapshot must read the cached host basics");
     }
 
     @Test
     void modIconRouteReadsTheMetadataCacheNotTheModsFolder() throws Exception {
-        String text = read("src/main/java/dev/mcstatus/watchtower/DashboardHttpServer.java");
-        assertTrue(text.contains("server.createContext(\"/api/mods/icon\", this::handleModIcon)"),
+        String text = read("src/main/java/dev/mcstatus/watchtower/http/routes/ModRoutes.java");
+        assertTrue(text.contains("\"/api/mods/icon\""),
                 "icon route must be registered");
-        String body = between(text, "private void handleModIcon(HttpExchange ex)", "\n    private void ");
+        String body = between(text, "private static void handleModIcon(Request req)", "\n    private static void ");
         assertTrue(body.contains("ModJarMetadataCache.get().entries()"),
                 "icon route must use the off-thread metadata cache");
         assertFalse(body.contains("readFromModsDir"), "icon route must not walk mods/");
         assertFalse(body.contains("listModsFromDir"), "icon route must not walk mods/");
     }
 
-    @Test
-    void refreshSlowMetricsDoesNotSampleHostIoOnTheTick() throws Exception {
+    /**
+     * Everything the tick runs to refresh the slow readings: the service method and the two live classes it calls
+     * (R65 task 19 moved the bodies into them, so each is read whole).
+     */
+    private static String slowPath() throws Exception {
         String text = read("src/main/java/dev/mcstatus/watchtower/LiveMetricsService.java");
         String body = between(text, "private void refreshSlowMetrics(ServerContext server, long now)",
                 "private JsonObject buildFastSnapshot");
+        assertTrue(body.contains("census.refresh(server, now)") && body.contains("environment.refresh("),
+                "refreshSlowMetrics must hand off to the live classes this test reads");
+        return body + read("src/main/java/dev/mcstatus/watchtower/live/LiveCensus.java")
+                + read("src/main/java/dev/mcstatus/watchtower/live/LiveEnvironmentScans.java");
+    }
+
+    @Test
+    void refreshSlowMetricsDoesNotSampleHostIoOnTheTick() throws Exception {
+        String body = slowPath();
         assertFalse(body.contains("readProcNetDev"),
                 "refreshSlowMetrics must not read /proc/net/dev");
         assertFalse(body.contains("readServerDiskIo"),
@@ -131,9 +146,7 @@ class TickThreadDiskWriteArchitectureTest {
 
     @Test
     void refreshSlowMetricsDoesNotTailPregenOnTheTick() throws Exception {
-        String text = read("src/main/java/dev/mcstatus/watchtower/LiveMetricsService.java");
-        String body = between(text, "private void refreshSlowMetrics(ServerContext server, long now)",
-                "private JsonObject buildFastSnapshot");
+        String body = slowPath();
         assertFalse(body.contains("pregenTailer.tail"),
                 "refreshSlowMetrics must not tail the pregen log on the tick thread");
     }
@@ -279,7 +292,7 @@ class TickThreadDiskWriteArchitectureTest {
 
     @Test
     void aFailedCensusDoesNotStampTheScanTime() throws Exception {
-        String text = read("src/main/java/dev/mcstatus/watchtower/LiveMetricsService.java");
+        String text = read("src/main/java/dev/mcstatus/watchtower/live/LiveCensus.java");
         String body = between(text, "if (censusDue) {", "Live world census failed");
         int walk = body.indexOf("server.collectWorldCensus()");
         int stamp = body.indexOf("lastEntityScanEpoch = now");
@@ -291,7 +304,7 @@ class TickThreadDiskWriteArchitectureTest {
     void bindPassesTheProbeSwitchToTheHostSampler() throws Exception {
         String text = read("src/main/java/dev/mcstatus/watchtower/LiveMetricsService.java");
         String bind = between(text, "public void bindServer(ServerContext server)", "private void loadRollupConfig");
-        assertTrue(bind.contains("LiveHostSampler.start(server, metrics, diskIoProbeEnabled)"),
+        assertTrue(bind.contains("LiveHostSampler.start(server, handle.metrics(), diskIoProbeEnabled)"),
                 "DISK_IO_PROBE_ENABLED must still switch the fsync probe off");
     }
 
@@ -309,19 +322,70 @@ class TickThreadDiskWriteArchitectureTest {
     @Test
     void closingARollupMinuteNeverWritesOrReadsTheRollupFileInline() throws Exception {
         String text = read("src/main/java/dev/mcstatus/watchtower/LiveMetricsService.java");
-        // recordTick -> recordRollupSample -> flushOpenRollupMinute all run on the server tick thread.
+        // recordTick -> recordRollupSample -> LiveRollups.flushOpenMinute all run on the server tick thread.
         String tickPath = between(text, "public void recordTick(ServerContext server)", "private void requestRollupFlush()");
-        assertFalse(tickPath.contains("rollupWriter.flushToDisk()"),
-                "the tick path must not serialize or write performance-rollups.json");
-        assertFalse(tickPath.contains("loadRowsFromFile"),
-                "the tick path must not re-read performance-rollups.json");
-        assertFalse(tickPath.contains("OpsCacheWriter."),
-                "the tick path must not write ops-cache");
-        assertTrue(tickPath.contains("requestRollupFlush()"),
+        // The old tokens rollupWriter.flushToDisk() and loadRowsFromFile are gone from the code (the writer lives
+        // behind the MetricsStore), so these are the names that exist now: the store's flush and rollup readers.
+        for (String token : new String[] {".flushToDisk(", "new PerformanceRollupWriter(", "rollupsForHours(",
+                "rollupSummary(", "MetricsStores.rollupsAt("}) {
+            assertFalse(tickPath.contains(token), "the tick path must not write or re-read performance-rollups.json: " + token);
+        }
+        for (String token : new String[] {"OpsCacheWriter.", "OpsCacheSave.", "DiskWriters.", "IssueWriters.",
+                "LagWriters.", "ModWriters.", "ReviewWriters.", "ScanWriters.", "BackupWriters.", "ReconcileWriters."}) {
+            assertFalse(tickPath.contains(token), "the tick path must not write ops-cache: " + token);
+        }
+        // The minute is closed in LiveRollups now. It gets the same forbidden-token check, and its only way to a
+        // write is the callback the service builds it with.
+        String rollups = read("src/main/java/dev/mcstatus/watchtower/live/LiveRollups.java");
+        for (String token : new String[] {".flushToDisk(", "new PerformanceRollupWriter(", "rollupsForHours(",
+                "rollupSummary(", "MetricsStores.rollupsAt(", "OpsCacheWriter.", "OpsCacheSave.", "Writers."}) {
+            assertFalse(rollups.contains(token), "LiveRollups must not write or re-read the rollup file or ops-cache: " + token);
+        }
+        assertTrue(rollups.contains("requestFlush.run()"),
                 "closing a minute must hand the periodic write to the disk writer");
+        assertTrue(text.contains("new LiveRollups(sink, this::requestRollupFlush)"),
+                "the service must build the rollups with the disk-writer hand-off");
 
         String handoff = between(text, "private void requestRollupFlush()", "private void maybeRecordStickyLagEpisodes()");
         assertTrue(handoff.contains("WatchtowerDiskWriter.submit"),
                 "the rollup flush must run on watchtower-disk-writer");
+    }
+
+    @Test
+    void urlCommandNeverLooksUpTheLocalHostOnTheServerThread() throws Exception {
+        String text = read("../mods/neoforge-1.21/src/main/java/dev/mcstatus/watchtower/neoforge/WatchtowerCommands.java");
+        assertFalse(text.contains("getLocalHost"), "the name lookup can block on DNS; PublicHostResolver runs it on a job");
+        assertFalse(text.contains("System.getenv"), "the host name comes from PublicHostResolver");
+    }
+
+    @Test
+    void discoveryFinishOnTheServerThreadWritesNoFiles() throws Exception {
+        String text = read("src/main/java/dev/mcstatus/watchtower/InitialDiscoveryRunner.java");
+        String body = between(text, "state.handOff(JOB, () -> {", "// Refused (no server");
+        for (String call : new String[] {"writeAfterSuccessfulReport", "reconcileFromFacts", "prune(", "persistStatus("}) {
+            assertFalse(body.contains(call), "finishOnServerThread must not call " + call);
+        }
+    }
+
+    @Test
+    void pinRouteDoesNotReadLiveValuesOnTheHandlerThread() throws Exception {
+        String text = read("src/main/java/dev/mcstatus/watchtower/http/routes/IncidentRoutes.java");
+        assertFalse(text.contains("buildManualIncident(server, note, \"manual\")"),
+                "the pin route must capture players and MSPT on the server thread, not call the 3-argument build");
+    }
+
+    @Test
+    void backupVerifySchedulerDoesNotHoldThePathLockAroundABatch() throws Exception {
+        String text = read("src/main/java/dev/mcstatus/watchtower/BackupVerifyScheduler.java");
+        assertFalse(text.contains("WatchtowerPathLocks.lockFor"),
+                "the state batch takes its own lock, so the scheduler must not hold the path lock around it");
+    }
+
+    @Test
+    void rulebookSwitchWritesThroughTheStateBatch() throws Exception {
+        String text = read("src/main/java/dev/mcstatus/watchtower/RulebookRoutes.java");
+        String write = between(text, "private static boolean write(Context ctx", "private static void rebuild");
+        assertTrue(write.contains("StateManager.batch("), "the switch write is one batch");
+        assertFalse(write.contains("ctx.state().write("), "no whole-document write outside the batch");
     }
 }

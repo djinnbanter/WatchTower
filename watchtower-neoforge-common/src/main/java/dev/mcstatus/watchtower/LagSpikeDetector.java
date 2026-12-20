@@ -1,13 +1,16 @@
 package dev.mcstatus.watchtower;
 
+import java.util.Locale;
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.incident.IncidentWriter;
 import dev.mcstatus.watchtower.core.ops.ActivityLedgerScanner;
 import dev.mcstatus.watchtower.core.ops.LagIssueBuilder;
 import dev.mcstatus.watchtower.core.ops.OpsCacheWriter;
 import dev.mcstatus.watchtower.core.ops.OpsStore;
-import dev.mcstatus.watchtower.core.report.ReportConfig;
-import dev.mcstatus.watchtower.core.report.StateManager;
+import dev.mcstatus.watchtower.core.report.OverviewMetaBuilder;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.state.StateManager;
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 import dev.mcstatus.watchtower.runtime.OnlinePlayerView;
 import dev.mcstatus.watchtower.runtime.ServerContext;
@@ -32,7 +35,7 @@ public final class LagSpikeDetector {
     private static volatile ReportConfig cachedConfig;
     private static volatile long cachedConfigAtMs;
     /** -1 until seeded from state.json on the bind seed task. */
-    private static int breachStreak = -1;
+    private static volatile int breachStreak = -1;
     private static int healthyStreak;
     private static boolean lagIssueOpen;
     private static long lastIncidentAtEpoch = -1;
@@ -52,6 +55,11 @@ public final class LagSpikeDetector {
     private static volatile long resolveConfirmDelaySec = RESOLVE_CONFIRM_DELAY_SEC;
 
     private LagSpikeDetector() {
+    }
+
+    /** The live breach counter: -1 before the seed task has run, 0 when healthy. Read by {@code LagStreak}. */
+    public static int breachStreak() {
+        return breachStreak;
     }
 
     /** Drop cached config and streaks so the next bind re-seeds from disk. */
@@ -186,8 +194,10 @@ public final class LagSpikeDetector {
     private static void persistSeedDefaults(ServerContext server) {
         try {
             java.nio.file.Path statePath = WatchtowerPaths.statePath(server);
-            StateManager.setLagBreachStreak(statePath, 0);
-            StateManager.setLagHealthyStreak(statePath, 0);
+            StateManager.batch(statePath, edit -> {
+                edit.setLagBreachStreak(0);
+                edit.setLagHealthyStreak(0);
+            });
         } catch (Exception e) {
             ModRuntime.logger().debug("Lag streak defaults not saved: {}", e.toString());
         }
@@ -225,17 +235,30 @@ public final class LagSpikeDetector {
         }
         try {
             ReportConfig config = config(server);
-            if (config == null || !config.lagIncidentEnabled()) {
+            if (config == null) {
+                if (breachStreak > 0) {
+                    breachStreak = 0;
+                }
                 return;
+            }
+            // With the check off nothing is captured and no streak is kept, but a lag issue added outside the
+            // detector (a manual pin, a report) still resolves after a calm minute, the same wait as with it on.
+            boolean checkOn = config.lagIncidentEnabled();
+            if (!checkOn && breachStreak > 0) {
+                // The check is off, so there is no streak to report.
+                breachStreak = 0;
             }
 
             PathRefs paths = new PathRefs(server);
-            boolean breached = mspt > config.msptWarn() || tps < config.tpsWarn();
+            boolean breached = breached(config, tps, mspt);
 
             if (breached) {
                 if (confirmResolveAtEpoch > 0) {
                     // Not healthy for a full minute yet. Start the wait again.
                     confirmResolveAtEpoch = Instant.now().getEpochSecond() + resolveConfirmDelaySec;
+                }
+                if (!checkOn) {
+                    return;
                 }
                 boolean writeHealthy = healthyStreak != 0;
                 if (writeHealthy) {
@@ -256,20 +279,22 @@ public final class LagSpikeDetector {
                 return;
             }
 
-            if (breachStreak != 0) {
+            if (checkOn && breachStreak != 0) {
                 breachStreak = 0;
                 int healthy = healthyStreak;
                 WatchtowerDiskWriter.submit("lag-streak", () ->
                         persistStreaks(paths.statePath, 0, healthy, true, false));
             }
-            healthyStreak++;
+            if (checkOn) {
+                healthyStreak++;
+            }
             long confirmAt = confirmResolveAtEpoch;
             if (confirmAt > 0 && Instant.now().getEpochSecond() >= confirmAt) {
                 confirmResolveAtEpoch = 0L;
-                submitLagResolution("lag-resolve", server, paths, tps, mspt, config.tpsWarn(), config.msptWarn());
+                submitLagResolution("lag-resolve", server, paths, tps, mspt, tpsBand(config), msptBand(config));
             }
-            if (healthyStreak > HEALTHY_RESET_SAMPLES) {
-                // Already resolved and still calm — nothing left to persist or refresh.
+            if (!checkOn || healthyStreak > HEALTHY_RESET_SAMPLES) {
+                // Off, or already resolved and still calm: nothing left to persist or refresh.
                 return;
             }
             int breach = breachStreak;
@@ -279,10 +304,24 @@ public final class LagSpikeDetector {
             if (healthyStreak < HEALTHY_RESET_SAMPLES || !lagIssueOpen) {
                 return;
             }
-            queueLagClear(server, paths, tps, mspt, config.tpsWarn(), config.msptWarn());
+            queueLagClear(server, paths, tps, mspt, tpsBand(config), msptBand(config));
         } catch (Exception e) {
             ModRuntime.logger().debug("Lag spike detector tick failed: {}", e.toString());
         }
+    }
+
+    private static double msptBand(ReportConfig config) {
+        return OverviewMetaBuilder.msptBand(RulebookRuntime.limits(), config);
+    }
+
+    private static double tpsBand(ReportConfig config) {
+        return OverviewMetaBuilder.tpsBand(RulebookRuntime.limits(), config);
+    }
+
+    /** True when this sample is over a lag band. Package-private so a test can pin which bands it reads. */
+    static boolean breached(ReportConfig config, double tps, double mspt) {
+        var limits = RulebookRuntime.limits();
+        return mspt > OverviewMetaBuilder.msptBand(limits, config) || tps < OverviewMetaBuilder.tpsBand(limits, config);
     }
 
     private static void maybeCapture(ServerContext server, ReportConfig config, PathRefs paths,
@@ -292,7 +331,7 @@ public final class LagSpikeDetector {
             return;
         }
 
-        String trigger = mspt > config.msptWarn() ? "auto_mspt" : "auto_tps";
+        String trigger = mspt > msptBand(config) ? "auto_mspt" : "auto_tps";
         LiveMetricsService.EntitySnapshot entities = LiveMetricsService.get().entitySnapshot();
         int playersOnline = server.playerCount();
         List<OnlinePlayerView> livePlayers = server.onlinePlayers();
@@ -316,32 +355,23 @@ public final class LagSpikeDetector {
         // First, and on its own. Memory already holds the cooldown and a cleared breach; if the
         // incident build below fails, the file must not keep a breach of 3 for the next boot.
         try {
-            StateManager.setLastLagIncidentAt(paths.statePath, now);
-            StateManager.setLagBreachStreak(paths.statePath, 0);
+            StateManager.batch(paths.statePath, edit -> {
+                edit.setLastLagIncidentAt(now);
+                edit.setLagBreachStreak(0);
+            });
         } catch (Exception e) {
             ModRuntime.logger().debug("Lag capture state not saved: {}", e.toString());
         }
         JsonObject incident = OpsScanService.buildManualIncident(
-                server, null, trigger, entities, playersOnline, players, incidentMspt);
+                server, null, trigger, entities, playersOnline, players, incidentMspt,
+                msptBand(config), RulebookRuntime.limits(), config.tickLagThrottleMs());
         incident.addProperty("source", "auto");
-        String severity = severity(mspt, tps, config);
+        String severity = severity(mspt, tps, msptBand(config), RulebookRuntime.limits());
         incident.addProperty("severity", severity);
 
-        ActivityLedgerScanner.ScanResult tail = ActivityLedgerScanner.scanTail(
-                server.serverDirectory().toAbsolutePath().toString(),
-                ActivityLedgerScanner.DEFAULT_TAIL_LINES,
-                config.tickLagThrottleMs());
-        JsonObject ctx = tail.context();
-        if (incident.has("context")) {
-            for (String key : ctx.keySet()) {
-                incident.getAsJsonObject("context").add(key, ctx.get(key));
-            }
-        } else {
-            incident.add("context", ctx);
-        }
         incident.addProperty("narrative", LagIssueBuilder.buildNarrative(incident));
-        incident.add("findings", LagIssueBuilder.buildFindings(incident));
-        String suspect = LagIssueBuilder.primarySuspect(incident);
+        incident.add("findings", LagIssueBuilder.buildFindings(incident, RulebookRuntime.limits()));
+        String suspect = LagIssueBuilder.primarySuspect(incident, RulebookRuntime.limits());
         if (suspect != null) {
             incident.addProperty("primary_suspect", suspect);
         }
@@ -350,9 +380,9 @@ public final class LagSpikeDetector {
         incident.addProperty("id", id);
         incident.addProperty("pinned_at", ZonedDateTime.now(ZoneId.systemDefault()).format(ISO));
 
-        IncidentWriter.write(paths.incidentsDir, incident, config.incidentMaxFiles());
+        StorageHandles.incidentStore(paths.incidentsDir).write(incident, config.incidentMaxFiles());
 
-        JsonObject lagIssue = LagIssueBuilder.buildPeekEntry(incident);
+        JsonObject lagIssue = LagIssueBuilder.buildPeekEntry(incident, RulebookRuntime.limits());
         JsonObject lagEvent = ActivityLedgerScanner.lagIncidentEvent(id, Instant.now());
         OpsCacheWriter.applyLagIncident(paths.ops, incident, lagIssue, lagEvent);
         OpsScanService.rebuildIncidentStories(server);
@@ -364,7 +394,7 @@ public final class LagSpikeDetector {
         }
 
         ModRuntime.logger().info("Watchtower auto-captured lag incident {} (MSPT {}, TPS {})",
-                id, String.format("%.1f", mspt), String.format("%.1f", tps));
+                id, String.format(Locale.ROOT, "%.1f", mspt), String.format(Locale.ROOT, "%.1f", tps));
 
         if (shouldScheduleAutoSpark(severity) && config.sparkAutoCaptureOnLag()) {
             SparkAutoCaptureTrigger.schedule(
@@ -374,6 +404,13 @@ public final class LagSpikeDetector {
 
     private static void persistStreaks(java.nio.file.Path statePath, int breach, int healthy,
                                         boolean writeBreach, boolean writeHealthy) throws IOException {
+        if (writeBreach && writeHealthy) {
+            StateManager.batch(statePath, edit -> {
+                edit.setLagBreachStreak(breach);
+                edit.setLagHealthyStreak(healthy);
+            });
+            return;
+        }
         if (writeBreach) {
             StateManager.setLagBreachStreak(statePath, breach);
         }
@@ -431,14 +468,22 @@ public final class LagSpikeDetector {
         return "critical".equals(severity);
     }
 
-    private static String severity(double mspt, double tps, ReportConfig config) {
-        if (mspt > config.msptWarn() * 2 || tps < 15) {
+    /** The critical-TPS limit, or 15 (the old fixed value) when the book has no such limit. */
+    private static double criticalTps(dev.mcstatus.watchtower.core.rulebook.LimitResolver limits) {
+        double v = limits.value("limit.lag.critical_tps");
+        return Double.isNaN(v) ? 15.0 : v;
+    }
+
+    static String severity(double mspt, double tps, double msptWarn,
+            dev.mcstatus.watchtower.core.rulebook.LimitResolver limits) {
+        if (mspt > msptWarn * 2 || tps < criticalTps(limits)) {
             return "critical";
         }
         return "warning";
     }
 
-    private record PathRefs(
+    /** The paths and stores one detector pass uses. Package-private so a test can check it follows a rebind (D31). */
+    record PathRefs(
             java.nio.file.Path statePath,
             OpsStore ops,
             java.nio.file.Path incidentsDir
@@ -446,7 +491,7 @@ public final class LagSpikeDetector {
         PathRefs(ServerContext server) {
             this(
                     WatchtowerPaths.statePath(server),
-                    WatchtowerStores.ops(server),
+                    StorageHandles.opsStoreForServer(server.serverDirectory()),
                     WatchtowerPaths.incidentsDir(server)
             );
         }

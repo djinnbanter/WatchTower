@@ -1,0 +1,17 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "is_verdict": false,
+    "verdict": {}
+  },
+  "case": "external-kill-crash-report-present",
+  "kind": "external_kill",
+  "limits": {
+    "crash_report_file": "crash-2026-07-28_09.00.05-server.txt"
+  },
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

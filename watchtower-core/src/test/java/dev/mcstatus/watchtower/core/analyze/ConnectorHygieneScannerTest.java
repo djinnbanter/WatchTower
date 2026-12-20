@@ -1,5 +1,7 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -16,7 +18,7 @@ class ConnectorHygieneScannerTest {
     void warnsWhenConnectorPresent() throws Exception {
         JsonArray mods = JsonParser.parseString(Files.readString(fixture("connector-sodium.json")))
                 .getAsJsonObject().getAsJsonArray("mods");
-        JsonArray warnings = ConnectorHygieneScanner.scan(mods);
+        JsonArray warnings = ConnectorHygieneScanner.scan(mods, limits());
         assertEquals(1, warnings.size());
         JsonObject row = warnings.get(0).getAsJsonObject();
         assertEquals("connector", row.get("mod_id").getAsString());
@@ -31,7 +33,7 @@ class ConnectorHygieneScannerTest {
     void silentWithoutConnector() {
         JsonArray mods = new JsonArray();
         mods.add(mod("sodium", "0.5.8"));
-        assertTrue(ConnectorHygieneScanner.scan(mods).isEmpty());
+        assertTrue(ConnectorHygieneScanner.scan(mods, limits()).isEmpty());
     }
 
     @Test
@@ -45,7 +47,7 @@ class ConnectorHygieneScannerTest {
         CrashClassifier.Classification c = CrashClassifier.classify(crash,
                 new CrashClassifier.ClassifyContext(mods, null, false));
         assertEquals(CrashClassifier.FK_WATCHDOG, c.failureKind());
-        assertFalse(ConnectorHygieneScanner.scan(mods).isEmpty());
+        assertFalse(ConnectorHygieneScanner.scan(mods, limits()).isEmpty());
     }
 
     private static JsonObject mod(String id, String version) {
@@ -61,5 +63,17 @@ class ConnectorHygieneScannerTest {
             p = Path.of("samples", "fixtures", "ca-parity", name);
         }
         return p;
+    }
+
+    private static LimitResolver limits() {
+        return LimitResolver.bookOnly(RulebookService.builtin().current());
+    }
+
+    @Test
+    void messageWordForWord() {
+        JsonArray mods = new JsonArray();
+        mods.add(mod("connector", "1.0"));
+        assertEquals("Sinytra Connector loaded — Fabric mods can be unstable.",
+                ConnectorHygieneScanner.scan(mods, limits()).get(0).getAsJsonObject().get("message").getAsString());
     }
 }

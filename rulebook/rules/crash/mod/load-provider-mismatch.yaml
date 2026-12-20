@@ -1,0 +1,26 @@
+# A mod asks for a language provider this loader does not have.
+# Its own rule, apart from crash.mod.load-dependency, because it ranks above it.
+id: crash.mod.load-provider-mismatch
+shows_on: crashes
+priority: 910
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.boot_failed
+      equals: true
+    - fact: crash.text.scan
+      regex: 'needs language provider'
+    - fact: crash.text.scan
+      regex: 'We have found'
+result:
+  type: mod_load_dependency
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A mod needs a language provider this server does not have.
+tests:
+  - must_match: [crash-mod-load-provider-mismatch]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]

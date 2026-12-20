@@ -23,6 +23,10 @@ public final class IntelligencePackSchema {
 
     public record LoadResult(String packId, String version, List<Rule> rules, List<String> warnings) {}
 
+    /** The check for rules the rulebook cannot carry. A seam so a test can make it fail. */
+    static volatile java.util.function.BiFunction<String, List<Rule>, List<String>> droppedCheck =
+            LegacyIntelPackConverter::droppedRuleWarnings;
+
     private IntelligencePackSchema() {}
 
     public static LoadResult parse(String json) {
@@ -47,6 +51,13 @@ public final class IntelligencePackSchema {
         List<Rule> rules = new ArrayList<>(rulesArray.size());
         for (JsonElement ruleEl : rulesArray) {
             rules.add(parseRule(ruleEl, warnings));
+        }
+        try {
+            warnings.addAll(droppedCheck.apply(packId, rules));
+        } catch (RuntimeException e) {
+            // A converter bug must never stop a pack from loading. The parse result stays as it was.
+            warnings.add("Could not check pack " + packId + " for rules the rulebook cannot carry ("
+                    + e.getClass().getSimpleName() + "). The pack loaded as it is.");
         }
         return new LoadResult(packId, version, rules, warnings);
     }

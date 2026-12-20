@@ -1,9 +1,19 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.status.SeverityOrder;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.findings.AdviceDecision;
+import dev.mcstatus.watchtower.core.findings.InsightFallback;
+import dev.mcstatus.watchtower.core.findings.InsightRules;
 import dev.mcstatus.watchtower.core.live.PerformanceRollupAccumulator;
+import dev.mcstatus.watchtower.core.rulebook.FactCatalogue;
+import dev.mcstatus.watchtower.core.rulebook.Facts;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
+import dev.mcstatus.watchtower.core.rulebook.ServerScope;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -20,12 +30,25 @@ import java.util.Map;
  */
 public final class PerformanceInsightEngine {
 
-    public static final int STICKY_LAG_MIN_MINUTES = 15;
     public static final int MIN_MINUTES_PER_HOUR_BUCKET = 10;
     public static final int MAX_OUTLIER_MINUTES = 20;
     private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
 
     private PerformanceInsightEngine() {
+    }
+
+    /**
+     * The meta {@link ServerScope#fromMeta} reads back as {@code scope}: {@code minecraft_version}, {@code loader},
+     * {@code loader_version} and {@code watchtower_version}. For callers that know the running server's scope.
+     */
+    public static JsonObject metaOf(ServerScope scope) {
+        ServerScope s = scope == null ? ServerScope.empty() : scope;
+        JsonObject meta = new JsonObject();
+        meta.addProperty("minecraft_version", s.minecraftVersion());
+        meta.addProperty("loader", s.loader());
+        meta.addProperty("loader_version", s.loaderVersion());
+        meta.addProperty("watchtower_version", s.watchtowerVersion());
+        return meta;
     }
 
     public static int windowToHours(String window) {
@@ -35,13 +58,30 @@ public final class PerformanceInsightEngine {
         return 168;
     }
 
-    public static JsonObject analyze(List<JsonObject> rows, String window, double msptWarn, double tpsWarn) {
+    public static JsonObject analyze(
+            List<JsonObject> rows, String window, double msptWarn, double tpsWarn, LimitResolver limits) {
+        return analyze(rows, window, msptWarn, tpsWarn, Instant.now(), limits);
+    }
+
+    public static JsonObject analyze(
+            List<JsonObject> rows, String window, double msptWarn, double tpsWarn, Instant now,
+            LimitResolver limits) {
+        return analyze(rows, window, msptWarn, tpsWarn, now, limits, null);
+    }
+
+    /**
+     * Same, with the running server's {@code meta} ({@link ServerScope#fromMeta}): the insight rules see the
+     * server's Minecraft version and loader, so a rule's {@code applies_to} is matched against them (R15b 5.9).
+     */
+    public static JsonObject analyze(
+            List<JsonObject> rows, String window, double msptWarn, double tpsWarn, Instant now,
+            LimitResolver limits, JsonObject meta) {
         String win = window != null && !window.isBlank() ? window : "7d";
         int hours = windowToHours(win);
         JsonObject out = new JsonObject();
         out.addProperty("window", win);
         out.addProperty("hours", hours);
-        out.addProperty("generated_at", ZonedDateTime.now(ZoneOffset.UTC).format(ISO));
+        out.addProperty("generated_at", now.atZone(ZoneOffset.UTC).format(ISO));
         out.addProperty("mspt_warn", msptWarn);
         out.addProperty("tps_warn", tpsWarn);
         out.addProperty("enabled", true);
@@ -51,9 +91,10 @@ public final class PerformanceInsightEngine {
         JsonObject busyQuiet = buildBusyQuiet(sorted);
         PlayerBinsBuild playerBinsBuild = buildPlayerBins(sorted);
         JsonArray playerBins = playerBinsBuild.bins;
+        OutlierCounts outlierCounts = countOutlierMinutes(sorted, msptWarn);
         JsonArray outliers = buildOutlierMinutes(sorted, msptWarn);
-        JsonArray stickyLag = buildStickyLagEpisodes(sorted, msptWarn);
-        JsonArray insights = buildInsights(busyQuiet, playerBins, outliers, stickyLag, win);
+        JsonArray stickyLag = buildStickyLagEpisodes(sorted, msptWarn, limits);
+        JsonArray insights = buildInsights(busyQuiet, playerBins, outlierCounts.idle, stickyLag, win, limits, meta);
 
         out.add("busy_quiet", busyQuiet);
         out.add("player_bins", playerBins);
@@ -137,8 +178,10 @@ public final class PerformanceInsightEngine {
             if (row.has("players_max")) {
                 b.playersSum += row.get("players_max").getAsInt();
             }
-            if (row.has("mspt_avg")) {
-                b.msptSum += row.get("mspt_avg").getAsDouble();
+            Double mspt = msptOf(row);
+            if (mspt != null) {
+                b.msptSum += mspt;
+                b.msptMinutes++;
             }
         }
 
@@ -169,6 +212,19 @@ public final class PerformanceInsightEngine {
         }
         out.add("busy_hours", busy);
         out.add("quiet_hours", quiet);
+        // The busiest hour's average MSPT against the median hour's. Left out when the median is 0.
+        List<Double> hourMspt = new ArrayList<>();
+        for (HourBucket h : ranked) {
+            hourMspt.add(h.avgMspt());
+        }
+        if (!ranked.isEmpty()) {
+            java.util.Collections.sort(hourMspt);
+            int n = hourMspt.size();
+            double median = n % 2 == 1 ? hourMspt.get(n / 2) : (hourMspt.get(n / 2 - 1) + hourMspt.get(n / 2)) / 2.0;
+            if (median > 0) {
+                out.addProperty("top_vs_median_ratio", PerformanceRollupAccumulator.round2(ranked.get(0).avgMspt() / median));
+            }
+        }
         return out;
     }
 
@@ -273,14 +329,22 @@ public final class PerformanceInsightEngine {
         }
     }
 
-    private static JsonArray buildOutlierMinutes(List<JsonObject> rows, double msptWarn) {
+    /** The mspt_avg of a row, or null when it is absent or JSON null. */
+    private static Double msptOf(JsonObject row) {
+        JsonElement el = row.get("mspt_avg");
+        return el == null || el.isJsonNull() ? null : el.getAsDouble();
+    }
+
+    /** Every slow minute (idle, or well above its hour's median), newest first. */
+    private static List<JsonObject> scanOutlierMinutes(List<JsonObject> rows, double msptWarn) {
         double[] hourMedian = hourOfDayMedianMspt(rows);
         List<JsonObject> outliers = new ArrayList<>();
         for (JsonObject row : rows) {
-            if (!row.has("mspt_avg")) {
+            Double msptBoxed = msptOf(row);
+            if (msptBoxed == null) {
                 continue;
             }
-            double mspt = row.get("mspt_avg").getAsDouble();
+            double mspt = msptBoxed;
             if (mspt < msptWarn) {
                 continue;
             }
@@ -303,25 +367,60 @@ public final class PerformanceInsightEngine {
             outliers.add(o);
         }
         outliers.sort((a, b) -> Long.compare(rowEpoch(b), rowEpoch(a)));
+        return outliers;
+    }
+
+    /** The example list: the newest {@link #MAX_OUTLIER_MINUTES} slow minutes. */
+    private static JsonArray buildOutlierMinutes(List<JsonObject> rows, double msptWarn) {
+        return outlierExamples(scanOutlierMinutes(rows, msptWarn));
+    }
+
+    private static JsonArray outlierExamples(List<JsonObject> all) {
         JsonArray arr = new JsonArray();
-        for (int i = 0; i < Math.min(MAX_OUTLIER_MINUTES, outliers.size()); i++) {
-            arr.add(outliers.get(i));
+        for (int i = 0; i < Math.min(MAX_OUTLIER_MINUTES, all.size()); i++) {
+            arr.add(all.get(i));
         }
         return arr;
+    }
+
+    private static boolean isIdleOutlier(JsonObject o) {
+        return o.has("reason") && "high_mspt_idle".equals(o.get("reason").getAsString());
+    }
+
+    /** Slow-minute totals over every row, not just the 20 examples. */
+    static final class OutlierCounts {
+        final int total;
+        final int idle;
+
+        OutlierCounts(int total, int idle) {
+            this.total = total;
+            this.idle = idle;
+        }
+    }
+
+    static OutlierCounts countOutlierMinutes(List<JsonObject> rows, double msptWarn) {
+        List<JsonObject> all = scanOutlierMinutes(rows, msptWarn);
+        int idle = 0;
+        for (JsonObject o : all) {
+            if (isIdleOutlier(o)) {
+                idle++;
+            }
+        }
+        return new OutlierCounts(all.size(), idle);
     }
 
     private static double[] hourOfDayMedianMspt(List<JsonObject> rows) {
         Map<Integer, List<Double>> byHour = new HashMap<>();
         for (JsonObject row : rows) {
-            if (!row.has("mspt_avg") || !row.has("ts")) {
+            Double mspt = msptOf(row);
+            if (mspt == null || !row.has("ts")) {
                 continue;
             }
             int hour = hourUtc(row);
             if (hour < 0) {
                 continue;
             }
-            byHour.computeIfAbsent(hour, k -> new ArrayList<>())
-                    .add(row.get("mspt_avg").getAsDouble());
+            byHour.computeIfAbsent(hour, k -> new ArrayList<>()).add(mspt);
         }
         double[] medians = new double[24];
         for (int h = 0; h < 24; h++) {
@@ -344,7 +443,9 @@ public final class PerformanceInsightEngine {
         }
     }
 
-    private static JsonArray buildStickyLagEpisodes(List<JsonObject> rows, double msptWarn) {
+    private static JsonArray buildStickyLagEpisodes(
+            List<JsonObject> rows, double msptWarn, LimitResolver limits) {
+        final double stickyLagMinMinutes = limits.value("limit.insights.sticky_lag_minutes");
         JsonArray episodes = new JsonArray();
         boolean hadPlayers = false;
         int idleHighMsptStreak = 0;
@@ -353,11 +454,13 @@ public final class PerformanceInsightEngine {
 
         for (JsonObject row : rows) {
             int players = row.has("players_max") ? row.get("players_max").getAsInt() : 0;
-            double mspt = row.has("mspt_avg") ? row.get("mspt_avg").getAsDouble() : 0;
+            Double msptBoxed = msptOf(row);
+            boolean hasMspt = msptBoxed != null;
+            double mspt = hasMspt ? msptBoxed : 0;
             long epoch = rowEpoch(row);
 
             if (players > 0) {
-                if (idleHighMsptStreak >= STICKY_LAG_MIN_MINUTES) {
+                if (idleHighMsptStreak >= stickyLagMinMinutes) {
                     episodes.add(stickyEpisode(episodeStart, epoch, idleHighMsptStreak, peakMspt));
                 }
                 hadPlayers = true;
@@ -368,13 +471,17 @@ public final class PerformanceInsightEngine {
             if (!hadPlayers) {
                 continue;
             }
+            if (!hasMspt) {
+                // idle row with no reading (rollup gap): neither extends nor resets the streak
+                continue;
+            }
             if (mspt >= msptWarn) {
                 if (idleHighMsptStreak == 0) {
                     episodeStart = epoch;
                 }
                 idleHighMsptStreak++;
                 peakMspt = Math.max(peakMspt, mspt);
-            } else if (idleHighMsptStreak >= STICKY_LAG_MIN_MINUTES) {
+            } else if (idleHighMsptStreak >= stickyLagMinMinutes) {
                 episodes.add(stickyEpisode(episodeStart, epoch, idleHighMsptStreak, peakMspt));
                 idleHighMsptStreak = 0;
                 peakMspt = 0;
@@ -383,7 +490,7 @@ public final class PerformanceInsightEngine {
                 peakMspt = 0;
             }
         }
-        if (idleHighMsptStreak >= STICKY_LAG_MIN_MINUTES) {
+        if (idleHighMsptStreak >= stickyLagMinMinutes) {
             long end = rows.isEmpty() ? episodeStart : rowEpoch(rows.get(rows.size() - 1));
             episodes.add(stickyEpisode(episodeStart, end, idleHighMsptStreak, peakMspt));
         }
@@ -396,20 +503,23 @@ public final class PerformanceInsightEngine {
         ep.addProperty("ended_at", Instant.ofEpochSecond(endEpoch).toString());
         ep.addProperty("duration_min", durationMin);
         ep.addProperty("peak_mspt", PerformanceRollupAccumulator.round1(peakMspt));
-        ep.addProperty("narrative", String.format(Locale.US,
-                "MSPT stayed above threshold for %d min after players left (peak %.0f ms)",
-                durationMin, peakMspt));
+        ep.addProperty("narrative", RulebookText.say("text.insight.sticky_narrative", RulebookText.values(
+                "minutes", String.format(Locale.US, "%d", durationMin),
+                "peak", String.format(Locale.US, "%.0f", peakMspt))));
         return ep;
     }
 
     private static JsonArray buildInsights(
             JsonObject busyQuiet,
             JsonArray playerBins,
-            JsonArray outliers,
+            long idleOutliers,
             JsonArray stickyLag,
-            String window
+            String window,
+            LimitResolver limits,
+            JsonObject meta
     ) {
-        List<JsonObject> insights = collectInsights(busyQuiet, playerBins, outliers, stickyLag, window);
+        List<JsonObject> insights = collectInsights(busyQuiet, playerBins, idleOutliers, stickyLag, window, limits,
+                meta);
         JsonArray arr = new JsonArray();
         for (int i = 0; i < Math.min(5, insights.size()); i++) {
             arr.add(insights.get(i));
@@ -417,104 +527,284 @@ public final class PerformanceInsightEngine {
         return arr;
     }
 
-    /** Full insight list for Performance tab (no 5-item cap). */
+    /** Full insight list for Performance tab (no 5-item cap); idle slow minutes counted from the example list. */
     static JsonArray buildInsightsFull(
             JsonObject busyQuiet,
             JsonArray playerBins,
             JsonArray outliers,
             JsonArray stickyLag,
-            String window
+            String window,
+            LimitResolver limits
     ) {
-        List<JsonObject> insights = collectInsights(busyQuiet, playerBins, outliers, stickyLag, window);
+        return buildInsightsFull(busyQuiet, playerBins, idleExamples(outliers), stickyLag, window, limits);
+    }
+
+    /** Full insight list for Performance tab (no 5-item cap), with no server scope. */
+    static JsonArray buildInsightsFull(
+            JsonObject busyQuiet,
+            JsonArray playerBins,
+            long idleOutliers,
+            JsonArray stickyLag,
+            String window,
+            LimitResolver limits
+    ) {
+        return buildInsightsFull(busyQuiet, playerBins, idleOutliers, stickyLag, window, limits, null);
+    }
+
+    /** Full insight list for Performance tab (no 5-item cap); {@code meta} is the running server's meta. */
+    static JsonArray buildInsightsFull(
+            JsonObject busyQuiet,
+            JsonArray playerBins,
+            long idleOutliers,
+            JsonArray stickyLag,
+            String window,
+            LimitResolver limits,
+            JsonObject meta
+    ) {
+        List<JsonObject> insights = collectInsights(busyQuiet, playerBins, idleOutliers, stickyLag, window, limits,
+                meta);
         JsonArray arr = new JsonArray();
         insights.forEach(arr::add);
         return arr;
     }
 
+    /** The idle slow minutes among the example list. */
+    private static long idleExamples(JsonArray outliers) {
+        long idle = 0;
+        if (outliers != null) {
+            for (int i = 0; i < outliers.size(); i++) {
+                if (isIdleOutlier(outliers.get(i).getAsJsonObject())) {
+                    idle++;
+                }
+            }
+        }
+        return idle;
+    }
+
+    // ------------------------------------------------------------------ the five list cards (R14 T9)
+
+    private static final String CARD_STICKY = "insight.lag.sticky";
+    private static final String CARD_BUSY = "insight.hours.busy";
+    private static final String CARD_QUIET = "insight.hours.quiet";
+    private static final String CARD_IDLE = "insight.lag.outlier-idle";
+    private static final String CARD_CORRELATION = "insight.lag.player-correlation";
+
+    /** The list cards this class builds, in the order they are added to the list (the sort is stable). */
+    static final List<String> LIST_CARD_IDS =
+            List.of(CARD_STICKY, CARD_BUSY, CARD_QUIET, CARD_IDLE, CARD_CORRELATION);
+
+    /**
+     * The ids of the insight cards Java builds itself. A rule with one of these ids decides the card (whether it
+     * shows, how severe); it never adds a second card. Callers that append rule findings drop these ids.
+     */
+    public static java.util.Set<String> javaCardIds() {
+        return java.util.Set.copyOf(LIST_CARD_IDS);
+    }
+
+    /** The severity of each card when no rule gives a usable one. Today's answer, kept as the frozen fallback. */
+    private static String frozenSeverity(String id) {
+        switch (id) {
+            case CARD_STICKY:
+            case CARD_IDLE:
+                return "warning";
+            default:
+                return "info";
+        }
+    }
+
+    /** The facts {@link #cardBag} puts in the bag. Set here, so the fact-supply check reads this list. */
+    public static java.util.Set<String> factNames() {
+        return java.util.Set.of("insights.sticky.episode_count", "insights.busy.hour_count",
+                "insights.quiet.hour_count", "insights.outlier_idle.count", "insights.players.busy_idle_ratio",
+                "insights.players.busy_mspt", "insights.busy.top_avg_players", "insights.busy.top_vs_median_ratio",
+                "insights.quiet.bottom_avg_players");
+    }
+
+    /**
+     * Puts the list-card facts in {@code b}. A number that cannot be worked out is left out, so a rule never reads a
+     * guess: the busy over idle ratio is absent when there is no idle reading or the idle reading is zero.
+     */
+    private static void putCardFacts(Facts.Builder b, JsonObject busyQuiet, JsonArray playerBins,
+                                     long idleOutliers, JsonArray stickyLag) {
+        b.put("insights.sticky.episode_count", stickyLag == null ? 0 : stickyLag.size());
+        b.put("insights.busy.hour_count", hourCount(busyQuiet, "busy_hours"));
+        b.put("insights.quiet.hour_count", hourCount(busyQuiet, "quiet_hours"));
+        b.put("insights.outlier_idle.count", Math.max(0L, idleOutliers));
+        double[] pair = idleAndBusyMspt(playerBins);
+        if (pair != null && pair[0] > 0) {
+            AdviceBags.putFinite(b, "insights.players.busy_idle_ratio", pair[1] / pair[0]);
+        }
+        if (pair != null) {
+            AdviceBags.putFinite(b, "insights.players.busy_mspt", pair[1]);
+        }
+        Double top = firstAvgPlayers(busyQuiet, "busy_hours");
+        if (top != null) {
+            AdviceBags.putFinite(b, "insights.busy.top_avg_players", top);
+        }
+        Double bottom = firstAvgPlayers(busyQuiet, "quiet_hours");
+        if (bottom != null) {
+            AdviceBags.putFinite(b, "insights.quiet.bottom_avg_players", bottom);
+        }
+        if (busyQuiet != null && busyQuiet.has("top_vs_median_ratio") && busyQuiet.get("top_vs_median_ratio").isJsonPrimitive()) {
+            AdviceBags.putFinite(b, "insights.busy.top_vs_median_ratio", busyQuiet.get("top_vs_median_ratio").getAsDouble());
+        }
+    }
+
+    /** The average players of the first hour in {@code key}, or null when there is none. */
+    private static Double firstAvgPlayers(JsonObject busyQuiet, String key) {
+        if (busyQuiet == null || !busyQuiet.has(key) || !busyQuiet.get(key).isJsonArray()
+                || busyQuiet.getAsJsonArray(key).isEmpty()) {
+            return null;
+        }
+        JsonObject h = busyQuiet.getAsJsonArray(key).get(0).getAsJsonObject();
+        return h.has("avg_players") ? h.get("avg_players").getAsDouble() : null;
+    }
+
+    /** The list-card facts for rules, from the pieces this class works out. */
+    public static Facts cardBag(JsonObject busyQuiet, JsonArray playerBins, long idleOutliers, JsonArray stickyLag) {
+        return cardBag(busyQuiet, playerBins, idleOutliers, stickyLag, null);
+    }
+
+    /** Same, scoped to the server {@code meta} describes ({@link ServerScope#fromMeta}; none when null). */
+    public static Facts cardBag(JsonObject busyQuiet, JsonArray playerBins, long idleOutliers, JsonArray stickyLag,
+                                JsonObject meta) {
+        Facts.Builder b = Facts.builder(FactCatalogue.builtin()).scope(ServerScope.fromMeta(meta));
+        putCardFacts(b, busyQuiet, playerBins, idleOutliers, stickyLag);
+        return b.build();
+    }
+
+    /**
+     * The list-card facts read back from a finished analysis, for the fact supply. The idle count comes from the
+     * example list (20 minutes at most), which is all an analysis holds.
+     */
+    public static void putCardFacts(JsonObject analysis, Facts.Builder out) {
+        if (analysis == null) {
+            return;
+        }
+        JsonObject bq = analysis.has("busy_quiet") && analysis.get("busy_quiet").isJsonObject()
+                ? analysis.getAsJsonObject("busy_quiet") : new JsonObject();
+        JsonArray bins = analysis.has("player_bins") && analysis.get("player_bins").isJsonArray()
+                ? analysis.getAsJsonArray("player_bins") : new JsonArray();
+        JsonArray sticky = analysis.has("sticky_lag") && analysis.get("sticky_lag").isJsonArray()
+                ? analysis.getAsJsonArray("sticky_lag") : new JsonArray();
+        JsonArray examples = analysis.has("outlier_minutes") && analysis.get("outlier_minutes").isJsonArray()
+                ? analysis.getAsJsonArray("outlier_minutes") : new JsonArray();
+        putCardFacts(out, bq, bins, idleExamples(examples), sticky);
+    }
+
+    private static int hourCount(JsonObject busyQuiet, String key) {
+        return busyQuiet != null && busyQuiet.has(key) && busyQuiet.get(key).isJsonArray()
+                ? busyQuiet.getAsJsonArray(key).size() : 0;
+    }
+
+    /**
+     * The idle and the busy MSPT from the player bins, as {idle, busy}, or null when the list is short or either
+     * reading is missing. Bins are ordered empty, light, mid, busy; the last occupied band wins the busy side.
+     */
+    private static double[] idleAndBusyMspt(JsonArray playerBins) {
+        if (playerBins == null || playerBins.size() < 2) {
+            return null;
+        }
+        double idleMspt = -1;
+        double busyMspt = -1;
+        for (int i = 0; i < playerBins.size(); i++) {
+            JsonObject b = playerBins.get(i).getAsJsonObject();
+            if (!b.has("mspt_avg") || !b.has("players_band")) {
+                continue;
+            }
+            String band = b.get("players_band").getAsString();
+            double mspt = b.get("mspt_avg").getAsDouble();
+            if ("0".equals(band)) {
+                idleMspt = mspt;
+            } else {
+                busyMspt = mspt;
+            }
+        }
+        return idleMspt >= 0 && busyMspt >= 0 ? new double[] {idleMspt, busyMspt} : null;
+    }
+
+    /** Today's answer for one list card, frozen: exists or not, and how severe. Goes with the Java audit (R15). */
+    public static AdviceDecision frozen(String id, JsonObject busyQuiet, JsonArray playerBins, long idleOutliers,
+                                        JsonArray stickyLag) {
+        boolean exists = switch (id) {
+            case CARD_STICKY -> stickyLag != null && stickyLag.size() > 0;
+            case CARD_BUSY -> {
+                Double top = firstAvgPlayers(busyQuiet, "busy_hours");
+                yield top != null && top >= 2 && busyQuiet.has("top_vs_median_ratio")
+                        && busyQuiet.get("top_vs_median_ratio").getAsDouble() >= 1.5;
+            }
+            case CARD_QUIET -> {
+                Double bottom = firstAvgPlayers(busyQuiet, "quiet_hours");
+                yield bottom != null && bottom < 0.5 && hourCount(busyQuiet, "busy_hours") > 0;
+            }
+            case CARD_IDLE -> idleOutliers >= 2;
+            case CARD_CORRELATION -> {
+                double[] pair = idleAndBusyMspt(playerBins);
+                yield pair != null && pair[1] > pair[0] * 2.0 && pair[1] >= 25;
+            }
+            default -> false;
+        };
+        if (!exists) {
+            return AdviceDecision.none();
+        }
+        return new AdviceDecision(AdviceDecision.FALLBACK_ID, "card", "",
+                Map.of("severity", frozenSeverity(id)));
+    }
+
+    /** Today's answer per list card as an insight fallback. Public so seam tests in other packages can use it. */
+    public static InsightFallback frozenFallback(JsonObject busyQuiet, JsonArray playerBins, long idleOutliers,
+                                                 JsonArray stickyLag) {
+        return (id, facts) -> frozen(id, busyQuiet, playerBins, idleOutliers, stickyLag);
+    }
+
+    /** True when the decision makes a card: a rule answered, or the frozen answer said there is one. */
+    public static boolean cardExists(AdviceDecision d) {
+        return d != null && (!d.fromFallback() || !d.verdict().isBlank());
+    }
+
+    /** One decision per list card, from the {@code insight.*} rules; today's answer where no rule gives one. */
+    static Map<String, AdviceDecision> decideCards(JsonObject busyQuiet, JsonArray playerBins, long idleOutliers,
+                                                   JsonArray stickyLag, LimitResolver limits) {
+        return decideCards(busyQuiet, playerBins, idleOutliers, stickyLag, limits, null);
+    }
+
+    /** Same, for the server {@code meta} describes. */
+    static Map<String, AdviceDecision> decideCards(JsonObject busyQuiet, JsonArray playerBins, long idleOutliers,
+                                                   JsonArray stickyLag, LimitResolver limits, JsonObject meta) {
+        Facts bag = cardBag(busyQuiet, playerBins, idleOutliers, stickyLag, meta);
+        return InsightRules.decideAll(bag, new java.util.LinkedHashSet<>(LIST_CARD_IDS),
+                frozenFallback(busyQuiet, playerBins, idleOutliers, stickyLag), limits);
+    }
+
+    private static String cardSeverity(String id, AdviceDecision d) {
+        Object sev = d.data().get("severity");
+        if (sev instanceof String w && ("critical".equals(w) || "warning".equals(w) || "info".equals(w))) {
+            return w;
+        }
+        return frozenSeverity(id);
+    }
+
     private static List<JsonObject> collectInsights(
             JsonObject busyQuiet,
             JsonArray playerBins,
-            JsonArray outliers,
+            long idleOutliers,
             JsonArray stickyLag,
-            String window
+            String window,
+            LimitResolver limits,
+            JsonObject meta
     ) {
         List<JsonObject> insights = new ArrayList<>();
+        Map<String, AdviceDecision> decided = decideCards(busyQuiet, playerBins, idleOutliers, stickyLag, limits,
+                meta);
 
-        if (stickyLag.size() > 0) {
-            JsonObject latest = stickyLag.get(stickyLag.size() - 1).getAsJsonObject();
-            insights.add(insight("sticky_lag", "warning",
-                    "Sticky lag after players left",
-                    latest.has("narrative") ? latest.get("narrative").getAsString() : "Elevated MSPT continued with no players online.",
-                    "performance"));
-        }
-
-        JsonArray busy = busyQuiet.getAsJsonArray("busy_hours");
-        if (busy.size() > 0) {
-            StringBuilder detail = new StringBuilder();
-            for (int i = 0; i < busy.size(); i++) {
-                JsonObject h = busy.get(i).getAsJsonObject();
-                if (!detail.isEmpty()) {
-                    detail.append("; ");
-                }
-                detail.append(h.get("label").getAsString());
-                if (h.has("avg_players")) {
-                    detail.append(" (avg ").append(String.format(Locale.US, "%.1f", h.get("avg_players").getAsDouble()))
-                            .append(" players)");
-                }
+        for (String id : LIST_CARD_IDS) {
+            AdviceDecision d = decided.get(id);
+            if (!cardExists(d)) {
+                continue;
             }
-            insights.add(insight("busy_hours", "info",
-                    "Typically busy hours (" + window + ")",
-                    detail.toString(),
-                    "performance"));
-        }
-
-        JsonArray quiet = busyQuiet.getAsJsonArray("quiet_hours");
-        if (quiet.size() > 0 && busy.size() > 0) {
-            JsonObject q = quiet.get(0).getAsJsonObject();
-            insights.add(insight("quiet_hours", "info",
-                    "Quietest hour",
-                    q.get("label").getAsString() + (q.has("avg_players")
-                            ? " (avg " + String.format(Locale.US, "%.1f", q.get("avg_players").getAsDouble()) + " players)"
-                            : ""),
-                    "performance"));
-        }
-
-        long idleOutliers = 0;
-        for (int i = 0; i < outliers.size(); i++) {
-            JsonObject o = outliers.get(i).getAsJsonObject();
-            if (o.has("reason") && "high_mspt_idle".equals(o.get("reason").getAsString())) {
-                idleOutliers++;
-            }
-        }
-        if (idleOutliers > 0) {
-            insights.add(insight("outlier_idle", "warning",
-                    "High MSPT with no players",
-                    idleOutliers + " minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
-                    "issues"));
-        }
-
-        if (playerBins.size() >= 2) {
-            double idleMspt = -1;
-            double busyMspt = -1;
-            for (int i = 0; i < playerBins.size(); i++) {
-                JsonObject b = playerBins.get(i).getAsJsonObject();
-                if (!b.has("mspt_avg") || !b.has("players_band")) {
-                    continue;
-                }
-                String band = b.get("players_band").getAsString();
-                double mspt = b.get("mspt_avg").getAsDouble();
-                if ("0".equals(band)) {
-                    idleMspt = mspt;
-                } else {
-                    // Bins are ordered empty → light → mid → busy; last occupied wins.
-                    busyMspt = mspt;
-                }
-            }
-            if (idleMspt >= 0 && busyMspt >= 0 && busyMspt > idleMspt * 1.2) {
-                insights.add(insight("player_correlation", "info",
-                        "Lag scales with player count",
-                        String.format(Locale.US, "Avg MSPT %.0f ms idle vs %.0f ms with more players online.", idleMspt, busyMspt),
-                        "performance"));
+            JsonObject card = buildCard(id, cardSeverity(id, d), busyQuiet, playerBins, idleOutliers, stickyLag, window);
+            if (card != null) {
+                insights.add(card);
             }
         }
 
@@ -522,13 +812,89 @@ public final class PerformanceInsightEngine {
         return insights;
     }
 
-    private static int severityRank(JsonObject insight) {
+    /** The words and tab of one list card. Null when the data the words need is not there. */
+    private static JsonObject buildCard(String id, String severity, JsonObject busyQuiet, JsonArray playerBins,
+                                        long idleOutliers, JsonArray stickyLag, String window) {
+        switch (id) {
+            case CARD_STICKY: {
+                String detail = RulebookText.say("text.insight.sticky_detail_default", RulebookText.values());
+                if (stickyLag != null && stickyLag.size() > 0) {
+                    JsonObject latest = stickyLag.get(stickyLag.size() - 1).getAsJsonObject();
+                    if (latest.has("narrative")) {
+                        detail = latest.get("narrative").getAsString();
+                    }
+                }
+                return insight(id, severity, RulebookText.say("text.insight.sticky_title", RulebookText.values()),
+                        detail, "performance");
+            }
+            case CARD_BUSY: {
+                JsonArray busy = busyQuiet.getAsJsonArray("busy_hours");
+                StringBuilder detail = new StringBuilder();
+                for (int i = 0; i < busy.size(); i++) {
+                    JsonObject h = busy.get(i).getAsJsonObject();
+                    if (!detail.isEmpty()) {
+                        detail.append("; ");
+                    }
+                    detail.append(h.get("label").getAsString());
+                    if (h.has("avg_players")) {
+                        detail.append(RulebookText.say("text.insight.avg_players_suffix", RulebookText.values(
+                                "n", String.format(Locale.US, "%.1f", h.get("avg_players").getAsDouble()))));
+                    }
+                }
+                return insight(id, severity, RulebookText.say("text.insight.busy_hours_title",
+                        RulebookText.values("window", String.valueOf(window))), detail.toString(), "performance");
+            }
+            case CARD_QUIET: {
+                JsonArray quiet = busyQuiet.getAsJsonArray("quiet_hours");
+                if (quiet.size() == 0) {
+                    return null;
+                }
+                JsonObject q = quiet.get(0).getAsJsonObject();
+                return insight(id, severity, RulebookText.say("text.insight.quiet_hours_title", RulebookText.values()),
+                        q.get("label").getAsString() + (q.has("avg_players")
+                                ? RulebookText.say("text.insight.avg_players_suffix", RulebookText.values(
+                                        "n", String.format(Locale.US, "%.1f", q.get("avg_players").getAsDouble())))
+                                : ""),
+                        "performance");
+            }
+            case CARD_IDLE:
+                return insight(id, severity, RulebookText.say("text.insight.outlier_idle_title", RulebookText.values()),
+                        RulebookText.say("text.insight.outlier_idle_detail",
+                                RulebookText.values("count", String.valueOf(idleOutliers))),
+                        "issues");
+            case CARD_CORRELATION: {
+                double[] pair = idleAndBusyMspt(playerBins);
+                if (pair == null) {
+                    return null;
+                }
+                return insight(id, severity,
+                        RulebookText.say("text.insight.player_correlation_title", RulebookText.values()),
+                        RulebookText.say("text.insight.player_correlation_detail", RulebookText.values(
+                                "idle", String.format(Locale.US, "%.0f", pair[0]),
+                                "busy", String.format(Locale.US, "%.0f", pair[1]))),
+                        "performance");
+            }
+            default:
+                return null;
+        }
+    }
+
+    /** A copy of {@code cards} in severity order (critical, warning, info); equal severities keep their order. */
+    static JsonArray sortBySeverity(JsonArray cards) {
+        List<JsonObject> list = new ArrayList<>();
+        for (int i = 0; i < cards.size(); i++) {
+            list.add(cards.get(i).getAsJsonObject());
+        }
+        list.sort((a, b) -> severityRank(a) - severityRank(b));
+        JsonArray out = new JsonArray();
+        list.forEach(out::add);
+        return out;
+    }
+
+    /** Sort rank, critical lowest. Unknown severity still ranks like info. */
+    static int severityRank(JsonObject insight) {
         String sev = insight.has("severity") ? insight.get("severity").getAsString() : "info";
-        return switch (sev) {
-            case "critical" -> 0;
-            case "warning" -> 1;
-            default -> 2;
-        };
+        return 3 - Math.max(SeverityOrder.rank(sev), 1);
     }
 
     public static JsonArray buildHourOfWeek(List<JsonObject> rows) {
@@ -551,8 +917,10 @@ public final class PerformanceInsightEngine {
                 if (row.has("players_max")) {
                     cell.playersSum += row.get("players_max").getAsInt();
                 }
-                if (row.has("mspt_avg")) {
-                    cell.msptSum += row.get("mspt_avg").getAsDouble();
+                Double mspt = msptOf(row);
+                if (mspt != null) {
+                    cell.msptSum += mspt;
+                    cell.msptMinutes++;
                 }
                 if (row.has("tps_avg")) {
                     cell.tpsSum += row.get("tps_avg").getAsDouble();
@@ -600,14 +968,14 @@ public final class PerformanceInsightEngine {
             List<JsonObject> priorRows,
             JsonArray currentSticky,
             JsonArray priorSticky,
-            JsonArray currentOutliers,
-            JsonArray priorOutliers,
+            int currentOutlierCount,
+            int priorOutlierCount,
             String window
     ) {
         JsonObject out = new JsonObject();
         out.addProperty("window", window);
-        out.add("current", periodStats(currentRows, currentSticky, currentOutliers));
-        out.add("prior", periodStats(priorRows, priorSticky, priorOutliers));
+        out.add("current", periodStats(currentRows, currentSticky, currentOutlierCount));
+        out.add("prior", periodStats(priorRows, priorSticky, priorOutlierCount));
         JsonObject deltas = new JsonObject();
         JsonObject cur = out.getAsJsonObject("current");
         JsonObject pri = out.getAsJsonObject("prior");
@@ -625,6 +993,14 @@ public final class PerformanceInsightEngine {
             JsonArray stickyLag,
             JsonArray outliers
     ) {
+        return buildSummaryExtended(rows, stickyLag, outliers.size());
+    }
+
+    static JsonObject buildSummaryExtended(
+            List<JsonObject> rows,
+            JsonArray stickyLag,
+            int outlierCount
+    ) {
         JsonObject s = new JsonObject();
         s.addProperty("sample_minutes", rows.size());
         if (rows.isEmpty()) {
@@ -641,11 +1017,13 @@ public final class PerformanceInsightEngine {
         List<Integer> players = new ArrayList<>();
         List<Double> heapPressure = new ArrayList<>();
         List<Double> heapPressurePeakCandidates = new ArrayList<>();
+        List<Double> heapAfterGc = new ArrayList<>();
         List<Double> gcPause = new ArrayList<>();
         int lowTps = 0;
         for (JsonObject row : rows) {
-            if (row.has("mspt_avg")) {
-                mspt.add(row.get("mspt_avg").getAsDouble());
+            Double msptRow = msptOf(row);
+            if (msptRow != null) {
+                mspt.add(msptRow);
             }
             if (row.has("mspt_p95")) {
                 msptP95.add(row.get("mspt_p95").getAsDouble());
@@ -669,6 +1047,9 @@ public final class PerformanceInsightEngine {
             }
             if (row.has("heap_pressure_pct_avg")) {
                 heapPressure.add(row.get("heap_pressure_pct_avg").getAsDouble());
+            }
+            if (row.has("heap_after_gc_pct_avg") && !row.get("heap_after_gc_pct_avg").isJsonNull()) {
+                heapAfterGc.add(row.get("heap_after_gc_pct_avg").getAsDouble());
             }
             if (row.has("heap_pressure_pct_max")) {
                 heapPressurePeakCandidates.add(row.get("heap_pressure_pct_max").getAsDouble());
@@ -720,6 +1101,12 @@ public final class PerformanceInsightEngine {
             s.addProperty("heap_pressure_pct_p95",
                     PerformanceRollupAccumulator.round1(PerformanceRollupAccumulator.p95(heapPressure)));
         }
+        if (!heapAfterGc.isEmpty()) {
+            s.addProperty("heap_after_gc_pct_avg",
+                    PerformanceRollupAccumulator.round1(PerformanceRollupAccumulator.avg(heapAfterGc)));
+            s.addProperty("heap_after_gc_pct_p95",
+                    PerformanceRollupAccumulator.round1(PerformanceRollupAccumulator.p95(heapAfterGc)));
+        }
         if (!heapPressurePeakCandidates.isEmpty()) {
             s.addProperty("heap_pressure_pct_peak",
                     PerformanceRollupAccumulator.round1(java.util.Collections.max(heapPressurePeakCandidates)));
@@ -733,14 +1120,19 @@ public final class PerformanceInsightEngine {
         }
         s.addProperty("low_tps_minutes", lowTps);
         s.addProperty("sticky_episode_count", stickyLag.size());
-        s.addProperty("outlier_count", outliers.size());
+        s.addProperty("outlier_count", outlierCount);
         return s;
+    }
+
+    /** A rollup row that carries a heap reading (the same field the heap average is built from). */
+    private static boolean hasHeapReading(JsonObject row) {
+        return row.has("heap_used_gb_avg") && !row.get("heap_used_gb_avg").isJsonNull();
     }
 
     /**
      * Heap peak/p95 + span coverage for {@link RamSizingAdvisor}, plus window GC input fields.
      */
-    public static JsonObject buildRamSizingStats(List<JsonObject> rows) {
+    public static JsonObject buildRamSizingStats(List<JsonObject> rows, LimitResolver limits) {
         JsonObject s = new JsonObject();
         List<JsonObject> sorted = sortRowsByTime(rows);
         s.addProperty("sample_minutes", sorted.size());
@@ -749,17 +1141,27 @@ public final class PerformanceInsightEngine {
             s.addProperty("span_days", 0);
             return s;
         }
-        long first = rowEpoch(sorted.getFirst());
-        long last = rowEpoch(sorted.getLast());
-        double spanDays = Math.max(0, (last - first) / 86400.0);
+        // Only rows with a heap reading count, for the span and for the floor: a server whose rollups carry no JVM
+        // numbers has no heap history (RC A6).
+        List<JsonObject> heap = sorted.stream().filter(PerformanceInsightEngine::hasHeapReading).toList();
+        long heapRows = heap.size();
+        double spanDays = heap.isEmpty() ? 0
+                : Math.max(0, (rowEpoch(heap.getLast()) - rowEpoch(heap.getFirst())) / 86400.0);
         s.addProperty("span_days", PerformanceRollupAccumulator.round2(spanDays));
         // Minute buckets at the window edge often land just under 7.0 calendar days.
-        s.addProperty("sufficient_data", spanDays + (1.0 / 24.0) >= RamSizingAdvisor.MIN_SPAN_DAYS);
+        // Enough means a long enough span and enough readings in it: two sparse hours a week apart are not a week.
+        double minSamples = limits.value("limit.ram.min_samples");
+        if (Double.isNaN(minSamples)) {
+            minSamples = 1440;
+        }
+        s.addProperty("sufficient_data", spanDays + (1.0 / 24.0) >= limits.value("limit.ram.min_span_days")
+                && heapRows >= minSamples);
 
         JsonObject summary = buildSummaryExtended(sorted, new JsonArray(), new JsonArray());
         for (String key : List.of(
                 "heap_used_gb_avg", "heap_used_gb_p95", "heap_used_gb_peak",
                 "heap_pressure_pct_avg", "heap_pressure_pct_p95", "heap_pressure_pct_peak",
+                "heap_after_gc_pct_avg", "heap_after_gc_pct_p95",
                 "gc_pause_pct_avg", "mspt_avg", "mspt_p95")) {
             if (summary.has(key)) {
                 s.add(key, summary.get(key));
@@ -776,11 +1178,13 @@ public final class PerformanceInsightEngine {
         if (ramStats == null) {
             return in;
         }
-        if (ramStats.has("heap_pressure_pct_p95")) {
-            in.addProperty("heap_pressure_pct", ramStats.get("heap_pressure_pct_p95").getAsDouble());
+        // The verdict reads the heap after collections. The RAM stats keep the before-GC p95 for sizing, but
+        // it is not used here: with no after-GC number the heap is missing, not guessed (spec 9.2, Q2).
+        if (ramStats.has("heap_after_gc_pct_p95")) {
+            in.addProperty("heap_pressure_pct", ramStats.get("heap_after_gc_pct_p95").getAsDouble());
             in.addProperty("sustained_heap_pressure", true);
-        } else if (ramStats.has("heap_pressure_pct_avg")) {
-            in.addProperty("heap_pressure_pct", ramStats.get("heap_pressure_pct_avg").getAsDouble());
+        } else if (ramStats.has("heap_after_gc_pct_avg")) {
+            in.addProperty("heap_pressure_pct", ramStats.get("heap_after_gc_pct_avg").getAsDouble());
             in.addProperty("sustained_heap_pressure", true);
         }
         if (ramStats.has("gc_pause_pct_avg")) {
@@ -850,72 +1254,296 @@ public final class PerformanceInsightEngine {
         return out;
     }
 
+    // ------------------------------------------------------------------ the correlation cards (R14 T10)
+
+    private static final String CORR_OUTLIERS_UP = "insight.lag.outliers-up";
+    private static final String CORR_MSPT_TREND = "insight.lag.mspt-trend";
+    private static final String CORR_IDLE = "insight.lag.idle";
+    private static final String CORR_STICKY = "insight.lag.sticky-sessions";
+    private static final String CORR_BUSY_MSPT = "insight.hours.busy-mspt";
+
+    /** The correlation cards pass 1 answers. They do not depend on one another. */
+    static final List<String> CORRELATION_FIRST_PASS_IDS =
+            List.of(CORR_OUTLIERS_UP, CORR_MSPT_TREND, CORR_IDLE, CORR_STICKY);
+
+    /**
+     * The ids of the correlation cards Java builds itself (pass 1 and the busy-hour card of pass 2). A rule with one
+     * of these ids decides that card and never adds a second one.
+     */
+    public static java.util.Set<String> correlationCardIds() {
+        java.util.Set<String> all = new java.util.LinkedHashSet<>(CORRELATION_FIRST_PASS_IDS);
+        all.add(CORR_BUSY_MSPT);
+        return java.util.Set.copyOf(all);
+    }
+
+    /** The facts {@link #correlationBag} puts in the bag when every input is there. */
+    public static java.util.Set<String> correlationFactNames() {
+        return java.util.Set.of("insights.outliers.delta", "insights.outliers.prior", "insights.mspt.delta_abs",
+                "insights.mspt_trend.severity", "insights.idle_outliers.count", "insights.sticky.episode_count",
+                "insights.busy.top_avg_mspt", "insights.correlations.count");
+    }
+
+    /** The named number of one period-compare delta, or null when the delta or the number is not there. */
+    private static Double deltaNumber(JsonObject periodCompare, String delta, String field) {
+        if (periodCompare == null || !periodCompare.has("deltas") || !periodCompare.get("deltas").isJsonObject()) {
+            return null;
+        }
+        JsonObject deltas = periodCompare.getAsJsonObject("deltas");
+        if (!deltas.has(delta) || !deltas.get(delta).isJsonObject()) {
+            return null;
+        }
+        JsonObject d = deltas.getAsJsonObject(delta);
+        if (!d.has(field) || !d.get(field).isJsonPrimitive() || !d.get(field).getAsJsonPrimitive().isNumber()) {
+            return null;
+        }
+        return d.get(field).getAsDouble();
+    }
+
+    /** The average MSPT of the busiest hour, or null when there is no busy hour or it has no reading. */
+    private static Double topBusyAvgMspt(JsonObject busyQuiet) {
+        if (busyQuiet == null || !busyQuiet.has("busy_hours") || !busyQuiet.get("busy_hours").isJsonArray()) {
+            return null;
+        }
+        JsonArray busy = busyQuiet.getAsJsonArray("busy_hours");
+        if (busy.size() == 0 || !busy.get(0).isJsonObject()) {
+            return null;
+        }
+        JsonObject h = busy.get(0).getAsJsonObject();
+        if (!h.has("avg_mspt") || !h.get("avg_mspt").isJsonPrimitive()
+                || !h.get("avg_mspt").getAsJsonPrimitive().isNumber()) {
+            return null;
+        }
+        return h.get("avg_mspt").getAsDouble();
+    }
+
+    /**
+     * Puts the correlation facts in {@code b}. A number that is not there is left out, so a rule never reads a
+     * guess. {@code count} (how many cards pass 1 made) is put only for pass 2. The idle count is the full count of
+     * slow idle minutes (R14 Q1).
+     */
+    public static void putCorrelationFacts(Facts.Builder b, JsonObject busyQuiet, JsonArray stickyLag,
+                                           JsonObject periodCompare, long idleOutliers, Integer count) {
+        Double outDelta = deltaNumber(periodCompare, "outlier_count", "delta");
+        if (outDelta != null) {
+            AdviceBags.putFinite(b, "insights.outliers.delta", outDelta);
+        }
+        Double outPrior = deltaNumber(periodCompare, "outlier_count", "prior");
+        if (outPrior != null) {
+            AdviceBags.putFinite(b, "insights.outliers.prior", outPrior);
+        }
+        Double msptDelta = deltaNumber(periodCompare, "mspt_avg", "delta");
+        if (msptDelta != null && !msptDelta.isNaN() && !msptDelta.isInfinite()) {
+            AdviceBags.putFinite(b, "insights.mspt.delta_abs", Math.abs(msptDelta));
+            b.put("insights.mspt_trend.severity", msptDelta > 0 ? "warning" : "info");
+        }
+        b.put("insights.idle_outliers.count", Math.max(0L, idleOutliers));
+        b.put("insights.sticky.episode_count", stickyLag == null ? 0 : stickyLag.size());
+        Double top = topBusyAvgMspt(busyQuiet);
+        if (top != null) {
+            AdviceBags.putFinite(b, "insights.busy.top_avg_mspt", top);
+        }
+        if (count != null) {
+            b.put("insights.correlations.count", count.intValue());
+        }
+    }
+
+    /** The correlation facts for rules, from the pieces {@link #buildCorrelations} works from. */
+    public static Facts correlationBag(JsonObject busyQuiet, JsonArray stickyLag, JsonObject periodCompare,
+                                       long idleOutliers, Integer count) {
+        return correlationBag(busyQuiet, stickyLag, periodCompare, idleOutliers, count, null);
+    }
+
+    /** Same, scoped to the server {@code meta} describes ({@link ServerScope#fromMeta}; none when null). */
+    public static Facts correlationBag(JsonObject busyQuiet, JsonArray stickyLag, JsonObject periodCompare,
+                                       long idleOutliers, Integer count, JsonObject meta) {
+        Facts.Builder b = Facts.builder(FactCatalogue.builtin()).scope(ServerScope.fromMeta(meta));
+        putCorrelationFacts(b, busyQuiet, stickyLag, periodCompare, idleOutliers, count);
+        return b.build();
+    }
+
+    /**
+     * Today's answer for one correlation card, frozen: exists or not, and how severe. {@code count} is how many
+     * cards pass 1 made; only the busy-hour card reads it. Goes with the Java audit (R15).
+     */
+    public static AdviceDecision frozenCorrelation(String id, JsonObject busyQuiet, JsonArray stickyLag,
+                                                   JsonObject periodCompare, long idleOutliers, int count) {
+        String severity = null;
+        switch (id) {
+            case CORR_OUTLIERS_UP: {
+                Double delta = deltaNumber(periodCompare, "outlier_count", "delta");
+                Double prior = deltaNumber(periodCompare, "outlier_count", "prior");
+                if (delta != null && delta > 0 && prior != null && prior > 0) {
+                    severity = "warning";
+                }
+                break;
+            }
+            case CORR_MSPT_TREND: {
+                Double delta = deltaNumber(periodCompare, "mspt_avg", "delta");
+                if (delta != null && Math.abs(delta) >= 2) {
+                    severity = delta > 0 ? "warning" : "info";
+                }
+                break;
+            }
+            case CORR_IDLE:
+                if (idleOutliers >= 3) {
+                    severity = "warning";
+                }
+                break;
+            case CORR_STICKY:
+                if (stickyLag != null && stickyLag.size() > 0) {
+                    severity = "warning";
+                }
+                break;
+            case CORR_BUSY_MSPT: {
+                Double top = topBusyAvgMspt(busyQuiet);
+                if (count > 0 && top != null && top > 25) {
+                    severity = "info";
+                }
+                break;
+            }
+            default:
+                break;
+        }
+        if (severity == null) {
+            return AdviceDecision.none();
+        }
+        return new AdviceDecision(AdviceDecision.FALLBACK_ID, "card", "", Map.of("severity", severity));
+    }
+
+    /** Pass 1: one decision for each of the four correlation cards that do not depend on one another. */
+    static Map<String, AdviceDecision> decideCorrelationsFirst(JsonObject busyQuiet, JsonArray stickyLag,
+                                                               JsonObject periodCompare, long idleOutliers,
+                                                               LimitResolver limits) {
+        return decideCorrelationsFirst(busyQuiet, stickyLag, periodCompare, idleOutliers, limits, null);
+    }
+
+    /** Same, for the server {@code meta} describes. */
+    static Map<String, AdviceDecision> decideCorrelationsFirst(JsonObject busyQuiet, JsonArray stickyLag,
+                                                               JsonObject periodCompare, long idleOutliers,
+                                                               LimitResolver limits, JsonObject meta) {
+        Facts bag = correlationBag(busyQuiet, stickyLag, periodCompare, idleOutliers, null, meta);
+        return InsightRules.decideAll(bag, new java.util.LinkedHashSet<>(CORRELATION_FIRST_PASS_IDS),
+                (id, facts) -> frozenCorrelation(id, busyQuiet, stickyLag, periodCompare, idleOutliers, 0), limits);
+    }
+
+    /** Pass 2: the busy-hour card, which only shows beside another correlation card ({@code count} of them). */
+    static AdviceDecision decideBusyMspt(JsonObject busyQuiet, JsonArray stickyLag, JsonObject periodCompare,
+                                         long idleOutliers, int count, LimitResolver limits) {
+        return decideBusyMspt(busyQuiet, stickyLag, periodCompare, idleOutliers, count, limits, null);
+    }
+
+    /** Same, for the server {@code meta} describes. */
+    static AdviceDecision decideBusyMspt(JsonObject busyQuiet, JsonArray stickyLag, JsonObject periodCompare,
+                                         long idleOutliers, int count, LimitResolver limits, JsonObject meta) {
+        Facts bag = correlationBag(busyQuiet, stickyLag, periodCompare, idleOutliers, count, meta);
+        return InsightRules.decideAll(bag, new java.util.LinkedHashSet<>(List.of(CORR_BUSY_MSPT)),
+                (id, facts) -> frozenCorrelation(id, busyQuiet, stickyLag, periodCompare, idleOutliers, count),
+                limits).get(CORR_BUSY_MSPT);
+    }
+
+    /** The severity of a correlation card: the rule's word when it is a schema word, else today's answer. */
+    private static String correlationSeverity(AdviceDecision d, AdviceDecision frozen) {
+        Object sev = d.data().get("severity");
+        if (sev instanceof String w && ("critical".equals(w) || "warning".equals(w) || "info".equals(w))) {
+            return w;
+        }
+        Object old = frozen.data().get("severity");
+        return old instanceof String w ? w : "info";
+    }
+
+    /**
+     * The correlation cards. Rules decide whether each card exists and how severe it is: pass 1 answers the four
+     * independent cards, then the number of cards made so far is published and pass 2 answers the busy-hour card.
+     * Java keeps the words, the order (outliers up, MSPT trend, idle lag, sticky sessions, busy hour) and the cap of
+     * six, which real input cannot reach (at most five cards are built here). {@code idleOutliers} is the full count
+     * of slow idle minutes (R14 Q1), not the 20 kept as examples.
+     */
     static JsonArray buildCorrelations(
             JsonObject busyQuiet,
-            JsonArray outliers,
             JsonArray stickyLag,
-            JsonObject periodCompare
+            JsonObject periodCompare,
+            long idleOutliers,
+            LimitResolver limits
+    ) {
+        return buildCorrelations(busyQuiet, stickyLag, periodCompare, idleOutliers, limits, null);
+    }
+
+    /** Same, for the server {@code meta} describes. */
+    static JsonArray buildCorrelations(
+            JsonObject busyQuiet,
+            JsonArray stickyLag,
+            JsonObject periodCompare,
+            long idleOutliers,
+            LimitResolver limits,
+            JsonObject meta
     ) {
         List<JsonObject> out = new ArrayList<>();
+        Map<String, AdviceDecision> first = decideCorrelationsFirst(busyQuiet, stickyLag, periodCompare, idleOutliers,
+                limits, meta);
 
-        JsonObject deltas = periodCompare != null && periodCompare.has("deltas")
-                ? periodCompare.getAsJsonObject("deltas") : null;
-        if (deltas != null && deltas.has("outlier_count")) {
-            JsonObject d = deltas.getAsJsonObject("outlier_count");
-            if (d.has("delta") && d.get("delta").getAsDouble() > 0 && d.has("prior") && d.get("prior").getAsDouble() > 0) {
-                double pct = 100.0 * d.get("delta").getAsDouble() / d.get("prior").getAsDouble();
-                out.add(correlationCallout("outliers_up",
-                        "warning",
-                        "More idle lag minutes than prior period",
-                        String.format(Locale.US,
-                                "Outlier minutes up %.0f%% vs prior %s window.",
-                                pct, periodCompare.get("window").getAsString())));
-            }
-        }
-        if (deltas != null && deltas.has("mspt_avg")) {
-            JsonObject d = deltas.getAsJsonObject("mspt_avg");
-            if (d.has("delta") && Math.abs(d.get("delta").getAsDouble()) >= 2) {
-                String dir = d.get("delta").getAsDouble() > 0 ? "up" : "down";
-                out.add(correlationCallout("mspt_trend",
-                        d.get("delta").getAsDouble() > 0 ? "warning" : "info",
-                        "Average MSPT " + dir + " vs prior period",
-                        String.format(Locale.US, "Avg MSPT %.1f ms now vs %.1f ms prior window.",
-                                d.get("current").getAsDouble(), d.get("prior").getAsDouble())));
-            }
+        AdviceDecision up = first.get(CORR_OUTLIERS_UP);
+        Double upDelta = deltaNumber(periodCompare, "outlier_count", "delta");
+        Double upPrior = deltaNumber(periodCompare, "outlier_count", "prior");
+        if (PerformanceInsightEngine.cardExists(up) && upDelta != null && upPrior != null && upPrior > 0
+                && periodCompare.has("window")) {
+            double pct = 100.0 * upDelta / upPrior;
+            out.add(correlationCallout(CORR_OUTLIERS_UP,
+                    correlationSeverity(up, frozenCorrelation(CORR_OUTLIERS_UP, busyQuiet, stickyLag, periodCompare, idleOutliers, 0)),
+                    RulebookText.say("text.insight.outliers_up_title", RulebookText.values()),
+                    RulebookText.say("text.insight.outliers_up_detail", RulebookText.values(
+                            "pct", String.format(Locale.US, "%.0f", pct),
+                            "window", periodCompare.get("window").getAsString()))));
         }
 
-        long idleOutliers = 0;
-        for (int i = 0; i < outliers.size(); i++) {
-            JsonObject o = outliers.get(i).getAsJsonObject();
-            if (o.has("reason") && "high_mspt_idle".equals(o.get("reason").getAsString())) {
-                idleOutliers++;
-            }
-        }
-        if (idleOutliers >= 3) {
-            out.add(correlationCallout("idle_lag_pattern",
-                    "warning",
-                    "Repeated idle lag",
-                    idleOutliers + " minutes with high MSPT and zero players — background work may be the cause."));
-        }
-        if (stickyLag.size() > 0) {
-            out.add(correlationCallout("sticky_sessions",
-                    "warning",
-                    "Post-session sticky lag detected",
-                    stickyLag.size() + " episode(s) where MSPT stayed high after players left."));
+        AdviceDecision trend = first.get(CORR_MSPT_TREND);
+        Double trendDelta = deltaNumber(periodCompare, "mspt_avg", "delta");
+        Double trendNow = deltaNumber(periodCompare, "mspt_avg", "current");
+        Double trendPrior = deltaNumber(periodCompare, "mspt_avg", "prior");
+        if (PerformanceInsightEngine.cardExists(trend) && trendDelta != null && trendNow != null && trendPrior != null) {
+            boolean upward = trendDelta > 0;
+            out.add(correlationCallout(CORR_MSPT_TREND,
+                    correlationSeverity(trend, frozenCorrelation(CORR_MSPT_TREND, busyQuiet, stickyLag, periodCompare, idleOutliers, 0)),
+                    upward ? RulebookText.say("text.insight.mspt_trend_title_up", RulebookText.values())
+                            : RulebookText.say("text.insight.mspt_trend_title_down", RulebookText.values()),
+                    RulebookText.say("text.insight.mspt_trend_detail", RulebookText.values(
+                            "now", String.format(Locale.US, "%.1f", trendNow),
+                            "prior", String.format(Locale.US, "%.1f", trendPrior)))));
         }
 
-        JsonArray busy = busyQuiet.getAsJsonArray("busy_hours");
-        if (busy.size() > 0 && !out.isEmpty()) {
-            JsonObject h = busy.get(0).getAsJsonObject();
-            if (h.has("avg_mspt") && h.get("avg_mspt").getAsDouble() > 25) {
-                out.add(correlationCallout("busy_hour_mspt",
-                        "info",
-                        "Peak hours carry higher tick cost",
-                        "Busiest hour " + h.get("label").getAsString()
-                                + " averages " + Math.round(h.get("avg_mspt").getAsDouble()) + " ms MSPT."));
+        AdviceDecision idle = first.get(CORR_IDLE);
+        if (PerformanceInsightEngine.cardExists(idle)) {
+            out.add(correlationCallout(CORR_IDLE,
+                    correlationSeverity(idle, frozenCorrelation(CORR_IDLE, busyQuiet, stickyLag, periodCompare, idleOutliers, 0)),
+                    RulebookText.say("text.insight.idle_lag_title", RulebookText.values()),
+                    RulebookText.say("text.insight.idle_lag_detail", RulebookText.values("count", String.valueOf(idleOutliers)))));
+        }
+
+        AdviceDecision sticky = first.get(CORR_STICKY);
+        if (PerformanceInsightEngine.cardExists(sticky) && stickyLag != null) {
+            out.add(correlationCallout(CORR_STICKY,
+                    correlationSeverity(sticky, frozenCorrelation(CORR_STICKY, busyQuiet, stickyLag, periodCompare, idleOutliers, 0)),
+                    RulebookText.say("text.insight.sticky_sessions_title", RulebookText.values()),
+                    RulebookText.say("text.insight.sticky_sessions_detail", RulebookText.values("count", String.valueOf(stickyLag.size())))));
+        }
+
+        // Pass 2: the busy-hour card shows only when another correlation card was made.
+        int made = out.size();
+        AdviceDecision busyMspt = decideBusyMspt(busyQuiet, stickyLag, periodCompare, idleOutliers, made, limits,
+                meta);
+        Double top = topBusyAvgMspt(busyQuiet);
+        if (PerformanceInsightEngine.cardExists(busyMspt) && top != null) {
+            JsonObject h = busyQuiet.getAsJsonArray("busy_hours").get(0).getAsJsonObject();
+            if (h.has("label")) {
+                out.add(correlationCallout(CORR_BUSY_MSPT,
+                        correlationSeverity(busyMspt, frozenCorrelation(CORR_BUSY_MSPT, busyQuiet, stickyLag, periodCompare, idleOutliers, made)),
+                        RulebookText.say("text.insight.busy_hour_mspt_title", RulebookText.values()),
+                        RulebookText.say("text.insight.busy_hour_mspt_detail", RulebookText.values(
+                                "label", h.get("label").getAsString(),
+                                "ms", String.valueOf(Math.round(top))))));
             }
         }
 
+        // Real input cannot reach this cap: at most five cards are built above.
         JsonArray arr = new JsonArray();
         for (int i = 0; i < Math.min(6, out.size()); i++) {
             arr.add(out.get(i));
@@ -924,7 +1552,11 @@ public final class PerformanceInsightEngine {
     }
 
     static WindowSplit splitWindowRows(List<JsonObject> allRows, int windowHours) {
-        long now = Instant.now().getEpochSecond();
+        return splitWindowRows(allRows, windowHours, Instant.now());
+    }
+
+    static WindowSplit splitWindowRows(List<JsonObject> allRows, int windowHours, Instant nowInstant) {
+        long now = nowInstant.getEpochSecond();
         long currentStart = now - (long) windowHours * 3600L;
         long priorStart = now - (long) windowHours * 2 * 3600L;
         List<JsonObject> current = new ArrayList<>();
@@ -944,8 +1576,8 @@ public final class PerformanceInsightEngine {
         return rowEpoch(row);
     }
 
-    private static JsonObject periodStats(List<JsonObject> rows, JsonArray sticky, JsonArray outliers) {
-        JsonObject s = buildSummaryExtended(rows, sticky, outliers);
+    private static JsonObject periodStats(List<JsonObject> rows, JsonArray sticky, int outlierCount) {
+        JsonObject s = buildSummaryExtended(rows, sticky, outlierCount);
         return s;
     }
 
@@ -989,6 +1621,7 @@ public final class PerformanceInsightEngine {
         int minutes;
         double playersSum;
         double msptSum;
+        int msptMinutes;
         double tpsSum;
         int lowTps;
 
@@ -1004,7 +1637,7 @@ public final class PerformanceInsightEngine {
             o.addProperty("sample_minutes", minutes);
             if (minutes > 0) {
                 o.addProperty("avg_players", PerformanceRollupAccumulator.round2(playersSum / minutes));
-                o.addProperty("avg_mspt", PerformanceRollupAccumulator.round1(msptSum / minutes));
+                o.addProperty("avg_mspt", PerformanceRollupAccumulator.round1(msptMinutes == 0 ? 0 : msptSum / msptMinutes));
                 if (tpsSum > 0) {
                     o.addProperty("avg_tps", PerformanceRollupAccumulator.round2(tpsSum / minutes));
                 }
@@ -1036,8 +1669,9 @@ public final class PerformanceInsightEngine {
             if (row.has("tps_avg")) {
                 tps.add(row.get("tps_avg").getAsDouble());
             }
-            if (row.has("mspt_avg")) {
-                mspt.add(row.get("mspt_avg").getAsDouble());
+            Double msptDay = msptOf(row);
+            if (msptDay != null) {
+                mspt.add(msptDay);
             }
             if (row.has("mspt_p95")) {
                 msptP95.add(row.get("mspt_p95").getAsDouble());
@@ -1112,19 +1746,22 @@ public final class PerformanceInsightEngine {
         int minutes;
         double playersSum;
         double msptSum;
+        int msptMinutes;
 
         double avgPlayers() {
             return minutes == 0 ? 0 : playersSum / minutes;
         }
 
         double avgMspt() {
-            return minutes == 0 ? 0 : msptSum / minutes;
+            return msptMinutes == 0 ? 0 : msptSum / msptMinutes;
         }
 
         JsonObject toJson(boolean busy) {
             JsonObject o = new JsonObject();
             o.addProperty("hour_utc", hourUtc);
-            o.addProperty("label", String.format(Locale.US, "%02d:00–%02d:00 UTC", hourUtc, (hourUtc + 1) % 24));
+            o.addProperty("label", RulebookText.say("text.insight.hour_label", RulebookText.values(
+                    "from", String.format(Locale.US, "%02d", hourUtc),
+                    "to", String.format(Locale.US, "%02d", (hourUtc + 1) % 24))));
             o.addProperty("avg_players", PerformanceRollupAccumulator.round2(avgPlayers()));
             o.addProperty("avg_mspt", PerformanceRollupAccumulator.round1(avgMspt()));
             o.addProperty("sample_minutes", minutes);
@@ -1138,6 +1775,11 @@ public final class PerformanceInsightEngine {
         int minutes;
         final List<Double> mspt = new ArrayList<>();
         final List<Double> tps = new ArrayList<>();
+        // Each rollup row is one minute, so a plain mean of the minute values is the minutes-weighted mean.
+        final List<Double> msptP95 = new ArrayList<>();
+        final List<Double> heapGb = new ArrayList<>();
+        final List<Double> cpuPct = new ArrayList<>();
+        int lowTpsMinutes;
 
         BinAccumulator(String band) {
             this.band = band;
@@ -1145,8 +1787,16 @@ public final class PerformanceInsightEngine {
 
         void add(JsonObject row) {
             minutes++;
-            if (row.has("mspt_avg")) {
-                mspt.add(row.get("mspt_avg").getAsDouble());
+            addNumber(msptP95, row, "mspt_p95");
+            addNumber(heapGb, row, "heap_used_gb_avg");
+            addNumber(cpuPct, row, "cpu_pct_avg");
+            JsonElement low = row.get("low_tps_flag");
+            if (low != null && low.isJsonPrimitive() && low.getAsBoolean()) {
+                lowTpsMinutes++;
+            }
+            Double m = msptOf(row);
+            if (m != null) {
+                mspt.add(m);
             }
             if (row.has("tps_avg")) {
                 tps.add(row.get("tps_avg").getAsDouble());
@@ -1163,7 +1813,29 @@ public final class PerformanceInsightEngine {
             if (!tps.isEmpty()) {
                 o.addProperty("tps_avg", PerformanceRollupAccumulator.round2(PerformanceRollupAccumulator.avg(tps)));
             }
+            // The worst 5% of tick time is the average of the per-minute p95 values: close, not exact. The Desk says "about".
+            addMean(o, "mspt_p95", msptP95, 1);
+            addMean(o, "heap_avg_gb", heapGb, 2);
+            addMean(o, "cpu_avg_pct", cpuPct, 1);
+            o.addProperty("low_tps_minutes", lowTpsMinutes);
             return o;
+        }
+
+        private static void addNumber(List<Double> into, JsonObject row, String key) {
+            JsonElement el = row.get(key);
+            if (el != null && el.isJsonPrimitive() && el.getAsJsonPrimitive().isNumber()) {
+                into.add(el.getAsDouble());
+            }
+        }
+
+        private static void addMean(JsonObject o, String key, List<Double> values, int places) {
+            if (values.isEmpty()) {
+                o.add(key, com.google.gson.JsonNull.INSTANCE);
+                return;
+            }
+            double mean = PerformanceRollupAccumulator.avg(values);
+            o.addProperty(key, places == 1
+                    ? PerformanceRollupAccumulator.round1(mean) : PerformanceRollupAccumulator.round2(mean));
         }
     }
 }

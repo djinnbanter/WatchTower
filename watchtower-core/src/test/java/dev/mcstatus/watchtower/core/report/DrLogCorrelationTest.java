@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.report;
 
+import dev.mcstatus.watchtower.core.report.dr.DrLogCorrelation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

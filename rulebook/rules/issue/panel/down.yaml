@@ -1,0 +1,23 @@
+# The server's host panel runs a daemon WatchTower can check, and the daemon is not running. It is not raised when
+# the game runs in a container that cannot see the daemon. This is the old report check PANEL_DOWN. The report
+# raises it and picks the panel's own sentence; the live scan never runs this rule.
+id: issue.panel.down
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.panel.has_daemon
+      equals: true
+    - fact: report.panel.running
+      equals: false
+    - fact: report.panel.suppressed
+      equals: false
+result:
+  severity: warning
+  window: report
+text:
+  title: Host panel not running
+  summary: Management panel is not running.

@@ -1,0 +1,66 @@
+# Log lines that say the server stopped. When no crash report was written, the lines from the first match on become a crash
+# summary for the crash rules. Most count only in a boot that has no Done line. A few count on a running server too.
+# Each item: regex <pattern>
+#   regex: case-insensitive pattern found anywhere in the line, 200 characters at most
+#   announce regex <pattern>: the line that announces a crash report. Its exception text is the nearest exception class
+#     line above it in the same boot, and the quote stays the announcement line.
+#   announce needs-exception regex <pattern>: same, but the line is fatal only when such an exception line is above it.
+#     With none above, the line is not fatal and makes no row.
+#   stopped regex <pattern>: the line the server writes when it stops on an exception after it was running. It counts only
+#     when the next line names the exception and the stop is proven: a crash report announcement or a saved line comes later,
+#     or the log ends with that entry and its whole stack. The row is that one entry. In a boot without Done it counts only when no fatal line does.
+#     In a boot without Done, a later "Stopping server" line of the server also proves the stop: the boot gave up after
+#     that entry (LL5 Patch 12, a loader event entry such as a client class refused on the server).
+#   saved regex <pattern>: the line that says a crash report was saved.
+#   alive regex <pattern>: a line below an unowned line that shows the server went on, so the unowned line ended nothing.
+#   unowned regex <pattern>: a line that stops the boot and proves no mod. It starts a row only when no other line does, and
+#     its stack names no mod.
+#   announced regex <pattern>: the line is fatal only when a crash report announcement is below it in the same boot.
+#   exception-level=<LEVEL>: a level word (ERROR, FATAL). An announce line takes its exception only from an entry of a
+#     listed level. A line with no level prefix, such as a stack line, belongs to the nearest leveled line above it.
+#   exception-scan=<N>: how many lines above an announce line are searched for its exception.
+#   mod=<pattern>: not a fatal line; names the mod a fatal line blames (see the last item)
+- name: list.log.fatal_lines
+  items:
+    - 'regex ModLoadingException'
+    - 'regex Mod loading has failed'
+    - 'regex \bMod \S+ requires \S+(?: \S+)? or above'
+    - 'regex Mixin apply failed'
+    - 'regex Mixin .* failed to apply'
+    - 'regex StackOverflowError'
+    # A task that failed on a running server is logged with the FATAL marker and the server goes on. It is fatal only when a
+    # crash report announcement follows.
+    - 'regex /FATAL\](?!.*Preparing crash report|: Error executing task on )'
+    # The crash report announcement. A row is made only when an exception class line is above it; the plain /FATAL]
+    # item above skips this line so the announcement text is never the exception.
+    - 'announce needs-exception regex /FATAL\].*Preparing crash report'
+    - 'stopped regex ^(?:\[[^\]]*\] )?\[Server thread/ERROR\] \[[^\]]*\bMinecraftServer/?\]: Encountered an unexpected exception\s*$'
+    - 'stopped regex ^(?:\[[^\]]*\] )?\[[^\]/]+/ERROR\] \[[^\]]*\bModContainer/[^\]]*\]: Caught exception during event \S+ dispatch for modid '
+    - 'announced regex /FATAL\]: Error executing task on '
+    # The main thread ended before the server ran: the JVM's own line, or the game's own line when it refuses the datapacks.
+    - 'unowned regex ^Exception in thread "main" '
+    - 'unowned regex ^(?:\[[^\]]*\] )?\[(?:main|Worker-Main-\d+)/ERROR\] \[[^\]]*\bRegistryDataLoader/?\]: Loading errors encountered:'
+    - 'unowned regex ^>?\s*Errors in registry\b'
+    - 'unowned regex ^java\.lang\.IllegalStateException: Failed to get element ResourceKey\['
+    - 'unowned regex ^\[[^\]]*\] \[main/WARN\] \[(?:net\.minecraft\.server\.|ne\.mi\.se\.|minecraft/)?Main/?\]: Failed to load datapacks, can.t proceed with server load'
+    # The server saved a report. A stop is proven by it, by the announcement, or when the log ends with the whole stop.
+    - 'saved regex \]: This crash report has been saved to'
+    # A server thread that writes below the line: the line was not its end.
+    - 'alive regex ^\[[^\]]*\] \[Server thread/(?:INFO|WARN|ERROR|DEBUG|FATAL)\]|^\[[\d:]{5,8} INFO\]: '
+    - 'exception-level=ERROR'
+    - 'exception-level=FATAL'
+    - 'exception-scan=200'
+    # mod=<pattern> is not a fatal line. It finds the mod a fatal line names: "x.mixins.json:Class from mod x" (a mixin) or "Mod x requires"
+    # (a missing dependency). Case-insensitive, 200 characters at most, the mod id in the first group that matched.
+    - 'mod=\.json(?::\S{1,120})? from mod ([a-z][a-z0-9_]*(?:[-.][a-z0-9_]+)*)|\bmod ([a-z0-9_.-]+) requires\b'
+    # bullet=<pattern> names a mod on any line of the fatal block, not only the first one. The loader writes these
+    # lines itself ("- Example Mod (examplemod) has failed to load correctly"; "Failed to create mod instance.
+    # ModID: examplemod"), so a library named here is still named. Two different mods name none.
+    - 'bullet=\(([a-z][a-z0-9_.-]*)\)\s+has failed to load correctly'
+    - 'bullet=Failed to create mod instance\.\s*ModID:\s*([a-z][a-z0-9_.-]*)'
+    # The loader names the mod whose event handler failed, as in "- Example Mod (examplemod) encountered an error while
+    # dispatching the net.neoforged.neoforge.registries.RegisterEvent event".
+    - 'bullet=\(([a-z][a-z0-9_.-]*)\)\s+encountered an error while dispatching'
+    # weak=<pattern> marks a bullet (on its line or the lines under it) as often a follow-on of an earlier failure.
+    # A weak bullet names a mod only when no other bullet exists.
+    - 'weak=ModConfigEvent\$(?:Unloading|Reloading)'

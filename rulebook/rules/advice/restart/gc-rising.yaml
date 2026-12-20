@@ -1,0 +1,21 @@
+# Garbage collection pause time rose against the prior window, by enough in both points and share.
+id: advice.restart.gc-rising
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: restart.gc_rise_abs
+      at_least: {limit: limit.restart.gc_rise_abs}
+    - fact: restart.gc_rise_rel
+      at_least: {limit: limit.restart.gc_rise_rel}
+result:
+  verdict: gc_rising
+  severity: warning
+  data:
+    family: restart.gc
+text:
+  title: Garbage collection is taking more time
+  summary: "Pause time from garbage collection rose against the prior window."

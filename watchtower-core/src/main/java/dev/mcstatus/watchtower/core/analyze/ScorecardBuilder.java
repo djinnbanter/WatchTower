@@ -1,27 +1,37 @@
 package dev.mcstatus.watchtower.core.analyze;
 
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.mcstatus.watchtower.core.live.MetricsStores;
+import dev.mcstatus.watchtower.core.status.Status;
+import dev.mcstatus.watchtower.core.status.StatusInputs;
+import dev.mcstatus.watchtower.core.status.StatusLimits;
 import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
-import dev.mcstatus.watchtower.core.status.CrashReviewProjection;
 import dev.mcstatus.watchtower.core.status.StatusProjection;
+import dev.mcstatus.watchtower.core.util.Json;
 
 import java.nio.file.Path;
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
- * Builds trust scorecard from L1 rollups, ops cache, and L3 facts.
+ * Builds trust scorecard from L1 rollups and the ops cache (old reports are not read, 21 Nov).
  */
 public final class ScorecardBuilder {
 
     private ScorecardBuilder() {
     }
 
+    /** The rollup summary, or an empty one when the world's storage has stopped (D34), as for no rollups. */
+    private static JsonObject rollupSummary(Path rollupsPath, int hours) {
+        try {
+            return StorageHandles.rollupSource(rollupsPath).rollupSummary(hours);
+        } catch (IllegalStateException stopped) {
+            dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(stopped);
+            return new JsonObject();
+        }
+    }
+
     public static JsonObject build(
-            JsonObject facts,
             JsonObject opsCache,
             Path rollupsPath,
             double tpsWarn,
@@ -29,8 +39,8 @@ public final class ScorecardBuilder {
             int lowTpsMinutesThreshold24h
     ) {
         JsonObject out = new JsonObject();
-        JsonObject perf24 = MetricsStores.rollupsAt(rollupsPath).rollupSummary(24);
-        JsonObject perf7d = MetricsStores.rollupsAt(rollupsPath).rollupSummary(24 * 7);
+        JsonObject perf24 = rollupSummary(rollupsPath, 24);
+        JsonObject perf7d = rollupSummary(rollupsPath, 24 * 7);
 
         int lowTps24h = perf24.has("low_tps_minutes") ? perf24.get("low_tps_minutes").getAsInt() : 0;
         int lowTps7d = perf7d.has("low_tps_minutes") ? perf7d.get("low_tps_minutes").getAsInt() : 0;
@@ -51,17 +61,39 @@ public final class ScorecardBuilder {
         performance.addProperty("subtitle", buildPerformanceSubtitle(lowTps24h, msptP95));
         out.add("performance", performance);
 
-        JsonObject crashes = buildCrashesBlock(opsCache, facts);
+        JsonObject crashes = buildCrashesBlock(opsCache);
         out.add("crashes", crashes);
 
-        boolean rollupEmpty = !perf24.has("sample_minutes") || perf24.get("sample_minutes").getAsInt() == 0;
-        GradeOutcome outcome = computeGrade(
-                facts, lowTps24h, lowTpsMinutesThreshold24h, msptWarn, msptP95, crashes, rollupEmpty);
-        out.addProperty("grade", outcome.grade);
-        out.addProperty("grade_word", gradeWord(outcome.grade));
-        out.add("grade_reasons", outcome.reasons);
+        boolean rollupEmpty = dev.mcstatus.watchtower.core.status.RollupHistory.isEmpty(
+                sampleMinutes(perf24), sampleMinutes(perf7d));
+        Status status = StatusProjection.of(new StatusInputs(
+                java.util.List.of(),
+                unreviewedFrom(crashes),
+                null,
+                rollupEmpty,
+                lowTps24h,
+                msptP95,
+                new StatusLimits(msptWarn, lowTpsMinutesThreshold24h),
+                java.time.Instant.EPOCH));
+        out.addProperty("grade", status.grade());
+        out.addProperty("grade_word", status.gradeWord());
+        JsonArray reasons = new JsonArray();
+        for (Status.Reason r : status.reasons()) {
+            JsonObject ro = new JsonObject();
+            ro.addProperty("code", r.code());
+            ro.addProperty("severity", r.severity());
+            ro.addProperty("message", r.message());
+            ro.addProperty("tab", r.tab());
+            reasons.add(ro);
+        }
+        out.add("grade_reasons", reasons);
 
         return out;
+    }
+
+    private static Integer sampleMinutes(JsonObject summary) {
+        return summary.has("sample_minutes") && summary.get("sample_minutes").isJsonPrimitive()
+                ? summary.get("sample_minutes").getAsInt() : null;
     }
 
     private static String buildPerformanceSubtitle(int lowTps24h, Double msptP95) {
@@ -78,31 +110,32 @@ public final class ScorecardBuilder {
         return sb.isEmpty() ? "Performance stable (24h)" : sb.toString();
     }
 
-    private static JsonObject buildCrashesBlock(JsonObject opsCache, JsonObject facts) {
+    private static JsonObject buildCrashesBlock(JsonObject opsCache) {
         JsonObject crashes = new JsonObject();
         int unreviewed = 0;
-        boolean cacheUnreviewed = false;
         String latestLabel = "";
         String latestFile = "";
         String latestAt = "";
 
         if (opsCache != null && opsCache.has(OpsCacheSchema.CRASHES)) {
             JsonObject block = opsCache.getAsJsonObject(OpsCacheSchema.CRASHES);
-            if (block.has(OpsCacheSchema.CRASHES_UNREVIEWED)) {
+            if (block.has(OpsCacheSchema.CRASHES_UNREVIEWED)
+                    && block.get(OpsCacheSchema.CRASHES_UNREVIEWED).isJsonPrimitive()
+                    && block.get(OpsCacheSchema.CRASHES_UNREVIEWED).getAsJsonPrimitive().isNumber()) {
                 unreviewed = block.get(OpsCacheSchema.CRASHES_UNREVIEWED).getAsInt();
-                cacheUnreviewed = true;
             }
             if (block.has(OpsCacheSchema.CRASHES_LATEST)) {
                 JsonObject latest = block.getAsJsonObject(OpsCacheSchema.CRASHES_LATEST);
-                latestFile = str(latest, OpsCacheSchema.ENTRY_FILE);
+                latestFile = Json.str(latest, OpsCacheSchema.ENTRY_FILE, "");
                 latestLabel = firstNonBlank(
-                        str(latest, OpsCacheSchema.ENTRY_DISPLAY_LABEL),
-                        str(latest, "display_label"),
-                        str(latest, "plain_english"),
-                        str(latest, "summary"),
-                        str(latest, "exception"));
-                if (latest.has(OpsCacheSchema.ENTRY_MTIME)) {
-                    latestAt = CrashMtimeScannerFormat.isoFromEpoch(latest.get(OpsCacheSchema.ENTRY_MTIME).getAsLong());
+                        Json.str(latest, OpsCacheSchema.ENTRY_DISPLAY_LABEL, ""),
+                        Json.str(latest, "display_label", ""),
+                        Json.str(latest, "plain_english", ""),
+                        Json.str(latest, "summary", ""),
+                        Json.str(latest, "exception", ""));
+                String latestMtimeIso = mtimeIso(latest);
+                if (latestMtimeIso != null) {
+                    latestAt = latestMtimeIso;
                 } else if (latest.has("time")) {
                     latestAt = latest.get("time").getAsString();
                 }
@@ -111,39 +144,6 @@ public final class ScorecardBuilder {
             String unreviewedAt = newestUnreviewedCrashAt(block);
             if (unreviewedAt != null && !unreviewedAt.isBlank()) {
                 crashes.addProperty("latest_unreviewed_at", unreviewedAt);
-            }
-        }
-
-        if (!cacheUnreviewed && facts != null && facts.has("optional")) {
-            JsonObject optional = facts.getAsJsonObject("optional");
-            if (optional.has("crash_summaries")) {
-                JsonArray summaries = optional.getAsJsonArray("crash_summaries");
-                List<String> files = new ArrayList<>();
-                for (var el : summaries) {
-                    if (!el.isJsonObject()) {
-                        continue;
-                    }
-                    files.add(str(el.getAsJsonObject(), "file"));
-                }
-                JsonObject acks = optional.has("acknowledged_crashes")
-                        && optional.get("acknowledged_crashes").isJsonObject()
-                        ? optional.getAsJsonObject("acknowledged_crashes")
-                        : new JsonObject();
-                unreviewed = CrashReviewProjection.unreviewedFiles(files, acks);
-            }
-        }
-
-        if (latestLabel.isBlank() && facts != null && facts.has("optional")) {
-            JsonObject optional = facts.getAsJsonObject("optional");
-            if (optional.has("crash_summaries") && !optional.getAsJsonArray("crash_summaries").isEmpty()) {
-                JsonObject c = optional.getAsJsonArray("crash_summaries").get(0).getAsJsonObject();
-                latestFile = str(c, "file");
-                latestLabel = firstNonBlank(
-                        str(c, "display_label"),
-                        str(c, "plain_english"),
-                        str(c, "summary"),
-                        str(c, "exception"));
-                latestAt = str(c, "time");
             }
         }
 
@@ -157,22 +157,6 @@ public final class ScorecardBuilder {
         if (!latestAt.isBlank()) {
             crashes.addProperty("latest_at", latestAt);
         }
-        if (!crashes.has("latest_unreviewed_at") && facts != null && facts.has("optional")) {
-            JsonObject optional = facts.getAsJsonObject("optional");
-            if (optional.has("crash_summaries")) {
-                for (var el : optional.getAsJsonArray("crash_summaries")) {
-                    JsonObject c = el.getAsJsonObject();
-                    if (c.has("acknowledged") && c.get("acknowledged").getAsBoolean()) {
-                        continue;
-                    }
-                    String t = str(c, "time");
-                    if (!t.isBlank()) {
-                        crashes.addProperty("latest_unreviewed_at", t);
-                        break;
-                    }
-                }
-            }
-        }
         return crashes;
     }
 
@@ -183,8 +167,9 @@ public final class ScorecardBuilder {
         }
         if (crashesBlock.has("latest_unreviewed") && crashesBlock.get("latest_unreviewed").isJsonObject()) {
             JsonObject u = crashesBlock.getAsJsonObject("latest_unreviewed");
-            if (u.has(OpsCacheSchema.ENTRY_MTIME)) {
-                return CrashMtimeScannerFormat.isoFromEpoch(u.get(OpsCacheSchema.ENTRY_MTIME).getAsLong());
+            String uMtimeIso = mtimeIso(u);
+            if (uMtimeIso != null) {
+                return uMtimeIso;
             }
             if (u.has("time")) {
                 return u.get("time").getAsString();
@@ -206,7 +191,7 @@ public final class ScorecardBuilder {
             }
             // Skip rows with no ack flag only when we know some rows are stamped —
             // otherwise treat missing as unreviewed (scan path).
-            long mt = row.has(OpsCacheSchema.ENTRY_MTIME) ? row.get(OpsCacheSchema.ENTRY_MTIME).getAsLong() : 0;
+            long mt = mtimeOf(row);
             String iso = null;
             if (mt > 0) {
                 iso = CrashMtimeScannerFormat.isoFromEpoch(mt);
@@ -223,93 +208,13 @@ public final class ScorecardBuilder {
         return bestIso;
     }
 
-    private static final class GradeOutcome {
-        final String grade;
-        final JsonArray reasons;
-
-        GradeOutcome(String grade, JsonArray reasons) {
-            this.grade = grade;
-            this.reasons = reasons;
+    private static int unreviewedFrom(JsonObject crashes) {
+        if (crashes != null && crashes.has(OpsCacheSchema.CRASHES_UNREVIEWED)
+                && crashes.get(OpsCacheSchema.CRASHES_UNREVIEWED).isJsonPrimitive()
+                && crashes.get(OpsCacheSchema.CRASHES_UNREVIEWED).getAsJsonPrimitive().isNumber()) {
+            return crashes.get(OpsCacheSchema.CRASHES_UNREVIEWED).getAsInt();
         }
-    }
-
-    private static GradeOutcome computeGrade(
-            JsonObject facts,
-            int lowTps24h,
-            int lowTpsThreshold,
-            double msptWarn,
-            Double msptP95,
-            JsonObject crashes,
-            boolean rollupEmpty
-    ) {
-        JsonArray reasons = new JsonArray();
-
-        String overall = "ok";
-        if (facts != null && facts.has("health") && facts.get("health").isJsonObject()) {
-            JsonObject health = facts.getAsJsonObject("health");
-            if (health.has("status") && !health.get("status").isJsonNull()) {
-                overall = health.get("status").getAsString();
-            }
-        }
-        if ("critical".equals(overall)) {
-            return new GradeOutcome("critical", reasons);
-        }
-
-        if (rollupEmpty && !"critical".equals(overall) && !"warning".equals(overall)) {
-            StatusProjection.Result floor = StatusProjection.project(new JsonArray(), 0, true);
-            return new GradeOutcome(floor.grade(), reasons);
-        }
-
-        boolean lowTps = lowTps24h >= lowTpsThreshold;
-        boolean msptHigh = msptP95 != null && msptP95 > msptWarn;
-        boolean healthWarn = "warning".equals(overall);
-
-        if (lowTps) {
-            JsonObject r = new JsonObject();
-            r.addProperty("code", "low_tps_24h");
-            r.addProperty("severity", "warning");
-            r.addProperty("message", lowTps24h + " low-TPS minute"
-                    + (lowTps24h == 1 ? "" : "s") + " in the last 24h");
-            r.addProperty("tab", "insights");
-            reasons.add(r);
-        }
-        if (msptHigh) {
-            JsonObject r = new JsonObject();
-            r.addProperty("code", "mspt_p95_24h");
-            r.addProperty("severity", "warning");
-            r.addProperty("message", "MSPT p95 "
-                    + Math.round(msptP95) + "ms exceeds warn threshold");
-            r.addProperty("tab", "insights");
-            reasons.add(r);
-        }
-        if (healthWarn) {
-            JsonObject r = new JsonObject();
-            r.addProperty("code", "facts_health_warning");
-            r.addProperty("severity", "warning");
-            r.addProperty("message", "Last health report status is warning");
-            r.addProperty("tab", "overview");
-            reasons.add(r);
-        }
-
-        if (lowTps || msptHigh || healthWarn) {
-            return new GradeOutcome("degraded", reasons);
-        }
-        return new GradeOutcome("healthy", reasons);
-    }
-
-    private static String gradeWord(String grade) {
-        return switch (grade) {
-            case "critical" -> "Critical";
-            case "degraded" -> "Degraded";
-            default -> "Healthy";
-        };
-    }
-
-    private static String str(JsonObject obj, String key) {
-        if (obj == null || !obj.has(key) || obj.get(key).isJsonNull()) {
-            return "";
-        }
-        return obj.get(key).getAsString();
+        return 0;
     }
 
     private static String firstNonBlank(String... values) {
@@ -328,6 +233,27 @@ public final class ScorecardBuilder {
 
         static String isoFromEpoch(long epochSec) {
             return dev.mcstatus.watchtower.core.collect.CrashMtimeScanner.formatMtimeIso(epochSec);
+        }
+    }
+
+    /** The row's mtime as ISO time, or null when it is missing, not a number or not above 0 (a failed stat writes 0). */
+    private static String mtimeIso(JsonObject row) {
+        long mt = mtimeOf(row);
+        return mt > 0 ? CrashMtimeScannerFormat.isoFromEpoch(mt) : null;
+    }
+
+    /**
+     * The row's mtime in seconds, or 0 when it is missing or not a number. A value above
+     * {@link dev.mcstatus.watchtower.core.util.TimeParse#MILLIS_FLOOR} is milliseconds and is divided by 1000,
+     * the same rule as the overview meta and the crash route. Never throws.
+     */
+    private static long mtimeOf(JsonObject row) {
+        try {
+            long mt = row.has(OpsCacheSchema.ENTRY_MTIME) && !row.get(OpsCacheSchema.ENTRY_MTIME).isJsonNull()
+                    ? row.get(OpsCacheSchema.ENTRY_MTIME).getAsLong() : 0L;
+            return mt > dev.mcstatus.watchtower.core.util.TimeParse.MILLIS_FLOOR ? mt / 1000L : mt;
+        } catch (RuntimeException e) {
+            return 0L;
         }
     }
 }

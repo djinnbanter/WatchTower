@@ -2,6 +2,8 @@
  * Port of FmlIssueParser.java — NeoForge multi-block + dependency/conflict banners (G-10 / CA-18).
  */
 
+import { usableModFile } from './crashScanner.js';
+
 const ISSUE_HEADER_RE = /^--\s*Mod loading issue(?:\s+for:\s*([^-\n]+))?\s*--\s*$/i;
 const MOD_ID_RE = /^\s*Mod ID:\s*(.+)\s*$/i;
 const MOD_FILE_RE = /^\s*Mod File:\s*(.+)\s*$/i;
@@ -255,8 +257,12 @@ export function parseFmlIssues(text) {
     }
     const modFile = MOD_FILE_RE.exec(line);
     if (modFile) {
-      current.file = modFile[1].trim();
-      for (const jar of jarNamesFromLine(current.file)) current.jar_names.add(jar);
+      // NO FILE INFO and <No mod information provided> are placeholders, not files.
+      const value = modFile[1].trim();
+      if (usableModFile(value)) {
+        current.file = value;
+        for (const jar of jarNamesFromLine(current.file)) current.jar_names.add(jar);
+      }
       continue;
     }
     const failure = FAILURE_RE.exec(line);

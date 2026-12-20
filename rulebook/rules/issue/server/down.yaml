@@ -1,0 +1,24 @@
+# The Java process is not running, but the server log was written to inside the report's lookback window.
+# This is the old report check SERVER_DOWN. The report raises it; the live scan never runs this rule.
+# It is raised only when the log shows a clean stop: a stop without one is the abnormal-stop row.
+id: issue.server.down
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.server.java_down
+      equals: true
+    - fact: report.server.log_activity
+      equals: true
+    # One row for one stop: when the log has no clean shutdown, issue.server.abnormal-stop is raised instead.
+    - fact: report.server.clean_stop
+      equals: true
+result:
+  severity: warning
+  window: report
+text:
+  title: Server not running
+  summary: Minecraft Java process is not running but logs show activity in the lookback window.

@@ -1,0 +1,4 @@
+[12:00:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--nogui]
+[12:00:09] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[12:00:14] [Server thread/INFO] [minecraft/DedicatedServer]: Done (5.100s)! For help, type "help"
+[12:00:16] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2150ms or 43 ticks behind

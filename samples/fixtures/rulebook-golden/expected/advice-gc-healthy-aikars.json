@@ -1,0 +1,29 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "advisor": "gc",
+    "result": {
+      "advice": "Launch flags look good (Aikar / flags.sh). If the server still lags, it is likely mods or world work — not memory cleanup. You are already on WatchTower’s recommended Aikar / flags.sh setup for Java 21, 8G memory.",
+      "baseline_name": "Aikar / flags.sh G1",
+      "baseline_variant": "standard",
+      "context": {
+        "java_major": 21,
+        "xmx_gb": 8.0
+      },
+      "missing_flags": [],
+      "missing_flags_paste": [],
+      "raise_gc_pressure_issue": false,
+      "recommend_action": "keep",
+      "recommended_flags": null,
+      "verdict": "healthy"
+    }
+  },
+  "case": "advice-gc-healthy-aikars",
+  "kind": "advice",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

@@ -50,7 +50,6 @@
   "ops_cache_seq": 42,
   "ledger_seq": 7,
   "activity": {
-    "scanned_at": "<TS>",
     "new_count": 2,
     "events": [
       {
@@ -63,20 +62,6 @@
         "time": "<TS-IN>",
         "type": "clean_stop",
         "detail": "Server stopped cleanly",
-        "source": "report"
-      },
-      {
-        "time": "<TS>",
-        "type": "lag_incident",
-        "detail": "Lag spike captured",
-        "incident_id": "inc-rec-new",
-        "source": "report"
-      },
-      {
-        "time": "<TS>",
-        "type": "lag_incident",
-        "detail": "Lag spike captured",
-        "incident_id": "inc-seed-b",
         "source": "report"
       },
       {
@@ -99,33 +84,22 @@
         "source": "scan",
         "path": "examplecore-1.4.2.jar"
       }
-    ]
+    ],
+    "updated_at": "<TS>"
   },
   "mod_log_errors": {
-    "scanned_at": "<TS>",
-    "new_count": 0,
+    "scanned_at": "<TS-SEED>",
+    "new_count": 3,
     "entries": [
       {
         "mod_id": "examplecore",
         "top_category": "logger_error",
-        "total": 7,
+        "total": 3,
         "by_category": {
           "logger_error": 3
         },
-        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:gizmo",
-        "last_seen_epoch": <EPOCH-SEED>,
-        "source": "report"
-      },
-      {
-        "mod_id": "reportmod",
-        "top_category": "recipe_missing_item",
-        "total": 2,
-        "by_category": {
-          "recipe_missing_item": 2
-        },
-        "sample_line": "[Server thread/ERROR] [reportmod/]: Missing item example:bolt in recipe",
-        "last_seen_epoch": <EPOCH>,
-        "source": "report"
+        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:widget",
+        "last_seen_epoch": <EPOCH-SEED>
       },
       {
         "mod_id": "samplelib",
@@ -135,59 +109,37 @@
           "missing_dependency": 1
         },
         "sample_line": "[main/ERROR] [samplelib/]: Missing optional dependency exampleapi",
-        "last_seen_epoch": <EPOCH-SEED>,
-        "source": "report"
+        "last_seen_epoch": <EPOCH-SEED>
+      },
+      {
+        "mod_id": "oldmod",
+        "top_category": "logger_error",
+        "total": 5,
+        "by_category": {
+          "logger_error": 5
+        },
+        "sample_line": "[Server thread/ERROR] [oldmod/]: Failed to read old data file",
+        "last_seen_epoch": <EPOCH-SEED>
       }
     ]
   },
   "mod_issues": {
-    "updated_at": "<TS>",
-    "active_count": 3,
+    "updated_at": "<TS-SEED>",
+    "active_count": 1,
     "entries": [
-      {
-        "id": "MOD-reportmod-0",
-        "mod_id": "reportmod",
-        "severity": "warning",
-        "time": "<TS>",
-        "title": "reportmod — 2 log errors (recipe missing item)",
-        "narrative": "reportmod logged 2 error lines in the scan window (recipe missing item). Sample: [Server thread/ERROR] [reportmod/]: Missing item example:bolt in recipe",
-        "top_category": "recipe_missing_item",
-        "sample_line": "[Server thread/ERROR] [reportmod/]: Missing item example:bolt in recipe",
-        "source": "scan",
-        "resolved": false,
-        "hints": [
-          "Recipe errors often mean a missing dependency mod or version mismatch — compare with a known-good pack.",
-          "Open Mods → Log errors for sample lines and recipe/item ids."
-        ]
-      },
       {
         "id": "MOD-examplecore-1",
         "mod_id": "examplecore",
-        "severity": "info",
-        "time": "<TS>",
-        "title": "examplecore — 7 log errors (logger error)",
-        "narrative": "examplecore logged 7 error lines in the scan window (logger error). Sample: [Server thread/ERROR] [examplecore/]: Failed to load recipe example:gizmo",
+        "severity": "warning",
+        "time": "<TS-SEED>",
+        "title": "examplecore - 3 log errors (logger error)",
+        "narrative": "examplecore logged 3 errors since the last scan.",
         "top_category": "logger_error",
-        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:gizmo",
+        "sample_line": "[Server thread/ERROR] [examplecore/]: Failed to load recipe example:widget",
         "source": "scan",
         "resolved": false,
         "hints": [
-          "Open Mods → Log errors for sample lines and any fix steps from the latest report."
-        ]
-      },
-      {
-        "id": "MOD-samplelib-2",
-        "mod_id": "samplelib",
-        "severity": "info",
-        "time": "<TS>",
-        "title": "samplelib — 1 log error (missing dependency)",
-        "narrative": "samplelib logged 1 error line in the scan window (missing dependency). Sample: [main/ERROR] [samplelib/]: Missing optional dependency exampleapi",
-        "top_category": "missing_dependency",
-        "sample_line": "[main/ERROR] [samplelib/]: Missing optional dependency exampleapi",
-        "source": "scan",
-        "resolved": false,
-        "hints": [
-          "Open Mods → Log errors for sample lines and any fix steps from the latest report."
+          "Check the examplecore config for the recipe id."
         ]
       }
     ]
@@ -259,7 +211,9 @@
       }
     ]
   },
-  "scorecard": {},
+  "scorecard": {
+    "sample_minutes_24h": 0
+  },
   "disk_jump": {
     "active": false,
     "disk_use_pct": 71,
@@ -398,44 +352,25 @@
     {
       "id": "BACKUP_STALE",
       "key": "BACKUP_STALE",
-      "severity": "warning",
+      "severity": "info",
       "status": "reviewed",
       "first_seen": "<TS-SEED>",
-      "last_seen": "<TS>",
+      "last_seen": "<TS-SEED>",
       "last_evidence_at": "<TS-SEED>",
       "evidence_fingerprint": "backup_stale:30",
       "source": "ops",
-      "message": "The last backup is more than a day old.",
+      "message": "The last backup is older than expected.",
       "evidence_refs": [
-        "facts:issues"
+        "ops:backups_live"
       ],
       "fix_steps": [
-        "Check that the backup job is still running.",
-        "Run a manual backup before the next restart."
+        "Check that the backup job is still running."
       ],
-      "enriched_at": "<TS>",
+      "enriched_at": "<TS-SEED>",
       "resolved_at": "<TS-SEED>"
-    },
-    {
-      "id": "MOD_ERRORS",
-      "key": "MOD_ERRORS",
-      "severity": "warning",
-      "status": "open",
-      "first_seen": "<TS>",
-      "last_seen": "<TS>",
-      "last_evidence_at": "<TS>",
-      "evidence_fingerprint": "",
-      "source": "catchup",
-      "message": "Two mods logged errors.",
-      "evidence_refs": [
-        "facts:issues"
-      ],
-      "fix_steps": [
-        "Open the Mods tab and read the newest error."
-      ]
     }
   ],
-  "issues_live_updated_at": "<TS>",
+  "issues_live_updated_at": "<TS-SEED>",
   "running_mods": {
     "scanned_at": "<TS-SEED>",
     "count": 2,
@@ -497,7 +432,7 @@
     "jar_count": 2
   },
   "crashes": {
-    "scanned_at": "<TS>",
+    "updated_at": "<TS>",
     "count": 2,
     "unreviewed": 1,
     "latest": {
@@ -517,6 +452,7 @@
         "players_online": 2
       }
     },
+    "unreviewed_groups": 1,
     "latest_unreviewed": {
       "file": "crash-a.txt",
       "source": "report",
@@ -665,73 +601,45 @@
     ],
     "updated_at": "<TS-SEED>"
   },
-  "report_reconcile_at": "<TS>",
+  "report_reconcile_at": "<TS-SEED>",
   "lag_issues": {
-    "updated_at": "<TS>",
+    "updated_at": "<TS-SEED>",
     "active_count": 3,
     "entries": [
       {
-        "id": "LAG-inc-rec-new",
-        "incident_id": "inc-rec-new",
+        "id": "LAG-inc-seed-a",
+        "incident_id": "inc-seed-a",
         "severity": "warning",
-        "time": "<TS>",
-        "title": "Lag spike — MSPT 80ms · TPS 12.5",
-        "narrative": "MSPT hit 80ms with TPS 12.5 and 3 players online.",
+        "time": "<TS-SEED>",
+        "title": "Lag spike - MSPT 85ms - TPS 11.8",
+        "narrative": "The server fell behind for about a minute.",
         "hints": [
-          "3 players online — lag may be player-driven (entities, chunk loading)"
+          "Check entity counts near spawn."
         ],
-        "findings": [
-          {
-            "kind": "confirmed",
-            "category": "players",
-            "text": "3 player(s) online at spike time"
-          },
-          {
-            "kind": "manual",
-            "category": "attribution",
-            "text": "No single mod/chunk/entity culprit from logs — run Spark profiler and check Spark tab"
-          }
-        ],
+        "findings": [],
         "metrics": {
-          "tps": 12.5,
-          "mspt": 80.0,
-          "players_online": 3
+          "tps": 11.8,
+          "mspt": 85.0,
+          "players_online": 2
         },
-        "players": [
-          "sam_example"
-        ],
+        "players": [],
         "resolved": false
       },
       {
         "id": "LAG-inc-seed-b",
         "incident_id": "inc-seed-b",
         "severity": "warning",
-        "time": "<TS>",
-        "title": "Lag spike — MSPT 80ms · TPS 12.5",
-        "narrative": "MSPT hit 80ms with TPS 12.5 and 3 players online.",
-        "hints": [
-          "3 players online — lag may be player-driven (entities, chunk loading)"
-        ],
-        "findings": [
-          {
-            "kind": "confirmed",
-            "category": "players",
-            "text": "3 player(s) online at spike time"
-          },
-          {
-            "kind": "manual",
-            "category": "attribution",
-            "text": "No single mod/chunk/entity culprit from logs — run Spark profiler and check Spark tab"
-          }
-        ],
+        "time": "<TS-SEED>",
+        "title": "Lag spike - MSPT 70ms - TPS 14.2",
+        "narrative": "A shorter slowdown, already over.",
+        "hints": [],
+        "findings": [],
         "metrics": {
-          "tps": 12.5,
-          "mspt": 80.0,
-          "players_online": 3
+          "tps": 14.2,
+          "mspt": 70.0,
+          "players_online": 1
         },
-        "players": [
-          "sam_example"
-        ],
+        "players": [],
         "resolved": true,
         "resolved_at_epoch": <EPOCH-SEED>
       },
@@ -754,20 +662,18 @@
         "resolved_at_epoch": <EPOCH-SEED>
       },
       {
-        "id": "LAG-inc-seed-a",
-        "incident_id": "inc-seed-a",
+        "id": "LAG-inc-seed-old",
+        "incident_id": "inc-seed-old",
         "severity": "warning",
         "time": "<TS-SEED>",
-        "title": "Lag spike - MSPT 85ms - TPS 11.8",
-        "narrative": "The server fell behind for about a minute.",
-        "hints": [
-          "Check entity counts near spawn."
-        ],
+        "title": "Lag spike - MSPT 90ms - TPS 10.5",
+        "narrative": "An older slowdown from a few days ago.",
+        "hints": [],
         "findings": [],
         "metrics": {
-          "tps": 11.8,
-          "mspt": 85.0,
-          "players_online": 2
+          "tps": 10.5,
+          "mspt": 90.0,
+          "players_online": 3
         },
         "players": [],
         "resolved": false
@@ -823,5 +729,25 @@
   "last_support_compose_at": "<TS-SEED>",
   "zz_future_section": {
     "kept": true
+  },
+  "status": {
+    "status": "critical",
+    "grade": "critical",
+    "grade_word": "Critical",
+    "reasons": [
+      {
+        "code": "unreviewed_crashes",
+        "severity": "critical",
+        "message": "1 unreviewed crash report",
+        "tab": "crashes"
+      }
+    ],
+    "open_issue_count": 1,
+    "unreviewed_crashes": 1,
+    "needs_you_count": 2,
+    "issues_badge_count": 1,
+    "unreviewed_crash_groups": 1,
+    "worst_open_severity": "warning",
+    "computed_at": "<TS>"
   }
 }

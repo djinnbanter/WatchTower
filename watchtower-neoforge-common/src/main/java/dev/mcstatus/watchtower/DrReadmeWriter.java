@@ -1,5 +1,8 @@
 package dev.mcstatus.watchtower;
 
+import dev.mcstatus.watchtower.core.fs.Durability;
+import dev.mcstatus.watchtower.core.fs.SafeFiles;
+
 import dev.mcstatus.watchtower.runtime.ModRuntime;
 
 import dev.mcstatus.watchtower.runtime.ServerContext;
@@ -29,7 +32,7 @@ public final class DrReadmeWriter {
     public static void writeAfterSuccessfulReport(ServerContext server) throws IOException {
         Path path = drReadmePath(server);
         Files.createDirectories(path.getParent());
-        Files.writeString(path, buildContent(server), StandardCharsets.UTF_8);
+        SafeFiles.writeString(path, buildContent(server), Durability.NO_SYNC);
     }
 
     static String buildContent(ServerContext server) throws IOException {
@@ -71,7 +74,8 @@ public final class DrReadmeWriter {
     }
 
     private static String readViewerUrl(ServerContext server) throws IOException {
-        Map<String, String> map = WatchtowerConfWriter.readMap(WatchtowerPaths.confPath(server));
-        return map.get("DR_VIEWER_URL");
+        // DR_VIEWER_URL is not a registered conf key, so it is read as raw text.
+        return WatchtowerConfStore.forServerDir(server.serverDirectory()).currentFresh()
+                .raw("DR_VIEWER_URL").orElse(null);
     }
 }

@@ -1,5 +1,6 @@
 package dev.mcstatus.watchtower.core.collect;
 
+import dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader;
 import java.io.IOException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
@@ -157,7 +158,7 @@ public final class ModJarMetadataCache {
     }
 
     /** Counts the {@code name|size|mtime} lines of a fingerprint whose name ends in {@code .jar}. */
-    static int countEnabledJars(String fingerprint) {
+    public static int countEnabledJars(String fingerprint) {
         if (fingerprint == null || fingerprint.isEmpty()) {
             return 0;
         }

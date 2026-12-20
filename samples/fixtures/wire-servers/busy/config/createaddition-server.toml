@@ -1,0 +1,6 @@
+[general]
+	#Rolling mill speed
+	rollingMillSpeed = 1
+	#Name shown in the lang file
+	customName = "Electric Motor
+	maxCapacity = 32000

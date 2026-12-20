@@ -1,0 +1,93 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "audit": {
+      "jvm": {
+        "advice": "Run a report or open Live to load JVM flag advice.",
+        "tab_link": "insights",
+        "tab_params": {
+          "view": "configs"
+        }
+      },
+      "path": "server.properties",
+      "properties": [
+        {
+          "detail": "View distance 10 is in the usual range for modded dedicated servers.",
+          "key": "view-distance",
+          "recommended": "6–10",
+          "tab_link": "startup",
+          "title": "View distance",
+          "value": "10",
+          "value_num": 10,
+          "verdict": "fine"
+        },
+        {
+          "detail": "Simulation distance 8 is in the usual range for modded dedicated servers.",
+          "key": "simulation-distance",
+          "recommended": "4–8",
+          "tab_link": "startup",
+          "title": "Simulation distance",
+          "value": "8",
+          "value_num": 8,
+          "verdict": "fine"
+        },
+        {
+          "detail": "max-tick-time 60000ms gives the server room before a watchdog kill.",
+          "key": "max-tick-time",
+          "recommended": "60000 or -1",
+          "tab_link": "startup",
+          "title": "Max tick time",
+          "value": "60000",
+          "value_num": 60000,
+          "verdict": "fine"
+        },
+        {
+          "detail": "Compression threshold 256 is in a common range.",
+          "key": "network-compression-threshold",
+          "recommended": "256",
+          "tab_link": "startup",
+          "title": "Network compression",
+          "value": "256",
+          "value_num": 256,
+          "verdict": "fine"
+        },
+        {
+          "detail": "sync-chunk-writes is false. Saves are faster, but a crash or power cut can damage chunks. Keep regular backups, and set it back to true if you see damaged chunks.",
+          "key": "sync-chunk-writes",
+          "recommended": "true",
+          "tab_link": "startup",
+          "title": "Sync chunk writes",
+          "value": "false",
+          "verdict": "fine"
+        },
+        {
+          "detail": "Entity broadcast 100% is in a common range.",
+          "key": "entity-broadcast-range-percentage",
+          "recommended": "100",
+          "tab_link": "startup",
+          "title": "Entity broadcast range",
+          "value": "100",
+          "value_num": 100,
+          "verdict": "fine"
+        }
+      ],
+      "read_only": true,
+      "source": "server.properties",
+      "status": "ok",
+      "summary": {
+        "consider": 0,
+        "fine": 6,
+        "missing": 0
+      },
+      "updated_at": "2026-07-28T15:00:00Z"
+    }
+  },
+  "case": "config-audit-default",
+  "kind": "config_audit",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-28T15:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

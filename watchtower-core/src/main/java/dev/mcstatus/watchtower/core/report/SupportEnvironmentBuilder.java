@@ -1,6 +1,7 @@
 package dev.mcstatus.watchtower.core.report;
 
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.report.support.SupportBundlePackager;
 
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;

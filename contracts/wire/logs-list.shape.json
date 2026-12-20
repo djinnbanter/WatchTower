@@ -1,0 +1,11 @@
+{
+  "route": "/api/logs/list",
+  "fields": {
+    "files": ["array"],
+    "files[]": ["object"],
+    "files[].gz": ["boolean"],
+    "files[].mtime": ["number"],
+    "files[].name": ["string"],
+    "files[].size": ["number"]
+  }
+}

@@ -1,0 +1,18 @@
+# Disk use is at the warn band but under the configured critical line.
+id: advice.restart.disk-warn
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: restart.disk_use_pct
+  at_least: {limit: limit.band.disk_pct.warn}
+result:
+  verdict: disk_warn
+  severity: warning
+  data:
+    family: restart.disk
+text:
+  title: The disk is filling
+  summary: "Disk use is at the warn band."

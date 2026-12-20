@@ -1,59 +1,113 @@
 # Changelog
 
-**What changed in each Watchtower version** — new features and fixes that affect you as a server owner.
+**What changed in each WatchTower version** — new features and fixes that affect you as a server owner.
 
-Full downloads: [GitHub Releases](https://github.com/djinnbanter/WatchTower/releases) · Maintainer copy: [CHANGELOG.md](https://github.com/djinnbanter/WatchTower/blob/main/CHANGELOG.md)
+Full downloads: [GitHub Releases](https://github.com/djinnbanter/WatchTower/releases) · Same text as [CHANGELOG.md](https://github.com/djinnbanter/WatchTower/blob/main/CHANGELOG.md)
 
 ---
 
-## Unreleased
+## 1.0.0 (unreleased)
 
-- **New dashboard** — the rebuilt WatchTower dashboard replaces the old one. Same pages, cleaner layout, and every number comes from your server rather than placeholders.
-- **One status word** — the dashboard calls the server Healthy, Degraded, or Critical, and Overview, the Issues list, and the `/watchtower status` command now always agree. Hiding the only critical warning lowers the status.
-- **Reviewing crashes** — crash reports you have not marked reviewed can set the status to Critical. Mark them reviewed and they stop doing that. The files stay on disk, and Overview and the Crashes page show the same count.
-- **World saves are not lag** — one long tick in an otherwise healthy minute (usually an autosave) is shown as a save pulse, not a lag minute. Two bad moments in the same minute still count as lag.
-- **Permissions per account** — the owner can let an admin disable mods, edit mod configs, review crashes, or build a Support pack as separate ticks. Existing admins do not get the new ones until the owner turns them on.
-- **Zips say whether they were scrubbed** — a Support pack is scrubbed and says so. A disaster-recovery zip keeps the raw logs so nothing useful is lost, and says it can contain player addresses. Share the Support pack, not the recovery zip.
-- **Intelligence packs** — WatchTower can receive better wording and fix steps for its warnings and crashes without you installing a new mod version. It checks once a day when a pack address is set; until then it uses the pack that shipped with the mod. See them under Settings → Monitoring. A pack cannot run commands on your server. See [Intelligence Packs](Intelligence-Packs).
-- **Fixed: a pause every five minutes that got worse over time** — WatchTower was rewriting its whole performance-history file on the game's main thread every five minutes. The longer the server had been collecting history, the bigger the file and the longer the pause. That work now happens in the background, and the file can no longer be left half-written if the server is killed.
-- **Fixed: server would not start with the mod on some setups** — a library bundled inside WatchTower clashed with one NeoForge already provides, and a dedicated server stopped at launch with a `ResolutionException` error. That library is no longer bundled.
-- **Fixed: status colours** — Healthy now shows green and Degraded amber on Overview, and the grade tile is no longer blank.
-- **Fixed: wrong name in the sidebar** — the account box at the bottom of the sidebar now shows who is actually signed in and their role.
-- **Fixed: a harmless-looking warning at startup** — `Failed to write watchtower snapshot` no longer appears in the log right after boot.
-- **Mod Tree** — listed under Ops, held as in development. The pack map is not open yet.
-- **WatchTower costs the server less** — saving charts, snapshots, and disk checks moved off the world thread so WatchTower should stop adding that once-a-minute hitch on big packs.
-- **More WatchTower work moved to the background** — reading host CPU, disk and network numbers, checking the log for pregen progress, tidying chart history, and saving a lag incident no longer happen on the world thread. When a lag spike is recorded, WatchTower uses the entity count it already had instead of counting the world again while the server is struggling. Entity counts still refresh about once a minute.
-- **Fixed: lag issues that never closed** — after a lag spike ended, its entry on the Issues page stayed open. It is now marked resolved once the server has been healthy for about a minute, and running a report no longer re-opens it. An incident you record yourself with `/watchtower pin` closes the same way.
-- **WatchTower now watches itself** — it measures how long its own tick work takes and puts that in the live snapshot. If it costs more than its budget, it quietly skips some extra scans until things calm down.
-- **Large-pack lag capture no longer freezes the server (#5)** — WatchTower reads mod jar metadata in the background instead of on the live tick, so recording a lag spike will not trip Minecraft’s hang watchdog on big packs
-- **Issues stay current on lag** — when WatchTower auto-captures or clears a lag spike, the Issues list refreshes right away; Active no longer shows the same lag twice from peek and the live ledger; Live history minute rollups flush cleanly when the server stops
-- **Safer support packs** — hang dumps and snapshots are scrubbed before zip; the quality checklist really checks redaction; hang dump only shows green when it can fit in the pack
-- **Mod update jar hints** — when you swap or quarantine a mod jar, WatchTower only uses a live jar hint if it belongs to that mod (a mismatched hint is ignored so the wrong file is not touched)
-- **Batch mod actions** — invalid steps in a batch request are rejected with a clear error instead of being silently skipped
-- **Quarantine world risk** — quarantining a mod with high world risk now requires the same extra confirm as soft Disable
-- **Install impact check** — installing a mod update must pass a verified impact fingerprint, same as swap
-- **Update apply hash** — the dashboard sends the Modrinth primary file hash when applying an update, not the first file that happened to have a hash
-- **Setup lookback sticks** — the baseline window you pick in the wizard is kept in `watchtower.conf` across restarts and is what the first deep audit actually uses (TOML defaults no longer overwrite a saved lookback every boot)
-- **Clearer crash stories** — WatchTower no longer calls every crash with a failure note a "mod failed to load"; watchdog follow-ups after a mod runtime crash get the hang story (not a false Chunky pregen blame); paired crashes keep the link to the primary report in the inbox
-- **Dashboard icon in the jar** — the lantern mark (`watchtower-icon-simple.png`) stays in the React dashboard assets so login/rail branding ships inside the NeoForge jar
-- **DR report window** — disaster-recovery reports keep the last-good-start anchor instead of silently widening to the full `--minutes` lookback
-- **Updates impact stays put** — crash-suspect Modrinth enrich no longer wipes Safe/Break/Install hints that the scan already computed
-- **Modrinth uses the real Minecraft version** — live `snapshot` / `platform` wins over coarse jar version guesses so compatible updates match your pack
-- **Install missing deps from Updates** — Break rows that need a new mod include the Modrinth project/version IDs the Install button needs
-- **World size adds up** — world disk no longer counts the whole `world/` folder and each dimension folder on top of it
-- **Space map with backups** — when backups are on the map, the server total is the sum of what you see (world + mods + logs + backups), not server-folder size alone
-- **Discovery after a mid-audit stop** — if the server stops while first discovery / deep audit is running, WatchTower clears the busy lock so the next start is not stuck on "already running"
-- **Settings take effect for log / backup polls** — saving Always-On ops-log interval or backup folders refreshes those schedules without a full restart
-- **Cleanup waits for test restore** — Cleanup stays disabled (and the API refuses) while a backup test restore is still running
-- **Safer mod downloads** — jar fetches only accept `https://cdn.modrinth.com` (no redirects), and the Modrinth version must belong to the project you asked for
-- **Safer jar hints** — ops-cache jar names are only reused when they belong to that mod
-- **Login lockout** — rate limits use the real remote address (spoofed `X-Forwarded-For` no longer bypasses them)
-- **Password / 2FA sessions** — changing password or turning on 2FA ends other signed-in sessions
-- **Pending default password** — WatchTower never overwrites an existing password hash back to the documented default
-- **Folder picker** — `/api/fs/list` only browses under the same roots the backup picker shows
-- **Support pack secrets** — mid-line and JSON `"password":"…"` values are scrubbed; Spark `.sparkprofile` files are named in the pack, not attached raw
+WatchTower 1.0 is the first full release. The builds before it were early alphas. Most of it shows on the dashboard: one status word everywhere, one rulebook for what gets flagged, and an optional database for the records. Every internet call is off until you turn it on.
 
-## [1.2.0-beta.1] — 2026-08-02
+### New
+
+- A database for the records. WatchTower keeps its records in one SQLite file (`watchtower/watchtower.db`) instead of plain JSON files. New installs start on the database. A server that already has JSON records stays on them until the owner moves it in Settings, Storage, and the move happens at the next restart, chart history included. WatchTower never uses both at once, and it keeps your old files. See [[Storage-Engine]].
+- A broken database does not stop the dashboard. If the database is damaged or cannot be written, WatchTower keeps watching from memory, shows a banner that links to Settings, Storage, and does not write JSON files as a stand-in.
+- One rulebook. What WatchTower notices and how it words issues, crashes and advice now comes from one signed rulebook inside the jar. The Rulebook list in Settings shows each rule's name and where it came from, with a box to switch it off. You can add your own rules as files in `config/watchtower/rules/`. See [[Rulebook]].
+- A new dashboard. The rebuilt dashboard replaces the old one. The pages are the same, the layout is cleaner, and every number comes from your server.
+- Permissions per account. The owner can let an admin disable mods, edit mod configs, review crashes or build a Support pack as separate ticks. Existing admins do not get the new ones until the owner turns them on.
+- Settings, Internet use is one place to switch each outside call on or off. It lists every address WatchTower can contact and what it sends. See [[Internet-Use]].
+- A Players page. It shows who is online, who joined and left, and a week of sessions you can page back through. WatchTower keeps player history for 90 days by default. Set `PLAYER_HISTORY_DAYS` in `watchtower.conf` to anything from 7 to 365. Support packs hash the names.
+- Docs and Roadmap pages inside the dashboard. Docs holds the guides with search. Roadmap says what works today and what does not.
+- The setup wizard is part of the new dashboard. It walks an owner through the first checks, the internet switches, the rulebook updates box and an optional cloud backup check, and it can be run again later.
+- A cloud backup check. WatchTower can look at an S3-style bucket (Amazon S3, Backblaze B2, Cloudflare R2 or similar) and tell you whether a recent backup is there. It only lists files, never reads or changes them. It is off until you turn it on in Settings, Internet use, and saving the setup also turns it on. The Backups page shows the result. Set it up, check now or remove it in Settings, Backups, Cloud storage. The owner sees the form, and the secret key is never shown again.
+- Density, scanlines and the 12 or 24 hour clock are saved on your account, so they follow you between browsers.
+- The weekly digest lists each day with a short note. Insights charts show p95 MSPT, average heap, average CPU and minutes of low TPS.
+- Item piles. When an item storm hits, the alert names the chunk, and the world pressure data lists the biggest piles by type.
+- On Issues, a step that is a slash command or a Java memory flag such as `-Xmx` gets a Copy button.
+- Overview has a folded list of the files WatchTower could not read. It stays hidden when there are none.
+- On Insights, each takeaway card has an "Open" link to the tab it talks about.
+- The outlier minutes log says "newest 20 of N" when it shows only part of the list.
+- The CPU display setting in Settings offers the four values the server understands: auto, panel, quota and host.
+- A Modrinth tab on Mods. It runs a Modrinth check on demand and shows how many mods were found, not found and out of date. When Modrinth lookup is on during setup, the first check includes it.
+- Support packs can be built your own way. The four templates are starting points; you choose which logs and how many lines, how many crash reports (or exactly which), Spark profiles, how much chart history, and which server details go in. The page shows an estimated size.
+- Mod settings open in a window from the mod's page and from the Configs tab, which now lists mods on the left and their files on the right.
+
+### Changed
+
+- The dashboard listens on 127.0.0.1 by default. Before, a new install listened on every network address. To reach it from another machine, use an SSH tunnel, or set `dashboardBindHost = "0.0.0.0"` in `config/watchtower-server.toml` and restart. WatchTower shows a yellow banner while it listens on 0.0.0.0. A server that already has a saved value keeps it.
+- Internet calls are off until you turn them on. That covers the update check, mod downloads and the version lookup before a mod change. A server that upgraded gets a one-time notice on Overview.
+- One status word. Overview, the Issues list and the `/watchtower status` command all say Healthy, Degraded or Critical, and they agree. Hiding the only critical warning lowers the status.
+- Crash reports you have not marked reviewed can hold the status at Critical. Mark them reviewed and they stop. The files stay on disk, and Overview and the Crashes page show the same count.
+- A long tick in an otherwise healthy minute, usually an autosave, is shown as a save pulse and is not counted as lag. Two bad moments in the same minute still count.
+- Issues from the health report (low memory, disk nearly full, server down, slow ticks, backups, pregen stalls and the rest) are decided by the built-in rules, the same as live issues. Switching a rule off in the Rulebook list removes its issue from reports.
+- The disk-fill warning in reports uses the rulebook limit, 3 days by default, as the live check already did.
+- Mod log advice comes from rules, in the game and in the DR viewer. The words are the same.
+- A local rule with `window: report` can add its own issue to the health report, capped at warning. A local insight rule with `severity: none` hides its card. Insight rules can see your Minecraft version and loader, so `applies_to` works on them.
+- The stale-log issue shows a recommended fix. A stale-log issue saved before a restart closes on the first check that finds the log fresh.
+- A Support pack is scrubbed and says so. A disaster-recovery zip goes through the same redaction and carries a `redaction.json` that counts what was removed. Only the raw database copies under `storage/` are left as they are, with a note beside them.
+- Quarantining a mod needs the `mods.disable` right, and so does undoing a quarantine. Before, `mods.mutate` was enough. An admin who has only `mods.mutate` can still undo a swap. The Quarantine and Undo buttons follow the same rule.
+- Replies to `/watchtower` commands in the game start with `[WatchTower]`. A password reset from the console or in the game is written to the audit log. The first-sign-in line in the server log names the owner account.
+- The `watchtower-cli` recovery tool prints plain hyphens where it used dashes, so Windows consoles show them right.
+- Mod errors sent to the browser are short fixed phrases. The detail stays in the server log.
+- The support pack grade follows Overview. A pack with no scorecard yet reads "warning" instead of "ok". A pack whose only open issue is critical still reads "ok" but shows the issue in the open count and the worst severity.
+- The Sources page no longer has a Main-Thread Overhead plate.
+- Server errors on routes that failed with a raw exception now come back as one plain sentence, and the detail goes to the server log.
+- The built-in rulebook is version 2026.11.25.
+- API and DR CLI. World pressure classifiers no longer carry `severity`; read the issue row. The DR CLI reports `issue.server.crash-loop`, `issue.crash.report-missing` and `issue.mod.set-changed` in place of `CRASH_LOOP`, `MISSING_CRASH_REPORT` and `MOD_SET_CHANGED`. Rows on `/api/rulebook/rules` carry `title`. A missing crash file answers 400 with a JSON error body, like other routes. New routes: `GET /api/server-facts`, `GET /api/players/week` and the cloud backup check routes under `/api/backups/sources/s3`, owner only.
+
+### Removed
+
+- The old intelligence-pack check. `GET /api/intel/packs` and `POST /api/intel/packs/check` are gone. An old pack file left installed from an alpha is ignored and the built-in rulebook runs. If you use `INTEL_PACK_URL`, set it in `watchtower/watchtower.conf` only. It is the address the rulebook download falls back to, and it no longer appears under Settings, Internet use.
+- Six old field names that sat beside their real names. In `ops-cache.json`, the `activity`, `backups_live` and `world_pressure` blocks, and the crash block written by a reconcile, no longer carry `scanned_at`; read `updated_at`. `/api/mods/scan` no longer sends `new_mod_error_count` (use `corrupt_count`) or `scanned`. This matters only if you wrote a script that reads those files or routes. The dashboard does not use the old names, and old `ops-cache.json` files still load.
+
+### Fixed
+
+- The heap warning fires only when heap use is above its limit, not at it. The advice and the Desk bands now agree.
+- Recorded incidents that share a start time now list in the same order, newest first, on JSON and SQLite storage.
+- With the database engine, the Storage page now shows the time of the backup made when the server stops.
+- A save that failed on a locked or missing file now says why in plain words, not a Java class name.
+- A report interval of 0 minutes now saves as off, not as 1 minute.
+- The Linux CPU reading works again on newer `sysstat` versions.
+- The favicon went from 419 KB to under 2 KB, so the first load is lighter.
+- The DR viewer shows plain titles for crash loop, failure with no crash report and changed mod set.
+- A pause every five minutes that got worse over time. WatchTower rewrote its whole performance-history file on the game's main thread, and the file grew with uptime. That work now happens in the background, and the file cannot be left half-written if the server is killed.
+- The server would not start with the mod on some setups. A library bundled inside WatchTower clashed with one NeoForge provides, and a dedicated server stopped at launch with a `ResolutionException`. The library is no longer bundled.
+- More WatchTower work moved off the world thread: reading host CPU, disk and network numbers, checking the log for pregen progress, tidying chart history and saving a lag incident. WatchTower also measures its own tick cost and skips some extra scans while it is over budget.
+- A large-pack lag capture no longer freezes the server (issue #5). Mod jar details are read in the background.
+- Lag issues that never closed. After a spike, its entry on the Issues page stayed open. It is now marked resolved once the server has been healthy for about a minute, and a report no longer re-opens it. An incident you record with `/watchtower pin` closes the same way.
+- The Issues list refreshes right away when a lag spike is captured or clears, and the same lag no longer shows twice.
+- Healthy shows green and Degraded amber on Overview, and the grade tile is no longer blank.
+- The sidebar account box shows who is signed in and their role.
+- `Failed to write watchtower snapshot` no longer appears in the log right after boot.
+- Not every crash with a failure note is called a "mod failed to load" any more. Watchdog follow-ups after a mod crash get the hang story and no false Chunky pregen blame. Paired crashes keep the link to the first report.
+- The DR viewer no longer calls a crash "Mod failed to load" from a bare "Failure message:" line alone. Its crash explanations match the dashboard, and many crashes that said "could not determine a cause" are now explained.
+- World disk size no longer counts the world folder and each dimension folder twice, and the space map total adds up when backups are on the map.
+- Mod changes: a swap or quarantine uses a live jar hint only if it belongs to that mod. A batch request with a bad step is rejected with an error. Quarantining a high world-risk mod needs the same extra confirm as Disable. Installing an update needs a verified impact check, like a swap. Applying an update sends the Modrinth primary file hash.
+- Mod downloads accept only `https://cdn.modrinth.com`, with no redirects, and the version must belong to the project you asked for.
+- The baseline window you pick in the setup wizard is kept across restarts and used by the first audit.
+- If the server stops during the first audit, the next start is not stuck on "already running".
+- Saving the ops-log interval or backup folders takes effect without a restart. Cleanup stays off while a backup test restore is running.
+- Login rate limits use the real remote address, so a spoofed `X-Forwarded-For` header no longer gets around them.
+- Changing a password or turning on 2FA signs out your other sessions. WatchTower never writes the documented default password over an existing one.
+- The folder picker browses only the folders the backup picker shows.
+- Support packs scrub passwords in the middle of a line and in JSON, scrub hang dumps and snapshots before zipping, and name Spark profile files without attaching them raw. The quality checklist now tests the scrubbing.
+- Disaster-recovery reports keep the last-good-start anchor and no longer widen to the full lookback.
+
+### Upgrading from an alpha
+
+- A regex mute in `watchtower.conf` that names one player's old join-clinic id no longer matches. Mutes written as `^JOIN_SYNC` still work.
+- Some crash groups you marked reviewed, and some dismissed crash inbox items, show up again once. Crash kinds and fingerprints changed, so the old marks no longer match. Mark them again.
+- An intelligence pack left installed from a beta is ignored. You do not need to remove it. If you set `INTEL_PACK_URL` in `watchtower.conf`, it keeps working as the rulebook fallback address.
+- Scripts that read `scanned_at` or `new_mod_error_count` need the new names (see Removed).
+- If your admins used `mods.mutate` to quarantine mods, give them `mods.disable` too.
+- Internet calls stay off after the upgrade unless you already turned them on. Check Settings, Internet use.
+- Replace both jars in `mods/` and restart. Your logins, settings and records carry over.
+
+---
+
+## [0.0.1-alpha.10] — 2026-08-02 (published as 1.2.0-beta.1)
 
 **Artifacts:** `watchtower-neoforge-1.2.0-beta.1+mc1.21.jar` · `watchtower-cli-1.2.0-beta.1.jar`
 
@@ -83,7 +137,7 @@ Release: [v1.2.0-beta.1](https://github.com/djinnbanter/WatchTower/releases/tag/
 - **Settings Appearance** — theme and accent on one row
 - **Screenshots** — docs assets recaptured for Overview, Live, Insights, Mods, Issues, Crashes, Spark, Backups
 
-## [1.1.9] — 2026-07-29
+## [0.0.1-alpha.9] — 2026-07-29 (published as 1.1.9)
 
 **Artifacts:** `watchtower-neoforge-1.1.9+mc1.21.jar` · `watchtower-cli-1.1.9.jar`
 
@@ -93,7 +147,7 @@ Release: [v1.1.9](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.9)
 
 - **World pressure** — continuous entity/chunk census by dimension; item-storm / mob-spike classifiers vs quiet hours; Insights → World dimension cards show forceload share + players; Issues band (`WORLD_PRESSURE_ENABLED`). Never auto-cleans entities/chunks; Spark World still owns per-chunk hotspots
 
-## [1.1.7] — 2026-07-29
+## [0.0.1-alpha.8] — 2026-07-29 (published as 1.1.7)
 
 **Artifacts:** `watchtower-neoforge-1.1.7+mc1.21.jar` · `watchtower-cli-1.1.7.jar`
 
@@ -101,7 +155,7 @@ Release: [v1.1.7](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.7)
 
 - **Silent script / datapack failures** — KubeJS, CraftTweaker, datapack JSON, and `/reload` errors that never crash become Issues (with a path when on the same log line); Active band **Script & datapack failures** (`SILENT_FAIL_DETECT_ENABLED`)
 
-## [1.1.6] — 2026-07-28
+## [0.0.1-alpha.7] — 2026-07-28 (published as 1.1.6)
 
 **Artifacts:** `watchtower-neoforge-1.1.6+mc1.21.jar` · `watchtower-cli-1.1.6.jar`
 
@@ -110,7 +164,7 @@ Release: [v1.1.6](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.6)
 - **Uptime & restart hygiene** — Overview suggests a maintenance restart when uptime is long and GC/heap is worsening, plus the next quiet window from Schedule evidence; never auto-restarts (`RESTART_HYGIENE_ENABLED`)
 - **Dashboard timezone** — Settings → Timezone (this browser only) shows Schedule and quiet-window times in your zone; stored data stays UTC
 
-## [1.1.5] — 2026-07-28
+## [0.0.1-alpha.6] — 2026-07-28 (published as 1.1.5)
 
 **Artifacts:** `watchtower-neoforge-1.1.5+mc1.21.jar` · `watchtower-cli-1.1.5.jar`
 
@@ -118,7 +172,7 @@ Release: [v1.1.5](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.5)
 
 - **Watchdog and OOM force-kill detection** — when the previous session was killed from outside the JVM (OS/container OOM-killer or panel force-kill) with no Minecraft crash report, Crashes shows a **Killed** entry with the right fix (raise memory limit vs raise panel stop timeout); kill-switch `EXTERNAL_KILL_DETECT_ENABLED`
 
-## [1.1.4] — 2026-07-28
+## [0.0.1-alpha.5] — 2026-07-28 (published as 1.1.4)
 
 **Artifacts:** `watchtower-neoforge-1.1.4+mc1.21.jar` · `watchtower-cli-1.1.4.jar`
 
@@ -127,7 +181,7 @@ Release: [v1.1.4](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.4)
 - **Pack drift lock** — same jar name + version with a different checksum shows as Jar drift on Issues (verify intentional — not labeled corrupted)
 - **Client-only jars on Issues** — high-confidence likely-removable client mods appear under Client-only jars (not only Mods filters)
 
-## [1.1.3] — 2026-07-28
+## [0.0.1-alpha.4] — 2026-07-28 (published as 1.1.3)
 
 **Artifacts:** `watchtower-neoforge-1.1.3+mc1.21.jar` · `watchtower-cli-1.1.3.jar`
 
@@ -135,7 +189,7 @@ Release: [v1.1.3](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.3)
 
 - **Weekly ops digest** — Insights → Digest (and a dismissible Overview card) summarizes the week: grade, crashes, disk change, MSPT trend, mod churn, and one “do this next” action; history stays local in `ops-cache.json`; optional kill-switch / cadence keys in `watchtower.conf` (`WEEKLY_DIGEST_*`); no email or webhooks
 
-## [1.1.2] — 2026-07-26
+## [0.0.1-alpha.3] — 2026-07-26 (published as 1.1.2)
 
 **Artifacts:** `watchtower-neoforge-1.1.2+mc1.21.jar` · `watchtower-cli-1.1.2.jar`
 
@@ -179,8 +233,6 @@ Release: [v1.1.2](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.2)
 - **Support zip sooner** — download a support pack (dashboard or `/watchtower diagnostics`) from ops data before the first deep audit
 - **New installs** — scheduled deep audits default Off
 - **Data sources copy** — Watching / Scanning / Deep audit framing; Issues peeks + background scan cover day-to-day without a full audit
-- **Internal docs** — continuous data-flow + post-continuous UX roadmaps — maintainer `docs/dev/roadmap/versions/`
-- **Internal docs** — continuous data-flow study expanded (chunked jobs, cadences, catch-up-only deep audit) — maintainer `docs/dev/roadmap/studies/`
 - **Mods UI consistency** — catalog rows match Issues/Crashes inbox; secondary-tab search in chrome; Forensics EmptyState
 - **Crashes inbox** — list rows match the Issues inbox look
 - **Overview Storage UX** — dropped RAM free; tighter dial + World/RSS layout, dimension share %, Classic Sass polish
@@ -265,7 +317,7 @@ Release: [v1.1.2](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.2)
 
 ---
 
-## [1.1.0] — 2026-07-13
+## [0.0.1-alpha.2] — 2026-07-13 (published as 1.1.0)
 
 **Artifacts:** `watchtower-neoforge-1.1.0+mc1.21.jar` · `watchtower-cli-1.1.0.jar`
 
@@ -297,7 +349,7 @@ Watchtower **1.1.0** builds on **1.0.0** / **1.0.0a** with a large ops toolkit u
 
 ---
 
-## [1.0.0] — First public release — 2026-06-24
+## [0.0.1-alpha.1] — First test release — 2026-06-24 (published as 1.0.0)
 
 **Artifacts:** `watchtower-neoforge-1.0.0+mc1.21.jar` · `watchtower-cli-1.0.0.jar`
 
@@ -344,4 +396,3 @@ Watchtower **1.0.0** is the complete ops toolkit for NeoForge **1.21.x** Linux s
 
 - [Release v1.1.0](https://github.com/djinnbanter/WatchTower/releases/tag/v1.1.0)
 - [Release v1.0.0](https://github.com/djinnbanter/WatchTower/releases/tag/v1.0.0)
-- [[Roadmap]] — what is planned next

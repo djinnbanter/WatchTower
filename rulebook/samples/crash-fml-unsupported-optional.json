@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "[08Nov2026 10:00:01.100] [main/ERROR] [ModLoader/]: Loading failed with these issues.\n[08Nov2026 10:00:02.200] [main/ERROR] [ModLoader/]: Unsupported installed optional dependencies:\n\tMod 'othermod' prefers examplemod 3.x, found 2.1"
+    ]
+  }
+}

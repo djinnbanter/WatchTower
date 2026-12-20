@@ -1,0 +1,45 @@
+# Logger names that belong to Minecraft or the loader, not to a mod. An [ERROR] line from one of them is not blamed on
+# a mod. The log scan reads the logger name in lower case, first whole, then cut to the part after the last dot.
+# Each item: <kind> <text>
+#   prefix: a logger that starts with this text is vanilla or loader code (net.minecraft, cpw.mods, ...).
+#   tail: a short class name left after the package is cut, in lower case (itemstack, serverlevel, ...).
+#   name: a class name of the loader or the game. A logger that is only this word is theirs. One with a package may be a
+#   mod's class: its package says whose it is, so it names no mod when the installed mods are not known.
+- name: list.log.vanilla_loggers
+  items:
+    - 'prefix net.minecraft'
+    - 'prefix net.neoforged'
+    - 'prefix net.minecraftforge'
+    - 'prefix cpw.mods'
+    - 'prefix com.mojang'
+    - 'tail itemstack'
+    - 'tail blockattachedentity'
+    - 'tail minecraftserver'
+    - 'tail serverlevel'
+    - 'tail serverplayer'
+    - 'tail serverchunkcache'
+    - 'tail chunkmap'
+    - 'tail playerlist'
+    - 'tail dedicatedserver'
+    - 'name commands'
+    - 'tail main'
+    # Loggers of the loader and the game that a log may print with a cut package or with none (LL4 task 13).
+    - 'prefix ne.ne.'
+    - 'prefix ne.mi.'
+    - 'name eventbus'
+    - 'name neoforgemod'
+    - 'name fmlmodcontainer'
+    - 'name networkregistry'
+    - 'name blockableeventloop'
+    - 'name serverpacketlistener'
+    - 'name levelchunk'
+    - 'name checkedthreadlocalrandom'
+    - 'prefix chunk system of'
+    # The console streams the loader wraps. A line from them is not a mod's own log.
+    - 'tail stdout'
+    - 'tail stderr'
+    # Tools that log errors about other code. They are never the mod to blame (LL4 patch 7). Tail only, so a real mod
+    # such as mixinextras or embeddium keeps its row.
+    - 'tail mixin'
+    - 'tail embeddium-mixintaintdetector'
+    - 'tail crashassistantjarinjarhelper'

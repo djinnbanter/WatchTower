@@ -1,0 +1,91 @@
+{
+  "_about": "AMP support pack 14 Dec 2026 (pack-1014): one backup, 0.6 GB, 18.4 days old, test restore passed. Times are moved into the 31 Oct 21:46 fixture frame so the preview shift keeps them relative to now.",
+  "backups_live": {
+    "updated_at": "2026-10-31T11:07:45Z",
+    "stale_hours": 24,
+    "last_backup": {
+      "status": "stale",
+      "path": "20261125-134846-9b1f6c02.zip",
+      "size_gb": 0.6,
+      "time": "2026-10-13T01:20:47Z",
+      "dir": "/home/amp/.ampdata/instances/Minecraft02/Backups",
+      "search_dirs": [
+        "/home/amp/.ampdata/instances/Minecraft02/Backups",
+        "/home/amp/.ampdata/instances/Minecraft02/Backups/.staging"
+      ],
+      "searched_dirs": 2,
+      "newest_on_disk": "2026-10-13T01:20:47Z",
+      "newest_size_gb": 0.6,
+      "age_days": 18.4,
+      "age_hours": 441.8,
+      "warn_days": 7,
+      "stale": true,
+      "in_lookback": false,
+      "inventory_count": 1,
+      "same_volume": true,
+      "volume_relation": "same"
+    },
+    "status": "stale",
+    "inventory": [
+      {
+        "path": "/home/amp/.ampdata/instances/Minecraft02/Backups/20261125-134846-9b1f6c02.zip",
+        "filename": "20261125-134846-9b1f6c02.zip",
+        "size_gb": 0.6,
+        "time": "2026-10-13T01:20:47Z",
+        "age_days": 18.4,
+        "matches_server": false,
+        "file_count": 1578,
+        "size_bytes": 671713009,
+        "verify": {
+          "status": "verified",
+          "checked_at": "2026-10-31T21:31:47Z",
+          "mode": "light",
+          "findings": [
+            "archive_ok",
+            "has_level.dat",
+            "has_region_mca"
+          ],
+          "by": "test"
+        }
+      }
+    ],
+    "inventory_summary": {
+      "file_count": 1,
+      "total_gb": 0.6
+    }
+  },
+  "test_restore_job": {
+    "by": "test",
+    "sandbox": "restore-verify/1797242399-20261125-134846-9b1f6c02.zip",
+    "step": "done",
+    "id": "1797242399-20261125-134846-9b1f6c02.zip",
+    "path": "/home/amp/.ampdata/instances/Minecraft02/Backups/20261125-134846-9b1f6c02.zip",
+    "dest": "/home/amp/.ampdata/instances/Minecraft02/Minecraft/watchtower/restore-verify/1797242399-20261125-134846-9b1f6c02.zip",
+    "status": "ok",
+    "progress_pct": 100,
+    "started_at": "2026-10-31T21:31:53Z",
+    "needed_bytes": 702625844,
+    "free_bytes": 161618829312,
+    "finished_at": "2026-10-31T21:31:54Z",
+    "verify": {
+      "status": "verified",
+      "checked_at": "2026-10-31T21:31:54Z",
+      "mode": "light",
+      "findings": [
+        "archive_ok",
+        "has_level.dat",
+        "has_region_mca"
+      ]
+    }
+  },
+  "meta": {
+    "age_hours": 441.8,
+    "backup_mode": "local_only",
+    "backup_nudge": {
+      "active": true,
+      "domain": "backups",
+      "kind": "stale",
+      "message": "Last backup is 18 days old."
+    }
+  }
+}

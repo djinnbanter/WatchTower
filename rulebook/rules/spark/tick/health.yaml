@@ -1,0 +1,23 @@
+# The profile carries tick numbers and none is over a warn limit: the info row. The two rules below win over this one.
+id: spark.tick.health
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  any:
+    - fact: spark.tick.tps_1m
+      present: true
+    - fact: spark.tick.mspt_p95_1m
+      present: true
+    - fact: spark.tick.mspt_max_5m
+      present: true
+result:
+  verdict: tick_health
+  severity: info
+  data:
+    family: spark.tick-health
+text:
+  title: Server tick health
+  summary: "Tick speed and tick time at the time of the capture, within the normal range."

@@ -1,0 +1,5 @@
+{"time":"2026-11-16 09:00:00,100","log_msg":"issued command start_server for server example-server with ID: aaaaaaaa-1111-4222-8333-444444444444"}
+{"time":"2026-11-16 09:30:00,200","log_msg":"issued command kill_server for server Other Pack with ID: 11111111-2222-3333-4444-555555555555"}
+{"time":"2026-11-16 09:31:00,300","log_msg":"issued command restart_server for server Other Pack with ID: 11111111-2222-3333-4444-555555555555"}
+{"time":"2026-11-16 10:41:03,552","log_msg":"issued command kill_server for server example-server with ID: aaaaaaaa-1111-4222-8333-444444444444"}
+{"time":"2026-11-16 10:42:00,000","log_msg":"issued command stop_server (no id on this row)"}

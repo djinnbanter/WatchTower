@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.mod_load_signal": true,
+    "crash.text.combined": "loading scripts failed in examplemod script pack: bad line 3"
+  }
+}

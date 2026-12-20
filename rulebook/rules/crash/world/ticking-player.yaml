@@ -1,0 +1,21 @@
+# A player was being ticked when the server crashed. The words never say to remove the entity.
+# The Desk shows the name; support packs swap it for the player token.
+id: crash.world.ticking-player
+shows_on: crashes
+priority: 60
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.ticking.player
+      equals: true
+    - fact: crash.ticking.player_name
+      present: true
+result:
+  confidence: high
+text:
+  summary: The server crashed while it was updating the player {crash.ticking.player_name}. Look at the mod named in the crash before you touch the world.
+tests:
+  - must_match: [crash-world-ticking-player]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-world-ticking-near-miss]

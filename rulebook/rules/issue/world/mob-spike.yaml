@@ -1,0 +1,33 @@
+# Living mobs push a dimension far past its usual busy hours for several scans in a row, once the world check has
+# learned a usual high. This is the old live check WORLD_PRESSURE:mob_spike:<dimension>. Always a warning.
+id: issue.world.mob-spike
+group: WORLD_PRESSURE_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: world.mob_streak
+      at_least: {limit: limit.world.mob_spike_scans}
+    - not:
+        fact: world_pressure.learning
+        equals: true
+    - fact: world_pressure.living
+      at_least: {limit: limit.world.mob_spike_min_living}
+    - fact: world.entities_over_p95_ratio
+      at_least: {limit: limit.world.entities_over_p95_ratio}
+    - fact: world.mob_summary
+      present: true
+    - fact: world.mob_steps
+      present: true
+result:
+  severity: warning
+  link: insights.world
+  key_suffix: [world_pressure.dimension]
+text:
+  title: Mob spike
+  summary: "{world.mob_summary}"
+  fix_steps:
+    - "{world.mob_steps}"

@@ -1,0 +1,13 @@
+{
+  "advisor": "gc",
+  "input": {
+    "heap_pressure_pct": 45,
+    "gc_pause_pct_of_wall": 2,
+    "mspt": 30,
+    "flags_profile": "aikars",
+    "java_major": 21,
+    "xms_equals_xmx": true,
+    "large_heap_overrides_ok": true,
+    "xmx_gb": 8
+  }
+}

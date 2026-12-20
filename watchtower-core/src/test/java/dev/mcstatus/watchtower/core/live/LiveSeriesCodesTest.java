@@ -1,7 +1,18 @@
 package dev.mcstatus.watchtower.core.live;
 
+
+import dev.mcstatus.watchtower.core.storage.StorageTestHooks;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.storage.SqliteLiveDao;
+import dev.mcstatus.watchtower.core.storage.SqliteSchema;
+import dev.mcstatus.watchtower.core.storage.SqliteTestSupport;
+import dev.mcstatus.watchtower.core.storage.SqliteWriter;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.Statement;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -66,6 +77,80 @@ class LiveSeriesCodesTest {
         assertEquals(17, map.size());
         for (String k : map.keySet()) {
             assertEquals(map.get(k).getAsString(), LiveSeriesCodes.name(Integer.parseInt(k)).orElseThrow());
+        }
+    }
+
+    @TempDir
+    Path dir;
+
+    private SqliteWriter openWriter() throws Exception {
+        java.sql.Driver driver = SqliteTestSupport.loadRealDriver();
+        Connection c = SqliteTestSupport.openFile(dir.resolve("w.db"));
+        SqliteSchema.createVersion1(c);
+        SqliteWriter writer = new SqliteWriter(c, driver);
+        writer.start();
+        return writer;
+    }
+
+    private SqliteMetricsStore openStore(SqliteWriter writer) {
+        SqliteMetricsStore store = new SqliteMetricsStore(writer);
+        store.configureLive(1, 24, 30, dir.resolve("live-history.json"));
+        return store;
+    }
+
+    private static JsonObject msptSnap(double v) {
+        JsonObject o = new JsonObject();
+        o.addProperty("mspt", v);
+        return o;
+    }
+
+    @Test
+    void unknownCodeInFileIsKept() throws Exception {
+        SqliteWriter writer = openWriter();
+        try {
+            SqliteMetricsStore store = openStore(writer);
+            try (Connection c = SqliteTestSupport.openFile(dir.resolve("w.db"));
+                 Statement s = c.createStatement()) {
+                s.execute("INSERT INTO live_points(series, epoch_sec, value) VALUES (99, 1700000000, 1.0)");
+            }
+            store.appendLive(msptSnap(5.0));
+            store.writeLiveSnapshot();
+            JsonObject samples = store.liveSamplesForHours(24, 2000);
+            for (String key : samples.keySet()) {
+                if (key.equals("hours") || key.equals("max_points") || key.equals("bucket_sec")) {
+                    continue;
+                }
+                assertTrue(LiveSeriesCodes.NAMES.contains(key), key);
+            }
+            try (Connection c = SqliteTestSupport.openFile(dir.resolve("w.db"))) {
+                assertEquals(1, SqliteLiveDao.countPoints(c, 99));
+            }
+        } finally {
+            StorageTestHooks.closeWriter(writer);
+        }
+    }
+
+    @Test
+    void seriesMapIsWrittenOnceAndMatches() throws Exception {
+        SqliteWriter writer = openWriter();
+        try {
+            SqliteMetricsStore store = openStore(writer);
+            store.appendLive(msptSnap(1.0));
+            store.writeLiveSnapshot();
+            try (Connection c = SqliteTestSupport.openFile(dir.resolve("w.db"))) {
+                assertEquals(LiveSeriesCodes.seriesMapJson().toString(), SqliteLiveDao.getMeta(c, "series_map"));
+            }
+            try (Connection c = SqliteTestSupport.openFile(dir.resolve("w.db"));
+                 Statement s = c.createStatement()) {
+                s.execute("UPDATE meta SET value = '{\"1\":\"wrong\"}' WHERE key = 'series_map'");
+            }
+            store.appendLive(msptSnap(2.0));
+            store.writeLiveSnapshot();
+            try (Connection c = SqliteTestSupport.openFile(dir.resolve("w.db"))) {
+                assertEquals("{\"1\":\"wrong\"}", SqliteLiveDao.getMeta(c, "series_map"));
+            }
+        } finally {
+            StorageTestHooks.closeWriter(writer);
         }
     }
 }

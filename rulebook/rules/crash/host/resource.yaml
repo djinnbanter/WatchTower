@@ -1,0 +1,20 @@
+# The machine or the Java process ran out of memory.
+id: crash.host.resource
+shows_on: crashes
+priority: 970
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.oom
+  equals: true
+result:
+  type: host_resource
+  confidence: high
+meta:
+  family: host
+text:
+  summary: The server ran out of memory.
+tests:
+  - must_match: [crash-host-resource, crash-host-resource-native, crash-host-resource-metaspace]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean]

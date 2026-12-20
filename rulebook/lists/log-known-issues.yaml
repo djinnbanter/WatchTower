@@ -1,0 +1,106 @@
+# Known log-line problems. A hit becomes a silent-failure row, and a rule of that kind gives the title and the fix steps.
+# The kind is known.<id>. The rule is under rules/issue/known/, or rules/issue/join/ for join problems.
+# Each item: <id> <severity> [group] [record|record-if-known] [first|next] line=<regex> [near=<regex>]
+#   id: lower-kebab, unique
+#   severity: info, warning or critical
+#   group: optional word. A grouped item keeps one row for the whole log, not one per id. The row carries count (how many
+#     different ids matched) and examples (the first three), so a pack that logs thousands of lines gives one row.
+#   record: optional word, after group. The line counts only inside a WARN, ERROR or FATAL log record that is not a chat
+#     line (the lines after such a record's first line count too). Without it every line is read, as before.
+#   record-if-known: the same, but a line also counts while no log record has been seen at all, so a pasted stack with no
+#     log lines around it is still read. The game's own error stream ([STDERR] lines) counts too.
+#   first: optional word, after record. The near= pattern is written so that the first frame that is not the loader's or
+#     Java's, or a new log record, ends the wait, with or without an id. An id of a wrapper mod or a frame library then
+#     names no mod: the frame is theirs, the mistake is another mod's.
+#   next: optional word, instead of first. The near= pattern must be found in the first line of the very next record.
+#   line=: case-insensitive pattern found in the log line
+#   near=: optional pattern found in one of the next 40 lines of the same record (stack frames follow the message). A real frame has a
+#     module prefix, 'at TRANSFORMER/<mod>@<version>/<package>.<Class>', so a frame pattern starts 'at (?:\S+/)?'.
+#   The mod is capture group 1 of near= when it has one, else group 1 of line=. Name a mod only by an id the log gives:
+#   the transformer id in 'TRANSFORMER/<mod>@', a 'from mod <id>' line or a payload namespace. A package name is not an id.
+#   A near= pattern may also have group 2, a stack frame class. The first frame line that is not a framework frame ends
+#   the wait, and the frame goes through the mod resolver: the mod is the one installed mod its package points at, or none.
+#   A frame is read only when the scan knows which mods are installed; otherwise only group 1 counts. When the scan knows
+#   the installed mods, a captured id is kept only if it is one of them, so a row never names a mod that is not there.
+# Items are tried in list order and the first one that completes wins. Put specific items above generic ones:
+# mysticalag-top-dist must stay above client-on-server, or the generic item would take the same line first.
+# client-class-skipped is the mixin loader's own line, and the next record names the mod whose mixin was skipped.
+# client-on-server ends at a frame of the event bus, of the loader's mod container or of Class.forName with no mod: the
+# frames below it only called the event or asked for another mod's class by name.
+# The kubejs-* items sit first so a KubeJS recipe, tag or plugin line is not read as a script error. Recipe: a skipped recipe (WARN).
+# Recipe json: a custom recipe KubeJS could not build (ERROR). Tag: the missing-reference error that KubeJS logs.
+# The kubejs-* rows were checked against real log lines; only their text changed.
+# stack: line= opens a record that holds a caught error. The mod is the one CrashStack decides from the stack of that record,
+# and no near= is read. A stack item may be listed more than once, for more lines. stop: the record of a server that stops; near= is a later line. Then a stack row of the same error goes.
+# Patterns are at most 200 characters and read the first 4,096 characters of a line.
+- name: list.log.known_issues
+  items:
+    # The plugin class may be followed by the mod id ("...KubeJSPlugin create_aquatic_ambitions from source ..."). No mod is
+    # named: the row is one notice per server.
+    - 'kubejs-plugin-notice info line=/ERROR\]\s*\[KubeJS[^\]]*\]: Failed to load plugin \S+(?: \S+)? from source [a-z0-9_.-]+'
+    # KubeJS could not build a recipe from the JSON a script gave it. Group 1 is the recipe type. One row for the whole log.
+    - 'kubejs-recipe-json warning group line=/ERROR\]\s*\[KubeJS[^\]]*\]: KubeRecipe\.java#\d+:?\s*Failed to create custom recipe from json \{"type":"([a-z0-9_.-]+:[a-z0-9_./-]+)"'
+    - 'kubejs-recipe-load warning group line=/(?:ERROR|WARN)\]\s*\[KubeJS Server/\]: Skipping recipe #?([a-z0-9_.-]+:[a-z0-9_./-]+), (?:unknown type|not a json object)'
+    - 'kubejs-tag-load warning group line=/ERROR\]\s*\[KubeJS[^\]]*\]: Couldn.t load tag #?([a-z0-9_.-]+:[a-z0-9_./-]+) as it is missing'
+    - 'mysticalag-top-dist warning line=invalid dist DEDICATED_SERVER near=at (?:\S+/)?com\.blakebr0\.(mysticalagriculture)\.compat\.TOPCompat'
+    - 'client-class-skipped info record-if-known next line=[:)] Error loading class: \S+ \(java\.lang\.RuntimeException: Attempted to load class \S+ for invalid dist DEDICATED_SERVER near=@Mixin target \S+ was not found \S+ from mod ([a-z0-9_]+)(?=[@\s]|$)'
+    - 'client-on-server warning record-if-known line=Attempted to load class net/minecraft/client/\S+ for invalid dist DEDICATED_SERVER|not present on the dedicated server near=TRANSFORMER/(?!minecraft@|neoforge@)([a-z0-9_]+)(?=[@\s]|$)|^\s*at \S*(?:neoforged\.bus\.|ModContainer\.|lang\.Class\.forName)|^\s*at\s+(?!\S*TRANSFORMER/)([^\s(]+)\('
+    - 'ecliptic-map-config warning line=Cannot get config value before config is loaded near=at (?:\S+/)?com\.teamtea\.(eclipticseasons)\.\S*MapColorReplacer'
+    - 'config-too-early warning record-if-known first line=^(?:Caused by: )?java\.lang\.IllegalStateException: Cannot get config value before config is loaded near=^\[|^\s*at \S*(?:neoforged\.bus\.|ModContainer\.)|^\s*at (?!java\.|jdk\.|sun\.|MC-BOOTSTRAP/|PLUGIN/|net\.neoforged\.|TRANSFORMER/neoforge@)(?:TRANSFORMER/(?!minecraft@)([a-z0-9_]+)@)?'
+    - 'luckperms-capability warning line=Capability has not been initialised near=at (?:\S+/)?me\.lucko\.(luckperms)\.neoforge'
+    - 'payload-unregistered warning line=Payload (?!minecraft:)(\S+):\S+ may not be sent to the (?:client|server)!'
+    - 'data-file-corrupt warning record line=ZipException: Not in GZIP format near=at (?:\S+/)?net\.minecraft\.nbt\.NbtIo'
+    - 'bind-address-bad critical record-if-known next line=\]: \*\*\*\* FAILED TO BIND TO PORT near=The exception was: java\.net\.BindException: Cannot assign requested address'
+    - 'port-in-use critical record line=\]: \*\*\*\* FAILED TO BIND TO PORT'
+    - 'missing-system-library warning record line=UnsatisfiedLinkError: \S+: lib[\w.+-]+\.so[\d.]*: cannot open shared object file(?!,)'
+    - 'glibc-too-old warning record line=UnsatisfiedLinkError: .*version .GLIBC_[\d.]+. not found'
+    - 'proxy-forwarding warning record line=Invalid forwarding information received'
+    - 'java-version warning record line=UnsupportedClassVersionError: .*(?:compiled by a more recent version|class file version)'
+    - 'jdbc-driver-missing warning record line=SQLException: No suitable driver found for jdbc:'
+    - 'oom-metaspace critical record line=(?:^\s*|\]: |Exception in thread "[^"]*" |Caused by: )java\.lang\.OutOfMemoryError: Metaspace'
+    - 'crash-assistant-server info record line=Crash Assistant is client only mod'
+    # Boot, world and login problems seen in other servers' logs (rulebook fact-check, Dec 2026)
+    - 'eula-not-accepted critical line=\]: You need to agree to the EULA in order to run the server'
+    # Java would not start. Seen only by the CLI or a pasted console log: the server never boots, so the live scan never runs.
+    - 'jvm-start-failed critical line=^\s*(?:Unrecognized VM option .|Error: Could not create the Java Virtual Machine|Error occurred during initialization of VM|Could not reserve enough space for (?:\d+KB )?object heap)'
+    - 'launch-file-missing critical line=^\s*Error: (?:Unable to access jarfile \S+|Could not find or load main class (?:@\S+|cpw\.mods\.bootstraplauncher\S*))'
+    - 'fabric-incompatible-mods critical record-if-known line=Incompatible mods found!|ModResolutionException: Mod resolution encountered an incompatible mod set'
+    - 'world-locked warning record-if-known line=session\.lock: already locked'
+    - 'player-list-load-failed warning group record-if-known line=Failed to load (white-list|operators list|user banlist|ip banlist): near=JsonSyntaxException|JsonParseException|MalformedJsonException'
+    - 'level-dat-unreadable warning record-if-known line=Exception reading .*level\.dat(?:_old)?\s*$'
+    - 'login-servers-unavailable warning record-if-known line=Couldn.t verify username because servers are unavailable'
+    - 'login-invalid-session info group record-if-known line=Username .([^'']+). tried to join with an invalid session'
+    - 'skipped-entity-mod-removed warning group record-if-known line=\]: Skipping (?:Entity|BlockEntity) with id (?!minecraft:)([a-z0-9_.-]+):'
+    - 'payload-too-large warning record-if-known line=(?:IllegalArgumentException|IOException): Payload may not be larger than \d+ bytes'
+    - 'direct-memory-oom warning record-if-known line=OutOfMemoryError: (?:Direct buffer memory|Cannot reserve \d+ bytes of direct buffer memory)|OutOfDirectMemoryError: failed to allocate \d+ byte\(s\) of direct memory'
+    - 'player-data-failed warning group record line=\]: Failed to (?:save|load) player data for (\S+)'
+    - 'player-timeouts info group line=\]: ([A-Za-z0-9_]{1,16})(?: \([^)]*\))? lost connection: Timed out\s*$'
+    - 'newer-world-version critical record-if-known line=Server attempted to load chunk saved with newer version of minecraft! \d+ > \d+'
+    - 'oversized-chunk info group record line=Saving oversized chunk (\[-?\d+, -?\d+\]) \(\d+ bytes[})] to external file'
+    - 'huge-stall info record-if-known line=Can.t keep up! .*Running (?:[3-9]\d{5}|\d{7,})ms (?:or \d+ ticks )?behind'
+    # Runtime errors of the game itself (Minecraft 1.21) that repeat. Grouped with no mod, so the row counts the lines.
+    # An item stack with a count the game cannot save (0 of air, or over 99) in a container or a player inventory.
+    - 'mc-itemstack-count-range warning group record-if-known line=Value must be within range \[1;99\]: (?:0|\d{3,})(?:;|$)'
+    # A mob effect that is not registered (often from a removed mod) on a player or a mob. It can stop the world from saving.
+    - 'mc-unregistered-mob-effect critical group record-if-known line=Unregistered holder in ResourceKey\[minecraft:root / minecraft:mob_effect\]'
+    # The server could not send a mod payload or a chat message to a player and dropped the connection. No crash.
+    - 'netty-payload-disconnect info group record-if-known line=EncoderException: Failed to encode packet .clientbound/minecraft:(?:custom_payload|system_chat).'
+    # The UDP channel of Sable got packets it does not know (often a port scan or a mismatched client). Not the native library crash.
+    - 'sable-udp-flood warning group record-if-known line=IOException: Received an invalid packet ID: \d+ near=at (?:\S+/)?dev\.ryanhcode\.sable\.network\.udp\.SableUDPPacketDecoder'
+    # A worldgen feature or structure wrote outside the chunk it was generating. A few are harmless; a flood slows generation.
+    - 'worldgen-far-setblock info group line=\]: Detected setBlock in a far chunk \['
+    - 'connector-transform-failed warning group record line=JarTransformInstance/\w*\]:? ?Encountered error while transforming jar file (?:.*[/\\])?([^/\\]+\.jar)'
+    # A server that stops on an error: when the crash report line follows, the crash row tells the error, not handler-error.
+    - 'handler-error-stop info record-if-known stop line=^(?:\[[^\]]*\] )?\[Server thread/ERROR\] \[[^\]]*\bMinecraftServer/?\]: Encountered an unexpected exception\s*$ near=/FATAL\].*Preparing crash report|\]: This crash report has been saved to'
+    - 'handler-error-stop-datapacks info record stop line=^\[[^\]]*\] \[main/WARN\] \[(?:net\.minecraft\.server\.|ne\.mi\.se\.|minecraft/)?Main/?\]: Failed to load datapacks, can.t proceed with server load'
+    - 'handler-error-stop-start info record stop line=^\[[^\]]*\] \[main/ERROR\] \[(?:net\.minecraft\.server\.|ne\.mi\.se\.|minecraft/)?Main/FATAL\]: Failed to start the minecraft server'
+    - 'handler-error-stop-main info stop bare line=^Exception in thread "main" '
+    # An error of an event, a task or a packet that the server caught and logged, in the words and the loggers of the game and
+    # the loader (full, cut or short). A mod that logs the same words keeps its own row. One row per mod, with a count.
+    - 'handler-error warning record-if-known stack line=^(?:\[[^\]]*\] )?\[[^\]]*/(?:ERROR|WARN)\] ?\[(?:net\.neoforged\.[\w.]*|ne\.ne\.[\w.]*)?EventBus/\w*\]: Exception caught during firing event: '
+    - 'handler-error warning record-if-known stack line=^(?:\[[^\]]*\] )?\[[^\]]*/(?:ERROR|WARN)\] ?\[(?:net\.minecraft\.[\w.]*|ne\.mi\.[\w.]*|minecraft/)?BlockableEventLoop/?\w*\]: Error executing task on '
+    - 'handler-error warning record-if-known stack line=^(?:\[[^\]]*\] )?\[[^\]]*/(?:ERROR|WARN)\] ?\[(?:net\.neoforged\.[\w.]*|ne\.ne\.[\w.]*)?NetworkRegistry/?\]: Failed to process a synchronized task '
+    - 'handler-error warning record-if-known stack line=^(?:\[[^\]]*\] )?\[[^\]]*/(?:ERROR|WARN)\] ?\[(?:net\.minecraft\.[\w.]*|ne\.mi\.[\w.]*|minecraft/)?(?:PacketUtils|ServerPacketListener|ServerConnectionListener)/?\]: Failed to handle packet '
+    # A server plugin (Bukkit) that failed, in the server's own words. The name is the plugin's, not a mod's.
+    # The name is group 1 or group 2, whichever of the server's sentences matched.
+    - 'plugin-error warning group record-if-known line=(?:\]: (?:Could not pass event \S+ to|Error occurred while enabling)|CommandException: Unhandled exception executing command \S+ in plugin) (\S+) v\S|\]: Plugin (\S+) v\S+ has failed to register'

@@ -1,0 +1,432 @@
+{
+  "synthetic": true,
+  "note": "Hand-written dependency graphs for the mod-update impact word. Java ModUpdateImpactAnalyzer.verdictFor and the Desk update-impact-enrich.ts must give the same verdict, confidence and summary. Cases with a desk block also run through enrichUpdateImpactForDisplay.",
+  "cases": [
+    {
+      "id": "need-install-breaks",
+      "description": "Paired mod missing: need_install blocker is break.",
+      "inputs": {
+        "blockers": [
+          {
+            "kind": "need_install"
+          }
+        ],
+        "coUpdates": [],
+        "dependents": 0,
+        "hadModrinthDeps": false,
+        "hadUnknown": false,
+        "hasRelated": true
+      },
+      "expected": {
+        "verdict": "break",
+        "confidence": "high",
+        "summary": "This update likely breaks the pack without co-updates or installs."
+      },
+      "desk": {
+        "row": {
+          "mod_id": "create"
+        },
+        "mods": [
+          {
+            "id": "create",
+            "display_name": "Create",
+            "version": "6.0.4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "co-updates-only-caution",
+      "description": "Paired mod present: co-update only is caution.",
+      "inputs": {
+        "blockers": [],
+        "coUpdates": [
+          {
+            "detail": "Update Flywheel together with Create."
+          }
+        ],
+        "dependents": 0,
+        "hadModrinthDeps": false,
+        "hadUnknown": false,
+        "hasRelated": true
+      },
+      "expected": {
+        "verdict": "caution",
+        "confidence": "low",
+        "summary": "Update looks possible; review co-updates and dependents first."
+      },
+      "desk": {
+        "row": {
+          "mod_id": "create"
+        },
+        "mods": [
+          {
+            "id": "create",
+            "display_name": "Create",
+            "version": "6.0.4"
+          },
+          {
+            "id": "flywheel",
+            "display_name": "Flywheel",
+            "version": "1.0.2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty-graph-unknown",
+      "description": "Nothing found, no Modrinth deps, nothing related: unknown.",
+      "inputs": {
+        "blockers": [],
+        "coUpdates": [],
+        "dependents": 0,
+        "hadModrinthDeps": false,
+        "hadUnknown": false,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "unknown",
+        "confidence": "low",
+        "summary": "No dependency metadata for this candidate — verify manually before updating."
+      },
+      "desk": {
+        "row": {
+          "mod_id": "jei"
+        },
+        "mods": [
+          {
+            "id": "jei",
+            "display_name": "JEI",
+            "version": "1.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "server-safe-kept",
+      "description": "Row with server lists and impact_verdict safe keeps safe on the Desk.",
+      "inputs": {
+        "blockers": [],
+        "coUpdates": [],
+        "dependents": 0,
+        "hadModrinthDeps": true,
+        "hadUnknown": false,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "safe",
+        "confidence": "high",
+        "summary": "No pack blockers found for this loader/MC-compatible update."
+      },
+      "desk": {
+        "row": {
+          "mod_id": "jei",
+          "impact_verdict": "safe",
+          "impact_summary": "No pack blockers found for this loader/MC-compatible update.",
+          "confidence": "high",
+          "blockers": [],
+          "co_updates": [],
+          "dependents": []
+        },
+        "mods": [
+          {
+            "id": "jei",
+            "display_name": "JEI",
+            "version": "1.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dependents-only-no-modrinth-caution",
+      "description": "Dependents only, Modrinth listed no deps: caution.",
+      "inputs": {
+        "blockers": [],
+        "coUpdates": [
+          {
+            "detail": "Depends on JEI — retest after updating."
+          }
+        ],
+        "dependents": 1,
+        "hadModrinthDeps": false,
+        "hadUnknown": false,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "caution",
+        "confidence": "low",
+        "summary": "Other mods depend on this jar; Modrinth did not list dependencies for the candidate."
+      },
+      "desk": {
+        "row": {
+          "mod_id": "jei"
+        },
+        "mods": [
+          {
+            "id": "jei",
+            "display_name": "JEI",
+            "version": "1.0"
+          },
+          {
+            "id": "foo",
+            "display_name": "Foo",
+            "version": "2.0",
+            "dependencies": [
+              {
+                "modId": "jei",
+                "mandatory": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "modrinth-deps-retest-only-safe",
+      "description": "Modrinth deps listed, only retest co-updates: downgraded to safe.",
+      "inputs": {
+        "blockers": [],
+        "coUpdates": [
+          {
+            "detail": "Depends on JEI — retest after updating."
+          }
+        ],
+        "dependents": 1,
+        "hadModrinthDeps": true,
+        "hadUnknown": false,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "safe",
+        "confidence": "high",
+        "summary": "No pack blockers found for this loader/MC-compatible update."
+      },
+      "desk": {
+        "row": {
+          "mod_id": "jei",
+          "hadModrinthDeps": true
+        },
+        "mods": [
+          {
+            "id": "jei",
+            "display_name": "JEI",
+            "version": "1.0"
+          },
+          {
+            "id": "foo",
+            "display_name": "Foo",
+            "version": "2.0",
+            "dependencies": [
+              {
+                "modId": "jei",
+                "mandatory": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "conflict-breaks",
+      "description": "conflict is a hard-break kind.",
+      "inputs": {
+        "blockers": [
+          {
+            "kind": "conflict"
+          }
+        ],
+        "coUpdates": [],
+        "dependents": 0,
+        "hadModrinthDeps": true,
+        "hadUnknown": false,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "break",
+        "confidence": "high",
+        "summary": "This update likely breaks the pack without co-updates or installs."
+      }
+    },
+    {
+      "id": "need-co-update-breaks-unknown-medium",
+      "description": "need_co_update is a hard-break kind; an inconclusive check lowers confidence.",
+      "inputs": {
+        "blockers": [
+          {
+            "kind": "need_co_update"
+          }
+        ],
+        "coUpdates": [
+          {
+            "detail": "Update or replace so it accepts 2.0."
+          }
+        ],
+        "dependents": 1,
+        "hadModrinthDeps": true,
+        "hadUnknown": true,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "break",
+        "confidence": "medium",
+        "summary": "This update likely breaks the pack without co-updates or installs."
+      }
+    },
+    {
+      "id": "non-hard-blocker-only-safe",
+      "description": "A blocker kind outside need_install/conflict/need_co_update is not a break on its own.",
+      "inputs": {
+        "blockers": [
+          {
+            "kind": "other"
+          }
+        ],
+        "coUpdates": [],
+        "dependents": 0,
+        "hadModrinthDeps": true,
+        "hadUnknown": false,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "safe",
+        "confidence": "high",
+        "summary": "No pack blockers found for this loader/MC-compatible update."
+      }
+    },
+    {
+      "id": "non-hard-blocker-with-unknown-caution",
+      "description": "Non-hard blocker plus an inconclusive check: caution.",
+      "inputs": {
+        "blockers": [
+          {
+            "kind": "other"
+          }
+        ],
+        "coUpdates": [],
+        "dependents": 0,
+        "hadModrinthDeps": true,
+        "hadUnknown": true,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "caution",
+        "confidence": "medium",
+        "summary": "Update may be fine, but some version checks were inconclusive."
+      }
+    },
+    {
+      "id": "range-unknown-caution",
+      "description": "Version range could not be checked: caution, medium with Modrinth deps.",
+      "inputs": {
+        "blockers": [],
+        "coUpdates": [],
+        "dependents": 1,
+        "hadModrinthDeps": true,
+        "hadUnknown": true,
+        "hasRelated": false
+      },
+      "expected": {
+        "verdict": "caution",
+        "confidence": "medium",
+        "summary": "Update may be fine, but some version checks were inconclusive."
+      },
+      "desk": {
+        "row": {
+          "mod_id": "jei",
+          "hadModrinthDeps": true,
+          "hadUnknown": true
+        },
+        "mods": [
+          {
+            "id": "jei",
+            "display_name": "JEI",
+            "version": "1.0"
+          },
+          {
+            "id": "foo",
+            "display_name": "Foo",
+            "version": "2.0",
+            "dependencies": [
+              {
+                "modId": "jei",
+                "mandatory": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "real-co-update-caution-medium",
+      "description": "Modrinth deps listed and a real co-update: caution, medium.",
+      "inputs": {
+        "blockers": [],
+        "coUpdates": [
+          {
+            "detail": "Update Flywheel together with Create."
+          }
+        ],
+        "dependents": 0,
+        "hadModrinthDeps": true,
+        "hadUnknown": false,
+        "hasRelated": true
+      },
+      "expected": {
+        "verdict": "caution",
+        "confidence": "medium",
+        "summary": "Update looks possible; review co-updates and dependents first."
+      }
+    },
+    {
+      "id": "duplicate-co-update-id-caution",
+      "description": "Flywheel is both a dependent (retest) and the paired mod (update together): the raw list has two rows for one id, so the retest override must not fire.",
+      "inputs": {
+        "blockers": [],
+        "coUpdates": [
+          {
+            "mod_id": "flywheel",
+            "detail": "Depends on Create — retest after updating."
+          },
+          {
+            "mod_id": "flywheel",
+            "detail": "Update Flywheel together with Create."
+          }
+        ],
+        "dependents": 1,
+        "hadModrinthDeps": true,
+        "hadUnknown": false,
+        "hasRelated": true
+      },
+      "expected": {
+        "verdict": "caution",
+        "confidence": "medium",
+        "summary": "Update looks possible; review co-updates and dependents first."
+      },
+      "desk": {
+        "row": {
+          "mod_id": "create",
+          "related_pair": "flywheel",
+          "hadModrinthDeps": true
+        },
+        "mods": [
+          {
+            "id": "create",
+            "display_name": "Create",
+            "version": "6.0.4"
+          },
+          {
+            "id": "flywheel",
+            "display_name": "Flywheel",
+            "version": "1.0.2",
+            "dependencies": [
+              {
+                "modId": "create",
+                "mandatory": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

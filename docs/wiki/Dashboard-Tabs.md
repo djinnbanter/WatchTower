@@ -1,88 +1,107 @@
 # Dashboard Tabs
 
-Find the right rail tab in under 30 seconds. Each row links to a dedicated guide where one exists.
+This page maps every page in the WatchTower dashboard, plus the side rail and the top bar around them. Use it to find the right page fast. It is for anyone who has signed in.
 
 ---
 
-## Rail map
+## Find the page you need
 
-Tabs are grouped as **Monitor**, **Triage**, **Ops**, and **System**. Theme, skin, and collapse sit under System tools. **Visual Lab** is a developer gallery — not covered here. **Welcome is not a tab** — first-run onboarding is full-screen after login; legacy `?tab=wizard` still opens [[Dashboard-Overview|Overview]]. See [[Quick-Start-Checklist]].
-
----
-
-## When to open
-
-| If you need… | Open |
-|--------------|------|
-| Health grade, attention queue, where to look next | [[Dashboard-Overview|Overview]] |
-| TPS / lag / host right now | [[Live-Charts|Live]] |
-| Patterns, weekly digest, world pressure, config health, mod churn, storage trends | [[Insights]] |
-| Who is online, peaks, playtime directory, session activity | [[Session]] · [[Join-Clinic]] |
-| Last boot verdict and phases | [[Startup]] |
-| Fix inbox | [[Issues]] |
-| Crash groups and next steps | [[Crashes]] |
-| Lag proof from a profiler capture | [[Using-Spark-with-Watchtower|Spark]] |
-| Raw log files with filters | [[Logs]] |
-| Mod inventory, updates, conflicts | [[Mods]] |
-| Backup freshness and setup | [[Backups]] |
-| Commands, joins, lag, jobs timeline | [[Activity]] |
-| Poller health / next data pull | [[Sources]] |
-| Guides and troubleshooting | **Help Center** (this wiki) |
+| If you need | Open |
+|-------------|------|
+| The health picture, what to look at next | **Overview**, see [[Dashboard-Overview]] |
+| TPS (ticks per second), lag and host load right now | **Live**, see [[Live-Charts]] |
+| Patterns over days, the weekly digest, world pressure | **Insights**, see [[Insights]] |
+| Who is online, joins and leaves | **Players**, see [[Session]] and [[Join-Clinic]] |
+| The last boot and how long each phase took | **Startup**, see [[Startup]] |
+| The list of problems to fix | **Issues**, see [[Issues]] |
+| Crash groups and what to do about them | **Crashes**, see [[Crashes]] |
+| Proof of what caused lag | **Spark**, see [[Spark]] |
+| The raw server logs, with filters | **Logs**, see [[Logs]] |
+| Installed mods and updates | **Mods**, see [[Mods]] |
+| Whether backups are recent | **Backups**, see [[Backups]] |
+| How much disk is left and where it goes | **Storage**, see [[Storage-Page]] |
+| A timeline of commands, joins, lag and jobs | **Activity**, see [[Activity]] |
+| Whether WatchTower itself is collecting data | **Sources**, see [[Sources]] |
+| Guides and search | **Docs**, the **Help Center** |
 | Thresholds, retention, security, accounts | **Settings** |
 
 ---
 
 ## Monitor
 
-| Tab | One-line job | Guide |
-|-----|--------------|-------|
-| **Overview** | Mission control — grade, attention, teasers | [[Dashboard-Overview]] |
-| **Live** | Right-now ops console for tick and host signals | [[Live-Charts]] |
-| **Insights** | Patterns over a window — not the live second. Sub-views include Patterns, Configs, Mod changes, **World** (entity/chunk pressure), Storage, Digest | [[Insights]] · [[World-Pressure]] |
-| **Session** | Online roster, peaks, directory, **Session activity** (joins / leaves / pack-sync rejects) | [[Session]] · [[Join-Clinic]] |
-| **Startup** | Last boot, phases, history | [[Startup]] |
-
----
+| Page | Job |
+|------|-----|
+| **Overview** | Health grade, vitals, the attention queue and restart advice. |
+| **Live** | Real-time tick and host charts. |
+| **Insights** | Patterns over a window. Tabs: Overview, Incidents, Load, Schedule, World, Settings and Java flags, Digest. See [[World-Pressure]] for **World**. |
+| **Players** | The online roster, known players, and joins and leaves. |
+| **Startup** | The last boot's verdict, phases and history. |
 
 ## Triage
 
-| Tab | One-line job | Guide |
-|-----|--------------|-------|
-| **Issues** | Active fix inbox | [[Issues]] |
-| **Crashes** | Fingerprint groups + Fix / Evidence | [[Crashes]] |
-| **Spark** | Read `.sparkprofile` captures during lag | [[Using-Spark-with-Watchtower]] |
-| **Logs** | Browse server log files | [[Logs]] |
-
----
+| Page | Job |
+|------|-----|
+| **Issues** | The fix queue, with a recommended step for each issue. |
+| **Crashes** | Crash groups with fix steps and evidence. |
+| **Spark** | Reads Spark profiles taken during lag. Spark is a separate, optional mod, and this workspace is in alpha. |
+| **Logs** | Browse the server log files. |
 
 ## Ops
 
-| Tab | One-line job | Guide |
-|-----|--------------|-------|
-| **Mods** | Inventory, updates, conflicts, Modrinth, forensics | [[Mods]] |
-| **Mod Tree** | In development. The pack map is not open yet | Ops sidebar |
-| **Backups** | Freshness, archives, Step A/B checklist | [[Backups]] |
-| **Activity** | Timeline of commands, joins, lag, jobs | [[Activity]] |
-| **Sources** | Watching / Scanning / Support pollers | [[Sources]] |
+| Page | Job |
+|------|-----|
+| **Mods** | Inventory, pre-swap dependency checks, update pairing and Mod history. |
+| **Mod Tree** | Not in the sidebar. Not ready in this version. |
+| **Backups** | Backup freshness, archives and disk runway. |
+| **Storage** | Free disk space, how long it lasts, and a list or map of where the space goes. See [[Storage-Page]]. |
+| **Activity** | Timeline of commands, joins, lag and jobs. |
+| **Sources** | Whether Watching and Scanning are fresh. |
 
-> **Name clash:** Ops **Sources** = poller health. Spark → **Sources** = which mod owns profile time. Different places.
+**Sources** appears in two places. The **Sources** page under Ops shows the health of WatchTower's own data collection. The **Mod Sources** tab inside **Spark** shows which mod owns profile time.
 
----
+## System
 
-## System — Help Center
+| Page | Job |
+|------|-----|
+| **Docs** | The Help Center: these guides, with search. |
+| **Settings** | Panels listed below. |
 
-| Tab / tool | Job |
-|------------|-----|
-| **Help Center** | Guides, search, Support pack shortcut |
-| Theme / Collapse | Rail **Customize** popover (Light / Dark / Black / System + accent) and rail width |
-| **Settings** | General (incl. Appearance), Monitoring, Backups, Alerts, Security, Accounts, Audit log, Integrations, About |
-
-**Settings panels:** General (Appearance + dashboard prefs) · Monitoring · Backups · Alerts · Security · Accounts · Audit log · Integrations · About (`?tab=settings&panel=<id>`). Appearance theme/accent syncs per signed-in account. Accounts is owner-only; Audit log is owner/admin. See [[Accounts-And-Audit-Log]].
+A **Kit** page exists in development builds only. It is not part of the product and these guides do not cover it.
 
 ---
 
-## Related
+## Settings tabs
 
-- [[Understanding-Data-Sources]] — Watching vs Scanning vs Support
-- [[Troubleshooting]] — symptom → tab
-- [[Dashboard-Overview]] — first stop after login
+**Settings** has these tabs: General, Appearance, Monitoring, Backups, Storage, **Data kept**, Internet use, Alerts, **Security & 2FA**, Integrations, Accounts, Audit Log and About. Each tab has its own address, `?tab=settings&panel=<id>`.
+
+Accounts is for the owner. The audit log is for the owner and admins. See [[Accounts-And-Audit-Log]]. Settings that live in a file are listed on [[Configuration]].
+
+**Appearance** is one list of rows in three groups: **Colours and font**, **Reading and motion** and **Times**.
+
+**About** has three cards. **WatchTower** shows the version and has its own **Check now** for a new release. **Rulebook** has its own **Check now**. **This server** shows facts such as the host panel, which reads "None, started by a script or service", "Pterodactyl, detected" or "AMP (you chose)".
+
+---
+
+## Side rail and top bar
+
+The side rail lists the pages above in their groups. At the bottom it shows your account name and role, a **Sign out** button, and the server's uptime. A theme button there opens a popover with Dark, Black, Light and Auto, and a choice of accent. The rail collapses to icons with the toggle at the left of the top bar.
+
+The top bar shows, from left to right:
+
+| Item | What it does |
+|------|--------------|
+| Breadcrumb | The group and the page you are on. |
+| Clock | The current date and time. |
+| **Watching · N open** | A dot that is green while live data arrives, and the number of open issues. |
+| **Inbox** | Crash groups nobody has reviewed and update notices. Select one to jump to it. |
+| **Support Pack** | Opens **Compose Support Bundle**. See [[Build-a-Support-Pack]]. |
+
+First-run setup is not a page. It opens full screen after your first sign-in. See [[Quick-Start-Checklist]].
+
+---
+
+## See also
+
+- [[Understanding-Data-Sources]] for what Watching and Scanning mean.
+- [[Glossary]] for the terms the pages use.
+- [[Troubleshooting]] to start from a symptom.

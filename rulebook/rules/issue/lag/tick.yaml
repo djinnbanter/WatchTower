@@ -1,0 +1,22 @@
+# An open lag incident is critical or an error. This is the old live check TICK_LAG. Only one lag row is open at a
+# time: when the worst open incident changes level, the other lag row is closed as superseded.
+id: issue.lag.tick
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: lag.open
+      above: 0
+    - fact: lag.critical
+      equals: true
+    - fact: lag.summary
+      present: true
+result:
+  severity: critical
+  link: live
+text:
+  title: Tick lag detected (critical)
+  summary: "{lag.summary}"

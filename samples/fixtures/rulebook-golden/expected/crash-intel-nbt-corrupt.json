@@ -1,0 +1,49 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "host_resource",
+      "details": {},
+      "failureKind": "world_nbt_corrupt",
+      "fixHints": [
+        "Stop the server and copy the whole world folder. Then find the file name in the lines around the error. If it is a region file (.mca), restore that file from a backup. If it is under playerdata, restore only that player's file. If it is level.dat, use level.dat_old.",
+        "If you have no backup, removing a bad region file makes the game rebuild that area, and builds in it are lost.",
+        "Check disk health; ZLIB/EOF errors often mean incomplete writes."
+      ],
+      "primaryModId": null,
+      "stallModId": null,
+      "suspectModId": null
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Stop the server and copy the whole world folder. Then find the file name in the lines around the error. If it is a region file (.mca), restore that file from a backup. If it is under playerdata, restore only that player's file. If it is level.dat, use level.dat_old.",
+        "If you have no backup, removing a bad region file makes the game rebuild that area, and builds in it are lost.",
+        "Check disk health; ZLIB/EOF errors often mean incomplete writes."
+      ],
+      "likelyCause": "Corrupt world data",
+      "manualReview": false,
+      "plainEnglish": "World or chunk NBT data looks corrupt (ZLIB/EOF while loading). Restore the affected region from a backup."
+    },
+    "parsed_report": {
+      "description": "Loading NBT data",
+      "exception": "java.io.EOFException: Unexpected end of ZLIB input stream",
+      "root_exception": "java.io.EOFException: Unexpected end of ZLIB input stream",
+      "summary": "Loading NBT data"
+    }
+  },
+  "case": "crash-intel-nbt-corrupt",
+  "kind": "crash_report",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

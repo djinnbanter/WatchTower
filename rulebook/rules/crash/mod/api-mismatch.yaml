@@ -1,0 +1,20 @@
+# A method, a field or a type is not what the code expects. The text does not say that two mods are in it: the stack may
+# prove one mod, the game or Java itself. Two proven mods are said by the crash row. A ClassCastException between two java.* classes is a plain bug, so it is left out.
+# The regex engine has no lookahead, so "not under java." is written as a prefix check.
+# Not a kind: the result has no type and the classifier keeps its own kind.
+id: crash.mod.api-mismatch
+shows_on: crashes
+priority: 65
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.text.scan
+  regex: 'java\.lang\.(?:NoSuchMethodError|NoSuchFieldError|AbstractMethodError|IncompatibleClassChangeError)\b|java\.lang\.ClassCastException: class (?:[^j\s]|j[^a\s]|ja[^v\s]|jav[^a\s]|java[^.\s])[\w$.]* cannot be cast'
+result:
+  confidence: high
+text:
+  summary: A piece of code does not fit the class it uses. A method, a field or a type is not what it expects.
+tests:
+  - must_match: [crash-mod-api-mismatch-method, crash-mod-api-mismatch-field, crash-mod-api-mismatch-cast]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-api-mismatch-java-cast]

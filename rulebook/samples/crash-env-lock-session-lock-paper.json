@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod"
+    ],
+    "crash.text.scan": [
+      "java.lang.IllegalStateException: net.minecraft.util.SessionLock$ExceptionWorldConflict: /mnt/server/world/session.lock: already locked (possibly by other Minecraft instance?)"
+    ]
+  }
+}

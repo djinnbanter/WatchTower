@@ -23,8 +23,8 @@ class CrashReviewProjectionTest {
         assertEquals(1, CrashReviewProjection.unreviewedFiles(files, acks));
         assertEquals(2, CrashReviewProjection.unreviewedGroups(
                 List.of(List.of("crash-a.txt", "crash-b.txt"), List.of("crash-c.txt")), acks));
-        assertEquals("Healthy", StatusProjection.project(new com.google.gson.JsonArray(), 0, false).gradeWord());
-        assertEquals("Critical", StatusProjection.project(new com.google.gson.JsonArray(), 1, false).gradeWord());
+        assertEquals("Healthy", StatusRows.of(new com.google.gson.JsonArray(), 0, false).gradeWord());
+        assertEquals("Critical", StatusRows.of(new com.google.gson.JsonArray(), 1, false).gradeWord());
     }
 
 }

@@ -2,10 +2,12 @@ package dev.mcstatus.watchtower.core.ops;
 
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
 
+import dev.mcstatus.watchtower.core.storage.StorageHandles;
+import dev.mcstatus.watchtower.core.storage.SwappableStores.Kind;
+
 import java.nio.file.Path;
-import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Logger;
 
 /**
  * Hands out the {@link OpsStore} for an ops-cache path. With nothing bound that is a {@link JsonOpsStore} on the
@@ -13,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class OpsStores {
 
-    private static final Map<String, OpsStore> BOUND = new ConcurrentHashMap<>();
+    private static final Logger LOG = Logger.getLogger(OpsStores.class.getName());
 
     private OpsStores() {
     }
@@ -26,8 +28,20 @@ public final class OpsStores {
         if (opsCachePath == null) {
             return new JsonOpsStore(null, statePath);
         }
-        OpsStore bound = BOUND.get(key(opsCachePath));
-        return bound != null ? bound : new JsonOpsStore(opsCachePath, statePath);
+        OpsStore bound = StorageHandles.at(Kind.OPS, opsCachePath, OpsStore.class);
+        if (bound == null) {
+            return new JsonOpsStore(opsCachePath, statePath);
+        }
+        return statePath == null ? withoutCounter(bound) : bound;
+    }
+
+    /**
+     * {@code bound} without the state-file counter: a SQLite store or a memory store that counts through state
+     * gives its no-counter twin; any other store is returned as it is (each store answers for itself). A view that
+     * already has no counter, or a store that never had one, comes back unchanged.
+     */
+    public static OpsStore withoutCounter(OpsStore bound) {
+        return bound instanceof CounterSwitchable switchable ? switchable.withoutCounter() : bound;
     }
 
     /** The store for a server's standard ops-cache and state files. */
@@ -40,20 +54,38 @@ public final class OpsStores {
         return at(WatchtowerFiles.opsCache(serverDir), statePath);
     }
 
+    /** A server's standard ops-cache file. The storage handle files its ops slot under this path. */
+    public static Path serverFile(Path serverDir) {
+        return WatchtowerFiles.opsCache(serverDir);
+    }
+
+    /**
+     * A JSON ops store on a server's standard ops-cache and state files: what an unbound handle slot forwards to.
+     * It ignores any binding.
+     */
+    public static OpsStore jsonForServer(Path serverDir) {
+        return new JsonOpsStore(WatchtowerFiles.opsCache(serverDir), WatchtowerFiles.state(serverDir));
+    }
+
     /** Makes {@link #at} return {@code store} for {@code opsCachePath}. Replaces an earlier binding. */
     public static void bind(Path opsCachePath, OpsStore store) {
         Objects.requireNonNull(opsCachePath, "opsCachePath");
         Objects.requireNonNull(store, "store");
-        BOUND.put(key(opsCachePath), store);
+        StorageHandles.bind(Kind.OPS, opsCachePath, store, LOG, "An ops");
+    }
+
+    /** {@link #bind} for a server's standard ops-cache path, the one {@link #forServer} looks up. */
+    public static void bindServer(Path serverDir, OpsStore store) {
+        bind(WatchtowerFiles.opsCache(serverDir), store);
+    }
+
+    public static void unbindServer(Path serverDir) {
+        unbind(WatchtowerFiles.opsCache(serverDir));
     }
 
     /** Removes the binding for {@code opsCachePath}, if any. */
     public static void unbind(Path opsCachePath) {
         Objects.requireNonNull(opsCachePath, "opsCachePath");
-        BOUND.remove(key(opsCachePath));
-    }
-
-    private static String key(Path path) {
-        return path.toAbsolutePath().normalize().toString();
+        StorageHandles.unbind(Kind.OPS, opsCachePath);
     }
 }

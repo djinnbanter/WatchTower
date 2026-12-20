@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "examplemod",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "Mod othermod requires examplemod 2.0 or above\nCurrently, examplemod is not installed"
+    ],
+    "crash.text.failure": [
+      "Mod othermod requires examplemod 2.0 or above\nCurrently, examplemod is not installed"
+    ]
+  }
+}

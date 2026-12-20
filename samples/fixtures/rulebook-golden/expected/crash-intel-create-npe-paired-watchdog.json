@@ -1,0 +1,63 @@
+{
+  "allowed_diffs": [
+    "external_kill is missing in the DR classifier",
+    "ABNORMAL_STOP severity differs between Java and DR",
+    "SERVER_DOWN meaning differs between Java and DR",
+    "NO_LOG_ACTIVITY exists in DR only",
+    "DR has no class index"
+  ],
+  "answer": {
+    "classification": {
+      "category": "host_resource",
+      "details": {},
+      "failureKind": "watchdog",
+      "fixHints": [
+        "Read the watchdog thread dump. The stuck stack names the hang (mod, worldgen or farm). Run a Spark profile (/spark profiler) or look at the server thread in the dump to see what the tick was doing.",
+        "If the dump shows saving or disk calls, check free disk space and disk speed. If it shows garbage collection, check memory (Insights). If it shows nothing in the game, the host may have paused or throttled the machine. Pause Chunky, Distant Horizons or a map render only if they appear in the dump.",
+        "Do not set max-tick-time to -1. It hides the stop and the server can freeze instead. If MSPT was high, reduce simulation distance or find chunk loaders and rogue entities."
+      ],
+      "primaryModId": "create",
+      "stallModId": null,
+      "suspectModId": "create"
+    },
+    "narrative": {
+      "confidence": "high",
+      "fixHints": [
+        "Read the watchdog thread dump. The stuck stack names the hang (mod, worldgen or farm). Run a Spark profile (/spark profiler) or look at the server thread in the dump to see what the tick was doing.",
+        "If the dump shows saving or disk calls, check free disk space and disk speed. If it shows garbage collection, check memory (Insights). If it shows nothing in the game, the host may have paused or throttled the machine. Pause Chunky, Distant Horizons or a map render only if they appear in the dump.",
+        "Do not set max-tick-time to -1. It hides the stop and the server can freeze instead. If MSPT was high, reduce simulation distance or find chunk loaders and rogue entities."
+      ],
+      "likelyCause": "Server hung",
+      "manualReview": false,
+      "plainEnglish": "The main server thread stopped responding for ~60s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod."
+    },
+    "parsed_report": {
+      "description": "Watching Server",
+      "exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+      "primary_mod_id": "create",
+      "root_exception": "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds (should be max 0.05)",
+      "stack_frames": [
+        {
+          "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ContraptionCollision.tick",
+          "mod_id": "create",
+          "source": "ContraptionCollision.java:42"
+        },
+        {
+          "method": "TRANSFORMER/create@6.0.10/com.simibubi.create.content.contraptions.ControlledContraptionEntity.tick",
+          "mod_id": "create",
+          "source": "ControlledContraptionEntity.java:88"
+        }
+      ],
+      "summary": "Watching Server",
+      "watchdog_tick_ms": 60000
+    }
+  },
+  "case": "crash-intel-create-npe-paired-watchdog",
+  "kind": "crash_report",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

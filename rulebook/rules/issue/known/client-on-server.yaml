@@ -1,0 +1,30 @@
+# The log shows a mod loading a client-only Minecraft class on the server. This comes from the known-issue entry
+# client-on-server (rulebook/lists/log-known-issues.yaml), so the server may be running with the line caught, or it
+# may have stopped; the crash rule crash.mod.client-on-server covers the stop. One row per mod.
+id: issue.known.client-on-server
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.client-on-server
+    - fact: silent_fail.mod
+      present: true
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: warning
+  key_suffix: [silent_fail.location]
+text:
+  title: A client-only class was loaded on the server
+  summary: A mod tried to load a client-only Minecraft class on the server.
+  fix_steps:
+    - "The server tried to load a client-only Minecraft class for mod {silent_fail.mod}. Back up the server first. If it is a client-only mod, remove it from the server `mods/` folder and keep it on players' computers."
+    - "If it is meant to run on servers, its author has a bug: check its page for a fixed version."

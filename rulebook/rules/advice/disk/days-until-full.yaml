@@ -1,0 +1,20 @@
+# The disk is filling and still has free space, so the days until full are free space over the fill rate. The lowest rank: it answers whenever a fill rate is known and nothing above applies.
+id: advice.disk.days-until-full
+shows_on: advice
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: disk_projection.fill_rate_gb_per_day
+  present: true
+result:
+  verdict: filling
+  severity: info
+  data:
+    family: disk
+    reason: days
+text_id: text.advice.disk.days_until_full
+text:
+  title: Disk is filling
+  summary: Free disk space is falling, and the days until full are worked out from the fill rate.

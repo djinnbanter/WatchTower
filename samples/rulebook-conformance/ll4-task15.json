@@ -1,0 +1,2158 @@
+{
+ "note": "LL4 final review: one crash owner for every row, host errors, one row per error, chat raises nothing. Read by ll4Task15.test.mjs and Ll4Task15Test.java; the cases also by Ll4Task11Test.java.",
+ "installed": [
+  "alphamod",
+  "betamod"
+ ],
+ "cases": [
+  {
+   "id": "strangerFrameReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat com.earth2me.essentials.Foo.bar(Foo.java:3) ~[Essentials-2.jar:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "strangerFrameLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat com.earth2me.essentials.Foo.bar(Foo.java:3) ~[Essentials-2.jar:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "commandOfAPluginReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\norg.bukkit.command.CommandException: Unhandled exception executing command foo in plugin Essentials v2\n\tat org.bukkit.command.PluginCommand.execute(PluginCommand.java:47) ~[x.jar:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\nCaused by: java.lang.NullPointerException: boom\n\tat com.earth2me.essentials.Foo.bar(Foo.java:3) ~[Essentials-2.jar:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "commandOfAPluginLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "org.bukkit.command.CommandException: Unhandled exception executing command foo in plugin Essentials v2",
+    "\tat org.bukkit.command.PluginCommand.execute(PluginCommand.java:47) ~[x.jar:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "Caused by: java.lang.NullPointerException: boom",
+    "\tat com.earth2me.essentials.Foo.bar(Foo.java:3) ~[Essentials-2.jar:?]",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "maskedIdReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/al****@1.0/com.al****.A.b(X.java:1) ~[al****-1.0.jar%23300!/:?]\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "maskedIdLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/al****@1.0/com.al****.A.b(X.java:1) ~[al****-1.0.jar%23300!/:?]",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "betamod"
+   ]
+  },
+  {
+   "id": "methodAMixinAddedReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.alphamod$helper(Level.java:5)\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "methodAMixinAddedLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.alphamod$helper(Level.java:5)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "methodAMixinAddedAboveAnotherMod",
+   "kind": "report",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ],
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.alphamod$helper(Level.java:5)\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n"
+  },
+  {
+   "id": "methodAnUnknownMixinAddedReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.gammamod$helper(Level.java:5)\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "methodAnUnknownMixinAddedLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.gammamod$helper(Level.java:5)",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "plainModFrame",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod",
+   "says": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "handlerInTheClassOfAnotherReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/betamod@1.0/com.betamod.B.handler$zzz000$alphamod$onTick(B.java:5)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "handlerInTheClassOfAnotherLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.handler$zzz000$alphamod$onTick(B.java:5)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "handlerInTheClassOfAnotherAboveIt",
+   "kind": "report",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ],
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/betamod@1.0/com.betamod.B.handler$zzz000$alphamod$onTick(B.java:5)\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n"
+  },
+  {
+   "id": "handlerOfAModThatIsNotLoadedReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/betamod@1.0/com.betamod.B.handler$zzz000$gammamod$onTick(B.java:5)\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "betamod",
+    "gammamod"
+   ]
+  },
+  {
+   "id": "handlerOfAModThatIsNotLoadedLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.handler$zzz000$gammamod$onTick(B.java:5)",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "betamod",
+    "gammamod"
+   ]
+  },
+  {
+   "id": "methodAddedToTheClassOfAnotherReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/betamod@1.0/com.betamod.B.alphamod$helper(Entity.java:5)\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "methodAddedToTheClassOfAnotherLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.alphamod$helper(Entity.java:5)",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "noSpaceReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: No space left on device\n\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.disk-full",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "disk",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "noSpaceLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: No space left on device",
+    "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.disk-full",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "disk",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "noSpaceWindowsReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: There is not enough space on the disk\n\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.disk-full",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "disk",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "noSpaceWindowsLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: There is not enough space on the disk",
+    "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.disk-full",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "disk",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "accessDeniedReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.nio.file.AccessDeniedException: /srv/world/a.dat\n\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "permission",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "accessDeniedLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.nio.file.AccessDeniedException: /srv/world/a.dat",
+    "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "permission",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "permissionDeniedReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.FileNotFoundException: /srv/world/a.dat (Permission denied)\n\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "permission",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "permissionDeniedLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.FileNotFoundException: /srv/world/a.dat (Permission denied)",
+    "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "permission",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "tooManyFilesReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: Too many open files\n\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.open-files",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "open files",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "tooManyFilesLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: Too many open files",
+    "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.open-files",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "open files",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "readOnlyTextReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.nio.file.FileSystemException: /srv/world/a.dat: Read-only file system\n\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "read-only",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "readOnlyTextLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.nio.file.FileSystemException: /srv/world/a.dat: Read-only file system",
+    "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "says": [
+    "read-only",
+    "ack up the server"
+   ],
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "readOnlyWithNoMessageReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.nio.file.ReadOnlyFileSystemException\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "readOnlyWithNoMessageLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.nio.file.ReadOnlyFileSystemException",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "noSpaceAsACauseReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.RuntimeException: could not save\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\nCaused by: java.io.IOException: No space left on device\n\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.disk-full",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "noSpaceAsACauseLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.RuntimeException: could not save",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "Caused by: java.io.IOException: No space left on device",
+    "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.disk-full",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "pdate",
+    "emove",
+    "mod JAR",
+    "jar may be",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "unknownHostReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.net.UnknownHostException: api.example.invalid\n\tat java.base/java.net.InetAddress.getAllByName(InetAddress.java:1)\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "unknownHostLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.net.UnknownHostException: api.example.invalid",
+    "\tat java.base/java.net.InetAddress.getAllByName(InetAddress.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "wordsOfAModReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.IllegalStateException: No space left in the tank\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "notRule": "crash.host.disk-full",
+   "primary": "alphamod"
+  },
+  {
+   "id": "wordsOfAModLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.IllegalStateException: No space left in the tank",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "notRule": "crash.host.disk-full",
+   "primary": "alphamod"
+  },
+  {
+   "id": "accessDeniedWordsOfAModReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.SecurityException: access denied to the claim\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "notRule": "crash.host.file-access",
+   "primary": "alphamod"
+  },
+  {
+   "id": "accessDeniedWordsOfAModLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.SecurityException: access denied to the claim",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "notRule": "crash.host.file-access",
+   "primary": "alphamod"
+  },
+  {
+   "id": "gzipOfTheWorldReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Loading NBT data\n\njava.util.zip.ZipException: Not in GZIP format\n\tat java.base/java.util.zip.GZIPInputStream.readHeader(GZIPInputStream.java:1)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.nbt.NbtIo.readCompressed(NbtIo.java:1)\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.world.data-file-corrupt",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "mod JAR",
+    "jar may be"
+   ]
+  },
+  {
+   "id": "outOfMemoryAtTheBoot",
+   "kind": "log",
+   "primary": null,
+   "kindOf": "host_resource",
+   "saysNot": [
+    "alphamod"
+   ],
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:20.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.OutOfMemoryError: Java heap space",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}"
+   ]
+  },
+  {
+   "id": "noSpaceAtTheBoot",
+   "kind": "log",
+   "primary": null,
+   "rule": "crash.host.disk-full",
+   "saysNot": [
+    "alphamod"
+   ],
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:20.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.io.IOException: No space left on device",
+    "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}"
+   ]
+  },
+  {
+   "id": "gzipOfSomethingReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.util.zip.ZipException: Not in GZIP format\n\tat java.base/java.util.zip.GZIPInputStream.readHeader(GZIPInputStream.java:1)\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "notRule": "crash.world.data-file-corrupt",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "mod JAR",
+    "jar may be",
+    "ownload"
+   ]
+  },
+  {
+   "id": "gzipOfSomethingLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.util.zip.ZipException: Not in GZIP format",
+    "\tat java.base/java.util.zip.GZIPInputStream.readHeader(GZIPInputStream.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "notRule": "crash.world.data-file-corrupt",
+   "primary": null,
+   "saysNot": [
+    "alphamod",
+    "mod JAR",
+    "jar may be",
+    "ownload"
+   ]
+  },
+  {
+   "id": "castInsideOneModReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.ClassCastException: class com.alphamod.X cannot be cast to class com.alphamod.Y\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "summaryNot": [
+    "Two mods do not fit",
+    "Update both"
+   ]
+  },
+  {
+   "id": "castInsideOneModLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.ClassCastException: class com.alphamod.X cannot be cast to class com.alphamod.Y",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "summaryNot": [
+    "Two mods do not fit",
+    "Update both"
+   ]
+  },
+  {
+   "id": "missingGameMethodReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoSuchMethodError: 'void net.minecraft.world.level.Level.foo(int)'\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "summaryNot": [
+    "Two mods do not fit",
+    "Update both"
+   ]
+  },
+  {
+   "id": "missingGameMethodLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NoSuchMethodError: 'void net.minecraft.world.level.Level.foo(int)'",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "summaryNot": [
+    "Two mods do not fit",
+    "Update both"
+   ]
+  },
+  {
+   "id": "missingJavaMethodReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoSuchMethodError: 'java.util.List java.util.stream.Stream.toList()'\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "summaryNot": [
+    "Two mods do not fit",
+    "Update both"
+   ]
+  },
+  {
+   "id": "missingJavaMethodLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NoSuchMethodError: 'java.util.List java.util.stream.Stream.toList()'",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "summaryNot": [
+    "Two mods do not fit",
+    "Update both"
+   ]
+  },
+  {
+   "id": "castNoModCanBeToldReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.ClassCastException: class com.alphamod.X cannot be cast to class com.betamod.Y\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "summaryNot": [
+    "Two mods do not fit",
+    "Update both"
+   ]
+  },
+  {
+   "id": "castNoModCanBeToldLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.ClassCastException: class com.alphamod.X cannot be cast to class com.betamod.Y",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "summaryNot": [
+    "Two mods do not fit",
+    "Update both"
+   ]
+  },
+  {
+   "id": "accessTransformerLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.loading.LoadingModList/]: Access transformer file META-INF/a.cfg provided by mod alphamod does not exist!",
+    "[01Dec2026 10:00:06.000] [main/ERROR] [net.neoforged.fml.loading.ModLoader/]: Mod loading has failed"
+   ],
+   "saysNot": [
+    "damaged",
+    "ownload"
+   ]
+  },
+  {
+   "id": "accessTransformerReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.IllegalStateException: Access transformer file META-INF/a.cfg provided by mod alphamod does not exist!\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "summaryNot": [
+    "damaged",
+    "ownload"
+   ],
+   "saysNot": [
+    "damaged",
+    "ownload"
+   ]
+  },
+  {
+   "id": "tickingEntity",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Ticking entity\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod",
+   "summaryNot": [
+    "remove",
+    "replace"
+   ]
+  },
+  {
+   "id": "tickingBlock",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Ticking block entity\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod",
+   "summaryNot": [
+    "remove",
+    "replace"
+   ]
+  },
+  {
+   "id": "outOfMemoryReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.OutOfMemoryError: Java heap space\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "outOfMemoryLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.OutOfMemoryError: Java heap space",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "webAnswerReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "webAnswerLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: Server returned HTTP response code: 403 for URL: https://x.example/z Access is denied",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "permissionOfAPlayerReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: permission denied for player to edit plot\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "permissionOfAPlayerLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: permission denied for player to edit plot",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "wordsBeforeTheWordsReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: plot 5: Permission denied\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "wordsBeforeTheWordsLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: plot 5: Permission denied",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "programThatMayNotStartReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "programThatMayNotStartLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": error=13, Permission denied",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "programThatMayNotStartNewJavaReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": Exec failed, error: 13 (Permission denied)\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "programThatMayNotStartNewJavaLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: Cannot run program \"/tmp/x/ffmpeg\": Exec failed, error: 13 (Permission denied)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "inotifyLimitReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: User limit of inotify instances reached or too many open files\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "inotifyLimitLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: User limit of inotify instances reached or too many open files",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "spaceInTheMiddleReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: No space left on device for another backpack\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "spaceInTheMiddleLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: No space left on device for another backpack",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "filesInTheMiddleReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: Too many open files (limit of the plot)\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "filesInTheMiddleLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: Too many open files (limit of the plot)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "had no permission",
+    "owns the server folder",
+    "disk has no free space",
+    "open-file limit",
+    "alphamod"
+   ]
+  },
+  {
+   "id": "permissionAloneReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.IOException: Permission denied\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "permissionAloneLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.IOException: Permission denied",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "accessOnWindowsReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.FileNotFoundException: C:/srv/a.dat (Access is denied)\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "accessOnWindowsLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.FileNotFoundException: C:/srv/a.dat (Access is denied)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.file-access",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "openFilesOfAPathReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.io.FileNotFoundException: /srv/a.dat (Too many open files)\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.open-files",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "openFilesOfAPathLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.io.FileNotFoundException: /srv/a.dat (Too many open files)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.open-files",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "openFilesOfAFileSystemReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.nio.file.FileSystemException: /srv/a.dat: Too many open files\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.open-files",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "openFilesOfAFileSystemLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.nio.file.FileSystemException: /srv/a.dat: Too many open files",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.open-files",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "noSpaceOfAPathReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.nio.file.FileSystemException: /srv/a.dat: No space left on device\n\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.host.disk-full",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "noSpaceOfAPathLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.nio.file.FileSystemException: /srv/a.dat: No space left on device",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "rule": "crash.host.disk-full",
+   "kindOf": "host_resource",
+   "primary": null,
+   "saysNot": [
+    "alphamod"
+   ]
+  },
+  {
+   "id": "addedMethodAloneReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.alphamod$foo(Entity.java:5)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod"
+  },
+  {
+   "id": "addedMethodAloneLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.alphamod$foo(Entity.java:5)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": "alphamod"
+  },
+  {
+   "id": "addedMethodAboveAnotherModReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.alphamod$foo(Entity.java:5)\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "addedMethodAboveAnotherModLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.alphamod$foo(Entity.java:5)",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "methodAddedToTheClassOfAnotherAloneReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/betamod@1.0/com.betamod.B.alphamod$helper(Entity.java:5)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "methodAddedToTheClassOfAnotherAloneLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.alphamod$helper(Entity.java:5)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": "alphamod",
+   "saysNot": [
+    "betamod"
+   ]
+  },
+  {
+   "id": "unknownAddedMethodAloneReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.gammamod$foo(Entity.java:5)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "gammamod"
+   ]
+  },
+  {
+   "id": "unknownAddedMethodAloneLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.gammamod$foo(Entity.java:5)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "gammamod"
+   ]
+  },
+  {
+   "id": "unknownAddedMethodAbovePlainFrameReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.gammamod$foo(Entity.java:5)\n\tat com.beta.Other.run(Other.java:3)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null,
+   "saysNot": [
+    "gammamod"
+   ]
+  },
+  {
+   "id": "unknownAddedMethodAbovePlainFrameLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.gammamod$foo(Entity.java:5)",
+    "\tat com.beta.Other.run(Other.java:3)",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null,
+   "saysNot": [
+    "gammamod"
+   ]
+  },
+  {
+   "id": "compilerMethodOfAModReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NullPointerException: boom\n\tat TRANSFORMER/betamod@1.0/com.betamod.B.alphamod$lambda$0(Entity.java:5)\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": null
+  },
+  {
+   "id": "compilerMethodOfAModLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.alphamod$lambda$0(Entity.java:5)",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": null
+  },
+  {
+   "id": "missingMethodFromAnAddedMethodReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.NoSuchMethodError: 'void com.betamod.Api.call()'\n\tat TRANSFORMER/betamod@1.0/com.betamod.B.alphamod$helper(Entity.java:5)\n\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "primary": "alphamod"
+  },
+  {
+   "id": "missingMethodFromAnAddedMethodLog",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NoSuchMethodError: 'void com.betamod.Api.call()'",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.B.alphamod$helper(Entity.java:5)",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "done": true,
+   "primary": "alphamod"
+  },
+  {
+   "id": "javaVersionAboveTheFatalLine",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly"
+   ],
+   "done": false,
+   "primary": "alphamod",
+   "rule": "crash.platform.mismatch",
+   "kindOf": "platform_mismatch",
+   "says": [
+    "needs a newer Java",
+    "Java 25",
+    "Java 21",
+    "Back up the server first.",
+    "Java version of the server"
+   ],
+   "saysNot": [
+    "pdate",
+    "emove",
+    "older mod build",
+    "older build"
+   ]
+  },
+  {
+   "id": "javaVersionAsACauseAbove",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.RuntimeException: boom",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)",
+    "Caused by: java.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly"
+   ],
+   "done": false,
+   "primary": "alphamod",
+   "rule": "crash.platform.mismatch",
+   "kindOf": "platform_mismatch",
+   "says": [
+    "needs a newer Java",
+    "Java 25",
+    "Java 21",
+    "Back up the server first.",
+    "Java version of the server"
+   ],
+   "saysNot": [
+    "pdate",
+    "emove",
+    "older mod build",
+    "older build"
+   ]
+  },
+  {
+   "id": "javaVersionInTheBlock",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly",
+    "[01Dec2026 10:00:08.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)"
+   ],
+   "done": false,
+   "rule": "crash.platform.mismatch",
+   "kindOf": "platform_mismatch",
+   "says": [
+    "needs a newer Java",
+    "Java 25",
+    "Java 21",
+    "Back up the server first.",
+    "Java version of the server"
+   ],
+   "saysNot": [
+    "pdate",
+    "emove",
+    "older mod build",
+    "older build"
+   ]
+  },
+  {
+   "id": "javaVersionReport",
+   "kind": "report",
+   "text": "---- Minecraft Crash Report ----\n\nTime: 2026-12-01 10:00:00\nDescription: Exception in server tick loop\n\njava.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0\n\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n-----\n\n-- System Details --\nDetails:\n\tMinecraft Version: 1.21.1\n\tType: Dedicated Server (map_server.txt)\n",
+   "rule": "crash.platform.mismatch",
+   "kindOf": "platform_mismatch",
+   "says": [
+    "needs a newer Java",
+    "Java 25",
+    "Java 21",
+    "Back up the server first.",
+    "Java version of the server"
+   ],
+   "saysNot": [
+    "pdate",
+    "emove",
+    "older mod build",
+    "older build"
+   ]
+  },
+  {
+   "id": "javaVersionOfAnotherMod",
+   "kind": "log",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- betamod (betamod) has failed to load correctly"
+   ],
+   "done": false,
+   "primary": "betamod",
+   "notRule": "crash.platform.mismatch",
+   "saysNot": [
+    "newer Java"
+   ]
+  }
+ ],
+ "oneRow": [
+  {
+   "id": "config-too-early",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly",
+    "[01Dec2026 10:00:08.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "known": "config-too-early"
+  },
+  {
+   "id": "client-on-server",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+    "\tat net.neoforged.neoforge.x.RuntimeDistCleaner.processClassWithFlags(R.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly",
+    "[01Dec2026 10:00:08.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+    "\tat net.neoforged.neoforge.x.RuntimeDistCleaner.processClassWithFlags(R.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "known": "client-on-server"
+  },
+  {
+   "id": "java-version",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- alphamod (alphamod) has failed to load correctly",
+    "[01Dec2026 10:00:08.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)"
+   ],
+   "known": "java-version"
+  },
+  {
+   "id": "oom-metaspace",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.OutOfMemoryError: Metaspace",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: This crash report has been saved to: /srv/x/crash-reports/crash-1.txt"
+   ],
+   "known": "oom-metaspace"
+  },
+  {
+   "id": "configAtTheFatalLine",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:20.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "known": "config-too-early"
+  },
+  {
+   "id": "metaspaceAtTheBoot",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:20.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.OutOfMemoryError: Metaspace",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}"
+   ],
+   "known": "oom-metaspace"
+  },
+  {
+   "id": "failedModInALongerList",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- betamod (betamod) has failed to load correctly",
+    "\t- alphamod (alphamod) has failed to load correctly"
+   ],
+   "known": "config-too-early"
+  }
+ ],
+ "stays": [
+  {
+   "id": "survivedConfig",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\""
+   ],
+   "known": "config-too-early"
+  },
+  {
+   "id": "survivedClientClass",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:12.000] [Server thread/ERROR] [x/]: failed",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+    "\tat net.neoforged.neoforge.x.RuntimeDistCleaner.processClassWithFlags(R.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:21.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server"
+   ],
+   "known": "client-on-server"
+  },
+  {
+   "id": "anotherCrashLater",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:12.000] [Server thread/ERROR] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:13.000] [Server thread/INFO] [x/]: hi",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server"
+   ],
+   "known": "config-too-early"
+  },
+  {
+   "id": "survivedThenAnotherBootCrashed",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:12.000] [Server thread/ERROR] [x/]: failed",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:21.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server",
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:20.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(X.java:1) ~[server.jar%23200!/:?] {re:mixin}",
+    "[01Dec2026 10:00:21.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server"
+   ],
+   "known": "config-too-early"
+  },
+  {
+   "id": "failedModAndNoFatalLine",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER",
+    "\tat net.neoforged.neoforge.x.RuntimeDistCleaner.processClassWithFlags(R.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "known": "client-on-server"
+  },
+  {
+   "id": "twoAppenders",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:12.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583)",
+    "[01Dec2026 10:00:12.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583)",
+    "[01Dec2026 10:00:21.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server"
+   ],
+   "known": "handler-error",
+   "count": 1
+  },
+  {
+   "id": "twoErrors",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:12.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583)",
+    "[01Dec2026 10:00:12.050] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583)",
+    "[01Dec2026 10:00:21.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server"
+   ],
+   "known": "handler-error",
+   "count": 2
+  },
+  {
+   "id": "twoErrorsApart",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:12.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583)",
+    "[01Dec2026 10:00:12.000] [Server thread/INFO] [x/]: hi",
+    "[01Dec2026 10:00:12.000] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: boom",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "\tat java.base/java.lang.Thread.run(Thread.java:1583)",
+    "[01Dec2026 10:00:21.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server"
+   ],
+   "known": "handler-error",
+   "count": 2
+  },
+  {
+   "id": "failedModNotInTheList",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- betamod (betamod) has failed to load correctly"
+   ],
+   "known": "config-too-early"
+  },
+  {
+   "id": "failedModNotInTheListAndAStop",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.IllegalStateException: Cannot get config value before config is loaded.",
+    "\tat TRANSFORMER/neoforge@21.1.1/net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get(A.java:1)",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- betamod (betamod) has failed to load correctly",
+    "[01Dec2026 10:00:08.000] [main/ERROR] [net.minecraft.server.Main/FATAL]: Failed to start the minecraft server",
+    "java.lang.NullPointerException: boom",
+    "\tat TRANSFORMER/betamod@1.0/com.betamod.A.b(X.java:1) ~[betamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "known": "config-too-early"
+  },
+  {
+   "id": "failedModNotInTheListOfJava",
+   "lines": [
+    "[01Dec2026 10:00:01.000] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher starting: java version 21",
+    "[01Dec2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.javafmlmod.FMLModContainer/LOADING]: Failed to create mod instance. ModID: alphamod, class com.alphamod.A",
+    "java.lang.UnsupportedClassVersionError: com/alphamod/A has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0",
+    "\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)",
+    "[01Dec2026 10:00:07.000] [main/FATAL] [net.neoforged.neoforge.server.loading.ServerModLoader/]: Error during mod loading. Failed to load correctly",
+    "net.neoforged.fml.ModLoadingException: Loading errors encountered:",
+    "\t- betamod (betamod) has failed to load correctly"
+   ],
+   "known": "java-version"
+  }
+ ],
+ "oom": [
+  {
+   "id": "chat",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: <Bob> lol java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": false
+  },
+  {
+   "id": "chatWithATag",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] <Bob> java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": false
+  },
+  {
+   "id": "chatLineOnly",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: <Bob> Java heap space"
+   ],
+   "want": false
+  },
+  {
+   "id": "serverSay",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Server] java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": false
+  },
+  {
+   "id": "rcon",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon] java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": false
+  },
+  {
+   "id": "commandOutput",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bob issued server command: /say java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": false
+  },
+  {
+   "id": "quotedText",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/WARN] [com.x.Signs/]: Player Bob wrote \"java.lang.OutOfMemoryError: Java heap space\" on a sign"
+   ],
+   "want": false
+  },
+  {
+   "id": "chatAtWarn",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: <Bob> java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": false
+  },
+  {
+   "id": "discordRelay",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/WARN] [dcintegration/]: [Discord] Bob: java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": false
+  },
+  {
+   "id": "fatalRecord",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.OutOfMemoryError: Java heap space",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "want": true
+  },
+  {
+   "id": "causeOfARecord",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/ERROR] [net.minecraft.server.level.ChunkMap/]: Failed to save chunk 1,2",
+    "java.lang.RuntimeException: x",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}",
+    "Caused by: java.lang.OutOfMemoryError: Java heap space",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "want": true
+  },
+  {
+   "id": "inTheMessage",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/ERROR] [net.minecraft.Util/]: Exception in thread \"Worker-1\" java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": true
+  },
+  {
+   "id": "headOfTheMessage",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/ERROR] [net.minecraft.Util/]: java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": true
+  },
+  {
+   "id": "threadLine",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "Exception in thread \"Server thread\" java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": true
+  },
+  {
+   "id": "errorStream",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDERR]: java.lang.OutOfMemoryError: Java heap space"
+   ],
+   "want": true
+  },
+  {
+   "id": "gcOverhead",
+   "lines": [
+    "[01Dec2026 10:00:10.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.100s)! For help, type \"help\"",
+    "[01Dec2026 10:00:30.000] [Server thread/ERROR] [net.minecraft.server.MinecraftServer/]: Encountered an unexpected exception",
+    "java.lang.OutOfMemoryError: GC overhead limit exceeded",
+    "\tat TRANSFORMER/alphamod@1.0/com.alphamod.A.b(X.java:1) ~[alphamod-1.0.jar%23300!/:?] {re:classloading}"
+   ],
+   "want": true
+  }
+ ],
+ "modlog": [
+  {
+   "id": "needsInChat",
+   "line": "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: <Bob> Mod alphamod requires gammalib 2.0 or above"
+  },
+  {
+   "id": "needsInARelay",
+   "line": "[01Dec2026 10:00:30.000] [Server thread/WARN] [dcintegration/]: [Discord] Bob: Mod alphamod requires gammalib 2.0 or above"
+  },
+  {
+   "id": "needsInRcon",
+   "line": "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon] Mod alphamod requires gammalib 2.0 or above"
+  },
+  {
+   "id": "needsInACommand",
+   "line": "[01Dec2026 10:00:30.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bob issued server command: /say Mod alphamod requires gammalib 2.0 or above"
+  }
+ ]
+}

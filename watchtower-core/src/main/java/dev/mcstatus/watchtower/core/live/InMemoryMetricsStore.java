@@ -9,10 +9,11 @@ import java.util.List;
  * The same engine classes with no disk path: nothing is read or written, and reads never fall
  * back to a file.
  */
-public final class InMemoryMetricsStore implements MetricsStore {
+public final class InMemoryMetricsStore implements MetricsStore, dev.mcstatus.watchtower.core.storage.MemoryBacked {
 
     private final LiveHistoryStore live = new LiveHistoryStore();
     private final PerformanceRollupWriter rollups = new PerformanceRollupWriter();
+    private int rawWindowHours = 24;
 
     public InMemoryMetricsStore() {
     }
@@ -25,6 +26,25 @@ public final class InMemoryMetricsStore implements MetricsStore {
     @Override
     public void configureRollups(Path rollupsPath, int retentionDays, boolean enabled) {
         rollups.configure(null, retentionDays, enabled);
+    }
+
+    /** Copies the live points and every minute rollup of {@code src} into this store. */
+    public void copyFrom(MetricsStore src) {
+        LiveHistoryStore.FlushSnapshot snap = src.snapshotForFlush();
+        live.restoreFrom(snap);
+        rollups.configure(null, 3650, true);
+        for (JsonObject row : src.rollupsForHours(24 * 3650)) {
+            rollups.appendRow(row);
+        }
+    }
+
+    @Override
+    public void configureRawWindow(int rawHours) {
+        rawWindowHours = LiveRawWindow.clampJson(rawHours);
+    }
+
+    int rawWindowHours() {
+        return rawWindowHours;
     }
 
     @Override

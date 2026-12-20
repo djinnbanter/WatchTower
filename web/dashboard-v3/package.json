@@ -1,0 +1,46 @@
+{
+  "name": "watchtower-dashboard-v3",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-wiki.mjs && vite",
+    "build": "node scripts/build-wiki.mjs && vite build",
+    "preview": "node scripts/build-wiki.mjs && vite --mode preview --host 127.0.0.1 --port 5175",
+    "preview:live": "node scripts/build-wiki.mjs && vite --host 127.0.0.1 --port 5175",
+    "build:wiki": "node scripts/build-wiki.mjs",
+    "test": "tsx --test test/*.test.ts && node --test scripts/build-third-party-licenses.test.mjs",
+    "typecheck": "tsc -b",
+    "gen:wire": "node ../../tools/gen-wire-types.mjs --out src/api/wire.gen.ts && node scripts/gen-routes.mjs",
+    "check:size": "node scripts/check-size.mjs",
+    "build:licenses": "node scripts/build-third-party-licenses.mjs",
+    "test:licenses": "node --test scripts/build-third-party-licenses.test.mjs",
+    "build:embed": "node scripts/build-wiki.mjs && node scripts/build-third-party-licenses.mjs && tsc -b && vite build && node scripts/copy-static-assets.mjs && node scripts/check-size.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "bake:demo": "tsx scripts/bake-demo.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/bungee": "^5.3.0",
+    "@fontsource/opendyslexic": "^5.3.1",
+    "@number-flow/react": "0.6.2",
+    "@tanstack/react-query": "^5.83.0",
+    "lucide-react": "^1.31.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^3.10.1",
+    "wouter": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tsx": "^4.23.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

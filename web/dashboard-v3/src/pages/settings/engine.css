@@ -1,0 +1,89 @@
+/* Internet use, Storage, Rules and Checks. Values from DeskSettings.dc.html (Rules, Checks and Storage sections). */
+.en-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.en-panel { min-width: 0; background: var(--s1); border: 1px solid var(--hair); border-radius: var(--radius-panel); overflow: hidden; }
+
+/* Panel head with a hairline under it: padding 18 24 16. */
+.en-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 18px 24px 16px; border-bottom: 1px solid var(--hair); }
+.en-head-main { display: flex; align-items: center; gap: 12px; }
+.en-h { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.en-mono { font-family: var(--font-mono); font-size: 13px; color: var(--mute); }
+.en-note { margin: 0; flex: 1 1 100%; font-size: 14px; color: var(--mute); }
+.en-pad { padding: 22px 24px; }
+.en-body { padding: 20px 24px 24px; }
+.en-p { margin: 0; font-size: 15px; color: var(--body); }
+.en-pad .en-p { margin: 6px 0 14px; }
+.en-p-lead { padding: 16px 24px; }
+.en-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(var(--ink-rgb) / 0.28); text-underline-offset: 4px; }
+.en-foot { margin: 0; font-size: 14px; color: var(--mute); }
+.en-err { margin: 12px 0 0; font-size: 15px; font-weight: 600; color: var(--serious); }
+.en-warn-text { margin: 12px 0 0; font-size: 15px; font-weight: 600; color: var(--needs); }
+
+/* Notice box: yellow line, faint yellow wash (pending switch, confirm, orphan switches). */
+.en-box { padding: 14px 18px; border: 1px solid var(--needs-line); border-radius: var(--radius-panel); background: rgb(var(--needs-rgb) / 0.06); }
+.en-box-row { margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.en-box-row > span { flex: 1 1 300px; font-size: 15px; color: var(--ink); }
+.en-confirm { margin-top: 16px; padding: 18px 20px; }
+.en-confirm p { margin: 0; font-size: 15px; color: var(--ink); }
+.en-confirm-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.en-actions { margin: 16px 0 0; }
+.en-why { margin: 10px 0 0; font-size: 14px; color: var(--mute); }
+
+/* Facts under the engine panel: three columns, hairline above. */
+.en-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
+.en-facts > div { padding: 16px 24px; }
+.en-facts dt { font-size: 14px; color: var(--mute); }
+.en-facts dd { margin: 2px 0 0; font-family: var(--font-mono); font-size: 18px; color: var(--ink); }
+
+/* Full detail chips: 44 px, ink fill when picked (the kit choice chip). */
+.en-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.en-chips .k-chip { min-height: 40px; }
+.en-chips .k-chip:disabled { color: var(--faint); border-color: var(--hair); cursor: not-allowed; }
+
+/* Old files row. */
+.en-old { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--hair); border-radius: 2px; }
+.en-old + .en-old { margin-top: 8px; }
+.en-old-date { font-size: 14px; color: var(--mute); }
+.en-old-path { flex: 1 1 300px; font-family: var(--font-mono); font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.en-old-size { font-family: var(--font-mono); font-size: 14px; color: var(--mute); }
+
+/* Inputs and selects. */
+.en-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.en-field > span { font-size: 15px; font-weight: 600; color: var(--ink); }
+.en-input, .en-select { display: block; width: 100%; min-height: 44px; padding: 0 12px; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); background: var(--s2); border: 1px solid var(--line); border-radius: 2px; }
+.en-input::placeholder { color: var(--faint); }
+
+.en-count { margin: 14px 0 6px; font-family: var(--font-mono); font-size: 13px; color: var(--mute); }
+.en-none { margin: 0; padding: 14px 0; border-top: 1px solid var(--hair); color: var(--body); }
+
+/* Rows: Internet use and the rulebook facts. */
+.en-list { list-style: none; margin: 0; padding: 0; }
+.en-row-main { flex: 1 1 380px; min-width: 0; }
+.en-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 16px 24px; border-top: 1px solid var(--hair); }
+.en-list-flush { margin-top: -1px; }
+.en-row-name { display: block; font-size: 16px; font-weight: 600; color: var(--ink); }
+.en-row-help { display: block; margin-top: 3px; font-size: 14px; color: var(--mute); }
+.en-key { font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+
+/* The board switch: 36 by 20 track, round dot, On or Off word. 44 px high. */
+.en-sw { flex: none; display: inline-flex; align-items: center; gap: 10px; min-width: 92px; min-height: 40px; padding: 0 14px 0 8px; box-sizing: border-box; border-radius: 2px; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+.en-sw:disabled { color: var(--faint); border-color: var(--hair); cursor: not-allowed; }
+.en-track { position: relative; flex: none; display: inline-block; width: 36px; height: 20px; box-sizing: border-box; border-radius: 2px; border: 1px solid var(--line); background: transparent; }
+.en-dot { position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--mute); transition: left 160ms ease; }
+.en-sw[aria-pressed='true'] .en-track { border-color: var(--accent-ink); background: var(--amber); }
+.en-sw[aria-pressed='true'] .en-dot { left: 19px; background: var(--on-fill); }
+.en-sw:disabled .en-track { border-color: var(--hair); }
+.en-sw:disabled .en-dot { background: var(--faint); }
+.en-sw[aria-pressed='true']:disabled .en-track { background: transparent; }
+
+@media (max-width: 720px) {
+  .en-facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .en-dot { transition: none; }
+}
+.en-p-big { font-size: 16px; }
+
+/* Task 9 switches and chips: 40 px with a mouse, 44 px on a touch screen. */
+@media (pointer: coarse) {
+  .en-chips .k-chip, .en-sw { min-height: 44px; }
+}

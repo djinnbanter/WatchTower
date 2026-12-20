@@ -31,6 +31,20 @@ class JsonMetricsStoreTest {
      * The non-compacting append is used so building it is fast; each series ends with one compacting
      * append.
      */
+    /**
+     * The store cuts windows (1 h, 72 h, 720 h retention) from the real clock. A point 30 s from a cut drops out
+     * when the test runs slowly, and two reads a second apart then differ. Leave a 5-minute gap at each cut so
+     * no point crosses one while the test runs.
+     */
+    private static boolean nearAWindowEdge(long ageSec) {
+        for (long edge : new long[] {3600L, 72 * 3600L, 720 * 3600L}) {
+            if (Math.abs(ageSec - edge) <= 300) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static Path writePastDatedLiveHistory(Path file) throws IOException {
         long now = Instant.now().getEpochSecond();
         int retentionHours = 720;
@@ -38,7 +52,11 @@ class JsonMetricsStoreTest {
         for (String key : new LiveHistoryStore().snapshotForFlush().series().keySet()) {
             List<LiveSeriesRetention.Point> points = new ArrayList<>();
             for (int k = 30 * 1440 - 1; k >= 0; k--) {
-                long epoch = now - ((long) k * 60 + 30);
+                long age = (long) k * 60 + 30;
+                if (nearAWindowEdge(age)) {
+                    continue;
+                }
+                long epoch = now - age;
                 LiveSeriesRetention.appendPoint(points, epoch, (k % 97) + 0.25, retentionHours,
                         LiveHistoryStore.MAX_SERIES_POINTS, false);
             }

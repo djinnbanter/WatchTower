@@ -2,6 +2,8 @@ package dev.mcstatus.watchtower.core.analyze;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 
 import java.util.List;
 
@@ -23,49 +25,57 @@ public final class TechModHints {
     private TechModHints() {
     }
 
-    public static HintCard kubejsScript() {
+    public static HintCard kubejsScript(LimitResolver limits) {
         return new HintCard(
                 "kubejs_script",
-                "kubejs",
-                "KubeJS script error",
-                "KubeJS logged a script error — usually a syntax or missing-item problem in server_scripts.",
+                techId(limits, "kubejs"),
+                RulebookText.say("text.advice.techmod.kubejs_title", RulebookText.values()),
+                RulebookText.say("text.advice.techmod.kubejs_summary", RulebookText.values()),
                 List.of(
-                        "Open `kubejs/server_scripts/` and check the file named in the log line.",
-                        "Fix syntax errors or wrong item IDs, then `/reload` or restart.",
-                        "Compare with a known-good pack if the script was added recently."
+                        RulebookText.say("text.advice.techmod.kubejs_step_1", RulebookText.values()),
+                        RulebookText.say("text.advice.techmod.kubejs_step_2", RulebookText.values()),
+                        RulebookText.say("text.advice.techmod.kubejs_step_3", RulebookText.values())
                 ),
                 "https://kubejs.com/wiki"
         );
     }
 
-    public static HintCard createContraption() {
+    public static HintCard createContraption(LimitResolver limits) {
         return new HintCard(
                 "create_contraption",
-                "create",
-                "Create contraption issue",
-                "Create logged a contraption/collision error — often a stuck or oversized build.",
+                techId(limits, "create"),
+                RulebookText.say("text.advice.techmod.create_title", RulebookText.values()),
+                RulebookText.say("text.advice.techmod.create_summary", RulebookText.values()),
                 List.of(
-                        "Find the contraption controller block and break it to stop the assembly.",
-                        "Reduce stress or split the contraption into smaller sections.",
-                        "Check for entities/items jamming glue or mechanical bearings."
+                        RulebookText.say("text.advice.techmod.create_step_1", RulebookText.values()),
+                        RulebookText.say("text.advice.techmod.create_step_2", RulebookText.values()),
+                        RulebookText.say("text.advice.techmod.create_step_3", RulebookText.values())
                 ),
                 "https://github.com/Creators-of-Create/Create/wiki"
         );
     }
 
-    public static HintCard ae2Grid() {
+    public static HintCard ae2Grid(LimitResolver limits) {
         return new HintCard(
                 "ae2_grid",
-                "ae2",
-                "AE2 grid issue",
-                "Applied Energistics logged a channel, power, or grid error.",
+                techId(limits, "ae2"),
+                RulebookText.say("text.advice.techmod.ae2_title", RulebookText.values()),
+                RulebookText.say("text.advice.techmod.ae2_summary", RulebookText.values()),
                 List.of(
-                        "Ensure the ME controller has power and enough channels for connected devices.",
-                        "Check for subnetworks without a controller or overloaded dense cables.",
-                        "Update AE2 and companion mods to matching pack versions."
+                        RulebookText.say("text.advice.techmod.ae2_step_1", RulebookText.values()),
+                        RulebookText.say("text.advice.techmod.ae2_step_2", RulebookText.values()),
+                        RulebookText.say("text.advice.techmod.ae2_step_3", RulebookText.values())
                 ),
                 "https://guide.appliedenergistics2.org/"
         );
+    }
+
+    /**
+     * Mod id for a card. The id is fixed per card; {@code list.mods.tech} only says whether the mod is
+     * still a tech mod. A list without the id gives an empty id, never another mod's id.
+     */
+    private static String techId(LimitResolver limits, String modId) {
+        return limits.list("list.mods.tech").contains(modId) ? modId : "";
     }
 
     public static JsonObject toJson(HintCard card) {

@@ -2,6 +2,8 @@ package dev.mcstatus.watchtower.core.report;
 
 import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.WatchtowerFiles;
+import dev.mcstatus.watchtower.core.report.engine.ReportConfig;
+import dev.mcstatus.watchtower.core.report.engine.ReportEngine;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -68,6 +70,56 @@ class DrReportEngineTest {
 
         String stateAfter = Files.readString(statePath, StandardCharsets.UTF_8);
         assertEquals(stateBefore, stateAfter, "DR run must not mutate server state file");
+    }
+
+    /** R46 T4 (review M3): the report engine's status step puts the one block into the facts it writes. */
+    @Test
+    void factsCarryTheStatusBlockTheEngineStamped() throws Exception {
+        buildCrashLoopFixture(serverDir);
+        ReportConfig config = ReportConfig.builder()
+                .serverDir(serverDir.toAbsolutePath().toString())
+                .reportMode("dr").lookbackMinutes(30).lookbackHours(0).incremental(false)
+                .javaRunning(false).panelRunning(false).loader("neoforge").build();
+
+        ReportEngine.ReportResult result = ReportEngine.run(config, outDir);
+
+        assertTrue(result.success(), result.message());
+        JsonObject block = result.facts().getAsJsonObject("status");
+        assertNotNull(block, "facts must carry a status block");
+        for (String key : new String[] {"status", "grade", "grade_word", "reasons", "open_issue_count",
+                "unreviewed_crashes", "computed_at"}) {
+            assertTrue(block.has(key), "status block lacks " + key + ": " + block);
+        }
+        assertTrue(block.get("computed_at").getAsString().length() > 10, block.toString());
+        JsonObject written = com.google.gson.JsonParser.parseString(
+                Files.readString(result.factsPath(), StandardCharsets.UTF_8)).getAsJsonObject();
+        assertEquals(block, written.getAsJsonObject("status"), "the file on disk holds the same block");
+    }
+
+    @Test
+    void aBrokenFindingsStepStillWritesFactsAndBrief() throws Exception {
+        buildCrashLoopFixture(serverDir);
+        ReportConfig config = ReportConfig.builder()
+                .serverDir(serverDir.toAbsolutePath().toString())
+                .reportMode("dr").lookbackMinutes(30).lookbackHours(0).incremental(false)
+                .javaRunning(false).panelRunning(false).loader("neoforge").build();
+        dev.mcstatus.watchtower.core.analyze.ReportPipeline broken = new dev.mcstatus.watchtower.core.analyze.ReportPipeline(
+                new dev.mcstatus.watchtower.core.findings.Findings(
+                        new dev.mcstatus.watchtower.core.rulebook.RulebookService(
+                                dev.mcstatus.watchtower.core.rulebook.RulebookService.builtinBook()), System::nanoTime),
+                in -> {
+                    throw new IllegalStateException("supply broke");
+                });
+
+        ReportEngine.ReportResult result = ReportEngine.run(config, outDir, ReportProgress.NOOP,
+                dev.mcstatus.watchtower.core.rulebook.LimitResolver.bookOnly(
+                        dev.mcstatus.watchtower.core.rulebook.RulebookService.builtinBook()), broken);
+
+        assertTrue(result.success(), result.message());
+        assertTrue(Files.isRegularFile(result.factsPath()));
+        assertTrue(Files.isRegularFile(result.briefPath()));
+        assertEquals(dev.mcstatus.watchtower.core.analyze.FindingsState.FAILED, result.findingsState());
+        assertEquals("IllegalStateException: supply broke", result.findingsError());
     }
 
     @Test

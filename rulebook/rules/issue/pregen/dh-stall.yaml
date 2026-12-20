@@ -1,0 +1,26 @@
+# Distant Horizons pregen is not running and has logged no progress for over an hour, or says it is paused, and
+# the pause is not only the server's restart. This is the old report check DH_PREGEN_STALL. The report raises it
+# while the game runs; the live scan never runs this rule. The one hour has no limit key (ruling D25).
+id: issue.pregen.dh-stall
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: report.pregen.dh_active
+      equals: false
+    - fact: report.pregen.post_restart_pause
+      equals: false
+    - any:
+        - fact: report.pregen.dh_hours_since
+          above: 1
+        - fact: report.pregen.dh_paused
+          equals: true
+result:
+  severity: warning
+  window: report
+text:
+  title: Distant Horizons pregen stalled
+  summary: "Distant Horizons pregen has logged nothing for {report.pregen.dh_hours_since} hours. It may be paused or stuck."

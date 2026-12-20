@@ -5,6 +5,8 @@
 
 const DONE_RE = /Done \(([\d.]+)s\)!/i;
 const LOG_TIME_RE = /^\[(\d{2}\w{3}\d{4} \d{2}:\d{2}:\d{2}(?:\.\d+)?)\]/;
+// A record that starts with a time only: [12:00:05] [main/ERROR]. Twin of LogPatterns.RECORD_START_TIME_ONLY in Java.
+export const RECORD_START_TIME_ONLY_RE = /^\s*\[\d{2}:\d{2}:\d{2}(?:\.\d+)?\]\s*\[/;
 
 const PHASE_MARKERS = [
   { id: 'construct', label: 'Mod construct', match: /ModLauncher starting|FMLServiceProvider|NeoForge version/i },
@@ -23,7 +25,7 @@ const WARNING_PATTERNS = [
 const PROVIDED_BY_MOD = /provided by mod\s+(\w+)/i;
 const MOD_LOADING = /Mod\s+\(([^)]+)\)/i;
 
-function parseLogTimestamp(line) {
+export function parseLogTimestamp(line) {
   if (!line) return null;
   let s = String(line)
     .replace(/\u001B\[[0-9;?]*[ -/]*[@-~]/g, '')
@@ -47,7 +49,9 @@ function detectBootError(line) {
   const lower = line.toLowerCase();
   const provided = PROVIDED_BY_MOD.exec(line);
   if (provided && lower.includes('does not exist')) {
-    return { mod_id: provided[1].trim(), kind: 'mod_corrupt' };
+    // A missing access transformer file is a version mismatch that keeps loading, not a damaged jar (twin of ModErrorCategory).
+    const kind = lower.includes('access transformer') ? 'mod_version_mismatch' : 'mod_corrupt';
+    return { mod_id: provided[1].trim(), kind };
   }
   if (/Mod loading has failed|ModLoadingCrashException/i.test(line)) {
     const mod = MOD_LOADING.exec(line);
@@ -108,9 +112,12 @@ export function scanStartupProfile(lines, opts = {}) {
       }
       const err = detectBootError(line);
       if (err) {
-        const key = `${err.mod_id}:${err.kind}`;
-        if (!errorsByMod.has(key)) {
-          errorsByMod.set(key, { mod_id: err.mod_id, kind: err.kind });
+        // One row per mod, like the Java scan; a missing access transformer line never replaces a worse kind.
+        const prior = errorsByMod.get(err.mod_id);
+        if (!prior) {
+          errorsByMod.set(err.mod_id, { mod_id: err.mod_id, kind: err.kind });
+        } else if (err.kind !== 'mod_version_mismatch' || prior.kind === 'mod_version_mismatch') {
+          prior.kind = err.kind;
         }
       }
     }
@@ -166,7 +173,8 @@ export function scanStartupProfile(lines, opts = {}) {
   const errors = [...errorsByMod.values()].map((e) => ({
     mod_id: e.mod_id,
     kind: e.kind,
-    blocking: doneReached ? false : true,
+    // FML skips a missing access transformer entry and keeps loading, so that row never blocks.
+    blocking: e.kind === 'mod_version_mismatch' ? false : doneReached ? false : true,
   }));
 
   let status = 'ok';

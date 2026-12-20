@@ -1,0 +1,37 @@
+# Log lines that mean a script or datapack failed without a crash (KubeJS, CraftTweaker, datapack files, /reload). The
+# live log tail and the log scan read these items, in this order, and the first one that matches a line wins.
+# Each item: <kind> <severity> <pathGroup> <lineGroup> <regex>
+#   kind: kubejs, crafttweaker, datapack_vanilla, datapack_registry, datapack_json or reload_failed. The title and the fix steps of a kind
+#     are not here: they are the text of its rule, issue.script.<kind> (with - for _).
+#   severity: info, warning or critical.
+#   pathGroup, lineGroup: the regex group that holds the file path and the line number. 0 means the line has none.
+#   regex: the rest of the item, spaces and all. It is case-insensitive, found anywhere in the line, and at most 200
+#     characters.
+#   next=<regex>, optional, after the regex and a space: it must be found later in the same line or in a later line of
+#     the same log record. The game prints the exception on the line below its message.
+# The path is read from the first line only. Order matters: the specific datapack line comes before the general one.
+- name: list.log.silent_fails
+  items:
+    # Only ERROR or FATAL lines from a KubeJS logger that name a script. INFO summaries such as "with 0 errors", WARN
+    # recipe fallbacks and the stack lines KubeJS logs one by one are not script errors. The place is
+    # kubejs/server_scripts/a.js:12 (old) or server_scripts:a.js#12 (KubeJS 2101). Plugin and recipe lines are known
+    # issues (list.log.known_issues), read first.
+    - 'kubejs warning 1 2 /(?:ERROR|FATAL)\]\s*\[KubeJS(?:\s+(?:Server|Startup|Client))?/\].{0,400}?\b((?:kubejs/)?\w+_scripts[:/][\w./-]+\.js)(?:[:#](\d+))?'
+    # A KubeJS load summary with a non-zero error count.
+    - 'kubejs warning 0 0 \[KubeJS(?:\s+(?:Server|Startup|Client))?/\].{0,400}\bwith [1-9]\d* errors?\b'
+    - 'crafttweaker warning 1 2 /(?:ERROR|FATAL)\]\s*\[CraftTweaker[^\]]*\].{0,400}?(?:ERROR|error|Error)(?:.{0,400}?\b(scripts/[\w./-]+\.zs)(?:\s+line\s+(\d+))?)?'
+    # A data file that names a vanilla or loader block or item the server does not have (minecraft, forge, neoforge, c).
+    # These are never mods, so they get their own kind and sit before the missing-mod item.
+    - 'datapack_vanilla info 1 0 Couldn''t parse (?:data file|element) .{0,400}?Unknown registry key in ResourceKey\[[^\]]*\]:\s*((?:minecraft|forge|neoforge|c)):[\w./-]+'
+    # A datapack file that names a mod that is not installed: the mod id is in group 1.
+    - 'datapack_registry info 1 0 Couldn''t parse (?:data file|element) .{0,400}?Unknown registry key in ResourceKey\[[^\]]*\]:\s*([a-z0-9_.-]+):[\w./-]+'
+    # A file that is no valid JSON, or an empty or cut one (EOFException). Any other parse error of a data file may be a
+    # compat file for a mod that is not installed, so it is info.
+    # Ordered ResourceKey shapes sit above the plain filename fallback so every entry captures the target path in group 1.
+    - 'datapack_json warning 1 0 Couldn''t parse (?:data file|element) (?:[\w./-]+ from )?''?ResourceKey\[[^\]]+\]:([a-z0-9_.-]+:[a-z0-9_./-]+) next=\b(?:JsonSyntaxException|MalformedJsonException|EOFException)\b'
+    - 'datapack_json warning 1 0 Couldn''t parse (?:data file|element) (?:[\w./-]+ from )?''?ResourceKey\[[^\]]+\s/\s*([a-z0-9_.-]+:[a-z0-9_./-]+)\] next=\b(?:JsonSyntaxException|MalformedJsonException|EOFException)\b'
+    - 'datapack_json warning 1 0 Couldn''t parse (?:data file|element) ''?([\w:./-]+)''? next=\b(?:JsonSyntaxException|MalformedJsonException|EOFException)\b'
+    - 'datapack_json info 1 0 Couldn''t parse (?:data file|element) (?:[\w./-]+ from )?''?ResourceKey\[[^\]]+\]:([a-z0-9_.-]+:[a-z0-9_./-]+)'
+    - 'datapack_json info 1 0 Couldn''t parse (?:data file|element) (?:[\w./-]+ from )?''?ResourceKey\[[^\]]+\s/\s*([a-z0-9_.-]+:[a-z0-9_./-]+)\]'
+    - 'datapack_json info 1 0 Couldn''t parse (?:data file|element) ''?([\w:./-]+)''?'
+    - 'reload_failed info 0 0 Failed to execute reload|Reload failed'

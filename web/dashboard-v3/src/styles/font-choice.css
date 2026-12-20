@@ -1,0 +1,33 @@
+/* Font choice (Settings > Appearance). app/AppearanceProvider sets data-font on <html>.
+   WatchTower (Inter) is the default and needs no rule. The wordmark uses --font-wordmark and never changes.
+   The font face rules for Atkinson and OpenDyslexic live in font-*.css and load only when needed. */
+html[data-font='system'] {
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html[data-font='atkinson'] {
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+/* No OpenDyslexic Mono package exists on npm, so --font-mono stays as it is. */
+html[data-font='opendyslexic'] {
+  --font-body: 'OpenDyslexic', 'Comic Sans MS', system-ui, sans-serif;
+  --font-display: 'OpenDyslexic', 'Comic Sans MS', system-ui, sans-serif;
+}
+
+/* OpenDyslexic runs about 15% wider. Let text wrap instead of clipping, and trim the small fixed sizes. */
+html[data-font='opendyslexic'] body { line-height: 1.6; }
+html[data-font='opendyslexic'] .t-title { text-transform: none; letter-spacing: 0; font-size: 28px; }
+html[data-font='opendyslexic'] :is(.t-answer, .t-section, .t-card) { letter-spacing: 0; }
+html[data-font='opendyslexic'] :is(.k-tag, .k-chip, .k-btn, .ov-need-when) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+html[data-font='opendyslexic'] .k-tag { font-size: 12px; }
+html[data-font='opendyslexic'] .k-btn { font-size: 14px; }
+html[data-font='opendyslexic'] .k-btn-small { font-size: 13px; }
+html[data-font='opendyslexic'] .k-chip { font-size: 13px; }
+html[data-font='opendyslexic'] :is(.rail-host, .rail a, .rail button) { overflow-wrap: anywhere; min-width: 0; }
+html[data-font='opendyslexic'] :is(.k-panel, .ov-bk-strip > *, .ov-tiles > *) { min-width: 0; overflow-wrap: anywhere; }
+html[data-font='opendyslexic'] .ov-bk-strip { gap: 4px; }

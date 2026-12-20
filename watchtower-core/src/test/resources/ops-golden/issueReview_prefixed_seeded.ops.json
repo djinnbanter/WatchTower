@@ -731,5 +731,23 @@
   "last_support_compose_at": "<TS-SEED>",
   "zz_future_section": {
     "kept": true
+  },
+  "status": {
+    "status": "critical",
+    "grade": "critical",
+    "grade_word": "Critical",
+    "reasons": [
+      {
+        "code": "unreviewed_crashes",
+        "severity": "critical",
+        "message": "2 unreviewed crash reports",
+        "tab": "crashes"
+      }
+    ],
+    "open_issue_count": 0,
+    "unreviewed_crashes": 2,
+    "needs_you_count": 1,
+    "issues_badge_count": 0,
+    "computed_at": "<TS>"
   }
 }

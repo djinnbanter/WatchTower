@@ -1,0 +1,27 @@
+# A resource name has a character Minecraft does not allow (path or namespace form).
+id: crash.mod.load-asset
+shows_on: crashes
+priority: 930
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: crash.text.scan
+      regex: '(?i)ResourceLocationException:\s*Non \[[a-z0-9/._-]+\] character.{0,20}(?:path|namespace) of location:\s*\S+'
+    - not: # yields to crash.mod.quark-double-namespace (LL2)
+        fact: crash.text.scan
+        regex: 'path of location: quark:quark:'
+result:
+  type: mod_load_asset
+  confidence: high
+meta:
+  family: mod
+text:
+  summary: A name in a mod or datapack has a character Minecraft does not allow, so the game could not load it.
+  fix_steps:
+    - Read the name after "of location:" in the error. Names may only use lowercase letters, digits, underscore, dot and dash, and the part after the colon may also use a slash.
+    - A capital letter, a space or an odd letter means the mod or datapack that owns the file is wrong. Update that mod or remove the datapack, then restart.
+tests:
+  - must_match: [crash-mod-load-asset, crash-mod-load-asset-namespace]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-load-asset-namespace-near-miss]

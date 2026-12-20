@@ -1,0 +1,30 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "lines": [
+      {
+        "hit": {
+          "confidence": "high",
+          "kind": "missing_mod",
+          "modIds": [
+            "create",
+            "jei"
+          ],
+          "platform": "neoforge",
+          "player": "FriendName",
+          "reason": "Mod Rejection: Missing required mods: [create, jei]",
+          "sampleLine": "﻿[29Jul2026 20:16:02.456] [Server thread/INFO]: FriendName lost connection: Mod Rejection: Missing required mods: [create, jei]"
+        },
+        "line": "﻿[29Jul2026 20:16:02.456] [Server thread/INFO]: FriendName lost connection: Mod Rejection: Missing required mods: [create, jei]"
+      }
+    ]
+  },
+  "case": "join-sig-neoforge-missing-mod",
+  "kind": "join_signature",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "crash.text.description": "ticking block entity",
+    "crash.text.scan": [
+      "Description: Ticking block entity",
+      "java.lang.NullPointerException: Cannot invoke a method"
+    ]
+  }
+}

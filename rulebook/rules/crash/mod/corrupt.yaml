@@ -1,0 +1,19 @@
+# A mod lists a file that does not exist. The line does not prove that the jar is damaged (LL4 task 14).
+# Not a kind, so the result has no type and the classifier keeps its own kind. This rule only names the cause.
+# Both parts must sit on one line, in either order.
+id: crash.mod.corrupt
+shows_on: crashes
+priority: 70
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.text.scan
+  regex: '(?i)provided by mod\s+\w+[^\n]*does not exist|does not exist[^\n]*provided by mod\s+\w+'
+result:
+  confidence: high
+text:
+  summary: The log says that a file which a mod lists does not exist. WatchTower cannot tell from this line why.
+tests:
+  - must_match: [crash-mod-corrupt]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-mod-corrupt-near-miss]

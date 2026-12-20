@@ -1,0 +1,17 @@
+- name: limit.insights.sticky_lag_minutes
+  value: 15
+- name: limit.digest.mspt_steady_pct
+  value: 5.0
+- name: limit.digest.action_max_chars
+  value: 140
+  min: 40
+  max: 400
+- name: limit.baseline.regression_pct
+  value: 10.0
+  min: 1
+  max: 100
+  conf: BASELINE_REGRESSION_THRESHOLD_PCT
+- name: limit.scorecard.low_tps_minutes_24h
+  value: 5
+  min: 1
+  conf: SCORECARD_LOW_TPS_MINUTES_24H

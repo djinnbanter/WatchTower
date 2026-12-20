@@ -1,0 +1,86 @@
+{
+  "name": "limit-conf-quoted-value",
+  "rule_yaml": "id: \"issue.conf.limit-conf\"\nshows_on: \"issues\"\napplies_to:\n  minecraft: [\"all versions\"]\n  loader: [\"all loaders\"]\npriority: 50\nwhen:\n  fact: \"system.disk_use_pct\"\n  at_least:\n    limit: \"limit.band.disk_pct.danger\"\nresult:\n  severity: \"warning\"\ntext:\n  title: \"Conformance title\"\n  summary: \"Conformance summary\"\n",
+  "bundle": {
+    "id": "conformance",
+    "version": "1",
+    "format": 1,
+    "limits": {
+      "limit.band.disk_pct.danger": 85
+    },
+    "lists": {},
+    "text": {},
+    "facts": [
+      {
+        "name": "system.disk_use_pct",
+        "type": "NUMBER",
+        "unit": "%",
+        "drComputable": false
+      }
+    ],
+    "rules": [
+      {
+        "file": "rules/issue/conf/limit-conf.yaml",
+        "rule": {
+          "id": "issue.conf.limit-conf",
+          "shows_on": "issues",
+          "applies_to": {
+            "minecraft": [
+              "all versions"
+            ],
+            "loader": [
+              "all loaders"
+            ]
+          },
+          "priority": 50,
+          "when": {
+            "fact": "system.disk_use_pct",
+            "at_least": {
+              "limit": "limit.band.disk_pct.danger"
+            }
+          },
+          "result": {
+            "severity": "warning"
+          },
+          "text": {
+            "title": "Conformance title",
+            "summary": "Conformance summary"
+          }
+        }
+      }
+    ],
+    "limitMeta": {
+      "limit.band.disk_pct.danger": {
+        "conf": "DISK_WARN_PCT",
+        "int": true,
+        "min": 50,
+        "max": 99,
+        "display": true
+      }
+    }
+  },
+  "book": {
+    "limits": {
+      "limit.band.disk_pct.danger": 85
+    },
+    "lists": {}
+  },
+  "facts": {
+    "system.disk_use_pct": 90
+  },
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "limits": {
+    "perRegexMs": 100,
+    "perScanMs": 5000,
+    "maxInputBytes": 262144
+  },
+  "expected": "[]",
+  "expected_skipped": [],
+  "expected_partial": false,
+  "conf": {
+    "DISK_WARN_PCT": "\"95\""
+  }
+}

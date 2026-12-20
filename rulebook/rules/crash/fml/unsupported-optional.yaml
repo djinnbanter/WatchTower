@@ -1,0 +1,23 @@
+# An optional dependency is installed but is not a version the mod supports (fml_unsupported_optional_dependencies).
+# Same gate the loader log parser used: the banner sits on a log line ("]: ") and an indented detail line follows.
+# A banner alone, as in a healthy boot, is not a finding.
+id: crash.fml.unsupported-optional
+replaces: fml_unsupported_optional_dependencies
+shows_on: crashes
+priority: 40
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: crash.text.scan
+  regex: '(?im)^[^\n]*\]: [^\n]*unsupported installed optional dependencies:[^\n]*\r?\n(?:[ \t]|more details:[ \t\r]*$|a potential solution has been determined, this may resolve your problem:[ \t\r]*$)'
+result:
+  type: mod_load_dependency
+  confidence: medium
+meta:
+  family: mod
+text:
+  summary: A mod's optional partner is installed in a version it does not support.
+tests:
+  - must_match: [crash-fml-unsupported-optional]
+  - must_not_match: [crash-other-unknown, crash-no-match-clean, crash-fml-banner-no-continuation, crash-fml-optional-warning-healthy]

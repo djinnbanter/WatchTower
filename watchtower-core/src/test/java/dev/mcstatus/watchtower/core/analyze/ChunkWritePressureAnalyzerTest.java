@@ -4,12 +4,14 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -31,6 +33,21 @@ class ChunkWritePressureAnalyzerTest {
         assertTrue(hasKind(block, ChunkWritePressureAnalyzer.KIND_PREGEN_DISK));
         assertTrue(block.has("meters"));
         assertTrue(block.getAsJsonObject("meters").get("pregen_active").getAsBoolean());
+    }
+
+    /** R11 final M5: a missing world limit falls back to its shipped number; it does not switch the check off. */
+    @Test
+    void missingWorldLimitsFallBackToTheShippedNumbers() throws Exception {
+        JsonObject fixture = load("pregen-outrunning-disk.json");
+        JsonObject signals = fixture.getAsJsonObject("signals");
+        LimitResolver none = WorldPressureAnalyzerTest.noWorldLimits();
+        JsonObject block = emptyWpBlock();
+        JsonObject prev = new JsonObject();
+        for (int i = 0; i < 3; i++) {
+            ChunkWritePressureAnalyzer.enrich(block, signals, prev, 50, none);
+            prev = wrapWp(block);
+        }
+        assertTrue(hasKind(block, ChunkWritePressureAnalyzer.KIND_PREGEN_DISK));
     }
 
     @Test
@@ -97,6 +114,46 @@ class ChunkWritePressureAnalyzerTest {
         assertFalse(hasKind(block, ChunkWritePressureAnalyzer.KIND_HEAVY_GEN));
         assertTrue(block.has("meters"));
         assertFalse(block.getAsJsonObject("meters").get("pregen_active").getAsBoolean());
+    }
+
+    /** R15b T17 (D7): chunk-write classifiers carry no severity either; the world rules own it. */
+    @Test
+    void classifierHasNoSeverity() throws Exception {
+        for (String name : new String[] {"pregen-outrunning-disk.json", "chunk-save-backlog.json"}) {
+            JsonObject signals = load(name).getAsJsonObject("signals");
+            JsonObject block = emptyWpBlock();
+            JsonObject prev = new JsonObject();
+            for (int i = 0; i < 3; i++) {
+                ChunkWritePressureAnalyzer.enrich(block, signals, prev, 50);
+                prev = wrapWp(block);
+            }
+            JsonArray classifiers = block.getAsJsonArray("classifiers");
+            assertTrue(classifiers.size() >= 1, name + " must raise a classifier");
+            for (JsonElement el : classifiers) {
+                assertFalse(el.getAsJsonObject().has("severity"), name + " still has severity: " + el);
+            }
+        }
+    }
+
+    /** R15b T17 (D1): the three headlines are the rule titles, read from the book. The bytes do not change. */
+    @Test
+    void headlinesComeFromRuleTitles() throws Exception {
+        // Lane 4 made the rule titles unique by adding a short qualifier; the headline is the rule title.
+        assertEquals("Pregen is outrunning the disk (writes slow)", ChunkWritePressureAnalyzer.headline(
+                ChunkWritePressureAnalyzer.KIND_PREGEN_DISK));
+        assertEquals("Chunk save backlog (writes slow)", ChunkWritePressureAnalyzer.headline(
+                ChunkWritePressureAnalyzer.KIND_SAVE_BACKLOG));
+        assertEquals("Heavy chunk generation while players are online", ChunkWritePressureAnalyzer.headline(
+                ChunkWritePressureAnalyzer.KIND_HEAVY_GEN));
+        Path src = Path.of("src/main/java/dev/mcstatus/watchtower/core/analyze/ChunkWritePressureAnalyzer.java");
+        if (!Files.isRegularFile(src)) {
+            src = Path.of("watchtower-core").resolve(src);
+        }
+        String code = Files.readString(src);
+        for (String sentence : new String[] {"Pregen is outrunning the disk", "Chunk save backlog",
+                "Heavy chunk generation while players are online"}) {
+            assertFalse(code.contains("\"" + sentence + "\""), "Java still holds the sentence: " + sentence);
+        }
     }
 
     @Test

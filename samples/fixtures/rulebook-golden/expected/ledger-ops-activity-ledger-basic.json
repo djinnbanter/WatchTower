@@ -1,0 +1,84 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "loaded": [],
+    "missed_pass": [],
+    "pass1": [
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 120ms · TPS 8.2",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "pass2_evidence_gone": [
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-21T12:00:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 120ms · TPS 8.2",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "open",
+        "window": "live"
+      }
+    ],
+    "pass3_inputs_cleared": [
+      {
+        "evidence_fingerprint": "issue.lag.tick",
+        "evidence_refs": [],
+        "first_seen": "2026-07-21T12:00:00Z",
+        "fix_steps": [],
+        "id": "issue.lag.tick",
+        "key": "issue.lag.tick",
+        "last_evidence_at": "2026-07-21T12:00:00Z",
+        "last_seen": "2026-07-22T12:10:00Z",
+        "legacy_key": "TICK_LAG",
+        "message": "Lag spike — MSPT 120ms · TPS 8.2",
+        "resolved_at": "2026-07-22T12:10:00Z",
+        "resolved_reason": "cleared",
+        "rule_id": "issue.lag.tick",
+        "rule_priority": 100,
+        "rule_resolve_after": 2,
+        "rule_source": "builtin",
+        "severity": "critical",
+        "source": "ops",
+        "status": "resolved",
+        "window": "live"
+      }
+    ],
+    "soft_hang_detected": []
+  },
+  "case": "ledger-ops-activity-ledger-basic",
+  "kind": "ledger",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-21T12:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

@@ -1,0 +1,113 @@
+.mm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mm-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.mm-top-text {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.mm-last,
+.mm-stage {
+  margin: 0;
+  font-size: 15px;
+  color: var(--body);
+}
+
+.mm-run .k-meter-track {
+  margin-top: 8px;
+}
+
+.mm-off {
+  margin: 0;
+  font-size: 15px;
+  color: var(--body);
+}
+
+.mm-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding-top: 4px;
+}
+
+.mm-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.mm-stat dd,
+.mm-stat dt {
+  margin: 0;
+}
+
+.mm-num {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.mm-label {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.mm-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px 24px;
+  margin: 8px 0 0;
+}
+
+.mm-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--hair);
+  padding-bottom: 4px;
+}
+
+.mm-detail dt {
+  color: var(--mute);
+}
+
+.mm-detail dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+.mm-missing {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  columns: 3 180px;
+  font-size: 14px;
+  color: var(--body);
+}
+
+.mm-missing li {
+  padding: 2px 0;
+  break-inside: avoid;
+}
+
+.mm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "othermod"
+    ],
+    "crash.text.description": "Manually triggered debug crash",
+    "crash.text.scan": [
+      "java.lang.Throwable: Manually triggered debug crash\n\tat com.example.client.ExampleKeyHandler.handle(ExampleKeyHandler.java:20)"
+    ]
+  }
+}

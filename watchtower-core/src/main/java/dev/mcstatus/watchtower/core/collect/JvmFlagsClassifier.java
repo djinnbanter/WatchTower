@@ -3,6 +3,8 @@ package dev.mcstatus.watchtower.core.collect;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
+import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -47,6 +49,18 @@ public final class JvmFlagsClassifier {
      * @param xmxGbHint optional heap from HostMetrics / parse; NaN if unknown
      */
     public static JsonObject classify(List<String> args, double xmxGbHint) {
+        return classify(args, xmxGbHint, builtinLargeHeapGb());
+    }
+
+    /** The heap size, in GB, from which the large-heap flag set applies: {@code limit.gc.large_heap_gb} of the built-in book. */
+    private static double builtinLargeHeapGb() {
+        return LimitResolver.bookOnly(RulebookService.builtinBook()).value("limit.gc.large_heap_gb");
+    }
+
+    /**
+     * @param largeHeapGb the heap size from which the large-heap set applies (the book's {@code limit.gc.large_heap_gb})
+     */
+    public static JsonObject classify(List<String> args, double xmxGbHint, double largeHeapGb) {
         JsonObject out = new JsonObject();
         if (args == null) {
             out.addProperty("flags_profile", PROFILE_UNKNOWN);
@@ -90,7 +104,7 @@ public final class JvmFlagsClassifier {
         }
 
         boolean largeOk = true;
-        if (!Double.isNaN(xmx) && xmx >= 12.0 && p.useG1) {
+        if (!Double.isNaN(xmx) && xmx >= largeHeapGb && p.useG1) {
             boolean smallHeapValues = p.g1HeapRegionSizeMb != null && p.g1HeapRegionSizeMb <= 8
                     && p.g1NewSizePercent != null && p.g1NewSizePercent <= 30;
             largeOk = !smallHeapValues;
@@ -100,7 +114,7 @@ public final class JvmFlagsClassifier {
         out.addProperty("has_aikars_marker", p.hasAikarsMarker);
         out.addProperty("arm_x86_simd_risk", p.hasX86SimdFlags);
 
-        JsonObject gaps = aikarBaselineGaps(p, xmx, xmsEq);
+        JsonObject gaps = aikarBaselineGaps(p, xmx, xmsEq, largeHeapGb);
         out.add("missing_flags", gaps.get("missing_flags").deepCopy());
         out.add("missing_flags_paste", gaps.get("missing_flags_paste").deepCopy());
         out.add("flags_coverage", gaps.get("flags_coverage").deepCopy());
@@ -111,16 +125,18 @@ public final class JvmFlagsClassifier {
      * Expected Aikar / flags.sh keys for this heap size (Paper large set when {@code xmxGb >= 12}).
      */
     public static List<String> expectedAikarFlagKeys(double xmxGb) {
-        boolean large = !Double.isNaN(xmxGb) && xmxGb >= 12.0;
+        return expectedAikarFlagKeys(xmxGb, builtinLargeHeapGb());
+    }
+
+    static List<String> expectedAikarFlagKeys(double xmxGb, double largeHeapGb) {
+        boolean large = !Double.isNaN(xmxGb) && xmxGb >= largeHeapGb;
         List<String> keys = new ArrayList<>();
         keys.add("UseG1GC");
-        keys.add("MaxGCPauseMillis=200");
         keys.add(large ? "G1NewSizePercent=40" : "G1NewSizePercent=30");
         keys.add(large ? "G1MaxNewSizePercent=50" : "G1MaxNewSizePercent=40");
         keys.add(large ? "G1HeapRegionSize=16M" : "G1HeapRegionSize=8M");
         keys.add(large ? "G1ReservePercent=15" : "G1ReservePercent=20");
         keys.add(large ? "InitiatingHeapOccupancyPercent=20" : "InitiatingHeapOccupancyPercent=15");
-        keys.add("ParallelRefProcEnabled");
         keys.add("DisableExplicitGC");
         keys.add("AlwaysPreTouch");
         keys.add("UnlockExperimentalVMOptions");
@@ -139,6 +155,10 @@ public final class JvmFlagsClassifier {
      * Returns {@code missing_flags} (array of human keys) and {@code flags_coverage}.
      */
     public static JsonObject aikarBaselineGaps(List<String> args, double xmxGbHint) {
+        return aikarBaselineGaps(args, xmxGbHint, builtinLargeHeapGb());
+    }
+
+    public static JsonObject aikarBaselineGaps(List<String> args, double xmxGbHint, double largeHeapGb) {
         ParsedFlags p = ParsedFlags.parse(args != null ? args : List.of());
         double xmx = !Double.isNaN(xmxGbHint) ? xmxGbHint : p.xmxGb;
         boolean xmsEq = true;
@@ -147,19 +167,20 @@ public final class JvmFlagsClassifier {
         } else if (!Double.isNaN(p.xmxGb) && Double.isNaN(p.xmsGb)) {
             xmsEq = false;
         }
-        return aikarBaselineGaps(p, xmx, xmsEq);
+        return aikarBaselineGaps(p, xmx, xmsEq, largeHeapGb);
     }
 
     static JsonObject aikarBaselineGaps(ParsedFlags p, double xmxGb, boolean xmsEqualsXmx) {
-        boolean large = !Double.isNaN(xmxGb) && xmxGb >= 12.0;
-        List<String> expected = expectedAikarFlagKeys(xmxGb);
+        return aikarBaselineGaps(p, xmxGb, xmsEqualsXmx, builtinLargeHeapGb());
+    }
+
+    static JsonObject aikarBaselineGaps(ParsedFlags p, double xmxGb, boolean xmsEqualsXmx, double largeHeapGb) {
+        boolean large = !Double.isNaN(xmxGb) && xmxGb >= largeHeapGb;
+        List<String> expected = expectedAikarFlagKeys(xmxGb, largeHeapGb);
         List<String> missing = new ArrayList<>();
 
         if (!p.useG1) {
             missing.add("UseG1GC");
-        }
-        if (p.maxGcPauseMillis == null || p.maxGcPauseMillis < 150 || p.maxGcPauseMillis > 250) {
-            missing.add("MaxGCPauseMillis=200");
         }
         if (large) {
             if (p.g1NewSizePercent == null || p.g1NewSizePercent < 38) {
@@ -194,9 +215,6 @@ public final class JvmFlagsClassifier {
             if (p.ihop == null || p.ihop < 14 || p.ihop > 22) {
                 missing.add("InitiatingHeapOccupancyPercent=15");
             }
-        }
-        if (!p.parallelRefProc) {
-            missing.add("ParallelRefProcEnabled");
         }
         if (!p.disableExplicitGc) {
             missing.add("DisableExplicitGC");
@@ -257,7 +275,8 @@ public final class JvmFlagsClassifier {
         String k = key.strip();
         return switch (k) {
             case "UseG1GC" -> "-XX:+UseG1GC";
-            case "ParallelRefProcEnabled" -> "-XX:+ParallelRefProcEnabled";
+            // D13: no longer part of the baseline, so no longer pasted.
+            case "ParallelRefProcEnabled", "MaxGCPauseMillis=200" -> null;
             case "DisableExplicitGC" -> "-XX:+DisableExplicitGC";
             case "AlwaysPreTouch" -> "-XX:+AlwaysPreTouch";
             case "UnlockExperimentalVMOptions" -> "-XX:+UnlockExperimentalVMOptions";

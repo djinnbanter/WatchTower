@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "scope": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge"
+  },
+  "facts": {
+    "mods.installed_ids": [
+      "kubejs",
+      "othermod"
+    ],
+    "crash.text.scan": [
+      "Failed to parse examplemod:recipes/iron_gear.json from pack KubeJS Resource Pack [data]"
+    ]
+  }
+}

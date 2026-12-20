@@ -1,0 +1,27 @@
+# Recipes or tags use items or blocks that are not registered at load time. Rank 3.
+id: advice.mod.recipe-missing-item
+shows_on: advice
+priority: 250
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  fact: mod.error_category
+  equals: recipe_missing_item
+result:
+  verdict: worth_a_look
+  severity: info
+  data:
+    family: mod
+    action: install
+    action_detail: text.dradvice.action_install
+    why: text.dradvice.mod_why_missing_item
+    fix: text.dradvice.mod_fix_missing_item
+    install_hint: text.dradvice.hint_missing_item
+    worry_level: monitor
+    action_needed: false
+    should_worry: text.dradvice.mod_worry_gaps
+    explains: true
+text:
+  title: Some recipes name items this server does not have
+  summary: Some recipes or tags name items that this server does not have. If they belong to a mod you chose not to install, you can ignore this. If the mod is installed, it may not match the rest of your pack.

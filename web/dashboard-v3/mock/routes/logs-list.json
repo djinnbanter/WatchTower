@@ -1,0 +1,8 @@
+{
+  "files": [
+    { "name": "latest.log", "size": 48120, "mtime": 1793483172, "gz": false },
+    { "name": "debug.log", "size": 192400, "mtime": 1793483172, "gz": false },
+    { "name": "2026-12-14-1.log", "size": 19050, "mtime": 1793483000, "gz": false },
+    { "name": "2026-10-30-1.log.gz", "size": 31840, "mtime": 1793346420, "gz": true }
+  ]
+}

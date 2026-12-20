@@ -1,0 +1,171 @@
+{
+  "schema": "scan-parts-v1",
+  "note": "Texts for the crash.text.scan parts and the bounds [start, end) both sides cut. Read by ScanPartsTest (Java) and tools/test-scan-parts.mjs (DR). A text is the segments joined; a segment is (unit x times + then) x count.",
+  "cases": [
+    {
+      "name": "short",
+      "segments": [
+        {
+          "unit": "x",
+          "times": 50,
+          "then": "\n",
+          "count": 10
+        }
+      ],
+      "bounds": [
+        [
+          0,
+          510
+        ]
+      ]
+    },
+    {
+      "name": "exactly-one-part",
+      "segments": [
+        {
+          "unit": "x",
+          "times": 200000,
+          "count": 1
+        }
+      ],
+      "bounds": [
+        [
+          0,
+          200000
+        ]
+      ]
+    },
+    {
+      "name": "one-over",
+      "segments": [
+        {
+          "unit": "x",
+          "times": 200001,
+          "count": 1
+        }
+      ],
+      "bounds": [
+        [
+          0,
+          200000
+        ],
+        [
+          191808,
+          200001
+        ]
+      ]
+    },
+    {
+      "name": "long-log",
+      "segments": [
+        {
+          "unit": "y",
+          "times": 349,
+          "then": "\n",
+          "count": 1000
+        }
+      ],
+      "bounds": [
+        [
+          0,
+          199850
+        ],
+        [
+          191450,
+          350000
+        ]
+      ]
+    },
+    {
+      "name": "no-line-ends",
+      "segments": [
+        {
+          "unit": "z",
+          "times": 450000,
+          "count": 1
+        }
+      ],
+      "bounds": [
+        [
+          0,
+          200000
+        ],
+        [
+          191808,
+          391808
+        ],
+        [
+          383616,
+          450000
+        ]
+      ]
+    },
+    {
+      "name": "surrogate-at-the-cut",
+      "segments": [
+        {
+          "unit": "a",
+          "times": 199999,
+          "count": 1
+        },
+        {
+          "unit": "😀",
+          "times": 1,
+          "count": 1
+        },
+        {
+          "unit": "a",
+          "times": 100000,
+          "count": 1
+        }
+      ],
+      "bounds": [
+        [
+          0,
+          199999
+        ],
+        [
+          191807,
+          300001
+        ]
+      ]
+    },
+    {
+      "name": "one-long-line-among-short-ones",
+      "segments": [
+        {
+          "unit": "s",
+          "times": 40,
+          "then": "\n",
+          "count": 100
+        },
+        {
+          "unit": "L",
+          "times": 300000,
+          "then": "\n",
+          "count": 1
+        },
+        {
+          "unit": "s",
+          "times": 40,
+          "then": "\n",
+          "count": 100
+        }
+      ],
+      "bounds": [
+        [
+          0,
+          200000
+        ],
+        [
+          4100,
+          204100
+        ],
+        [
+          195908,
+          308201
+        ]
+      ]
+    }
+  ]
+}

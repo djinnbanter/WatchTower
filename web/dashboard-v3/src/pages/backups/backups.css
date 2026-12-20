@@ -1,0 +1,94 @@
+.bk-muted { color: var(--mute); font-size: 14px; }
+.bk-path { font-family: var(--font-mono); word-break: break-all; }
+.bk-mono-s { font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+.bk-mono-m { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--mute); overflow-wrap: anywhere; }
+.bk-code { font-family: var(--font-mono); font-size: 13px; }
+
+/* DeskBackups toast: hairline box, 4px, only drawn when there is something to say. */
+.bk-notice:empty { display: none; }
+.bk-toast { margin: 0; padding: 14px 16px; border: 1px solid var(--hair); border-radius: var(--radius-panel); color: var(--ink); }
+.bk-notice-info { color: var(--ink); }
+.bk-notice-unavailable { color: var(--needs); }
+.bk-notice-error { color: var(--serious); }
+
+/* Latest backup panel: one short line, the meter, one line of detail. Body padding is the page scale (--sp-*). */
+.bk-ttl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.bk-answer { display: flex; flex-direction: column; gap: var(--sp-ctl-l); padding: var(--sp-body-big) var(--sp-panel-x); }
+.bk-age { max-width: 640px; }
+.bk-hero-detail { margin: 0; font-size: 14px; line-height: 1.45; color: var(--mute); }
+
+.bk-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin: 0 0 14px; }
+.bk-week-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Week strip: seven cards in a panel, 10px gap, 120px high (DeskBackups days). */
+.bk-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-gap-3); list-style: none; padding: var(--sp-panel-x); margin: 0; }
+@media (max-width: 860px) { .bk-days { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bk-day { min-width: 0; }
+.bk-day-head { display: block; margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--mute); }
+.bk-day-today { color: var(--ink); font-weight: 600; }
+.bk-day-btn, .bk-day-empty { display: flex; flex-direction: column; gap: 1px; width: 100%; min-height: 120px; padding: 12px; box-sizing: border-box; text-align: left; border-radius: var(--radius-ctl); font: inherit; }
+.bk-day-btn { align-items: flex-start; background: var(--bg); border: 1px solid var(--hair); color: var(--ink); cursor: pointer; transition: background 160ms ease, border-color 160ms ease; }
+.bk-day-btn:hover { background: rgb(var(--ink-rgb) / 0.07); border-color: rgb(var(--ink-rgb) / 0.5); }
+.bk-day-btn[aria-pressed='true'] { background: rgb(var(--ink-rgb) / 0.08); border-color: var(--ink); }
+.bk-day-empty { align-items: center; justify-content: center; padding: 10px; border: 1px dashed var(--line); font-size: 14px; color: var(--mute); text-align: center; }
+.bk-day-size { font-size: 16px; font-weight: 600; color: var(--ink); }
+.bk-day-word { margin-top: 4px; font-size: 13px; font-weight: 600; }
+.bk-tone-ink { color: var(--ink); }
+.bk-tone-mute { color: var(--mute); }
+.bk-tone-warn { color: var(--needs); }
+.bk-tone-red { color: var(--serious); }
+
+/* Picked backup: verdict, then three cards with a check glyph (DeskBackups steps). */
+.bk-file { font-family: var(--font-mono); font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--mute); overflow-wrap: anywhere; }
+.bk-picked { display: flex; flex-direction: column; gap: var(--sp-row); padding: var(--sp-ctl-l) var(--sp-panel-x) var(--sp-body-big); }
+.bk-verdict { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.bk-verdict h3 { margin: 0; min-width: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.bk-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+@media (max-width: 960px) { .bk-steps { grid-template-columns: minmax(0, 1fr); } }
+.bk-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px; box-sizing: border-box; background: var(--bg); border: 1px dashed var(--line); border-radius: var(--radius-panel); }
+.bk-card-on { border-style: solid; }
+.bk-card p { margin: 0; }
+.bk-step-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.bk-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1px dashed var(--line); border-radius: var(--radius-ctl); font-size: 13px; font-weight: 700; color: var(--mute); }
+.bk-mark-on { border: none; background: var(--good-fill); color: var(--on-fill); }
+.bk-line { font-size: 15px; font-weight: 600; color: var(--ink); }
+.bk-off { color: var(--mute); }
+.bk-body { font-size: 14px; color: var(--body); }
+.bk-step-text { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
+.bk-findings { margin: 0; padding-left: 18px; color: var(--body); font-size: 14px; }
+.bk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.bk-count { margin: 0; padding: var(--sp-gap-4) var(--sp-panel-x); border-top: 1px solid var(--hair); font-size: 14px; color: var(--mute); }
+
+/* Disk and settings: four equal facts, then one block each for cloud, folders and the footer. One type size per role:
+   26 for a fact, 14 for its label and unit, 13 mono for a path. */
+.bk-disk { display: flex; flex-direction: column; gap: var(--sp-ctl-l); padding: var(--sp-body-big) var(--sp-panel-x); }
+.bk-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-ctl-m) var(--sp-body-big); margin: 0; }
+@media (max-width: 860px) { .bk-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bk-fact { min-width: 0; }
+.bk-fact dt { font-size: 14px; color: var(--mute); }
+.bk-fact dd { margin: var(--sp-gap-1) 0 0; display: flex; flex-direction: column; gap: 2px; }
+.bk-fact-v { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); }
+.bk-fact-u { font-size: 14px; color: var(--mute); }
+.bk-fact-off .bk-fact-v { font-size: 26px; font-weight: 500; color: var(--mute); }
+.bk-block { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-gap-2); padding-top: var(--sp-ctl-l); border-top: 1px solid var(--hair); }
+.bk-block p { margin: 0; }
+.bk-disk-foot { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-gap-2) var(--sp-ctl-l); }
+.bk-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.bk-link:hover { text-decoration-color: var(--accent-ink); }
+.bk-dirs { margin: 0; padding-left: 18px; font-size: 13px; }
+
+@media (pointer: coarse) {
+  .bk-wrap .k-btn-small { min-height: 44px; }
+}
+.bk-browser { width: min(560px, calc(100vw - 32px)); }
+.bk-crumbs { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 10px; font-size: 14px; }
+.bk-crumb { min-height: 44px; padding: 0 6px; background: none; border: 0; color: var(--accent-ink); cursor: pointer; font: inherit; }
+.bk-folders { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; max-height: 40vh; overflow-y: auto; }
+.bk-folder { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 8px 10px; text-align: left; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; font: inherit; }
+.bk-folder:hover { border-color: rgb(var(--ink-rgb) / 0.5); }
+
+/* Cloud storage block: its own block in Disk and settings. */
+.bk-block .bk-body { margin: 0; }
+.bk-block h3 { margin: 0; }
+.bk-cloud-status { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-gap-1); }
+.bk-cloud-status p { margin: 0; }

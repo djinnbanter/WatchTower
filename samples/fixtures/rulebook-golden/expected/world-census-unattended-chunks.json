@@ -1,0 +1,104 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "analyze_no_rollups": {
+      "census_at": "2026-07-29T00:11:58Z",
+      "classifiers": [],
+      "correlated_with_mspt": false,
+      "correlation": {
+        "correlated": false,
+        "minutes": 0
+      },
+      "dimensions": [
+        {
+          "baseline": {
+            "chunks_p95": 0.0,
+            "entities_p50": 0.0,
+            "entities_p95": 0.0,
+            "sample_minutes": 0
+          },
+          "entities": 400,
+          "forced_chunks": 24,
+          "id": "minecraft:the_nether",
+          "items": 20,
+          "items_baseline": 20.0,
+          "label": "Nether",
+          "living": 300,
+          "loaded_chunks": 520,
+          "players": 0,
+          "top_types": [
+            {
+              "count": 180,
+              "type": "minecraft:piglin"
+            }
+          ],
+          "unattended": true
+        }
+      ],
+      "learning": true,
+      "streaks": {}
+    },
+    "rich_baseline_scans": [
+      {
+        "classifiers": [],
+        "scan": 1,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 2,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 3,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 4,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 5,
+        "streaks": {}
+      }
+    ],
+    "thin_baseline_learning_scans": [
+      {
+        "classifiers": [],
+        "scan": 1,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 2,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 3,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 4,
+        "streaks": {}
+      },
+      {
+        "classifiers": [],
+        "scan": 5,
+        "streaks": {}
+      }
+    ]
+  },
+  "case": "world-census-unattended-chunks",
+  "kind": "world_census",
+  "limits": {},
+  "normalised": [],
+  "now": null,
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

@@ -1,0 +1,18 @@
+# Busy minutes run more than twice as slow as empty minutes, and at least 25 ms, so lag follows player count.
+id: insight.lag.player-correlation
+shows_on: insights
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: insights.players.busy_idle_ratio
+      above: 2.0
+    - fact: insights.players.busy_mspt
+      at_least: 25
+result:
+  severity: info
+text:
+  title: Ticks take longer with players online
+  summary: "Ticks take more than twice as long with players online as when the server is empty."

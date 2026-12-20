@@ -1,0 +1,112 @@
+{
+  "allowed_diffs": [],
+  "answer": {
+    "loaded": [
+      {
+        "evidence_fingerprint": "fp-same",
+        "evidence_refs": [
+          "incident:abc"
+        ],
+        "first_seen": "2026-07-20T08:00:00Z",
+        "fix_steps": [
+          "Check MSPT on Live"
+        ],
+        "id": "TICK_LAG",
+        "key": "TICK_LAG",
+        "last_seen": "2026-07-21T08:00:00Z",
+        "message": "Tick lag reviewed",
+        "severity": "critical",
+        "source": "ops",
+        "status": "reviewed"
+      }
+    ],
+    "missed_pass": [
+      {
+        "evidence_fingerprint": "fp-same",
+        "evidence_refs": [
+          "incident:abc"
+        ],
+        "first_seen": "2026-07-20T08:00:00Z",
+        "fix_steps": [
+          "Check MSPT on Live"
+        ],
+        "id": "TICK_LAG",
+        "key": "TICK_LAG",
+        "last_seen": "2026-07-21T08:00:00Z",
+        "message": "Tick lag reviewed",
+        "severity": "critical",
+        "source": "ops",
+        "status": "reviewed"
+      }
+    ],
+    "pass1": [
+      {
+        "evidence_fingerprint": "fp-same",
+        "evidence_refs": [
+          "incident:abc"
+        ],
+        "first_seen": "2026-07-20T08:00:00Z",
+        "fix_steps": [
+          "Check MSPT on Live"
+        ],
+        "id": "TICK_LAG",
+        "key": "TICK_LAG",
+        "last_seen": "2026-07-21T08:00:00Z",
+        "message": "Tick lag reviewed",
+        "severity": "critical",
+        "source": "ops",
+        "status": "reviewed",
+        "window": "live"
+      }
+    ],
+    "pass2_evidence_gone": [
+      {
+        "evidence_fingerprint": "fp-same",
+        "evidence_refs": [
+          "incident:abc"
+        ],
+        "first_seen": "2026-07-20T08:00:00Z",
+        "fix_steps": [
+          "Check MSPT on Live"
+        ],
+        "id": "TICK_LAG",
+        "key": "TICK_LAG",
+        "last_seen": "2026-07-21T08:00:00Z",
+        "message": "Tick lag reviewed",
+        "severity": "critical",
+        "source": "ops",
+        "status": "reviewed",
+        "window": "live"
+      }
+    ],
+    "pass3_inputs_cleared": [
+      {
+        "evidence_fingerprint": "fp-same",
+        "evidence_refs": [
+          "incident:abc"
+        ],
+        "first_seen": "2026-07-20T08:00:00Z",
+        "fix_steps": [
+          "Check MSPT on Live"
+        ],
+        "id": "TICK_LAG",
+        "key": "TICK_LAG",
+        "last_seen": "2026-07-21T08:00:00Z",
+        "message": "Tick lag reviewed",
+        "severity": "critical",
+        "source": "ops",
+        "status": "reviewed",
+        "window": "live"
+      }
+    ],
+    "soft_hang_detected": []
+  },
+  "case": "ledger-reviewed-tick-lag",
+  "kind": "ledger",
+  "limits": {},
+  "normalised": [],
+  "now": "2026-07-21T12:00:00Z",
+  "recorded_at_commit": "58f2db72",
+  "schema": "rulebook-golden-v1",
+  "zone": "UTC"
+}

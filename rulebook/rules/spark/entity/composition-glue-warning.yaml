@@ -1,0 +1,40 @@
+# Same as the glue rule, with one custom type also high: the row is a warning.
+id: spark.entity.composition-glue-warning
+shows_on: advice
+priority: 150
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: spark.entity.glue_pct
+      at_least: 15
+    - any:
+        - fact: spark.entity.marker_pct
+          below: 20
+        - fact: spark.entity.marker_pct
+          present: false
+    - any:
+        - fact: spark.entity.xp_items_pct
+          below: 40
+        - fact: spark.entity.xp_items_pct
+          present: false
+    - any:
+        - fact: spark.entity.automation_pct
+          below: 50
+        - fact: spark.entity.automation_pct
+          present: false
+    - all:
+        - fact: spark.entity.custom_pct
+          at_least: 8
+        - fact: spark.entity.custom_count
+          at_least: 80
+result:
+  verdict: entity_composition
+  severity: warning
+  data:
+    family: spark.entity-composition
+    variant: glue
+text:
+  title: Glue entities make up a large share
+  summary: "Glue entities are a large share of the entities."

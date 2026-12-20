@@ -1,0 +1,30 @@
+# Java could not open the server jar or find its main class. Seen only by the CLI or a pasted log: the server never boots, so the live scan never runs.
+id: issue.known.launch-file-missing
+group: SILENT_FAIL_DETECT_ENABLED
+shows_on: issues
+priority: 100
+applies_to:
+  minecraft: [all versions]
+  loader: [all loaders]
+when:
+  all:
+    - fact: silent_fail.kind
+      equals: known.launch-file-missing
+    - fact: silent_fail.severity
+      present: true
+result:
+  link: logs
+  severity:
+    from: silent_fail.severity
+    fallback: critical
+  key_suffix: [silent_fail.kind]
+text:
+  title: "Java cannot find the server file"
+  summary: "Java could not open the server jar or find its main class, so nothing started."
+  fix_steps:
+    - "Start the server with the run.bat or run.sh that the installer made, from the folder it sits in. Do not change it to java -jar."
+    - "Check that the file the error names exists in that folder. If it does not, run the installer again."
+    - "On a host panel, set the start file to run.bat or run.sh, or to the file your host's guide names."
+tests:
+  - must_match: [known-launch-file-missing]
+  - must_not_match: [known-launch-file-missing-near-miss]
