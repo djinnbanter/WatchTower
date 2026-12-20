@@ -312,7 +312,8 @@
   position: fixed;
   z-index: 60;
   transform: translateY(-50%);
-  max-width: 280px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 96px));
   padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius-ctl);

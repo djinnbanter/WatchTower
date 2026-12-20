@@ -24,3 +24,8 @@ test('iconLetter and problemCountLabel', () => {
   assert.equal(problemCountLabel(1), '1 problem');
   assert.equal(problemCountLabel(3), '3 problems');
 });
+
+test('icon sources: lookup off gives no source, so the letter tile shows', () => {
+  assert.deepEqual(iconSources({ id: 'create', modrinthIconUrl: 'https://cdn.modrinth.com/data/x/icon.png' }, { lookupOn: false }), []);
+  assert.deepEqual(iconSources({ id: 'create' }, { lookupOn: true }), ['/api/mods/icon?id=create']);
+});

@@ -468,7 +468,7 @@ function edgeDepType(e: ModTreeEdgeItem): string {
 /** Dependency rows for the two lists. The pack's own mods (NeoForge, Minecraft) and incompatible/discouraged entries are left out; bundled jars carry no state word. */
 export function depRowsFromEdges(
   edges: ReadonlyArray<ModTreeEdgeItem>,
-  opts: { bundledIds?: readonly string[]; side: 'needs' | 'neededBy' },
+  opts: { bundledIds?: readonly string[]; side: 'needs' | 'neededBy'; iconUrls?: ReadonlyMap<string, string> },
 ): DepRow[] {
   const bundled = new Set(opts.bundledIds ?? []);
   return edges
@@ -482,6 +482,7 @@ export function depRowsFromEdges(
       name: e.displayName,
       ...(e.version ? { version: e.version } : {}),
       required: e.mandatory,
+      ...(e.installed && opts.iconUrls?.get(e.modId) ? { iconUrl: opts.iconUrls.get(e.modId) } : {}),
       ...(opts.side === 'needs' && !e.installed && !bundled.has(e.modId) ? { state: 'missing' as const } : {}),
     }));
 }

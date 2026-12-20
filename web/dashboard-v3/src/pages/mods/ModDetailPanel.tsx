@@ -338,8 +338,11 @@ export function ModDetailPanel({
   const configCard = buildConfigCard(detail.matchingConfigs);
   const bundledIds = detail.about.nestedJars.map((nj) => nj.id);
   const bundledRows = buildBundledRows(detail.about.nestedJars);
-  const needsRows = depRowsFromEdges(detail.dependencyTree.needs, { side: 'needs', bundledIds });
-  const neededByRows = depRowsFromEdges(detail.dependencyTree.usedBy, { side: 'neededBy' });
+  // Dependency logos come from the last scan and show only while Modrinth lookup is on.
+  const depIconUrls = new Map<string, string>();
+  if (workspace.modrinthLookupOn === true) for (const m of workspace.mods) if (m.modrinthIconUrl) depIconUrls.set(m.id, m.modrinthIconUrl);
+  const needsRows = depRowsFromEdges(detail.dependencyTree.needs, { side: 'needs', bundledIds, iconUrls: depIconUrls });
+  const neededByRows = depRowsFromEdges(detail.dependencyTree.usedBy, { side: 'neededBy', iconUrls: depIconUrls });
   const incompatibleRows = relationRowsFromEdges(detail.dependencyTree.needs, 'incompatible');
   const discouragedRows = relationRowsFromEdges(detail.dependencyTree.needs, 'discouraged');
   const installedIds = useMemo(() => new Set(workspace.mods.map((m) => m.id)), [workspace.mods]);

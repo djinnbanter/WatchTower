@@ -241,3 +241,19 @@ test('all releases link goes to the Modrinth versions page', () => {
   assert.equal(allReleasesUrl('https://modrinth.com/mod/create/version/6.0.1'), 'https://modrinth.com/mod/create/versions');
   assert.equal(allReleasesUrl('https://example.org/x'), 'https://example.org/x');
 });
+
+test('dependency rows carry a logo only for installed mods with an icon url', () => {
+  const edge = (modId: string, installed: boolean) => ({ modId, displayName: modId, mandatory: true, installed });
+  const iconUrls = new Map([
+    ['flywheel', 'https://cdn.modrinth.com/data/f/icon.png'],
+    ['ponder', 'https://cdn.modrinth.com/data/p/icon.png'],
+  ]);
+  const rows = depRowsFromEdges([edge('flywheel', true), edge('registrate', true), edge('ponder', false)], { side: 'needs', iconUrls });
+  assert.deepEqual(rows.map((r) => [r.id, r.iconUrl]), [
+    ['flywheel', 'https://cdn.modrinth.com/data/f/icon.png'],
+    ['registrate', undefined],
+    ['ponder', undefined],
+  ]);
+  const off = depRowsFromEdges([edge('flywheel', true)], { side: 'needs' });
+  assert.equal(off[0].iconUrl, undefined);
+});

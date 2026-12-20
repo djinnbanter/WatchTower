@@ -6,6 +6,8 @@ export type DepRow = {
   name: string;
   version?: string;
   required: boolean;
+  /** Logo from the last scan. Set only for an installed mod while Modrinth lookup is on. */
+  iconUrl?: string;
   state?: 'ok' | 'out_of_range' | 'not_checked' | 'missing';
   badge?: { label: string; tone: Tone };
 };

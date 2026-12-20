@@ -36,7 +36,7 @@ On Windows use `.\gradlew.bat build`. Add `-x test` to skip the tests.
 
 The mod build compiles the dashboard in `web/dashboard-v3` and bundles the help pages from `docs/wiki`, so run `npm ci` first.
 
-To run the dashboard's own tests, use `npm test` in `web/dashboard-v3`.
+To run the dashboard's own tests, use `npm test` in `web/dashboard-v3`. The DR viewer's tests run the same way with `npm test` in `web/dr-viewer`.
 
 ## Where things live
 

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Button } from '../../kit/Button';
 import { Tag } from '../../kit/Tag';
+import { ModIcon } from './ModIcon';
+import { iconLetter } from './icon';
 import { buildDependencyLists, depStateTone, depStateWord, type DepRow } from './dependencyLists';
 import type { DepRelationRow } from './detailView';
 import './mods-dependencies.css';
@@ -32,6 +34,13 @@ function Row({ row, openable, onOpenMod }: { row: DepRow; openable?: ReadonlySet
   const badge = row.badge ?? (row.state ? { label: depStateWord(row.state), tone: depStateTone(row.state) } : null);
   return (
     <li className="md-deps-row">
+      {row.iconUrl ? (
+        <ModIcon mod={{ id: row.id, displayName: row.name, modrinthIconUrl: row.iconUrl }} size={20} />
+      ) : (
+        <span className="md-icon md-icon-fallback" style={{ width: 20, height: 20 }} aria-hidden="true">
+          {iconLetter(row.name)}
+        </span>
+      )}
       {canOpen ? (
         <button type="button" className="md-deps-name md-deps-name-btn" onClick={() => onOpenMod?.(row.id)} aria-label={`Open ${row.name}`}>
           {row.name}

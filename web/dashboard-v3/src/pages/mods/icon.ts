@@ -1,5 +1,7 @@
 /** Where a mod icon can come from, best first. */
-export function iconSources(mod: { id: string; modrinthIconUrl?: string }): string[] {
+export function iconSources(mod: { id: string; modrinthIconUrl?: string }, opts?: { lookupOn?: boolean }): string[] {
+  // Modrinth lookup off: no pictures, the letter tile shows.
+  if (opts?.lookupOn === false) return [];
   const out: string[] = [];
   const url = mod.modrinthIconUrl?.trim();
   if (url && /^https:\/\//i.test(url)) out.push(url);
