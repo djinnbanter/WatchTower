@@ -2,7 +2,7 @@
 # Rules live under rules/<area>/<group>/<name>.yaml. Sample files for rule tests live under samples/.
 # The Gradle task bundleRulebook checks this folder and packs it into the core jar.
 id: watchtower-official
-version: 2026.12.17
+version: 2026.12.18
 limits: {}
 lists: {}
 text: {}

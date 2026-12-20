@@ -50,7 +50,7 @@ public final class StateManager {
     private static final int MAX_SAMPLES = 288;
     private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
     private static final Duration BATCH_LOCK_WAIT = Duration.ofSeconds(10);
-    /** First run plus one re-run after a rebind (D19). */
+    /** First run plus one re-run after a rebind. */
     private static final int BATCH_ATTEMPTS = 2;
     private static final Logger LOG = Logger.getLogger(StateManager.class.getName());
 
@@ -58,15 +58,15 @@ public final class StateManager {
     }
 
     /**
-     * Several state edits in one read-change-write: reads the document once, runs {@code edits}, writes once (D8).
+     * Several state edits in one read-change-write: reads the document once, runs {@code edits}, writes once.
      * An edit that throws writes nothing. The store is found with {@link StorageHandles#stateStore}: a handle's
-     * stable view when a handle owns {@code statePath} (D26, D31), so a call after a rebind to memory reads and
+     * stable view when a handle owns {@code statePath}, so a call after a rebind to memory reads and
      * writes the memory store. It never builds a JSON store in a stopped world: a closed handle refuses with
      * {@link StorageStoppedException}. For a JSON
-     * state file the cross-process lock (D15) is held around the whole cycle exactly once: the write inside it skips
+     * state file the cross-process lock is held around the whole cycle exactly once: the write inside it skips
      * {@link StateFile}'s own lock, because that lock is not reentrant.
      *
-     * <p>Rebind safety (D19, D21, D22): when a storage handle owns {@code statePath}, the state slot carries a
+     * <p>Rebind safety: when a storage handle owns {@code statePath}, the state slot carries a
      * sequence lock. Its generation is odd while a rebind moves the slot and even when settled; any other swap
      * adds two. A rebind never takes the locks held here.
      * <ol>
@@ -85,19 +85,19 @@ public final class StateManager {
      * Because of that re-run, {@code edits} must only change the document it is given. A wait that runs out, or an
      * interrupt while waiting, logs a WARN and throws; an interrupt also keeps the thread's interrupt flag.
      *
-     * <p>On the server thread (D23) the batch never waits: if the slot is moving, or the generation moved under
+     * <p>On the server thread the batch never waits: if the slot is moving, or the generation moved under
      * the write, it logs a WARN and throws, and the next cycle saves again. It checks before it takes any lock.
      *
-     * <p>A save that fails because its store stopped (N3): if the slot already changed, the edit is redone on the
+     * <p>A save that fails because its store stopped: if the slot already changed, the edit is redone on the
      * new store. If it has not changed yet, the batch lets go of the lock and waits (at most {@code moveWait}) for the
      * switch to memory that follows a stopped writer, then redoes the edit there. Any other failed save, a failure
      * with no switch in time, and a failure on the server thread give back the original error. The redo counts
-     * toward D19's one re-run.
+     * toward the one re-run.
      *
-     * <p>A world stop is not a rebind (D21). If the slot is emptied or the handle closed after the batch began
+     * <p>A world stop is not a rebind. If the slot is emptied or the handle closed after the batch began
      * (during a wait or after a write), the batch returns: a write already made stands, nothing runs again, and no
      * JSON store or {@code state.json} is made. A batch that starts after the stop is refused with
-     * {@link StorageStoppedException} (M9, M-A; D26).
+     * {@link StorageStoppedException}.
      */
     public static void batch(Path statePath, Consumer<StateEdit> edits) throws IOException {
         Object pathLock = WatchtowerPathLocks.lockFor(statePath);
@@ -138,7 +138,7 @@ public final class StateManager {
                 }
                 if (stopped(owner)) {
                     if (failed != null) {
-                        throw failed; // D21: on a stop, a write that failed fails as it always has
+                        throw failed; // On a stop, a write that failed fails as it always has
                     }
                     return;
                 }
@@ -165,7 +165,7 @@ public final class StateManager {
                             + " It will be tried again on the next cycle.", failed);
                 }
                 if (!moved) {
-                    // N3: the store stopped saving and the switch to memory that follows has not landed yet.
+                    // The store stopped saving and the switch to memory that follows has not landed yet.
                     stoppedSave = failed;
                 }
             }
@@ -176,14 +176,14 @@ public final class StateManager {
         }
     }
 
-    /** What {@link #settledGeneration} returns when a stop ended its wait (D21, I1): the batch writes nothing. */
+    /** What {@link #settledGeneration} returns when a stop ended its wait: the batch writes nothing. */
     private static final long STOPPED = Long.MIN_VALUE;
 
     /**
      * The state slot's generation once it is settled (even). Called without the path lock. Waits while a move runs,
-     * except on the server thread, where it throws at once (D23). Returns {@link #STOPPED} when the slot is empty or
+     * except on the server thread, where it throws at once. Returns {@link #STOPPED} when the slot is empty or
      * the handle closed while a move runs or while it waited; an unbind or close during a move is never undone by
-     * the move's swap, so that answer stays true (M2, M-D).
+     * the move's swap, so that answer stays true.
      */
     private static long settledGeneration(StorageHandle owner, Path statePath, long deadline) throws IOException {
         long generation = owner.stateGeneration();
@@ -213,13 +213,13 @@ public final class StateManager {
                 return settled;
             }
             if (System.nanoTime() - deadline > 0L) {
-                throw stillSwitching(owner, statePath); // M-B: never spin past the deadline
+                throw stillSwitching(owner, statePath); // Never spin past the deadline
             }
         }
     }
 
     /**
-     * N3: run 1 failed because its store stopped saving, and the slot has not changed yet. The switch to memory
+     * Run 1 failed because its store stopped saving, and the slot has not changed yet. The switch to memory
      * follows a stopped writer, so wait (off the path lock, at most {@code moveWait}) for the slot to change; the
      * caller then redoes the edit on the new store. A stop, or no switch in time, gives back the original error.
      */
@@ -271,14 +271,14 @@ public final class StateManager {
     }
 
     /**
-     * True when the state document is a JSON file, so the cross-process lock (D15) must wrap the cycle. Decided by
+     * True when the state document is a JSON file, so the cross-process lock must wrap the cycle. Decided by
      * the handle's engine kind, not by {@code instanceof} on a view.
      */
     public static boolean usesFileLock(StateStore store, Path statePath) {
         if (store instanceof JsonStateStore) {
             return true;
         }
-        // A view over a handle's slot is a Proxy, so instanceof is always false there (D30). Ask the handle.
+        // A view over a handle's slot is a Proxy, so instanceof is always false there. Ask the handle.
         StorageHandle owner = StorageHandles.owner(Kind.STATE, statePath);
         if (owner == null || owner.engine() != StorageHandle.Engine.JSON) {
             return false;

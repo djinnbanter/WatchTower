@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15b D5 and D42(3): {@code dr analyze} hands its own book to the DR bundle analyzers, so a rule the admin switched
+ * {@code dr analyze} hands its own book to the DR bundle analyzers, so a rule the admin switched
  * off in the state file removes its DR row. The fixture is one the CLI raises a crash loop on.
  */
 class DrCliReportSwitchTest {

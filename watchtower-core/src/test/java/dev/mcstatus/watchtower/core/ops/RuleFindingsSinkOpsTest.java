@@ -110,7 +110,7 @@ class RuleFindingsSinkOpsTest {
     }
 
     /**
-     * R44 (D3): a rule row's clean scans are its {@code clear_passes}; the old doc key is never written.
+     * A rule row's clean scans are its {@code clear_passes}; the old doc key is never written.
      * Returns the row's count, or 0 when the row is gone or counts nothing, and checks the doc key is absent.
      */
     private static int cleanScans(JsonObject doc, String key) {
@@ -157,7 +157,7 @@ class RuleFindingsSinkOpsTest {
         assertEquals("warning", r.severity());
         assertTrue(r.message().endsWith(" " + RuleFindingsSink.CAP_NOTE), r.message());
         assertTrue(r.message().startsWith("Disk is filling up."));
-        // R64 12a: an issue row no longer sets the status; it names the worst open severity.
+        // An issue row no longer sets the status; it names the worst open severity.
         assertEquals("warning", dev.mcstatus.watchtower.core.status.StatusRows.of(statusIssues(doc), 0, false).worstOpenSeverity());
     }
 
@@ -421,7 +421,7 @@ class RuleFindingsSinkOpsTest {
         assertFalse(a.store().readDocument().has(RuleFindingsSink.CLEAN_SCANS));
     }
 
-    /** A pre-R44 doc: one open rule row, no window, with its clean scans counted in the old doc key. */
+    /** An older doc: one open rule row, no window, with its clean scans counted in the old doc key. */
     private static void seedOldCount(OpsStore store, int count) throws IOException {
         store.save(save -> {
             JsonObject doc = save.document();

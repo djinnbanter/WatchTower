@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15b task 18: mod log advice comes from the {@code advice.mod.*} rules. The frozen recommendation builder stays as
+ * Mod log advice comes from the {@code advice.mod.*} rules. The frozen recommendation builder stays as
  * the fallback and is the reference the rules are compared with. The shared case table
  * {@code samples/fixtures/mod-intelligence/advisor-cases.json} is recorded from the advisor by {@link #recordCases}
  * (set {@code MODCASES_WRITE=1}); it is never typed by hand.
@@ -77,7 +77,7 @@ class ModIssueAdvisorRulesTest {
         return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 
-    // ------------------------------------------------------------------ inputs
+    // inputs
 
     private static JsonObject row(String modId, String category, int total, boolean bootOnly) {
         JsonObject cats = new JsonObject();
@@ -175,7 +175,7 @@ class ModIssueAdvisorRulesTest {
         throw new IllegalStateException("samples/fixtures/mod-intelligence not found from " + cwd);
     }
 
-    // ------------------------------------------------------------------ recording
+    // recording
 
     /** Writes the shared case table from today's advisor. Only with MODCASES_WRITE=1, never in a normal run. */
     @Test
@@ -199,7 +199,7 @@ class ModIssueAdvisorRulesTest {
         Files.writeString(fixture(), PRETTY.toJson(root) + "\n", StandardCharsets.UTF_8);
     }
 
-    // ------------------------------------------------------------------ tests
+    // tests
 
     @Test
     void noRelatedModsOnModIssues() {
@@ -356,7 +356,7 @@ class ModIssueAdvisorRulesTest {
         assertThrows(UnsupportedOperationException.class, () -> ModIssueAdvisor.factNames().add("x.y"));
     }
 
-    // RFC E4: a missing mod's recipes and registry entries are often optional content, and the words say so.
+    // A missing mod's recipes and registry entries are often optional content, and the words say so.
     @Test
     void recipeAndRegistryWordsAreSoft() {
         assertTrue(RulebookText.template("text.dradvice.action_install").contains("Only if you want"));

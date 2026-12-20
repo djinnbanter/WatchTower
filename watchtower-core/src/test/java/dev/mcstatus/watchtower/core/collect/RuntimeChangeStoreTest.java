@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B16: what changed between boots (heap limit, Minecraft, loader, Java, WatchTower), kept in the state file. */
+/** What changed between boots (heap limit, Minecraft, loader, Java, WatchTower), kept in the state file. */
 class RuntimeChangeStoreTest {
 
     private static final Instant T0 = Instant.parse("2026-10-20T08:00:00Z");

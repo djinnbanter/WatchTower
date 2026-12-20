@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R52 T7a: the Internet use switches in {@code POST /api/settings}. The owner may change them, any other signed-in
+ * The Internet use switches in {@code POST /api/settings}. The owner may change them, any other signed-in
  * role is refused, every change is audited, and a name or value the list does not know is a plain 400.
  */
 class SettingsInternetUseHttpTest {

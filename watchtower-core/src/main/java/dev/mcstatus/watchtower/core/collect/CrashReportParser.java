@@ -20,8 +20,8 @@ import java.util.regex.Pattern;
 /**
  * Deep parse of Minecraft crash report text for narrative generation.
  *
- * <p>1.0.13 additions: TRANSFORMER/mod@version stack → {@code primary_mod_id} (G-01);
- * watchdog duration in seconds → ms (G-03).
+ * <p>1.0.13 additions: TRANSFORMER/mod@version stack → {@code primary_mod_id};
+ * watchdog duration in seconds → ms.
  */
 public final class CrashReportParser {
 
@@ -182,7 +182,7 @@ public final class CrashReportParser {
     }
 
     /**
-     * Parse watchdog stall duration to milliseconds (G-03).
+     * Parse watchdog stall duration to milliseconds.
      * Prefers an explicit milliseconds match; otherwise converts seconds.
      * Implausibly large second counters (e.g. {@code 60000004.00 seconds}) map to a nominal 60s.
      */
@@ -384,7 +384,7 @@ public final class CrashReportParser {
     /**
      * The report text without the stacks of other threads. A watchdog report ends in a dump of every thread, and a mod
      * seen only there (a worker, a map renderer) did not stall the tick. Lines of a thread other than "Server thread"
-     * are cut, from its header to the next thread header or the next "-- Section --" line (LL4 patch 13).
+     * are cut, from its header to the next thread header or the next "-- Section --" line.
      */
     public static String serverThreadView(String text) {
         if (text == null || text.indexOf('"') < 0) {
@@ -407,7 +407,7 @@ public final class CrashReportParser {
     }
 
     /**
-     * First non-vanilla TRANSFORMER/mod@version id in the report (G-01).
+     * First non-vanilla TRANSFORMER/mod@version id in the report.
      */
     public static String extractPrimaryModId(String text) {
         return text == null ? null : ownerOf(plainText(text), null, false).id();
@@ -416,8 +416,8 @@ public final class CrashReportParser {
     /** A file with bare CR line ends reads the same as one with LF. The DR twin does the same. */
     /**
      * The text with "\n" line ends and its lines unwrapped the way LogLineNormalizer reads a log: a "> " quote over a
-     * pasted report and a Bootstrap:realStdoutPrintln prefix come off, so the report reads as if it were its own file
-     * (LL5 Patch 12). Text with neither is returned as it is.
+     * pasted report and a Bootstrap:realStdoutPrintln prefix come off, so the report reads as if it were its own file.
+     * Text with neither is returned as it is.
      */
     private static String plainText(String text) {
         String t = text.indexOf('\r') < 0 ? text : text.replace("\r\n", "\n").replace('\r', '\n');

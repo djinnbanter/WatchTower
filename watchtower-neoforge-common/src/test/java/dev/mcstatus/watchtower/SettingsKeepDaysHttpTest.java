@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R44 final fix round: the closed-issue keep setting, saved over real HTTP through the settings route. A value
+ * The closed-issue keep setting, saved over real HTTP through the settings route. A value
  * the setting does not allow (JSON null, a sign, a leading zero) answers a plain 400, leaves watchtower.conf as it
  * was and writes no audit row; an allowed value saves and is audited.
  */

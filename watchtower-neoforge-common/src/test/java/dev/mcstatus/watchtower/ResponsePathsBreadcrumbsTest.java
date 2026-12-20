@@ -10,7 +10,7 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** D13 (AMP evidence): the server folder must not turn into "." in the folder picker's crumbs. */
+/** The server folder must not turn into "." in the folder picker's crumbs. */
 class ResponsePathsBreadcrumbsTest {
 
     @AfterEach

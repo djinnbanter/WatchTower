@@ -20,16 +20,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R49 (plan Task 4, stage-1 D5): every WatchTower thread comes from {@code Jobs}. Main code of common, both mods
+ * Every WatchTower thread comes from {@code Jobs}. Main code of common, both mods
  * and the CLI may not make threads or executors itself, and may not run work on the common pool
  * ({@code CompletableFuture.supplyAsync}/{@code runAsync} with no executor). Core is held to the same rule, with
- * the files a later sprint moves listed below with their owner.
+ * the files that move later listed below with their owner.
  *
  * <p>The allowlist is exact: one file and one construct per line, each with its reason. A line that no longer
  * matches anything fails too, so the list shrinks as sites move. {@code HttpClient} builders are not threads for
- * this test (R52).
+ * this test.
  *
- * <p>Storage threads that stay outside Jobs (D-52), each made by {@code JobExecutorFactory.real().newThread} so the
+ * <p>Storage threads that stay outside Jobs, each made by {@code JobExecutorFactory.real().newThread} so the
  * rule on a plain {@code new Thread} still holds: the database writer and its watchdog, the lock heartbeat, the
  * quick-check cap timer, the disk writer, and the stop backup ({@code watchtower-storage-stop-backup}). The stop
  * backup is the fifth: storage closes after the Jobs stop, which refuses new jobs, and a clean stop must still
@@ -86,41 +86,41 @@ class NoThreadCreationArchTest {
     static {
         // Jobs itself: the real adapter is where threads are made.
         allow("dev/mcstatus/watchtower/runtime/JobExecutorFactory.java", "new ScheduledThreadPoolExecutor",
-                "Jobs' real adapter (R49 D3)");
-        allow("dev/mcstatus/watchtower/runtime/JobExecutorFactory.java", "new Thread(", "Jobs' real adapter (R49 D3)");
-        allow("dev/mcstatus/watchtower/runtime/JobExecutorFactory.java", "Thread.ofVirtual", "Jobs' real adapter (R49 D3)");
+                "Jobs' real adapter");
+        allow("dev/mcstatus/watchtower/runtime/JobExecutorFactory.java", "new Thread(", "Jobs' real adapter");
+        allow("dev/mcstatus/watchtower/runtime/JobExecutorFactory.java", "Thread.ofVirtual", "Jobs' real adapter");
         // Common: executors built on Jobs threads and registered with Jobs, or kept outside it on purpose.
         allow("dev/mcstatus/watchtower/WatchtowerDiskWriter.java", "new ThreadPoolExecutor",
-                "the disk writer runs outside Jobs (D-52); its thread comes from JobExecutorFactory.real().newThread");
+                "the disk writer runs outside Jobs; its thread comes from JobExecutorFactory.real().newThread");
         allow("dev/mcstatus/watchtower/StaleWhileRefresh.java", "new ThreadPoolExecutor",
-                "one thread per cache on jobs.threadFactory, registered with jobs.executor (R49 D10)");
+                "one thread per cache on jobs.threadFactory, registered with jobs.executor");
         allow("dev/mcstatus/watchtower/BoundedHttpPool.java", "new ThreadPoolExecutor",
-                "HTTP pool on jobs.poolThreadFactory, registered with jobs.poolExecutor (R49 T4b)");
-        // Core (D5): the storage threads that stay outside Jobs (D13), and the disk refresh.
+                "HTTP pool on jobs.poolThreadFactory, registered with jobs.poolExecutor");
+        // Core: the storage threads that stay outside Jobs, and the disk refresh.
         allow("dev/mcstatus/watchtower/core/storage/SqliteEngine.java", "Executors.new",
-                "the quick-check cap timer runs at open, before any Jobs exist for the handle, and ends with the check (D-52, D13)");
+                "the quick-check cap timer runs at open, before any Jobs exist for the handle, and ends with the check");
         allow("dev/mcstatus/watchtower/core/storage/SqliteEngine.java", "new Thread(",
-                "the quick-check cap timer, when the handle gave no factory (D-52, D13)");
+                "the quick-check cap timer, when the handle gave no factory");
         allow("dev/mcstatus/watchtower/core/storage/SqliteLockFile.java", "Executors.new",
-                "the storage lock heartbeat guards the database open and must outlive the Jobs stop budget (D-52, D13)");
+                "the storage lock heartbeat guards the database open and must outlive the Jobs stop budget");
         allow("dev/mcstatus/watchtower/core/storage/SqliteLockFile.java", "new Thread(",
-                "the storage lock heartbeat guards the database open and must outlive the Jobs stop budget (D-52, D13)");
+                "the storage lock heartbeat guards the database open and must outlive the Jobs stop budget");
         allow("dev/mcstatus/watchtower/core/storage/SqliteWriter.java", "Executors.new",
-                "the writer and its watchdog own the database and must outlive the Jobs stop budget (D-52, D13)");
+                "the writer and its watchdog own the database and must outlive the Jobs stop budget");
         allow("dev/mcstatus/watchtower/core/storage/SqliteWriter.java", "new Thread(",
-                "the writer and its watchdog, when the handle gave no factory (D-52, D13)");
+                "the writer and its watchdog, when the handle gave no factory");
         // The disk refresh is a static collector the CLI uses as well, so it has no Jobs handle. It stays one named
-        // daemon thread as before R50; moving it onto Jobs is a tidy-up (R50 final review M3).
+        // daemon thread as before; moving it onto Jobs would be cleaner.
         allow("dev/mcstatus/watchtower/core/collect/HostMetricsCollector.java", "Executors.new",
-                "disk refresh: one daemon thread for a static collector with no Jobs handle (R50 final review M3)");
+                "disk refresh: one daemon thread for a static collector with no Jobs handle");
         allow("dev/mcstatus/watchtower/core/collect/HostMetricsCollector.java", "new Thread(",
-                "disk refresh: one daemon thread for a static collector with no Jobs handle (R50 final review M3)");
+                "disk refresh: one daemon thread for a static collector with no Jobs handle");
         allow("dev/mcstatus/watchtower/neoforge/DyingCrashPage.java", "new Thread(",
                 "crash page in a dying JVM: the shutdown hook and its 5 s bounded daemon worker; Jobs refuses work once"
                         + " the server stops (crash report page, Task 9)");
-        // R50 D14: the one default factory for callers with no Jobs (CLI, static collectors): daemon output readers.
+        // The one default factory for callers with no Jobs (CLI, static collectors): daemon output readers.
         allow("dev/mcstatus/watchtower/core/fs/ProcessRunner.java", "new Thread(",
-                "default daemon reader threads for callers without Jobs (R50 D14); the server passes a Jobs factory");
+                "default daemon reader threads for callers without Jobs; the server passes a Jobs factory");
     }
 
     private static void allow(String file, String construct, String reason) {
@@ -226,7 +226,7 @@ class NoThreadCreationArchTest {
 
     @Test
     void theCheckSeesTheWiderConstructs() {
-        // Fix round 2 (review M3): fully qualified names, the common pool reached other ways, parallel streams.
+        // Fully qualified names, the common pool reached other ways, parallel streams.
         String sample = String.join("\n",
                 "class Y {",
                 "  void a() { new java.lang.Thread(r); }",

@@ -129,7 +129,7 @@ class RulebookRoutesTest {
             assertEquals(Set.of("name", "value", "source"), o.keySet());
             byName.put(o.get("name").getAsString(), o);
         }
-        // R61 plan GAP-01: "Add display: true to the six limits" (limit.spark.tick_*) -> 13 bands/backup + 6 = 19.
+        // "Add display: true to the six limits" (limit.spark.tick_*) -> 13 bands/backup + 6 = 19.
         assertEquals(19, byName.size());
         assertEquals(15.0, byName.get("limit.spark.tick_tps_critical").get("value").getAsDouble());
         assertEquals(18.0, byName.get("limit.spark.tick_tps_warn").get("value").getAsDouble());

@@ -167,7 +167,7 @@ class CrashKindRulesTest {
         assertEquals("mod_load_script",
                 CrashClassifier.classify(script, ctx(false, new JsonArray())).failureKind());
         JsonObject dep = crash("exception", "net.neoforged.fml.ModLoadingException: Mod examplemod failed");
-        // Was mod_load_dependency. LL4 G5: "failed" alone does not say a dependency is missing.
+        // Was mod_load_dependency. "failed" alone does not say a dependency is missing.
         assertEquals("mod_load_failed",
                 CrashClassifier.classify(dep, ctx(false, new JsonArray())).failureKind());
     }

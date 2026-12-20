@@ -9,7 +9,7 @@ import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R51 T5e-3: one shared test for "is this file a pre-migrate copy", for StorageUsage and for G3. */
+/** One shared test for "is this file a pre-migrate copy", for StorageUsage and for the pre-migrate cleanup. */
 class PreMigrateBackupsTest {
 
     @TempDir

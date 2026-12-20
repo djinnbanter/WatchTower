@@ -37,7 +37,7 @@ test('cards join warning_mods to the explainer verdict on mod_id', () => {
   assert.deepEqual(c.unchecked.map((x) => x.modId), ['supplementaries']);
   assert.deepEqual(c.safe.map((x) => x.modId), ['create_connected', 'createcasing', 'create_enchantment_industry', 'client_noise']);
 
-  // Its 144 broken recipes make Steam 'n' Rails worth a look (beta.5 Problems mock).
+  // Its 144 broken recipes make Steam 'n' Rails worth a look (Problems mock).
   const rail = c.look.find((x) => x.modId === 'railways')!;
   assert.equal(rail.name, "Create: Steam 'n' Rails");
   assert.equal(rail.count, 246);

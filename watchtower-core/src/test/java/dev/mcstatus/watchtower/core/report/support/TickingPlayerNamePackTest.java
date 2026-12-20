@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R66: a crash row now carries {@code ticking.player_name} and a {@code rule_summary} sentence that can name the
+ * A crash row now carries {@code ticking.player_name} and a {@code rule_summary} sentence that can name the
  * player. A pack that hides names must show the player token in both places, never the name.
  */
 class TickingPlayerNamePackTest {

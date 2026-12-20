@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R50 T4b: the moved writers leave whole files and no temp leftovers, with the same bytes as before. */
+/** The moved writers leave whole files and no temp leftovers, with the same bytes as before. */
 class T4bSafeWritesTest {
     @TempDir
     Path temp;

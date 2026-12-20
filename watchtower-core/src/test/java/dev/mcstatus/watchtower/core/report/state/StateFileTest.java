@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R53 T4d: a broken state file is kept, never silently replaced; partial state keeps what is good. */
+/** A broken state file is kept, never silently replaced; partial state keeps what is good. */
 class StateFileTest {
 
     private static final Path PARTIAL = Path.of("..", "samples", "collect", "partial-state", "state.json");
@@ -85,7 +85,7 @@ class StateFileTest {
         assertEquals(0, brokenCopies().size());
     }
 
-    /** R53 T4 fix 1 (M1): when the damaged file cannot be moved, the warning says so and the file is never overwritten. */
+    /** When the damaged file cannot be moved, the warning says so and the file is never overwritten. */
     @Test
     void unmovableDamagedFileIsNotClaimedKeptNorOverwritten() throws Exception {
         Path state = dir.resolve("state.json");
@@ -117,7 +117,7 @@ class StateFileTest {
         assertEquals(1, StateFile.load(state).get("a").getAsInt(), "once the file is fixed, saving works again");
     }
 
-    /** R53 T4 fix 1 (M2): a read waits for a writer, so it cannot move aside a good file written a moment later. */
+    /** A read waits for a writer, so it cannot move aside a good file written a moment later. */
     @Test
     void loadWaitsForTheStateLock() throws Exception {
         Path state = dir.resolve("state.json");

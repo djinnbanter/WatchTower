@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R13 T9 (D9): Spark rule ids are 3 segments, the mod is a row-key suffix, mod rows carry mod_id and rule_id. */
+/** Spark rule ids are 3 segments, the mod is a row-key suffix, mod rows carry mod_id and rule_id. */
 class SparkRowShapeTest {
 
     private static final Pattern RULE_ID = Pattern.compile("[a-z0-9-]+\\.[a-z0-9-]+\\.[a-z0-9-]+");

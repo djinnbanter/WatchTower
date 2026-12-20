@@ -15,7 +15,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Beta.5 task 1.2: up to ten example lines per mod, and every matching line of this start on request. */
+/** Up to ten example lines per mod, and every matching line of this start on request. */
 class ModLogAnalyzerTest {
 
     private static final String MOD = "create_things_and_misc";
@@ -90,7 +90,7 @@ class ModLogAnalyzerTest {
         assertTrue(got.lines().isEmpty());
     }
 
-    // Beta.5 (lead, approved by the maintainer): per-mod line counts of the mods a row's lines point at.
+    // Per-mod line counts of the mods a row's lines point at.
     private static String pointing(int i, String missing) {
         return String.format("[" + DAY + " 13:00:%02d] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: "
                 + "Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:railways:blocks/track_%d - "
@@ -148,7 +148,7 @@ class ModLogAnalyzerTest {
         assertEquals(List.of("createdeco 5 false", "create 3 true"), points(kept));
     }
 
-    // Beta.5 (lead, approved by the maintainer): the popup of one points_at row lists that row's lines in full.
+    // The popup of one points_at row lists that row's lines in full.
     private static Path pointingLog(Path dir) throws Exception {
         List<String> lines = new ArrayList<>();
         int n = 0;
@@ -181,7 +181,7 @@ class ModLogAnalyzerTest {
         assertEquals(7, ModLogAnalyzer.linesFor(log, "railways", null, 2000, installed, null).total());
     }
 
-    // Code review, beta.5: the popup reads latest.log the way the live tail does.
+    // The popup reads latest.log the way the live tail does.
     @Test
     void linesForSkipsLinesWithNoTimeAsTheTailDoes(@TempDir Path dir) throws Exception {
         Path log = dir.resolve("latest.log");

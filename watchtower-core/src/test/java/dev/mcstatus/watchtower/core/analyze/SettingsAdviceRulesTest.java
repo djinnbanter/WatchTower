@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R12 T11: each settings-advice row's verdict is decided by an {@code advice.properties.settings-*} rule. The
+ * Each settings-advice row's verdict is decided by an {@code advice.properties.settings-*} rule. The
  * frozen advisor ({@code frozenAdvise}, today's code) is the reference every rule answer is compared with.
  */
 class SettingsAdviceRulesTest {
@@ -81,7 +81,7 @@ class SettingsAdviceRulesTest {
         throw new AssertionError("missing key " + key);
     }
 
-    // ---- the two named tests -----------------------------------------------------------------------
+    // the two named tests
 
     @Test
     void rowOverPlanIsLowering() {
@@ -143,7 +143,7 @@ class SettingsAdviceRulesTest {
         }
     }
 
-    // ---- facts -------------------------------------------------------------------------------------
+    // facts
 
     @Test
     void factNamesAreTheKeysOfTheBags() {
@@ -175,7 +175,7 @@ class SettingsAdviceRulesTest {
                 "network-compression-threshold").get("verdict").getAsString());
     }
 
-    // ---- odd answers from a winning rule fall back to the frozen answer ----------------------------
+    // odd answers from a winning rule fall back to the frozen answer
 
     private static void installLocalRule(Path dir, String resultLine) throws Exception {
         Path f = dir.resolve("rules/advice/properties/odd-settings-local.yaml");
@@ -271,7 +271,7 @@ class SettingsAdviceRulesTest {
         oddFallsBack(dir, ", verdict: consider_lowering", m);
     }
 
-    // ---- the rules follow the frozen advisor -------------------------------------------------------
+    // the rules follow the frozen advisor
 
     private static void compare(Map<String, String> values, ServerPropertiesAdvisor.HostSignals host, String where) {
         JsonObject p = props(values);

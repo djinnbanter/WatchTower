@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 
-/** B15: the dimension the ticking entity or block was in, read from the "Affected level" section. */
+/** The dimension the ticking entity or block was in, read from the "Affected level" section. */
 class TickingSectionDimensionTest {
 
     private static final String BLOCK = "-- Block entity being ticked --\nDetails:\n"

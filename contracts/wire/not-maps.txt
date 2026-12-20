@@ -1,4 +1,4 @@
-# R45 D19. Objects with more than 32 keys that are still fixed field names, not data, so the shape keeps their
+# Objects with more than 32 keys that are still fixed field names, not data, so the shape keeps their
 # keys typed. One line each: <route> <path> -- <reason>. The path is written as the shape writes it; (root) is
 # the whole answer. A line here beats the more-than-32-keys rule only: maps.txt, id-like keys and keys that
 # cannot be a path part still make a map.

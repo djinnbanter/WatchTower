@@ -49,7 +49,7 @@ test('a server mod missing a server dependency keeps the install advice', () => 
   assert.match(c.fix_hints[1], /Install bar 1\.0 or newer/);
 });
 
-// LL3 task 6: a Minecraft client class loaded on the server is its own crash kind. The Java twin is
+// A Minecraft client class loaded on the server is its own crash kind. The Java twin is
 // CrashClientOnServerTest; both read samples/rulebook-conformance/crash-client-on-server.json.
 const shared = JSON.parse(readFileSync(
   fileURLToPath(new URL('../../../samples/rulebook-conformance/crash-client-on-server.json', import.meta.url)), 'utf8'));
@@ -107,7 +107,7 @@ test('the client-on-server kind names the mod of the row when no mod line exists
   assert.equal(d.classification.primary_mod_id, k.headline_mod);
 });
 
-// LL3 task 12: the client class line shape is the list list.crash.client_class_lines, case-sensitive and per line.
+// The client class line shape is the list list.crash.client_class_lines, case-sensitive and per line.
 import { clientClassFailingMods, useClientClassLines } from './crashClassifier.js';
 
 test('the client class line comes from the list', async () => {
@@ -126,7 +126,7 @@ test('the client class line comes from the list', async () => {
   }
 });
 
-// MN1 Task 3: one frame that two installed ids point at names no mod.
+// One frame that two installed ids point at names no mod.
 test('frameWithTwoInstalledMatchesNamesNone', () => {
   const scan = 'Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER\n'
     + '\tat com.examplemod.block.otherexample.X.run(X.java:12)';

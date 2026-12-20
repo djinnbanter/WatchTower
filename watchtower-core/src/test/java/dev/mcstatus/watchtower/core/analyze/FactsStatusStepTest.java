@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The one status of a report, on the ops path and the no-ops path (R64 12a, fix round RF3). */
+/** The one status of a report, on the ops path and the no-ops path. */
 class FactsStatusStepTest {
 
     @TempDir
@@ -56,7 +56,7 @@ class FactsStatusStepTest {
         return worst;
     }
 
-    // ---- C1: an older cache must not hide a crash the report can see
+    // An older cache must not hide a crash the report can see
 
     @Test
     void staleOpsCacheDoesNotHideAnUnreviewedReportCrash() throws Exception {
@@ -92,7 +92,7 @@ class FactsStatusStepTest {
         assertEquals("ok", word(facts, "health", "status"));
     }
 
-    // ---- one rule on both paths: an open issue counts and names its severity, it does not change the word
+    // one rule on both paths: an open issue counts and names its severity, it does not change the word
 
     @Test
     void anOpenIssueDoesNotChangeTheWordOnEitherPath() throws Exception {

@@ -15,9 +15,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** R13 T7: the pre-move RestartHygieneAdvisor, copied verbatim (renamed), the reference the grid compares to. Do not edit. */
+/** The pre-move RestartHygieneAdvisor, copied verbatim (renamed), the reference the grid compares to. Do not edit. */
 /**
- * Uptime & restart hygiene advisor (1.1.6). Pure evaluation — never restarts or schedules.
+ * Uptime & restart hygiene advisor (1.1.6). Pure evaluation: never restarts or schedules.
  *
  * <p>Suggests a maintenance restart when JVM uptime is long enough and recent GC/heap
  * metrics degrade versus the prior window. Quiet windows are UTC-canonical ISO instants.

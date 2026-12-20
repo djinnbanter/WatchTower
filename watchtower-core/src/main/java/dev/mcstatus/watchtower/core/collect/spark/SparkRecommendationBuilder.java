@@ -1642,7 +1642,7 @@ public final class SparkRecommendationBuilder {
     }
 
     /**
-     * Q1: every other platform-free mod at the large-share cut or above gets its own-share row too. The top mod's
+     * Every other platform-free mod at the large-share cut or above gets its own-share row too. The top mod's
      * row, and its compare card, are added by {@link #addSmartModRecommendation}.
      */
     private static void addOtherOwnShareFindings(JsonObject profile, List<JsonObject> findings,

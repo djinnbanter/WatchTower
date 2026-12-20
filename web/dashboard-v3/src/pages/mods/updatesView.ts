@@ -271,7 +271,7 @@ export function autoIncludeReasons(
   return reasons;
 }
 
-// ---- Modrinth tab ----
+// Modrinth tab
 
 export type ModrinthStat = { label: string; value: string };
 
@@ -358,7 +358,7 @@ export function notFoundNames(mods: ReadonlyArray<{ displayName: string; isOnMod
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
 }
 
-// ---- batch bar ----
+// batch bar
 
 /** "3 of 12 picked". */
 export function pickedLine(picked: number, total: number): string {
@@ -426,7 +426,7 @@ export function clearPicks(updates: ReadonlyArray<{ modId: string }>): Record<st
   return out;
 }
 
-// ---- update row body (one verdict, one reason) ----
+// update row body (one verdict, one reason)
 
 /** Update rows and the detail-page stripe share the two dependency lists. Install-first mods on the left, mods that rely on it on the right. */
 export function updateDependencyRows(u: PictureSource & Pick<ModUpdateCard, 'dependents'>): { needs: DepRow[]; neededBy: DepRow[] } {
@@ -472,7 +472,7 @@ export function updateRowBody(u: ModUpdateCard): UpdateRowBody {
   };
 }
 
-// ---- update list: groups and the one hint ----
+// update list: groups and the one hint
 
 /** An http(s) address, or null. Shared by the Updates rows and the Problems cards. */
 export function safeExternalUrl(raw: unknown): string | null {
@@ -670,13 +670,13 @@ export function lockedHint(
   return `${rows}. Tick "${ALLOW_NON_SAFE_LABEL}" to include ${locked === 1 ? 'it' : 'them'}.`;
 }
 
-// ---- opened row: callouts, release notes, facts panel ----
+// opened row: callouts, release notes, facts panel
 
 export type CheckLine = { id: string; state: UpdateCheckState; text: string };
 
 /**
  * Every check as one line. `text` is the short label, or the detail when the server sent no label. A row saved before
- * beta.3 has no checks, so its blockers and paired updates stand in.
+ * older versions has no checks, so its blockers and paired updates stand in.
  */
 export function checkLines(u: Pick<ModUpdateCard, 'checks' | 'inconclusive' | 'blockers' | 'coUpdates'>): CheckLine[] {
   const lines: CheckLine[] = u.checks.map((c) => ({ id: c.id, state: c.state, text: c.label.trim() || c.detail }));

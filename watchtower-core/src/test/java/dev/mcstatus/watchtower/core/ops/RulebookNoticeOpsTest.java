@@ -66,7 +66,7 @@ class RulebookNoticeOpsTest {
         return OpsStoreContractTest.adapters();
     }
 
-    // ------------------------------------------------------------------ helpers
+    // helpers
 
     private static byte[] pack(String version) throws IOException {
         Path root = Files.createTempDirectory("rb-notice-test");
@@ -192,7 +192,7 @@ class RulebookNoticeOpsTest {
         OpsCacheWriter.refreshIssuesLive(a.store(), true, 7.0, null, 48.0, noSuppressions(a.name()), service);
     }
 
-    // ------------------------------------------------------------------ tests
+    // tests
 
     @ParameterizedTest
     @MethodSource("adapters")

@@ -72,11 +72,11 @@ public final class LiveMetricsService {
 
     private volatile MetricsStore metrics;
     private volatile ServerContext boundServer;
-    /** The world's storage handle while bound. Held, never its raw stores (D31). */
+    /** The world's storage handle while bound. Held, never its raw stores. */
     private volatile StorageHandle boundHandle;
     /** True when this service made the current store; a store handed to the constructor is never swapped. */
     private volatile boolean storeIsOwn;
-    /** True when the store this service made is the JSON one. Replaces a store-class check (D30). */
+    /** True when the store this service made is the JSON one. Replaces a store-class check. */
     private volatile boolean ownStoreIsJson;
     private volatile double tpsWarn = 18;
     private volatile boolean dimensionStorageScan = true;
@@ -126,7 +126,7 @@ public final class LiveMetricsService {
     /**
      * The last full sample the server thread took ({@link WatchtowerScheduler}'s periodic sample, boot and stop),
      * or null until the first one of this world. Off-thread readers use this instead of calling
-     * {@code collectSample()} themselves (D6).
+     * {@code collectSample()} themselves.
      */
     public WatchtowerSample.Sample lastSample() {
         return lastSample;
@@ -139,7 +139,7 @@ public final class LiveMetricsService {
         }
     }
 
-    /** World caches go when the world stops (spec 3.2): census, entity scan, storage scan, the last sample. */
+    /** World caches go when the world stops: census, entity scan, storage scan, the last sample. */
     void registerWorldStop(Jobs jobs) {
         jobs.onWorldStop("live-world-caches", this::clearWorldCaches);
     }
@@ -174,7 +174,7 @@ public final class LiveMetricsService {
     }
 
     /**
-     * The store the charts read and write now. Read from the handle's rollup slot each time (D31), so a rebind the
+     * The store the charts read and write now. Read from the handle's rollup slot each time, so a rebind the
      * handle did reaches this service at once. Falls back to the store this service made while no slot is bound.
      */
     public MetricsStore metrics() {
@@ -190,7 +190,7 @@ public final class LiveMetricsService {
     }
 
     public void bindServer(ServerContext server) {
-        // Server start: the disk writer stopped by the last server takes writes again (T4c moves this to the loader).
+        // Server start: the disk writer stopped by the last server takes writes again.
         WatchtowerDiskWriter.start();
         registerWorldStop(CurrentJobs.get());
         lastSample = null;
@@ -205,7 +205,7 @@ public final class LiveMetricsService {
         LagSpikeDetector.seed(server);
         MetricsStore made = handle.newMetricsStore();
         if (made != null) {
-            // SQLITE gets the database store; MEMORY (degraded at boot) keeps charts in memory and writes no JSON (spec 4.5)
+            // SQLITE gets the database store; MEMORY (degraded at boot) keeps charts in memory and writes no JSON
             metrics = made;
             storeIsOwn = true;
             ownStoreIsJson = false;
@@ -338,7 +338,7 @@ public final class LiveMetricsService {
     }
 
     void backfillRollupsNow() {
-        MetricsStore target = store(); // the slot, so a rebind between launch and run is followed (D31)
+        MetricsStore target = store(); // the slot, so a rebind between launch and run is followed
         if (!target.rollupsEmpty()) {
             return;
         }
@@ -580,8 +580,8 @@ public final class LiveMetricsService {
     }
 
     /**
-     * The analysis the sticky-lag hook reads, for the running server: the live limits and the server's scope
-     * (R15b spec 5.9). The hook only reads {@code sticky_lag}; the cards in it follow the same rules as the route's.
+     * The analysis the sticky-lag hook reads, for the running server: the live limits and the server's scope.
+     * The hook only reads {@code sticky_lag}; the cards in it follow the same rules as the route's.
      */
     static JsonObject stickyLagAnalysis(List<JsonObject> rows, ReportConfig config, ServerContext server) {
         return PerformanceInsightEngine.analyze(

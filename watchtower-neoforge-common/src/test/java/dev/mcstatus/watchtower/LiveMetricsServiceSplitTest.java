@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Keeps the split of {@link LiveMetricsService} into the {@code live} package from growing back (R65 task 19):
+ * Keeps the split of {@link LiveMetricsService} into the {@code live} package from growing back:
  * the service stays small, the live-row key names are spelled in one place, the epoch fields the tick and the
  * jobs share are safely published, only the service writes to the metrics store, and each seam keeps the timing
  * rule its old code had.
@@ -61,7 +61,7 @@ class LiveMetricsServiceSplitTest {
         return text.isEmpty() ? 0 : text.split("\n", -1).length - (text.endsWith("\n") ? 1 : 0);
     }
 
-    // ---- size ------------------------------------------------------------------------------------
+    // size
 
     @Test
     void liveMetricsServiceUnderLimit() throws Exception {
@@ -82,7 +82,7 @@ class LiveMetricsServiceSplitTest {
         assertTrue(big.isEmpty(), "Each live file stays under " + LIVE_FILE_LINE_LIMIT + " lines: " + big);
     }
 
-    // ---- key names -------------------------------------------------------------------------------
+    // key names
 
     @Test
     void keysSpelledOnce() throws Exception {
@@ -107,7 +107,7 @@ class LiveMetricsServiceSplitTest {
         }
     }
 
-    // ---- one writer ------------------------------------------------------------------------------
+    // one writer
 
     @Test
     void onlyTheServiceWritesToTheMetricsStore() throws Exception {
@@ -115,7 +115,7 @@ class LiveMetricsServiceSplitTest {
             String text = read(file);
             assertFalse(text.contains("MetricsStore"), file.getFileName() + " must not touch the store; use LiveSink");
             assertFalse(text.contains("store()"), file.getFileName() + " must not call store(); use LiveSink");
-            // R65 T19 review I1: a ServerContext reaches the store through storage(); the live files get no such call
+            // A ServerContext reaches the store through storage(); the live files get no such call
             assertFalse(java.util.regex.Pattern.compile("\\w+\\.storage\\(\\)").matcher(text).find(),
                     file.getFileName() + " must not reach the store through storage(); use LiveSink");
             assertFalse(text.contains("Files."), file.getFileName() + " must not write files; the disk writer does");
@@ -152,7 +152,7 @@ class LiveMetricsServiceSplitTest {
         return n;
     }
 
-    // ---- safe publication ------------------------------------------------------------------------
+    // safe publication
 
     @Test
     void epochFieldsAreSafelyPublished() throws Exception {
@@ -170,7 +170,7 @@ class LiveMetricsServiceSplitTest {
         }
     }
 
-    // ---- seams -----------------------------------------------------------------------------------
+    // seams
 
     private static final class RecordingSink implements LiveSink {
         final List<JsonObject> rollups = new ArrayList<>();

@@ -15,7 +15,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R12 T12 fix: {@code rollups.heap_after_gc_pct_avg}, schema version 3 and the move from version 2. */
+/** {@code rollups.heap_after_gc_pct_avg}, schema version 3 and the move from version 2. */
 class RollupAfterGcColumnTest {
 
     private static final String COLUMN = "heap_after_gc_pct_avg";

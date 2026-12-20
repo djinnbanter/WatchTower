@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
  * Reads the thrown stack of a crash report or of one log entry: the exception, its "Caused by" blocks and their frames.
  * The innermost block is the code that threw. Nothing here names a mod by a word of a package: an owner is the id of a
  * TRANSFORMER/id@version frame, or the id a mixin handler name carries. A frame with no id gives only its class
- * ({@link #firstClass}), which the jar class index may know (LL4 task 10 round 4). The DR twin is crashStack.js.
+ * ({@link #firstClass}), which the jar class index may know. The DR twin is crashStack.js.
  */
 public final class CrashStack {
 

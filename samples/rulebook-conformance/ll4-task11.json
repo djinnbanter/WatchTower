@@ -1,5 +1,5 @@
 {
- "note": "LL4 task 11. Inputs in which a row or a title could be wrong, with made-up mod names. Shared by Ll4Task11Test (Java) and ll4Task11.test.mjs (DR).",
+ "note": "LL4 task 11. Inputs in which a row or a title could be wrong, with made-up mod names. Shared by CrashRowTitlesTest (Java) and crashNarrator.rowTitles.test.mjs (DR).",
  "installed": [
   "alphamod",
   "betamod",

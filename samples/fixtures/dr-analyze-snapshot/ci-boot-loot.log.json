@@ -1,8 +1,8 @@
 {
- "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: OK\n\nMod recommendations:\n  • pride: Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.\n  • create: If the server runs and nothing is missing in play, you do not have to do anything.\n  • example: If the server runs and nothing is missing in play, you do not have to do anything.\n\nIssues:\n  [critical] ABNORMAL_STOP: Logs stopped without a clean shutdown message.\n  [warning] MOD_LOAD_FAILED: Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+ "brief": "WatchTower DR: 2026-06-18T12:00:00.000Z\nStatus: OK\n\nMod recommendations:\n  • pride: Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.\n  • create: If the server runs and nothing is missing in play, you do not have to do anything.\n  • example: If the server runs and nothing is missing in play, you do not have to do anything.\n\nIssues:\n  [critical] ABNORMAL_STOP: Logs stopped without a clean shutdown message.\n  [warning] MOD_LOAD_FAILED: Back up the server first. Then find the line in latest.log and read the lines under it. They may name the cause. Check the page of pride for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
  "facts": {
   "collection_warnings": [
-   "No crash reports found — diagnosis will rely on logs only."
+   "No crash reports found. Diagnosis will rely on logs only."
   ],
   "events": [],
   "health": {
@@ -30,7 +30,7 @@
   ],
   "meta": {
    "collection_warnings": [
-    "No crash reports found — diagnosis will rely on logs only."
+    "No crash reports found. Diagnosis will rely on logs only."
    ],
    "engine": "dr-browser",
    "engine_version": "0.1.0",
@@ -219,6 +219,6 @@
   }
  },
  "warnings": [
-  "No crash reports found — diagnosis will rely on logs only."
+  "No crash reports found. Diagnosis will rely on logs only."
  ]
 }

@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** R22: the same five rows as `isAcked matches Java` in groups.test.ts. */
+/** The same five rows as `isAcked matches Java` in groups.test.ts. */
 class CrashReviewAckKeyTest {
 
     @Test

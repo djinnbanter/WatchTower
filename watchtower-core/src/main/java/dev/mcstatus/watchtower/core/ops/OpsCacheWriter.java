@@ -26,7 +26,7 @@ import dev.mcstatus.watchtower.core.ops.write.*;
  * are deprecated wrappers kept for existing tests.
  *
  * <p>The work lives in the classes of {@code ops.write}, one per section; every method here is a one-line
- * delegate, so no caller changes (R65 task 18). {@link OpsCacheSave} is the only class that saves.
+ * delegate, so no caller changes. {@link OpsCacheSave} is the only class that saves.
  */
 public final class OpsCacheWriter {
 
@@ -123,7 +123,7 @@ public final class OpsCacheWriter {
             return;
         }
         synchronized (WatchtowerPathLocks.lockFor(opsCachePath)) {
-            // The CLI and the server both write the ops cache (D15). This entry owns the lock for this path;
+            // The CLI and the server both write the ops cache. This entry owns the lock for this path;
             // JsonOpsStore.save owns it for the store path. They never nest, and the lock is not reentrant.
             try (SafeFiles.Lock ignored = SafeFiles.lock(opsCachePath, WRITE_LOCK_WAIT)) {
                 writeAtomicUnlocked(opsCachePath, cache);

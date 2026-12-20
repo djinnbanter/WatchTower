@@ -109,24 +109,24 @@ public final class WatchtowerBootstrap {
         MinecraftServer server = event.getServer();
         // First: storage opened below checks ServerThread.isCurrent().
         ServerThread.bind(server.getRunningThread());
-        // The explainer checks a missing item id against the server's own registry (beta.3, §12 case D).
+        // The explainer checks a missing item id against the server's own registry.
         dev.mcstatus.watchtower.core.analyze.ModLogExplainer.setItemRegistry(id -> {
             net.minecraft.resources.ResourceLocation key = net.minecraft.resources.ResourceLocation.tryParse(id);
             return key == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key);
         });
         WatchtowerMod.LOGGER.info(RulebookText.say("text.common.server_thread_bound",
                 RulebookText.values("name", server.getRunningThread().getName())));
-        // The disk writer runs outside Jobs (D-52). A stop ended it; it takes writes again from here.
+        // The disk writer runs outside Jobs. A stop ended it; it takes writes again from here.
         WatchtowerDiskWriter.start();
         JulBridge.install(JulBridge.logger(), JulBridge.toModLogger());
         ServerContext ctx = new NeoForgeServerContext(server);
         // Crash page for a dying process: the hook covers crash files from this JVM run.
         DyingCrashPage.installShutdownHook(ctx.serverDirectory(),
                 Instant.ofEpochMilli(java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime()));
-        // One Jobs per server start, bound before any scheduler, cache or route asks for one (D6).
+        // One Jobs per server start, bound before any scheduler, cache or route asks for one.
         jobs = JobsLifecycle.bind(STATE, SCHEDULER, ctx::execute, JOBS_CLOCK, JobExecutorFactory.real());
         // Host probes (pgrep, df, du, journalctl) read their output on Jobs threads: one name, many newThread
-        // calls. After a stop the factory refuses and a probe run returns failed (R50 D14).
+        // calls. After a stop the factory refuses and a probe run returns failed.
         ProcessRunner.useShared(new ProcessRunner(jobs.threadFactory("process-output", Owner.SERVER),
                 ProcessRunner.systemLauncher()));
         ModRuntime.set(ctx, new NeoForgeModRuntimeConfig());
@@ -134,7 +134,7 @@ public final class WatchtowerBootstrap {
         try {
             WatchtowerSetup.ensureReady(ctx);
         } catch (Exception e) {
-            WatchtowerMod.LOGGER.error("Watchtower setup failed: {}", e.toString(), e);
+            WatchtowerMod.LOGGER.error("WatchTower setup failed: {}", e.toString(), e);
         }
         // ensureReady writes the conf the open reads; the schedule read must come after the open
         WatchtowerBootStorage.openThenLoadSchedule(ctx.serverDirectory(), name -> {
@@ -166,7 +166,7 @@ public final class WatchtowerBootstrap {
         ModJarMetadataCacheScheduler.startBootWarm(ctx);
         SCHEDULER.sampleNow(ctx);
         SCHEDULER.onSnapshotWritten(written -> CommandStatusCache.refresh(written, STATE));
-        // Every ops cache save refreshes the copy the commands read, off the tick (R46, maintainer Q-2).
+        // Every ops cache save refreshes the copy the commands read, off the tick.
         StatusStamp.onSaved(saved -> CommandStatusCache.requestRefresh(ctx, STATE));
         // Prime the copy the commands read, off the tick.
         WatchtowerDiskWriter.submit("command-cache", () -> CommandStatusCache.refresh(ctx, STATE));
@@ -182,12 +182,12 @@ public final class WatchtowerBootstrap {
         HTTP.start(ctx);
         if (WatchtowerSetup.isReady()) {
             WatchtowerMod.LOGGER.info(
-                    "Watchtower ready. Reports: {}",
+                    "WatchTower ready. Reports: {}",
                     WatchtowerPaths.reportDir(ctx)
             );
         } else {
             WatchtowerMod.LOGGER.warn(
-                    "Watchtower initialized with reports disabled: {}",
+                    "WatchTower initialized with reports disabled: {}",
                     WatchtowerSetup.getMessage()
             );
         }
@@ -237,7 +237,7 @@ public final class WatchtowerBootstrap {
         }
         ServerContext ctx = ModRuntime.context();
         try {
-            // First (D-52): every WatchTower job stops inside one 10 s budget. The disk-writer flush and the
+            // First: every WatchTower job stops inside one 10 s budget. The disk-writer flush and the
             // storage close below keep their own limits and run after it.
             Jobs stopping = jobs;
             if (stopping != null) {
@@ -249,7 +249,7 @@ public final class WatchtowerBootstrap {
                             RulebookText.values("error", e.toString())), e);
                 }
             }
-            // After the budget: each step on its own, so one that throws cannot skip the storage close (review I1).
+            // After the budget: each step on its own, so one that throws cannot skip the storage close.
             JobsLifecycle.runSteps(STOP_LOG,
                     JobsLifecycle.step("locks", () -> STATE.releaseRunningLocksOnStop()),
                     JobsLifecycle.step("dashboard", () -> HTTP.stop()),
@@ -316,7 +316,7 @@ public final class WatchtowerBootstrap {
     }
 
     /**
-     * Start and stop of one server's {@link Jobs} (R49 T4c), kept free of Minecraft and logger types in its
+     * Start and stop of one server's {@link Jobs}, kept free of Minecraft and logger types in its
      * signatures so the mod's tests can drive it.
      */
     static final class JobsLifecycle {
@@ -333,7 +333,7 @@ public final class WatchtowerBootstrap {
             }
         }
 
-        /** WatchTower's own jobs get this long, in all, to stop (D-52). */
+        /** WatchTower's own jobs get this long, in all, to stop. */
         static final Duration STOP_BUDGET = Duration.ofSeconds(10);
         /** The jobs' own log lines (failures, the test-build warning) go under this name. */
         static final String LOG_NAME = "dev.mcstatus.watchtower.jobs";
@@ -349,7 +349,7 @@ public final class WatchtowerBootstrap {
         static Jobs bind(WatchtowerRuntimeState state, WatchtowerScheduler scheduler, Executor serverExecutor,
                          Clock clock, JobExecutorFactory executors) {
             Jobs started = new Jobs(clock, executors, LoggerFactory.getLogger(LOG_NAME));
-            // Late callers after the stop (ModRuntime.clear()) read this one too, and it refuses then (D12 item 2).
+            // Late callers after the stop (ModRuntime.clear()) read this one too, and it refuses then.
             WatchtowerRuntimeState.bindServerJobs(started);
             state.bindJobs(started);
             scheduler.bindJobs(started);
@@ -384,7 +384,7 @@ public final class WatchtowerBootstrap {
 
         /**
          * Runs the steps in order. A step that throws is logged at WARN with its name and the rest still run, so
-         * the writer drain, the final sample and the storage close happen whatever came before (review I1).
+         * the writer drain, the final sample and the storage close happen whatever came before.
          */
         static void runSteps(StopLog log, Step... steps) {
             for (Step s : steps) {

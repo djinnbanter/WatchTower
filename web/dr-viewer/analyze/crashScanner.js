@@ -1,6 +1,6 @@
 /**
  * Port of CrashReportScanner + CrashDetails + CrashReportParser (subset).
- * 1.0.13: TRANSFORMER primary_mod_id (G-01), watchdog seconds→ms (G-03).
+ * 1.0.13: TRANSFORMER primary_mod_id, watchdog seconds→ms.
  */
 import { classPart, isFramework } from './framePackages.js';
 import { resolveFrame } from './modResolver.js';
@@ -132,7 +132,7 @@ function matchWatchdogSeconds(haystack) {
   return Math.max(1, asMs);
 }
 
-/** G-03: extract watchdog duration in ms. Twin of CrashReportParser.extractWatchdogMs. */
+/** Extract watchdog duration in ms. Twin of CrashReportParser.extractWatchdogMs. */
 export function extractWatchdogMs(text, exception = null, summary = null) {
   const combined = `${exception ?? ''} ${summary ?? ''}`;
   return matchWatchdogMilliseconds(combined)
@@ -189,7 +189,7 @@ export function isServerFatalThread(line) {
 /**
  * The report text without the stacks of other threads. A watchdog report ends in a dump of every thread, and a mod seen
  * only there did not stall the tick. Lines of a thread other than "Server thread" are cut, from its header to the next
- * thread header or the next "-- Section --" line. Twin of CrashReportParser.serverThreadView (LL4 patch 13).
+ * thread header or the next "-- Section --" line. Twin of CrashReportParser.serverThreadView.
  */
 export function serverThreadView(text) {
   if (!text || !text.includes('"')) return text;
@@ -207,7 +207,7 @@ export function serverThreadView(text) {
 // A file with bare CR line ends reads the same as one with LF. The Java twin does the same.
 /**
  * The text with "\n" line ends and its lines unwrapped the way the log normalizer reads a log: a "> " quote over a
- * pasted report and a Bootstrap:realStdoutPrintln prefix come off (LL5 Patch 12). Twin of CrashReportParser.plainText.
+ * pasted report and a Bootstrap:realStdoutPrintln prefix come off. Twin of CrashReportParser.plainText.
  */
 function plainText(text) {
   const t = text.includes('\r') ? text.replace(/\r\n?/g, '\n') : text;
@@ -423,7 +423,7 @@ function sectionOwner(lines, known) {
   return null;
 }
 
-/** G-01: the mod the report proves, or null. Frames of other threads in a thread dump do not count. A wrapper never names the cause. */
+/** The mod the report proves, or null. Frames of other threads in a thread dump do not count. A wrapper never names the cause. */
 export function extractPrimaryModId(rawText, installed) {
   return ownerOfReport(rawText, installed).id;
 }

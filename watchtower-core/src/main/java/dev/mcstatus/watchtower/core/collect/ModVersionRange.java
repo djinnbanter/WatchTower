@@ -234,7 +234,7 @@ public final class ModVersionRange {
         }
     }
 
-    /** A version string held for ordering; the ordering itself is {@link VersionCompare}'s (R13 D12). */
+    /** A version string held for ordering; the ordering itself is {@link VersionCompare}'s. */
     static final class ComparableVersion {
         private final String raw;
 

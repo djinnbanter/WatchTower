@@ -3,7 +3,7 @@ import { VIEW_ONLY_TITLE } from '../mods/view';
 import { stampLabel } from './whenLabels';
 
 /**
- * Rulebook updates block at the top of Settings > Rules (stage 8, M5, P16). Ported from v2
+ * Rulebook updates block at the top of Settings > Rules. Ported from v2
  * features/rulebook/rulebookUpdate.ts. Fields are the ones GET /api/rulebook sends under `update`
  * (RulebookRoutes.java updateObject); the wire shape types every string as null, so each is read through a guard.
  */
@@ -227,7 +227,7 @@ export function rulebookErrorLine(err: unknown): string {
   return 'Could not do that. Nothing was changed.';
 }
 
-/** The body Internet use sends. Turning rulebook updates on also picks the official source (P17), or books would download and never load. */
+/** The body Internet use sends. Turning rulebook updates on also picks the official source, or books would download and never load. */
 export function rulebookTurnOnPayload(changes: Record<string, boolean>, settings: Rec | null | undefined): Rec {
   const base: Rec = internetBody(changes);
   if (changes.RULEBOOK_UPDATES !== true || !settings) return base;

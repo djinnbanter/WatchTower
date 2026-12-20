@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** MN1 task 6: mod-log rows name an installed mod only, and a client-class line gets its mod from the next frame. */
+/** Mod-log rows name an installed mod only, and a client-class line gets its mod from the next frame. */
 class ModLogAnalyzerMn1Test {
 
     private static final String CLIENT_LINE =
@@ -115,7 +115,7 @@ class ModLogAnalyzerMn1Test {
                     + " for invalid dist DEDICATED_SERVER";
     private static final String MOD_FRAME = "	at com.examplemod.client.Hud.<clinit>(Hud.java:3)";
 
-    // Fix round 1 item 1: reading the rows mid-scan must not close the waits.
+    // Reading the rows mid-scan must not close the waits.
     @Test
     void readingTheRowsMidScanKeepsTheWaitsOpen() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("examplemod"));
@@ -130,7 +130,7 @@ class ModLogAnalyzerMn1Test {
         assertNull(row(rows, "client_noise"));
     }
 
-    // Fix round 1 item 1: continuation lines (no timestamp) reach the waits through their own entry point.
+    // Continuation lines (no timestamp) reach the waits through their own entry point.
     @Test
     void continuationLinesSettleTheWaits() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("examplemod"));
@@ -141,7 +141,7 @@ class ModLogAnalyzerMn1Test {
         assertEquals(1, row(analyzer.toJsonArray(), "examplemod").get("total").getAsInt());
     }
 
-    // Fix round 1 item 2: a new record ends the wait for a frame.
+    // A new record ends the wait for a frame.
     @Test
     void frameOfALaterRecordNamesNoMod() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("othermod"));
@@ -163,7 +163,7 @@ class ModLogAnalyzerMn1Test {
         assertEquals(1, row(analyzer.toJsonArray(), "examplemod").get("total").getAsInt());
     }
 
-    // Fix round 1 item 4: a frame that names nothing keeps the wait open for a transformer id of the same record.
+    // A frame that names nothing keeps the wait open for a transformer id of the same record.
     @Test
     void unresolvedFrameDoesNotBeatALaterTransformerId() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("examplemod"));
@@ -176,7 +176,7 @@ class ModLogAnalyzerMn1Test {
         assertNull(row(rows, "client_noise"));
     }
 
-    // Fix round 1 item 6: a frame that comes after the 40-line window is too late.
+    // A frame that comes after the 40-line window is too late.
     @Test
     void waitTimesOutAfterFortyLines() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("examplemod"));
@@ -191,7 +191,7 @@ class ModLogAnalyzerMn1Test {
         assertEquals(1, row(rows, "client_noise").get("total").getAsInt());
     }
 
-    // Fix round 1 item 6: one waiting line over the cap pushes the oldest out as unnamed. The lines carry no timestamp, so
+    // One waiting line over the cap pushes the oldest out as unnamed. The lines carry no timestamp, so
     // they all belong to one record and the frame still reaches the rest. The cap is small here on purpose: with a
     // 40-line wait the live cap of 50 cannot be reached (the oldest wait times out first), so it is a guard only.
     @Test
@@ -214,7 +214,7 @@ class ModLogAnalyzerMn1Test {
         assertEquals(40, LogKnownIssues.NEAR_LINES);
     }
 
-    // Fix round 2: "Currently, X is ..." is the second line of the requires message, not an error of its own.
+    // "Currently, X is ..." is the second line of the requires message, not an error of its own.
     private static final String REQ_LINE =
             "[17Jun2026 09:15:08.500] [modloading-worker-0/ERROR] [create/]: Mod create requires flywheel 1.0.0 or above";
     private static final String NOW_LINE =
@@ -250,7 +250,7 @@ class ModLogAnalyzerMn1Test {
         assertEquals(1, row(analyzer.toJsonArray(), "create").get("total").getAsInt());
     }
 
-    // Fix round 3 N1: a [HH:MM:SS] [thread/LEVEL] line starts a record too.
+    // A [HH:MM:SS] [thread/LEVEL] line starts a record too.
     private static final String TIME_CLIENT_LINE =
             "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen"
                     + " for invalid dist DEDICATED_SERVER";
@@ -286,7 +286,7 @@ class ModLogAnalyzerMn1Test {
         assertEquals(1, row(analyzer.toJsonArray(), "examplemod").get("total").getAsInt());
     }
 
-    // Fix round 3 N5: the same line as the JS twin; both count it.
+    // The same line as the JS twin; both count it.
     @Test
     void wholeMessageTheRequiresItemCannotReadStillCounts() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("create", "flywheel"));
@@ -296,7 +296,7 @@ class ModLogAnalyzerMn1Test {
         assertEquals(1, row(analyzer.toJsonArray(), "create").get("total").getAsInt());
     }
 
-    // Final fix I1: a library logging under its own name still gets a row.
+    // A library logging under its own name still gets a row.
     @Test
     void installedLibraryLoggerGivesARow() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("examplelib", "examplemod"),
@@ -305,7 +305,6 @@ class ModLogAnalyzerMn1Test {
         assertEquals(1, row(analyzer.toJsonArray(), "examplelib").get("total").getAsInt());
     }
 
-    // Final fix I2.
     @Test
     void displayNameAndHyphenLoggersNameTheUnderscoreId() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("example_mod"));
@@ -321,7 +320,6 @@ class ModLogAnalyzerMn1Test {
         assertEquals(0, analyzer.toJsonArray().size());
     }
 
-    // Final fix M2.
     @Test
     void dottedLoggerWhoseFirstSegmentIsTheModIdIsNamed() {
         ModLogAnalyzer analyzer = new ModLogAnalyzer(Set.of("examplemod"));

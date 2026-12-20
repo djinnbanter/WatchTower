@@ -36,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R52 T7a (D-87): the one-time Overview notice for the calls that are now off. It rides the inbox, shows while the
+ * The one-time Overview notice for the calls that are now off. It rides the inbox, shows while the
  * saved flag says it is pending, and goes away for good once it is dismissed.
  */
 class InboxInternetUseNoticeTest {

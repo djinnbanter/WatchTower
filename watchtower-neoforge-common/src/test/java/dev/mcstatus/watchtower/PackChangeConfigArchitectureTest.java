@@ -23,7 +23,7 @@ class PackChangeConfigArchitectureTest {
         String configsMethod = http.substring(configs, undo);
         String undoMethod = http.substring(undo, next);
         assertTrue(configsMethod.contains("ModMutateHttp.handleConfigs("), configsMethod);
-        // R65 T1: the row holds the right; the handler does not check it.
+        // The row holds the right; the handler does not check it.
         String configsRow = http.substring(http.indexOf("\"/api/mods/configs\""),
                 http.indexOf("ModRoutes::handleModsConfigs)"));
         assertTrue(configsRow.contains("AccountCapabilities.MODS_CONFIG"), configsRow);

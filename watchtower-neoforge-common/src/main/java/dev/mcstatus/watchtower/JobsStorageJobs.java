@@ -10,12 +10,12 @@ import java.time.Duration;
 import java.util.function.Supplier;
 
 /**
- * Storage's background work as {@link Jobs} jobs (R51 D24). The handle holds one of these; core calls it through
+ * Storage's background work as {@link Jobs} jobs. The handle holds one of these; core calls it through
  * {@link StorageJobs}. The registry is read each time, so a job started after a world restart lands on the new
  * one.
  *
  * <p>The repeating jobs are Jobs jobs. A one-off run is not: the stop backup runs after the Jobs stop
- * (D-52: storage close is outside the stop budget), which refuses new jobs. It runs on a daemon thread of
+ * (storage close is outside the stop budget), which refuses new jobs. It runs on a daemon thread of
  * {@link JobExecutorFactory#real()}, the same way the disk writer does, so a clean stop still leaves its backup.
  */
 final class JobsStorageJobs implements StorageJobs {

@@ -8,10 +8,10 @@ The dashboard serves a REST API on the same port as the UI (default **8787**). E
 
 ## At a glance
 
-- **Base URL:** `http://<server>:8787`
-- **Auth:** session cookie after `POST /api/auth/login`
-- **Public:** `/api/config`, `/api/auth/session`, login/logout flows
-- **Rate limit:** 5 failed logins per IP per 15 minutes → HTTP 429
+- Base URL: `http://<server>:8787`
+- Auth: session cookie after `POST /api/auth/login`
+- Public: `/api/config`, `/api/auth/session`, login/logout flows
+- Rate limit: 5 failed logins per IP per 15 minutes; the next attempt gets HTTP 429
 
 ---
 
@@ -21,14 +21,14 @@ The dashboard serves a REST API on the same port as the UI (default **8787**). E
 |----------|--------|---------|
 | `/api/auth/session` | GET | Session status (public) |
 | `/api/auth/login` | POST | `{ username, password, remember? }` |
-| `/api/auth/totp` | POST | `{ code, recovery? }` — complete 2FA |
+| `/api/auth/totp` | POST | `{ code, recovery? }`: complete 2FA |
 | `/api/auth/logout` | POST | End session |
 | `/api/auth/change-password` | POST | `{ current_password, new_password }` |
 | `/api/auth/change-username` | POST | `{ username }` |
-| `/api/auth/totp/setup` | POST | `{ current_password }`, plus `code` when 2FA is already on — returns the QR. Wrong password or code counts toward the 2FA lock |
-| `/api/auth/totp/confirm` | POST | `{ code }` — enable 2FA + recovery codes |
+| `/api/auth/totp/setup` | POST | `{ current_password }`, plus `code` when 2FA is already on; returns the QR. Wrong password or code counts toward the 2FA lock |
+| `/api/auth/totp/confirm` | POST | `{ code }`: enable 2FA + recovery codes |
 | `/api/auth/totp/disable` | POST | `{ password, code }` |
-| `/api/auth/recovery/regenerate` | POST | `{ password, code }` — new recovery codes |
+| `/api/auth/recovery/regenerate` | POST | `{ password, code }`: new recovery codes |
 
 Session JSON (`GET /api/auth/session` and login responses) includes `role` (`owner` / `admin` / `viewer`) when authenticated. When a Minecraft player is linked, it also includes `minecraft_uuid` and `minecraft_name`. Appearance prefs are included: `ui_theme`, `ui_accent` and `ui_timezone` when set on the account, and `ui_density`, `ui_scanlines`, `ui_clock` and `ui_font` once saved (a missing key reads as `comfortable`, `false`, `24h` and `watchtower`). Viewers get 403 `read_only_account` on every non-GET `/api/*` write except self-service routes such as `/api/accounts/me/minecraft` and `/api/accounts/me/appearance`. Account-management routes need `owner` or return 403 `owner_required`. If auth failed to initialize, protected routes return 503 `auth_unavailable` (recovery: `/watchtower dashboard reset-password`).
 
@@ -39,13 +39,13 @@ Session JSON (`GET /api/auth/session` and login responses) includes `role` (`own
 | Endpoint | Method | Who | Purpose |
 |----------|--------|-----|---------|
 | `/api/accounts` | GET | owner | `{ accounts: [{ id, username, role, disabled, totp_enabled, created_at, last_login_at, is_you, minecraft_uuid?, minecraft_name? }] }` |
-| `/api/accounts` | POST | owner | `{ username, role }` → `{ ok, id, username, role, temp_password }` (temp password shown once) |
-| `/api/accounts/update` | POST | owner | `{ id, role?, disabled?, minecraft_uuid?, minecraft_name?, clear_minecraft? }` — role/disable ends sessions; Minecraft fields are optional |
-| `/api/accounts/me/minecraft` | POST | any signed-in | `{ uuid, name }` or `{ clear: true }` — link/unlink self only (viewers allowed) |
+| `/api/accounts` | POST | owner | `{ username, role }`; returns `{ ok, id, username, role, temp_password }` (temp password shown once) |
+| `/api/accounts/update` | POST | owner | `{ id, role?, disabled?, minecraft_uuid?, minecraft_name?, clear_minecraft? }`: role/disable ends sessions; Minecraft fields are optional |
+| `/api/accounts/me/minecraft` | POST | any signed-in | `{ uuid, name }` or `{ clear: true }`: link/unlink self only (viewers allowed) |
 | `/api/accounts/me/appearance` | PUT | any signed-in | `{ theme, accent, timezone, density, scanlines, clock, font }`, every field optional (send at least one). `theme`: `light`\|`dark`\|`black`\|`system`; `accent`: `signal`\|`amber`\|`teal`\|`violet`\|`rose`\|`green`\|`coral`\|`slate`; `timezone`: an IANA zone name such as `Europe/Paris` or `UTC`; `density`: `compact`|`comfortable`|`roomy`; `scanlines`: `true` or `false`; `clock`: `24h`|`12h`|`off`; `font`: `watchtower`|`system`|`atkinson`|`opendyslexic`. A missing or blank field leaves the stored value as it is. `"timezone": null` clears the stored zone, so the session JSON stops carrying `ui_timezone` (viewers allowed) |
-| `/api/accounts/reset-password` | POST | owner | `{ id, clear_2fa? }` → `{ ok, temp_password }`; ends that account’s sessions |
-| `/api/accounts/delete` | POST | owner | `{ id }` — refuses self-delete and last owner |
-| `/api/audit-log` | GET | owner or admin | `?limit=` (default 200, max 2000) → `{ entries, truncated, retention_days: 90, max_entries: 2000 }` |
+| `/api/accounts/reset-password` | POST | owner | `{ id, clear_2fa? }`; returns `{ ok, temp_password }`; ends that account’s sessions |
+| `/api/accounts/delete` | POST | owner | `{ id }`: refuses self-delete and last owner |
+| `/api/audit-log` | GET | owner or admin | `?limit=` (default 200, max 2000); returns `{ entries, truncated, retention_days: 90, max_entries: 2000 }` |
 
 See [[Accounts-And-Audit-Log]].
 
@@ -73,10 +73,10 @@ See [[Accounts-And-Audit-Log]].
 | `/api/onboarding/discovery/start` | POST | Start blocking Initial discovery (**deep audit baseline**). Returns 202 / 409 if already running. |
 | `/api/onboarding/discovery/status` | GET | Discovery progress: `stage`, `stage_label`, `stage_detail`, `progress`, `counts`, `running`, `success`. |
 | `/api/onboarding/audit` | POST | Alias that starts Initial discovery (prefer `/discovery/*` for progress). |
-| `/api/config-audit` | GET | Read-only launch & config audit (`server.properties` verdicts + JVM summary from live/report). Same shape as facts `optional.config_launch_audit`. Kill-switch: `CONFIG_AUDIT_ENABLED=false` → `status: disabled`. |
+| `/api/config-audit` | GET | Read-only launch & config audit (`server.properties` verdicts + JVM summary from live/report). Same shape as facts `optional.config_launch_audit`. Kill-switch: `CONFIG_AUDIT_ENABLED=false`; returns `status: disabled`. |
 | `/api/server-facts` | GET | Versions for the "this server" boards: `minecraft`, `loader` and `loader_version`, `java` and `java_vendor`, `watchtower`, `spark` (`loaded`, `version`) and `panel` (`name`). Any signed-in role. No folder paths or host name. A fact the server cannot name is left out of the body. Built once per server and kept. |
-| `/api/weekly-digest` | GET | Bounded weekly ops digest history from `ops-cache.json` → `weekly_digest` (`history[]` newest-first, capped by `WEEKLY_DIGEST_HISTORY_MAX`). Empty `{ "history": [] }` when none yet. |
-| `/api/weekly-digest` | POST | Body `{ "action": "generate_now" }` — build and persist a digest now (`trigger: "manual"`). Returns `{ "ok": true, "digest": … }` or `409` with `{ "ok": false, "reason": "disabled" }` when `WEEKLY_DIGEST_ENABLED=false`. |
+| `/api/weekly-digest` | GET | Bounded weekly ops digest history from the `weekly_digest` key of `ops-cache.json` (`history[]` newest-first, capped by `WEEKLY_DIGEST_HISTORY_MAX`). Empty `{ "history": [] }` when none yet. |
+| `/api/weekly-digest` | POST | Body `{ "action": "generate_now" }`: build and persist a digest now (`trigger: "manual"`). Returns `{ "ok": true, "digest": … }` or `409` with `{ "ok": false, "reason": "disabled" }` when `WEEKLY_DIGEST_ENABLED=false`. |
 
 ---
 
@@ -84,20 +84,20 @@ See [[Accounts-And-Audit-Log]].
 
 | Endpoint | Method | Query | Purpose |
 |----------|--------|-------|---------|
-| `/api/live` | GET | — | Latest snapshot, bandwidth, thermal, pregen |
-| `/api/players` | GET | — | Online player roster |
+| `/api/live` | GET | none | Latest snapshot, bandwidth, thermal, pregen |
+| `/api/players` | GET | none | Online player roster |
 | `/api/players/week` | GET | `before=` | The last 7 days of sessions: week tiles (unique players, hours, peak, busiest day, how sessions ended) and one row per player with every visit. Add `?before=<epoch milliseconds>` to step back: the 7 days that end at that moment (a bad value is a 400, a window older than the kept history is empty). Needs a full session. The history behind it is kept for `PLAYER_HISTORY_DAYS` days (7 to 365, default 90). |
 | `/api/samples` | GET | `minutes=` or `hours=`, `max_points=` | Chart time series (TPS is ticks per second, MSPT is milliseconds per tick, CPU, heap, etc.) |
 
 Default `max_points` is 2000 (clamped 100–5000). Client typically requests ~500 for charts.
 
-`/api/samples` includes `mem_used_gb` series (host RAM used, not free) where host metrics exist. RAM charts plot **used** GB on Overview and Live. When thermal sensors are available, samples also include `thermal_package` and `thermal_ambient` (°C) for Live System dials. Live snapshots may include `jvm_gc` (pause % of wall), `heap_mb.pressure_pct`, `heap_mb.after_gc_pct` (how full the heap is right after garbage collection; left out when Java gives no such reading), `gc_pause_pct` series, and `jvm_health_live` (flags profile, verdict, advice, optional `recommended_flags`). Live may also include root-level `ram_envelope` (`envelope` = `ok|low|critical`, plus `host_mem_gb`, `xmx_gb`, `outside_headroom_gb`, `ram_source`) when host memory and `-Xmx` are known — Overview teasers use `critical` only. L1 rollup rows may include `heap_pressure_pct_avg`, `heap_pressure_pct_max`, `heap_after_gc_pct_avg` (average heap fullness right after garbage collection; left out of a row when Java gave no reading, never 0), `heap_used_gb_max`, `gc_pause_pct_avg`, and disk fields `disk_use_pct_avg`, `disk_free_gb_avg`, `disk_write_mb_s_avg`, `disk_write_await_ms_avg`. Live `disk_io` may include `write_await_ms` and `latency_source` (`diskstats` | `fsync_probe` | `unavailable`). `/api/live` also carries `disk_write_latency_ms` at the top level whenever a write time is known, even when no disk device is found (then `disk_io` is left out). `/api/samples` answers in clock-aligned buckets: each series is a list of `{ t, v, avg, max }` (`t` is the bucket start in UTC, `v` equals `avg`, `max` is the peak in the bucket, empty buckets are left out) and the top-level `bucket_sec` says the width (5 s for a window up to an hour, wider for longer ones). The same readings give the same buckets whatever time you ask. Report facts expose `optional.jvm_health`, `optional.disk_projection`, and may raise issues `GC_PRESSURE` and `DISK_FILL_PROJECTED`. `GET /api/performance/dashboard` includes `ram_sizing` (heap window + host envelope fields: `envelope`, `host_mem_gb`, `outside_headroom_gb`, `ram_source`; verdict may be `envelope_tight`), `baseline_regression`, and `disk_projection` plus optional `insight.lag.disk-io` insight.
+`/api/samples` includes `mem_used_gb` series (host RAM used, not free) where host metrics exist. RAM charts plot **used** GB on Overview and Live. When thermal sensors are available, samples also include `thermal_package` and `thermal_ambient` (°C) for Live System dials. Live snapshots may include `jvm_gc` (pause % of wall), `heap_mb.pressure_pct`, `heap_mb.after_gc_pct` (how full the heap is right after garbage collection; left out when Java gives no such reading), `gc_pause_pct` series, and `jvm_health_live` (flags profile, verdict, advice, optional `recommended_flags`). Live may also include root-level `ram_envelope` (`envelope` = `ok|low|critical`, plus `host_mem_gb`, `xmx_gb`, `outside_headroom_gb`, `ram_source`) when host memory and `-Xmx` are known: Overview teasers use `critical` only. L1 rollup rows may include `heap_pressure_pct_avg`, `heap_pressure_pct_max`, `heap_after_gc_pct_avg` (average heap fullness right after garbage collection; left out of a row when Java gave no reading, never 0), `heap_used_gb_max`, `gc_pause_pct_avg`, and disk fields `disk_use_pct_avg`, `disk_free_gb_avg`, `disk_write_mb_s_avg`, `disk_write_await_ms_avg`. Live `disk_io` may include `write_await_ms` and `latency_source` (`diskstats` | `fsync_probe` | `unavailable`). `/api/live` also carries `disk_write_latency_ms` at the top level whenever a write time is known, even when no disk device is found (then `disk_io` is left out). `/api/samples` answers in clock-aligned buckets: each series is a list of `{ t, v, avg, max }` (`t` is the bucket start in UTC, `v` equals `avg`, `max` is the peak in the bucket, empty buckets are left out) and the top-level `bucket_sec` says the width (5 s for a window up to an hour, wider for longer ones). The same readings give the same buckets whatever time you ask. Report facts expose `optional.jvm_health`, `optional.disk_projection`, and may raise issues `GC_PRESSURE` and `DISK_FILL_PROJECTED`. `GET /api/performance/dashboard` includes `ram_sizing` (heap window + host envelope fields: `envelope`, `host_mem_gb`, `outside_headroom_gb`, `ram_source`; verdict may be `envelope_tight`), `baseline_regression`, and `disk_projection` plus optional `insight.lag.disk-io` insight.
 
 ---
 
 ## Performance rollups
 
-**L1 minute history** — `GET /api/performance/rollups?hours=24`
+**L1 minute history**: `GET /api/performance/rollups?hours=24`
 
 | Endpoint | Method | Query | Purpose |
 |----------|--------|-------|---------|
@@ -116,7 +116,7 @@ Response shape:
 
 Minute rows may also include `entities_max`, `chunks_max`, and `unattended_chunks_max` when the world-pressure census has run (see [[World-Pressure]]). Ops-cache `world_pressure` (same `/api/ops-cache` payload) holds the latest census dimensions, quiet-hours baseline (classifier-only), MSPT correlation, and sustained classifiers. `GET /api/performance/dashboard` also includes `world_pressure_compare` (`busy` p95 + window `peak`) for the selected `7d`/`30d` Insights window.
 
-Reads **L1 local JSON only** — not health-report facts. Also serves `/api/performance/insights`, CSV export, and the **Insights** tab dashboard.
+Reads **L1 local JSON only**, not health-report facts. Also serves `/api/performance/insights`, CSV export, and the **Insights** tab dashboard.
 
 ---
 
@@ -137,14 +137,14 @@ Insight and correlation cards carry a dotted `id` of the form `insight.<area>.<n
 
 | Endpoint | Method | Query / body | Purpose |
 |----------|--------|--------------|---------|
-| `/api/spark/profiles` | GET | — | List `.sparkprofile` files on disk (newest first, capped). Includes `profiles`, `skipped`, `search_dirs`, report/auto-selected paths, and the `auto_capture` status envelope |
+| `/api/spark/profiles` | GET | none | List `.sparkprofile` files on disk (newest first, capped). Includes `profiles`, `skipped`, `search_dirs`, report/auto-selected paths, and the `auto_capture` status envelope |
 | `/api/spark/profile` | GET | `path=` | Parse one profile on demand. Parsed results are cached by normalized path + mtime + size |
 | `/api/spark/tree` | GET | `path=`, optional `thread`, `window`, `source`, `search`, `min_share`, `max_nodes` | Return the bounded v2 call tree or a legacy flat-method fallback, with truncation metadata |
 | `/api/spark/compare` | GET | `baseline=`, `target=` | Deterministic normalized comparison. `compatible=false` explains sampler-mode or thread-scope mismatches |
 | `/api/spark/import` | POST | `{ "url": "https://spark.lucko.me/…" }` | Download a bytebin sampler into `watchtower/spark-upload/{key}.sparkprofile` (allowlisted hosts only) |
 | `/api/spark/upload` | POST | `name=` and raw `.sparkprofile` request body | Validate and save a local profile under the configured upload directory (64 MB maximum) |
 
-The parsed profile keeps legacy summary aliases while adding `analysis_version: 2`, mode-aware units, source own/involvement shares, deterministic evidence, and bounded tree data. See [[Using-Spark-with-Watchtower]] for capture and interpretation rules.
+The parsed profile keeps legacy summary aliases while adding `analysis_version: 2`, mode-aware units, source own/involvement shares, deterministic evidence, and bounded tree data. See [[Using-Spark-with-WatchTower]] for capture and interpretation rules.
 
 ---
 
@@ -156,18 +156,18 @@ The parsed profile keeps legacy summary aliases while adding `analysis_version: 
 | `/api/reports/index` | GET | Report history list |
 | `/api/reports/get` | GET | `?facts=<filename>` |
 | `/api/reports/status` | GET | Compose status (`running`, `zip_ready`, `zip_path`, `success`, `message`) |
-| `/api/reports/run` | POST | Alias for support compose (Quick preset unless body has `preset`) → 202 |
+| `/api/reports/run` | POST | Alias for support compose (Quick preset unless body has `preset`); returns 202 |
 | `/api/support/catalog` | GET | Builder catalog (logs, crashes, spark, stores, presets, budgets) |
-| `/api/support/compose` | POST | Start async support compose with builder options JSON → 202 / 409 |
+| `/api/support/compose` | POST | Start async support compose with builder options JSON; returns 202 / 409 |
 | `/api/support/bundle` | GET | Download ready support zip (`?path=` optional basename under `watchtower/`) |
 | `/api/modrinth/status` | GET | Dedicated Modrinth scan status (`enabled`, `running`, `stage`, `stage_label`, `stage_detail`, `progress`, `batch`, `eta_seconds`, `last_run`, `stats`, `success`, `error`) |
-| `/api/modrinth/scan` | POST | Start Modrinth scan → 202 started; 400 if lookup disabled; 409 if already running |
+| `/api/modrinth/scan` | POST | Start Modrinth scan; returns 202 once the scan has started; 400 if lookup disabled; 409 if already running |
 
 ### Facts `optional`: crash intelligence
 
 Report JSON (`/api/reports/latest`, `/api/reports/get`) may include these blocks under `optional`:
 
-**`optional.crash_summaries[]`** — classified crash rows (also drives the Crashes tab):
+**`optional.crash_summaries[]`**: classified crash rows (also drives the Crashes tab):
 
 ```json
 {
@@ -195,9 +195,9 @@ Rows saved before this change may hold two retired kinds. WatchTower maps them w
 
 In `/api/crashes`, each group has a `fingerprint`, a `failure_kind` and a `label`. The group key starts with the `rule_id` when the row has one, and with `failure_kind` when it does not. The `label` is the crash row's `title`, the short plain-English name WatchTower writes for each crash, cut to 100 characters. A row with no title falls back to its kind. The catch-all groups read `Other crashes` or `Other` and the kind. Groups saved under the old keys may show as new groups once after an update, so an already reviewed crash can come back for review once.
 
-`external_kill` rows may include `details.external_kill_subtype` of `oom` or `panel_watchdog` (no crash report on disk — synthetic Crashes entry).
+`external_kill` rows may include `details.external_kill_subtype` of `oom` or `panel_watchdog` (no crash report on disk: synthetic Crashes entry).
 
-**`optional.startup_profile`** — last boot window (Startup tab / Overview boot card):
+**`optional.startup_profile`**: last boot window (Startup tab / Overview boot card):
 
 ```json
 {
@@ -214,7 +214,7 @@ In `/api/crashes`, each group has a `fingerprint`, a `failure_kind` and a `label
 }
 ```
 
-**`optional.fml_issues[]`** — ranked NeoForge `-- Mod loading issue --` blocks:
+**`optional.fml_issues[]`**: ranked NeoForge `-- Mod loading issue --` blocks:
 
 ```json
 [
@@ -234,55 +234,55 @@ In `/api/crashes`, each group has a `fingerprint`, a `failure_kind` and a `label
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
-| `/api/activity` | GET | `?hours=` — timeline events (ops-cache ledger merged with report events when fresher) plus `incident_stories[]` when correlated |
-| `/api/activity/scan` | POST | Incremental log tail → update `ops-cache.json` activity ledger (also rebuilds incident stories) |
+| `/api/activity` | GET | `?hours=`: timeline events (ops-cache ledger merged with report events when fresher) plus `incident_stories[]` when correlated |
+| `/api/activity/scan` | POST | Incremental log tail, then update `ops-cache.json` activity ledger (also rebuilds incident stories) |
 | `/api/issues/peek` | GET | Live lag + mod issues from ops cache (`lag_issues[]`, `mod_issues[]`); optional `log_stale` when live stale |
 | `/api/issues/acks` | GET | Acknowledged Issues-tab keys (`acknowledged_issues`) |
-| `/api/issues/ack` | POST | `{ id, reviewed?: true }` — mark/unmark an issue reviewed (`issue:…`, `lag:…`, `mod:…`, `backup:…`, `modrinth:…`, `log_stale`); requires **`crashes.review`** |
-| `/api/issues/acknowledge-all` | POST | `{ ids: string[] }` — bulk mark reviewed; requires **`crashes.review`** |
+| `/api/issues/ack` | POST | `{ id, reviewed?: true }`: mark/unmark an issue reviewed (`issue:…`, `lag:…`, `mod:…`, `backup:…`, `modrinth:…`, `log_stale`); requires **`crashes.review`** |
+| `/api/issues/acknowledge-all` | POST | `{ ids: string[] }`: bulk mark reviewed; requires **`crashes.review`** |
 | `/api/issues/suppressions` | GET | Conf ∪ state issue suppressions |
-| `/api/issues/suppress` | POST | `{ issue_id }` — hide from Issues Active (persisted in state) |
-| `/api/issues/unsuppress` | POST | `{ issue_id }` — restore |
+| `/api/issues/suppress` | POST | `{ issue_id }`: hide from Issues Active (persisted in state) |
+| `/api/issues/unsuppress` | POST | `{ issue_id }`: restore |
 | `/api/rules` | GET | Loaded crash rule packs + rule ids + priorities |
 | `/api/rules/get` | GET | `?id=` rule id or `packId/ruleId` (sanitized detail) |
-| `/api/rules/validate` | POST | Body YAML or `{ yaml }` → `{ valid, errors[] }` |
-| `/api/mods/scan` | POST | Force unified log scan + running mods → updates ops-cache; returns `{ scanned_at, mod_error_count, running_mod_count, mod_log_errors[], running_mods[], kubejs_failures[] }` |
-| `/api/mods/disable` | POST | Soft-disable top-level jar under `mods/` — `{ jar, confirm_world_risk? }` → rename to `*.jar.disabled` (requires **`mods.disable`**; `MOD_DISABLE_ENABLED`; 400 `world_risk_confirm_required` when high risk and confirm missing) |
-| `/api/mods/enable` | POST | Re-enable — `{ jar }` basename of `*.jar.disabled` (or `*.disabled`) → rename back to `*.jar` |
+| `/api/rules/validate` | POST | Body YAML or `{ yaml }`; returns `{ valid, errors[] }` |
+| `/api/mods/scan` | POST | Force unified log scan + running mods, then updates ops-cache; returns `{ scanned_at, mod_error_count, running_mod_count, mod_log_errors[], running_mods[], kubejs_failures[] }` |
+| `/api/mods/disable` | POST | Soft-disable top-level jar under `mods/`: `{ jar, confirm_world_risk? }`; then rename to `*.jar.disabled` (requires **`mods.disable`**; `MOD_DISABLE_ENABLED`; 400 `world_risk_confirm_required` when high risk and confirm missing) |
+| `/api/mods/enable` | POST | Re-enable: `{ jar }` basename of `*.jar.disabled` (or `*.disabled`); then rename back to `*.jar` |
 | `/api/mods/mutate/status` | GET | Mutate lock + `needs_restart` + active job summary (logged in) |
 | `/api/mods/mutate/versions` | GET | Compatible Modrinth versions for `?mod_id=` / `?project_id=` (metadata only). Add `&all=1` for every version on every loader and Minecraft version, newest first, at most 500 (`truncated` says if more exist) |
-| `/api/mods/mutate/jobs/:id` | GET | Poll mutate job (`queued`→`done`/`failed`/`cancelled`) |
+| `/api/mods/mutate/jobs/:id` | GET | Poll mutate job (`queued`, then `done`, `failed` or `cancelled`) |
 | `/api/mods/mutate/backups` | GET | List jar backups (`?mod_id=` optional) |
-| `/api/mods/mutate/swap` | POST | Start single swap — `{ mod_id, modrinth_version_id, impact_fingerprint, confirm:true }` → 202; requires **`mods.mutate`**; `MOD_MUTATE_ENABLED`; 409 `mutate_busy` |
-| `/api/mods/mutate/batch` | POST | Batch swaps — `{ steps:[{mod_id,modrinth_version_id}], impact_fingerprint, confirm:true, continue_on_failure? }` |
-| `/api/mods/mutate/install` | POST | Install missing required dep — `{ mod_id, project_id?, modrinth_version_id, confirm:true }` |
-| `/api/mods/mutate/quarantine` | POST | Move live jar to `watchtower/mod-backups/` — `{ mod_id, confirm:true, confirm_world_risk? }`; requires **`mods.disable`** |
-| `/api/mods/mutate/undo` | POST | Restore backup — `{ backup_id }` or `{ mod_id }` + `confirm:true`; requires **`mods.mutate`**, and also **`mods.disable`** when the backup is a quarantine |
-| `/api/mods/configs` | GET | List files under `config/` (`files[]`: `path`, `size`, `mtime`, `has_backup`, `secret_hint`). With `?path=` — read one file (`content`, `mtime`, `parse_warnings[]`, `editor`: `form`\|`raw`, and `fields[]` when `editor=form`). Requires **`mods.config`** and `MOD_CONFIG_EDIT_ENABLED` (default true); otherwise 403 |
-| `/api/mods/configs` | PUT | Save — `{ path, expected_mtime, content? }` or `{ path, expected_mtime, fields? }` → backup then write (requires **`mods.config`**). Prefer `fields` for TOML form saves (server serializes). `409` on mtime conflict; max 512 KiB. Audit `config_saved` (path only) |
-| `/api/mods/configs/undo` | POST | `{ path }` — restore newest backup (requires **`mods.config`**). Audit `config_undone` |
-| `/api/mods/tree` | GET | `?mod_id=` — nested dependency tree from latest report (`dependents` + `dependencies`, max depth 6) |
-| `/api/mods/modrinth-text` | GET | `?mod=` — one mod's Modrinth page text from the cache (never asks Modrinth): `{ mod, body, url }`; `body` and `url` are null when lookup is off or nothing is cached. Long pages are cut at a line end near 20,000 characters |
+| `/api/mods/mutate/swap` | POST | Start single swap: `{ mod_id, modrinth_version_id, impact_fingerprint, confirm:true }`; returns 202; requires **`mods.mutate`**; `MOD_MUTATE_ENABLED`; 409 `mutate_busy` |
+| `/api/mods/mutate/batch` | POST | Batch swaps: `{ steps:[{mod_id,modrinth_version_id}], impact_fingerprint, confirm:true, continue_on_failure? }` |
+| `/api/mods/mutate/install` | POST | Install missing required dep: `{ mod_id, project_id?, modrinth_version_id, confirm:true }` |
+| `/api/mods/mutate/quarantine` | POST | Move live jar to `watchtower/mod-backups/`: `{ mod_id, confirm:true, confirm_world_risk? }`; requires **`mods.disable`** |
+| `/api/mods/mutate/undo` | POST | Restore backup: `{ backup_id }` or `{ mod_id }` + `confirm:true`; requires **`mods.mutate`**, and also **`mods.disable`** when the backup is a quarantine |
+| `/api/mods/configs` | GET | List files under `config/` (`files[]`: `path`, `size`, `mtime`, `has_backup`, `secret_hint`). With `?path=`: read one file (`content`, `mtime`, `parse_warnings[]`, `editor`: `form`\|`raw`, and `fields[]` when `editor=form`). Requires **`mods.config`** and `MOD_CONFIG_EDIT_ENABLED` (default true); otherwise 403 |
+| `/api/mods/configs` | PUT | Save: `{ path, expected_mtime, content? }` or `{ path, expected_mtime, fields? }` and back up the file before writing it (requires **`mods.config`**). Prefer `fields` for TOML form saves (server serializes). `409` on mtime conflict; max 512 KiB. Audit `config_saved` (path only) |
+| `/api/mods/configs/undo` | POST | `{ path }`: restore newest backup (requires **`mods.config`**). Audit `config_undone` |
+| `/api/mods/tree` | GET | `?mod_id=`: nested dependency tree from latest report (`dependents` + `dependencies`, max depth 6) |
+| `/api/mods/modrinth-text` | GET | `?mod=`: one mod's Modrinth page text from the cache (never asks Modrinth): `{ mod, body, url }`; `body` and `url` are null when lookup is off or nothing is cached. Long pages are cut at a line end near 20,000 characters |
 | `/api/mods/forensics/status` | GET | Mod forensics index/status (`index.state`: `ready`\|`idle`\|`skipped`\|`error`; `config.mod_forensics_scan` / `corrupt_jar_walk`; stale cache reported without jar walk) |
-| `/api/mods/forensics/find-class` | POST | `{ class, include_nested? }` → owning jar matches (rate limit 10/min); builds cache on demand |
-| `/api/mods/forensics/find-package` | POST | `{ package, mode?: prefix\|exact_package }` → package ownership matches |
+| `/api/mods/forensics/find-class` | POST | `{ class, include_nested? }`; returns owning jar matches (rate limit 10/min); builds cache on demand |
+| `/api/mods/forensics/find-package` | POST | `{ package, mode?: prefix\|exact_package }`; returns package ownership matches |
 | `/api/mods/forensics/scan-corrupt` | POST | Top-level zip walk when `FORENSICS_CORRUPT_JAR_WALK=true` |
 | `/api/mods/forensics/config-health` | GET | Last L3 `config_health[]` (or live scan fallback) |
 | `/api/incidents` | GET | List auto + manual lag incident summaries |
-| `/api/incidents/get` | GET | `?id=` — full incident JSON |
-| `/api/incidents/pin` | POST | `{ note? }` — manual lag pin (same as `/watchtower pin`) |
+| `/api/incidents/get` | GET | `?id=`: full incident JSON |
+| `/api/incidents/pin` | POST | `{ note? }`: manual lag pin (same as `/watchtower pin`) |
 | `/api/crashes` | GET | Fingerprint-grouped crashes (`groups[]`, `count`, `unreviewed`, `unreviewed_groups`, `scanned_at?`) |
 | `/api/crashes/acks` | GET | Acknowledged crash files |
 | `/api/crashes/ack` | POST | Mark crash reviewed; requires **`crashes.review`** |
-| `/api/crashes/acknowledge-all` | POST | `{ scope?: "unreviewed", fingerprint? }` — bulk mark reviewed; requires **`crashes.review`** |
-| `/api/crashes/scan` | POST | Scan `crash-reports/` → update `ops-cache.json`; returns `{ scanned_at, new_count, unreviewed, crashes[] }` |
-| `/api/crashes/context` | GET | `?file=&minutes=` — pre-crash TPS/log context; admin only |
-| `/api/crashes/report` | GET | `?file=` — raw crash report text (`{ file, content, truncated, size }`); admin only |
+| `/api/crashes/acknowledge-all` | POST | `{ scope?: "unreviewed", fingerprint? }`: bulk mark reviewed; requires **`crashes.review`** |
+| `/api/crashes/scan` | POST | Scan `crash-reports/` and update `ops-cache.json`; returns `{ scanned_at, new_count, unreviewed, crashes[] }` |
+| `/api/crashes/context` | GET | `?file=&minutes=`: pre-crash TPS/log context; admin only |
+| `/api/crashes/report` | GET | `?file=`: raw crash report text (`{ file, content, truncated, size }`); admin only |
 | `/api/inbox` | GET | Notification inbox items (`crash_group`, `update_check`) |
-| `/api/inbox/dismiss` | POST | `{ id }` — dismiss inbox item → `state.json`; requires **`crashes.review`** |
+| `/api/inbox/dismiss` | POST | `{ id }`: dismiss inbox item into `state.json`; requires **`crashes.review`** |
 | `/api/logs/list` | GET | List `logs/latest.log`, `debug.log`, and `*.log.gz` (`{ files:[{ name, size, mtime, gz }] }`) |
 | `/api/logs/index` | GET | Alias of `/api/logs/list` (older dashboard builds) |
-| `/api/logs/content` | GET | `?file=&tail=` — tail of a log file (plain or gzip); returns `{ file, content, truncated, size, lines }` |
+| `/api/logs/content` | GET | `?file=&tail=`: tail of a log file (plain or gzip); returns `{ file, content, truncated, size, lines }` |
 | `/api/ops-cache` | GET | L2.5 ops cache (`crashes`, `scorecard`, `activity`, `lag_issues`, `incident_stories`, `mod_log_errors`, `running_mods`, `mod_issues`, `silent_fails`, `join_clinic`, `world_pressure`, `right_now`, `log_stale`, `backups_live`, `issues_live[]` continuous issue ledger, `startup_profile`, `mods_light`, `player_directory`, reconcile timestamps) |
 | `/api/client-mods/ignores` | GET | Ignored client-only mods |
 | `/api/client-mods/ignore` | POST | Ignore/unignore client mod |
@@ -294,28 +294,28 @@ In `/api/crashes`, each group has a `fingerprint`, a `failure_kind` and a `label
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
 | `/api/backups/scan` | POST | Rescan backup inventory; persists `backups_live` in ops-cache |
-| `/api/backups/verify` | POST | Light integrity verify — `{ path }` under configured backup dirs; updates inventory `verify` (admin+) |
-| `/api/backups/test-restore` | POST | Start async extract under `watchtower/restore-verify/<id>/` — `{ path }` (`BACKUP_TEST_RESTORE_ENABLED`) |
+| `/api/backups/verify` | POST | Light integrity verify: `{ path }` under configured backup dirs; updates inventory `verify` (admin+) |
+| `/api/backups/test-restore` | POST | Start async extract under `watchtower/restore-verify/<id>/`: `{ path }` (`BACKUP_TEST_RESTORE_ENABLED`) |
 | `/api/backups/test-restore/status` | GET | Current test-restore job |
-| `/api/backups/test-restore/cleanup` | POST | Delete sandbox — `{ id? }` |
-| `/api/backups/dirs` | POST | `{ dirs: ["path"] }` — save paths + scan + `backups_live` |
-| `/api/backups/heartbeat` | POST | External backup webhook — requires `BACKUP_WEBHOOK_TOKEN`; Bearer or `X-Watchtower-Backup-Token` |
-| `/api/backups/external` | POST | External backup setup — session auth; `{ trackingEnabled?, trackingMode?, generateWebhookToken?, backupExternalMarker?, backupSuppressLocalMissing? }`. `trackingEnabled: false` writes `BACKUP_TRACKING_ENABLED=false`, clears external signals, and silences backup Issues/alerts (dirs kept). |
-| `/api/backups/external/test` | POST | Test panel backup signal from dashboard — **Settings → Backups: Test it worked**; session auth; updates `backup_external` ops-cache |
+| `/api/backups/test-restore/cleanup` | POST | Delete sandbox: `{ id? }` |
+| `/api/backups/dirs` | POST | `{ dirs: ["path"] }`: save paths + scan + `backups_live` |
+| `/api/backups/heartbeat` | POST | External backup webhook: requires `BACKUP_WEBHOOK_TOKEN`; Bearer or `X-Watchtower-Backup-Token` |
+| `/api/backups/external` | POST | External backup setup: session auth; `{ trackingEnabled?, trackingMode?, generateWebhookToken?, backupExternalMarker?, backupSuppressLocalMissing? }`. `trackingEnabled: false` writes `BACKUP_TRACKING_ENABLED=false`, clears external signals, and silences backup Issues/alerts (dirs kept). |
+| `/api/backups/external/test` | POST | Test panel backup signal from dashboard: **Settings, Backups: Test it worked**; session auth; updates `backup_external` ops-cache |
 | `/api/backups/sources` | GET | Cloud backup source (owner only). `{ check_enabled, sources: [{ id, provider, label, enabled, endpoint, region, bucket, prefix, has_secret, last?, history? }] }`. The keys never come back: `has_secret` says whether both are set. `last` and the up to 30 `history` rows hold `state` (`ok`, `stale`, `empty` or `error`), `count`, `newest_at`, `newest_size_bytes`, `checked_at` and, on an error, plain words in `error` |
-| `/api/backups/sources` | PUT | Save the source (owner only). `{ enabled?, endpoint?, region?, bucket?, prefix?, access_key?, secret_key? }`, every field optional; a missing field is left as it is and a blank key clears it. `endpoint` is a host name with no `https://` and no slash, else 400 `bad_endpoint`. Answers like GET. The global switch `BACKUP_CLOUD_CHECK_ENABLED` is changed in **Settings → Internet use**, not here |
+| `/api/backups/sources` | PUT | Save the source (owner only). `{ enabled?, endpoint?, region?, bucket?, prefix?, access_key?, secret_key? }`, every field optional; a missing field is left as it is and a blank key clears it. `endpoint` is a host name with no `https://` and no slash, else 400 `bad_endpoint`. Answers like GET. The global switch `BACKUP_CLOUD_CHECK_ENABLED` is changed in **Settings, Internet use**, not here |
 | `/api/backups/sources/{id}` | DELETE | Take the source out (owner only): its settings go blank and off and its saved checks are forgotten. `id` is `s3`; any other id is 404 |
 | `/api/backups/sources/check` | POST | Check now (owner only). Lists the bucket once, signed with the keys, and saves the result. `{ ran, results }`; `ran` is false when either switch is off or a check is already running. Reads only: nothing in the bucket is written, copied or deleted |
 | `/api/fs/roots` | GET | Browse roots for folder picker; admin only |
-| `/api/fs/list` | GET | `?path=` — directory listing; admin only |
+| `/api/fs/list` | GET | `?path=`: directory listing; admin only |
 
 **Ops scans:**
 
-- **Always-on** — `OPS_LOG_SCAN_SEC` runs unified log tail, running mod list, log-stale check, and crash folder mtime scan
-- **Performance insights** — `GET /api/performance/insights`, `GET /api/performance/dashboard`, and CSV export read minute rollups
-- **External backup poll** — reads `backup-heartbeat.json` / webhook → `backup_external` ops-cache
-- **Backup slow poll** — `BACKUP_POLL_MIN` rescans backup folders → `backups_live`
-- **Session-gated (optional)** — `OPS_POLL_SEC` runs extra crash folder refreshes while ≥1 dashboard session is open
+- Always-on: `OPS_LOG_SCAN_SEC` runs unified log tail, running mod list, log-stale check, and crash folder mtime scan
+- Performance insights: `GET /api/performance/insights`, `GET /api/performance/dashboard`, and CSV export read minute rollups
+- External backup poll: reads `backup-heartbeat.json` / webhook into `backup_external` ops-cache
+- Backup slow poll: `BACKUP_POLL_MIN` rescans backup folders into `backups_live`
+- Session-gated (optional): `OPS_POLL_SEC` runs extra crash folder refreshes while ≥1 dashboard session is open
 
 `GET /api/overview/meta` adds `mod_tldr`, `right_now`, `performance_insights_tldr`, `baseline_regression_tldr` (when active; also prefers into `performance_insights_tldr`), `safe_restart`, `restart_hygiene`, `log_stale_tldr`, `mods_changed_tldr`, `disk_jump_tldr`, `disk_projection` / `disk_projection_tldr`, `backup_mode`, `backup_external_tldr`, `backup_poll_active`, `backups_scanned_at`, and related ops fields.
 
@@ -366,7 +366,7 @@ Responses include `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, an
 |------|--------------|---------|
 | 403 | `read_only_account` | Viewer tried a write |
 | 403 | `owner_required` | Non-owner hit an `/api/accounts*` route |
-| 503 | `auth_unavailable` | Auth store did not initialize — use `/watchtower dashboard reset-password` |
+| 503 | `auth_unavailable` | Auth store did not initialize: use `/watchtower dashboard reset-password` |
 
 ---
 
@@ -528,4 +528,4 @@ Generated from WatchTower 1.0.0-beta.24.
 - [[Security-and-Access]]
 - [[Accounts-And-Audit-Log]]
 - [[Live-Charts]]
-- [[Using-Spark-with-Watchtower]]
+- [[Using-Spark-with-WatchTower]]

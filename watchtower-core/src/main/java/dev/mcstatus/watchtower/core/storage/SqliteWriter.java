@@ -142,7 +142,7 @@ public final class SqliteWriter {
         this.threads = threads;
     }
 
-    /** One daemon thread, made by the owner's factory when there is one (D12), else a plain thread. */
+    /** One daemon thread, made by the owner's factory when there is one, else a plain thread. */
     private Thread newThread(Runnable body, String name) {
         Thread t = threads != null ? threads.newThread(body) : new Thread(body);
         t.setName(name);
@@ -238,7 +238,7 @@ public final class SqliteWriter {
     public void submitAndWait(long timeoutMs) throws IOException {
         throwIfFailed();
         if (ServerThread.isCurrent()) {
-            // D14: the tick never waits for the writer. The flush still happens, on the writer thread.
+            // The tick never waits for the writer. The flush still happens, on the writer thread.
             wake();
             return;
         }
@@ -473,7 +473,7 @@ public final class SqliteWriter {
 
     public List<JsonObject> readRollups(long fromSec, long toSec) {
         if (ServerThread.isCurrent()) {
-            // D14: the read pool refuses the Server thread and the tick must not wait. Ask for the rows with
+            // The read pool refuses the Server thread and the tick must not wait. Ask for the rows with
             // readRollupsAsync; this call has nothing to give.
             return List.of();
         }

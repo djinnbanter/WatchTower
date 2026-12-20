@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const FIRST_LOAD_BUDGET = 150 * 1024;
-// 2,200 KB from beta.4 (15 Dec 2026, maintainer): search, display settings, Modrinth text and the new Mods views added ~136 KB that loads per page.
+// 2,200 KB (15 Dec 2026, maintainer): search, display settings, Modrinth text and the new Mods views added ~136 KB that loads per page.
 const TOTAL_BUDGET = 2200 * 1024;
 
 function walk(dir, base = dir) {

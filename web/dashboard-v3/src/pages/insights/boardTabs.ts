@@ -1,4 +1,4 @@
-// Pure helpers for the Incidents and Load and schedule tabs (F2 task 5b). No React, no CSS, so tsx can test them.
+// Pure helpers for the Incidents and Load and schedule tabs. No React, no CSS, so tsx can test them.
 import { isStillGoing } from './boardView';
 import type { KpiItem, PlayerBinView, StickyLagView, TypicalHourView } from './view';
 

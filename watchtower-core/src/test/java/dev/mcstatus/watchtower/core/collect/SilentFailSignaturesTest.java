@@ -84,7 +84,7 @@ class SilentFailSignaturesTest {
         assertNull(SilentFailSignatures.match(line));
     }
 
-    // LL2 #3: only real KubeJS script errors raise; success summaries and recipe fallbacks do not.
+    // Only real KubeJS script errors raise; success summaries and recipe fallbacks do not.
 
     @Test
     void kubejsErrorLineWithNewLocationFormat() {

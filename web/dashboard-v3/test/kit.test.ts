@@ -75,7 +75,7 @@ test('formatAgo counts down in plain units', () => {
 test('errorText names the cause', () => {
   assert.equal(errorText(new ApiError(403, '/api/x')).title, "Your role can't see this.");
   assert.equal(errorText(new ApiError(0, '/api/x')).title, "WatchTower isn't answering.");
-  assert.equal(errorText(new TypeError('fetch failed')).title, 'Something went wrong.');
+  assert.equal(errorText(new TypeError('fetch failed')).title, 'WatchTower hit an error it did not expect.');
   assert.match(errorText(new ApiError(500, '/api/status')).detail, /500.*\/api\/status/);
 });
 
@@ -274,7 +274,7 @@ test('extra: the new kit parts keep their accessibility hooks in source', () => 
   }
 });
 
-// F1-5: kit primitives. Values come from the Concept 9 desktop boards (see f1-5-report.md).
+// Kit primitives. Values come from the Concept 9 desktop boards.
 const KIT_CSS = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/kit/kit.css'), 'utf8');
 
 function rule(css: string, selector: string): string {

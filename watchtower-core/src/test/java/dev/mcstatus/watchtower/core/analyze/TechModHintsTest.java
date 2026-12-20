@@ -8,7 +8,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** Pins the three hint cards word for word (R8 task 13a moved the sentences to rulebook/text/advice.yaml). */
+/** Pins the three hint cards word for word (the sentences live in rulebook/text/advice.yaml). */
 class TechModHintsTest {
 
     @Test
@@ -16,7 +16,7 @@ class TechModHintsTest {
         TechModHints.HintCard c = TechModHints.kubejsScript(limits());
         assertEquals("kubejs_script", c.id());
         assertEquals("KubeJS script error", c.title());
-        assertEquals("KubeJS logged a script error — usually a syntax or missing-item problem in server_scripts.",
+        assertEquals("KubeJS logged a script error, usually a syntax or missing-item problem in server_scripts.",
                 c.summary());
         assertEquals(List.of(
                 "Open `kubejs/server_scripts/` and check the file named in the log line.",
@@ -30,7 +30,7 @@ class TechModHintsTest {
         TechModHints.HintCard c = TechModHints.createContraption(limits());
         assertEquals("create_contraption", c.id());
         assertEquals("Create contraption issue", c.title());
-        assertEquals("Create logged a contraption/collision error — often a stuck or oversized build.", c.summary());
+        assertEquals("Create logged a contraption/collision error, often a stuck or oversized build.", c.summary());
         assertEquals(List.of(
                 "Back up the world first. If the crash names ContraptionCollider, update Create or install a fix for your Create version.",
                 "Reduce stress or split the contraption into smaller sections.",

@@ -338,7 +338,7 @@ function driverHref(tab: string | undefined): string | undefined {
   return page ? hrefFor(page) : undefined;
 }
 
-/** The Last start bar has its own five colours, in the order the board draws them (R6). */
+/** The Last start bar has its own five colours, in the order the board draws them. */
 const START_TONES: BarTone[] = ['ink', 'ch-disk', 'ch-sand', 'ch-cpu', 'faint'];
 
 const round1 = (n: number) => Math.round(n * 10) / 10;

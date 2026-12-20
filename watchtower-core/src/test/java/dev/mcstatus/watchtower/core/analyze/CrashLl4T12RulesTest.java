@@ -8,7 +8,7 @@ import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.collect.mods.MixinConfigIndex;
 import org.junit.jupiter.api.Test;
 
-/** LL4 task 12 (audit #15, #16, #18): each rule owns the row for its text, and its near miss gives another owner. */
+/** Each rule owns the row for its text, and its near miss gives another owner. */
 class CrashLl4T12RulesTest {
 
     private static CrashClassifier.Classified run(String description, String text) {
@@ -53,13 +53,13 @@ class CrashLl4T12RulesTest {
 
     @Test
     void gzipIsNotARegionFile() {
-        // Round 1 (review B1): GZIP is the format of player and level data, not of region chunks. This crash must not
+        // GZIP is the format of player and level data, not of region chunks. This crash must not
         // get the region-file row and its region advice.
         String gzip = "java.util.zip.ZipException: Not in GZIP format";
         String frame = gzip + "\n\tat net.minecraft.nbt.NbtIo.readCompressed(NbtIo.java:40)";
         assertNotEquals("crash.world.nbt-corrupt", run("Loading NBT data", frame).ruleId());
         assertNotEquals("crash.world.nbt-corrupt", run(null, frame).ruleId());
-        // Round 4 (ruling): the rule fires only on description "Loading NBT data" with the GZIP text as the report's own exception.
+        // The rule fires only on description "Loading NBT data" with the GZIP text as the report's own exception.
         CrashClassifier.Classified gz = runWithException("Loading NBT data", gzip);
         assertEquals("crash.world.data-file-corrupt", gz.ruleId());
         assertEquals(null, gz.classification().suspectModId());
@@ -83,7 +83,7 @@ class CrashLl4T12RulesTest {
 
     @Test
     void unboundVanillaValueIsNotBlamedOnAModLoadError() {
-        // Round 1 (M4): a minecraft: value is not "the mod named in the line".
+        // A minecraft: value is not "the mod named in the line".
         assertNotEquals("crash.mod.intdyn-unbound", run(null,
                 "java.lang.IllegalStateException: Trying to access unbound value: ResourceKey[minecraft:item / minecraft:stone]").ruleId());
     }

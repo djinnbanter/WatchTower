@@ -1,5 +1,5 @@
 {
- "note": "LL4 task 14: what a mod-log row says. Read by Ll4Task14Test and ll4Task14.test.mjs.",
+ "note": "LL4 task 14: what a mod-log row says. Read by ModLogRowProofTest and modErrorCategory.dataFiles.test.mjs.",
  "cases": [
   {
    "id": "missingModNotInstalled",

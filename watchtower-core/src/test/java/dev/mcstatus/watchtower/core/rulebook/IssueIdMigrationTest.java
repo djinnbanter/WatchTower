@@ -41,7 +41,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * R11 (D6): the carry from the old issue ids to the new rule ids, on the json, in-memory and sqlite engines.
+ * The carry from the old issue ids to the new rule ids, on the json, in-memory and sqlite engines.
  * A moved row gets the fingerprint the new rule produces, so a reviewed or muted row is not reopened.
  */
 class IssueIdMigrationTest {
@@ -147,7 +147,7 @@ class IssueIdMigrationTest {
         return out;
     }
 
-    // ------------------------------------------------------------ crash replaces
+    // crash replaces
 
     @ParameterizedTest
     @MethodSource("engines")
@@ -219,7 +219,7 @@ class IssueIdMigrationTest {
         assertEquals(Resolve.AFTER_HOLD_DOWN, IssueKeys.find(NEW_CRASH, IssueKeys.REPORT).orElseThrow().resolve());
     }
 
-    /** A27: a live-window row moved onto a crash id is moved to the report window, where the crash id has its def. */
+    /** A live-window row moved onto a crash id is moved to the report window, where the crash id has its def. */
     @ParameterizedTest
     @MethodSource("engines")
     void aLiveWindowRowMovedOntoACrashIdIsRewindowed(Engine e) throws IOException {
@@ -240,7 +240,7 @@ class IssueIdMigrationTest {
         }
     }
 
-    // ------------------------------------------------------------ the two splits
+    // the two splits
 
     @ParameterizedTest
     @MethodSource("engines")
@@ -292,7 +292,7 @@ class IssueIdMigrationTest {
         assertEquals("reviewed", str(cant.get(0), "status"));
     }
 
-    // ------------------------------------------------------------ pattern rows
+    // pattern rows
 
     @ParameterizedTest
     @MethodSource("engines")
@@ -342,7 +342,7 @@ class IssueIdMigrationTest {
     @ParameterizedTest
     @MethodSource("engines")
     void twoJarRowsWithOneSegmentStayTwoRows(Engine e) throws IOException {
-        // A38: both old keys clean up to "create-jar". Each carried row gets the tag the producer writes.
+        // Both old keys clean up to "create-jar". Each carried row gets the tag the producer writes.
         seed(e, new JsonObject(),
                 row("MOD_JAR_DRIFT:create.jar", "open", "live", "ops", "mod_jar_drift:create.jar"),
                 row("MOD_JAR_DRIFT:create_jar", "open", "live", "ops", "mod_jar_drift:create_jar"),
@@ -357,7 +357,7 @@ class IssueIdMigrationTest {
         assertEquals(3, e.ops().readDocument().getAsJsonArray("issues_live").size());
     }
 
-    // ------------------------------------------------------------ the carried row behaves
+    // the carried row behaves
 
     private Rulebook diskJumpBook() throws IOException {
         Path p = temp.resolve("rules").resolve("issue/disk/jump.yaml");
@@ -427,7 +427,7 @@ class IssueIdMigrationTest {
         assertEquals("resolved", str(one(e.ops(), "issue.disk.jump"), "status"));
     }
 
-    // ------------------------------------------------------------ conf
+    // conf
 
     @ParameterizedTest
     @MethodSource("engines")
@@ -478,7 +478,7 @@ class IssueIdMigrationTest {
         assertEquals("suppressed", str(one(e.ops(), "issue.disk.jump"), "status"));
     }
 
-    /** An ISSUE_SUPPRESSION_REGEX written for old ids keeps muting the carried rows (Q2). */
+    /** An ISSUE_SUPPRESSION_REGEX written for old ids keeps muting the carried rows. */
     @ParameterizedTest
     @MethodSource("engines")
     void confRegexOnOldIdStillMutesAfterCarry(Engine e) throws IOException {
@@ -575,7 +575,7 @@ class IssueIdMigrationTest {
         assertFalse(r.toJson().has("legacy_key"));
     }
 
-    /** For each family the helper gives the key the old Java raiser wrote (see IssuesLiveEvaluators and R44). */
+    /** For each family the helper gives the key the old Java raiser wrote (see IssuesLiveEvaluators). */
     @Test
     void legacyKeyForMatchesOldWriter() {
         assertEquals("DISK_HIGH", IssueIdMoves.legacyKeyFor("issue.disk.jump").orElseThrow());
@@ -647,7 +647,7 @@ class IssueIdMigrationTest {
         assertFalse(IssueIdMoves.owns("STORAGE_FALLBACK"));
     }
 
-    // ------------------------------------------------------------ both carries, in order
+    // both carries, in order
 
     @ParameterizedTest
     @MethodSource("engines")
@@ -699,7 +699,7 @@ class IssueIdMigrationTest {
         assertEquals(ops, e.ops().readDocument().toString());
     }
 
-    // ------------------------------------------------------------ the table matches id-map.tsv
+    // the table matches id-map.tsv
 
     private static Path repoFile(String rel) {
         Path p = Path.of("").toAbsolutePath();

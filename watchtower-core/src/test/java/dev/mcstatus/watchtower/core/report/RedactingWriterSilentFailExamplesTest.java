@@ -13,7 +13,7 @@ import java.util.zip.ZipFile;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** RFC Task 5 review fix: player names the new known rows keep in silent_fail examples and sample lines are redacted. */
+/** Player names the new known rows keep in silent_fail examples and sample lines are redacted. */
 class RedactingWriterSilentFailExamplesTest {
 
     @TempDir

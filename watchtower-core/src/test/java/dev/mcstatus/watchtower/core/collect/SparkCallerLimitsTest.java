@@ -19,8 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * R13 T5: a limit changed in the live book reaches every core caller of {@code SparkProfileBuilder.build}
- * and {@code mergeModRecommendations}, not only the builder's own tests (the R12 final review found the
+ * A limit changed in the live book reaches every core caller of {@code SparkProfileBuilder.build}
+ * and {@code mergeModRecommendations}, not only the builder's own tests (a review found the
  * limit-less paths ignoring local limits).
  */
 class SparkCallerLimitsTest {
@@ -49,7 +49,7 @@ class SparkCallerLimitsTest {
                 .build();
     }
 
-    // ---- StagingBuilder (the report) ---------------------------------------------------------------
+    // StagingBuilder (the report)
 
     @Test
     void theReportStagingReadsTheLiveSparkLimits(@TempDir Path temp) throws Exception {
@@ -67,7 +67,7 @@ class SparkCallerLimitsTest {
         return profile.getAsJsonObject("verdict").get("grade").getAsString();
     }
 
-    // ---- OverviewMetaBuilder.applyOpsMeta (Overview peek) ------------------------------------------
+    // OverviewMetaBuilder.applyOpsMeta (Overview peek)
 
     @Test
     void theOverviewPeekReadsTheLiveSparkLimits(@TempDir Path temp) throws Exception {
@@ -84,7 +84,7 @@ class SparkCallerLimitsTest {
         return meta.getAsJsonObject("spark_tldr").get("grade").getAsString();
     }
 
-    // ---- FactsBuilder (mergeModRecommendations) ----------------------------------------------------
+    // FactsBuilder (mergeModRecommendations)
 
     @Test
     void theReportFactsMergeReadsTheLiveOwnShareLimit(@TempDir Path temp) throws Exception {

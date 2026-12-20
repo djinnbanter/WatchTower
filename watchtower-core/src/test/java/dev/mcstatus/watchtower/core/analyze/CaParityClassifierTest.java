@@ -117,7 +117,7 @@ class CaParityClassifierTest {
         assertTrue(c.details().get("invalid_location").getAsString().contains("coolmod:"));
     }
 
-    // RFC E1: the namespace form of the same error, with the location in quotes.
+    // The namespace form of the same error, with the location in quotes.
     @Test
     void ca05_invalidResourceLocationNamespaceForm() {
         JsonObject crash = new JsonObject();
@@ -443,7 +443,7 @@ class CaParityClassifierTest {
         assertEquals(CrashClassifier.FK_WATCHDOG, c.failureKind());
         JsonArray warnings = ConnectorHygieneScanner.scan(mods, limits());
         assertFalse(warnings.isEmpty());
-        // Hygiene is parallel optional — does not change crash kind
+        // Hygiene is parallel optional: does not change crash kind
         assertEquals(CrashClassifier.FK_WATCHDOG, c.failureKind());
     }
 

@@ -50,7 +50,7 @@ const NOT_ANSWERING: ErrorCopy = {
 };
 
 const SOMETHING_WRONG: ErrorCopy = {
-  title: 'Something went wrong.',
+  title: 'WatchTower hit an error it did not expect.',
   detail: 'Try again. If it keeps happening, reload the page.',
   tone: 'serious',
 };

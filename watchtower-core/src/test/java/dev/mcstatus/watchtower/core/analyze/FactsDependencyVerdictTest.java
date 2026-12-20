@@ -9,7 +9,7 @@ import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-/** R13 T16 (Q6): the facts document the Desk reads carries the in-range verdict on each jar dependency. */
+/** The facts document the Desk reads carries the in-range verdict on each jar dependency. */
 class FactsDependencyVerdictTest {
 
     @Test

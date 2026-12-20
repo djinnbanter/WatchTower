@@ -43,7 +43,7 @@ class WorldPressureAnalyzerTest {
         assertFalse(detailMentionsModId(r3.classifiers()));
     }
 
-    /** R15b T17: the world rules own severity, so no classifier carries the field (spec 5.11). */
+    /** The world rules own severity, so no classifier carries the field. */
     @Test
     void classifierHasNoSeverity() throws Exception {
         JsonObject census = load("item-storm.json").getAsJsonObject("census");
@@ -66,7 +66,7 @@ class WorldPressureAnalyzerTest {
                 java.util.Set.of(), null, null, Map.of(), Map.of(), Map.of(), Map.of()));
     }
 
-    /** R11 final M5: a missing world limit falls back to its shipped number; it does not switch the check off. */
+    /** A missing world limit falls back to its shipped number; it does not switch the check off. */
     @Test
     void missingWorldLimitsFallBackToTheShippedNumbers() throws Exception {
         JsonObject fixture = load("item-storm.json");

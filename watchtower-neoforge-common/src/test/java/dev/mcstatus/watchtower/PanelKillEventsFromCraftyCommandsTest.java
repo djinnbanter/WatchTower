@@ -16,7 +16,7 @@ import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R53 T4c part B (D-101): the scheduler reads {@code optional.crafty_commands} with {@code cmd}. */
+/** The scheduler reads {@code optional.crafty_commands} with {@code cmd}. */
 class PanelKillEventsFromCraftyCommandsTest {
 
     private static final Path FIX = Path.of("..", "samples", "collect", "crafty-commands-fold", "ops-cache.json");

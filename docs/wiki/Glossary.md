@@ -46,7 +46,7 @@ The words WatchTower uses in the dashboard and in these pages, one plain sentenc
 
 | Term | Meaning |
 |------|---------|
-| **Docs** | The page in the dashboard that holds these guides. Its title is **Help Center**. |
+| **Docs** | The page in the dashboard that holds these guides. |
 | **First-run setup** | The full-screen setup that opens after your first sign-in. Relaunch it from **Settings → About**. |
 | **Not tracking** | The backup choice for a server where you do not want WatchTower to look for backups. |
 | **Weekly Ops Digest** | A local summary of the week. It is on **Overview** and on **Insights**. |

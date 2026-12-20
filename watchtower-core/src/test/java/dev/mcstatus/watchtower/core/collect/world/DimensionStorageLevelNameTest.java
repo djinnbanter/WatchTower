@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** R53 T4a: level-name aware dimension storage scan, each folder walked once. Fixture: samples/collect/level-name-space-folder. */
+/** Level-name aware dimension storage scan, each folder walked once. Fixture: samples/collect/level-name-space-folder. */
 class DimensionStorageLevelNameTest {
 
     private static final Path FIX = Path.of("..", "samples", "collect", "level-name-space-folder");

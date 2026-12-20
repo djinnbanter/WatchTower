@@ -26,7 +26,7 @@ import static dev.mcstatus.watchtower.core.ops.write.ReconcileWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** Writers for the log and crash scans and the activity ledger. Moved from OpsCacheWriter without changes (R65 task 18). */
+/** Writers for the log and crash scans and the activity ledger. */
 public final class ScanWriters {
 
     private ScanWriters() {
@@ -40,7 +40,7 @@ public final class ScanWriters {
             CrashMtimeScanner.ScanResult scan,
             String source
     ) throws IOException {
-        // R51 M-C: the state write may wait on the storage writer, so it runs before the ops lock is taken.
+        // The state write may wait on the storage writer, so it runs before the ops lock is taken.
         StateManager.batch(statePath, edit -> {
             edit.updateCrashMtimeIndex(scan.updatedIndex());
             if (scan.updatedFingerprints() != null && !scan.updatedFingerprints().isEmpty()) {
@@ -175,7 +175,7 @@ public final class ScanWriters {
                 activity.remove(OpsCacheSchema.OLD_SCANNED_AT);
                 activity.addProperty(OpsCacheSchema.ACTIVITY_UPDATED_AT, now.format(ISO));
                 cache.add(OpsCacheSchema.ACTIVITY, activity);
-                // A quiet pass still read the log, so the clean-boot check may count it (RC A3 L459).
+                // A quiet pass still read the log, so the clean-boot check may count it.
                 if (cache.get(OpsCacheSchema.MOD_LOG_ERRORS).isJsonObject()) {
                     JsonObject modBlock = cache.getAsJsonObject(OpsCacheSchema.MOD_LOG_ERRORS).deepCopy();
                     modBlock.addProperty(OpsCacheSchema.MOD_LOG_LIVE_SCANNED_AT, now.format(ISO));

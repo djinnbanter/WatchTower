@@ -32,13 +32,13 @@ const Labels = {
   },
 
   issueSummary(i) {
-    if (i.id === 'CRASH_REPORT') return 'Crash reports found in the lookback window — review before next session.';
-    if (i.id === 'BACKUP_NOT_CONFIGURED') return 'No backup directory configured — set BACKUP_DIR on the host.';
+    if (i.id === 'CRASH_REPORT') return 'Crash reports found in the lookback window. Review before next session.';
+    if (i.id === 'BACKUP_NOT_CONFIGURED') return 'No backup directory configured. Set BACKUP_DIR on the host.';
     if (i.id === 'BACKUP_NOT_FOUND') return 'No backup archive found.';
     if (i.id === 'BACKUP_STALE') return 'No backup in the last 24 hours.';
     if (i.id === 'MOD_LOAD_FAILED') return 'One or more mods failed to load correctly.';
     if (i.id === 'MOD_UPDATE_CONFLICT') return i.message || 'Mod versions or compat pairs need alignment.';
-    return (i.message || '').split('—')[0].trim().slice(0, 120);
+    return (i.message || '').split(/\u2014|\.\s/)[0].trim().slice(0, 120);
   },
 
   modLogName(row) {
@@ -105,7 +105,7 @@ const Labels = {
     ];
     const p = (panel || '').toLowerCase();
     if (p === 'discopanel' || p === 'docker') {
-      lines.splice(1, 0, 'This Minecraft server runs in a container — host CPU sensors are not mapped in.');
+      lines.splice(1, 0, 'This Minecraft server runs in a container. Host CPU sensors are not mapped in.');
     }
     if (reason === 'docker_container') {
       return lines.slice(0, 3).join(' ');
@@ -182,18 +182,18 @@ const Labels = {
 
   clientModReason(modId, fallback) {
     const m = {
-      appleskin: 'Hunger/saturation HUD — player screen only',
-      modmenu: 'Mod list menu — client UI only',
-      lambdynlights: 'Dynamic lights — client rendering',
-      xaerominimap: 'Minimap — client only on dedicated servers',
-      xaeroworldmap: 'World map UI — client only',
-      xaerotrainmap: 'Train map UI — client only',
+      appleskin: 'Hunger/saturation HUD: player screen only',
+      modmenu: 'Mod list menu: client UI only',
+      lambdynlights: 'Dynamic lights: client rendering',
+      xaerominimap: 'Minimap: client only on dedicated servers',
+      xaeroworldmap: 'World map UI: client only',
+      xaerotrainmap: 'Train map UI: client only',
       veil: 'Client rendering/shaders',
-      ponder: 'Create tutorial scenes — client UI',
-      sound_physics_remastered: '3D sound — usually client-side',
-      spruceui: 'UI library — client oriented',
+      ponder: 'Create tutorial scenes: client UI',
+      sound_physics_remastered: '3D sound: usually client-side',
+      spruceui: 'UI library: client oriented',
       statuemenus: 'Client menu UI',
-      trashslot: 'Inventory trash slot — client UI',
+      trashslot: 'Inventory trash slot: client UI',
       yeetusexperimentus: 'Client-side experiments',
     };
     return m[modId] || fallback || 'Typically client-only on a dedicated server';
@@ -202,7 +202,7 @@ const Labels = {
   bucketTitle(bucket) {
     const m = {
       likely_removable: 'Safe to remove from server (verify first)',
-      client_library: 'Keep — may be required by other mods',
+      client_library: 'Keep: may be required by other mods',
       uncertain: 'Review manually before removing',
       test_remove: 'Test before removing',
     };
@@ -212,7 +212,7 @@ const Labels = {
   clientModVerdict(bucket) {
     const m = {
       likely_removable: 'For the game client, can stay',
-      client_library: 'Library — keep',
+      client_library: 'Library: keep',
       uncertain: 'Review manually',
       test_remove: 'Test first',
     };
@@ -291,7 +291,7 @@ const Labels = {
   },
 
   pregenSectionSubtitle() {
-    return 'Detected from server log — DH or Chunky';
+    return 'Detected from server log: DH or Chunky';
   },
 
   shouldShowEnvironmentBanner(env, enabled = true) {
@@ -346,7 +346,7 @@ const Labels = {
     else if (cores != null) parts.push(`${cores} cores`);
     if (loadPc != null) parts.push(`load ${Number(loadPc).toFixed(2)}/core`);
     if (cpu != null && quota != null) parts.push(`${Math.round(cpu)}% of cgroup quota`);
-    return parts.join(' · ') || '—';
+    return parts.join(' · ') || '-';
   },
 
   liveRamCaption(latest, sys, env) {
@@ -354,14 +354,14 @@ const Labels = {
     const total = latest?.mem_total_gb ?? sys?.mem_total_gb;
     const trust = env?.metrics?.mem_used_gb?.status;
     if (trust === 'unavailable' || trust === 'misleading') {
-      return env?.metrics?.mem_used_gb?.note || 'Container RAM unavailable — use Java heap';
+      return env?.metrics?.mem_used_gb?.note || 'Container RAM unavailable: use Java heap';
     }
     if (used != null && total != null) {
       const src = latest?.ram_source || sys?.ram_source;
       return `${Number(used).toFixed(1)} / ${Number(total).toFixed(1)} GB used${src ? ` (${src})` : ''}`;
     }
     const avail = latest?.mem_available_gb ?? sys?.mem_available_gb;
-    return avail != null ? `${Number(avail).toFixed(1)} GB MemAvailable` : '—';
+    return avail != null ? `${Number(avail).toFixed(1)} GB MemAvailable` : '-';
   },
 
   liveRamAvailable(env) {
@@ -384,11 +384,11 @@ const Labels = {
     if (diskTrust?.status === 'misleading' || diskTrust?.status === 'approximate') {
       parts.push(diskTrust.display_label || 'Scoped');
     }
-    return parts.join(' · ') || '—';
+    return parts.join(' · ') || '-';
   },
 
   versionChipText(version, updateCheck) {
-    const v = version || '—';
+    const v = version || '-';
     if (updateCheck?.update_available) {
       return `${v} · update`;
     }
@@ -399,11 +399,11 @@ const Labels = {
     if (!meta) return '';
     if (meta.stale) {
       const age = meta.age_hours != null ? `${meta.age_hours}h ago` : 'over 24h ago';
-      return `Report stale — last run ${age}. Run a fresh report for current health.`;
+      return `Report stale: last run ${age}. Run a fresh report for current health.`;
     }
     if (meta.last_report_at) {
       const age = meta.age_hours != null ? `${meta.age_hours}h ago` : 'recently';
-      return `Report fresh — last run ${age}`;
+      return `Report fresh: last run ${age}`;
     }
     return 'No report on disk yet';
   },
@@ -411,7 +411,7 @@ const Labels = {
   heapHeadroomLabel(heap, sys) {
     const used = Number(heap?.used ?? 0);
     const max = Number(heap?.max ?? (sys?.java_xmx_gb ?? 0) * 1024);
-    if (!max) return { value: '—', subtitle: 'Heap unknown' };
+    if (!max) return { value: '-', subtitle: 'Heap unknown' };
     const freeGb = Math.max(0, (max - used) / 1024);
     return {
       value: `${freeGb.toFixed(1)}`,
@@ -422,7 +422,7 @@ const Labels = {
   liveHeapCaption(heap) {
     const used = Number(heap?.used ?? 0);
     const max = Number(heap?.max ?? 0);
-    if (!max) return 'Max — MB';
+    if (!max) return 'Max: MB';
     const free = Math.max(0, max - used);
     return `${Math.round(free)} MB free of ${Math.round(max)} max`;
   },
@@ -432,7 +432,7 @@ const Labels = {
   },
 
   dimensionLabel(dim) {
-    if (!dim) return '—';
+    if (!dim) return '-';
     const map = {
       'minecraft:overworld': 'Overworld',
       'minecraft:the_nether': 'Nether',
@@ -442,7 +442,7 @@ const Labels = {
   },
 
   formatPlaytimeHours(hours) {
-    if (hours == null || Number.isNaN(Number(hours))) return '—';
+    if (hours == null || Number.isNaN(Number(hours))) return '-';
     const h = Number(hours);
     if (h <= 0) return '0m';
     if (h < 1) return `${Math.round(h * 60)}m`;
@@ -453,9 +453,9 @@ const Labels = {
   },
 
   formatPlaytimeMinutes(minutes) {
-    if (minutes == null || Number.isNaN(Number(minutes))) return '—';
+    if (minutes == null || Number.isNaN(Number(minutes))) return '-';
     const m = Number(minutes);
-    if (m <= 0) return '—';
+    if (m <= 0) return '-';
     if (m < 60) return `${Math.round(m)}m`;
     return Labels.formatPlaytimeHours(m / 60);
   },
@@ -464,14 +464,14 @@ const Labels = {
     if (!backup) return 'Backup status unknown.';
     const st = backup.status;
     if (st === 'success') return `Latest backup: ${backup.path || backup.dir || 'OK'}`;
-    if (st === 'unconfigured') return 'No backup folder configured — use Choose backup folder or edit watchtower/watchtower.conf.';
-    if (st === 'stale' || backup.stale) return `Newest backup is ${backup.age_days ?? '?'} days old — schedule more frequent backups.`;
+    if (st === 'unconfigured') return 'No backup folder configured: use Choose backup folder or edit watchtower/watchtower.conf.';
+    if (st === 'stale' || backup.stale) return `Newest backup is ${backup.age_days ?? '?'} days old: schedule more frequent backups.`;
     if (st === 'not_found') {
       if (backup.reason === 'empty') {
         return 'Backup folders found but no .zip or .tar.gz archives visible to the server process.';
       }
       if (backup.reason === 'no_server_match') {
-        return 'Backup files found but none matched this server — pick the folder with Choose backup folder, or use crafty-4/backups/<server-uuid>/ (Crafty may nest each backup in a subfolder).';
+        return 'Backup files found but none matched this server. Pick the folder with Choose backup folder, or use crafty-4/backups/<server-uuid>/ (Crafty may nest each backup in a subfolder).';
       }
       if (backup.reason === 'no_suffix_match') {
         return 'Files in backup folder but none use a recognized archive extension (.zip, .tar.gz, …).';
@@ -496,12 +496,12 @@ const Labels = {
     if (backup.reason === 'empty') {
       const searched = backup.searched_dirs > 0 || (backup.search_dirs?.length > 0);
       if (searched) {
-        return 'Paths were checked but no archives are visible to this server process — backups may live on the host without a container mount. Use Choose backup folder if the path is mounted here.';
+        return 'Paths were checked but no archives are visible to this server process: backups may live on the host without a container mount. Use Choose backup folder if the path is mounted here.';
       }
-      return 'No backup folders found — use Choose backup folder to point Watchtower at your panel backup directory.';
+      return 'No backup folders found. Use Choose backup folder to point WatchTower at your panel backup directory.';
     }
     if (backup.reason === 'no_server_match') {
-      return 'Crafty may store each backup under backups/<server-uuid>/<backup-job-uuid>/ — open that folder in Choose backup folder and save.';
+      return 'Crafty may store each backup under backups/<server-uuid>/<backup-job-uuid>/. Open that folder in Choose backup folder and save.';
     }
     return '';
   },
@@ -510,10 +510,10 @@ const Labels = {
     if (!backup || backup.status === 'success') return '';
     const searched = (backup.search_dirs?.length ?? backup.searched_dirs ?? 0) > 0;
     if (backup.status === 'unconfigured') {
-      return 'Choose a backup folder to start tracking archives. Watchtower will not search until you pick a folder or set BACKUP_DIR / BACKUP_DIRS in watchtower/watchtower.conf.';
+      return 'Choose a backup folder to start tracking archives. WatchTower will not search until you pick a folder or set BACKUP_DIR / BACKUP_DIRS in watchtower/watchtower.conf.';
     }
     if (backup.status === 'not_found' && searched) {
-      return 'Watchtower searched the paths below but found no matching archives. If backups exist on the host, mount that folder into this server or pick a visible path.';
+      return 'WatchTower searched the paths below but found no matching archives. If backups exist on the host, mount that folder into this server or pick a visible path.';
     }
     if (panel === 'crafty' && backup.status === 'not_found') {
       return 'Expected layout: crafty-4/backups/<server-uuid>/YYYY-MM-DD_HH-MM-SS.zip';
@@ -539,7 +539,7 @@ const Labels = {
         + 'If this server runs in Docker, set BACKUP_DIRS in watchtower/watchtower.conf to that host path.';
     }
     if ((p === 'discopanel' || p === 'docker') && backup.status === 'not_found') {
-      return 'Panel backups may live outside the Minecraft container — configure BACKUP_DIRS to the mounted backup folder.';
+      return 'Panel backups may live outside the Minecraft container: configure BACKUP_DIRS to the mounted backup folder.';
     }
     if (p === 'pterodactyl' || p === 'pelican') {
       return 'Wings stores local backups as {backup-uuid}.tar.gz in the node backups folder '
@@ -597,7 +597,7 @@ const Labels = {
 
   formatJavaVersion(raw) {
     const s = String(raw ?? '').trim();
-    if (!s) return '—';
+    if (!s) return '-';
     const legacy = s.match(/^1\.(\d+)/);
     if (legacy) return legacy[1];
     const mod = s.match(/^(\d+)(?:\.(\d+)(?:\.(\d+))?)?/);
@@ -621,7 +621,7 @@ const Labels = {
     }
     return {
       label: 'Java',
-      value: h.java_running ? '—' : 'Offline',
+      value: h.java_running ? '-' : 'Offline',
       icon: 'coffee',
       tone: h.java_running ? 'neutral' : 'warn',
     };
@@ -646,7 +646,7 @@ const Labels = {
     } else if (errCount > 0) {
       value = `${errCount} with error${errCount === 1 ? '' : 's'}`;
     } else {
-      value = '—';
+      value = '-';
     }
 
     return {
@@ -713,7 +713,7 @@ const Labels = {
       BACKUP_NOT_FOUND: ['Configure automated world backups in your control panel.', 'Verify BACKUP_DIR points to where archives are stored.'],
       BACKUP_STALE: ['Run a manual backup now and verify the cron job.', 'Check disk space on the backup volume.'],
       CLIENT_NOISE: ['No fix is needed if TPS is healthy. Optional, for less log noise: back up the server first, then remove client-only mods that no other mod needs.', 'The Mods tab lists them.'],
-      MANUAL_REBOOT: ['Check host journal or panel logs around the boot time for cause (watchdog, OOM, power).', 'If uptime-only detection, cause may be unknown — verify backups before the next session.'],
+      MANUAL_REBOOT: ['Check host journal or panel logs around the boot time for cause (watchdog, OOM, power).', 'If uptime-only detection, cause may be unknown. Verify backups before the next session.'],
     };
     return m[id] || [];
   },
@@ -725,9 +725,9 @@ const Labels = {
     if (category === 'mod_corrupt' || category === 'mod_load_failed') {
       return [
         `Remove ${name} (${jar}) from your server mods/ folder.`,
-        'Start the server and wait for "Done!" — if it boots, that mod was blocking startup.',
+        'Start the server and wait for "Done!": if it boots, that mod was blocking startup.',
         `Re-download ${name} from the official source (Modrinth/CurseForge) and put the jar back in mods/.`,
-        'Start again — if it fails the same way, leave the mod out or try a different version; you have confirmed the culprit.',
+        'Start again: if it fails the same way, leave the mod out or try a different version; you have confirmed the culprit.',
       ];
     }
     return [];

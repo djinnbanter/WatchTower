@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-/** R41 part 5b: the setup writes go through the store, so they take the conf lock and keep a first conf owner-only. */
+/** The setup writes go through the store, so they take the conf lock and keep a first conf owner-only. */
 class WatchtowerSetupConfWriteTest {
 
     @TempDir

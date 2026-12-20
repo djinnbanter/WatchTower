@@ -62,7 +62,7 @@ public final class RequestPolicy {
             if (session != null) {
                 ex.setAttribute("wt.session", session);
             }
-            // Before R42, requireApiAuth ran the same-site check, then the read-only check, then the handler's own
+            // The old requireApiAuth ran the same-site check, then the read-only check, then the handler's own
             // owner or admin check. Rows that were behind it keep that order.
             boolean gated = write && route.writeChecked() && writeGated(route.access());
             if (gated) {

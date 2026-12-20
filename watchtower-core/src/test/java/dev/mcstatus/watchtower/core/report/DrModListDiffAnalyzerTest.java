@@ -32,7 +32,7 @@ class DrModListDiffAnalyzerTest {
                 [%s] [create/INFO]: Initializing create mod
                 """.formatted(baseTs, baseTs);
         Path baseFile = logs.resolve("2026-06-16-1.log.gz");
-        // write as plain file for test simplicity — parser uses GzipLineReader which handles non-gz
+        // write as plain file for test simplicity: parser uses GzipLineReader which handles non-gz
         Files.writeString(logs.resolve("baseline.log"), baseline, StandardCharsets.UTF_8);
 
         String now = ZonedDateTime.now().format(LOG_TS);

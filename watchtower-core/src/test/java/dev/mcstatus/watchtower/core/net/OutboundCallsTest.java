@@ -74,7 +74,7 @@ class OutboundCallsTest {
     }
 
     /**
-     * R52 T7a (D-87): nothing leaves the server until the owner turns a call on. Maintainer, 12 Dec 2026: the one
+     * Nothing leaves the server until the owner turns a call on. The one
      * exception is rulebook updates, which are on by default (the setup wizard gates the first fetch).
      */
     @Test

@@ -128,7 +128,7 @@ public final class JvmHealthCollector {
         List<JsonObject> rows;
         try {
             rows = StorageHandles.rollupSource(rollupsPath).rollupsForHours(Math.max(1, hours));
-        } catch (IllegalStateException stopped) { // a stopped world has no rollups to average (D34)
+        } catch (IllegalStateException stopped) { // a stopped world has no rollups to average
             dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(stopped);
             return out;
         }

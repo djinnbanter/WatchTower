@@ -69,7 +69,7 @@ class DrCliCrashParityTest {
 
     /** Puts the crash text the snapshot was recorded from into a server folder, with a fresh mtime. */
     /**
-     * Same layout as the issue parity test: a .log fixture is the server log (latest.log), not a crash report,
+     * Same layout as the issue parity test: a.log fixture is the server log (latest.log), not a crash report,
      * which is where the DR path read it when the snapshot was recorded.
      */
     private static void seed(Path server, String snapName) throws Exception {

@@ -60,7 +60,7 @@ class StorageRecoveryTest {
         StorageQuarantine.mover = StorageQuarantine.DEFAULT_MOVER;
     }
 
-    // ---- helpers -----------------------------------------------------------------------------
+    // helpers
 
     private static Path nativeDir() {
         return Path.of(System.getProperty("watchtower.test.nativeDir"));
@@ -164,7 +164,7 @@ class StorageRecoveryTest {
         return ops.readDocument().has("marker");
     }
 
-    // ---- tests -------------------------------------------------------------------------------
+    // tests
 
     @Test
     void restoreUsesLatestSafeBackup() throws Exception {

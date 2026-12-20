@@ -9,7 +9,7 @@ when:
   all:
     - fact: crash.text.scan
       regex: '(?i)ResourceLocationException:\s*Non \[[a-z0-9/._-]+\] character.{0,20}(?:path|namespace) of location:\s*\S+'
-    - not: # yields to crash.mod.quark-double-namespace (LL2)
+    - not: # yields to crash.mod.quark-double-namespace
         fact: crash.text.scan
         regex: 'path of location: quark:quark:'
 result:

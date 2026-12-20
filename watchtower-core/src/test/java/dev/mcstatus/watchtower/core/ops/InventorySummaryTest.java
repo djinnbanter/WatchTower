@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R45 spec 3.5: {@code backups_live.inventory_summary} has one shape, the object
+ * {@code backups_live.inventory_summary} has one shape, the object
  * {@code {file_count, total_gb}} both Desk readers use, whatever the collector handed in.
  */
 class InventorySummaryTest {

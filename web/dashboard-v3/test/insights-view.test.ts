@@ -414,7 +414,7 @@ test('windowToggleState: enabled on the four windowed tabs, greyed with a note e
   assert.deepEqual(windowToggleState('digest'), { enabled: false, note: 'The digest always covers one week.' });
 });
 
-// Task 4.2: digest tiles and labels.
+// Digest tiles and labels.
 const digestInput = (entry: Record<string, unknown>) => ({
   digest: { ...digest, history: [{ ...digest.history[0]!, ...entry }] } as WireWeeklyDigest,
   windowRange: '7d' as const,
@@ -453,7 +453,7 @@ test('digest tiles: no disk runway tile when the digest did not report one, and 
   assert.match(crashes.note, /Cold Sweat/);
 });
 
-// Task 4.3: digestLayout says things once and notes where an entry came from.
+// digestLayout says things once and notes where an entry came from.
 const layoutOf = (entry: Record<string, unknown>, idx = 0) => {
   const hist = [{ ...digest.history[0]! }, { ...digest.history[1]! }];
   hist[idx] = { ...hist[idx]!, ...entry } as (typeof hist)[number];

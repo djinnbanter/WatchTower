@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R49 T4b: the dashboard's HTTP pool and its Overview meta refresh belong to Jobs (D11). */
+/** The dashboard's HTTP pool and its Overview meta refresh belong to Jobs. */
 class DashboardJobsTest {
 
     @TempDir

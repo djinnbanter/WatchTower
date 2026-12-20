@@ -59,7 +59,7 @@ export function errorCode(err: unknown): string {
   }
 }
 
-// ---------- password ----------
+// password
 
 export const PASSWORD_MIN = 8;
 
@@ -75,7 +75,7 @@ export function passwordCheck(current: string, next: string, again: string): { o
   return { ok: true, problem: '', field: -1 };
 }
 
-// ---------- two-step sign-in ----------
+// two-step sign-in
 
 /** Setup needs the password, plus a current code when two-step is already on (DashboardAuthHttp.java:458-465). */
 export const setupReady = (password: string, code: string, twoStepOn: boolean): boolean => password !== '' && (!twoStepOn || digits(code).length === 6);
@@ -129,7 +129,7 @@ export function totpStep(state: TotpState, ev: TotpEvent): TotpState {
   return state.step === 'confirm' ? { step: 'idle' } : state;
 }
 
-// ---------- time zone ----------
+// time zone
 
 export const fontChoice = (session: AuthSession | undefined): FontChoice => normalizeFont(session?.ui_font) ?? 'watchtower';
 
@@ -258,7 +258,7 @@ export function sessionWithZone(session: AuthSession, reply: Reply): AuthSession
   return next;
 }
 
-// ---------- Minecraft link ----------
+// Minecraft link
 
 export type PlayerOption = { uuid: string; name: string; online: boolean };
 
@@ -307,7 +307,7 @@ export function sessionWithLink(session: AuthSession, reply: Reply): AuthSession
   return next;
 }
 
-// ---------- the Account heading ----------
+// the Account heading
 
 const ROLES: Record<string, [string, string]> = {
   owner: ['Owner', 'Owner can do everything, including accounts.'],

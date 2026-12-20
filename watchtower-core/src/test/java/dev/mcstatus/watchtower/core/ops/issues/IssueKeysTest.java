@@ -240,15 +240,15 @@ class IssueKeysTest {
     void everyReportIdInSourceDeclared() throws IOException {
         Path src = root("watchtower-core/src/main/java/dev/mcstatus/watchtower/core");
         Pattern addIssue = Pattern.compile("addIssue\\(\\s*\"([A-Z][A-Z0-9_]+)\"");
-        Pattern idProp = Pattern.compile("reportId\\(\"([A-Z][A-Z0-9_]+)\"\\)"); // R11 T12: raisers name ids via IssueIdMoves.reportId("OLD")
+        Pattern idProp = Pattern.compile("reportId\\(\"([A-Z][A-Z0-9_]+)\"\\)"); // rAisers name ids via IssueIdMoves.reportId("OLD")
         Pattern drIssue = Pattern.compile("addDrIssue\\(\\s*\\w+,\\s*\"([A-Z][A-Z0-9_]+)\"");
-        // R15b D35: raisers that ask the report seam name their rule id as a literal ("issue.<group>.<name>").
+        // Raisers that ask the report seam name their rule id as a literal ("issue.<group>.<name>").
         Pattern ruleId = Pattern.compile("\"(issue\\.[a-z0-9-]+\\.[a-z0-9-]+)\"");
         Set<String> ids = new TreeSet<>();
         ids.addAll(scan(src.resolve("analyze/FactsBuilder.java"), addIssue));
         ids.addAll(scan(src.resolve("analyze/FactsBuilder.java"), idProp));
         ids.addAll(scan(src.resolve("analyze/FactsBuilder.java"), ruleId));
-        // R15b task 7: addRebootIssue names its rule id as a literal, so the rule-id scan sees it (checked below).
+        // addRebootIssue names its rule id as a literal, so the rule-id scan sees it (checked below).
         ids.addAll(scan(src.resolve("collect/ModForensicsCollector.java"), idProp));
         ids.addAll(scan(src.resolve("collect/ModForensicsCollector.java"), ruleId));
         ids.addAll(scan(src.resolve("report/dr/DrCrashLoopAnalyzer.java"), drIssue));
@@ -263,7 +263,7 @@ class IssueKeysTest {
                 "issue.mod.set-changed",
                 "issue.mod.corrupt-jar", "issue.config.corrupt", "issue.mod.index-stale", "issue.mod.load-failed")),
                 ids.toString());
-        // R15b task 7: the host-number raisers, including the reboot row and the two helper methods.
+        // The host-number raisers, including the reboot row and the two helper methods.
         assertTrue(ids.containsAll(Set.of("issue.host.manual-reboot", "issue.lag.cant-keep-up", "issue.memory.oom-heap",
                 "issue.gc.pressure")), ids.toString());
     }
@@ -486,7 +486,7 @@ class IssueKeysTest {
 
     @Test
     void modIssueKeyShapeMatchesToday() {
-        // The id ModIssuePeekBuilder writes is MOD-<mod> (no rank since R44); the table must cover it.
+        // The id ModIssuePeekBuilder writes is MOD-<mod> (no rank in the key); the table must cover it.
         JsonObject entry = ModIssuePeekBuilder.buildPeekEntry(
                 parse("{\"mod_id\":\"create\",\"total\":2,\"top_category\":\"logger_error\"}"), 3, limits());
         String id = entry.get("id").getAsString().toUpperCase(Locale.ROOT);
@@ -496,7 +496,7 @@ class IssueKeysTest {
 
     @Test
     void noModLogPrefixDef() {
-        // A37: nothing raises MOD_LOG:, so no def declares it.
+        // Nothing raises MOD_LOG:, so no def declares it.
         assertTrue(IssueKeys.ALL.stream().noneMatch(d -> d.key().startsWith("MOD_LOG")),
                 "MOD_LOG:* def has no writer");
     }

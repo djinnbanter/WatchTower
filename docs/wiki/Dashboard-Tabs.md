@@ -22,7 +22,7 @@ This page maps every page in the WatchTower dashboard, plus the side rail and th
 | How much disk is left and where it goes | **Storage**, see [[Storage-Page]] |
 | A timeline of commands, joins, lag and jobs | **Activity**, see [[Activity]] |
 | Whether WatchTower itself is collecting data | **Sources**, see [[Sources]] |
-| Guides and search | **Docs**, the **Help Center** |
+| Guides and search | **Docs** |
 | Thresholds, retention, security, accounts | **Settings** |
 
 ---
@@ -63,7 +63,7 @@ This page maps every page in the WatchTower dashboard, plus the side rail and th
 
 | Page | Job |
 |------|-----|
-| **Docs** | The Help Center: these guides, with search. |
+| **Docs** | These guides, with search. |
 | **Settings** | Panels listed below. |
 
 A **Kit** page exists in development builds only. It is not part of the product and these guides do not cover it.

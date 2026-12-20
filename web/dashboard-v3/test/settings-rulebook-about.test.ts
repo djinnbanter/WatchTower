@@ -59,7 +59,7 @@ test('the Alerts checks list does not show raw conf keys', () => {
   assert.ok(!/title=\{c\.key\}/.test(read('AlertsList.tsx')));
 });
 
-// ---- beta.5 About: three cards ----
+// About: three cards
 import { hostFact } from '../src/pages/settings/about/aboutView';
 
 test('About has one layout, one WatchTower Check now and one rulebook switch', () => {

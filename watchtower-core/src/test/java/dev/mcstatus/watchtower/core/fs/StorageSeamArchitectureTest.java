@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Ratchet for sprint 25. SQLite code stays in the core {@code storage} package; the only callers of
+ * Ratchet for the storage seam. SQLite code stays in the core {@code storage} package; the only callers of
  * the open and close entry points are the bootstrap; the tick path never touches storage.
  * A scan that finds no files, or misses a marker, fails.
  */
@@ -22,7 +22,7 @@ class StorageSeamArchitectureTest {
 
     private static final String STORAGE_PKG = "watchtower-core/src/main/java/dev/mcstatus/watchtower/core/storage/";
     private static final String BOOTSTRAP = "WatchtowerBootstrap.java";
-    /** The bootstrap's storage step (sprint 27b): it opens storage, and only the bootstrap calls it. */
+    /** The bootstrap's storage step: it opens storage, and only the bootstrap calls it. */
     private static final String BOOT_STORAGE = "WatchtowerBootStorage.java";
     private static final String BOOT_STORAGE_CALL = "WatchtowerBootStorage.openThenLoadSchedule(";
     private static final String FIRST_STORE_USER = "LiveMetricsService.get().bindServer(";

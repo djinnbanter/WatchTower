@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 
-/** R51 fix round: storage's jobs on a real, started {@link Jobs}. */
+/** Storage's jobs on a real, started {@link Jobs}. */
 class JobsStorageJobsTest {
 
     private final RecordingLogger log = new RecordingLogger();

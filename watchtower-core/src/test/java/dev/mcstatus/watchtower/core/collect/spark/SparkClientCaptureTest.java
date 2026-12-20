@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** LL2 #21 (client captures say client time) and the #22 single-stall sentence reaching the tick finding. */
+/** Client captures say client time, and the single-stall sentence reaching the tick finding. */
 class SparkClientCaptureTest {
 
     private static JsonObject enriched(String type, String context) {

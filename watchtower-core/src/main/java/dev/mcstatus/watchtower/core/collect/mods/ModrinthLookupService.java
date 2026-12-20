@@ -64,7 +64,7 @@ public final class ModrinthLookupService {
     private static final int DESCRIPTION_MAX_CHARS = 800;
     /**
      * The longest project text kept per mod (the long "About" text of the Modrinth page). It rides in the ops cache and
-     * the facts on every poll, so it stays capped: 20,000 characters holds most mod pages whole (beta.6). A longer
+     * the facts on every poll, so it stays capped: 20,000 characters holds most mod pages whole. A longer
      * page is cut at a line end with no marker; the Desk links the full page on Modrinth under the text.
      */
     public static final int BODY_MAX_CHARS = 20_000;
@@ -182,7 +182,7 @@ public final class ModrinthLookupService {
                     : List.copyOf(compatibleDependencies);
         }
 
-        /** 24-arg form: matched by file hash (every entry before beta.6). */
+        /** 24-arg form: matched by file hash (every entry from older caches). */
         public SideInfo(
                 String projectId, String slug, String clientSide, String serverSide, String title, boolean miss,
                 String versionId, String versionNumber, boolean outdated,
@@ -196,7 +196,7 @@ public final class ModrinthLookupService {
                     fetchedAt, dependencyState, body, null);
         }
 
-        /** 23-arg form: no long project text (cache written before beta.4). */
+        /** 23-arg form: no long project text (cache written by an older version). */
         public SideInfo(
                 String projectId, String slug, String clientSide, String serverSide, String title, boolean miss,
                 String versionId, String versionNumber, boolean outdated,
@@ -210,7 +210,7 @@ public final class ModrinthLookupService {
                     fetchedAt, dependencyState, null);
         }
 
-        /** 22-arg form: no dependency state recorded (cache written before beta.3). */
+        /** 22-arg form: no dependency state recorded (cache written by an older version). */
         public SideInfo(
                 String projectId, String slug, String clientSide, String serverSide, String title, boolean miss,
                 String versionId, String versionNumber, boolean outdated,
@@ -930,7 +930,7 @@ public final class ModrinthLookupService {
             if (info.description() != null && !info.description().isBlank()) {
                 mod.addProperty("modrinth_description", info.description());
             }
-            // beta.6: the page text is not copied into mod rows; GET /api/mods/modrinth-text reads it from the cache.
+            // The page text is not copied into mod rows; GET /api/mods/modrinth-text reads it from the cache.
             mod.remove("modrinth_body");
             if (info.categories() != null && !info.categories().isEmpty()) {
                 JsonArray cats = new JsonArray();
@@ -1135,7 +1135,7 @@ public final class ModrinthLookupService {
     }
 
     /**
-     * Drops {@code modrinth_body} from the mod rows under {@code holder.mods}. Documents saved before beta.6 still carry
+     * Drops {@code modrinth_body} from the mod rows under {@code holder.mods}. Documents saved by older versions still carry
      * the page text; the answers that send mod rows drop it so they stay small. Changes the object it is given.
      */
     public static void dropPageText(JsonObject holder) {
@@ -1413,7 +1413,7 @@ public final class ModrinthLookupService {
             raw = StorageHandles.snapshotStore(watchtowerRoot).read(name);
         } catch (IOException e) {
             return null;
-        } catch (IllegalStateException e) { // a stopped world reads as no snapshot (D34)
+        } catch (IllegalStateException e) { // a stopped world reads as no snapshot
             dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(e);
             return null;
         }
@@ -1568,7 +1568,7 @@ public final class ModrinthLookupService {
     /**
      * The version string Modrinth is asked for. Release candidates ({@code 1.21.1-rc1}), pre-releases
      * ({@code 1.21-pre2}) and snapshot weeks ({@code 25w14a}) stay whole: Modrinth tags them that way
-     * and a file built for another game version is never offered (Q3). Any other suffix is cut off.
+     * and a file built for another game version is never offered. Any other suffix is cut off.
      */
     private static String normalizeMcVersion(String v) {
         if (v == null || v.isBlank() || "?".equals(v)) {
@@ -2283,7 +2283,7 @@ public final class ModrinthLookupService {
         return new McTaggedVersion(null, s);
     }
 
-    /** Orders by {@link VersionCompare}; a pair it cannot order reads as equal (R13 D12). */
+    /** Orders by {@link VersionCompare}; a pair it cannot order reads as equal. */
     private static int compareDotted(String a, String b) {
         return switch (VersionCompare.compare(a, b)) {
             case LESS -> -1;
@@ -2367,7 +2367,7 @@ public final class ModrinthLookupService {
             return null;
         }
         String[] parts = mc.trim().split("\\.");
-        // A release candidate or pre-release has no release line to fall back to (Q3).
+        // A release candidate or pre-release has no release line to fall back to.
         if (parts.length >= 3 && parts[2].matches("\\d+")) {
             return parts[0] + "." + parts[1];
         }
@@ -2846,7 +2846,7 @@ public final class ModrinthLookupService {
 
     /**
      * Reads the cache. When {@code jarVersion} is known and differs from the version that wrote the cache (or the
-     * cache carries no stamp, as every cache before beta.5 does), every entry counts as stale, so the next scan asks
+     * cache carries no stamp, as every cache from an older version does), every entry counts as stale, so the next scan asks
      * Modrinth again once. An unknown version keeps the cache.
      */
     static Map<String, SideInfo> loadCache(Path cacheFile, String jarVersion) {

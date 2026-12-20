@@ -12,7 +12,7 @@ const distAssets = join(root, 'dist', 'assets');
 const favicon = join(root, 'favicon.ico');
 
 if (!existsSync(join(root, 'dist'))) {
-  console.error('copy-static-assets: dist/ missing — run vite build first');
+  console.error('copy-static-assets: dist/ missing, run vite build first');
   process.exit(1);
 }
 

@@ -36,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T9: the five list cards (sticky lag, busy hours, quiet hour, idle slow minutes, player correlation) take
+ * The five list cards (sticky lag, busy hours, quiet hour, idle slow minutes, player correlation) take
  * "does the card exist, and how severe" from {@code insight.*} rules. Java keeps the words, the tab, the sort and the cap.
  * {@code frozen} is today's Java answer; every grid compares the raw rule answer with it.
  */
@@ -61,7 +61,7 @@ class InsightListRulesTest {
         return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 
-    // ------------------------------------------------------------------ inputs
+    // inputs
 
     private static JsonObject hour(String label, Double avgPlayers) {
         JsonObject h = new JsonObject();
@@ -150,7 +150,7 @@ class InsightListRulesTest {
                 a.getAsJsonArray("sticky_lag"));
     }
 
-    // ------------------------------------------------------------------ one test per id
+    // one test per id
 
     private static void firesAs(String id, String severity, In in) {
         AdviceDecision d = raw(in).get(id);
@@ -199,7 +199,7 @@ class InsightListRulesTest {
         silent(CORR, new In(busyQuiet(0, 0), bins(10.0, 9.0), 0, sticky(0)));
     }
 
-    // ------------------------------------------------------------------ the grid
+    // the grid
 
     private static void sameAsFrozen(String label, In in) {
         Map<String, AdviceDecision> all = raw(in);
@@ -267,7 +267,7 @@ class InsightListRulesTest {
         assertEquals(want.data().get("severity"), got.data().get("severity"));
     }
 
-    // ------------------------------------------------------------------ the facts
+    // the facts
 
     @Test
     void factNamesAreTheKeysOfTheBag() {
@@ -290,7 +290,7 @@ class InsightListRulesTest {
         assertEquals(1.5, ((Number) ok.get("insights.players.busy_idle_ratio").orElseThrow()).doubleValue(), 1e-9);
     }
 
-    // ------------------------------------------------------------------ odd severity
+    // odd severity
 
     private RulebookService localBook(String id, String when, String severity) throws IOException {
         Path root = Files.createTempDirectory(temp, "lbook");
@@ -408,7 +408,7 @@ class InsightListRulesTest {
         assertFalse(PerformanceInsightEngine.cardExists(raw(in).get(CORR)));
     }
 
-    // ------------------------------------------------------------------ the whole list
+    // the whole list
 
     @Test
     void theListKeepsJavaOrderAndTheFiveCardCut() {

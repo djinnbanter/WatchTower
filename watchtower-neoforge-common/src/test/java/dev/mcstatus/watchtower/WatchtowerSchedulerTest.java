@@ -78,7 +78,7 @@ class WatchtowerSchedulerTest {
 
     @Test
     void tickSampleIsKeptForOffThreadReaders(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) {
-        // R49 T4a (D6): off-thread readers get the sample the tick took, instead of collecting their own.
+        // Off-thread readers get the sample the tick took, instead of collecting their own.
         WatchtowerScheduler scheduler = new WatchtowerScheduler();
         dev.mcstatus.watchtower.runtime.WatchtowerSample.Sample sample = JobsTestKit.sample(42.0);
         try {

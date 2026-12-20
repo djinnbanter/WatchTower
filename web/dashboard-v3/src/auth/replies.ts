@@ -1,4 +1,4 @@
-/** Replies of the account routes Task 6 calls. Kept apart from types.ts, which holds the sign-in types. */
+/** Replies of the account routes. Kept apart from types.ts, which holds the sign-in types. */
 /** POST /api/auth/totp/setup (DashboardAuthHttp.java:487-494). `qr_data_url` is the ready PNG drawn as the QR; `otpauth_uri` is not read. */
 export type TotpSetupReply = { ok: true; secret: string; otpauth_uri?: string; qr_data_url?: string };
 /** POST /api/auth/totp/confirm (DashboardAuthHttp.java:520-526). Shown once. */

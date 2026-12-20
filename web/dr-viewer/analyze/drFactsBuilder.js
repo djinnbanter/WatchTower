@@ -15,7 +15,7 @@ function enrichCrashModLinks(summaries, recommendations) {
   for (const row of summaries) {
     const suspect = row.suspect_mod_id || row.mod_file?.replace(/\.jar$/, '').split('-')[0]?.toLowerCase();
     if (!suspect) continue;
-    // The quiet access transformer row (LL4 #2) says the server keeps loading, so it never answers a crash.
+    // The quiet access transformer row says the server keeps loading, so it never answers a crash.
     const match = recommendations.find((r) => r.mod_id === suspect
       && !(r.category === 'mod_version_mismatch' && !r.action));
     if (match) {
@@ -69,7 +69,7 @@ function buildCrashSummaries(staging, decide, text) {
   return summaries;
 }
 
-/** G-11: pair mod_runtime with watchdog within 120s. */
+/** Pair mod_runtime with watchdog within 120s. */
 export function linkCrashIncidents(summaries) {
   if (!summaries || summaries.length < 2) return;
   const rows = [...summaries].sort((a, b) => new Date(a.time || 0) - new Date(b.time || 0));
@@ -173,7 +173,7 @@ export function buildFacts(staging, options = {}) {
     addIssue(issues, 'OOM', 'OutOfMemoryError detected in logs.', 'critical');
   }
 
-  // Crash summaries first so G-05 reconcile can demote boot hygiene advice
+  // Crash summaries first so the reconcile step can demote boot hygiene advice
   const summaries = buildCrashSummaries(staging, options.decide, options.text);
   const { recommendations, severeIssues } = analyzeModIssues(optional, options.text, options.modBook);
   optional.mod_recommendations = recommendations;
@@ -183,7 +183,7 @@ export function buildFacts(staging, options = {}) {
     addIssue(issues, 'MOD_LOAD_FAILED', sev.message, 'warning', { mod_id: sev.modId });
   }
 
-  // Every crash on disk counts, the ones from before the last start too (maintainer, 21 Nov).
+  // Every crash on disk counts, the ones from before the last start too.
   if (summaries.length) {
     const names = summaries.map((c) => c.file).join(', ');
     addIssue(issues, 'CRASH_REPORT', `New crash report(s): ${names}`, 'critical');
@@ -213,7 +213,7 @@ export function buildFacts(staging, options = {}) {
   };
 }
 
-// ---------------------------------------------------------------- facts for the rulebook (shadow run)
+// Facts for the rulebook (shadow run)
 
 function str(v) {
   return v === undefined || v === null ? '' : String(v);
@@ -351,7 +351,7 @@ const RULE_FACTS = {
     if (!Array.isArray(mods) || mods.length === 0) return undefined;
     return [...fromMods(mods).modIds()].sort();
   },
-  // The report-window server facts (R63 T7). A bare folder has no process to ask: DR means the server is down,
+  // The report-window server facts. A bare folder has no process to ask: DR means the server is down,
   // unless the pack's own facts file says Java was running or could not be told.
   'report.server.java_down': (staging) => staging?.flags?.java_running !== true && staging?.flags?.java_running_unknown !== true,
   'report.server.java_running': (staging) => staging?.flags?.java_running === true,

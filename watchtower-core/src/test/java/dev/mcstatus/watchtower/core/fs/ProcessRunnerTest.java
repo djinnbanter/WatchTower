@@ -165,7 +165,7 @@ class ProcessRunnerTest {
         ProcessResult r = runner().run(probe("tree"), Duration.ofSeconds(15), 1 << 20, Map.of(), false);
         assertTrue(r.timedOut());
         long childPid = Long.parseLong(r.stdout().strip());
-        // no polling: run() must not return while the grandchild still holds its handles (R65 T19 TempDir flake)
+        // no polling: run() must not return while the grandchild still holds its handles (a TempDir flake otherwise)
         assertFalse(ProcessHandle.of(childPid).map(ProcessHandle::isAlive).orElse(false),
                 "grandchild is already dead when run() returns");
     }
@@ -260,7 +260,7 @@ class ProcessRunnerTest {
         return Path.of(System.getProperty("java.home"), "bin", "java").toString();
     }
 
-    /** I4: a transient start failure is not cached as "unavailable". */
+    /** A transient start failure is not cached as "unavailable". */
     @Test
     void transientStartFailureIsNotCached() {
         AtomicInteger starts = new AtomicInteger();
@@ -278,7 +278,7 @@ class ProcessRunnerTest {
         assertEquals(2, starts.get(), "tried again");
     }
 
-    /** I5: D-61 says one log line per JVM, not one per runner. */
+    /** One log line per JVM, not one per runner. */
     @Test
     void unavailableLogsOncePerJvm() {
         java.util.logging.Logger log = java.util.logging.Logger.getLogger(ProcessRunner.class.getName());
@@ -348,7 +348,7 @@ class ProcessRunnerTest {
         assertFalse(tail.stdout().contains("line-1\n"), "lost the first line");
     }
 
-    /** M2: a probe that reads stdin must see end of input, not hang to the timeout. */
+    /** A probe that reads stdin must see end of input, not hang to the timeout. */
     @Test
     void childStdinIsClosed() throws Exception {
         ProcessResult r = runner().run(probe("stdin"), Duration.ofSeconds(20), 1 << 20, Map.of(), false);
@@ -356,7 +356,7 @@ class ProcessRunnerTest {
         assertEquals("eof", r.stdout().strip());
     }
 
-    /** M4: a null timeout means the default; run never throws. */
+    /** A null timeout means the default; run never throws. */
     @Test
     void nullTimeoutUsesTheDefault() throws Exception {
         ProcessResult r = runner().run(probe("exit"), (Duration) null);
@@ -365,7 +365,7 @@ class ProcessRunnerTest {
         assertEquals("hello out", r.stdout().strip());
     }
 
-    /** M3: if a reader thread cannot start, the child's streams are closed, not left for the GC. */
+    /** If a reader thread cannot start, the child's streams are closed, not left for the GC. */
     @Test
     void streamsClosedWhenReaderThreadFailsToStart() throws Exception {
         List<String> closed = new java.util.concurrent.CopyOnWriteArrayList<>();
@@ -454,7 +454,7 @@ class ProcessRunnerTest {
         }
     }
 
-    /** R50 final review M2: reader threads made for a run that never started are ended, so Jobs can drop them. */
+    /** Reader threads made for a run that never started are ended, so Jobs can drop them. */
     @Test
     void failedStartLeavesNoUnstartedReaderThreads() throws Exception {
         List<Thread> made = new ArrayList<>();

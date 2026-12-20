@@ -81,7 +81,7 @@
           "title": "Average MSPT up vs prior period"
         },
         {
-          "detail": "7 minutes with high MSPT and zero players — background work may be the cause.",
+          "detail": "7 minutes with high MSPT and zero players. Background work may be the cause.",
           "id": "insight.lag.idle",
           "severity": "warning",
           "title": "Repeated idle lag"
@@ -1709,7 +1709,7 @@
       "hours": 168,
       "insights": [
         {
-          "detail": "7 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
+          "detail": "7 minute(s) in window had elevated MSPT while idle. Check farms, chunk loaders, or background jobs.",
           "id": "insight.lag.outlier-idle",
           "severity": "warning",
           "tab": "issues",
@@ -1980,7 +1980,7 @@
       "players_band_scale": 11,
       "players_band_scale_source": "observed_peak",
       "ram_sizing": {
-        "advice": "Tick time is high while the heap looks fine — more RAM will not fix this. Check Live MSPT / Spark before changing the panel plan.",
+        "advice": "Tick time is high while the heap looks fine. More RAM will not fix this. Check Live MSPT / Spark before changing the panel plan.",
         "envelope": "unknown",
         "gc_verdict": "single_thread_bound",
         "gc_verdict_source": "window",
@@ -3623,7 +3623,7 @@
       "hours": 168,
       "insights": [
         {
-          "detail": "7 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
+          "detail": "7 minute(s) in window had elevated MSPT while idle. Check farms, chunk loaders, or background jobs.",
           "id": "insight.lag.outlier-idle",
           "severity": "warning",
           "tab": "issues",
@@ -3856,7 +3856,7 @@
   "limits": {},
   "normalised": [],
   "now": "2026-07-28T12:30:00Z",
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

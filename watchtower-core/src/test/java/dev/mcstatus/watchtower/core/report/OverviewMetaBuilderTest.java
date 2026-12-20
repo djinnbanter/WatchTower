@@ -113,7 +113,7 @@ class OverviewMetaBuilderTest {
         return out;
     }
 
-    /** R14 T5 (OverviewMetaBuilder): a baseline 50 percent slower than before shows or hides by the limit. */
+    /** A baseline 50 percent slower than before shows or hides by the limit. */
     @Test
     void baselineTeaserFollowsTheLocalLimit() throws Exception {
         Path rollups = temp.resolve("rollups").resolve("performance-rollups.json");
@@ -149,7 +149,7 @@ class OverviewMetaBuilderTest {
         }
     }
 
-    /** R45, 24 Nov: the activity and backups stamps come from updated_at; the removed scanned_at key is ignored. */
+    /** 24 Nov: the activity and backups stamps come from updated_at; the removed scanned_at key is ignored. */
     @Test
     void activityAndBackupsStampsReadUpdatedAtNotTheOldKey() {
         JsonObject ops = new JsonObject();

@@ -1,4 +1,4 @@
-/** The Overview line for setup steps the owner put off (maintainer decision M7). */
+/** The Overview line for setup steps the owner put off. */
 import type { WireSettings } from '../../api/wire.gen';
 import type { AuthSession } from '../../auth/types';
 

@@ -21,7 +21,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The mod error explainer (beta.3). Each row of {@code mod_log_errors} gets one reason, a verdict and a short sentence,
+ * The mod error explainer. Each row of {@code mod_log_errors} gets one reason, a verdict and a short sentence,
  * so the Startup page, Mods, the digest and Issues all say the same thing about a mod.
  *
  * <p>Reason kinds ({@code reason_kind}):
@@ -87,7 +87,7 @@ public final class ModLogExplainer {
         REGISTRY.set(registry);
     }
 
-    // ---------------------------------------------------------------- the compat table
+    // The compat table
 
     private record Compat(Map<String, String> names, List<String> byLength) {
     }
@@ -145,7 +145,7 @@ public final class ModLogExplainer {
         return null;
     }
 
-    // ---------------------------------------------------------------- one line
+    // One line
 
     /**
      * What one error line is. {@code cause} is what {@link ModLogCause#read} found (null for a line that is no data
@@ -213,14 +213,14 @@ public final class ModLogExplainer {
         return new Reason(LEFTOVER_FILES, null);
     }
 
-    // ---------------------------------------------------------------- counts on a row
+    // Counts on a row
 
     /** Counts one line on a row (a mod-log row while it is built). */
     public static void count(JsonObject row, Reason reason) {
         if (row == null || reason == null) {
             return;
         }
-        // A stale line adds no count, but it still marks the row as built by beta.3 (an empty object), so stamp
+        // A stale line adds no count, but it still marks the row as built by this explainer (an empty object), so stamp
         // never reads it as an old row.
         JsonObject counts = object(row, "reason_counts");
         if (reason.kind() == null) {
@@ -261,7 +261,7 @@ public final class ModLogExplainer {
         return parent.getAsJsonObject(key);
     }
 
-    // ---------------------------------------------------------------- the fields a page reads
+    // The fields a page reads
 
     /** The verdict of a reason kind. */
     public static String verdictOf(String kind) {
@@ -284,7 +284,7 @@ public final class ModLogExplainer {
      * Writes the explainer fields on a row: {@code reason_kind}, {@code reason_title}, {@code reason}, {@code verdict},
      * {@code verdict_label} (the leading reason), {@code reasons} (every reason with its count and the mods it names)
      * and {@code display_name} (when names knows the mod). Safe to run again: it only reads {@code reason_counts} and
-     * {@code reason_groups}; a row from before beta.3 has them made from its stored data files and categories.
+     * {@code reason_groups}; a row saved by an older version has them made from its stored data files and categories.
      *
      * @param known the mods of the server, or null
      * @param names mod id to the name the owner knows it by, or null
@@ -430,7 +430,7 @@ public final class ModLogExplainer {
         return RulebookText.say(TEXT + name, RulebookText.values());
     }
 
-    // ---------------------------------------------------------------- rows from before beta.3
+    // Rows saved by older versions
 
     /**
      * The counts of a row that has none: its stored data files, and its other categories line by line. The data files
@@ -493,7 +493,7 @@ public final class ModLogExplainer {
         return new JsonObject[]{counts, groups};
     }
 
-    // ---------------------------------------------------------------- the whole block
+    // The whole block
 
     /** How many mods need what, over the rows that carry a verdict. Written as {@code mod_log_errors.summary}. */
     public static JsonObject summarize(JsonArray rows) {

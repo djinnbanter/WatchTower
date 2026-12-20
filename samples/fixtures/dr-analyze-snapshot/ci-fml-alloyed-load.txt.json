@@ -1,8 +1,8 @@
 {
- "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — alloyed failed to load. The log says: \"Alloyed (alloyed) encountered an error while dispatching the net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event; java.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385\"\n    → Back up the server first. Then update or temporarily remove mod 'alloyed', and restart.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): fml-alloyed-load.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "brief": "WatchTower DR: 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z: alloyed failed to load. The log says: \"Alloyed (alloyed) encountered an error while dispatching the net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event; java.lang.ArrayIndexOutOfBoundsException: Index 32768 out of bounds for length 16385\"\n    → Back up the server first. Then update or temporarily remove mod 'alloyed', and restart.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): fml-alloyed-load.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
  "facts": {
   "collection_warnings": [
-   "No log files found — add logs/latest.log for best results."
+   "No log files found. Add logs/latest.log for best results."
   ],
   "events": [
    {
@@ -36,7 +36,7 @@
   ],
   "meta": {
    "collection_warnings": [
-    "No log files found — add logs/latest.log for best results."
+    "No log files found. Add logs/latest.log for best results."
    ],
    "engine": "dr-browser",
    "engine_version": "0.1.0",
@@ -144,6 +144,6 @@
   }
  },
  "warnings": [
-  "No log files found — add logs/latest.log for best results."
+  "No log files found. Add logs/latest.log for best results."
  ]
 }

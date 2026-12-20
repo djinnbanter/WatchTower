@@ -149,7 +149,7 @@ public final class DashboardAuthHttp {
     }
 
     /**
-     * Pictures may come from any https address (beta.6): Modrinth mod pages pull images from imgur, GitHub and many
+     * Pictures may come from any https address: Modrinth mod pages pull images from imgur, GitHub and many
      * other hosts. The Desk shows them only when Modrinth lookup is on. Scripts, frames and everything else stay on
      * this server: no frame-src, so default-src 'self' blocks embedded players.
      */

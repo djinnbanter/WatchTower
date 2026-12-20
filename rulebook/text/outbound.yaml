@@ -69,7 +69,7 @@
 - name: text.outbound.upgrade_record_failed
   args: [reason]
   text: "Could not record the internet-use upgrade notice: {reason}"
-# The reasons RulebookUpdate gives for a check that did not install (R64 task 7). Java English, unchanged.
+# The reasons RulebookUpdate gives for a check that did not install. Java English, unchanged.
 - name: text.outbound.rulebook_off
   text: "Rulebook updates are off."
 - name: text.outbound.rulebook_waiting_setup

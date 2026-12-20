@@ -75,7 +75,7 @@
       },
       "correlations": [
         {
-          "detail": "150 minutes with high MSPT and zero players — background work may be the cause.",
+          "detail": "150 minutes with high MSPT and zero players. Background work may be the cause.",
           "id": "insight.lag.idle",
           "severity": "warning",
           "title": "Repeated idle lag"
@@ -157,7 +157,7 @@
           "title": "Sticky lag after players left"
         },
         {
-          "detail": "150 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
+          "detail": "150 minute(s) in window had elevated MSPT while idle. Check farms, chunk loaders, or background jobs.",
           "id": "insight.lag.outlier-idle",
           "severity": "warning",
           "tab": "issues",
@@ -544,7 +544,7 @@
           "title": "Sticky lag after players left"
         },
         {
-          "detail": "150 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.",
+          "detail": "150 minute(s) in window had elevated MSPT while idle. Check farms, chunk loaders, or background jobs.",
           "id": "insight.lag.outlier-idle",
           "severity": "warning",
           "tab": "issues",
@@ -758,7 +758,7 @@
   "limits": {},
   "normalised": [],
   "now": "2026-07-28T12:30:00Z",
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

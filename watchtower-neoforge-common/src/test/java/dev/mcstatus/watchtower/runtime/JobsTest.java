@@ -647,7 +647,7 @@ class JobsTest {
         }
     }
 
-    // T4c carry M2: a run that ends because the stop interrupted it is a stop, not a failure.
+    // A run that ends because the stop interrupted it is a stop, not a failure.
     @Test
     void stopInterruptIsNotAFailure() throws Exception {
         Jobs real = new Jobs(Clock.systemUTC(), JobExecutorFactory.real(), log.logger());
@@ -689,7 +689,7 @@ class JobsTest {
         assertEquals(1, only("modrinth-scan").failures());
     }
 
-    // T4c carry M3: a run left over from the last cycle keeps its line, and its late finish counts nowhere.
+    // A run left over from the last cycle keeps its line, and its late finish counts nowhere.
     @Test
     void leftOverJobKeepsAStoppedLineUntilItEnds() {
         jobs.once("spark-capture", Owner.WORLD, () -> { });

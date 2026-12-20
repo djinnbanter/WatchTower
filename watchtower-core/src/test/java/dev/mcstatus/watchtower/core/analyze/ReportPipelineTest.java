@@ -233,7 +233,7 @@ class ReportPipelineTest {
     }
 
     /**
-     * R15b spec 5.1: a {@code both} rule can fire twice in one report, its live branch in the ops-cache pass and
+     * A {@code both} rule can fire twice in one report, its live branch in the ops-cache pass and
      * its report branch in the seam. The report merge keeps one row per key, on the row the live pass raised.
      */
     @Test

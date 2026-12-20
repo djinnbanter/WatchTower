@@ -2,7 +2,7 @@
  * Port of CrashStack.java. Reads the thrown stack of a crash report or of one log entry: the exception, its "Caused by"
  * blocks and their frames. The innermost block is the code that threw. Nothing here names a mod by a word of a package:
  * an owner is the id of a TRANSFORMER/id@version frame, or the id a mixin handler name carries. A frame with no id names
- * none here: that needs the jar class index of the server (LL4 task 10 round 4).
+ * none here: that needs the jar class index of the server.
  */
 import { namesClientClass } from './crashClassifier.js';
 import { classPart, isFramework } from './framePackages.js';

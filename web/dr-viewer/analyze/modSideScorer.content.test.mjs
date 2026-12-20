@@ -44,7 +44,7 @@ test('jarRegistersContent stops at the entry limit', () => {
   assert.equal(jarRegistersContent(names), false);
 });
 
-// Fix round 2: client_warning_count adds the totals of every client-only row, named or not.
+// client_warning_count adds the totals of every client-only row, named or not.
 test('clientWarningCountSumsNoiseAndNamedClientRows', () => {
   const o = applyModSideScoring({
     mods: [{ id: 'decorblocks', version: '1.0', display_name: 'Decor Blocks', description: 'Client rendering for decor' }],
@@ -58,7 +58,7 @@ test('clientWarningCountSumsNoiseAndNamedClientRows', () => {
   assert.equal(o.client_only_mods_summary?.client_warning_count, 7);
 });
 
-// LL4 task 16: a client-only mod that loads fine needs no fix, so the advice is an optional tip.
+// A client-only mod that loads fine needs no fix, so the advice is an optional tip.
 test('the advice on a client-only mod is optional and says to back up first', () => {
   const advice = applyModSideScoring(decorOptional()).client_only_mods[0].removal_advice;
   assert.equal(advice, 'A client-only mod that loads fine can stay. Optional: if no other mod needs it, back up the server first, then remove its jar from the server mods/ folder.');

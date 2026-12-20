@@ -585,7 +585,7 @@ public final class OpsLogTailScanner {
             return;
         }
 
-        // LL5 Seam 4: a tick-lag event is a WARN "Can't keep up" line of the server, never a chat line that quotes it.
+        // A tick-lag event is a WARN "Can't keep up" line of the server, never a chat line that quotes it.
         if (countsAsLag(stripped) && LogLagLines.active().matchesCantKeepUp(stripped)) {
             long lagMs = LogPatterns.tickLagMs(stripped);
             int msBehind = (int) Math.min(lagMs, Integer.MAX_VALUE);

@@ -58,7 +58,7 @@ public final class FactsBuilder {
 
     private static final java.util.logging.Logger LOG = java.util.logging.Logger.getLogger(FactsBuilder.class.getName());
 
-    /** The one {@link #actions} key that is not a rule id: the DH pregen pause hint has no rule (R11 D14). */
+    /** The one {@link #actions} key that is not a rule id: the DH pregen pause hint has no rule. */
     public static final String DH_PREGEN_INFO = "DH_PREGEN_INFO";
 
     public static final Set<String> HISTORICAL_ISSUE_IDS = Set.of(
@@ -279,7 +279,7 @@ public final class FactsBuilder {
 
         IssueContext ctx = new IssueContext(issues, seenIds);
 
-        // The rules decide whether each of these rows is raised and at what severity (R15b task 6). Java still
+        // The rules decide whether each of these rows is raised and at what severity. Java still
         // builds each row's sentence and evidence, and keeps the branch only to pick the sentence.
         Map<String, AdviceDecision> server = ReportIssueRules.decideAll(in.rulebook(), serverReportBag(staging),
                 ReportServerFrozen.IDS, (id, bag) -> ReportServerFrozen.answer(id, bag, logStaleMin), limits);
@@ -461,7 +461,7 @@ public final class FactsBuilder {
 
         addLocalRows(ctx, server);
 
-        // The rules decide whether each host-number row is raised and at what severity (R15b task 7). Java still
+        // The rules decide whether each host-number row is raised and at what severity. Java still
         // builds each row's sentence and evidence, and keeps the branch only to pick the sentence.
         ReportHostFrozen.Limits hostLimits = hostLimits(thresholds, limits);
         Map<String, AdviceDecision> host = ReportIssueRules.decideAll(in.rulebook(), hostReportBag(staging),
@@ -514,7 +514,7 @@ public final class FactsBuilder {
                     tpsSeverity, null, false);
         }
 
-        // The panel's own sentence (ruling D26); the rule decides only whether the row shows and how loud it is.
+        // The panel's own sentence; the rule decides only whether the row shows and how loud it is.
         String panelSeverity = rowSeverity(host, ReportHostFrozen.PANEL_DOWN);
         if (!panelSeverity.isEmpty()) {
             ctx.addIssue("issue.panel.down", PanelLabels.panelDownMessage(Json.str(meta, "panel", null)), panelSeverity, null,
@@ -598,7 +598,7 @@ public final class FactsBuilder {
                 optional.has("mods") && optional.get("mods").isJsonArray() ? optional.getAsJsonArray("mods") : null);
         factCrashPlans(optional, in.rulebook() == null
                 ? java.util.Map.of() : CrashFixPlan.familyByKind(in.rulebook().current()), meta);
-        // The rule decides whether the severe mod row is raised and how loud it is (R15b task 10): critical when
+        // The rule decides whether the severe mod row is raised and how loud it is: critical when
         // the first severe problem's rank is 5. Java still builds the sentence from every severe problem.
         Map<String, AdviceDecision> severeMods = ReportIssueRules.decideAll(in.rulebook(),
                 severeModReportBag(modAdvice.severeIssues(), meta), ReportModFrozen.LOAD_IDS, ReportModFrozen::answer,
@@ -617,9 +617,9 @@ public final class FactsBuilder {
         if (staging.has("collection_warnings") && staging.get("collection_warnings").isJsonArray()) {
             meta.add("collection_warnings", staging.get("collection_warnings").deepCopy());
         }
-        // The rules decide whether each backup row is raised and at what severity (R15b task 8). Java still builds
+        // The rules decide whether each backup row is raised and at what severity. Java still builds
         // each row's sentence, and keeps the branch only to pick it. As before, a row keeps the first branch's
-        // sentence (first wins, D27): no local archive, then no heartbeat, then a failed external backup; an old
+        // sentence (first wins): no local archive, then no heartbeat, then a failed external backup; an old
         // external backup, then a stale local backup, then no backup in the last 24 hours.
         JsonObject backup = obj(optional, "last_backup");
         JsonObject backupExternal = obj(optional, "backup_external");
@@ -679,9 +679,9 @@ public final class FactsBuilder {
         }
         addLocalRows(ctx, backups, ReportBackupFrozen.IDS);
 
-        // The rules decide whether each pregen row is raised and at what severity (R15b task 9). Java still builds
+        // The rules decide whether each pregen row is raised and at what severity. Java still builds
         // each row's sentence and evidence, and keeps the branch only to pick it. As before, a row keeps the first
-        // branch's sentence (first wins, D27): Chunky running but quiet, then stopped and quiet or paused; a rate
+        // branch's sentence (first wins): Chunky running but quiet, then stopped and quiet or paused; a rate
         // under the floor, then under half the recent average.
         JsonObject dh = optional != null ? obj(optional, "dh_pregen") : null;
         Double hostCpuNow = Json.numOrNull(system, "host_cpu_pct_now");
@@ -797,7 +797,7 @@ public final class FactsBuilder {
         applyJvmHealth(optional, ctx, system, mc, meta, limits, in, hostLimits);
         applyConfigLaunchAudit(optional, meta, in, limits);
 
-        // CA-27: filter suppressed Issues (queue only — crash groups untouched)
+        // Filter suppressed Issues (queue only — crash groups untouched)
         IssueSuppressionStore suppressions = in.suppressions();
         JsonArray suppressedIssues = suppressions.filterSuppressedOnly(issues);
         JsonArray activeIssues = suppressions.filterActive(issues);
@@ -1531,7 +1531,7 @@ public final class FactsBuilder {
                     return rec;
                 }
             }
-            // LL4 #3: a crash with a suspect gets only that mod's own row.
+            // A crash with a suspect gets only that mod's own row.
             return null;
         }
         String category = Json.str(crash, "category", null);
@@ -1549,7 +1549,7 @@ public final class FactsBuilder {
         return null;
     }
 
-    /** The quiet access transformer row (LL4 #2) says the server keeps loading, so it never answers a crash. */
+    /** The quiet access transformer row says the server keeps loading, so it never answers a crash. */
     private static boolean isQuietRow(JsonObject rec) {
         return "mod_version_mismatch".equals(Json.str(rec, "category", null)) && !rec.has("action");
     }
@@ -1612,7 +1612,7 @@ public final class FactsBuilder {
                 }
             }
         }
-        // The rule decides whether the conflict row is raised (R15b task 10). Java still picks the sentence: the
+        // The rule decides whether the conflict row is raised. Java still picks the sentence: the
         // one conflict's own advice, or the count for several.
         Map<String, AdviceDecision> decided = ReportIssueRules.decideAll(in == null ? null : in.rulebook(),
                 conflictReportBag(conflicts.size(), confirmed, meta), ReportModFrozen.CONFLICT_IDS, ReportModFrozen::answer,
@@ -1688,8 +1688,8 @@ public final class FactsBuilder {
         if (!securityFlags.isEmpty()) {
             optional.add("security_flags", securityFlags);
         }
-        // The rule decides whether the backdoor row is raised (R15b task 10). As before, one row for all flagged
-        // mods, with the first flag's sentence (first wins, ruling D27).
+        // The rule decides whether the backdoor row is raised. As before, one row for all flagged
+        // mods, with the first flag's sentence (first wins).
         Map<String, AdviceDecision> security = ReportIssueRules.decideAll(in.rulebook(),
                 securityReportBag(securityFlags, meta), ReportModFrozen.SECURITY_IDS, ReportModFrozen::answer, limits);
         String backdoorSeverity = rowSeverity(security, ReportModFrozen.BACKDOOR);
@@ -1706,7 +1706,7 @@ public final class FactsBuilder {
                     backdoorSeverity, null, false);
         }
         addLocalRows(ctx, security, ReportModFrozen.SECURITY_IDS);
-        // CA-16: OOM_HEAP / OOM_NATIVE + memory_diagnostics (kind stays host_resource on crash rows)
+        // OOM_HEAP / OOM_NATIVE + memory_diagnostics (kind stays host_resource on crash rows)
         String oomKind = oomKindFromCrashes(crashReports);
         if (optional.has("crash_summaries") && optional.get("crash_summaries").isJsonArray()) {
             for (JsonElement el : optional.getAsJsonArray("crash_summaries")) {
@@ -1729,7 +1729,7 @@ public final class FactsBuilder {
             enrichMemoryDiagnosticsFromCrashes(mem, crashReports, optional);
             optional.add("memory_diagnostics", mem);
         }
-        // The rules decide the out-of-memory rows from the kind the crash summaries give (R15b task 7).
+        // The rules decide the out-of-memory rows from the kind the crash summaries give.
         Map<String, AdviceDecision> oom = ReportIssueRules.decideAll(in.rulebook(), oomReportBag(oomKind, meta),
                 ReportHostFrozen.OOM_IDS, (id, bag) -> ReportHostFrozen.answer(id, bag, hostLimits), limits);
         String nativeSeverity = rowSeverity(oom, ReportHostFrozen.OOM_NATIVE);
@@ -1796,7 +1796,7 @@ public final class FactsBuilder {
         // Prefer L1 sustained averages when report optional carries them.
         if (optional.has("jvm_health_l1") && optional.get("jvm_health_l1").isJsonObject()) {
             JsonObject l1 = optional.getAsJsonObject("jvm_health_l1");
-            // After-GC average only; with none, the heap stays missing (spec 9.2, Q2).
+            // After-GC average only; with none, the heap stays missing.
             if (l1.has("heap_after_gc_pct_avg")) {
                 advisorIn.add("heap_pressure_pct", l1.get("heap_after_gc_pct_avg"));
                 advisorIn.addProperty("sustained_heap_pressure", true);
@@ -1813,7 +1813,7 @@ public final class FactsBuilder {
         optional.add("jvm_health", health);
         optional.remove("jvm_health_sample");
         // Keep jvm_health_l1 for debugging / Insights handoff visibility in facts JSON.
-        // The rule decides the GC pressure row from the health check's own flag (R15b task 7).
+        // The rule decides the GC pressure row from the health check's own flag.
         Map<String, AdviceDecision> gc = ReportIssueRules.decideAll(in.rulebook(), gcReportBag(health, meta),
                 ReportHostFrozen.GC_IDS, (id, bag) -> ReportHostFrozen.answer(id, bag, hostLimits), limits);
         String gcSeverity = rowSeverity(gc, ReportHostFrozen.GC_PRESSURE);
@@ -2047,7 +2047,7 @@ public final class FactsBuilder {
             this.seenIds = seenIds;
         }
 
-        /** The reboot row, with the severity its rule decided. One row per rule id, first wins (ruling D27). */
+        /** The reboot row, with the severity its rule decided. One row per rule id, first wins. */
         private void addRebootIssue(JsonObject rebootEvent, String severity) {
             if (seenIds.contains("issue.host.manual-reboot")) {
                 return;
@@ -2082,7 +2082,7 @@ public final class FactsBuilder {
         }
 
         private void addIssue(String id, String message, String severity, JsonArray evidence, boolean historical) {
-            // Every raiser passes a rule id (R15b task 11). One row per rule id is kept, first wins (R15b D27).
+            // Every raiser passes a rule id. One row per rule id is kept, first wins.
             if (seenIds.contains(id)) {
                 return;
             }
@@ -2312,7 +2312,7 @@ public final class FactsBuilder {
         return ev;
     }
 
-    // ------------------------------------------------------------------ crash facts for the rulebook
+    // Crash facts for the rulebook
 
     /**
      * Every catalogue fact {@link #crashFacts} can set. A fact with no producer anywhere must be marked
@@ -2333,7 +2333,7 @@ public final class FactsBuilder {
             "fml.issue_mod_ids", "fml.issue_messages", "fml.issue_files");
 
     /**
-     * Every {@code report.*} fact the report's issue raisers put in their bags (R15b spec 5.3). A test checks that
+     * Every {@code report.*} fact the report's issue raisers put in their bags. A test checks that
      * each name is really put and that every {@code report.*} name a bag holds is listed.
      */
     public static final Set<String> REPORT_FACT_NAMES = Set.copyOf(java.util.stream.Stream.of(
@@ -2342,7 +2342,7 @@ public final class FactsBuilder {
 
     /**
      * The server, log, session and crash family's report bag: plain flags and counts read from the staging
-     * document, the way the raisers read them. The scope comes from the staging meta (ruling D19).
+     * document, the way the raisers read them. The scope comes from the staging meta.
      */
     static Facts serverReportBag(JsonObject staging) {
         JsonObject flags = copyOrEmpty(staging, "flags");
@@ -2387,9 +2387,9 @@ public final class FactsBuilder {
     }
 
     /**
-     * The host-number family's first report bag (R15b task 7): the disk, memory, lag, panel, reboot and disk-fill
+     * The host-number family's first report bag: the disk, memory, lag, panel, reboot and disk-fill
      * numbers read from the staging document, the way the raisers read them. A number the staging lacks is left
-     * out. The scope comes from the staging meta (ruling D19).
+     * out. The scope comes from the staging meta.
      */
     static Facts hostReportBag(JsonObject staging) {
         JsonObject meta = copyOrEmpty(staging, "meta");
@@ -2402,7 +2402,7 @@ public final class FactsBuilder {
         }
         int cantKeepUp = integer(mc, "cant_keep_up_count", 0);
         JsonObject tpsData = obj(mc, "tps");
-        // A log-estimate (older builds made one from a past "Can't keep up" spike) is not tick time now (LL2 #2).
+        // A log-estimate (older builds made one from a past "Can't keep up" spike) is not tick time now.
         JsonObject ow = tpsData != null && !"log-estimate".equals(Json.str(tpsData, "source", ""))
                 ? obj(tpsData, "overworld") : null;
         String panelId = Json.str(meta, "panel", null);
@@ -2412,7 +2412,7 @@ public final class FactsBuilder {
         Facts.Builder b = Facts.builder(FactCatalogue.builtin());
         putNumber(b, ReportHostFrozen.DISK_PCT, Json.numOrNull(system, "disk_use_pct"));
         putNumber(b, ReportHostFrozen.MEM_AVAILABLE, Json.numOrNull(system, "mem_available_gb"));
-        // The percent is written only when free and total come from the same source (D11, C-9): on a container
+        // The percent is written only when free and total come from the same source: on a container
         // the free number is the host's MemAvailable while the total is the container limit, so no percent there.
         Double memFree = Json.numOrNull(system, "mem_available_gb");
         Double memTotal = Json.numOrNull(system, "mem_total_gb");
@@ -2461,7 +2461,7 @@ public final class FactsBuilder {
         return b.scope(ServerScope.fromMeta(meta)).build();
     }
 
-    /** The backdoor bag (R15b task 10): how many flags the backdoor scan gave, counting only real flag rows. */
+    /** The backdoor bag: how many flags the backdoor scan gave, counting only real flag rows. */
     static Facts securityReportBag(JsonArray securityFlags, JsonObject meta) {
         int flagged = 0;
         if (securityFlags != null) {
@@ -2503,8 +2503,8 @@ public final class FactsBuilder {
     }
 
     /**
-     * The backup family's report bag (R15b task 8): the local check and the external heartbeat, merged into the
-     * flags the raisers test, the way they read them. The scope comes from the staging meta (ruling D19).
+     * The backup family's report bag: the local check and the external heartbeat, merged into the
+     * flags the raisers test, the way they read them. The scope comes from the staging meta.
      */
     static Facts backupReportBag(JsonObject optional, JsonObject meta) {
         JsonObject backup = obj(optional, "last_backup");
@@ -2544,7 +2544,7 @@ public final class FactsBuilder {
             if (Json.str(backupExternal, "status", null) != null) {
                 b.put(ReportBackupFrozen.EXTERNAL_STATUS, Json.str(backupExternal, "status", null));
             }
-            // A running job past its limit has stale=true for its row; it is not an out-of-date backup (R17).
+            // A running job past its limit has stale=true for its row; it is not an out-of-date backup.
             b.put(ReportBackupFrozen.EXTERNAL_STALE, (Json.bool(backupExternal, "stale", false)
                     && !"running".equals(Json.str(backupExternal, "status", null)))
                     || "stale".equals(Json.str(backupExternal, "status", null)));
@@ -2553,10 +2553,10 @@ public final class FactsBuilder {
     }
 
     /**
-     * The pregen family's report bag (R15b task 9): the Distant Horizons and Chunky blocks, read the way the raisers
+     * The pregen family's report bag: the Distant Horizons and Chunky blocks, read the way the raisers
      * read them, plus the CPU now and the worst tick lag. The pregen facts are put only while the game runs and the
      * block is there. The Chunky rate is the last line's rate, else its cps, and its share of the recent average is
-     * put only when the average is above 0. The scope comes from the staging meta (ruling D19).
+     * put only when the average is above 0. The scope comes from the staging meta.
      */
     static Facts pregenReportBag(JsonObject staging) {
         JsonObject meta = copyOrEmpty(staging, "meta");
@@ -2675,7 +2675,7 @@ public final class FactsBuilder {
     }
 
     /**
-     * The rows a local or official report rule adds with an id the built-in book does not have (spec 5.2, call 2):
+     * The rows a local or official report rule adds with an id the built-in book does not have:
      * the rule's own summary is the message, and a row without one is dropped. The per-id de-duplication keeps
      * the first.
      */

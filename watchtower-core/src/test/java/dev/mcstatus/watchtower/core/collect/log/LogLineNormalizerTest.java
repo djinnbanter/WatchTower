@@ -87,7 +87,7 @@ class LogLineNormalizerTest {
         assertEquals(panelError, LogLineNormalizer.normalizeLogLine(panelError, false));
         assertEquals(panelFatal, LogLineNormalizer.normalizeLogLine(panelFatal, false));
         assertEquals("[Error]no-space", LogLineNormalizer.normalizeLogLine("[Error]no-space", true));
-        // LL5 Task 8: some host panels put a bare HH:mm:ss time before the tag.
+        // Some host panels put a bare HH:mm:ss time before the tag.
         assertEquals("[00:00:00] [Server thread/ERROR] [panel/Panel]: [x.ModContainer/LOADING]: boom",
                 LogLineNormalizer.normalizeLogLine("13:15:19  [Error] [x.ModContainer/LOADING]: boom", true));
         assertEquals("12:00 [Error] x", LogLineNormalizer.normalizeLogLine("12:00 [Error] x", true));

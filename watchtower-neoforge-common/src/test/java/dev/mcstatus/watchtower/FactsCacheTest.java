@@ -51,7 +51,7 @@ class FactsCacheTest {
 
     /**
      * Spec 3.4 said writing to the view throws. The design changed to a deep copy per read, so a write succeeds on
-     * the caller's copy and never reaches the stored one (R42 review M7).
+     * the caller's copy and never reaches the stored one.
      */
     @Test
     void mutatingTheReturnedCopyNeverChangesTheStoredFacts() throws Exception {

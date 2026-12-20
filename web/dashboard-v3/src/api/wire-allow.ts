@@ -1,6 +1,6 @@
 /**
  * The shared allow-list reader: `contracts/wire/preview-allow.json`, the named exceptions a preview fixture may carry.
- * Moved out of `contract.test.ts` (R65 T13) so the v3 contract test reads the same list through the same code.
+ * Moved out of `contract.test.ts` so the v3 contract test reads the same list through the same code.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -24,7 +24,7 @@ export function allowCovers(e: AllowEntry, route: string, field: string): boolea
 
 export type SprintStatus = Map<string, string>;
 
-/** Sprint ids and their status, read from the tracker's `id: "R1", ..., status: "done"` rows. */
+/** Sprint ids and their status, read from the sprint tracker rows. */
 export function sprintStatusFromTracker(html: string): SprintStatus {
   const out: SprintStatus = new Map();
   for (const m of html.matchAll(/id:\s*"([A-Z]+\d*[a-z]?)"[^}]*?status:\s*"([a-z ]+)"/g)) {

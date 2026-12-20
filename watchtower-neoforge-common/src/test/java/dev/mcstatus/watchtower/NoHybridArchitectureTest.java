@@ -45,7 +45,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Sprint 29 adds its files here.
 class NoHybridArchitectureTest {
 
     @TempDir

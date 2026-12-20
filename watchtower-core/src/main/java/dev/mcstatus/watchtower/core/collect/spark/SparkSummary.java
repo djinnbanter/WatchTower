@@ -31,7 +31,7 @@ import static dev.mcstatus.watchtower.core.collect.spark.SparkParser.*;
 import static dev.mcstatus.watchtower.core.collect.spark.SparkReader.*;
 
 /**
- * R53 T5: summary building. Turns a read Spark profile into the {@code optional.spark_profile} JSON: header, context,
+ * Summary building. Turns a read Spark profile into the {@code optional.spark_profile} JSON: header, context,
  * system, capture, timeline, call tree, entity and datapack sections, then the verdict. Moved out of
  * {@code SparkParser} without a change of behaviour.
  */
@@ -1097,7 +1097,7 @@ final class SparkSummary {
     }
 
     /**
-     * D11: for an execution profile, the header grade follows the {@code spark.tick.health} finding once the
+     * For an execution profile, the header grade follows the {@code spark.tick.health} finding once the
      * findings are built, so the grade and the finding never disagree. Critical is critical, warn is degraded, info
      * is healthy. With no tick finding, or for an allocation profile, the grade the six tick limits gave stays.
      * When the grade moves between healthy and not, a headline that only said the old grade moves with it.

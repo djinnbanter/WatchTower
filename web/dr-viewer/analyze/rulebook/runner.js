@@ -53,7 +53,7 @@ const hasOwn = (o, k) => o !== null && o !== undefined && Object.hasOwn(o, k);
 const isMap = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const defaultClock = () => BigInt(Math.floor(performance.now() * 1e6));
 
-// ---------------------------------------------------------------- small Java-shaped helpers
+// small Java-shaped helpers
 
 /** The text of a JSON scalar as the YAML node would hold it; undefined for a map or a list. */
 function scalarText(v) {
@@ -186,7 +186,7 @@ function shorten(s) {
   return s.slice(0, end);
 }
 
-// ---------------------------------------------------------------- SafeRegex
+// SafeRegex
 
 function checkInlineFlags(pattern) {
   let inClass = false;
@@ -257,7 +257,7 @@ function nanosOf(ms) {
   return n > LONG_MAX_HALF ? LONG_MAX_HALF : n;
 }
 
-// ---------------------------------------------------------------- Cond: parse
+// Cond: parse
 
 function operandOf(n) {
   if (isMap(n)) {
@@ -325,7 +325,7 @@ function parseCond(n, depth) {
   throw new Error(`A test on ${fact} has no operator.`);
 }
 
-// ---------------------------------------------------------------- Cond: evaluate
+// Cond: evaluate
 
 function record(c, fact, value) {
   c.matched.set(fact, shorten(asText(value)));
@@ -480,7 +480,7 @@ function evalCond(node, c) {
   }
 }
 
-// ---------------------------------------------------------------- Rule.fromNode
+// Rule.fromNode
 
 function addScalar(v, out) {
   const t = scalarText(v);
@@ -632,7 +632,7 @@ function compileCases(severity) {
   return out;
 }
 
-// ---------------------------------------------------------------- compile a bundle once
+// compile a bundle once
 
 const COMPILED = new WeakMap();
 
@@ -663,7 +663,7 @@ function compileBundle(bundle) {
   return compiled;
 }
 
-// ---------------------------------------------------------------- RuleRunner
+// RuleRunner
 
 function versionMatches(wanted, have) {
   if (wanted.length === 0) return true;
@@ -897,7 +897,7 @@ export function run(bundle, facts, limits, nowNanos, opts) {
   return { findings, skipped, partial };
 }
 
-// ---------------------------------------------------------------- severity ceiling
+// severity ceiling
 
 /**
  * Lowers a critical result of a rule that is not built-in to the ceiling of its kind and marks it
@@ -912,7 +912,7 @@ export function capSeverity(findings) {
   });
 }
 
-// ---------------------------------------------------------------- RuleTestHook.factsFrom
+// RuleTestHook.factsFrom
 
 function typedValue(v, depth) {
   if (depth > 10) throw new Error('a fact value is nested too deeply');

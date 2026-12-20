@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R38 Task 4. Named apart because the package-private class {@code SupportRedactorTest} already lives inside
+ * Named apart because the package-private class {@code SupportRedactorTest} already lives inside
  * {@code SupportBundleBuilderTest.java}, and a second top-level class of that name will not compile.
  */
 class SupportRedactorIpv6Test {
@@ -41,7 +41,7 @@ class SupportRedactorIpv6Test {
 
     @Test
     void gluedLabelIpv6IsRedactedAndTheLabelStays() {
-        // RC A8 (tidy-up L319): a word and ":" glued to the address used to hide it from the redactor.
+        // A word and ":" glued to the address used to hide it from the redactor.
         assertEquals("IP:[IP_REDACTED]", SupportRedactor.redactLine("IP:2001:db8::1"));
         assertEquals("peer addr:[IP_REDACTED] ok", SupportRedactor.redactLine("peer addr:fe80::1 ok"));
         assertEquals("[IP:[IP_REDACTED]]", SupportRedactor.redactLine("[IP:2001:db8::1]"));

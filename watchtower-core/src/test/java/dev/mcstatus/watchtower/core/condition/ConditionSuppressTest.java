@@ -97,7 +97,7 @@ class ConditionSuppressTest {
         issue.addProperty("severity", "critical");
         issues.add(issue);
         IssueSuppressionStore store = IssueSuppressionStore.load(state, "", "");
-        // R64 12a: an issue no longer sets the status; suppressing it rewinds the worst open severity.
+        // An issue no longer sets the status; suppressing it rewinds the worst open severity.
         assertEquals("critical", dev.mcstatus.watchtower.core.status.StatusRows.of(issues, 0, false).worstOpenSeverity());
         // The word is ok with or without the issue, so the proof is the open count and the worst severity.
         assertEquals(1, dev.mcstatus.watchtower.core.status.StatusRows.of(issues, 0, false).openIssueCount());
@@ -154,7 +154,7 @@ class ConditionSuppressTest {
                         && IssuesLiveSchema.STATUS_OPEN.equals(r.status())));
     }
 
-    /** R44 final fix round: a state file that cannot be read must not lift the admin's unlabelled mutes. */
+    /** A state file that cannot be read must not lift the admin's unlabelled mutes. */
     @Test
     void failedStateReadKeepsUnlabelledAdminMutes() throws Exception {
         Path state = dir.resolve("broken-state.json");
@@ -165,7 +165,7 @@ class ConditionSuppressTest {
             @Override public void close() { }
         });
         try {
-            // Muted by the admin before R44 labelled mutes: suppressed, no suppressed_by yet.
+            // Muted by the admin before mutes carried labels: suppressed, no suppressed_by yet.
             IssuesLiveRecord muted = IssuesLiveRecord.builder().id("DISK_HIGH").key("DISK_HIGH").severity("warning")
                     .message("Disk high").status(IssuesLiveSchema.STATUS_SUPPRESSED).build();
             IssueSuppressionStore unreadable = IssueSuppressionStore.load(state, "", "");

@@ -172,7 +172,7 @@ export function buildJarChangeTable(
   return out;
 }
 
-/** Tag colour per kind of change (beta.5): added green, updated amber, removed red, changed in place amber but muted. */
+/** Tag colour per kind of change: added green, updated amber, removed red, changed in place amber but muted. */
 export const CHANGE_TONE: Record<JarGroupKind, 'good' | 'needs' | 'serious'> = {
   added: 'good',
   updated: 'needs',

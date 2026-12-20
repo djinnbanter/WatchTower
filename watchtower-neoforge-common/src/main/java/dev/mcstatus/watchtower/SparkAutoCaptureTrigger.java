@@ -58,7 +58,7 @@ public final class SparkAutoCaptureTrigger {
     static final long FAILURE_COOLDOWN_SEC = 60L;
     /** If the server tick never runs the start runnable, clear inFlight. */
     static final long START_WATCHDOG_SEC = 30L;
-    /** The job every capture step runs as (R49): one status line, stopped with the world. */
+    /** The job every capture step runs as: one status line, stopped with the world. */
     static final String JOB = "spark-auto-capture";
     /** How long to wait for Spark's reply to the start command before a dispatched start counts as started. */
     static final long START_REPLY_WAIT_SEC = 10L;
@@ -124,7 +124,7 @@ public final class SparkAutoCaptureTrigger {
             return;
         }
         if (!server.isModLoaded("spark")) {
-            ModRuntime.logger().debug("Spark auto-capture skipped — spark mod not loaded");
+            ModRuntime.logger().debug("Spark auto-capture skipped: spark mod not loaded");
             return;
         }
         if (!inFlight.compareAndSet(false, true)) {
@@ -148,7 +148,7 @@ public final class SparkAutoCaptureTrigger {
 
         int windowSec = Math.max(5, Math.min(300, config.sparkAutoCaptureWindowSec()));
         Instant captureStart = Instant.now();
-        ModRuntime.logger().info("Watchtower Spark auto-capture starting for incident {} ({}s window)",
+        ModRuntime.logger().info("WatchTower Spark auto-capture starting for incident {} ({}s window)",
                 incidentId, windowSec);
 
         Jobs jobs = WatchtowerRuntimeState.jobsOf(ModRuntime.state());
@@ -159,7 +159,7 @@ public final class SparkAutoCaptureTrigger {
             if (!capture.settle()) {
                 return; // the start ran first
             }
-            ModRuntime.logger().warn("Spark auto-capture start watchdog fired for {} — server tick did not run start",
+            ModRuntime.logger().warn("Spark auto-capture start watchdog fired for {}: the server tick did not run start",
                     incidentId);
             finishFailed(capture, "spark profiler start timed out waiting for server tick");
         };
@@ -181,8 +181,8 @@ public final class SparkAutoCaptureTrigger {
             try {
                 CompletableFuture<ServerContext.SparkOutcome> answer = server.sparkCommand(SparkCommand.PROFILER_START);
                 if (!answer.isDone()) {
-                    // No telling reply in time: a dispatched start counts as started, as before D15. Spark may
-                    // still answer later; that answer can only keep WatchTower off the profile (D9 M3).
+                    // No telling reply in time: a dispatched start counts as started, as before. Spark may
+                    // still answer later; that answer can only keep WatchTower off the profile.
                     capture.later(Duration.ofSeconds(START_REPLY_WAIT_SEC), () -> {
                         if (capture.answer()) {
                             afterStart(capture, ServerContext.SparkOutcome.STARTED, null);
@@ -195,7 +195,7 @@ public final class SparkAutoCaptureTrigger {
                 finishFailedOnServerThread(capture, e.toString());
             }
         }, () -> {
-            // Refused at world stop runs on the stopping (server) thread: a known server-thread save (D9 M4).
+            // Refused at world stop runs on the stopping (server) thread: a known server-thread save.
             if (capture.settle()) {
                 finishFailedOnServerThread(capture, WatchtowerRuntimeState.STOPPED_MESSAGE);
             }
@@ -206,7 +206,7 @@ public final class SparkAutoCaptureTrigger {
     private void onAnswer(Capture capture, ServerContext.SparkOutcome outcome, Throwable err) {
         if (!capture.answer()) {
             // The reply wait already counted the start as started. A late "already running" still means the
-            // profile is someone else's, so the window's end must not stop it (D9 M3).
+            // profile is someone else's, so the window's end must not stop it.
             if (err == null && outcome == ServerContext.SparkOutcome.ALREADY_RUNNING) {
                 capture.foreign = true;
             }
@@ -216,7 +216,7 @@ public final class SparkAutoCaptureTrigger {
             afterStart(capture, outcome, err);
             return;
         }
-        // Spark's own reply thread: the incident writes run as a world job instead (D9 M5).
+        // Spark's own reply thread: the incident writes run as a world job instead.
         try {
             capture.later(Duration.ZERO, () -> afterStart(capture, outcome, err));
         } catch (RuntimeException e) {
@@ -256,7 +256,7 @@ public final class SparkAutoCaptureTrigger {
         };
         capture.jobs.onServerThread(JOB, () -> {
             if (capture.foreign) {
-                // Spark said, late, that it was already profiling: leave that profile alone (D9 M3).
+                // Spark said, late, that it was already profiling: leave that profile alone.
                 finishSkipped(capture);
                 return;
             }
@@ -273,7 +273,7 @@ public final class SparkAutoCaptureTrigger {
         });
     }
 
-    /** D-54: someone already runs Spark. Their profile is left alone; the incident says why there is no capture. */
+    /** Someone already runs Spark. Their profile is left alone; the incident says why there is no capture. */
     private void finishSkipped(Capture capture) {
         try {
             ServerThreadSaves.run("spark capture skipped", () -> {
@@ -346,7 +346,7 @@ public final class SparkAutoCaptureTrigger {
             } catch (Exception e) {
                 ModRuntime.logger().debug("Spark auto-capture success cooldown write failed: {}", e.toString());
             }
-            ModRuntime.logger().info("Watchtower Spark auto-capture ok for incident {} → {}",
+            ModRuntime.logger().info("WatchTower Spark auto-capture ok for incident {} → {}",
                     incidentId, relativePath);
         } catch (Exception e) {
             ModRuntime.logger().warn("Spark auto-capture failed for {}: {}", incidentId, e.toString());
@@ -392,7 +392,7 @@ public final class SparkAutoCaptureTrigger {
     }
 
     /**
-     * Ends the capture in flight, if any. Runs when world jobs stop (D15). Spark itself is not touched: a profile
+     * Ends the capture in flight, if any. Runs when world jobs stop. Spark itself is not touched: a profile
      * WatchTower started ends with the server.
      */
     void stop() {
@@ -613,7 +613,7 @@ public final class SparkAutoCaptureTrigger {
         final int windowSec;
         /** Taken by whichever of the start and the watchdog acts first; the other then does nothing. */
         private final AtomicBoolean settled = new AtomicBoolean();
-        /** Taken by whichever of Spark's answer and the reply wait acts first (D9 M3). */
+        /** Taken by whichever of Spark's answer and the reply wait acts first. */
         private final AtomicBoolean answered = new AtomicBoolean();
         /** Spark said it was already profiling after the reply wait ran out: the profile is not WatchTower's. */
         volatile boolean foreign;

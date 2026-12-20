@@ -15,11 +15,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * R13 T11: whether the capture, tick, quality, timeline and capacity findings exist, and their severity word,
+ * Whether the capture, tick, quality, timeline and capacity findings exist, and their severity word,
  * come from the {@code spark.*} rules. The row text, ids and evidence stay in {@link SparkRecommendationBuilder}.
  * One rule pass answers every family of one profile.
  *
- * <p>The frozen answer below is the pre-T11 Java logic. It decides a family when no rule does, when a rule's
+ * <p>The frozen answer below is the earlier Java logic. It decides a family when no rule does, when a rule's
  * answer is not one the family allows (a verdict word that is not the family's, a blank one, a severity that is not
  * a row word), and every family when a number is not finite (a fact bag cannot hold one).
  *
@@ -199,7 +199,7 @@ public final class SparkProfileRules {
         return "critical".equals(sev) || "warn".equals(sev) || "info".equals(sev);
     }
 
-    /** The pre-T11 Java answer for one family. */
+    /** The earlier Java answer for one family. */
     static AdviceDecision frozen(String family, Inputs in, SparkCuts cuts) {
         Timeline t = in.timeline();
         String word = null;

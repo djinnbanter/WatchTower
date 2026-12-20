@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 /** The rulebook package must stay free of Minecraft, NeoForge and network code, and of disk access outside two files. */
 class RulebookArchitectureTest {
 
-    /** The only files that may use java.nio.file. R5 puts the file swap in core.update, not here. */
+    /** The only files that may use java.nio.file. The file swap goes in core.update, not here. */
     static final Set<String> DISK_ALLOWED = Set.of("RulebookLoader.java", "RulebookSources.java");
 
     private static final List<String> BANNED_EVERYWHERE = List.of("net.minecraft", "net.neoforged", "java.net");

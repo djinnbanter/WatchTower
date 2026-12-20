@@ -8,7 +8,7 @@ import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 import java.util.Locale;
 
 /**
- * The two backup clocks (R17), shared by the heartbeat reader and the folder scan. A backup time more than
+ * The two backup clocks, shared by the heartbeat reader and the folder scan. A backup time more than
  * five minutes ahead of the server clock has an unknown age; a smaller lead counts as now. A job that has run
  * longer than {@code limit.backup.running_max_hours} is flagged stale but keeps its running status.
  */

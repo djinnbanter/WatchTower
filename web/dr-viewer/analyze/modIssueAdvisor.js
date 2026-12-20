@@ -1,5 +1,5 @@
 /**
- * Port of ModIssueAdvisor.java (DR subset) + G-05 reconcileWithCrashes.
+ * Port of ModIssueAdvisor.java (DR subset) plus reconcileWithCrashes.
  */
 import { ModErrorCategory, isClientOnlyRow } from './modErrorCategory.js';
 import { format } from './rulebook/formatter.js';
@@ -40,7 +40,7 @@ function keep(pairs) {
 }
 
 /**
- * Where the DR viewer worded a row differently from the game at HEAD, it keeps its own words (R15b D22: the
+ * Where the DR viewer worded a row differently from the game at HEAD, it keeps its own words (the
  * DR advice snapshots do not move). Per field: the game's text id the rule names -> the DR viewer's text id.
  * Any other id, including one a local rule names, is read as the rule names it. The DR viewer has its own
  * sentences for corrupt, load-failed, server-config, missing-item and compat rows, and the default sentences
@@ -152,7 +152,7 @@ function applyMissingDependency(text, rec, modId, deps) {
     : say(text, dr('dep_action_install'), { need });
 }
 
-/** Same rule as ModIssueAdvisor.isSevere (LL2 #1): a version mismatch alone is not a failed mod. */
+/** Same rule as ModIssueAdvisor.isSevere: a version mismatch alone is not a failed mod. */
 function isSevere(category, cats) {
   if (!category || category.severityRank < 4) return false;
   if (category.id === 'mod_version_mismatch') {
@@ -162,7 +162,7 @@ function isSevere(category, cats) {
 }
 
 /**
- * LL4 #2: a missing access transformer line on its own is info. NeoForge skips the entry and keeps loading, so the
+ * A missing access transformer line on its own is info. NeoForge skips the entry and keeps loading, so the
  * row carries no action, no remove-the-mod steps and no blocking. Twin of ModIssueAdvisor.quietAccessTransformer.
  */
 function quietAccessTransformer(text, rec, modId) {
@@ -257,7 +257,7 @@ function ruleWords(text, d, field, values) {
   return id === null ? '' : say(text, id, values);
 }
 
-/** The advice for one mod row from the rule that answered it (R15b spec 5.7). Same fields and order as the frozen one. */
+/** The advice for one mod row from the rule that answered it. Same fields and order as the frozen one. */
 function ruleRecommendation(text, d, modId, category, total, cats, row) {
   const data = d.data;
   const rec = {
@@ -327,7 +327,7 @@ function hasActiveRuntimeCrash(optional) {
 }
 
 /**
- * G-05: when an active runtime crash exists, demote boot-only / boot mod_corrupt
+ * When an active runtime crash exists, demote boot-only / boot mod_corrupt
  * recommendations so they do not headline over the real Fix advice.
  */
 export function reconcileWithCrashes(recommendations, optional) {
@@ -415,7 +415,7 @@ export function analyzeModIssues(optional, text, book) {
     const builtin = !d || BUILTIN_WHY.has(d.data.why);
     const cause = tells(topCat.id) && builtin && !rec.missing_dependencies ? rowWords(words ?? text, modId, topCat.id, row, !severe) : null;
     if (cause) {
-      // LL4 task 14: what the lines prove, the same words as the issue row, and no update that nothing proves.
+      // What the lines prove, the same words as the issue row, and no update that nothing proves.
       rec.why = cause.why;
       // A serious row says the backup first, also where only the fix is shown.
       rec.fix = topCat.severityRank >= 4 && !unproven ? `${cause.steps[0]} ${cause.steps[1]}` : cause.steps[1];

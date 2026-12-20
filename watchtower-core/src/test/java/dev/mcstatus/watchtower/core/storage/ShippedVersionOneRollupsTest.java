@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R12 T12 fix 2: a file built from the version 1 DDL exactly as it shipped (commit 2cb03c6, no
+ * A file built from the version 1 DDL exactly as it shipped (commit 2cb03c6, no
  * {@code heap_after_gc_pct_avg}) opens, migrates to version 3 in one open, and has the same columns as a
  * fresh file.
  */

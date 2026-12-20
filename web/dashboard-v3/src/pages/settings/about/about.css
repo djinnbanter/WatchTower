@@ -1,6 +1,6 @@
 /* Settings > About: three cards (WatchTower, This server, Rulebook). */
 
-/* ---- Rulebook card ---- */
+/* Rulebook card */
 /* The heading takes focus only from a link to the rulebook (tabindex -1, never a Tab stop), so the jump draws no ring. */
 .rb-card .en-h[tabindex='-1']:focus { outline: none; }
 .rb-sw { display: inline-flex; align-items: center; gap: 12px; }
@@ -33,7 +33,7 @@
 .rb-pin-input { width: 180px; min-height: 36px; font-family: var(--font-body); font-size: 15px; }
 .rb-pin-err { flex: 1 1 100%; margin: 0; }
 
-/* ---- Cards ---- */
+/* Cards */
 .ab-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .ab-wide { grid-column: 1 / -1; min-width: 0; }
 .ab-card { min-width: 0; }

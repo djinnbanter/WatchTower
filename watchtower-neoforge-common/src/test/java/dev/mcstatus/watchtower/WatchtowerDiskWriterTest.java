@@ -63,7 +63,7 @@ class WatchtowerDiskWriterTest {
 
     @Test
     void submitAfterStopIsRefusedUntilStart() throws Exception {
-        // R49 T4a (spec 3.2, inventory row 31): named rewrite of submitAfterStopRestartsTheWriter. stop() now means
+        // Named rewrite of submitAfterStopRestartsTheWriter. stop() now means
         // stop: a later submit is refused instead of bringing the thread back, until the next start().
         WatchtowerDiskWriter.stop();
         CountDownLatch done = new CountDownLatch(1);

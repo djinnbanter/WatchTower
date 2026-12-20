@@ -11,7 +11,7 @@ import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R37 task 4: a code that was accepted once is not accepted again. Fixed clock, no real time. */
+/** A code that was accepted once is not accepted again. Fixed clock, no real time. */
 class TotpServiceTest {
 
     private static final long NOW = 1_700_000_010L;

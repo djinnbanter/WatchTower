@@ -1,6 +1,6 @@
 # The server keeps failing to start: the DR bundle window holds two or more restart attempts, or two or more
 # attempts with failure signals, since the last successful start. This is the old DR check CRASH_LOOP, moved into
-# the rulebook under a new id (R15b call 5). Only the DR command raises it; the live scan never runs this rule.
+# the rulebook under a new id. Only the DR command raises it; the live scan never runs this rule.
 id: issue.server.crash-loop
 shows_on: issues
 priority: 100

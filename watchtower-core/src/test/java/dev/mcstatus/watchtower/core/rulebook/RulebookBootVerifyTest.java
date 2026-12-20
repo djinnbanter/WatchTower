@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15 T13 (RC L406, ruling D19): the official copy in {@code current/} is checked against its {@code .sig} with the
+ * The official copy in {@code current/} is checked against its {@code .sig} with the
  * download's keys and verify code on every load, boot included. A tampered, unsigned or unkeyed copy is refused: the
  * built-in book runs and the official source carries the same error a bad download gets. A good copy loads as before.
  * Keys are made here, the way {@code RulebookUpdateTest} makes them.

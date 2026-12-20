@@ -85,8 +85,8 @@ public final class SupportComposer {
             java.util.List<byte[]> rulebookKeys
     ) {
         /**
-         * Without {@code rulebookKeys}: the jar's keys check the official rulebook copy the pack describes (R15 T13,
-         * D29). Null keys passed to the full form refuse that copy, as everywhere else (D19).
+         * Without {@code rulebookKeys}: the jar's keys check the official rulebook copy the pack describes.
+         * Null keys passed to the full form refuse that copy, as everywhere else.
          */
         public ComposeRequest(
                 Path outDir,

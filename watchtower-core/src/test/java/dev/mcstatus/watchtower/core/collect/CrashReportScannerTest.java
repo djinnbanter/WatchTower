@@ -61,7 +61,7 @@ class CrashReportScannerTest {
     @Test
     void scannerPassesInstalledIdsToParser() throws Exception {
         JsonObject report = scanReport(server("com.examplemod.X.tick", true));
-        // The installed ids reach the frames. The owner of a plain frame needs the jar class index (LL4 task 10 round 4).
+        // The installed ids reach the frames. The owner of a plain frame needs the jar class index.
         assertEquals("examplemod", report.getAsJsonArray("stack_frames").get(0).getAsJsonObject().get("mod_id").getAsString());
         assertFalse(report.has("primary_mod_id"));
         assertEquals("com.examplemod.X", report.get("first_class").getAsString());
@@ -111,7 +111,7 @@ class CrashReportScannerTest {
         java.util.List<String> fromReader = dev.mcstatus.watchtower.core.collect.mods.ModJarMetadataReader
                 .readFromModsDir(server.toString()).stream().map(e -> e.id()).sorted().toList();
         assertEquals(java.util.List.of("examplemod"), fromReader);
-        // Final-review M6: a disabled jar is not installed, so its id is not used to name a mod.
+        // A disabled jar is not installed, so its id is not used to name a mod.
         assertEquals(java.util.List.of(), InstalledModIds.forServer(server.toString()));
     }
 

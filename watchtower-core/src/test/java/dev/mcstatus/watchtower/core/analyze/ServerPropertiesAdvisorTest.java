@@ -157,7 +157,7 @@ class ServerPropertiesAdvisorTest {
         assertTrue(profile.getAsJsonArray("settings_advice").size() >= 3);
     }
 
-    // ---- Wording pins. Every admin-facing sentence of the advisor, byte for byte. ----
+    // Wording pins. Every admin-facing sentence of the advisor, byte for byte.
 
     private static final String CALM_REASON = "Based on player count and host memory for a modded dedicated server.";
 
@@ -195,10 +195,10 @@ class ServerPropertiesAdvisorTest {
                 85.5, 90.4, 90.6, 20.5, 64, 4, 48.5, 16);
         JsonArray advice = ServerPropertiesAdvisor.advise(
                 props("view-distance", "16", "simulation-distance", "10"), all);
-        String reason = "CPU 86% — prefer lowering simulation-distance first. "
-                + "MSPT p95 49ms — prefer lowering simulation-distance first. "
-                + "Memory pressure (heap 90%, RAM 91%) — lower view-distance. "
-                + "Swap 21% in use — cut distances more aggressively.";
+        String reason = "CPU 86%. Prefer lowering simulation-distance first. "
+                + "MSPT p95 49ms. Prefer lowering simulation-distance first. "
+                + "Memory pressure (heap 90%, RAM 91%). Lower view-distance. "
+                + "Swap 21% in use. Cut distances more aggressively.";
         assertEquals(reason + " Suggested view-distance=4 (band 6–10).", field(advice, "view-distance", "detail"));
         assertEquals(reason + " Suggested simulation-distance=3 (band 4–8). Keep sim ≤ view.",
                 field(advice, "simulation-distance", "detail"));
@@ -207,7 +207,7 @@ class ServerPropertiesAdvisorTest {
                 10, 10, 10, 0, 8, 1, 10, 16.25);
         JsonArray tps = ServerPropertiesAdvisor.advise(
                 props("view-distance", "20", "simulation-distance", "20"), tpsOnly);
-        assertEquals("TPS 16.3 — prefer lowering simulation-distance first. Suggested view-distance=8 (band 6–10).",
+        assertEquals("TPS 16.3. Prefer lowering simulation-distance first. Suggested view-distance=8 (band 6–10).",
                 field(tps, "view-distance", "detail"));
     }
 
@@ -242,7 +242,7 @@ class ServerPropertiesAdvisorTest {
     void idleTimeoutSentences() {
         JsonArray zero = adviseCalm("player-idle-timeout", "0");
         assertEquals("Player idle timeout", field(zero, "player-idle-timeout", "title"));
-        assertEquals("player-idle-timeout=0 never kicks AFK players — they can keep chunks loaded. Consider 30–60 minutes.",
+        assertEquals("player-idle-timeout=0 never kicks AFK players. They can keep chunks loaded. Consider 30–60 minutes.",
                 field(zero, "player-idle-timeout", "detail"));
         assertEquals("Idle kick is enabled (45 minutes).",
                 field(adviseCalm("player-idle-timeout", "45"), "player-idle-timeout", "detail"));
@@ -265,7 +265,7 @@ class ServerPropertiesAdvisorTest {
                 field(adviseCalm("max-chained-neighbor-updates", "3000000000"), "max-chained-neighbor-updates", "detail"));
     }
 
-    // RFC E5: -1 is the way to turn compression off; it has its own sentence and stays fine.
+    // -1 is the way to turn compression off; it has its own sentence and stays fine.
     @Test
     void compressionMinusOneIsOffAndFine() {
         JsonArray off = adviseCalm("network-compression-threshold", "-1");
@@ -280,9 +280,9 @@ class ServerPropertiesAdvisorTest {
         assertEquals("Network compression", field(off, "network-compression-threshold", "title"));
         assertEquals("Compression threshold is 0, so every packet is compressed. That costs CPU. The default is 256.",
                 field(off, "network-compression-threshold", "detail"));
-        assertEquals("2048 is high — packets compress less often. Consider 256.",
+        assertEquals("2048 is high. Packets compress less often. Consider 256.",
                 field(adviseCalm("network-compression-threshold", "2048"), "network-compression-threshold", "detail"));
-        assertEquals("2048 is high — packets compress less often. Consider 256.",
+        assertEquals("2048 is high. Packets compress less often. Consider 256.",
                 field(adviseCalm("network-compression-threshold", "02048"), "network-compression-threshold", "detail"));
         assertEquals("Compression threshold 256 is in a common range.",
                 field(adviseCalm("network-compression-threshold", "256"), "network-compression-threshold", "detail"));
@@ -297,9 +297,9 @@ class ServerPropertiesAdvisorTest {
                 field(fine, "max-tick-time", "detail"));
         assertEquals("The watchdog is off (-1). A frozen server will not stop or write a crash report by itself.",
                 field(adviseCalm("max-tick-time", "-1"), "max-tick-time", "detail"));
-        assertEquals("20000ms is below 60000 — the watchdog can kill a modded server during heavy ticks.",
+        assertEquals("20000ms is below 60000. The watchdog can kill a modded server during heavy ticks.",
                 field(adviseCalm("max-tick-time", "20000"), "max-tick-time", "detail"));
-        assertEquals("20000ms is below 60000 — the watchdog can kill a modded server during heavy ticks.",
+        assertEquals("20000ms is below 60000. The watchdog can kill a modded server during heavy ticks.",
                 field(adviseCalm("max-tick-time", "020000"), "max-tick-time", "detail"));
     }
 
@@ -307,7 +307,7 @@ class ServerPropertiesAdvisorTest {
     void nativeTransportAndRegionSentences() {
         JsonArray on = adviseCalm("use-native-transport", "true");
         assertEquals("Native transport", field(on, "use-native-transport", "title"));
-        assertEquals("Native transport enabled — fine on Linux.", field(on, "use-native-transport", "detail"));
+        assertEquals("Native transport enabled. Fine on Linux.", field(on, "use-native-transport", "detail"));
         assertEquals("Consider use-native-transport=true on Linux for optimized networking.",
                 field(adviseCalm("use-native-transport", "false"), "use-native-transport", "detail"));
 
@@ -321,7 +321,7 @@ class ServerPropertiesAdvisorTest {
     void spawnPauseAndRateSentences() {
         JsonArray spawn = adviseCalm("spawn-protection", "16");
         assertEquals("Spawn protection", field(spawn, "spawn-protection", "title"));
-        assertEquals("Spawn protection 16 is an ops choice — not a primary lag lever.",
+        assertEquals("Spawn protection 16 is an ops choice. It is not a main lag lever.",
                 field(spawn, "spawn-protection", "detail"));
         assertEquals("Large spawn-protection radii rarely help performance; 16 is a common default.",
                 field(adviseCalm("spawn-protection", "64"), "spawn-protection", "detail"));
@@ -338,13 +338,13 @@ class ServerPropertiesAdvisorTest {
         assertEquals("Rate limit", field(rate, "rate-limit", "title"));
         assertEquals("rate-limit is on at 5. Players who send more packets than that per second are kicked. 0 turns it off.",
                 field(rate, "rate-limit", "detail"));
-        assertEquals("Packet rate-limit 0 — leave alone unless you are mitigating connection abuse.",
+        assertEquals("Packet rate-limit 0. Leave alone unless you are mitigating connection abuse.",
                 field(adviseCalm("rate-limit", "0"), "rate-limit", "detail"));
     }
 
     /**
-     * R64 T11 (ANA-10): on a calm host the settings card and the startup audit give one verdict for the same
-     * distance. Ruling of 22 Nov: the audit band wins, so 9 and 10 are fine and 11 asks for lowering.
+     * On a calm host the settings card and the startup audit give one verdict for the same
+     * distance. The audit band wins, so 9 and 10 are fine and 11 asks for lowering.
      */
     @Test
     void simulationDistanceTenMatchesAudit() {
@@ -369,7 +369,7 @@ class ServerPropertiesAdvisorTest {
         }
     }
 
-    /** R64 T11 fix: one raise band. The audit raises at 3 or less, and so does the settings advice. */
+    /** One raise band. The audit raises at 3 or less, and so does the settings advice. */
     @Test
     void simulationDistanceThreeRaisesInBoth() {
         for (int sim = 0; sim <= 4; sim++) {
@@ -386,7 +386,7 @@ class ServerPropertiesAdvisorTest {
         assertEquals("consider_raising", row(three, "simulation-distance").get("verdict").getAsString());
     }
 
-    /** R64 T11 fix: a fine row never suggests a different number. */
+    /** A fine row never suggests a different number. */
     @Test
     void fineRowsSuggestNothingElse() {
         for (String key : new String[] {"simulation-distance", "view-distance"}) {
@@ -401,7 +401,7 @@ class ServerPropertiesAdvisorTest {
         }
     }
 
-    /** R64 T11 fix2 (I1): a fine row recommends what it already has. */
+    /** A fine row recommends what it already has. */
     @Test
     void fineRowsRecommendTheirOwnValue() {
         for (String key : new String[] {"simulation-distance", "view-distance"}) {
@@ -415,7 +415,7 @@ class ServerPropertiesAdvisorTest {
         }
     }
 
-    /** R64 T11 fix2 (I2): a calm sim distance above the view distance still asks for lowering. */
+    /** A calm sim distance above the view distance still asks for lowering. */
     @Test
     void calmSimAboveViewStillLowers() {
         JsonObject p = props("view-distance", "6", "simulation-distance", "8");
@@ -425,7 +425,7 @@ class ServerPropertiesAdvisorTest {
         assertEquals("6", r.get("recommended").getAsString());
     }
 
-    /** R64 T11 fix2 (I3): a raise row recommends a number above the current one, calm and under pressure. */
+    /** A raise row recommends a number above the current one, calm and under pressure. */
     @Test
     void raiseRowsRecommendAboveCurrent() {
         ServerPropertiesAdvisor.HostSignals pressure = new ServerPropertiesAdvisor.HostSignals(

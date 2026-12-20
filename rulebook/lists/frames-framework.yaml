@@ -1,5 +1,5 @@
-# The first 19 are the spec list. org.jline., org.h2., com.lmax. and org.xnio. were added in R66 T6 from real logs. net.fabricmc. and org.lwjgl. were added in LL2 #6 from real logs.
-# The Bukkit, Paper, Spigot, Arclight and Mohist packages were added in LL5 #14: on a hybrid server their frames sit
+# The first 19 are the spec list. org.jline., org.h2., com.lmax. and org.xnio. were added from real logs. net.fabricmc. and org.lwjgl. were added from real logs.
+# The Bukkit, Paper, Spigot, Arclight and Mohist packages were added because on a hybrid server their frames sit
 # between a plugin and the game. org.cardboardpowered. is the same for Fabric only. org.spongepowered. is already above.
 - name: list.frames.framework_prefixes
   items: [java., javax., jdk., sun., com.sun., net.minecraft., net.minecraftforge., com.mojang., net.neoforged., cpw.mods., org.spongepowered., io.netty., com.google., org.apache., org.slf4j., it.unimi.dsi., org.objectweb.asm., com.electronwill.nightconfig., org.openjdk., org.jline., org.h2., com.lmax., org.xnio., net.fabricmc., org.lwjgl., org.bukkit., io.papermc., org.spigotmc., com.destroystokyo.paper., io.izzel.arclight., com.mohistmc., org.cardboardpowered.]

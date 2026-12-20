@@ -21,7 +21,7 @@ import java.util.zip.ZipFile;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** R52 T3b: the DR bundle goes through RedactingWriter; raw storage/ copies stay in, with a note. */
+/** The DR bundle goes through RedactingWriter; raw storage/ copies stay in, with a note. */
 class DrBundleRedactionTest {
 
     private static final String SECRET = "hunter2-SECRET-VALUE";

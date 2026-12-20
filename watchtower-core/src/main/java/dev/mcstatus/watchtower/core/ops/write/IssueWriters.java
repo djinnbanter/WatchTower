@@ -33,7 +33,7 @@ import static dev.mcstatus.watchtower.core.ops.write.ReconcileWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** Writers for the issue ledger: the refresh, the rule pass and its held-back log. Moved from OpsCacheWriter without changes (R65 task 18). */
+/** Writers for the issue ledger: the refresh, the rule pass and its held-back log. */
 public final class IssueWriters {
 
     private IssueWriters() {

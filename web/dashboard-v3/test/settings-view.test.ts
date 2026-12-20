@@ -251,7 +251,7 @@ test('every form panel has fields and copy has no em or en dashes', () => {
   assert.ok(!copy.includes(String.fromCharCode(0x2013)) && !copy.includes(String.fromCharCode(0x2014)));
 });
 
-// Audit M3: one failed refetch must not replace a loaded Settings page.
+// One failed refetch must not replace a loaded Settings page.
 test('settingsLoadState keeps loaded data on screen when a refetch fails', async () => {
   const { settingsLoadState, SETTINGS_STALE_LINE } = await import('../src/pages/settings/settingsView');
   assert.equal(settingsLoadState({ isPending: true, isError: false }, false), 'loading');
@@ -261,7 +261,7 @@ test('settingsLoadState keeps loaded data on screen when a refetch fails', async
   assert.equal(/[\u2013\u2014]/.test(SETTINGS_STALE_LINE), false);
 });
 
-// Audit M4: the label's htmlFor must land on a real id, so a click on the label text toggles the switch.
+// The label's htmlFor must land on a real id, so a click on the label text toggles the switch.
 test('a form switch carries the id its label points at', async () => {
   const { readFileSync } = await import('node:fs');
   const parts = readFileSync(new URL('../src/pages/settings/EngineParts.tsx', import.meta.url), 'utf8');

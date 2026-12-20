@@ -16,7 +16,7 @@
       },
       "failureKind": "mod_load_mixin_conflict",
       "fixHints": [
-        "Update or align mods 'examplemod' and 'othermod' — mixin configs conflict."
+        "Update or align mods 'examplemod' and 'othermod'. Mixin configs conflict."
       ],
       "primaryModId": "examplemod",
       "stallModId": null,
@@ -25,7 +25,7 @@
     "narrative": {
       "confidence": "high",
       "fixHints": [
-        "Update or align mods 'examplemod' and 'othermod' — mixin configs conflict."
+        "Update or align mods 'examplemod' and 'othermod'. Mixin configs conflict."
       ],
       "likelyCause": "Mixin conflict",
       "manualReview": false,
@@ -40,7 +40,7 @@
   },
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

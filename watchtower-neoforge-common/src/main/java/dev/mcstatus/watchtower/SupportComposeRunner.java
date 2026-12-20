@@ -28,7 +28,7 @@ import java.util.function.Supplier;
  */
 public final class SupportComposeRunner {
 
-    /** The single-flight job a compose runs as, and the name of its server-thread finish (R49 D12). */
+    /** The single-flight job a compose runs as, and the name of its server-thread finish. */
     public static final String JOB = "support-compose";
 
     private SupportComposeRunner() {
@@ -82,13 +82,13 @@ public final class SupportComposeRunner {
             boolean scheduled,
             SupportComposeOptions options
     ) {
-        // A throw here (often on the server thread) must not leave the report lock held (R49 D9 M1).
+        // A throw here (often on the server thread) must not leave the report lock held.
         boolean[] ownsLock = {true};
         try {
             return begin(server, state, feedback, scheduled, options, ownsLock);
         } catch (RuntimeException e) {
             String msg = startFailureMessage(e);
-            ModRuntime.logger().warn("[Watchtower] Support compose failed to start", e);
+            ModRuntime.logger().warn("[WatchTower] Support compose failed to start", e);
             if (ownsLock[0]) {
                 state.finishReport(false, msg, null, null, null, null);
             }
@@ -142,7 +142,7 @@ public final class SupportComposeRunner {
                 .handle((result, err) -> {
                     if (err != null) {
                         String msg = failureMessage(err);
-                        ModRuntime.logger().warn("[Watchtower] Support compose failed", err);
+                        ModRuntime.logger().warn("[WatchTower] Support compose failed", err);
                         return new ComposeOutcome(false, msg, null);
                     }
                     return new ComposeOutcome(true, "Support bundle ready", result);
@@ -162,7 +162,7 @@ public final class SupportComposeRunner {
         return dev.mcstatus.watchtower.core.util.PlainErrors.forBrowser(err, "Support compose failed");
     }
 
-    /** The server-thread hop for a compose finish: refused work ends the report lock instead (D12). */
+    /** The server-thread hop for a compose finish: refused work ends the report lock instead. */
     static Executor serverThreadFor(WatchtowerRuntimeState state) {
         return serverThreadFor(state, state.jobs());
     }
@@ -207,10 +207,10 @@ public final class SupportComposeRunner {
         try {
             OpsCacheWriter.applySupportComposeAt(ops.get());
         } catch (IOException e) {
-            ModRuntime.logger().warn("[Watchtower] Failed to record support compose timestamp", e);
+            ModRuntime.logger().warn("[WatchTower] Failed to record support compose timestamp", e);
         } catch (RuntimeException e) {
-            // A closed storage view throws on use (D34). The bundle is done; only its timestamp is lost.
-            ModRuntime.logger().warn("[Watchtower] Support compose timestamp not recorded: {}", e.getMessage());
+            // A closed storage view throws on use. The bundle is done; only its timestamp is lost.
+            ModRuntime.logger().warn("[WatchTower] Support compose timestamp not recorded: {}", e.getMessage());
         }
     }
 
@@ -224,7 +224,7 @@ public final class SupportComposeRunner {
         try {
             ServerThreadSaves.run("support finish", () -> finishBody(server, state, feedback, outcome, scheduled));
         } catch (IOException e) {
-            ModRuntime.logger().warn("[Watchtower] Support finish failed", e);
+            ModRuntime.logger().warn("[WatchTower] Support finish failed", e);
         }
     }
 
@@ -272,12 +272,12 @@ public final class SupportComposeRunner {
                                 ReportSchedule.toIso(java.time.LocalDateTime.now(ReportSchedule.serverZone()))
                         );
                     } catch (IOException e) {
-                        ModRuntime.logger().warn("[Watchtower] Failed to persist schedule state", e);
+                        ModRuntime.logger().warn("[WatchTower] Failed to persist schedule state", e);
                     }
                 }
             }
             String msg = zip + " (" + ForensicsZipUtil.formatSize(result.sizeBytes()) + ")";
-            ModRuntime.logger().info("[Watchtower] Support compose finished: {}", msg);
+            ModRuntime.logger().info("[WatchTower] Support compose finished: {}", msg);
             feedback.accept("Support bundle: " + msg);
         } else {
             feedback.accept(outcome.message());

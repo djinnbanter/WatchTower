@@ -85,7 +85,7 @@ class ConfigLaunchAdvisorTest {
         return null;
     }
 
-    /** F1: ConfigLaunchAdvisor simulation-distance 9 and 10. */
+    /** ConfigLaunchAdvisor simulation-distance 9 and 10. */
     @Test
     void simulationNineIsFine() {
         JsonObject row = rowOf(auditOf(java.util.Map.of("simulation-distance", "9")), "simulation-distance");

@@ -109,7 +109,7 @@ public final class PerformanceRollupWriter {
             return;
         }
         synchronized (flushLock) {
-            // The CLI writes the same file, so take the cross-process lock too (D15).
+            // The CLI writes the same file, so take the cross-process lock too.
             try (SafeFiles.Lock ignored = SafeFiles.lock(target, LOCK_WAIT)) {
                 writeFile(target, retention, snapshot);
             }
@@ -134,7 +134,7 @@ public final class PerformanceRollupWriter {
     public static void writeFile(Path target, int retentionDays, List<JsonObject> rows) throws IOException {
         JsonObject root = document(retentionDays, rows);
 
-        // Rebuildable from the live history, so no fsync (D-62); the move is still safe.
+        // Rebuildable from the live history, so no fsync; the move is still safe.
         SafeFiles.writeStream(target, out -> {
             try (Writer writer = new OutputStreamWriter(out, StandardCharsets.UTF_8)) {
                 GSON.toJson(root, writer);

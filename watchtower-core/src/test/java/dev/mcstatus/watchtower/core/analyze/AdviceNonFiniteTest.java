@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * R12 T9 fix round 1: a NaN or infinite number reaching an advice bag must not throw. The answer is the frozen
+ * A NaN or infinite number reaching an advice bag must not throw. The answer is the frozen
  * answer, which is what the tree gave before the rules.
  */
 class AdviceNonFiniteTest {

@@ -25,9 +25,9 @@ import java.util.regex.Pattern;
  * Fingerprint: {@code {rule_id_or_failure_kind}|{stall_or_primary_or_-}|{by}|{top_transformer_mods_csv}}.
  * The third part, {@code by}, is the first of the listed mods (the top suspect) when there are any, and the
  * exception class only when the row names no mod.
- * The first part is the row's {@code rule_id} when it has one, else its {@code failure_kind} (rows saved before R10).
+ * The first part is the row's {@code rule_id} when it has one, else its {@code failure_kind} (older saved rows).
  *
- * <p>Groups crash summaries for the Crashes inbox (G-12). Cap: merge to ≤12 groups when possible;
+ * <p>Groups crash summaries for the Crashes inbox. Cap: merge to ≤12 groups when possible;
  * if still &gt;15 after same-kind merges, fold across kinds into {@code other|other|-|-}.
  */
 public final class CrashFingerprintGrouper {
@@ -113,7 +113,7 @@ public final class CrashFingerprintGrouper {
 
     /**
      * The id of the rule that decided this crash: {@code rule_id}, or {@code matched_rule_id} on a row saved
-     * before R10. Null when neither is set. The old key is only read here; no writer produces it.
+     * by older versions. Null when neither is set. The old key is only read here; no writer produces it.
      */
     static String ruleIdOf(JsonObject row) {
         if (row == null) {

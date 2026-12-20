@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * G4 root cause: the fast crash scan wrote crash rows with no review flag, so a reviewed newest crash was
+ * The old bug: the fast crash scan wrote crash rows with no review flag, so a reviewed newest crash was
  * taken as the newest unreviewed one (the restart card named the wrong crash time).
  * The scan write must stamp {@code acknowledged} and {@code latest_unreviewed} like the ack and reconcile writes do.
  */
@@ -83,7 +83,7 @@ class ScanWritesCrashAckFlagsTest {
                 .get("acknowledged").getAsBoolean());
     }
 
-    /** I1: the fast scan lists files missing from the fingerprint ledger first, so row 0 is not the newest. */
+    /** The fast scan lists files missing from the fingerprint ledger first, so row 0 is not the newest. */
     @Test
     void newestUnreviewedWinsWhenTheScanListsAnOlderUnledgeredCrashFirst() throws Exception {
         Path server = Files.createDirectories(tmp.resolve("server3"));
@@ -111,7 +111,7 @@ class ScanWritesCrashAckFlagsTest {
                         .getEpochSecond());
     }
 
-    /** I2: an ack that lands between the scan's ack read and its save must not be overwritten by stale flags. */
+    /** An ack that lands between the scan's ack read and its save must not be overwritten by stale flags. */
     @Test
     void anAckThatLandsMidScanIsNotLost() throws Exception {
         Path server = Files.createDirectories(tmp.resolve("server4"));

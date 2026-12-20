@@ -45,7 +45,7 @@ public final class PerformanceDashboardBuilder {
         String win = window != null && !window.isBlank() ? window : "7d";
         int hours = PerformanceInsightEngine.windowToHours(win);
         PerformanceInsightEngine.WindowSplit split = PerformanceInsightEngine.splitWindowRows(allRows, hours, now);
-        // The running server's meta, so the insight rules see its version and loader (R15b spec 5.9).
+        // The running server's meta, so the insight rules see its version and loader.
         JsonObject meta = context != null ? context.meta() : null;
         List<JsonObject> current = sortRows(split.current);
         List<JsonObject> prior = sortRows(split.prior);
@@ -146,7 +146,7 @@ public final class PerformanceDashboardBuilder {
             JsonArray insightsArr = out.has("insights") && out.get("insights").isJsonArray()
                     ? out.getAsJsonArray("insights") : new JsonArray();
             DiskIoLagAlign.appendToInsights(insightsArr, diskAlign);
-            // The card takes its place in the severity order (R14 Q3); the sort is stable.
+            // The card takes its place in the severity order; the sort is stable.
             out.add("insights", PerformanceInsightEngine.sortBySeverity(insightsArr));
             JsonArray corr = out.has("correlations") && out.get("correlations").isJsonArray()
                     ? out.getAsJsonArray("correlations") : new JsonArray();

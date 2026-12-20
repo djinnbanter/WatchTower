@@ -28,7 +28,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** MN1 B1 item 1: the full scan reads the fatal-line and mod-list lists of the live book, not the jar's own. */
+/** The full scan reads the fatal-line and mod-list lists of the live book, not the jar's own. */
 class LogScannerActiveBookTest {
 
     @BeforeEach

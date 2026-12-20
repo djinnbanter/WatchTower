@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Today's Java answer for the report's mod and security rows (R15b task 10): a known backdoor mod, mod update or
+ * Today's Java answer for the report's mod and security rows: a known backdoor mod, mod update or
  * compat conflicts, and severe mod problems from the mod log advice. It is used only when no rulebook can decide an
  * id (a broken or missing book, a time-out, a stall, the budget). The conditions are the ones {@code FactsBuilder}
  * raised these rows with before they moved into rules, read from the report bag. A fact that is absent makes its
@@ -17,9 +17,9 @@ import java.util.Set;
  *
  * <p>The report asks for these rows at three points, in this order: the backdoor scan ({@link #SECURITY_IDS}), the
  * conflicts in the mod recommendations ({@link #CONFLICT_IDS}), and the severe mod problems ({@link #LOAD_IDS}). The
- * backdoor row is one row for all flagged mods, with the first flag's sentence (first wins, ruling D27). A severe
- * problem is critical when the first one's category rank is 5 or more; that 5 has no limit key (ruling D25). A
- * conflict is a warning when a crash or a failed start confirms one of them, else info (LL4 G10).
+ * backdoor row is one row for all flagged mods, with the first flag's sentence (first wins). A severe
+ * problem is critical when the first one's category rank is 5 or more; that 5 has no limit key. A
+ * conflict is a warning when a crash or a failed start confirms one of them, else info.
  */
 public final class ReportModFrozen {
 
@@ -46,7 +46,7 @@ public final class ReportModFrozen {
     public static final Set<String> FACTS = Set.of(SEVERE_COUNT, FIRST_SEVERE_RANK, UPDATE_CONFLICT_COUNT,
             UPDATE_CONFLICT_CONFIRMED, BACKDOOR_COUNT);
 
-    /** A severe problem whose category rank is at least this is critical (no limit key, D25). */
+    /** A severe problem whose category rank is at least this is critical (no limit key). */
     public static final int CRITICAL_RANK = 5;
 
     private ReportModFrozen() {

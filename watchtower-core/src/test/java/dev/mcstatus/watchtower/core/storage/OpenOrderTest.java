@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R51 T3b: lock, then check, then backup, then migrate. Old-version files are built here, not checked in. */
+/** Lock, then check, then backup, then migrate. Old-version files are built here, not checked in. */
 class OpenOrderTest {
 
     @TempDir
@@ -143,7 +143,7 @@ class OpenOrderTest {
 
     @Test
     void heldLockRefusesAtOnceAndFreshBeatWaitIs12s() throws Exception {
-        // D-70: a held OS lock refuses at once; only a fresh heartbeat with a free lock waits, for 12 s
+        // A held OS lock refuses at once; only a fresh heartbeat with a free lock waits, for 12 s
         assertEquals(12_000L, SqliteLockFile.Timing.DEFAULT.waitMaxMs());
         Files.createDirectories(wt());
         SqliteLockFile holder = SqliteLockFile.tryAcquire(wt().resolve(WatchtowerFiles.DATABASE_LOCK_FILENAME));
@@ -180,7 +180,7 @@ class OpenOrderTest {
         assertTrue(o.notice().contains("PID " + other.pid()), o.notice());
     }
 
-    /** D15 / D-69: a check that runs out of time is "unknown"; the database still opens and takes writes. */
+    /** A check that runs out of time is "unknown"; the database still opens and takes writes. */
     @Test
     void quickCheckTimeoutIsUnknownAndWritesContinue() throws Exception {
         SqliteEngine.CheckRunner endless = s -> {
@@ -215,7 +215,7 @@ class OpenOrderTest {
         assertTrue(name.matches("pre-migrate-1-3-\\d{8}-\\d{6}\\.db"), name);
         assertEquals(1, userVersionOf(backups.get(0)), "the copy is the old version");
         assertEquals("v1-original", markerOf(backups.get(0)));
-        // D18: not a migration-backup folder entry
+        // Not a migration-backup folder entry
         assertFalse(Files.exists(wt().resolve(".migration-backup")));
         closeOpened(o);
 
@@ -278,7 +278,7 @@ class OpenOrderTest {
     @Test
     void backupRenameFailureRefusesMigrationAndKeepsOriginal() throws Exception {
         makeVersionOne();
-        // a non-empty folder sits where the backup would land, so the final rename cannot succeed (D17)
+        // a non-empty folder sits where the backup would land, so the final rename cannot succeed
         Path blocker = backupsDir().resolve("pre-migrate-1-3-20261115-100000.db");
         Files.createDirectories(blocker);
         Files.writeString(blocker.resolve("keep.txt"), "x");
@@ -318,7 +318,7 @@ class OpenOrderTest {
         assertTrue(preMigrateBackups().isEmpty());
     }
 
-    /** D-68 supersedes the plan's "open read-only": a newer database is refused and WatchTower runs from memory. */
+    /** This supersedes the plan's "open read-only": a newer database is refused and WatchTower runs from memory. */
     @Test
     void newerSchemaRefusedNeverDowngraded() throws Exception {
         StorageHandles.Opened first = open(req());
@@ -341,7 +341,7 @@ class OpenOrderTest {
         assertEquals(99, userVersionOf(db()), "never downgraded");
     }
 
-    /** I3: a failure at step 3 undoes step 2 too, so the file stays at its original version. */
+    /** A failure at step 3 undoes step 2 too, so the file stays at its original version. */
     @Test
     void failureAtStepThreeLeavesVersionOneAndNoStepTwoTables() throws Exception {
         makeVersionOne();
@@ -369,7 +369,7 @@ class OpenOrderTest {
         assertEquals("v1-original", markerOf(backups.get(0)));
     }
 
-    /** I5: the admin sets how many backups stay. */
+    /** The admin sets how many backups stay. */
     @Test
     void keepCountComesFromTheRequest() throws Exception {
         for (int i = 0; i < 4; i++) {

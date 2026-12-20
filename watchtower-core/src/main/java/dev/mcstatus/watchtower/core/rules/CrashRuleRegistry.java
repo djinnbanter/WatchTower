@@ -46,10 +46,6 @@ public final class CrashRuleRegistry {
 
     private static final Logger LOG = Logger.getLogger(CrashRuleRegistry.class.getName());
 
-    /** Where the built-in YAML packs used to live. Nothing reads it any more. */
-    @Deprecated
-    public static final String BUILTIN_PREFIX = "builtin-rules/";
-
     private static final String BUILTIN_PACK_ID = "builtin";
     private static final String BUILTIN_PACK_NAME = "WatchTower builtin crash rules";
     private static final String BUILTIN_SOURCE = "classpath:rulebook/builtin.json.gz";
@@ -81,7 +77,7 @@ public final class CrashRuleRegistry {
 
     /**
      * The same rules with their regex time-out counts at zero. The log counts carry over, so a rule that keeps
-     * timing out still logs once and then every 100th time. Nothing calls this since R57 T9 (the kind path keeps
+     * timing out still logs once and then every 100th time. Nothing calls this now (the kind path keeps
      * its registry while a rule is paused), and it does not go through the {@link Carry}. Kept for now.
      */
     CrashRuleRegistry refreshed() {
@@ -157,10 +153,10 @@ public final class CrashRuleRegistry {
      * the built-in book and merges the official copy and switches from disk itself. A running server hands its
      * live service to {@link #load(Path, boolean, RulebookService)} instead.
      *
-     * <p>Each load here makes new rule objects, so crash rule strikes and pauses start clean (ruling D15). Only a
+     * <p>Each load here makes new rule objects, so crash rule strikes and pauses start clean. Only a
      * load from a live service carries them over (see {@code Carry}).
      *
-     * <p>This form has no keys, so an official copy on disk is refused and the built-in book runs (ruling D19). A
+     * <p>This form has no keys, so an official copy on disk is refused and the built-in book runs. A
      * caller that should see a signed official copy uses {@link #load(Path, boolean, List)}.
      */
     public static CrashRuleRegistry load(Path serverDir, boolean loadBuiltin) {
@@ -168,8 +164,8 @@ public final class CrashRuleRegistry {
     }
 
     /**
-     * Same, and checks the official copy against its signature with {@code publicKeys}, as boot does (ruling D25,
-     * D30). Null or empty keys refuse the copy. Production passes {@link
+     * Same, and checks the official copy against its signature with {@code publicKeys}, as boot does.
+     * Null or empty keys refuse the copy. Production passes {@link
      * dev.mcstatus.watchtower.core.rulebook.RulebookKeys#fromClasspath()}.
      */
     public static CrashRuleRegistry load(Path serverDir, boolean loadBuiltin, List<byte[]> publicKeys) {
@@ -177,8 +173,8 @@ public final class CrashRuleRegistry {
     }
 
     /**
-     * Same, and checks the official copy's WatchTower range against {@code jarVersion}, as the main load does (R15
-     * D9, D18, D33). A null or blank version skips that check; out of range, the built-in book runs.
+     * Same, and checks the official copy's WatchTower range against {@code jarVersion}, as the main load does.
+     * A null or blank version skips that check; out of range, the built-in book runs.
      */
     public static CrashRuleRegistry load(Path serverDir, boolean loadBuiltin, List<byte[]> publicKeys,
                                          String jarVersion) {
@@ -258,7 +254,7 @@ public final class CrashRuleRegistry {
 
     /**
      * The conf limits the source service was given by {@link RulebookService#useConf}, as conf lines, so the crash
-     * engine resolves every limit the same way (tidy-up :346). Only limits matter to crash rules: the group
+     * engine resolves every limit the same way. Only limits matter to crash rules: the group
      * switches skip crash rules. Null when the source has not read a conf, so the crash engine has not either.
      * A registry is loaded again on each scan, so a conf edit reaches crash rules on the next one.
      */
@@ -290,13 +286,13 @@ public final class CrashRuleRegistry {
         if (serverDir == null) {
             return builtin;
         }
-        // The keyed load checks the official copy's signature (D25) and its WatchTower range (D33), as boot does.
+        // The keyed load checks the official copy's signature and its WatchTower range, as boot does.
         LoadedSources sources = RulebookSources.load(serverDir, null, jarVersion, publicKeys);
         StateStore state;
         try {
             state = StorageHandles.stateStore(WatchtowerFiles.state(serverDir));
         } catch (StorageStoppedException stopped) {
-            // The world is stopping: no saved switches to read and no store to build (D26). The official
+            // The world is stopping: no saved switches to read and no store to build. The official
             // rules still merge in; a null store reads as "no switches", as an unreadable store always did.
             state = null;
         }
@@ -379,7 +375,7 @@ public final class CrashRuleRegistry {
     }
 
     /**
-     * Keeps each crash rule's strikes and pause across loads (maintainer ruling Q1(b), R57). The strike state
+     * Keeps each crash rule's strikes and pause across loads. The strike state
      * lives on the {@link Rule} object, so a load gives back the object of the last load when the rule's engine
      * id and the SHA-256 of its source are the same. A changed rule has a new hash, so it gets a new object and
      * starts clean. A rule the load no longer has is dropped here, and its state goes with the object.

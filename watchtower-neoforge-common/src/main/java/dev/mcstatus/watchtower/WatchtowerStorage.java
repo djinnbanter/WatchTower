@@ -82,15 +82,15 @@ import java.util.function.LongSupplier;
  */
 public final class WatchtowerStorage {
 
-    /** Name of the threads the handle's factory makes (D20); the core default names them {@code watchtower-storage-N}. */
+    /** Name of the threads the handle's factory makes; the core default names them {@code watchtower-storage-N}. */
     static final String HANDLE_THREAD_NAME = "watchtower-storage-db";
 
-    /** The plain factory every handle made here holds (D12): daemon platform threads from {@code JobExecutorFactory.real()}. */
+    /** The plain factory every handle made here holds: daemon platform threads from {@code JobExecutorFactory.real()}. */
     private static final java.util.concurrent.ThreadFactory HANDLE_THREADS =
             body -> JobExecutorFactory.real().newThread(HANDLE_THREAD_NAME, body).thread();
 
     /**
-     * The one place this class makes (or finds) the storage handle for a world (D20). Every path goes through it:
+     * The one place this class makes (or finds) the storage handle for a world. Every path goes through it:
      * normal open, rebind to memory and the boot entry into degraded mode. The first call for a directory makes the
      * handle with {@link #HANDLE_THREADS}; later calls return that handle, so the factory cannot be lost to a call
      * that did not pass one.
@@ -100,9 +100,9 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * The storage handle for a world, made here with {@link #HANDLE_THREADS} if it does not exist yet (D20, D27).
+     * The storage handle for a world, made here with {@link #HANDLE_THREADS} if it does not exist yet.
      * {@code ServerContext.storage()} answers with this. After a close and before a new open it answers with the
-     * closed handle, which refuses every call, and never makes a fresh JSON handle (D33).
+     * closed handle, which refuses every call, and never makes a fresh JSON handle.
      */
     public static StorageHandle handle(Path serverDir) {
         if (StorageHandles.find(serverDir).isEmpty()) {
@@ -114,7 +114,7 @@ public final class WatchtowerStorage {
         return openHandle(serverDir);
     }
 
-    /** Issues copy (sprint 29a). The reason is one plain sentence that ends in a full stop. */
+    /** Issues copy. The reason is one plain sentence that ends in a full stop. */
     static final String IMPORT_FAILED_COPY = "WatchTower could not move its records into the database, so it is"
             + " still using JSON files. Nothing was lost. %s";
     static final String EXPORT_FAILED_COPY = "WatchTower could not copy its records back to JSON files, so it is"
@@ -152,7 +152,7 @@ public final class WatchtowerStorage {
     static volatile Function<SqliteOpenRequest, StorageOpenResult> engineOpenForTest;
 
     /**
-     * Test seam: runs with a store's name ("the ops data", "state", ...) just before the degraded switch copies
+     * Test seam: runs with a store's name ("the ops data", "state",...) just before the degraded switch copies
      * that store into memory, so a test can make one copy fail. Null in production.
      */
     static volatile java.util.function.Consumer<String> beforeCopyForTest;
@@ -206,7 +206,7 @@ public final class WatchtowerStorage {
         return reasonFor(serverDir, why, message, -1L);
     }
 
-    /** As above; {@code holderPid} names the process holding the database lock, or is -1 when unknown (D-70). */
+    /** As above; {@code holderPid} names the process holding the database lock, or is -1 when unknown. */
     static String reasonFor(Path serverDir, SqliteStartException.Reason why, String message, long holderPid) {
         return hidePaths(serverDir, SqlitePath.reasonSentence(why, message, holderPid));
     }
@@ -231,7 +231,7 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * Sets the handle's engine kind from where the open ended up, on every route out of it (D29): MEMORY when the
+     * Sets the handle's engine kind from where the open ended up, on every route out of it: MEMORY when the
      * world is degraded (refused, damaged, locked, newer database, failed open), SQLITE when the engine is open,
      * JSON otherwise. Set on purpose, so JSON is a choice and not only the handle's default.
      */
@@ -374,7 +374,7 @@ public final class WatchtowerStorage {
         } catch (IOException ignored) {
             // only a store handed over to memory refuses, and a fresh lookup here never returns one
         } catch (RuntimeException stopped) {
-            // an empty slot in a SQLite or memory world refuses (R65 T10); the open itself stays good
+            // an empty slot in a SQLite or memory world refuses; the open itself stays good
             log.warn("Could not write the storage recovery line to the audit log: {}", stopped.getMessage());
         }
     }
@@ -423,7 +423,7 @@ public final class WatchtowerStorage {
         return startRulebook(serverDir, log, (String) null);
     }
 
-    /** Same, checking the official copy's WatchTower range against {@code jarVersion} (R15 D9; null skips it). */
+    /** Same, checking the official copy's WatchTower range against {@code jarVersion} (null skips it). */
     public static RulebookService startRulebook(Path serverDir, Logger log, String jarVersion) {
         return startRulebook(serverDir, log, RulebookService::builtinResourceStream, jarVersion);
     }
@@ -439,12 +439,12 @@ public final class WatchtowerStorage {
                 dev.mcstatus.watchtower.core.rulebook.RulebookKeys.fromClasspath());
     }
 
-    /** Same, on {@code clock}'s date for alias expiry (ruling D31): a seam for a test to pin the day. */
+    /** Same, on {@code clock}'s date for alias expiry: a seam for a test to pin the day. */
     static RulebookService startRulebook(Path serverDir, Logger log, java.time.Clock clock) {
         return startRulebook(serverDir, log, RulebookService::builtinResourceStream, clock);
     }
 
-    /** Same, with the built-in bundle read from {@code bundle}, on {@code clock}'s date (ruling D31). */
+    /** Same, with the built-in bundle read from {@code bundle}, on {@code clock}'s date. */
     static RulebookService startRulebook(Path serverDir, Logger log, RulebookService.BundleSource bundle,
                                          java.time.Clock clock) {
         return startRulebook(serverDir, log, bundle, null,
@@ -452,7 +452,7 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * Same, with the public keys the official copy's signature is checked against (R15 T13, D19). Production passes
+     * Same, with the public keys the official copy's signature is checked against. Production passes
      * the jar's keys through the form above; a test passes the keys it signed its copy with.
      */
     static RulebookService startRulebook(Path serverDir, Logger log, RulebookService.BundleSource bundle,
@@ -461,7 +461,7 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * Same, with the clock whose date decides whether a book's aliases have expired (ruling D14, D31), at boot and
+     * Same, with the clock whose date decides whether a book's aliases have expired, at boot and
      * on every later book change. Production passes {@code Clock.systemUTC()}; a test pins a fixed clock.
      */
     static RulebookService startRulebook(Path serverDir, Logger log, RulebookService.BundleSource bundle,
@@ -503,7 +503,7 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * The one-time R44 issue key carry, in its own step: the live passes use the new keys whatever book is
+     * The one-time issue key carry, in its own step: the live passes use the new keys whatever book is
      * installed, so a rulebook that cannot be built must not leave the saved history on the old keys.
      */
     private static void carryIssueKeys(Path serverDir, Logger log) {
@@ -519,7 +519,7 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * The one-time R11 issue id carry. It runs after the R44 key carry, so a join row is already grouped and a
+     * The one-time issue id carry. It runs after the issue key carry, so a join row is already grouped and a
      * mod id already unranked when the old ids move to the rule ids. Its own step, for the same reason.
      */
     private static void carryIssueIds(Path serverDir, Logger log) {
@@ -542,7 +542,7 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * Names the conf entries that still hold an issue id which moved in R11. It runs only on the boot where the
+     * Names the conf entries that still hold an issue id which moved to a rule id. It runs only on the boot where the
      * carry moved something, and lists key names only, never their values. The regex key is named only when the
      * regex matches the old id of at least one carried row. WatchTower still honours the old ids, and it never
      * edits watchtower.conf.
@@ -600,13 +600,13 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * Stores stay bound after close; waits for the writer's finish, longer if a job hangs (tidy-up). While
+     * Stores stay bound after close; waits for the writer's finish, longer if a job hangs. While
      * degraded the in-memory stores stay bound too, so a save that outlives the stop lands in memory and never in
-     * a JSON file (spec 4.11, Ruling 44). The next {@link #open} unbinds them through {@code boundServerDir}, so a
-     * second start in the same JVM still begins clean (A15).
+     * a JSON file. The next {@link #open} unbinds them through {@code boundServerDir}, so a
+     * second start in the same JVM still begins clean.
      */
     public static void close() {
-        // First, before any store stops: a reload migration still queued must never write after this (round 5).
+        // First, before any store stops: a reload migration still queued must never write after this .
         RulebookRuntime.stopMigrations(5_000);
         SqliteEngine held;
         Stores heldStores;
@@ -644,7 +644,7 @@ public final class WatchtowerStorage {
     }
 
     /**
-     * The one way into degraded mode (spec 4.1). The first call sets the health state, logs {@code detail} once and
+     * The one way into degraded mode. The first call sets the health state, logs {@code detail} once and
      * rebinds the six record holders to memory: copies of the open stores while an engine runs, empty stores on a
      * boot entry. Later calls do nothing. The holders stay bound until the next {@link #open}.
      */
@@ -655,7 +655,7 @@ public final class WatchtowerStorage {
     private static void enterDegraded(Path serverDir, StorageHealth.Cause cause, Instant since, String detail,
             Stores running) {
         synchronized (SWITCH_LOCK) {
-            // The handle holds the one health record (D29). No world known yet: nothing to record on, and a
+            // The handle holds the one health record. No world known yet: nothing to record on, and a
             // throwaway record still lets the first call log its line.
             Path known = serverDir != null ? serverDir : confServerDir;
             StorageHealth record = known != null ? openHandle(known).health() : new StorageHealth();
@@ -685,7 +685,7 @@ public final class WatchtowerStorage {
      * Copies each open store to memory and rebinds its holder straight after its copy. State goes first, so the
      * ops counter, which counts through the state store, keeps counting from the copied value. Each holder has its
      * own guard: a copy that fails binds an empty memory store for that holder and logs one line, and the holders
-     * after it are still switched (Ruling 45).
+     * after it are still switched.
      */
     private static void rebindToMemory(Path serverDir, Stores running) {
         StorageHandle handle = openHandle(serverDir);
@@ -874,7 +874,7 @@ public final class WatchtowerStorage {
                     return null;
                 }
             // a database that is already there and a migration-backup folder mean an earlier import got as far as
-            // moving files, so an open failure goes to degraded mode (Q1) and the key stays for the next boot
+            // moving files, so an open failure goes to degraded mode and the key stays for the next boot
             } else if (!result.isOpen() && importPending
                     && !(dbExisted && Files.isDirectory(root.resolve(".migration-backup")))
                     && result.reason() != SqliteStartException.Reason.INTEGRITY_FAILED
@@ -897,7 +897,7 @@ public final class WatchtowerStorage {
                             StorageHealth.describe(e));
                 }
                 if (engine.quickCheckTimedOut()) {
-                    // D15: the database is open and takes writes; only its health is unknown
+                    // The database is open and takes writes; only its health is unknown
                     // log only: Settings > Storage shows the calm line (health "unknown"), never an Issues row
                     log.warn(StorageOpenSentences.healthUnknown());
                 }
@@ -908,7 +908,7 @@ public final class WatchtowerStorage {
                     engine.attachWriter(writer);
                     Stores opened = new Stores();
                     try {
-                        // the kind says SQLITE before the first bind: a reader in the window throws, never makes JSON (R65 T10)
+                        // the kind says SQLITE before the first bind: a reader in the window throws, never makes JSON
                         openHandle(serverDir).engine(StorageHandle.Engine.SQLITE, engine);
                         opened.ops = SqliteOpsStore.open(writer, WatchtowerFiles.state(serverDir));
                         opened.ops.setSubmitTimeoutMs(writerTimeoutMs);
@@ -941,7 +941,7 @@ public final class WatchtowerStorage {
                             // a stop that throws must not skip the memory branch below
                         }
                         if (dbExisted) {
-                            // spec Q1: a world that already has a database never goes back to JSON, whichever
+                            // A world that already has a database never goes back to JSON, whichever
                             // store failed. It keeps watching from memory.
                             try {
                                 engine.releaseAfterWriter(false);
@@ -976,7 +976,7 @@ public final class WatchtowerStorage {
                         if (!dbExisted) {
                             throw backupFailure;
                         }
-                        // spec Q1: the stores are already bound; copy them to memory, then let go. Never JSON.
+                        // The stores are already bound; copy them to memory, then let go. Never JSON.
                         enterDegraded(serverDir, StorageHealth.Cause.STOPPED_SAVING, Instant.now(),
                                 StorageOpenSentences.openFailed(StorageHealth.describe(backupFailure))
                                         + SAVES_NOTHING + " until a restart." + RECOVER,
@@ -1035,7 +1035,7 @@ public final class WatchtowerStorage {
                 enterDegraded(serverDir, StorageHealth.Cause.STOPPED_SAVING, Instant.now(),
                         openFailureReason(result) + SAVES_NOTHING + " until a restart.", null);
             } else if (dbExisted) {
-                // spec Q1: a server that already moved to the database never goes back to JSON on an open failure
+                // A server that already moved to the database never goes back to JSON on an open failure
                 enterDegraded(serverDir, StorageHealth.Cause.STOPPED_SAVING, Instant.now(),
                         openFailureReason(result) + SAVES_NOTHING + " until a restart." + RECOVER, null);
             } else {
@@ -1186,7 +1186,7 @@ public final class WatchtowerStorage {
                         log.warn("WatchTower could not read these files and left them in the watchtower folder: {}.",
                                 names);
                     }
-                    // the records are in the database now (spec 5.6): nothing below may send the server back to JSON
+                    // the records are in the database now: nothing below may send the server back to JSON
                     afterCommit(serverDir, done.skipped(), log);
                     return;
                 }

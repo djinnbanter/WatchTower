@@ -114,7 +114,7 @@ public final class ModsDeepJobScheduler {
             JsonObject deep = ModsDeepAnalyzer.analyze(serverDir, config, trigger);
             LAST_STATUS.set(deep.deepCopy());
             OpsCacheWriter.applyModsDeep(StorageHandles.opsStoreForServer(server.serverDirectory()), deep);
-            ModRuntime.logger().info("[Watchtower] Mods deep ({}) status={}", trigger,
+            ModRuntime.logger().info("[WatchTower] Mods deep ({}) status={}", trigger,
                     deep.has("status") ? deep.get("status").getAsString() : "?");
         } catch (Exception e) {
             JsonObject err = new JsonObject();
@@ -122,7 +122,7 @@ public final class ModsDeepJobScheduler {
             err.addProperty("trigger", trigger);
             err.addProperty("reason", e.getMessage() != null ? e.getMessage() : e.toString());
             LAST_STATUS.set(err);
-            ModRuntime.logger().warn("[Watchtower] Mods deep failed: {}", e.toString());
+            ModRuntime.logger().warn("[WatchTower] Mods deep failed: {}", e.toString());
         }
     }
 

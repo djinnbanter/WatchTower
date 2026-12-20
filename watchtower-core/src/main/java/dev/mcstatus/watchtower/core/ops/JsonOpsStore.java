@@ -22,7 +22,7 @@ public final class JsonOpsStore implements OpsStore {
     /** Pretty printing, and no serializeNulls: null members stay out of the file. */
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    /** The CLI and the server both write this file: one process at a time reads, changes and writes it (D15). */
+    /** The CLI and the server both write this file: one process at a time reads, changes and writes it. */
     private static final Duration LOCK_WAIT = Duration.ofSeconds(10);
 
     private final Path opsCachePath;
@@ -77,7 +77,7 @@ public final class JsonOpsStore implements OpsStore {
         writeRaw(opsCachePath, doc);
     }
 
-    /** The caller holds the path lock and {@link SafeFiles#lock}. Ops cache stays {@link Durability#SYNC} (D-62, D17). */
+    /** The caller holds the path lock and {@link SafeFiles#lock}. Ops cache stays {@link Durability#SYNC}. */
     static void writeUnlocked(Path opsCachePath, JsonObject doc) throws IOException {
         OpsCacheReader.checkWritable(opsCachePath);
         writeRaw(opsCachePath, doc);

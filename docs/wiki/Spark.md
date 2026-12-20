@@ -2,7 +2,7 @@
 
 The **Spark** page, in the **Triage** group, reads a saved Spark profile and turns it into plain evidence about what is using server time. It is for an admin who has seen lag and wants proof of the cause.
 
-Spark itself is a separate, optional mod. WatchTower does not install it and does not need it to run. The deeper Spark views are in alpha, and the page says so. To capture and open a profile, follow [[Using-Spark-with-Watchtower]].
+Spark itself is a separate, optional mod. WatchTower does not install it and does not need it to run. The deeper Spark views are in alpha, and the page says so. To capture and open a profile, follow [[Using-Spark-with-WatchTower]].
 
 ## When to open it
 
@@ -74,7 +74,7 @@ See [[Configuration]] for the full list.
 
 ## Related
 
-- [[Using-Spark-with-Watchtower]]
+- [[Using-Spark-with-WatchTower]]
 - [[Live-Charts]]
 - [[Issues]]
 - [[World-Pressure]]

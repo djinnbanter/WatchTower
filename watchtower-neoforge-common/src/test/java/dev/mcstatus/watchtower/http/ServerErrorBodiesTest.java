@@ -34,7 +34,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * T9b G (maintainer ruling 13 Dec): a 5xx answer never carries the exception text. The browser gets a stable code and a
+ * A 5xx answer never carries the exception text. The browser gets a stable code and a
  * plain sentence from the rulebook, and the detail goes to the server log. 4xx validation messages are left as they are.
  */
 class ServerErrorBodiesTest {

@@ -1,6 +1,6 @@
 import type { WireModsLogLines } from '../../api/wire.gen';
 
-/** GET /api/mods/log-lines (beta.5 task 1.2). */
+/** GET /api/mods/log-lines. */
 export type ModLogLines = WireModsLogLines;
 export type ModLogLine = WireModsLogLines['lines'][number];
 

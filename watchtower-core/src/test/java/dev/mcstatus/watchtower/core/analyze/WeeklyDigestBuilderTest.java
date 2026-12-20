@@ -172,7 +172,7 @@ class WeeklyDigestBuilderTest {
     }
 
 
-    // ---- wording pins: the disk and performance lines, piece by piece
+    // wording pins: the disk and performance lines, piece by piece
 
     private static JsonObject lineFor(String area, String disk, String perf) {
         JsonObject ops = new JsonObject();

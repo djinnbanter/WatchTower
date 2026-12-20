@@ -173,12 +173,12 @@ class SupportComposerTest {
         String brief = BriefWriter.writeBrief(facts);
         assertTrue(brief.contains("open 0 critical / 1 warning"), brief);
         assertTrue(brief.contains("reviewed 1 critical / 0 warning"), brief);
-        assertTrue(brief.contains("not Overview scorecard grade"), brief);
+        assertTrue(brief.contains("The Overview scorecard grade is separate"), brief);
     }
 
     @Test
     void shouldOmitHangForBudgetUsesHardOnly() {
-        // Small budgets (not SOFT_BUDGET_BYTES) — brief says avoid multi-MiB fixtures
+        // Small budgets (not SOFT_BUDGET_BYTES): brief says avoid multi-MiB fixtures
         SupportEvidenceCollector.BudgetState softPast = new SupportEvidenceCollector.BudgetState(
                 100_000 + 10,
                 100_000,

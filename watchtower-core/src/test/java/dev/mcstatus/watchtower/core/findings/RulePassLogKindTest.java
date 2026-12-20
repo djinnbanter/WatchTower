@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T9 fix round: a failed insight rule pass logs its own line, with its own once-flag. A fault in the advice pass
+ * A failed insight rule pass logs its own line, with its own once-flag. A fault in the advice pass
  * must not silence the insight log, and the other way round.
  */
 class RulePassLogKindTest {

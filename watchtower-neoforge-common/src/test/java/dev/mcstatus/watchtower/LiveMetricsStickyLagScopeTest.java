@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 /**
- * R15b task 21 (spec 5.9, D46): the live sticky-lag hook asks the engine for the running server, with the scope
+ * The live sticky-lag hook asks the engine for the running server, with the scope
  * {@code RuleCards.scopeOf} gives. The hook itself reads only {@code sticky_lag}; this pins that the analysis it
  * gets is the one a narrowed rule shapes, on its own server only.
  */

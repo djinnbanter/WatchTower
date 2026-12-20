@@ -5,7 +5,7 @@
  * `mod_issues.entries[]` row) carries `reason_kind`, `reason`, `verdict` and
  * `reasons[]`. This module only reads those fields into one stable card shape,
  * counts them and groups them. It holds no wording of its own except the fallback
- * labels for rows saved before beta.3.
+ * labels for rows saved by older versions.
  *
  * Public API (keep stable):
  *   readExplainerCards(rows)     raw rows -> ExplainerCard[] (one per mod, worst first)
@@ -179,7 +179,7 @@ export function trueFileCount(card: Pick<ExplainerCard, 'files'>): number {
 }
 
 /**
- * Read one raw row. Rows saved before beta.3 have no verdict: the dashboard falls back to
+ * Read one raw row. Rows saved by older versions have no verdict: the dashboard falls back to
  * "worth a look" (or "needs action" when the row is critical) and uses the stored explanation.
  */
 export function readExplainerCard(raw: Record<string, unknown>): ExplainerCard | undefined {

@@ -8,7 +8,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
 
-/** The player count in the staging document: no key when no source knows it (B1). */
+/** The player count in the staging document: no key when no source knows it. */
 class StagingBuilderTest {
 
     @Test

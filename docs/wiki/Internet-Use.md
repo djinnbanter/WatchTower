@@ -10,8 +10,8 @@ Every other call stays off until the owner turns it on. With **Modrinth lookup**
 
 ## Turn a call on
 
-- **Dashboard:** **Settings → Internet use**. The setup wizard offers each call as well.
-- **Conf file:** set the key from the Switch column in `watchtower/watchtower.conf`. See [[Configuration]].
+- In the dashboard, open **Settings → Internet use**. The setup wizard offers each call as well.
+- In the conf file, set the key from the Switch column in `watchtower/watchtower.conf`. See [[Configuration]].
 
 Player heads are fetched by your server, so the browser never contacts a third party for them. Mod pictures are different. When Modrinth lookup is on, your browser loads a mod's pictures itself: the icon from `cdn.modrinth.com`, and the pictures in its description from whatever https address the mod page uses (Modrinth's own image server, imgur, GitHub and others). Those sites see your browser's address. Videos on a mod page are shown as links and never play in the page. With lookup off, none of these pictures load. When Modrinth does not know a jar's file hash, WatchTower also sends the mod's id to try a match by name.
 

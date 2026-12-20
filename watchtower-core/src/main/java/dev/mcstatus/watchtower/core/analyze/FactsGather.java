@@ -41,7 +41,7 @@ public final class FactsGather {
     /**
      * {@code crashBook} is the live rulebook service the crash rules come from. Null means no live service
      * (unit tests): the registry then reads the built-in book and the server's local rules itself. The same
-     * service rides on {@link GatheredInputs#rulebook()} to the report issue seam (R15b D5).
+     * service rides on {@link GatheredInputs#rulebook()} to the report issue seam.
      */
     public static GatheredInputs gather(JsonObject stagingIn, Instant now, LimitResolver limits,
                                         dev.mcstatus.watchtower.core.rulebook.RulebookService crashBook) {

@@ -35,7 +35,7 @@
   --rail-w: 248px;
   --radius: 3px;
 
-  /* Spacing scale (P2). Pages and the kit read these; no one-off paddings. */
+  /* Spacing scale. Pages and the kit read these; no one-off paddings. */
   --sp-gutter: 40px;
   --sp-panel-x: 24px;
   --sp-head-top: 22px;

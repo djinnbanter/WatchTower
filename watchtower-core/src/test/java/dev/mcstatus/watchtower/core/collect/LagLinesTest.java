@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R11 T16: one lag-line list; each scanner filters it and counts what it counted at HEAD. */
+/** One lag-line list; each scanner filters it and counts what it counted at HEAD. */
 class LagLinesTest {
 
     // HEAD's patterns, copied from LogPatterns and the two scanners at 9974503.
@@ -157,7 +157,7 @@ class LagLinesTest {
         staging.add("minecraft", new JsonObject());
         staging.add("optional", new JsonObject());
         LogScanner.scanLogs(serverDir.toString(), staging, 0, ReportConfig.builder().build());
-        // LL5 Task 9 (Seam 4): only the WARN "Can't keep up" line is counted; the other three stay as lag evidence.
+        // Only the WARN "Can't keep up" line is counted; the other three stay as lag evidence.
         assertEquals(1, staging.getAsJsonObject("minecraft").get("cant_keep_up_count").getAsInt());
         assertEquals(4, staging.getAsJsonObject("minecraft").getAsJsonArray("tick_lag_evidence").size());
 
@@ -193,7 +193,7 @@ class LagLinesTest {
 
     @Test
     void scanItemsSurviveWhenThereIsNoBothItem() {
-        // T16: a list with only scan items keeps them and gains the built-in lines, so lag counting still runs.
+        // A list with only scan items keeps them and gains the built-in lines, so lag counting still runs.
         LogLagLines lines = LogLagLines.of(List.of("scan contains only the scanner"));
         assertTrue(lines.countedByScan("x only the scanner x"), "the valid scan item is kept");
         assertFalse(lines.countedByTail("x only the scanner x"));
@@ -240,7 +240,7 @@ class LagLinesTest {
         assertTrue(lines.countedByTail("x".repeat(100) + "ZZTAIL"));
     }
 
-    // LL5 Task 9 (Seam 4, 5089513227): one "Can't keep up!" line and four watchdog lines count 1, not 5, and the
+    // One "Can't keep up!" line and four watchdog lines count 1, not 5, and the
     // watchdog lines stay as tick-lag evidence. A chat line that quotes the words is not counted anywhere.
     @Test
     void cantKeepUpCountIsSeparateFromWatchdogEvidence() throws IOException {
@@ -276,7 +276,7 @@ class LagLinesTest {
         assertEquals(1, tickLagEvents, "the tail counts the one WARN line, not the chat line");
     }
 
-    // RFC gap 15 (R16): a "Can't keep up" line of 300 s or more is a frozen VM, not a slow server. It counts nowhere, and a
+    // RFC gap 15: a "Can't keep up" line of 300 s or more is a frozen VM, not a slow server. It counts nowhere, and a
     // 10-digit-or-longer number must not throw.
     private void hugeStallScan(String name, String... lagLines) throws IOException {
         Path serverDir = Files.createDirectories(temp.resolve(name));
@@ -332,7 +332,7 @@ class LagLinesTest {
         assertEquals(299999, mc.get("worst_tick_lag_ms").getAsInt());
     }
 
-    // LL3 task 9 (M2): the lag lines the scanners use come from the live book; builtin() stays the jar's list.
+    // The lag lines the scanners use come from the live book; builtin() stays the jar's list.
     @Test
     void activeListsFollowBookSwap() {
         var base = RulebookService.builtinBook();

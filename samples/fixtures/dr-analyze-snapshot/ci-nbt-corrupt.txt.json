@@ -1,8 +1,8 @@
 {
- "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — World or chunk NBT data looks corrupt (ZLIB/EOF while loading). Restore the affected region from a backup.\n    → Stop the server and copy the whole world folder. Then find the file name in the lines around the error. If it is a region file (.mca), restore that file from a backup. If it is under playerdata, restore only that player's file. If it is level.dat, use level.dat_old.\n    → If you have no backup, removing a bad region file makes the game rebuild that area, and builds in it are lost.\n    → Check disk health; ZLIB/EOF errors often mean incomplete writes.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): nbt-corrupt.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "brief": "WatchTower DR: 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z: World or chunk NBT data looks corrupt (ZLIB/EOF while loading). Restore the affected region from a backup.\n    → Stop the server and copy the whole world folder. Then find the file name in the lines around the error. If it is a region file (.mca), restore that file from a backup. If it is under playerdata, restore only that player's file. If it is level.dat, use level.dat_old.\n    → If you have no backup, removing a bad region file makes the game rebuild that area, and builds in it are lost.\n    → Check disk health; ZLIB/EOF errors often mean incomplete writes.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): nbt-corrupt.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
  "facts": {
   "collection_warnings": [
-   "No log files found — add logs/latest.log for best results."
+   "No log files found. Add logs/latest.log for best results."
   ],
   "events": [
    {
@@ -36,7 +36,7 @@
   ],
   "meta": {
    "collection_warnings": [
-    "No log files found — add logs/latest.log for best results."
+    "No log files found. Add logs/latest.log for best results."
    ],
    "engine": "dr-browser",
    "engine_version": "0.1.0",
@@ -123,6 +123,6 @@
   }
  },
  "warnings": [
-  "No log files found — add logs/latest.log for best results."
+  "No log files found. Add logs/latest.log for best results."
  ]
 }

@@ -95,12 +95,11 @@ class BuiltinCreateRuleEndToEndTest {
     }
 
     @Test
-    void builtinRuleKeepsItsOldDescriptionAndPrefixConstant() {
+    void builtinRuleKeepsItsOldDescription() {
         CrashRuleRegistry reg = CrashRuleRegistry.load(null, true);
         CrashRuleRegistry.ResolvedRule rr = reg.findRule("builtin", NEW_ID);
         assertNotNull(rr);
         assertEquals("Create contraption ContinuousOBBCollider null mf.axis (G-02)", rr.rule().description());
-        assertEquals("builtin-rules/", CrashRuleRegistry.BUILTIN_PREFIX);
     }
 
     @Test

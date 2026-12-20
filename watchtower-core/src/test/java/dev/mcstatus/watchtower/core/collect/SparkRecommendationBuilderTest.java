@@ -282,7 +282,7 @@ class SparkRecommendationBuilderTest {
         context.addProperty("mspt_max_1m", 180.0);
         context.addProperty("mspt_max_5m", 5021.0);
         profile.add("context", context);
-        // B3: the grade reads the worst tick inside the capture, so the stall has to be in the timeline.
+        // The grade reads the worst tick inside the capture, so the stall has to be in the timeline.
         JsonArray windows = new JsonArray();
         windows.add(windowRow(19.8, 180, 1000, 2000));
         windows.add(windowRow(19.0, 5021, 1000, 2000));

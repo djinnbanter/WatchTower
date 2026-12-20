@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R53 T4 fix round 2 (maintainer: "Read last report"): the live scheduler also reads
+ * The live scheduler also reads
  * {@code facts.optional.crafty_commands} from the newest report, through the report store both engines implement.
  */
 class PanelKillFromLatestReportTest {

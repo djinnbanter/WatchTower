@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * G4 jar boot: the newest crash was reviewed, an older one was not. The fast crash scan writes no per-row ack
+ * The newest crash was reviewed, an older one was not. The fast crash scan writes no per-row ack
  * flags, so the card and the crash teaser must name the newest unreviewed crash, not the newest crash.
  */
 class CrashTldrUnreviewedTest {

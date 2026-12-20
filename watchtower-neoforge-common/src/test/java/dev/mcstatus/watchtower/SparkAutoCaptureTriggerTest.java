@@ -41,7 +41,7 @@ class SparkAutoCaptureTriggerTest {
     TestJobExecutors exec;
     Jobs jobs;
 
-    // R49 T4b: the trigger runs on Jobs. The test executor and an inline, bound server thread replace polling
+    // The trigger runs on Jobs. The test executor and an inline, bound server thread replace polling
     // with sleeps; the assertions are the same.
     @BeforeEach
     void setUp() throws Exception {
@@ -351,7 +351,6 @@ class SparkAutoCaptureTriggerTest {
                 "no .sparkprofile in this test server");
     }
 
-    // --- Fix round 1 (D9 M3, M4, M5) ---
 
     @Test
     void alreadyRunningReplyAfterTheFallbackNeverStopsSpark() throws Exception {
@@ -371,7 +370,7 @@ class SparkAutoCaptureTriggerTest {
         assertEquals("skipped", incident("inc-slow").getAsJsonObject("spark_auto_capture").get("status").getAsString());
     }
 
-    /** R51 T5c (D31): a capture holds its ops store for minutes, so it must hold the handle's view, not a raw store. */
+    /** A capture holds its ops store for minutes, so it must hold the handle's view, not a raw store. */
     @Test
     void aCaptureQueuedBeforeARebindWritesItsFailureToMemory() throws Exception {
         dev.mcstatus.watchtower.core.storage.StorageHandle handle =
@@ -387,7 +386,7 @@ class SparkAutoCaptureTriggerTest {
             FakeServer server = new FakeServer(temp, true);
             Files.writeString(incidentsDir.resolve("inc-rb.json"),
                     "{\"id\":\"inc-rb\",\"severity\":\"critical\",\"mspt\":100,\"tps\":10}");
-            // A memory world keeps its incidents in memory: an empty slot refuses there (R65 T10 fix), so the
+            // A memory world keeps its incidents in memory: an empty slot refuses there, so the
             // incident the capture reads lives in a memory store, as it does after a real switch to memory.
             handle.install(dev.mcstatus.watchtower.core.storage.SwappableStores.Kind.INCIDENTS,
                     dev.mcstatus.watchtower.core.incident.InMemoryIncidentStore.seeded(

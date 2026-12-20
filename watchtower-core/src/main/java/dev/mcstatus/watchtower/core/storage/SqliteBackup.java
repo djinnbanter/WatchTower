@@ -25,7 +25,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * Database backups (spec 4.7). Each backup is a {@code VACUUM INTO} a temporary file on its own short read-only
+ * Database backups. Each backup is a {@code VACUUM INTO} a temporary file on its own short read-only
  * connection, then an atomic move. It never runs on the writer or the Server thread. The daily thread checks
  * every ten minutes; a clean stop asks for one more through {@link #cleanStopBackup}.
  */
@@ -108,7 +108,7 @@ public final class SqliteBackup {
 
     /**
      * Stops the daily job. A Jobs stop interrupts a copy in progress; the copy goes to a temp file, so the old
-     * file stays and the temp is removed (I5). Waits a short while so the engine is not released under a copy.
+     * file stays and the temp is removed. Waits a short while so the engine is not released under a copy.
      */
     public synchronized void stop() {
         stopping = true;
@@ -242,7 +242,7 @@ public final class SqliteBackup {
     }
 
     /**
-     * The backup taken before a migration (spec 3.2, D17). Copies the database with {@code VACUUM INTO} on a
+     * The backup taken before a migration. Copies the database with {@code VACUUM INTO} on a
      * short read-only connection into {@code backupsDir/pre-migrate-<from>-<to>-<time>.db}, then moves it into
      * place with {@link dev.mcstatus.watchtower.core.fs.SafeFiles#move}, and keeps the newest
      * {@code keep}. The free-space rule counts the {@code -wal} file too. A leftover {@code pre-migrate-*.tmp}

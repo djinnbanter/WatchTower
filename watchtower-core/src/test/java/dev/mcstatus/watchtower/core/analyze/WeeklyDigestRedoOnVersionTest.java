@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Beta.4 task 1.1: the newest digest is made again when the jar or rulebook version changed. */
+/** The newest digest is made again when the jar or rulebook version changed. */
 class WeeklyDigestRedoOnVersionTest {
 
     private static final Instant NOW = Instant.parse("2026-12-15T12:00:00Z");
@@ -74,7 +74,7 @@ class WeeklyDigestRedoOnVersionTest {
         JsonObject entry = build(null, "1.0.0-beta.4", "2026.12.16");
         assertFalse(WeeklyDigestBuilder.madeByOlder(entry, "1.0.0-beta.4", "2026.12.16"));
         assertTrue(WeeklyDigestBuilder.madeByOlder(entry, "1.0.0-beta.5", "2026.12.16"));
-        assertTrue(WeeklyDigestBuilder.madeByOlder(entry, "1.0.0-beta.4", "2026.12.17"));
+        assertTrue(WeeklyDigestBuilder.madeByOlder(entry, "1.0.0-beta.4", "2026.12.18"));
     }
 
     @Test

@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * R15b task 21 (spec 5.9, D19, D46): the running server's scope reaches the insight rules through the real core
+ * The running server's scope reaches the insight rules through the real core
  * callers. An installed rule narrowed by {@code applies_to} to one Minecraft version and loader raises the idle
  * card to critical on that server, and is skipped on any other.
  */

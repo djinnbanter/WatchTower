@@ -77,7 +77,7 @@ public final class DiskIoLagAlign {
         }
     }
 
-    /** Today's answer, frozen: a card at {@code warning} from five co-occurring minutes, else no card. Goes with the Java audit (R15). */
+    /** Today's answer, frozen: a card at {@code warning} from five co-occurring minutes, else no card. Goes with the Java audit. */
     public static AdviceDecision frozen(Counts counts) {
         if (counts == null || !counts.sawReading() || counts.coOccur() < MIN_CO_OCCUR_MINUTES) {
             return AdviceDecision.none();
@@ -119,7 +119,7 @@ public final class DiskIoLagAlign {
         insight.addProperty("severity", severity);
         insight.addProperty("title", RulebookText.say("text.insight.disk_title", RulebookText.values()));
         insight.addProperty("summary", sentence);
-        // The Desk reads "detail" and "tab"; "summary" stays for older readers (R14 Q3).
+        // The Desk reads "detail" and "tab"; "summary" stays for older readers.
         insight.addProperty("detail", sentence);
         insight.addProperty("tab", "performance");
         insight.addProperty("co_occur_minutes", counts.coOccur());

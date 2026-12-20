@@ -41,7 +41,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15b task 10: the report's mod and security rows (a known backdoor mod, mod update or compat conflicts, severe mod
+ * The report's mod and security rows (a known backdoor mod, mod update or compat conflicts, severe mod
  * problems) come from {@code window: report} rules. On a grid around each limit and with each fact absent, the
  * built-in rules give the same row or no row, and the same severity, as today's Java ({@link ReportModFrozen}), and
  * never through the fallback. {@code FactsBuilder} still gives the stored rows: one backdoor row for all flagged
@@ -57,7 +57,7 @@ class ReportModRulesTest {
     @TempDir
     Path temp;
 
-    // ------------------------------------------------------------------ the grid
+    // the grid
 
     private static List<Object> of(Object... values) {
         List<Object> out = new ArrayList<>();
@@ -150,7 +150,7 @@ class ReportModRulesTest {
         assertTrue(rows.values().stream().mapToInt(Integer::intValue).sum() < points, "the grid has no-row points");
         // Built-in criticals stay critical (D4 caps local rules only).
         assertEquals(Set.of("critical"), severities.get(ReportModFrozen.BACKDOOR));
-        // Was warning only. LL4 G10: info unless a crash or a failed start confirms a conflict.
+        // Was warning only. Info unless a crash or a failed start confirms a conflict.
         assertEquals(Set.of("warning", "info"), severities.get(ReportModFrozen.UPDATE_CONFLICT));
         assertEquals(Set.of("critical", "warning"), severities.get(ReportModFrozen.LOAD_FAILED));
     }
@@ -170,7 +170,7 @@ class ReportModRulesTest {
         assertEquals(List.of(), asked.asked, "the frozen answer is never asked while the built-in book decides");
     }
 
-    // ------------------------------------------------------------------ FactsBuilder rows
+    // FactsBuilder rows
 
     private static List<RulebookGoldenRecorder.GoldenCase> stagingCases() throws IOException {
         return RulebookGoldenRecorder.loadManifest(RulebookGoldenRecorder.fixturesRoot()).stream()
@@ -265,16 +265,16 @@ class ReportModRulesTest {
             message = rec.has("action_detail") ? rec.get("action_detail").getAsString()
                     : rec.has("fix") ? rec.get("fix").getAsString() : "Mod version or compat conflict detected.";
         } else {
-            message = conflicts.size() + " mod update or compat conflicts — see Mods tab for actions.";
+            message = conflicts.size() + " mod update or compat conflicts. See Mods tab for actions.";
         }
         boolean confirmed = conflicts.stream().anyMatch(r -> "mod_load_failed".equals(r.get("category").getAsString()));
         return List.of(row(ReportModFrozen.UPDATE_CONFLICT, message, confirmed ? "warning" : "info"));
     }
 
     private static final String BACKDOOR_IRLANDA =
-            "Mod 'irlandacore' is a known creative-mode backdoor — remove it from mods/ immediately.";
+            "Mod 'irlandacore' is a known creative-mode backdoor. Remove it from mods/ immediately.";
 
-    /** The steps of a log line about a failed load and about a missing listed file (LL4 task 14). */
+    /** The steps of a log line about a failed load and about a missing listed file. */
     private static final String LOAD_STEPS = "Back up the server first. Then read the line and the lines under it in latest.log. "
             + "They may name a mod that is missing or a version that does not fit. "
             + "Check that each mod is made for your Minecraft and NeoForge versions.";
@@ -330,7 +330,7 @@ class ReportModRulesTest {
             assertEquals(List.of(row(backdoor, BACKDOOR_IRLANDA, "critical")),
                     modRows(facts(variant(List.of("create", "irlandacore", "fakebackdoor"), null), twoFlags)));
             assertEquals(List.of(row(backdoor,
-                            "Mod 'fakebackdoor' is a known creative-mode backdoor — remove it from mods/ immediately.",
+                            "Mod 'fakebackdoor' is a known creative-mode backdoor. Remove it from mods/ immediately.",
                             "critical")),
                     modRows(facts(variant(List.of("create", "fakebackdoor"), null), twoFlags)));
 
@@ -369,7 +369,7 @@ class ReportModRulesTest {
                     "[{\"mod_id\":\"badmod\",\"total\":9,\"by_category\":{\"mod_load_failed\":9}},"
                             + "{\"mod_id\":\"othermod\",\"total\":5,\"by_category\":{\"mod_load_failed\":5}}]"), LIMITS);
             assertEquals(List.of(row(ReportModFrozen.UPDATE_CONFLICT,
-                    "2 mod update or compat conflicts — see Mods tab for actions.", "warning")),
+                    "2 mod update or compat conflicts. See Mods tab for actions.", "warning")),
                     headConflictRow(many));
             assertEquals(headConflictRow(many), modRows(many).subList(0, 1));
 
@@ -405,7 +405,7 @@ class ReportModRulesTest {
         return limits;
     }
 
-    // ------------------------------------------------------------------ the fact list (D34)
+    // the fact list
 
     private static List<Facts> sampleBags() {
         List<Facts> bags = new ArrayList<>();
@@ -478,7 +478,7 @@ class ReportModRulesTest {
         assertTrue(none.get(ReportModFrozen.FIRST_SEVERE_RANK).isEmpty());
     }
 
-    // ------------------------------------------------------------------ local rules
+    // local rules
 
     /** A local book holding one rule, at the path its id names ({@code issue.<group>.<name>}). */
     private RulebookService withLocal(String id, String yaml) throws IOException {
@@ -531,7 +531,7 @@ class ReportModRulesTest {
         }
     }
 
-    /** D4: an admin's rule that takes over the backdoor id is capped at warning; the sentence stays Java's. */
+    /** An admin's rule that takes over the backdoor id is capped at warning; the sentence stays Java's. */
     @Test
     void localBackdoorRuleCappedAtWarning() throws Exception {
         RulebookService service = withLocal("issue.security.backdoor-mod", """

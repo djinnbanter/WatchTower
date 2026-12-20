@@ -227,14 +227,14 @@ class ModResolverTest {
         assertEquals("modb", r.resolveFrame("com.examplemod.compat.Y", Set.of("examplemod", "modb"), idx));
     }
 
-    // Final fix I1: a logger word that is an installed library names that library; frames still do not.
+    // A logger word that is an installed library names that library; frames still do not.
     @Test
     void resolveWordInstalledLibraryNamesIt() {
         assertEquals("examplelib", r.resolveWord("examplelib", Set.of("examplelib", "examplemod")));
         assertNull(r.resolveFrame("com.examplelib.X", Set.of("examplelib")));
     }
 
-    // Final fix I2: spaces and hyphens fold to _, then a separator-free match against one installed id.
+    // Spaces and hyphens fold to _, then a separator-free match against one installed id.
     @Test
     void resolveWordFoldsSpacesAndHyphens() {
         assertEquals("example_mod", r.resolveWord("Example Mod", Set.of("example_mod")));
@@ -249,7 +249,7 @@ class ModResolverTest {
         assertEquals("examplemod", r.resolveWord("examplemod", Set.of("example_mod", "examplemod")));
     }
 
-    // Final fix M2: a dotted logger may name its mod by segment 0, only when nothing else fits.
+    // A dotted logger may name its mod by segment 0, only when nothing else fits.
     @Test
     void loggerSegmentZeroNamesAnInstalledMod() {
         assertEquals("examplemod", r.resolveLoggerFrame("examplemod.core.Thing", Set.of("examplemod")));

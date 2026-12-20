@@ -29,9 +29,9 @@ import java.util.function.BooleanSupplier;
 import java.time.Clock;
 
 /**
- * The one lookup from a server directory to its {@link StorageHandle} (D-72).
+ * The one lookup from a server directory to its {@link StorageHandle}.
  *
- * <p>The key is {@code serverDir.toAbsolutePath().normalize()} (D16). A second {@link #of} on the same key
+ * <p>The key is {@code serverDir.toAbsolutePath().normalize()}. A second {@link #of} on the same key
  * returns the handle that is already there and never makes a second one. A second world is a second key and a
  * second handle. {@link StorageHandle#close} removes the key.
  *
@@ -39,7 +39,7 @@ import java.time.Clock;
  * {@code IncidentStores}, {@code ReportStores}, {@code SnapshotStores}, {@code MetricsStores}) still exist as thin
  * delegates of the handle. Main code that still calls one is listed, with a reason, in {@code NoStaticStoresArchTest}.
  *
- * <p><b>When a world is stopped (D34).</b> Two shapes, one rule:
+ * <p><b>When a world is stopped.</b> Two shapes, one rule:
  * <ul>
  *   <li>A view that is held or returned ({@code ops()}, {@code reportStore}, {@code snapshotStore},
  *       {@code incidentStore}, {@code rollupSource}, {@code stateView}) throws an unchecked
@@ -64,7 +64,7 @@ public final class StorageHandles {
     /**
      * Every file or folder a closed handle owned (all seven kinds), to that handle. Set by {@link #remove}, cleared by
      * {@link #of} when a new handle for the same world is made. A record lookup for such a path gets the closed handle's
-     * view, which refuses, instead of a fresh JSON store (D33).
+     * view, which refuses, instead of a fresh JSON store.
      */
     private static final Map<String, StorageHandle> CLOSED_BY_PATH = new ConcurrentHashMap<>();
     /** The one registry for a bind no handle owns (tests, ad-hoc paths): {@code kind|path} to the store. */
@@ -105,7 +105,7 @@ public final class StorageHandles {
             OWNERS.get(Kind.REPORTS).put(key(WatchtowerFiles.reportDir(dir)), made);
             OWNERS.get(Kind.SNAPSHOTS).put(key(WatchtowerFiles.root(dir)), made);
             OWNERS.get(Kind.ROLLUPS).put(key(WatchtowerFiles.performanceRollups(dir)), made);
-            // A standalone binding for a path this handle now owns must not come back when it closes (M4).
+            // A standalone binding for a path this handle now owns must not come back when it closes.
             for (Kind kind : Kind.values()) {
                 for (Map.Entry<String, StorageHandle> e : OWNERS.get(kind).entrySet()) {
                     if (e.getValue() == made) {
@@ -113,7 +113,7 @@ public final class StorageHandles {
                     }
                 }
             }
-            // Last: a lookup between the two steps finds the new owner or the tombstone, never neither (M3).
+            // Last: a lookup between the two steps finds the new owner or the tombstone, never neither.
             CLOSED_STATE.remove(key(WatchtowerFiles.state(dir)));
             CLOSED_BY_PATH.values().removeIf(h -> h != made && h.key().equals(k));
             return made;
@@ -122,7 +122,7 @@ public final class StorageHandles {
 
     /**
      * What {@link #open} produced. {@code engine} is null in memory mode (the open failed; {@code failure} says why).
-     * A database made by a newer WatchTower is refused (D-68): memory mode with a notice, never opened read-only.
+     * A database made by a newer WatchTower is refused: memory mode with a notice, never opened read-only.
      * {@code notice} is the plain sentence for the dashboard when the open failed, or null. A start-up check that
      * ran out of time is not a notice: it is {@link #healthNote} on Settings > Storage only.
      */
@@ -155,7 +155,7 @@ public final class StorageHandles {
             return engine == null;
         }
 
-        /** True when the open-time check ran out of time (D15): the database is open and writable, health unknown. */
+        /** True when the open-time check ran out of time: the database is open and writable, health unknown. */
         public boolean healthUnknown() {
             return engine != null && engine.quickCheckTimedOut();
         }
@@ -189,7 +189,7 @@ public final class StorageHandles {
     }
 
     /**
-     * Opens the database for {@code req} in the order of spec 3.2 (lock, check, backup, migrate) and returns the
+     * Opens the database for {@code req} in this order (lock, check, backup, migrate) and returns the
      * handle with the outcome. A failed open binds memory stores to the handle and returns the reason and a
      * notice; it never throws and never writes a JSON substitute. The mod layer wires the SQLite stores and the
      * writer into the handle; {@code onServerThread} is kept for that.
@@ -218,14 +218,14 @@ public final class StorageHandles {
         return new Opened(handle, engine, notice, null, SqliteLockFile.UNKNOWN_PID);
     }
 
-    /** The handle for {@code serverDir} if it was closed and no new one was made since, else empty. D33. */
+    /** The handle for {@code serverDir} if it was closed and no new one was made since, else empty. */
     public static Optional<StorageHandle> closed(Path serverDir) {
         Objects.requireNonNull(serverDir, "serverDir");
         StorageHandle gone = CLOSED_BY_PATH.get(key(WatchtowerFiles.state(serverDir)));
         return Optional.ofNullable(gone);
     }
 
-    /** The open handle for {@code serverDir}, else the closed one (D33), else empty. Never makes one. */
+    /** The open handle for {@code serverDir}, else the closed one, else empty. Never makes one. */
     public static Optional<StorageHandle> existing(Path serverDir) {
         Optional<StorageHandle> open = find(serverDir);
         return open.isPresent() ? open : closed(serverDir);
@@ -345,15 +345,15 @@ public final class StorageHandles {
     }
 
     /**
-     * The state store for {@code statePath}, for the state helpers that keep a Path API (D26).
+     * The state store for {@code statePath}, for the state helpers that keep a Path API.
      * <ul>
      *   <li>A handle owns the path and its state slot is bound: the store installed now. Callers ask on every
-     *       call and never keep it (D31), so a call after a rebind to memory reaches the memory store.</li>
+     *       call and never keep it, so a call after a rebind to memory reaches the memory store.</li>
      *   <li>The handle was closed and no new one was made for the same world, or a database or memory world has
      *       its state slot emptied (the stop is under way): refuses with {@link StorageStoppedException}. It never
-     *       builds a JSON store in a stopped world (M9, M-A).</li>
+     *       builds a JSON store in a stopped world.</li>
      *   <li>Otherwise (a path no handle owns, a JSON world whose slot is still unbound, or a path bound through a
-     *       registry): what {@code StateStores.at} gives. That registry call stays here for good (D36).</li>
+     *       registry): what {@code StateStores.at} gives. That registry call stays here for good.</li>
      * </ul>
      */
     public static StateStore stateStore(Path statePath) throws StorageStoppedException {
@@ -369,25 +369,25 @@ public final class StorageHandles {
             }
             if (owner.isBound(Kind.STATE)) {
                 // The store installed now, as StateStores.at gave it. Not held past one helper call: the next call
-                // asks again, so it follows a rebind (D31). A write that outlives a stop lands on this store, not on
-                // a closed view, which keeps StateManager.batch's stop handling (D21) as it was.
+                // asks again, so it follows a rebind. A write that outlives a stop lands on this store, not on
+                // a closed view, which keeps StateManager.batch's stop handling as it was.
                 return StateStore.class.cast(owner.current(Kind.STATE));
             }
             if (owner.engine() != StorageHandle.Engine.JSON) {
-                throw stopped(); // a database or memory world with its state slot emptied is stopping (M-A)
+                throw stopped(); // a database or memory world with its state slot emptied is stopping
             }
         }
         return StateStores.at(statePath);
     }
 
     /**
-     * The record lookups below are what the record readers use in place of the path-keyed registries (R51 T5b).
+     * The record lookups below are what the record readers use in place of the path-keyed registries.
      * <ul>
      *   <li>A handle owns the path and is open: the handle's stable view of that kind. A caller that keeps it across
-     *       a rebind to memory keeps working, and its next call reaches the memory store (D31).</li>
+     *       a rebind to memory keeps working, and its next call reaches the memory store.</li>
      *   <li>The handle was closed and no new one was made for the world: the closed handle's view, which refuses
-     *       every call. It never makes a fresh JSON store in a stopped world (D33).</li>
-     *   <li>No handle ever owned the path: what the registry gives, as before. That fallback stays (D36).</li>
+     *       every call. It never makes a fresh JSON store in a stopped world.</li>
+     *   <li>No handle ever owned the path: what the registry gives, as before. That fallback stays.</li>
      * </ul>
      */
     public static OpsStore opsStore(Path opsFile, Path statePath) {
@@ -401,7 +401,7 @@ public final class StorageHandles {
                 if (statePath != null && key(statePath).equals(key(WatchtowerFiles.state(owner.serverDir())))) {
                     return owner.ops();
                 }
-                // No counter (D35): a view that takes the no-counter twin of the slot's store on every call, so it
+                // No counter: a view that takes the no-counter twin of the slot's store on every call, so it
                 // follows a rebind too. Another state file still gets the registry's store.
                 if (statePath == null) {
                     return noCounterView(owner, opsFile);
@@ -468,7 +468,7 @@ public final class StorageHandles {
     }
 
     /**
-     * The state store as the handle's stable view, for a holder that keeps it across calls (D31). Closed world: the
+     * The state store as the handle's stable view, for a holder that keeps it across calls. Closed world: the
      * view refuses. No handle ever owned the path: what {@code StateStores.at} gives. A one-shot reader that can
      * handle an IOException uses {@link #stateStore} instead.
      */

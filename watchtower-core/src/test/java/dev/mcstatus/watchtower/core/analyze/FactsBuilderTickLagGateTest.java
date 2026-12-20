@@ -23,7 +23,7 @@ class FactsBuilderTickLagGateTest {
         assertEquals(1, tickLagCount(facts));
     }
 
-    /** LL2 #2: one past "Can't keep up" spike is not slow ticks now, even in a snapshot an older build wrote. */
+    /** One past "Can't keep up" spike is not slow ticks now, even in a snapshot an older build wrote. */
     @Test
     void logEstimateTickTimeIsNotTicksNow() {
         JsonObject staging = staging(1);

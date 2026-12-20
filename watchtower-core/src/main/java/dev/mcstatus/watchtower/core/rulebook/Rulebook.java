@@ -18,7 +18,7 @@ public record Rulebook(String id, String version, List<Rule> rules, Map<String, 
                        Map<String, Source> listSources, Map<String, Source> textSources,
                        Map<String, List<String>> textArgs, FactCatalogue declaredFacts) {
 
-    /** Same as the full form with no declared fact catalogue (sprint R43 added {@code declaredFacts}). */
+    /** Same as the full form with no declared fact catalogue (older callers have no {@code declaredFacts}). */
     public Rulebook(String id, String version, List<Rule> rules, Map<String, Object> limits,
                     Map<String, List<String>> lists, Map<String, String> text, Set<String> factsRead,
                     String minWatchtower, String maxWatchtower,
@@ -29,7 +29,7 @@ public record Rulebook(String id, String version, List<Rule> rules, Map<String, 
                 limitDefs, limitSources, listSources, textSources, textArgs, null);
     }
 
-    /** Same as the full form with no declared text args (sprint R8 added {@code textArgs}). */
+    /** Same as the full form with no declared text args (older callers have no {@code textArgs}). */
     public Rulebook(String id, String version, List<Rule> rules, Map<String, Object> limits,
                     Map<String, List<String>> lists, Map<String, String> text, Set<String> factsRead,
                     String minWatchtower, String maxWatchtower,

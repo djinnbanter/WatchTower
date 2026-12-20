@@ -60,7 +60,7 @@ class StorageConditionTest {
         StorageNotices.set(IMPORT_TEXT);
         List<IssuesLiveRecord> first = merge(List.of());
         StorageNotices.clear();
-        // R44 hold-down: the first clear pass keeps the row open; two clear passes ten minutes apart close it.
+        // The first clear pass keeps the row open; two clear passes ten minutes apart close it.
         List<IssuesLiveRecord> second = merge(first);
         assertEquals(IssuesLiveSchema.STATUS_OPEN, rows(second).get(0).status());
         List<IssuesLiveRecord> third = rows(merge(second, "2026-10-24T12:10:00Z"));

@@ -30,8 +30,8 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * R15b task 13: the three DR bundle report rows are decided by the built-in rules {@code issue.server.crash-loop},
- * {@code issue.crash.report-missing} and {@code issue.mod.set-changed} (spec 5.3, call 5), the same as the old Java
+ * The three DR bundle report rows are decided by the built-in rules {@code issue.server.crash-loop},
+ * {@code issue.crash.report-missing} and {@code issue.mod.set-changed}, the same as the old Java
  * conditions ({@link ReportDrFrozen}) at every grid point, never from the fallback. The rows keep HEAD's fields and
  * sentences byte for byte; only the ids are new.
  */
@@ -50,7 +50,7 @@ class ReportDrRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the grids
+    // the grids
 
     /** null means the fact is absent. */
     private static final Object[] ATTEMPTS = {null, 0, 0.5, 1, 1.5, 2, 3};
@@ -153,7 +153,7 @@ class ReportDrRulesTest {
     }
 
     /**
-     * Ruling D34: each analyzer's {@code REPORT_FACT_NAMES} is what {@code FactSupplyTest} counts as produced, so it
+     * Each analyzer's {@code REPORT_FACT_NAMES} is what {@code FactSupplyTest} counts as produced, so it
      * must be exactly the facts the analyzer puts in its bag: every name is put on some input, and nothing else is.
      */
     @Test
@@ -184,7 +184,7 @@ class ReportDrRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the rows
+    // the rows
 
     private static JsonObject failureLine(int n) {
         JsonObject ev = new JsonObject();
@@ -270,16 +270,16 @@ class ReportDrRulesTest {
         JsonObject facts = crashLoopFacts();
         DrCrashLoopAnalyzer.applyToFacts(facts, THREE, NO_FILES);
         assertEquals("{\"id\":\"issue.server.crash-loop\",\"severity\":\"critical\",\"active\":true,"
-                        + "\"message\":\"3 restart attempts since last successful start — server appears stuck in a crash"
+                        + "\"message\":\"3 restart attempts since last successful start. Server appears stuck in a crash"
                         + " loop. Repeated mod signal: create.\",\"fix\":\"Fix the root cause (often a mod or config from"
                         + " the latest crash/log), then restart once.\",\"fix_steps\":[\"Fix the root cause (often a mod or"
                         + " config from the latest crash/log), then restart once.\"]}",
                 only(facts, DrCrashLoopAnalyzer.CRASH_LOOP_ID).toString());
         assertEquals("{\"id\":\"issue.crash.report-missing\",\"severity\":\"warning\",\"active\":true,"
                         + "\"message\":\"1 restart attempt(s) show failure in logs but no crash report was written.\","
-                        + "\"fix\":\"Check panel/OOM killer logs; crash-reports/ may be empty for hard kills — use bundled"
+                        + "\"fix\":\"Check panel/OOM killer logs; crash-reports/ may be empty for hard kills. Use bundled"
                         + " regular/debug logs.\",\"fix_steps\":[\"Check panel/OOM killer logs; crash-reports/ may be empty"
-                        + " for hard kills — use bundled regular/debug logs.\"],\"evidence\":["
+                        + " for hard kills. Use bundled regular/debug logs.\"],\"evidence\":["
                         + failureLine(2) + "]}",
                 only(facts, DrCrashLoopAnalyzer.REPORT_MISSING_ID).toString());
         assertEquals(2, issues(facts).size());
@@ -295,7 +295,7 @@ class ReportDrRulesTest {
         DrCrashLoopAnalyzer.applyToFacts(two, new DrLogCorrelation.CorrelationResult(List.of(
                 attempt(1, DrLogCorrelation.CorrelationStatus.crash_only, false),
                 attempt(2, DrLogCorrelation.CorrelationStatus.crash_only, false))), NO_FILES);
-        assertEquals("2 restart attempts since last successful start — server appears stuck in a crash loop.",
+        assertEquals("2 restart attempts since last successful start. Server appears stuck in a crash loop.",
                 only(two, DrCrashLoopAnalyzer.CRASH_LOOP_ID).get("message").getAsString());
         assertEquals(1, issues(two).size());
 
@@ -368,7 +368,7 @@ class ReportDrRulesTest {
         JsonObject facts = new JsonObject();
         DrCrashLoopAnalyzer.applyToFacts(facts, two, oneLog);
         assertEquals("{\"id\":\"issue.server.crash-loop\",\"severity\":\"critical\",\"active\":true,"
-                        + "\"message\":\"2 restart attempts since last successful start — server appears stuck in a crash"
+                        + "\"message\":\"2 restart attempts since last successful start. Server appears stuck in a crash"
                         + " loop.\",\"fix\":\"Fix the root cause (often a mod or config from the latest crash/log), then"
                         + " restart once.\",\"fix_steps\":[\"Fix the root cause (often a mod or config from the latest"
                         + " crash/log), then restart once.\"],\"evidence\":[" + failureLine(1)
@@ -381,7 +381,7 @@ class ReportDrRulesTest {
     @Test
     void sentencesByteIdentical() {
         Rulebook book = RulebookService.builtinBook();
-        assertEquals("{attempts} restart attempts since last successful start — server appears stuck in a crash loop.",
+        assertEquals("{attempts} restart attempts since last successful start. Server appears stuck in a crash loop.",
                 book.text().get("text.issue.dr_crash_loop_attempts"));
         assertEquals("Multiple failure signals detected since last successful start.",
                 book.text().get("text.issue.dr_crash_loop_signals"));
@@ -390,7 +390,7 @@ class ReportDrRulesTest {
                 book.text().get("text.issue.dr_crash_loop_fix"));
         assertEquals("{count} restart attempt(s) show failure in logs but no crash report was written.",
                 book.text().get("text.issue.dr_report_missing"));
-        assertEquals("Check panel/OOM killer logs; crash-reports/ may be empty for hard kills — use bundled"
+        assertEquals("Check panel/OOM killer logs; crash-reports/ may be empty for hard kills. Use bundled"
                 + " regular/debug logs.", book.text().get("text.issue.dr_report_missing_fix"));
         assertEquals("Mod set changed since last successful start: {changes}",
                 book.text().get("text.issue.dr_mod_set_changed"));

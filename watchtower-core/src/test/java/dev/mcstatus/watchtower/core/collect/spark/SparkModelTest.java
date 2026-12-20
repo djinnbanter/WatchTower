@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R53 T5: the parsed model. For every Spark fixture the method frames the model sorts and writes out give the same
+ * The parsed model. For every Spark fixture the method frames the model sorts and writes out give the same
  * {@code top_methods}, {@code deep} and {@code threads_other} that {@code SparkParser.toFacts} gave before the split.
  */
 class SparkModelTest {

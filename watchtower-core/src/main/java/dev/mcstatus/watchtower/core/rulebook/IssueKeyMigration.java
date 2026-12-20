@@ -26,7 +26,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * The one-time carry for the R44 key moves: join-clinic rows went from one per player to one per kind and mod
+ * The one-time carry for the key moves: join-clinic rows went from one per player to one per kind and mod
  * set, and mod issue ids lost their rank. Acknowledgements and mutes kept in the state file move from the old
  * keys to the new key (many old keys can land on one new key). Mod rows in the issue history are renamed;
  * a reviewed or muted join row is renamed too, while an open old join row is left for the lifecycle, which

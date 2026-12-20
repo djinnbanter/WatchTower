@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** D2a: the status counts follow the queue the Desk renders, boot, lag peek and crash rows included. */
+/** The status counts follow the queue the Desk renders, boot, lag peek and crash rows included. */
 class StatusQueueCountsTest {
 
     private static JsonArray list() {

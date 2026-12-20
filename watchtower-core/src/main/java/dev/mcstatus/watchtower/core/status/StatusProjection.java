@@ -13,9 +13,8 @@ public final class StatusProjection {
 
     /**
      * The one status every reader shows. Unreviewed crashes make it critical; an empty rollup makes it degraded with
-     * the no_rollup_history reason (G5-3); low-TPS minutes or a high MSPT p95 make it degraded with a reason each;
-     * otherwise healthy. Only live inputs count. The last report's health word is not one of them (maintainer,
-     * 21 Nov: old reports are not used). Open issues feed the count and the worst open severity only.
+     * the no_rollup_history reason; low-TPS minutes or a high MSPT p95 make it degraded with a reason each;
+     * otherwise healthy. Only live inputs count. The last report's health word is not one of them: old reports are not used. Open issues feed the count and the worst open severity only.
      */
     public static Status of(StatusInputs in) {
         List<Status.Reason> reasons = new ArrayList<>();

@@ -33,7 +33,7 @@ public final class DrCrashLoopAnalyzer {
     private static final Pattern FAILURE_LINE = Pattern.compile(
             "(?i)(ERROR|FATAL|Exception|Mod loading has failed|Failed to start|ModLoadingException)");
 
-    /** The report rule ids this analyzer raises (R15b spec 5.3, call 5). */
+    /** The report rule ids this analyzer raises. */
     public static final String CRASH_LOOP_ID = "issue.server.crash-loop";
     public static final String REPORT_MISSING_ID = "issue.crash.report-missing";
 
@@ -73,7 +73,7 @@ public final class DrCrashLoopAnalyzer {
     /**
      * Same, with the rulebook the report runs ({@code null}: the installed one) and its limits ({@code null}: the
      * book's). The rules {@code issue.server.crash-loop} and {@code issue.crash.report-missing} decide whether each
-     * row shows and its severity (R15b spec 5.3, through {@link ReportIssueRules}); the sentences, fix steps and
+     * row shows and its severity (through {@link ReportIssueRules}); the sentences, fix steps and
      * evidence are built here. A local report rule with a new id adds one row with its own summary.
      */
     public static void applyToFacts(

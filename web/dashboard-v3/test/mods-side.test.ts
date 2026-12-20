@@ -1,4 +1,4 @@
-// Beta.5 task 1.3: "Keep on the server" is a protection flag, not a side (maintainer, 15 Dec findings).
+// "Keep on the server" is a protection flag, not a side.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 

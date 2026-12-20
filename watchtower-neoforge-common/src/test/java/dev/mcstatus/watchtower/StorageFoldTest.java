@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5e-3 part 2: health and the per-world facts are held by the world's handle. {@code WatchtowerStorage} keeps
+ * Health and the per-world facts are held by the world's handle. {@code WatchtowerStorage} keeps
  * no copy, so a degrade made through it shows on the handle, and a new open starts with clean facts.
  */
 class StorageFoldTest {

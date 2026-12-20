@@ -11,7 +11,7 @@ public final class StorageTestHooks {
 
     private StorageTestHooks() {}
 
-    // ---- writer ----
+    // writer
 
     public static void closeWriter(SqliteWriter w) throws SQLException, InterruptedException {
         w.closeAndWait();
@@ -109,7 +109,7 @@ public final class StorageTestHooks {
         w.setRollupQueueCap(cap);
     }
 
-    // ---- engine ----
+    // engine
 
     public static StorageOpenResult openWithEndlessCheck(SqliteOpenRequest r) {
         return SqliteEngine.openWithEndlessCheck(r);
@@ -127,7 +127,7 @@ public final class StorageTestHooks {
         e.abandon();
     }
 
-    // ---- backup and health ----
+    // backup and health
 
     /** Takes {@code n} connections from the writer's read pool and keeps them, as busy HTTP readers would. */
     public static java.util.List<java.sql.Connection> holdReadConnections(SqliteWriter w, int n) {

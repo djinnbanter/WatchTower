@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The briefing the Desk showed before sprint R64 task 8b, now sent by the server. */
+/** The briefing the Desk showed before the server sent it, now sent by the server. */
 class ModUpdateBriefingTest {
 
     @AfterEach
@@ -56,11 +56,11 @@ class ModUpdateBriefingTest {
 
         JsonArray big = many(81, "safe");
         big.addAll(rows("breaking", "break", "breaking"));
-        assertEquals("84 newer jars. 3 would break this pack — start there.",
+        assertEquals("84 newer jars. 3 would break this pack. Start there.",
                 ModUpdateBriefing.build(big).get("lead").getAsString());
 
         JsonArray one = rows("breaking");
-        assertEquals("1 newer jar. 1 would break this pack — start there.",
+        assertEquals("1 newer jar. 1 would break this pack. Start there.",
                 ModUpdateBriefing.build(one).get("lead").getAsString());
 
         JsonArray caution = many(10, "safe");

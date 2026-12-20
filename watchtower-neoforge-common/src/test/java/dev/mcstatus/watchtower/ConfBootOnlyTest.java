@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R41 rule 5: the allowed host names and the file-browser roots are read once, when the dashboard binds. A later
+ * The allowed host names and the file-browser roots are read once, when the dashboard binds. A later
  * write of the same keys changes neither the running filter nor the running roots.
  */
 class ConfBootOnlyTest {

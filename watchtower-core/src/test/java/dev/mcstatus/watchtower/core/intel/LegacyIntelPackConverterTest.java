@@ -63,7 +63,7 @@ class LegacyIntelPackConverterTest {
         return !RuleRunner.run(book, facts(name, value), LIMITS, System::nanoTime).findings().isEmpty();
     }
 
-    // ------------------------------------------------------------------ conversion
+    // conversion
 
     @Test
     void issueAndCrashRulesBecomeWordingOnlyRules() {
@@ -109,7 +109,7 @@ class LegacyIntelPackConverterTest {
         }
     }
 
-    // ------------------------------------------------------------------ notices
+    // notices
 
     @Test
     void anUnknownKeyIsANoticeAndTheFileStillLoads() {
@@ -161,7 +161,7 @@ class LegacyIntelPackConverterTest {
         assertTrue(lr.diagnostics().stream().allMatch(d -> d.level() == Diagnostic.Level.NOTICE));
     }
 
-    // ------------------------------------------------------------------ odd shapes never throw
+    // odd shapes never throw
 
     @Test
     void oddJsonShapesNeverThrow() {
@@ -219,7 +219,7 @@ class LegacyIntelPackConverterTest {
         assertDoesNotThrow(() -> LegacyIntelPackConverter.convert(o));
     }
 
-    // ------------------------------------------------------------------ words survive exactly
+    // words survive exactly
 
     @Test
     void wordsSurviveTheRoundTripExactly() {
@@ -232,7 +232,7 @@ class LegacyIntelPackConverterTest {
         assertEquals(in, IntelligencePackCatalog.activeRules());
     }
 
-    // ------------------------------------------------------------------ the live book
+    // the live book
 
     @Test
     void installLeavesOtherRulesInTheLiveBookAndReplacesTheOldPack() {

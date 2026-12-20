@@ -82,7 +82,7 @@ public final class SqliteAuditStore implements AuditStore, dev.mcstatus.watchtow
         return open(writer, RETRY_INTERVAL_MS, null);
     }
 
-    /** As {@link #open(SqliteWriter)}, with the retry running as a job of {@code jobs} (R51 D24). */
+    /** As {@link #open(SqliteWriter)}, with the retry running as a job of {@code jobs}. */
     public static SqliteAuditStore open(SqliteWriter writer,
             dev.mcstatus.watchtower.core.storage.StorageJobs jobs) throws IOException {
         return open(writer, RETRY_INTERVAL_MS, jobs);

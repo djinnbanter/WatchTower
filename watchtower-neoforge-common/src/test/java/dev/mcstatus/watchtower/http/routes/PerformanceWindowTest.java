@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * R45 D15: {@code /api/performance/insights} and {@code /api/performance/dashboard} echo the window they
+ * {@code /api/performance/insights} and {@code /api/performance/dashboard} echo the window they
  * really used, and {@code data_hours} says how many hours of rows the answer can hold.
  */
 class PerformanceWindowTest {

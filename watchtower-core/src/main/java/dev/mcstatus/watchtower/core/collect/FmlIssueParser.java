@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 
 /**
  * Parse NeoForge / FML {@code -- Mod loading issue --} blocks and dependency/conflict banners
- * from log or crash text (CA-18 / G-10).
+ * from log or crash text.
  */
 public final class FmlIssueParser {
 

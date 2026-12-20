@@ -35,7 +35,7 @@ const build = (view: 'findings' | 'mods' | 'timeline' | 'world' | 'technical', e
     ...extra,
   });
 
-// ---------- chunk legend and cells (DeskSpark "fewer / more / over 500") ----------
+// chunk legend and cells (DeskSpark "fewer / more / over 500")
 
 test('chunk legend uses the board words and three swatches', () => {
   assert.deepEqual(
@@ -77,7 +77,7 @@ test('the world grid is 9 by 9 around the busiest chunk and only listed chunks c
   assert.equal(v.world.selectedChunk?.key, '-22,73');
 });
 
-// ---------- timeline strip (DeskSpark "Tick time while profiling") ----------
+// timeline strip (DeskSpark "Tick time while profiling")
 
 const tl = (vals: number[], startSec = 0, step = 10) =>
   vals.map((v, i) => ({
@@ -145,7 +145,7 @@ test('the mock timeline is 25 windows of ten seconds ending at 21:35:24, matchin
   assert.equal(s.aria, 'Tick time every 10 seconds from 21:31:10 to 21:35:24, between 49 and 57 ms.');
 });
 
-// ---------- summary, findings, mods, world, technical ----------
+// summary, findings, mods, world, technical
 
 test('the summary is the board story for the latest profile', () => {
   const v = build('findings');
@@ -256,7 +256,7 @@ test('no Spark board text carries an em or en dash', () => {
   assert.ok(!all.includes('NaN'));
 });
 
-// ---------- the other two board profiles are the same document with their own numbers ----------
+// the other two board profiles are the same document with their own numbers
 
 test('the Thu and Sun variants keep every field the latest profile has, and read through the view', async () => {
   const { applySparkVariant } = await import('../scripts/mock-spark');

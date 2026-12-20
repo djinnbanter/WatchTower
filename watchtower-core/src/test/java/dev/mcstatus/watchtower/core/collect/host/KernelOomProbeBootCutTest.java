@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** R53 T4b: an OOM line older than this boot is history on every source. Fixture: samples/collect/oom-boot-boundary. */
+/** An OOM line older than this boot is history on every source. Fixture: samples/collect/oom-boot-boundary. */
 class KernelOomProbeBootCutTest {
 
     private static final Path FIX = Path.of("..", "samples", "collect", "oom-boot-boundary");

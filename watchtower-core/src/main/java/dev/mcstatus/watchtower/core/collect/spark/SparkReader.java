@@ -28,7 +28,7 @@ import static dev.mcstatus.watchtower.core.collect.spark.SparkModel.*;
 import static dev.mcstatus.watchtower.core.collect.spark.SparkParser.*;
 
 /**
- * R53 T5: the raw read and decode step of the Spark parser. It turns the Spark protobuf (threads, call trees,
+ * The raw read and decode step of the Spark parser. It turns the Spark protobuf (threads, call trees,
  * class and method sources, mod metadata) into the model in {@link SparkModel}. Moved out of {@code SparkParser}
  * without a change of behaviour.
  */

@@ -60,7 +60,7 @@ class ReportConfigTest {
                 ReportConfig.fromMap(Map.of("BACKUP_DIRS", "\"D:\\a, b\",E:\\c")).backupDirs());
     }
 
-    /** R52 T7a (D-87): a server that never set the key gets the new default, off. */
+    /** A server that never set the key gets the new default, off. */
     @Test
     void modMutateOffByDefault() {
         assertFalse(ReportConfig.fromConf(WatchtowerConf.empty(), Map.of()).modMutateEnabled());

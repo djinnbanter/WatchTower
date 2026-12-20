@@ -10,7 +10,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * LL2 lab check: the real error often sits on the lines under "Failure message:" and in "Exception message:", not on the
+ * The real error often sits on the lines under "Failure message:" and in "Exception message:", not on the
  * first line. These tests run synthetic report text through the real parser, so a rule that needs that text is tested
  * the way a crash report reaches it.
  */

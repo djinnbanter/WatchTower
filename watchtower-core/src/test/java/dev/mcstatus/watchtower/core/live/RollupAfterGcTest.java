@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 
-/** R12 T12 fix: the minute row carries the average heap reading taken after the last cleanup. */
+/** The minute row carries the average heap reading taken after the last cleanup. */
 class RollupAfterGcTest {
 
     private static void sample(PerformanceRollupAccumulator acc, Double afterGc) {

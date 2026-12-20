@@ -57,7 +57,7 @@ class DashboardAuthUpgradeFixtureTest {
         assertTrue(store.totpEnabled(owner.id));
         assertFalse(owner.recovery_code_hashes.isEmpty());
         // Secret decrypts with the same key file, which is the part a broken migration would lose.
-        assertNotNull(store.buildOtpAuthUri("Watchtower", owner.id));
+        assertNotNull(store.buildOtpAuthUri("WatchTower", owner.id));
     }
 
     @Test

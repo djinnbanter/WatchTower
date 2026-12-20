@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T9 fix round: every file under {@code rulebook/} and the fact catalogue must be strict UTF-8. A stray Latin-1
+ * Every file under {@code rulebook/} and the fact catalogue must be strict UTF-8. A stray Latin-1
  * byte reads as U+FFFD and ships that way in {@code builtin.json.gz}.
  */
 class RulebookFilesAreUtf8Test {

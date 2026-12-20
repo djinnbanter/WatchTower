@@ -58,7 +58,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R51 T2: one handle per world, swappable store references, rebind to memory for one key only. */
+/** One handle per world, swappable store references, rebind to memory for one key only. */
 class StorageHandleTest {
 
     @TempDir
@@ -381,7 +381,7 @@ class StorageHandleTest {
         try {
             CompletableFuture<Void> batch = parkedBatch(pool, statePath, inBatch, release, failure, runs);
             assertTrue(inBatch.await(5, TimeUnit.SECONDS));
-            // I8: the batch holds the state path lock. The rebind must not need it.
+            // The batch holds the state path lock. The rebind must not need it.
             CompletableFuture.runAsync(() -> h.rebindToMemory(PLAIN), pool).get(5, TimeUnit.SECONDS);
             release.countDown();
             batch.get(10, TimeUnit.SECONDS);
@@ -682,7 +682,7 @@ class StorageHandleTest {
             assertTrue(inCopyWindow.await(5, TimeUnit.SECONDS), "state is copied and not yet swapped");
             assertEquals(1L, h.stateGeneration() % 2, "D22: the generation is odd while the move runs");
             CompletableFuture<Void> batch = plainBatch(pool, statePath, failure, runs);
-            awaitStateWaiters(h, 1); // M1: the batch is asleep in the settle wait, not just late
+            awaitStateWaiters(h, 1); // The batch is asleep in the settle wait, not just late
             assertFalse(batch.isDone(), "D22: a batch that starts inside a move waits for it to settle");
             releaseCopy.countDown();
             rebind.get(10, TimeUnit.SECONDS);
@@ -737,7 +737,7 @@ class StorageHandleTest {
             assertTrue(inCopyWindow.await(5, TimeUnit.SECONDS));
             assertEquals(1L, h.stateGeneration() % 2, "odd while the move runs");
             CompletableFuture<Void> batch = plainBatch(pool, statePath, failure, runs);
-            awaitStateWaiters(h, 1); // M1: the batch is asleep in the settle wait, not just late
+            awaitStateWaiters(h, 1); // The batch is asleep in the settle wait, not just late
             assertFalse(batch.isDone(), "the batch waits for the failing move too");
             releaseCopy.countDown();
             rebind.get(10, TimeUnit.SECONDS);
@@ -771,7 +771,7 @@ class StorageHandleTest {
             long odd = h.stateGeneration();
             assertEquals(1L, odd % 2, "beginMove makes the generation odd");
             CompletableFuture<Void> batch = plainBatch(pool, statePath, failure, runs);
-            awaitStateWaiters(h, 1); // M1: the batch is asleep in the settle wait, not just late
+            awaitStateWaiters(h, 1); // The batch is asleep in the settle wait, not just late
             assertFalse(batch.isDone(), "the batch waits while the slot is odd");
             h.stores().endMove(Kind.STATE); // the move threw before its swap: only the finally runs
             ended = true;
@@ -900,7 +900,7 @@ class StorageHandleTest {
         }
     }
 
-    /** M1: waits until {@code n} threads sleep in the state slot's settle wait (a probe, not a sleep). */
+    /** Waits until {@code n} threads sleep in the state slot's settle wait (a probe, not a sleep). */
     private static void awaitStateWaiters(StorageHandle h, int n) throws Exception {
         long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
         while (h.stateWaiters() < n) {
@@ -938,7 +938,7 @@ class StorageHandleTest {
         }
     }
 
-    /** I1, M3: a stop that lands while the batch waits for a move. */
+    /** A stop that lands while the batch waits for a move. */
     private void stopWhileTheBatchWaits(java.util.function.Consumer<StorageHandle> stop) throws Exception {
         Path dir = temp.resolve("world");
         StorageHandle h = open(dir);
@@ -1074,7 +1074,7 @@ class StorageHandleTest {
     }
 
 
-    // ---- T3b-race: N3, M2 and close ordering, M-D, M1 (core part) ----------------------------------------------
+    // N3, M2 and close ordering, M-D, M1 (core part)
 
     /** A state store whose every write fails as a stopped SQLite writer's would. */
     private static final class StoppedStateStore implements StateStore {
@@ -1119,7 +1119,7 @@ class StorageHandleTest {
         ExecutorService pool = Executors.newFixedThreadPool(1);
         try {
             CompletableFuture<Void> batch = plainBatch(pool, statePath, failure, runs);
-            awaitStateWaiters(h, 1); // N3: run 1 failed as stopped; the batch waits for the switch, off the path lock
+            awaitStateWaiters(h, 1); // Run 1 failed as stopped; the batch waits for the switch, off the path lock
             assertEquals(1, dead.writes.get());
             h.rebindToMemory(PLAIN); // what the writer's failure listener does
             batch.get(10, TimeUnit.SECONDS);

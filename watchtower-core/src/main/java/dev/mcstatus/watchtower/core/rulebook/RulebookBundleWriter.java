@@ -92,7 +92,7 @@ final class RulebookBundleWriter {
         JsonObject root = new JsonObject();
         root.addProperty("id", header.id() == null ? "" : header.id());
         root.addProperty("version", header.version() == null ? "" : header.version());
-        // Bundle format (ruling D9). A reader refuses a format newer than it knows; no format reads as 1.
+        // Bundle format. A reader refuses a format newer than it knows; no format reads as 1.
         root.addProperty("format", RulebookLoader.BUNDLE_FORMAT);
         // Written only when set, so a one-rule bundle with no bounds keeps the shape it had before the header work.
         if (header.minWatchtower() != null && !header.minWatchtower().isEmpty()) {

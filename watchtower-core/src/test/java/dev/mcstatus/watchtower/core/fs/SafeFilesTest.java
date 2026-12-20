@@ -193,7 +193,7 @@ class SafeFilesTest {
         assertEquals("whole", Files.readString(f));
     }
 
-    /** R50 final review I1: the sweep covers every SafeFiles temp in the folder, not only the file being written. */
+    /** The sweep covers every SafeFiles temp in the folder, not only the file being written. */
     @Test
     void staleSweepCoversEveryTargetInTheFolder() throws Exception {
         FileTime old = FileTime.from(Instant.now().minus(2, ChronoUnit.HOURS));
@@ -388,7 +388,7 @@ class SafeFilesTest {
         }
     }
 
-    /** R50 final review I2: the kill switch takes a file name; {@code true} keeps meaning "any file". */
+    /** The kill switch takes a file name; {@code true} keeps meaning "any file". */
     @Test
     void killSwitchMatchesTheNamedFileOnly() {
         withKillFault("ops-cache.json", () -> {

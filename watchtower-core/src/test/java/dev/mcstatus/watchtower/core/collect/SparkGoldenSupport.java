@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- * R53 T5: the nine Spark fixtures and a golden record of what {@code SparkParser.toFacts} gave for each of them
+ * The nine Spark fixtures and a golden record of what {@code SparkParser.toFacts} gave for each of them
  * before the split. A profile is up to 18 MB of protobuf and its JSON runs to tens of MB, so the golden keeps a
  * SHA-256 of the compact JSON text (key order included) for the whole profile and for every top-level section,
  * plus the verdict in clear. The records live in {@code src/test/resources/spark-golden}. They are written by
@@ -114,7 +114,7 @@ public final class SparkGoldenSupport {
         return out;
     }
 
-    /** The verdict after {@code SparkRecommendationBuilder.enrich}, where the R13 live-limits header grade settles. */
+    /** The verdict after {@code SparkRecommendationBuilder.enrich}, where the live-limits header grade settles. */
     public static JsonElement enrichedVerdict(JsonObject facts) {
         SparkRecommendationBuilder.enrich(facts, limits());
         return facts.get("verdict").deepCopy();

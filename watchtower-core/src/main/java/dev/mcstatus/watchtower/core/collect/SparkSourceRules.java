@@ -14,9 +14,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * R13 T10: the source-family decisions for one mod come from the {@code spark.*} rules (own share, involvement,
+ * The source-family decisions for one mod come from the {@code spark.*} rules (own share, involvement,
  * Create presence, log rows, the compare card). The row text, ids and evidence stay in
- * {@link SparkRecommendationBuilder}. The frozen answer below is the pre-T10 Java logic: it decides a family when
+ * {@link SparkRecommendationBuilder}. The frozen answer below is the earlier Java logic: it decides a family when
  * no rule does, when a rule's answer is not one the family allows, and every family when a number is not finite
  * (a fact bag cannot hold one).
  *
@@ -33,7 +33,7 @@ public final class SparkSourceRules {
     public static final String LOGS_REVIEW = "spark.logs-review";
     public static final String COMPARE = "spark.compare";
 
-    /** The involvement cut of the high-involvement row. A literal that lives with its rule (D10), not retuned. */
+    /** The involvement cut of the high-involvement row. A literal that lives with its rule, not retuned. */
     static final double INVOLVEMENT_CUT = 40;
     /** The involvement cut that lets the Create compare card show below the own-share cut. */
     static final double CREATE_INVOLVEMENT_CUT = 25;
@@ -138,7 +138,7 @@ public final class SparkSourceRules {
         return d;
     }
 
-    /** The pre-T10 Java answer for one family. */
+    /** The earlier Java answer for one family. */
     static AdviceDecision frozen(String family, Mod m, LimitResolver limits) {
         double cut = limits.value("limit.spark.own_share_pct");
         double warn = limits.value("limit.spark.own_share_warn_pct");

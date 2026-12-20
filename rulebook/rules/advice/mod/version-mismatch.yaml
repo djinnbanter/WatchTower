@@ -1,4 +1,4 @@
-# A mod's jar names an access transformer file it does not hold. Rank 4. FML logs the line and keeps loading, so the advice is info (LL2 #1); the mod reaches the issues only when it logged other errors too.
+# A mod's jar names an access transformer file it does not hold. Rank 4. FML logs the line and keeps loading, so the advice is info; the mod reaches the issues only when it logged other errors too.
 id: advice.mod.version-mismatch
 shows_on: advice
 priority: 205

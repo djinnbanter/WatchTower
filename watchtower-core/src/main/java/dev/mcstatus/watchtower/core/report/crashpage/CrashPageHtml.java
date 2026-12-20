@@ -193,7 +193,7 @@ public final class CrashPageHtml {
         }
     }
 
-    // ------------------------------------------------------------------ cards
+    // Cards
 
     private static void caseCard(StringBuilder h, JsonObject row, String title, String suspect) {
         JsonObject plan = Json.obj(row, "fix_plan").orElse(new JsonObject());
@@ -580,7 +580,7 @@ public final class CrashPageHtml {
         h.append("<pre class=\"txt\">").append(escape(text)).append("</pre>\n</details>\n");
     }
 
-    // ------------------------------------------------------------------ helpers
+    // Helpers
 
     private static List<String> steps(JsonObject row) {
         JsonElement plan = row.get("fix_plan");

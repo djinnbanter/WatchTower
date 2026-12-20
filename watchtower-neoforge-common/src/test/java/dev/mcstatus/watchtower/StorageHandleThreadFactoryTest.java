@@ -19,8 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 D20: the storage handle is made in one place in {@link WatchtowerStorage}, with the thread factory built on
- * {@code JobExecutorFactory.real().newThread} (D12). The core default factory names its threads
+ * The storage handle is made in one place in {@link WatchtowerStorage}, with the thread factory built on
+ * {@code JobExecutorFactory.real().newThread}. The core default factory names its threads
  * {@code watchtower-storage-N}; the common one names them {@code watchtower-storage-db}, so the name tells which
  * factory the handle holds.
  */

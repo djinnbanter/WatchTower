@@ -114,7 +114,7 @@ test('ACCENT_CHOICES ids and hexes follow the Account board', () => {
   });
 });
 
-// Audit M2: the swatch hexes in appearance.ts are copies; they must equal the dark accent block in tokens.css.
+// The swatch hexes in appearance.ts are copies; they must equal the dark accent block in tokens.css.
 test('each accent swatch hex equals --accent-ink of that accent in the dark token block', async () => {
   const { readFileSync } = await import('node:fs');
   const { parseTokens } = await import('./support/contrast');

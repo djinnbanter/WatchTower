@@ -1,4 +1,4 @@
-# Startup-audit and settings-advice bands per server.properties key. Values equal the numbers the advisors used before R12.
+# Startup-audit and settings-advice bands per server.properties key. Values equal the numbers the advisors used before the rulebook held them.
 - name: limit.properties.view_distance.fine_min
   value: 6
   min: 0

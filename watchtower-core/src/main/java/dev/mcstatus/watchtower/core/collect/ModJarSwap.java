@@ -104,7 +104,7 @@ public final class ModJarSwap {
         }
 
         try {
-            // D-60: temp copy beside the target, fsync, safe move; the jar bytes are unchanged.
+            // Temp copy beside the target, fsync, safe move; the jar bytes are unchanged.
             SafeFiles.copy(stagingFile, target);
             String swappedSha256 = ModMutateBackupStore.sha256Hex(target);
             if (renamed) {

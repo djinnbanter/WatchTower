@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Beta.5 task 1.2: GET /api/mods/log-lines serves every line of this start that counts for one mod. */
+/** GET /api/mods/log-lines serves every line of this start that counts for one mod. */
 class ModLogLinesRouteTest {
 
     private static final Gson GSON = new Gson();
@@ -125,7 +125,7 @@ class ModLogLinesRouteTest {
         assertEquals(400, get("?mod=..%2Fetc", admin).statusCode());
     }
 
-    // Beta.5 (lead, approved by the maintainer): ?points_at= keeps the lines of one "Recipes point at" row.
+    // ?points_at= keeps the lines of one "Recipes point at" row.
     private void writePointingLog() throws Exception {
         List<String> lines = new ArrayList<>();
         int n = 0;

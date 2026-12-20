@@ -23,7 +23,7 @@ class WatchtowerStorageRulebookStartupTest {
     private static final String OLD = "create-contraption-npe";
     private static final String NEW = "crash.create.contraption-null-axis";
 
-    /** D31: a day before the built-in book's aliases expire (2026.11.25 + 180 days = 2027-05-24). */
+    /** A day before the built-in book's aliases expire (2026.11.25 + 180 days = 2027-05-24). */
     private static final java.time.Clock CLOCK =
             java.time.Clock.fixed(java.time.Instant.parse("2026-11-12T12:00:00Z"), java.time.ZoneOffset.UTC);
 
@@ -81,7 +81,7 @@ class WatchtowerStorageRulebookStartupTest {
 
     private static final String TEXT_ID = "text.advice.title_rate_limit";
 
-    /** R44 final fix round: the issue key carry runs even when the merged rulebook cannot be built. */
+    /** The issue key carry runs even when the merged rulebook cannot be built. */
     @Test
     void keyCarryRunsWhenTheRulebookBuildFails() throws Exception {
         writeState("{\"acknowledged_issues\":{\"issue:MOD-create-3\":{\"ackedAt\":\"2026-11-02T10:00:00Z\","
@@ -91,14 +91,14 @@ class WatchtowerStorageRulebookStartupTest {
         });
         assertSame(s, RulebookRuntime.service(), "the built-in rulebook is still installed");
         JsonObject after = StateFile.load(WatchtowerFiles.state(server));
-        // R11 fix round 1 (named change): the key carry gives issue:MOD-create, and the id carry, which now runs on a
+        // The key carry gives issue:MOD-create, and the id carry, which now runs on a
         // failed merge too, moves it on to the rule id. Old assertion: has("issue:MOD-create").
         assertTrue(after.getAsJsonObject("acknowledged_issues").has("issue:issue.mod.log.create"), after.toString());
         assertTrue(after.has("rulebook_migrations") && after.getAsJsonObject("rulebook_migrations").has(
                 dev.mcstatus.watchtower.core.rulebook.IssueKeyMigration.MARKER), after.toString());
     }
 
-    /** R11 fix round 1: the id carry is table-driven, so it runs when the merged book cannot be built too. */
+    /** The id carry is table-driven, so it runs when the merged book cannot be built too. */
     @Test
     void idCarryRunsWhenMergedBookFails() throws Exception {
         writeState("{\"acknowledged_issues\":{\"issue:LOG_STALE\":{\"ackedAt\":\"2026-11-02T10:00:00Z\","

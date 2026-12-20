@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * Pins what {@link LiveMetricsService} puts into the live row, the minute rollup rows and the entity snapshot,
- * so the split into the {@code live} package (R65 task 19) cannot change it. The golden file was recorded from
+ * so the split into the {@code live} package cannot change it. The golden file was recorded from
  * the 1209-line class before the split. Set {@code WT_RECORD=1} to write a missing golden file.
  */
 class LiveMetricsServicePinTest {

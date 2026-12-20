@@ -17,7 +17,7 @@ import type {
 } from './view';
 
 /**
- * View-model for the mod detail page (P3). Pure: no React.
+ * View-model for the mod detail page. Pure: no React.
  * Every fact is placed once; the status stripe holds only what applies to this mod.
  */
 

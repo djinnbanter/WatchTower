@@ -21,7 +21,7 @@ public final class ScorecardBuilder {
     private ScorecardBuilder() {
     }
 
-    /** The rollup summary, or an empty one when the world's storage has stopped (D34), as for no rollups. */
+    /** The rollup summary, or an empty one when the world's storage has stopped, as for no rollups. */
     private static JsonObject rollupSummary(Path rollupsPath, int hours) {
         try {
             return StorageHandles.rollupSource(rollupsPath).rollupSummary(hours);

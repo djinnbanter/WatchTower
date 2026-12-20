@@ -230,7 +230,7 @@ function integrationMod(recipeId, installed = null) {
   while (i < parts.length && isFolderWord(parts[i])) i++;
   if (i >= parts.length - 1) return null;
   const name = parts[i];
-  // LL4 #3: a known install list must contain the name.
+  // A known install list must contain the name.
   if (installedKnown(installed)) {
     const set = new Set([...installed].map((x) => String(x).toLowerCase()));
     if (set.size > 0 && !set.has(name)) return null;
@@ -295,7 +295,7 @@ function classifyLine(line, installed) {
     return { category: ModErrorCategory.ENGINE_PACKAGING, primaryMod: 'watchtower', relatedMod: null, recipeId: null };
   }
 
-  // CA-04: SERVER config load failure (log line form)
+  // SERVER config load failure (log line form)
   if (found(ModErrorCategory.SERVER_CONFIG_CORRUPT, 0, line) && found(ModErrorCategory.SERVER_CONFIG_CORRUPT, 1, line)) {
     const serverToml = exec(ModErrorCategory.SERVER_CONFIG_CORRUPT, 2, line);
     let modId = serverToml ? serverToml[1].replace(/[,.]+$/, '').trim() : namespaceFrom(line);
@@ -356,7 +356,7 @@ function classifyLine(line, installed) {
     return { category: ModErrorCategory.RECIPE_FORMAT, primaryMod: missing || 'unknown', relatedMod: null, recipeId: null };
   }
 
-  // G-09 / G-15 tech categories. The viewer tests them as "an error line, then the mod words, then the problem
+  // The technical categories. The viewer tests them as "an error line, then the mod words, then the problem
   // words" (Java tests one pattern with regex-error), so it reads places 2 and 3 of these categories and place 3 of
   // logger_error for the error line. The control flow differs from Java; every string and pattern is in the list.
   const hasErrorGate = found(ModErrorCategory.LOGGER_ERROR, 2, line);

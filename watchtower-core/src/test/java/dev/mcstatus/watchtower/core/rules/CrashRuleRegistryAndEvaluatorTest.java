@@ -30,7 +30,7 @@ class CrashRuleRegistryAndEvaluatorTest {
     @Test
     void packsDisabledLeavesClassificationUnchanged() {
         CrashRuleRegistry empty = CrashRuleRegistry.load(null, false);
-        // Packs and built-in hint rules off: only the kind rules are left (R10 final fix M3).
+        // Packs and built-in hint rules off: only the kind rules are left.
         assertTrue(empty.packs().stream().allMatch(p -> p.builtin()
                 && p.rules().stream().allMatch(CrashKindRules::isKindRule)), empty.packs().toString());
         JsonObject crash = new JsonObject();

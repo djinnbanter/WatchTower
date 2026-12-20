@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * The old reader (a frozen copy of the removed WatchtowerConfWriter.readMap, kept below as {@code oldReadMap}) against the new one
  * ({@link WatchtowerConf#present()}) on every real watchtower.conf in the repository, then on synthetic cases for
- * each parse rule the sprint changes on purpose (ledger ruling D3).
+ * each parse rule changed on purpose.
  */
 class ConfParserEquivalenceTest {
 
@@ -42,7 +42,7 @@ class ConfParserEquivalenceTest {
 
     /**
      * The tracked confs by exact path, then every gitignored conf that happens to be present: tools/watchtower.conf and
-     * mods/neoforge-1.21/run/** (the maintainer's test servers; absent in a clean checkout).
+     * mods/neoforge-1.21/run/** (local test servers; absent in a clean checkout).
      */
     private static List<Path> corpus() throws IOException {
         Path root = repoRoot();
@@ -107,7 +107,7 @@ class ConfParserEquivalenceTest {
         }
     }
 
-    /** Frozen copy of the reader that WatchtowerConfWriter.readMap was before R41. It is the oracle for this test. */
+    /** Frozen copy of the reader that WatchtowerConfWriter.readMap was before the config module. It is the oracle for this test. */
     private static Map<String, String> oldReadMap(Path conf) throws IOException {
         Map<String, String> map = new java.util.HashMap<>();
         if (!Files.isRegularFile(conf)) {
@@ -139,7 +139,7 @@ class ConfParserEquivalenceTest {
         assertEquals(oldRead(dir, text), WatchtowerConf.parse(text).present());
     }
 
-    // ---- The five parse-rule changes of ruling D3 (old -> new) ----
+    // The five parse-rule changes (old -> new)
 
     @Test
     void d3QuotedValueLosesItsQuotes(@TempDir Path dir) throws IOException {

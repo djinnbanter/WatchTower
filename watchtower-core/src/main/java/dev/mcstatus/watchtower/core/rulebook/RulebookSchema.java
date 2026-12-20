@@ -142,7 +142,6 @@ public final class RulebookSchema {
         return List.copyOf(c.out);
     }
 
-    // ------------------------------------------------------------------
 
     private static final class Ctx {
         final String file;
@@ -166,7 +165,7 @@ public final class RulebookSchema {
             add(Level.ERROR, at, msg);
         }
 
-        // ---- top level ----
+        // Top level
 
         void checkRule(Node root) {
             if (!(root instanceof MappingNode map)) {
@@ -290,7 +289,7 @@ public final class RulebookSchema {
             error(at, "This rule needs a '" + key + "' key.");
         }
 
-        // ---- applies_to ----
+        // Applies_to
 
         void checkAppliesTo(MappingNode rule, Node n) {
             if (n == null) {
@@ -362,7 +361,7 @@ public final class RulebookSchema {
             }
         }
 
-        // ---- when ----
+        // When
 
         void checkWhen(Node n, int depth) {
             if (depth > MAX_DEPTH) {
@@ -590,7 +589,7 @@ public final class RulebookSchema {
             }
         }
 
-        // ---- result ----
+        // Result
 
         void checkResult(Node n, String showsOn) {
             if (!(n instanceof MappingNode m)) {
@@ -778,7 +777,7 @@ public final class RulebookSchema {
                     + suggest(name, facts.names()));
         }
 
-        // ---- text, data, tests ----
+        // Text, data, tests
 
         void checkText(MappingNode rule, Node text, Node textId) {
             if (textId != null) {
@@ -893,7 +892,7 @@ public final class RulebookSchema {
             }
         }
 
-        // ---- banned words ----
+        // Banned words
 
         /** Words that are code, not prose, may not appear in text values. */
         void bannedWords(Node n, int depth) {
@@ -936,7 +935,7 @@ public final class RulebookSchema {
             }
         }
 
-        // ---- shared helpers ----
+        // Shared helpers
 
         /**
          * Reads the keys of a mapping. Reports reserved keys ("not supported yet"), banned words,
@@ -1054,7 +1053,7 @@ public final class RulebookSchema {
         }
     }
 
-    // ---- suggestions ----
+    // Suggestions
 
     /** " Did you mean 'x'?" for the closest allowed word within 2 edits, or "". */
     static String suggest(String word, Set<String> allowed) {

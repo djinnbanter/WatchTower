@@ -3,7 +3,7 @@ import { hrefFor } from '../../app/pages';
 import type { BackupRow, RestoreJob } from '../backups/types';
 import { ageParts, ageText, backupRows, buildBackups, clockText, dayKey, lateAfterText, restoreFailureText, sizeText } from '../backups/view';
 
-// The Overview Backups card (design 1, picked by the maintainer for beta.3): one answer, one big age,
+// The Overview Backups card: one answer, one big age,
 // a 14 day strip and one muted detail line. Everything comes from ops-cache backups_live (BackupWriters.java),
 // overview meta, and the test restore job (GET /api/backups/test-restore/status).
 

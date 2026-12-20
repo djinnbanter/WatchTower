@@ -23,8 +23,8 @@ import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
 /**
- * Merges conf {@code issue_suppressions} with {@code state.json} suppressed_issues (CA-27).
- * Filters Issues queue only — never crash groups (G-05 safe).
+ * Merges conf {@code issue_suppressions} with {@code state.json} suppressed_issues.
+ * Filters Issues queue only — never crash groups.
  */
 public final class IssueSuppressionStore {
 
@@ -147,7 +147,7 @@ public final class IssueSuppressionStore {
         return confRegex != null && confRegex.matcher(id).find();
     }
 
-    /** The conf regex, tested against the fixed old ids that moved to this key (R11): the conf is never rewritten. */
+    /** The conf regex, tested against the fixed old ids that moved to this key: the conf is never rewritten. */
     private boolean confRegexMutesLegacyId(String id) {
         if (confRegex == null) {
             return false;
@@ -161,7 +161,7 @@ public final class IssueSuppressionStore {
     }
 
     /**
-     * R44 and R11: a conf id written for an old join-clinic row (one per player), an old ranked mod id or an old
+     * A conf id written for an old join-clinic row (one per player), an old ranked mod id or an old
      * issue id still mutes the key it moved to. Many old ids can map to one new key, and one old id can map to
      * two (DISK_HIGH is the disk jump and the 85 percent check). A pattern id such as
      * {@code WORLD_PRESSURE:item_storm:minecraft:overworld} maps to its one new key. The conf file is not changed.

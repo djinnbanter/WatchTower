@@ -183,7 +183,7 @@ test('every wiki link in the bundle points at a page that exists', () => {
   assert.deepEqual(missing, []);
 });
 
-// Task 5.3: guide links read like names, and the list is grouped by topic.
+// Guide links read like names, and the list is grouped by topic.
 import { groupGuides } from '../src/pages/docs/wikiView';
 
 test('a wiki link shows the guide title when it is known, else the slug with spaces', () => {

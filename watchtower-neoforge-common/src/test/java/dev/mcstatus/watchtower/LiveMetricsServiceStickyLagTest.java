@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * R14 T6 (F9). The sticky-lag activity hook feeds the service's own 24 h of rollups to
+ * The sticky-lag activity hook feeds the service's own 24 h of rollups to
  * {@code PerformanceInsightEngine.analyze} and writes each episode as an activity event.
  * A rollup gap in the middle of an idle spell must not split the episode into none.
  */

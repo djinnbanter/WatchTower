@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * Version 1 of the database schema (Rev 3 section 6) and two small probes the engine needs.
  *
- * <p>The version 1 DDL below is exactly what shipped. {@code rollups.heap_after_gc_pct_avg} (R12 T12) is added
+ * <p>The version 1 DDL below is exactly what shipped. {@code rollups.heap_after_gc_pct_avg} is added
  * by {@link #addRollupAfterGcColumn} (schema version 3), after {@code extra}. {@link #createVersion1} runs that
  * step too, so a fresh file and a migrated file have one shape.
  */

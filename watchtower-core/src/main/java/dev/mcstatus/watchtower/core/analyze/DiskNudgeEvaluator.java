@@ -31,7 +31,7 @@ public final class DiskNudgeEvaluator {
             nudge.addProperty("disk_free_gb", diskFreeGb);
             nudge.addProperty("backup_size_gb", backupSizeGb);
             nudge.addProperty("message", String.format(Locale.US,
-                    "Only %.1f GB free — less than the newest backup (%.1f GB).",
+                    "Only %.1f GB free, less than the newest backup (%.1f GB).",
                     diskFreeGb, backupSizeGb));
         }
         return nudge;

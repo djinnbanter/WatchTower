@@ -1,4 +1,4 @@
-# One mod uses a large share of the profile. Every such mod gets its own row (Q1).
+# One mod uses a large share of the profile. Every such mod gets its own row.
 id: spark.source.own-share
 shows_on: advice
 priority: 100

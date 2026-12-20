@@ -67,7 +67,7 @@ const signedIn = (over: Partial<AuthSession> = {}): AuthSession => ({
   ...over,
 });
 
-// ---------- password ----------
+// password
 
 test('passwordCheck gives the board sentences in the board order and marks the field', () => {
   assert.deepEqual(passwordCheck('', 'longenough', 'longenough'), { ok: false, problem: 'Type your current password.', field: 0 });
@@ -91,7 +91,7 @@ test('accountError prefers the server message, strips dashes, else the fallback'
   assert.equal(accountError(null, 'Nope.'), 'Nope.');
 });
 
-// ---------- two-step ----------
+// two-step
 
 test('setupReady needs a password, and a 6 digit code only when two-step is already on', () => {
   assert.equal(setupReady('', '', false), false);
@@ -169,7 +169,7 @@ test('no secret appears in any query key the panels use', () => {
   assert.ok(keys.every((k) => k.every((part) => typeof part === 'string')));
 });
 
-// ---------- zone ----------
+// zone
 
 test('appearancePayload sends the zone, null clears it, and never an empty body', () => {
   assert.deepEqual(appearancePayload('Europe/Paris'), { timezone: 'Europe/Paris' });
@@ -291,7 +291,7 @@ test('sessionWithZone sets or clears ui_timezone without touching the rest', () 
   assert.equal(base.ui_timezone, 'UTC', 'the old object is not changed');
 });
 
-// ---------- Minecraft ----------
+// Minecraft
 
 test('minecraftLinkPayload and the clear payload match the route', () => {
   assert.deepEqual(minecraftLinkPayload('0a1b2c3d-0000-4000-8000-000000000001', 'Alex'), { uuid: '0a1b2c3d-0000-4000-8000-000000000001', name: 'Alex' });
@@ -328,7 +328,7 @@ test('sessionWithLink copies the link from the reply, or removes it on clear', (
   assert.equal('minecraft_name' in cleared, false);
 });
 
-// ---------- the Account heading ----------
+// the Account heading
 
 test('accountTile names the person, the role and the linked player', () => {
   assert.deepEqual(accountTile(signedIn({ minecraft_name: 'Ella_MC' })), {
@@ -353,7 +353,7 @@ test('account copy has no em or en dashes', () => {
   assert.equal(DASH.test(text), false);
 });
 
-// ---------- Task 6b: board labels, QR, others line, links ----------
+// Board labels, QR, others line, links
 
 test('twoStepTag: On is ink, Setting up and Off are yellow, as DeskAccount tfaTag', () => {
   assert.deepEqual(twoStepTag(true, 'idle'), { label: 'On', tone: 'ink' });
@@ -537,7 +537,7 @@ test('every string the Account panels use is dash free', () => {
   for (const t of strings) assert.equal(DASH.test(t), false, t);
 });
 
-// Audit I4: the zone migration must run for every signed in user on every page, not when the Appearance panel mounts.
+// The zone migration must run for every signed in user on every page, not when the Appearance panel mounts.
 test('decideZoneEffect never pushes for a user who is not fully signed in, and never overwrites an account zone', () => {
   const paris = { mode: 'iana', zone: 'Europe/Paris' } as const;
   assert.deepEqual(decideZoneEffect({ canSync: canSyncPrefs(signedIn({ totp_required: true })), done: false, serverZone: undefined, local: paris }), { run: false });

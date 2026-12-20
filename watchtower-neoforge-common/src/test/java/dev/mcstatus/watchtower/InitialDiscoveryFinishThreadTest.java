@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R62 T15: the server-thread part of a finished discovery flips state only; the disk part runs on the worker. */
+/** The server-thread part of a finished discovery flips state only; the disk part runs on the worker. */
 class InitialDiscoveryFinishThreadTest {
 
     @TempDir

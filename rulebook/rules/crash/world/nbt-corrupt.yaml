@@ -1,6 +1,6 @@
 # A world or chunk file would not load: the saved data is cut short or damaged.
 # The text facts used here are lower case, so the patterns are lower case too.
-# A GZIP error is not matched here (LL4 task 12 review B1): GZIP is the format of player and level data, not of region
+# A GZIP error is not matched here: GZIP is the format of player and level data, not of region
 # chunks, and the region advice would name the wrong file. crash.world.data-file-corrupt owns such a crash.
 id: crash.world.nbt-corrupt
 shows_on: crashes

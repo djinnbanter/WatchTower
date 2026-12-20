@@ -113,7 +113,7 @@ class IssueListBuilderTest {
         assertEquals("Sample: x", warn.getAsJsonArray("steps").get(1).getAsString());
         assertEquals("insights.configs", row(list, "BOOT_WARN:cfg").get("link").getAsString());
         JsonObject err = row(list, "BOOT_ERR:badmod:load:0");
-        assertEquals("badmod — Failed", err.get("title").getAsString());
+        assertEquals("badmod: Failed", err.get("title").getAsString());
         assertEquals("critical", err.get("severity").getAsString());
         assertEquals("2026-11-01T08:00:00Z", err.get("when").getAsString());
     }
@@ -224,7 +224,7 @@ class IssueListBuilderTest {
 
     @Test
     void staleLogWithNobodyOnlineRaisesNoFallbackRow() {
-        // B1: a quiet log on an empty server is normal. players_online 0 gives no row; a missing count keeps it.
+        // A quiet log on an empty server is normal. players_online 0 gives no row; a missing count keeps it.
         JsonArray empty = build("{}", "{\"log_stale\":{\"active\":true,\"players_online\":0}}");
         assertFalse(row(empty, "log_stale").get("in_queue").getAsBoolean());
         JsonArray unknown = build("{}", "{\"log_stale\":{\"active\":true}}");
@@ -250,8 +250,6 @@ class IssueListBuilderTest {
         assertEquals(List.of("issue:issue.log.stale"), queueKeys(covered));
         assertNotNull(covered);
     }
-
-    // ---- RF2 ----
 
     private static Path sliceFile(String set) {
         Path p = Path.of("").toAbsolutePath();

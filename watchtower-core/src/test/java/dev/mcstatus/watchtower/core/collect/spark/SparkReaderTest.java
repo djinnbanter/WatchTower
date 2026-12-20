@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R53 T5: the raw read and decode step. For every Spark fixture, what {@link SparkReader} reads gives the same
+ * The raw read and decode step. For every Spark fixture, what {@link SparkReader} reads gives the same
  * thread list, mod catalog, mod rollups and source rollups that {@code SparkParser.toFacts} gave before the split
  * (golden records in {@code src/test/resources/spark-golden}).
  */
@@ -61,7 +61,7 @@ class SparkReaderTest {
             }
             assertEquals(sections.get("mod_rollups").getAsString(), SparkGoldenSupport.hash(rollupJson),
                     name + " mod_rollups");
-            // The summary adds the platform_or_infrastructure flag to each source row (R64 T11); the reader's rows are the rest.
+            // The summary adds the platform_or_infrastructure flag to each source row; the reader's rows are the rest.
             JsonElement sources = SparkSummary.flagPlatformSources(SparkReader.sourceRollups(rollups, catalog),
                     SparkGoldenSupport.limits());
             assertEquals(sections.get("source_rollups").getAsString(), SparkGoldenSupport.hash(sources),

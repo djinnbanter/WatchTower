@@ -86,8 +86,7 @@ function isHugeStall(line) {
 
 /**
  * True for a "Can't keep up" line: a 'both' item matches the start of the message, right after the log header, on a
- * line that is not a client thread's. A chat line that quotes the words and the watchdog lines do not count
- * (LL5 Seam 4). Twin of LogLagLines.matchesCantKeepUp.
+ * line that is not a client thread's. A chat line that quotes the words and the watchdog lines do not count. Twin of LogLagLines.matchesCantKeepUp.
  */
 export function matchesCantKeepUp(line) {
   if (line == null) return false;

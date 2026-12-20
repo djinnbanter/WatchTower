@@ -130,7 +130,7 @@ class SparkParserTest {
         assertTrue(profile.getAsJsonArray("top_methods").size() >= 3);
         JsonObject ctx = profile.getAsJsonObject("context");
         String grade = profile.getAsJsonObject("verdict").get("grade").getAsString();
-        // B3: the grade follows the worst tick inside the capture (the 5 minute max can predate the capture).
+        // The grade follows the worst tick inside the capture (the 5 minute max can predate the capture).
         double worstTick = 0;
         if (profile.has("timeline") && profile.get("timeline").isJsonArray()) {
             for (var row : profile.getAsJsonArray("timeline")) {

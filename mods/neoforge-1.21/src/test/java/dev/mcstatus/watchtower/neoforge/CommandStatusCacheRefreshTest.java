@@ -17,7 +17,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * R46 T4 (review M2): a save that asks for a refresh while one is queued or running is never lost. The queue below
+ * A save that asks for a refresh while one is queued or running is never lost. The queue below
  * runs nothing until the test calls {@code runAll()}, so the order of events is fixed.
  */
 class CommandStatusCacheRefreshTest {

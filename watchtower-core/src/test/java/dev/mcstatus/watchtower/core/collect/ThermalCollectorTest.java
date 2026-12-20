@@ -38,7 +38,7 @@ class ThermalCollectorTest {
 
     @Test
     void reportsWarnAndDangerFromTheBook() throws Exception {
-        // D17: the collector reports the rulebook's thermal bands (85 warn, 95 danger), not a literal.
+        // The collector reports the rulebook's thermal bands (85 warn, 95 danger), not a literal.
         JsonObject thermal = ThermalCollector.collect(hwmonWith("68500"),
                 dev.mcstatus.watchtower.core.rulebook.LimitResolver.bookOnly(
                         dev.mcstatus.watchtower.core.rulebook.RulebookService.builtinBook()));

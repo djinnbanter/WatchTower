@@ -22,7 +22,7 @@ import java.util.zip.ZipOutputStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R66 T4: the wrong-loader Issue, from real jars in a mods folder through the inventory block to the live rule pass. */
+/** The wrong-loader Issue, from real jars in a mods folder through the inventory block to the live rule pass. */
 class WrongLoaderLiveTest {
 
     private static final String FABRIC = "sodium-fabric-0.5.11+mc1.21.jar";
@@ -115,7 +115,7 @@ class WrongLoaderLiveTest {
         assertEquals(IssuesLiveSchema.STATUS_OPEN, quilt.status());
     }
 
-    // RFC E7: a Forge-only jar gets its own row, and Sinytra Connector does not hide it (it bridges Fabric jars only).
+    // A Forge-only jar gets its own row, and Sinytra Connector does not hide it (it bridges Fabric jars only).
     @Test
     void forgeJarRaisesItsOwnRowEvenWithConnector() throws Exception {
         jar(FORGE, "META-INF/mods.toml", neoToml("somemod"));

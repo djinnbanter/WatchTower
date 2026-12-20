@@ -72,7 +72,7 @@ public final class BriefWriter {
 
         List<String> lines = new ArrayList<>();
         lines.add("=".repeat(80));
-        lines.add("MINECRAFT SERVER — HEALTH REPORT");
+        lines.add("MINECRAFT SERVER: HEALTH REPORT");
         lines.add("Generated: " + TimeParse.fmtTime(Json.str(meta, "generated", null))
                 + "  |  Host: " + hostname);
         String statusLine = BriefFormatters.fmtWindowLine(meta != null ? meta : new JsonObject())
@@ -150,7 +150,7 @@ public final class BriefWriter {
             lines.add("  " + RulebookText.say("text.brief.why_critical", RulebookText.values("reason",
                     RulebookText.say("text.brief.crashes_waiting", RulebookText.values("count", waitingCrashes)))));
         }
-        lines.add("  Note: Overall/Issues open counts are continuous open issues only — not Overview scorecard grade.");
+        lines.add("  Note: Overall/Issues open counts cover continuous open issues only. The Overview scorecard grade is separate.");
         lines.add("  " + BriefFormatters.fmtPlayersLine(mc != null ? mc : new JsonObject()));
 
         JsonObject dh = optional != null ? obj(optional, "dh_pregen") : null;
@@ -168,7 +168,7 @@ public final class BriefWriter {
             } else {
                 state = "idle";
             }
-            lines.add("  DH pregen: " + BriefFormatters.fmtDhRadius(last) + pctPart + etaPart + " — " + state);
+            lines.add("  DH pregen: " + BriefFormatters.fmtDhRadius(last) + pctPart + etaPart + ": " + state);
         }
         String trendLine = BriefFormatters.fmtTrendMaturityLine(
                 optional != null ? obj(optional, "trend_state") : null);
@@ -295,7 +295,7 @@ public final class BriefWriter {
             if (cmd.length() > 80) {
                 cmd = cmd.substring(0, 80);
             }
-            lines.add("  Last panel action: " + strOr(lastCmd, "time", "?") + " — " + cmd);
+            lines.add("  Last panel action: " + strOr(lastCmd, "time", "?") + ": " + cmd);
         }
         lines.add("");
 
@@ -460,7 +460,7 @@ public final class BriefWriter {
                             inc.get("mspt").getAsDouble(), inc.get("tps").getAsDouble());
                 }
                 if (inc.has("note") && Json.str(inc, "note", null) != null && !Json.str(inc, "note", null).isBlank()) {
-                    line += " — note: " + Json.str(inc, "note", null);
+                    line += ". Note: " + Json.str(inc, "note", null);
                 }
                 lines.add(line);
             }
@@ -482,7 +482,7 @@ public final class BriefWriter {
         lines.add("ISSUES");
         lines.add("-".repeat(40));
         if (issues == null || issues.isEmpty()) {
-            lines.add("  None detected — server looks healthy for this window.");
+            lines.add("  None detected: server looks healthy for this window.");
         } else {
             if (!activeIssues.isEmpty()) {
                 lines.add("  ACTIVE");
@@ -557,7 +557,7 @@ public final class BriefWriter {
                     continue;
                 }
                 String prefix = priorityIds.contains(iid) ? "Priority: " : "";
-                // actions() answers by rule id only (R15b task 11). Rows stored before R11 hold an old upper-case
+                // actions() answers by rule id only. Rows stored by older versions hold an old upper-case
                 // id, so map it to its report rule id first; those rows keep their actions.
                 List<String> actions = FactsBuilder.actions(IssueIdMoves.reportId(iid), hostSteps);
                 // The report gives a missing heartbeat the same id as a missing local archive. The advice follows the

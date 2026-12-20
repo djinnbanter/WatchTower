@@ -13,7 +13,7 @@
       "path": "server.properties",
       "properties": [
         {
-          "detail": "16 is above the usual 6–10 range for modded dedicated servers. Higher view-distance loads more chunks per player — often the first place modded servers cut lag.",
+          "detail": "16 is above the usual 6–10 range for modded dedicated servers. Higher view-distance loads more chunks per player, so it is often the first place modded servers cut lag.",
           "key": "view-distance",
           "recommended": "6–10",
           "tab_link": "startup",
@@ -23,7 +23,7 @@
           "verdict": "consider_lowering"
         },
         {
-          "detail": "12 is above the usual 4–8 range for modded dedicated servers. Higher simulation-distance keeps more chunks ticking — consider lowering on busy modded servers.",
+          "detail": "12 is above the usual 4–8 range for modded dedicated servers. Higher simulation-distance keeps more chunks ticking. Consider lowering on busy modded servers.",
           "key": "simulation-distance",
           "recommended": "4–8",
           "tab_link": "startup",
@@ -33,7 +33,7 @@
           "verdict": "consider_lowering"
         },
         {
-          "detail": "20000ms is below 60000 — the watchdog can kill a modded server during heavy ticks. Consider raising it toward 60000.",
+          "detail": "20000ms is below 60000. The watchdog can kill a modded server during heavy ticks. Consider raising it toward 60000.",
           "key": "max-tick-time",
           "recommended": "60000 or -1",
           "tab_link": "startup",
@@ -93,7 +93,7 @@
   },
   "normalised": [],
   "now": "2026-07-28T15:00:00Z",
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

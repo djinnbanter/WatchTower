@@ -18,7 +18,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** beta.24 T1: the Modrinth scan start (and every other scan line) reaches the server log once, not twice. */
+/** The Modrinth scan start (and every other scan line) reaches the server log once, not twice. */
 class ModrinthScanLogOnceTest {
 
     @TempDir

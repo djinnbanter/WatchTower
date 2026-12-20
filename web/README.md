@@ -5,11 +5,7 @@ The source for the dashboard and the disaster-recovery viewer. These are shippin
 | Folder | Role |
 |--------|------|
 | [`dashboard-v3/`](dashboard-v3/) | The dashboard (web/dashboard-v3), built with React and Vite. The mod build embeds it in the jar. |
-| [`dashboard-archive-2026-12/`](dashboard-archive-2026-12/) | The previous dashboard (archived 13 Dec 2026), kept for reference. Not built. |
-| [`dashboard-archive-2026-08/`](dashboard-archive-2026-08/) | The earlier React dashboard, kept for reference. Not built. |
-| [`dashboard-archive/`](dashboard-archive/) | The oldest dashboard, written in Preact. Not built. |
 | [`dr-viewer/`](dr-viewer/) | A static page that opens a disaster-recovery zip in the browser. |
-| [`marketing/`](marketing/) | The marketing site. |
 
 ## Dashboard (`web/dashboard-v3/`)
 

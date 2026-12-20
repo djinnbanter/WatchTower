@@ -1,7 +1,7 @@
 # Chunky pregen is running and not stalled (its last progress line is known and inside the stall limit), but its
 # rate is under the floor (5 chunks a second by default) or under half its recent average. This is the old report
 # check CHUNKY_PREGEN_DEGRADED. The report raises it while the game runs; the live scan never runs this rule. The
-# half has no limit key (ruling D25). The report keeps one row: the floor sentence first, then the average one.
+# half has no limit key. The report keeps one row: the floor sentence first, then the average one.
 id: issue.pregen.chunky-degraded
 shows_on: issues
 priority: 100

@@ -35,7 +35,7 @@ class ChunkWritePressureAnalyzerTest {
         assertTrue(block.getAsJsonObject("meters").get("pregen_active").getAsBoolean());
     }
 
-    /** R11 final M5: a missing world limit falls back to its shipped number; it does not switch the check off. */
+    /** A missing world limit falls back to its shipped number; it does not switch the check off. */
     @Test
     void missingWorldLimitsFallBackToTheShippedNumbers() throws Exception {
         JsonObject fixture = load("pregen-outrunning-disk.json");
@@ -116,7 +116,7 @@ class ChunkWritePressureAnalyzerTest {
         assertFalse(block.getAsJsonObject("meters").get("pregen_active").getAsBoolean());
     }
 
-    /** R15b T17 (D7): chunk-write classifiers carry no severity either; the world rules own it. */
+    /** Chunk-write classifiers carry no severity either; the world rules own it. */
     @Test
     void classifierHasNoSeverity() throws Exception {
         for (String name : new String[] {"pregen-outrunning-disk.json", "chunk-save-backlog.json"}) {
@@ -135,7 +135,7 @@ class ChunkWritePressureAnalyzerTest {
         }
     }
 
-    /** R15b T17 (D1): the three headlines are the rule titles, read from the book. The bytes do not change. */
+    /** The three headlines are the rule titles, read from the book. The bytes do not change. */
     @Test
     void headlinesComeFromRuleTitles() throws Exception {
         // Lane 4 made the rule titles unique by adding a short qualifier; the headline is the rule title.

@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-/** R42 review I1: a button that starts a scan or a build answers with that run, so its route calls the fresh variant. */
+/** A button that starts a scan or a build answers with that run, so its route calls the fresh variant. */
 class PostScanRoutesAreFreshTest {
 
     private static final String ROUTES = "src/main/java/dev/mcstatus/watchtower/http/routes/";

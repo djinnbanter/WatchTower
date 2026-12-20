@@ -140,7 +140,7 @@ abstract class OpsCacheGoldenCases {
         return value;
     }
 
-    // ---------------------------------------------------------------- harness
+    // harness
 
     private static Path goldenDir() {
         Path dir = Path.of("src/test/resources/ops-golden");
@@ -182,7 +182,7 @@ abstract class OpsCacheGoldenCases {
 
     /**
      * The standard seed plus one KubeJS silent-fail entry, so a rules run raises an issue.script.* row. It is added here and
-     * not in the seed template, which every seeded golden shares. R11 M5.
+     * not in the seed template, which every seeded golden shares.
      */
     void seedWithKubejsSilentFail() throws IOException {
         Path dir = goldenDir();
@@ -239,7 +239,7 @@ abstract class OpsCacheGoldenCases {
         }
     }
 
-    // ---------------------------------------------------------------- invented inputs
+    // invented inputs
 
     private JsonArray twoMods() {
         JsonArray mods = new JsonArray();
@@ -517,7 +517,7 @@ abstract class OpsCacheGoldenCases {
         return b;
     }
 
-    // ---------------------------------------------------------------- invented inputs: scan, ledger, reconcile
+    // invented inputs: scan, ledger, reconcile
 
     private Path missingRollupsPath() {
         return temp.resolve("no-rollups.json");
@@ -889,7 +889,7 @@ abstract class OpsCacheGoldenCases {
         return facts;
     }
 
-    // ---------------------------------------------------------------- cases
+    // cases
 
     @Test void runningMods_fresh() throws Exception {
         OpsCacheWriter.applyRunningMods(store(state), twoMods());
@@ -1100,7 +1100,7 @@ abstract class OpsCacheGoldenCases {
     }
 
     /**
-     * G3 close fix: the seed's world-b row is 1.5 GB at mtime 1780003600. The scan above reports 2.5 GB, a different
+     * The seed's world-b row is 1.5 GB at mtime 1780003600. The scan above reports 2.5 GB, a different
      * backup under the same name, so its old verify is dropped. Here the scan reports the same size and time, so the
      * verify block must stay.
      */
@@ -1172,7 +1172,7 @@ abstract class OpsCacheGoldenCases {
         check("incidentStories_seeded");
     }
 
-    // ---------------------------------------------------------------- cases: scan, ledger, reconcile
+    // cases: scan, ledger, reconcile
 
     @Test void scanResult_fresh() throws Exception {
         OpsCacheWriter.applyScanResult(store(state), state, missingRollupsPath(), crashScan(), OpsCacheSchema.SOURCE_SCAN);
@@ -1387,7 +1387,7 @@ abstract class OpsCacheGoldenCases {
         check("reconcile_noServerDir_seeded");
     }
 
-    // ---------------------------------------------------------------- cases: fix round 1
+    // cases
 
     /** Empty fingerprint map (fresh) and null fingerprint map (seeded): crash_fp_index must not be written. */
     @Test void scanResult_noFingerprints_fresh() throws Exception {

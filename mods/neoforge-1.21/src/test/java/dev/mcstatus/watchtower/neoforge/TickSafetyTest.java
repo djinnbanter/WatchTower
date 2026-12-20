@@ -41,7 +41,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R49 T5 (spec 3.3), the loader side: the tick-thread rules for the sample, commands, watchdog and logs. */
+/** The loader side: the tick-thread rules for the sample, commands, watchdog and logs. */
 class TickSafetyTest {
 
     private static final String ID = "20261002-100000";

@@ -56,7 +56,7 @@ public final class DashboardAudit {
     /**
      * Appends to the bound store and never throws, so an audit write cannot break the action it describes. A store
      * handed over to memory between the lookup and the append refuses the row; one more lookup normally reaches the
-     * memory store that replaced it (Ruling 46). When the storage is closed, not set up, or fails to write, the row
+     * memory store that replaced it. When the storage is closed, not set up, or fails to write, the row
      * waits in a bounded list in memory (one warning is logged) and goes to the store, oldest first, with the next
      * row that gets through. Waiting rows and the new row are written under one lock, so no row is written twice.
      */

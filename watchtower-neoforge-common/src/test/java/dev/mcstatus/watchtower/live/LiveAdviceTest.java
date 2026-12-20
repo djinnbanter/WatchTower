@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Pins for LiveAdvice beyond the cpu_count case in LiveMetricsServiceGcAdviceTest (R65 close, group 15-19 minor 7). */
+/** Pins for LiveAdvice beyond the cpu_count case in LiveMetricsServiceGcAdviceTest. */
 class LiveAdviceTest {
 
     private static JsonObject json(String text) {
@@ -36,7 +36,7 @@ class LiveAdviceTest {
 
     @Test
     void advisorInputLeavesOutWhatItIsNotGiven() {
-        // no after-GC heap: the sawtooth pressure_pct must not stand in (spec 9.2, Q2); NaN mspt and a blank
+        // no after-GC heap: the sawtooth pressure_pct must not stand in; NaN mspt and a blank
         // version stay out; the heap hint fills xmx_gb only when the flags carry none, rounded to two places
         JsonObject jvm = json("{\"flags\":{\"flags_profile\":\"none\"},\"heap\":{\"pressure_pct\":90.0}}");
         JsonObject in = LiveAdvice.advisorInput(null, jvm, new JsonObject(), 7.126, Double.NaN, " ");

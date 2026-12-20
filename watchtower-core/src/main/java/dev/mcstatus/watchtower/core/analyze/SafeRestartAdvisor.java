@@ -221,7 +221,7 @@ public final class SafeRestartAdvisor {
         return out;
     }
 
-    // ---- the rule pass ----------------------------------------------------------------------------------
+    // The rule pass
 
     /**
      * One answer per family. The rules decide, with the caller's limits; the frozen answer decides a family when
@@ -293,7 +293,7 @@ public final class SafeRestartAdvisor {
 
     /**
      * Today's reason for each family, frozen. It is the answer of last resort for the rule pass and the reference
-     * the grid test compares the rules against. It goes with the Java audit (R15).
+     * the grid test compares the rules against. It goes with the Java audit.
      */
     private static AdviceDecision frozenAnswer(Ctx c, String family) {
         return switch (family) {
@@ -513,7 +513,7 @@ public final class SafeRestartAdvisor {
         Ctx(JsonObject input, LimitResolver limits) {
             now = parseNow(input);
             warnDays = (int) Json.num(input, "backup_warn_days", 7);
-            // D8 (R21): the restart disk line is the book's disk danger line; the input's disk_warn_pct is still
+            // The restart disk line is the book's disk danger line; the input's disk_warn_pct is still
             // written by the caller (contract) but no longer read here.
             diskWarnPct = limits.value("limit.band.disk_pct.danger");
             lookbackHours = Json.num(input, "lookback_hours", 24);

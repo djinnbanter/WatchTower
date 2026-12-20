@@ -36,7 +36,7 @@ class CrashReviewHttpTest {
         assertTrue(row.contains("Access.CAPABILITY, AccountCapabilities.CRASHES_REVIEW"), row);
     }
 
-    /** R65 T1: the ack row carries the right, so the handler goes straight to the write. */
+    /** The ack row carries the right, so the handler goes straight to the write. */
     private static void assertBeforeAck(String src, String startMarker, String endHint, String writeMarker) {
         int start = src.indexOf(startMarker);
         int end = src.indexOf(endHint, start + startMarker.length());

@@ -31,7 +31,7 @@ export const STEPS: readonly { id: StepId; title: string; minutes: number; optio
 export const minutesLeft = (stepIdx: number): number =>
   stepIdx >= STEPS.length ? 0 : Math.ceil(STEPS.slice(Math.max(stepIdx, 0)).reduce((m, s) => m + s.minutes, 0));
 
-// ---------- the saved record ----------
+// the saved record
 
 /** The record v2 stores: free-form, unknown keys kept. Known keys: completed, completedAt, pausedAt, pauseReason, stepId, backupsDeferred, totpDeferred, discovery, baselineDays, internetUseStep, reminderDismissed. */
 export type SetupRecord = Rec;
@@ -67,7 +67,7 @@ export function finishRecord(prev: SetupRecord | undefined, now: number): SetupR
 export const relaunchBody = (): { state: null } => ({ state: null });
 export const RELAUNCH_NOTE = NOTICES.relaunch;
 
-// ---------- connections ----------
+// connections
 
 export type ConnectionRow = {
   /** The conf key for an internet row, else the settings body key. */
@@ -149,7 +149,7 @@ export function connectionChanges(rows: readonly ConnectionRow[], picked: Record
   return Object.keys(body).length ? body : null;
 }
 
-// ---------- history and storage ----------
+// history and storage
 
 /** The first check's look-back, 1 to 30 days, as the hours POST /api/settings reads. Nothing else is written. */
 export const historyBody = (days: number): { lookbackHours: number } => ({
@@ -162,7 +162,7 @@ export function engineChoice(storage: { sqliteAvailable?: boolean; sqliteUnavail
   return { canPickSqlite: true, why: '', detail: '' };
 }
 
-// ---------- the first check ----------
+// the first check
 
 /** Java stage ids (InitialDiscoveryRunner.java:35) with the board labels. */
 export const DISCOVERY_STAGES: readonly { id: string; label: string }[] = [
@@ -232,7 +232,7 @@ export function discoveryReducer(state: DiscoveryState, ev: DiscoveryEvent): Dis
   return { ...state, fails: 0, stageIndex: at >= 0 ? at : state.stageIndex, ...(mr ? { modrinth: mr } : {}) };
 }
 
-// ---------- backups (1.0.0 has a folder, a script, S3-style storage, or none) ----------
+// backups (1.0.0 has a folder, a script, S3-style storage, or none)
 
 export type BackupChoice = 'folder' | 's3' | 'other' | 'none' | 'later';
 
@@ -252,7 +252,7 @@ export const backupBodies = {
   },
 };
 
-// ---------- the footer ----------
+// the footer
 
 export type SetupGate = {
   discovery: DiscoveryState;
@@ -272,9 +272,9 @@ export function nextBlockedReason(step: StepId, g: SetupGate): string {
   return '';
 }
 
-// ---------- welcome, port, review ----------
+// welcome, port, review
 
-/** Server name, Minecraft, Loader, Mods, Java from three reads (P9). The server name is the live hostname; no Java route sends a server_name. */
+/** Server name, Minecraft, Loader, Mods, Java from three reads. The server name is the live hostname; no Java route sends a server_name. */
 export function welcomeFacts(meta: Partial<{ running_mod_count: number }> | undefined, facts: Rec | undefined, live: Rec | undefined): { k: string; v: string }[] {
   const f = rec(facts);
   const none = WELCOME.none;

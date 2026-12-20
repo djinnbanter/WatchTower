@@ -37,7 +37,7 @@ public final class ModIssueAdvisor {
 
     /**
      * True when a mod's top problem should count as a failed mod. A version mismatch (FML logs a missing access
-     * transformer file and keeps loading) counts only when the same mod logged other errors as well (LL2 #1).
+     * transformer file and keeps loading) counts only when the same mod logged other errors as well.
      */
     public static boolean isSevere(ModErrorCategory category, JsonObject cats, int total) {
         if (category == null || category.severityRank() < 4) {
@@ -127,7 +127,7 @@ public final class ModIssueAdvisor {
     }
 
     /**
-     * LL4 #2: a missing access transformer line on its own is info. FML skips the entry and keeps loading, so the
+     * A missing access transformer line on its own is info. FML skips the entry and keeps loading, so the
      * row carries no action, no remove-the-mod steps and no blocking, and the update-conflict row never sees it.
      */
     private static void quietAccessTransformer(JsonObject rec, String modId) {
@@ -146,7 +146,7 @@ public final class ModIssueAdvisor {
         }
     }
 
-    /** LL4 task 14: the advice says what the lines prove, with the words of the issue row, and no update that nothing proves. */
+    /** The advice says what the lines prove, with the words of the issue row, and no update that nothing proves. */
     private static void sayRow(JsonObject rec, String modId, ModErrorCategory category, JsonObject row, boolean quiet) {
         String why = ModLogCause.issueWhy(modId, category, row, quiet);
         List<String> words = ModLogCause.issueSteps(modId, category, row, quiet);
@@ -351,7 +351,7 @@ public final class ModIssueAdvisor {
         return null;
     }
 
-    /** Orders by {@link VersionCompare}; a pair it cannot order reads as equal (R13 D12). */
+    /** Orders by {@link VersionCompare}; a pair it cannot order reads as equal. */
     static int compareVersions(String a, String b) {
         return switch (VersionCompare.compare(a, b)) {
             case LESS -> -1;
@@ -563,7 +563,7 @@ public final class ModIssueAdvisor {
         rec.addProperty("mod_id", modId);
         rec.addProperty("category", category.id());
         rec.addProperty("count", total);
-        // A version mismatch is advice (info); it reaches the issues only through isSevere (LL2 #1).
+        // A version mismatch is advice (info); it reaches the issues only through isSevere.
         String severity = category == ModErrorCategory.MOD_VERSION_MISMATCH ? SEV_INFO
                 : category.severityRank() >= 4 ? SEV_WARNING
                 : category.severityRank() >= 2 ? SEV_INFO : SEV_LOW;

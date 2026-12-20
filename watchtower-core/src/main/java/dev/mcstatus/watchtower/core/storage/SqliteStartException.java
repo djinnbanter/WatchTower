@@ -18,7 +18,7 @@ public final class SqliteStartException extends Exception {
         WAL_NOT_ENABLED,
         INTEGRITY_FAILED,
         CHECK_COULD_NOT_RUN,
-        /** The pre-migrate backup could not be written or moved into place (D17). Nothing was migrated. */
+        /** The pre-migrate backup could not be written or moved into place. Nothing was migrated. */
         BACKUP_FAILED,
         /** Free space is under twice the database size, so no pre-migrate backup was made and nothing was migrated. */
         NO_SPACE_FOR_BACKUP,

@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Continuous data-flow kill-switch defaults and env parse (W11).
+ * Continuous data-flow kill-switch defaults and env parse.
  */
 class ContinuousFlowKillSwitchTest {
 

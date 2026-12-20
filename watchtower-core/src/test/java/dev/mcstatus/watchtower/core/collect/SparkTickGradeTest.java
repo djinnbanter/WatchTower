@@ -17,24 +17,24 @@ import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** R13 T2 (D14): a profile whose only bad number is the 5 minute worst tick. */
+/** A profile whose only bad number is the 5 minute worst tick. */
 class SparkTickGradeTest {
 
     private static LimitResolver limits() {
         return LimitResolver.bookOnly(RulebookService.builtinBook());
     }
 
-    /** LL2 #22: one long tick on its own is a warning, not critical. */
+    /** One long tick on its own is a warning, not critical. */
     @Test
     void max5mOnlyIsDegradedNotCritical() {
         JsonObject profile = profile();
         JsonObject ctx = profile.getAsJsonObject("context");
         assertEquals(1500.0, ctx.get("mspt_max_5m").getAsDouble(), 0.01);
-        // B3: the 5 minute max can predate the capture; with no timeline it no longer grades the tick.
+        // The 5 minute max can predate the capture; with no timeline it no longer grades the tick.
         assertEquals("healthy", profile.getAsJsonObject("verdict").get("grade").getAsString());
     }
 
-    /** The grade is not healthy, so a finding must say why (R13 T11: the tick finding no longer needs tps or p95). */
+    /** The grade is not healthy, so a finding must say why (the tick finding no longer needs tps or p95). */
     @Test
     void max5mOnlyGetsATickFinding() {
         JsonArray findings = profile().getAsJsonArray("key_findings");

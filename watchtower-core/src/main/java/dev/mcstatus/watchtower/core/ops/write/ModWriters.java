@@ -27,7 +27,7 @@ import static dev.mcstatus.watchtower.core.ops.write.ReconcileWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** Writers for the running mods, the mod snapshots, mod log errors and silent failures. Moved from OpsCacheWriter without changes (R65 task 18). */
+/** Writers for the running mods, the mod snapshots, mod log errors and silent failures. */
 public final class ModWriters {
 
     private ModWriters() {
@@ -216,7 +216,7 @@ public final class ModWriters {
                 }
             }
         }
-        // Rows from before beta.3 get their counts per reason first, so what is scanned now adds to them.
+        // Rows saved by older versions get their counts per reason first, so what is scanned now adds to them.
         ExplainerContext explainer = ExplainerContext.of(cache);
         merged.values().forEach(explainer::stamp);
 
@@ -286,7 +286,7 @@ public final class ModWriters {
                     }
                     JsonObject mod = el.getAsJsonObject();
                     String id = mod.has("id") && mod.get("id").isJsonPrimitive() ? mod.get("id").getAsString() : null;
-                    // A nested id that kept an end-of-line comment is not an id (A1); it never names a mod here.
+                    // A nested id that kept an end-of-line comment is not an id; it never names a mod here.
                     if (id == null || id.isBlank() || id.indexOf('"') >= 0 || id.indexOf('#') >= 0) {
                         continue;
                     }
@@ -348,7 +348,7 @@ public final class ModWriters {
         }
         String sample = row.has("sample_line") && !row.get("sample_line").isJsonNull()
                 ? row.get("sample_line").getAsString() : "";
-        // The same token the tail scan dedupes on, so a repeated line keeps one row across scans (LL5 Patch 7).
+        // The same token the tail scan dedupes on, so a repeated line keeps one row across scans.
         return kind + "|" + Integer.toHexString(
                 dev.mcstatus.watchtower.core.collect.SilentFailSignatures.dedupeToken(sample).hashCode());
     }

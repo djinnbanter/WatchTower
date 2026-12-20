@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R52 T7a (D-87): the three calls that used to be on are off now, a key never set takes the new default, and an
+ * The three calls that used to be on are off now, a key never set takes the new default, and an
  * upgraded server hears about it once.
  */
 class OutboundDefaultsTest {

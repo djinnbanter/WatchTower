@@ -74,7 +74,7 @@ class DetectorCheckCatalogTest {
         assertTrue(problems.get(0).contains("LOG_STALE_ENABLED"));
     }
 
-    // ---- R15b task 7b (D1, D55): the world-risk name is the title of rule issue.world.risk-disabled ----
+    // The world-risk name is the title of rule issue.world.risk-disabled
 
     private static final String RISK_RULE = "issue.world.risk-disabled";
     private static final String RISK_TITLE = "Disabled mod still tied to the world";

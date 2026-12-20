@@ -187,7 +187,7 @@ class AdviceRulesTest {
         assertEquals("gc.action", AdviceRules.familyOf(f));
     }
 
-    // ---- decideAll (R13 D1, D4) ----
+    // decideAll
 
     private static String familyRule(String id, int priority, String verdict, String family, String severity) {
         return "id: " + id + "\n"
@@ -410,7 +410,7 @@ class AdviceRulesTest {
     }
 
     /**
-     * R14 T3: the collect shared with the insight seam must not move an advice answer. On the grids of the
+     * The collect shared with the insight seam must not move an advice answer. On the grids of the
      * tests above, every family's answer from {@code decideAll} equals the answer of the one-family
      * {@code decide} (rule id, verdict, action and data), except that {@code decideAll} also writes the advice
      * severity word into the data.
@@ -447,7 +447,7 @@ class AdviceRulesTest {
     }
 
     /**
-     * Guard for the report seam (R15b spec 5.2): for advice, a rule that ran and did not fire still leaves its
+     * Guard for the report seam: for advice, a rule that ran and did not fire still leaves its
      * family to the next book and then to the fallback. Only the report kind reads "ran" as an answer.
      */
     @Test

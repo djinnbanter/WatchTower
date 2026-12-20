@@ -19,4 +19,4 @@ result:
   window: report
 text:
   title: Server stopped when a user session closed
-  summary: A user session closed around the time the server stopped — common when the panel runs inside SSH/su.
+  summary: A user session closed around the time the server stopped. Common when the panel runs inside SSH/su.

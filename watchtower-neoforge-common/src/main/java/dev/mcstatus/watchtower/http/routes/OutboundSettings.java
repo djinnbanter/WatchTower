@@ -15,7 +15,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * R52 T7a: the Internet use switches in {@code POST /api/settings}. The body carries {@code internetUse}, an object
+ * The Internet use switches in {@code POST /api/settings}. The body carries {@code internetUse}, an object
  * of conf key name to value, and the names allowed are exactly the conf keys of {@link OutboundCalls#ALL}. A switch
  * takes a JSON boolean. {@code INTEL_PACK_URL} (the rulebook fallback address) is no longer an Internet use key in
  * 1.0; it is set in watchtower.conf only. The older top-level {@code updateCheck}, {@code modrinthLookup} and

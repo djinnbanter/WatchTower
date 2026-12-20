@@ -44,7 +44,7 @@ test('no rows: running Java is ok, a stopped one is warning, an unknown one is o
   assert.equal(deriveHealth([], { javaRunning: false }).current_status, 'warning');
   assert.equal(deriveHealth([], { javaRunning: false, javaUnknown: true }).current_status, 'ok');
 });
-// R63 (OPS-02): every unreviewed crash is in the issue, the ones from before the last start included.
+// Every unreviewed crash is in the issue, the ones from before the last start included.
 import { buildFacts } from './drFactsBuilder.js';
 import { buildStagingSkeleton } from './stagingBuilder.js';
 
@@ -75,8 +75,8 @@ test('onlyPreStartCrashStillGivesCritical', () => {
   assert.equal(facts.health.status, 'critical');
 });
 
-// R63 (OPS-07): the Java rule has no upper bound on the gap, so neither does the DR viewer.
-// R63 (OPS-08): the server rows now come from the built-in rules, so the test runs them.
+// The Java rule has no upper bound on the gap, so neither does the DR viewer.
+// The server rows now come from the built-in rules, so the test runs them.
 import { applyServerRules } from './serverRules.js';
 import { loadBuiltinBundle } from './rulebook/bundleSource.js';
 import { runAnalysis } from './run.js';
@@ -138,7 +138,7 @@ test('runAnalysisTakesJavaRunningFromThePack', async () => {
   assert.equal(running.facts.health.java_running, true);
 });
 
-// R63 (OPS-08): java_running comes from the pack, not a constant.
+// java_running comes from the pack, not a constant.
 test('javaRunningComesFromPack', () => {
   assert.equal(deriveHealth([], { javaRunning: true }).java_running, true);
   assert.equal(deriveHealth([]).java_running, false);
@@ -151,7 +151,7 @@ test('the panel is unknown in a DR snapshot, not down', async () => {
   assert.equal('panel_running' in buildStagingSkeleton().flags, false);
 });
 
-// R63 review M4: a rulebook error must not make the server rows vanish without a word.
+// A rulebook error must not make the server rows vanish without a word.
 test('brokenServerRulesShowANotice', async () => {
   const s = buildStagingSkeleton({});
   s.minecraft.log_had_activity_in_window = true;
@@ -176,7 +176,7 @@ test('brokenServerRulesShowANotice', async () => {
   assert.ok(!facts.issues.some((i) => i.id === 'SERVER_DOWN' || i.id === 'ABNORMAL_STOP'));
 });
 
-// 23 Nov ruling (I4): one row for one stop. Server not running only when the abnormal stop row is not raised.
+// One row for one stop. Server not running only when the abnormal stop row is not raised.
 test('oneRowForOneStop', async () => {
   const s = buildStagingSkeleton({});
   s.minecraft.log_had_activity_in_window = true;
@@ -199,7 +199,7 @@ test('neverReachedDoneKeepsTheStartupWording', async () => {
   assert.match(rows[0].message, /failed during startup/);
 });
 
-// R63 final review, Important 1: a pack is judged at its own time, not at the time it is opened.
+// A pack is judged at its own time, not at the time it is opened.
 
 const PACK_TIME = '2026-11-20T12:00:00Z';
 const CRASH_TEXT = 'Time: 2026-11-17 12:00:00\nDescription: Ticking entity\n\njava.lang.NullPointerException: boom\n\tat com.example.Thing.tick(Thing.java:1)\n';

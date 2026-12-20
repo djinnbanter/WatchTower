@@ -80,7 +80,7 @@ public final class SparkFixtureAuditor {
                 JsonObject fullTree = null;
                 if (profile.has("call_tree") && profile.get("call_tree").isJsonObject()) {
                     fullTree = profile.getAsJsonObject("call_tree");
-                    // Full tree for preview /api/spark/tree (gzipped — compact profiles stay browser-sized).
+                    // Full tree for preview /api/spark/tree (gzipped: compact profiles stay browser-sized).
                     Path treeOut = writeDir.resolve("expected-" + key + ".tree.json.gz");
                     writeGzipJson(treeOut, fullTree);
                     int emitted = fullTree.has("nodes_emitted") ? fullTree.get("nodes_emitted").getAsInt() : 0;

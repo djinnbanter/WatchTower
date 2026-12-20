@@ -89,11 +89,11 @@ class DrCliIssueParityTest {
     /**
      * Every known difference between the DR viewer and {@code dr analyze}, one row per snapshot and id. Key is
      * {@code snapshot|dr-only|id} (the viewer raises it, the CLI does not) or {@code snapshot|cli-only|id}; the
-     * value is why. All of them predate R11 (ruling T18-1): R11 moved ids and words, not detection. The test fails
+     * value is why. All of them predate the move of ids and words, which did not change detection. The test fails
      * on a difference not listed here, and fails when a listed one is gone, so a fix shows up and the row is removed.
      * Reasons: PROCESS STATE = Java raises it from {@code javaDown}, a live process fact a snapshot cannot hold;
      * LOG AGE = the viewer's own no-activity check, Java has no raiser for it; DETECTION GAP = the two sides
-     * detect the mod problem differently (to be settled after R11, see tidy-up-later).
+     * detect the mod problem differently, and the gap is still open.
      */
     private static final Map<String, String> KNOWN_GAPS = new TreeMap<>();
     static {

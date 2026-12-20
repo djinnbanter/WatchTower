@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R49 D10: a mod swap is never cut halfway at world stop. Interrupts are read between steps only. */
+/** A mod swap is never cut halfway at world stop. Interrupts are read between steps only. */
 class ModMutateStopTest {
 
     @TempDir
@@ -69,7 +69,7 @@ class ModMutateStopTest {
             } catch (Throwable t) {
                 failed.set(t);
             }
-            // Fix round 2 (N1): the stop is held, not re-set, until the job's bookkeeping is written.
+            // The stop is held, not re-set, until the job's bookkeeping is written.
             interruptDeferred.set(!Thread.currentThread().isInterrupted() && ModMutateRunner.stopAsked());
             ModMutateRunner.restoreDeferredInterrupt();
             interruptKept.set(Thread.currentThread().isInterrupted());
@@ -153,7 +153,6 @@ class ModMutateStopTest {
         assertFalse(Files.exists(jar), "the jar went to quarantine");
     }
 
-    // --- Fix round 2 (D13) ---
 
     @Test
     void aStopDuringTheMoveStillWritesTheRestartNudge() throws Exception {

@@ -36,10 +36,10 @@ export const PING_SCALE = 200;
 export const SESSION_SCALE_MIN = 240;
 export const EVENT_LIMIT = 12;
 export const RECENT_LIMIT = 6;
-export const NO_DATA = 'No data';
+export const NO_DATA = 'Not recorded yet';
 export const FOOTER_NOTE = 'WatchTower reads joins and leaves from the log. It does not kick, ban or message players.';
 
-// ---- time, in the dashboard zone ----
+// time, in the dashboard zone
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -131,7 +131,7 @@ export function dur(minutes: number): string {
   return `${Math.floor(total / 60)}h ${pad2(total % 60)}m`;
 }
 
-// ---- small readers ----
+// small readers
 
 export function dimensionName(id?: string): string {
   if (!id) return '';
@@ -166,7 +166,7 @@ export function endTag(reason: string | undefined, stillPlaying: boolean): { lab
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-// ---- can't join ----
+// can't join
 
 const KIND_LABEL: Record<string, string> = {
   wrong_version: 'Wrong versions',
@@ -275,7 +275,7 @@ export function cantJoinView(
   return { tags, verdict, when, rows, rest, message: entry.fix_copy ?? '', step2, log: entry.sample_line ?? '' };
 }
 
-// ---- the roster ----
+// the roster
 
 export type Tile = { k: string; v: string; note: string };
 
@@ -485,7 +485,7 @@ export function pingStats(roster: RosterEntry[]): { median: number | null; over:
   return { median: median(pings), over: pings.filter((p) => p > PING_HIGH).length, sampled: pings.length };
 }
 
-// ---- hourly bars ----
+// hourly bars
 
 export type HourBar = { hour: number; value: number | null; pct: number; now: boolean; label: string };
 
@@ -519,7 +519,7 @@ export function hourlyBars(points: Point[] | undefined, nowMs: number, tz?: stri
   return { bars, nowHour, max, aria };
 }
 
-// ---- the 7 day timeline ----
+// the 7 day timeline
 
 export type TimelineBlock = { startMin: number; endMin: number; kind: 'played' | 'live' | 'timeout' | 'kicked' };
 export type TimelineDay = { key: string; label: string; today: boolean; blocks: TimelineBlock[]; ticks: { min: number }[]; nowMin?: number };
@@ -588,7 +588,7 @@ export function timelineAria(name: string, days: TimelineDay[]): string {
   return `${name} over the last 7 days: ${bits.length ? bits.join(', ') : 'did not play'}.`;
 }
 
-// ---- recent sessions ----
+// recent sessions
 
 export type RecentRow = { id: string; day: string; range: string; pct: number; dur: string; end: { label: string; tone: Tone } };
 
@@ -615,7 +615,7 @@ export function recentSessions(sessions: WeekSession[], online: boolean, nowMs: 
     });
 }
 
-// ---- joins and leaves ----
+// joins and leaves
 
 export type EventRow = { id: string; clock: string; tag: 'Joined' | 'Left' | 'Turned away'; tone: Tone; who: string; why: string; stayed: string };
 
@@ -652,7 +652,7 @@ export function buildEvents(
   return { rows, since: rows.length ? rows[rows.length - 1].clock : null, total: todays.length };
 }
 
-// ---- the whole page ----
+// the whole page
 
 export type Kpi = { k: string; v: string; sub: string };
 
@@ -730,7 +730,7 @@ export function buildPlayersView(i: PlayersInput): PlayersView {
   };
 }
 
-// ---- heads ----
+// heads
 
 // Picture data for the fallback pixel head, not theme colours, so they stay hsl() and do not follow the theme.
 const SKIN = ['hsl(32 44% 60%)', 'hsl(27 59% 71%)', 'hsl(23 41% 39%)', 'hsl(24 37% 48%)'];
@@ -760,7 +760,7 @@ export function headDataUri(name: string): string {
   return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges">${rects}</svg>`)}`;
 }
 
-// ---- avatar gate (heads come from this server only) ----
+// avatar gate (heads come from this server only)
 
 const UUID = /^([0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 

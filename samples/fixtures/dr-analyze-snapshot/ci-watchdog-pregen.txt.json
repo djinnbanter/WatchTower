@@ -1,8 +1,8 @@
 {
- "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — Server tick hang: squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.\n    → Pause Chunky / map pregen or reduce radius before changing RAM or other settings.\n    → Defer squaremap full render until pregen completes.\n    → Restart the server and watch MSPT before re-enabling pregen.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): watchdog-pregen.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "brief": "WatchTower DR: 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z: Server tick hang: squaremap blocked while Chunky pregen was active (~60s). Pause pregen or defer map render.\n    → Pause Chunky / map pregen or reduce radius before changing RAM or other settings.\n    → Defer squaremap full render until pregen completes.\n    → Restart the server and watch MSPT before re-enabling pregen.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): watchdog-pregen.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
  "facts": {
   "collection_warnings": [
-   "No log files found — add logs/latest.log for best results."
+   "No log files found. Add logs/latest.log for best results."
   ],
   "events": [
    {
@@ -36,7 +36,7 @@
   ],
   "meta": {
    "collection_warnings": [
-    "No log files found — add logs/latest.log for best results."
+    "No log files found. Add logs/latest.log for best results."
    ],
    "engine": "dr-browser",
    "engine_version": "0.1.0",
@@ -153,6 +153,6 @@
   }
  },
  "warnings": [
-  "No log files found — add logs/latest.log for best results."
+  "No log files found. Add logs/latest.log for best results."
  ]
 }

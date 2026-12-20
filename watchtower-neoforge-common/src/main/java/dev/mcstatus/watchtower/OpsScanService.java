@@ -144,7 +144,7 @@ public final class OpsScanService {
         }
     }
 
-    /** Snapshot-poll mods/ + config/ into activity ledger (1.1.24 server diary). */
+    /** Snapshot-poll mods/ + config/ into activity ledger. */
     public static void scanPackChanges(ServerContext server) throws IOException {
         Path statePath = WatchtowerPaths.statePath(server);
         Path serverDir = server.serverDirectory().toAbsolutePath();
@@ -168,7 +168,7 @@ public final class OpsScanService {
         }
     }
 
-    /** B13: the first scan after local midnight keeps the day's sizes. Never throws; the next scan tries again. */
+    /** The first scan after local midnight keeps the day's sizes. Never throws; the next scan tries again. */
     static void scanDailyFacts(ServerContext server) {
         try {
             JsonObject live = LiveMetricsService.get().getLiveResponse();
@@ -635,7 +635,7 @@ public final class OpsScanService {
             modrinthScanStarter.accept(server);
             return true;
         } catch (Exception e) {
-            ModRuntime.logger().warn("[Watchtower] Modrinth start-up scan failed to start: {}", e.toString());
+            ModRuntime.logger().warn("[WatchTower] Modrinth start-up scan failed to start: {}", e.toString());
             return false;
         }
     }
@@ -649,7 +649,7 @@ public final class OpsScanService {
             }
             modrinthScanStarter.accept(server);
         } catch (Exception e) {
-            ModRuntime.logger().warn("[Watchtower] Modrinth auto-scan failed to start: {}", e.toString());
+            ModRuntime.logger().warn("[WatchTower] Modrinth auto-scan failed to start: {}", e.toString());
         }
     }
 
@@ -659,15 +659,15 @@ public final class OpsScanService {
             return;
         }
         if (!runtime.tryBeginModrinthScan()) {
-            ModRuntime.logger().info("[Watchtower] Modrinth scan skipped, a scan is already running");
+            ModRuntime.logger().info("[WatchTower] Modrinth scan skipped, a scan is already running");
             return;
         }
         runtime.setModrinthScanStage("prepare", "Preparing Modrinth scan");
-        // The runner ends its own begin lock if it throws (R49 D9 M1).
+        // The runner ends its own begin lock if it throws.
         ModrinthScanRunner.continueAfterBegin(
                 server,
                 runtime,
-                msg -> ModRuntime.logger().info("[Watchtower] {}", msg)
+                msg -> ModRuntime.logger().info("[WatchTower] {}", msg)
         );
     }
 
@@ -701,7 +701,7 @@ public final class OpsScanService {
     }
 
     /**
-     * A full sample for the calling thread (D6): the server is sampled only on its own thread; elsewhere this is the
+     * A full sample for the calling thread: the server is sampled only on its own thread; elsewhere this is the
      * last sample the server thread took ({@link LiveMetricsService#lastSample()}), or null before the first one.
      */
     static WatchtowerSample.Sample sampleForThisThread(ServerContext server) {

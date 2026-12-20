@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R12 T2 reproduced spec 9.6 (D14); R12 T14 fixed it. */
+/** Reproduced the pasted-flag defect, which is now fixed. */
 class FlagPasteTest {
 
     private static LimitResolver limits() {

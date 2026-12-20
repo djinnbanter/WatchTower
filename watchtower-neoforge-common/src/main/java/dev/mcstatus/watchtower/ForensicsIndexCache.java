@@ -61,7 +61,7 @@ public final class ForensicsIndexCache {
             slot.failure = null;
         }
         // A build queued under an earlier server start can be dropped when that start's jobs stop, and its
-        // finally never runs. A flag left by another start is stale: take it over (R62 final review M3).
+        // finally never runs. A flag left by another start is stale: take it over.
         if (slot.building.get() && slot.buildOwner != buildOwnerNow.get()) {
             slot.building.set(false);
         }

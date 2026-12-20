@@ -207,7 +207,7 @@ class LagSpikeDetectorHandoffTest {
 
     @Test
     void streakReadsZeroWhenTheLagCheckIsOff() throws Exception {
-        // Behaviour test (T16): replaces the source-text check. A live streak is zeroed once the check is off.
+        // Behaviour test: replaces the source-text check. A live streak is zeroed once the check is off.
         ServerContext server = seeded(3, 0, 0);
         assertEquals(3, LagSpikeDetector.breachStreak(), "the seeded streak is live");
         Path conf = serverDir.resolve("watchtower").resolve("watchtower.conf");
@@ -397,7 +397,7 @@ class LagSpikeDetectorHandoffTest {
 
     @Test
     void aManualPinIsResolvedWhenTheLagCheckIsOff() throws Exception {
-        // RC A8 (tidy-up L89): with LAG_INCIDENT_ENABLED=false the pinned incident's lag issue stayed open for good.
+        // With LAG_INCIDENT_ENABLED=false the pinned incident's lag issue stayed open for good.
         ServerContext server = seededWithTheLagCheckOff();
         JsonObject incident = OpsScanService.buildManualIncident(server, "pin", "manual");
         OpsScanService.writeIncident(server, incident);

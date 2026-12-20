@@ -177,7 +177,7 @@ test('owner-only switch line is plain and says who may flip it', () => {
   assert.doesNotMatch(OWNER_ONLY_SWITCH_TEXT, /[\u2013\u2014]/);
 });
 
-// ---- 1.7 / 6.4: the one rulebook line ----
+// The one rulebook line
 import { rulebookLine, isNotPublished } from '../src/pages/settings/rulebookView';
 
 const NOW = new Date('2026-12-16T12:00:00Z');

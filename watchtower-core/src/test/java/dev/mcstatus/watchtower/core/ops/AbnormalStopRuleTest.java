@@ -11,7 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * R11 T17 (Q10): the abnormal-stop rule is critical, like the report raiser in Java. The report raiser keeps
+ * The abnormal-stop rule is critical, like the report raiser in Java. The report raiser keeps
  * putting the words on its row; the live pass only reads an {@code abnormal_stop} block when the cache has one, and
  * the live scan never writes it, so the rule cannot raise a second row next to the report row.
  */

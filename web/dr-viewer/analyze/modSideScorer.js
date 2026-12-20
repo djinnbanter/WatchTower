@@ -73,9 +73,9 @@ export function useModLists(lists) {
 const PROTECTION_DEPTH = 6;
 const TEST_REMOVE_ADVICE =
   'WatchTower is not sure about this mod, and it can stay. Optional: back up the server first, then try without it, restart and watch for errors.';
-const CONTENT_REASON = 'Adds blocks or items to the world — removing it deletes them. Review before removing.';
+const CONTENT_REASON = 'Adds blocks or items to the world: removing it deletes them. Review before removing.';
 const HYBRID_REASON =
-  'Client map UI — some packs sync waypoints via an optional server component. Verify before removing.';
+  'Client map UI: some packs sync waypoints via an optional server component. Verify before removing.';
 
 const BUCKET = {
   LIKELY_REMOVABLE: 'likely_removable',
@@ -285,7 +285,7 @@ function removalAdviceFor(bucket) {
     case BUCKET.TEST_REMOVE:
       return TEST_REMOVE_ADVICE;
     case BUCKET.SERVER_REQUIRED:
-      return 'Do not remove — required on dedicated servers.';
+      return 'Do not remove: required on dedicated servers.';
     default:
       return null;
   }
@@ -297,17 +297,17 @@ function reasonFor(id, bucket, mod, warnCount) {
   if (desc && String(desc).trim() && String(desc).length <= 120) return desc;
   switch (bucket) {
     case BUCKET.LIKELY_REMOVABLE:
-      if (id === 'modmenu') return 'Mod list menu — client UI only';
-      if (id === 'lambdynlights') return 'Dynamic lights — client rendering';
+      if (id === 'modmenu') return 'Mod list menu: client UI only';
+      if (id === 'lambdynlights') return 'Dynamic lights: client rendering';
       return warnCount > 0
         ? `Client classes referenced in logs (${warnCount} warnings)`
         : 'Typically client-only on a dedicated server';
     case BUCKET.CLIENT_LIBRARY:
-      return 'Client-oriented library — may be required by other mods';
+      return 'Client-oriented library: may be required by other mods';
     case BUCKET.UNCERTAIN:
-      return 'May provide server features — review before removing';
+      return 'May provide server features: review before removing';
     case BUCKET.TEST_REMOVE:
-      return 'Insufficient signals — test removal one mod at a time';
+      return 'Insufficient signals: test removal one mod at a time';
     case BUCKET.SERVER_REQUIRED:
       return 'Server-required gameplay or library mod';
     default:
@@ -480,7 +480,7 @@ export function applyModSideScoring(optional) {
         ...score,
         bucket: BUCKET.UNCERTAIN,
         confidence: CONFIDENCE.MEDIUM,
-        reason: 'Other mods depend on this jar — review dependents before removing.',
+        reason: 'Other mods depend on this jar: review dependents before removing.',
       };
     }
 

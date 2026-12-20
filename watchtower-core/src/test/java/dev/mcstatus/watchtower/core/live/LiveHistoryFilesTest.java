@@ -249,7 +249,7 @@ class LiveHistoryFilesTest {
     @Test
     void badMainFileStillAppliesTailAndThrows() throws IOException {
         long now = Instant.now().getEpochSecond();
-        // The points sit far enough apart to land in two buckets: the Live route now averages points into time buckets (B1).
+        // The points sit far enough apart to land in two buckets: the Live route now averages points into time buckets.
         Files.writeString(main(), "this is not json {{{", StandardCharsets.UTF_8);
         LiveHistoryFiles.appendTail(LiveHistoryFiles.tailOf(main()),
                 List.of(tp("mspt", now - 130, 1.0), tp("mspt", now - 2, 2.0)));

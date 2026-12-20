@@ -103,7 +103,7 @@ public final class Findings {
             byBag.add(new BagFindings(bag, raised));
         }
         // Issue rules go first in the one budget, so a tight budget never leaves open issue rows unchecked
-        // while crash rules had their turn (R11 A30).
+        // while crash rules had their turn.
         List<Finding> crash = new ArrayList<>();
         for (Facts f : facts.crash()) {
             crash.addAll(run(RuleKind.CRASH, snap, limits, f, budget, tally, windows));

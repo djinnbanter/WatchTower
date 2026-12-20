@@ -200,7 +200,7 @@ public final class HostProbes {
 
     /**
      * The PID in {@code pgrep} output that is {@code selfPid} or a direct child of it; when none is, the first
-     * parseable PID (D18: what the old collector did, so the CLI, which is never the server JVM, still gets one).
+     * parseable PID (so the CLI, which is never the server JVM, still gets one).
      * Null when no PID parses.
      */
     public static Integer findJavaPid(String pgrepOut, long selfPid, LongUnaryOperator parentOf) {

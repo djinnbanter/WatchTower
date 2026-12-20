@@ -54,7 +54,7 @@ class ModSideScorerGoldenTest {
             assertEquals(want, sideScore(optional, id), "side_score for " + id);
         }
 
-        // Maintainer, 15 Dec findings: Create and its add-ons are kept on the server by a flag, not given a side.
+        // Create and its add-ons are kept on the server by a flag, not given a side.
         if (root.has("expected_keep_on_server")) {
             for (String id : stringList(root.getAsJsonArray("expected_keep_on_server"))) {
                 JsonObject mod = null;

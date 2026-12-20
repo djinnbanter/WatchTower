@@ -54,7 +54,7 @@ public final class StateSampler {
             // Read before taking the lock: the reading can be slow and other writers wait up to 5 s for this lock.
             CpuUsageSampler.Reading cpu = LiveHostSampler.cpu();
             synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-                // The CLI and the server both write this file: hold the cross-process lock for the whole cycle (D20).
+                // The CLI and the server both write this file: hold the cross-process lock for the whole cycle.
                 try (SafeFiles.Lock stateLock = jsonFile ? SafeFiles.lock(statePath, STATE_LOCK_WAIT) : null) {
                     // For the file engine this reads through JsonStateStore, which quarantines a damaged file.
                     JsonObject state = store.read();

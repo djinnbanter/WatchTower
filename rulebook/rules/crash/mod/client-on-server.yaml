@@ -15,7 +15,7 @@
 # A caught line where the server stays up is not a crash: the known-issue entry client-on-server covers that.
 # A loader event entry ("Caught exception during event ... dispatch for modid") with a client class refused by
 # RuntimeDistCleaner, followed by "Stopping server" in a boot with no Done, is a stop row from list.log.fatal_lines
-# (LL5 Patch 12), and its failure text is that refusal, so this rule names it. A probe that reaches Done stays a known issue.
+# and its failure text is that refusal, so this rule names it. A probe that reaches Done stays a known issue.
 id: crash.mod.client-on-server
 shows_on: crashes
 priority: 945

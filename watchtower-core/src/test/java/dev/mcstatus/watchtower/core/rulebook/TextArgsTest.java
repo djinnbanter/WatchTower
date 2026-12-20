@@ -13,7 +13,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Sprint R8: each text/*.yaml entry declares its args, and the loader checks the placeholders against them. */
+/** Each text/*.yaml entry declares its args, and the loader checks the placeholders against them. */
 class TextArgsTest {
 
     @TempDir

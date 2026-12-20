@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R15 T13 (RC L406, ruling D25): every production caller loads the rulebook sources with the public keys, so the
+ * Every production caller loads the rulebook sources with the public keys, so the
  * official copy in {@code current/} is always checked against its signature. The no-key {@code RulebookSources.load}
  * overloads stay for tests only. This scans {@code src/main} in core, common, the mods and the CLI.
  */
@@ -25,8 +25,8 @@ class RulebookKeyedLoadArchitectureTest {
     private static final String CALL = "RulebookSources.load(";
 
     /**
-     * Files allowed a no-key call, with how many. None: R15 T15 switched the last one, the crash registry's
-     * pre-service fallback, to the keyed load (ruling D30).
+     * Files allowed a no-key call, with how many. None: the last one, the crash registry's
+     * pre-service fallback, to the keyed load.
      */
     private static final Map<String, Integer> ALLOWED = Map.of();
 
@@ -34,7 +34,7 @@ class RulebookKeyedLoadArchitectureTest {
 
     /**
      * Files allowed the 3-argument {@code CrashRuleRegistry.load}, which has no keys and so drops an official copy
-     * without a word (R15 T15, D30 addendum). One reviewed entry: {@code CrashKindRules.java:76} passes a null
+     * without a word. One reviewed entry: {@code CrashKindRules.java:76} passes a null
      * serverDir, so no disk is read and there is no official copy to check.
      * <p>
      * The other three are 3-argument calls that still carry the keys: {@code FactsGather} and the first call in

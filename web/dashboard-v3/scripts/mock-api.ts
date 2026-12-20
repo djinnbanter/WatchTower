@@ -826,7 +826,7 @@ export function createMockHandler(dir: string = defaultDir, opts?: { serveLegacy
     }
     const list = (load('logs-list.json').files ?? []) as Array<{ name: string }>;
     if (!list.some((f) => f.name === file)) return fail(404, 'not_found', 'Log file not found');
-    // 2026-12-14-1.log carries the AMP beta.2 pack's real lines: registry-key spam, the Powergrid error, a stop and a start.
+    // 2026-12-14-1.log carries the AMP pack's real lines: registry-key spam, the Powergrid error, a stop and a start.
     const base = (file === '2026-12-14-1.log'
       ? readJson(path.join(dir, '..', 'fixtures', 'logs-content-amp.json'))
       : load('logs-content.json')) as { content: string };
@@ -850,7 +850,7 @@ export function createMockHandler(dir: string = defaultDir, opts?: { serveLegacy
     return { status: 200, body };
   }
 
-  // GET /api/mods/log-lines?mod= (beta.5 task 1.2). create_things_and_misc has 6 lines, railways has 2,500 (cut to 2,000),
+  // GET /api/mods/log-lines?mod=. create_things_and_misc has 6 lines, railways has 2,500 (cut to 2,000),
   // createcasing's start log has been rotated, any other mod gets 4 lines.
   function modLogLinesRoute(reqUrl: string): Reply {
     const denied = adminOnly();
@@ -872,7 +872,7 @@ export function createMockHandler(dir: string = defaultDir, opts?: { serveLegacy
     return { status: 200, body: { mod, total, truncated: shown < total, log_missing: false, lines } };
   }
 
-  // GET /api/mods/log-lines?mod=&points_at=<namespace> (beta.5): only the lines whose missing item belongs to that
+  // GET /api/mods/log-lines?mod=&points_at=<namespace>: only the lines whose missing item belongs to that
   // namespace, each with its recipe file and missing item. The count is the mod's points_at row in ops-cache.json.
   // Files come from the entry's data_files for that namespace, repeated as the log repeats them; a namespace with no
   // kept file gets made-up recipe names. Same answer every time.
@@ -909,7 +909,7 @@ export function createMockHandler(dir: string = defaultDir, opts?: { serveLegacy
     return { status: 200, body: { mod, points_at: ns, total, truncated: shown < total, log_missing: false, lines } };
   }
 
-  // POST /api/modrinth/cache/clear (beta.5 task 1.1): admin only, 409 while a scan runs, else starts the scan.
+  // POST /api/modrinth/cache/clear: admin only, 409 while a scan runs, else starts the scan.
   function modrinthCacheClearRoute(p: Params): Reply {
     const denied = adminOnly();
     if (denied) return denied;
@@ -1548,7 +1548,7 @@ export function createMockHandler(dir: string = defaultDir, opts?: { serveLegacy
     return { status: 201, body: { ok: true, source_path: entry.source_path, entry } };
   }
 
-  // ---- Stage 6: Mods, Modrinth, Configs, Mutate, Forensics ----
+  // Mods, Modrinth, Configs, Mutate, Forensics
 
   type MockMod = {
     id: string;
@@ -2621,7 +2621,7 @@ export function createMockHandler(dir: string = defaultDir, opts?: { serveLegacy
     if (backupsScenario && req.method === 'GET' && pathname === '/api/backups/test-restore/status') {
       return send(res, { status: 200, body: JSON.stringify({ ok: true, job: backupsScenarioState(backupsScenario).job }) });
     }
-    // Stage 7 (Backups, Sources, Settings, Support): scripts/mock-stage7.ts answers its own routes.
+    // Backups, Sources, Settings, Support: scripts/mock-stage7.ts answers its own routes.
     if (stage7Handles(req.method ?? '', pathname)) {
       const go = (body: Body) => {
         const query = new URL(req.url ?? '', 'http://mock').searchParams;
@@ -2635,7 +2635,7 @@ export function createMockHandler(dir: string = defaultDir, opts?: { serveLegacy
       };
       return req.method === 'GET' ? go({}) : readBody(req).then(go);
     }
-    // Stage 8 (setup wizard record and first check): scripts/mock-stage8.ts.
+    // Setup wizard record and first check: scripts/mock-stage8.ts.
     if (stage8Handles(req.method ?? '', pathname)) {
       const go = (body: Body) => {
         const query = new URL(req.url ?? '', 'http://mock').searchParams;

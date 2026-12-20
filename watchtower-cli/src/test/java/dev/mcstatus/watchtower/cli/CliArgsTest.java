@@ -84,7 +84,7 @@ class CliArgsTest {
         assertThrows(CliUsageException.class, () -> noPos.parse(new String[] {"stray"}));
     }
 
-    // ---- through DrCliMain: the exit code and the message ----
+    // through DrCliMain: the exit code and the message
 
     @Test
     void unknownFlagIsUsage() {

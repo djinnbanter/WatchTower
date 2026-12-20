@@ -12,7 +12,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * LL4 patch #3: a crash fix row belongs to the crash. A crash with a suspect mod never borrows another mod's
+ * A crash fix row belongs to the crash. A crash with a suspect mod never borrows another mod's
  * recommendation, and the fallback for a crash with no suspect needs a recommendation from the same block.
  * Also: the integration folder word is not a mod.
  */
@@ -117,7 +117,7 @@ class CrashFixRowBelongsToCrashTest {
         assertFalse(c.has("mod_fix"), c.toString());
     }
 
-    // ---- integrationMod
+    // integrationMod
 
     private static final String COMPAT_LINE = "[12:00:00] [Worker-Main-1/ERROR] [minecraft/RecipeManager]: "
             + "Parsing error loading recipe examplemod:recipes/compat/gear";
@@ -145,7 +145,7 @@ class CrashFixRowBelongsToCrashTest {
         assertEquals("otherpart", ModErrorCategory.classify(PAIR_LINE).relatedMod());
     }
 
-    // Gson escapes a newline and '=' when a row is turned into text, so the match reads the real strings (N1).
+    // Gson escapes a newline and '=' when a row is turned into text, so the match reads the real strings.
     @Test
     void modIdRightAfterANewlineInTheExceptionStillMatches() {
         JsonObject c = run("{\"category\":\"mod\",\"exception\":\"Caused by: boom\ncreate.Foo failed\"}",
@@ -159,7 +159,7 @@ class CrashFixRowBelongsToCrashTest {
         assertEquals("create", c.get("linked_mod_id").getAsString(), c.toString());
     }
 
-    // ---- folder word followed by the mod (T6 bug): skip the folder word, take the next segment
+    // folder word followed by the mod: skip the folder word, take the next segment
 
     private static String line(String recipeId) {
         return "[12:00:00] [Worker-Main-1/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe " + recipeId;

@@ -11,7 +11,7 @@ import java.time.Instant;
 import org.junit.jupiter.api.Test;
 
 /**
- * R46 T4 (review M3): /api/ops-cache and /api/issues/peek hand out the stored status block untouched, and for an old
+ * /api/ops-cache and /api/issues/peek hand out the stored status block untouched, and for an old
  * cache work one out for the answer only.
  */
 class StatusBlockRoutesTest {
@@ -45,7 +45,7 @@ class StatusBlockRoutesTest {
                 "a stored block is never recomputed, even when it disagrees with the rows");
     }
 
-    /** LL4 task 13: the ids of caught errors are for the next scan only. */
+    /** The ids of caught errors are for the next scan only. */
     @Test
     void opsCacheLeavesTheErrorIdsOut() {
         JsonObject doc = stampedCache();

@@ -27,7 +27,7 @@ import java.util.stream.Stream;
 
 /**
  * Lightweight crash-reports filesystem scan using mtime/fingerprint index in state.
- * When enrich is on, changed crashes get light classify + CrashNarrator Fix fields (Z4).
+ * When enrich is on, changed crashes get light classify + CrashNarrator Fix fields.
  *
  * <p>Background polls use a narrate budget and must keep catching up historical folders.
  * Files missing a fingerprint ledger entry are preferred so older crashes are not starved
@@ -45,8 +45,8 @@ public final class CrashMtimeScanner {
 
     /**
      * Version of what a parsed head holds. It is written into the fingerprint ledger value, so a row an
-     * older jar scanned is read once more after an upgrade. Bumped in R66 (rule_summary and ticking), in LL4 task 10
-     * (the mod comes from the crash report parser), and to 6 for live stack_frames, mod_file, and watchdog_tick_ms.
+     * older jar scanned is read once more after an upgrade. Bumped when rule_summary and ticking were added, when the mod
+     * came from the crash report parser, and to 6 for live stack_frames, mod_file, and watchdog_tick_ms.
      */
     static final int HEAD_FORMAT = 6;
 

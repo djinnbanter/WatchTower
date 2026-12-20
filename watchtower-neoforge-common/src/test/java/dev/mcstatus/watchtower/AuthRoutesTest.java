@@ -365,7 +365,7 @@ class AuthRoutesTest {
         assertFalse(kit.store().findByUsername("vera").scanlinesOn());
     }
 
-    /** P6: the font choice is saved per account, comes back in the reply and on the session, and only when set. */
+    /** The font choice is saved per account, comes back in the reply and on the session, and only when set. */
     @Test
     void fontSavesOverHttpAndComesBackOnTheSession() throws Exception {
         String cookie = viewerCookie();
@@ -388,7 +388,7 @@ class AuthRoutesTest {
         assertEquals("opendyslexic", kit.store().findByUsername("vera").ui_font);
     }
 
-    /** Beta.4 task 7.1: spacing and motion are saved per account and come back on the reply and the session. */
+    /** Spacing and motion are saved per account and come back on the reply and the session. */
     @Test
     void spacingAndMotionSaveOverHttpAndComeBackOnTheSession() throws Exception {
         String cookie = viewerCookie();
@@ -416,7 +416,7 @@ class AuthRoutesTest {
         assertEquals("system", kit.store().findByUsername("vera").ui_motion);
     }
 
-    /** Gate-fix (review M7): a hand-edited value that is not a font never reaches the page. */
+    /** Gate-fix: a hand-edited value that is not a font never reaches the page. */
     @Test
     void anUnknownStoredFontIsNotSentOnTheSession() throws Exception {
         viewerCookie();
@@ -478,7 +478,7 @@ class AuthRoutesTest {
         assertEquals(200, call("GET", "/limited", null, Map.of("X-Test-Role", "owner")).code());
     }
 
-    // --- R37 task 4: 2FA replay and guess limit, through the real sign-in path ---
+    // 2FA replay and guess limit, through the real sign-in path
 
     private AuthRoutesKit.Reply signInToCodePrompt() throws Exception {
         AuthRoutesKit.Reply session = kit.ownerSession();
@@ -547,7 +547,7 @@ class AuthRoutesTest {
         assertEquals("session_expired", fifth.error());
     }
 
-    // --- R37 task 5: half-signed sessions and setting 2FA up again ---
+    // Half-signed sessions and setting 2FA up again
 
     @Test
     void totpPendingCannotChangePassword() throws Exception {
@@ -563,7 +563,7 @@ class AuthRoutesTest {
                 AuthRoutesKit.OWNER_PASSWORD.toCharArray()));
     }
 
-    /** R42 review I3: the first-run password change makes the session fully signed in, so the poll must start. */
+    /** The first-run password change makes the session fully signed in, so the poll must start. */
     @Test
     void passwordChangeStartsTheOpsPoll() throws Exception {
         ModMutateRunnerTest.FakeServer pollServer = new ModMutateRunnerTest.FakeServer(server);
@@ -581,7 +581,7 @@ class AuthRoutesTest {
         }
     }
 
-    /** Pin test: this check already existed before R37; it must keep holding. */
+    /** A first-run password change with a wrong current password is refused; this must keep holding. */
     @Test
     void mustChangeNeedsCurrentPassword() throws Exception {
         AuthRoutesKit.Reply first = kit.login("watchtower", kit.firstPassword());
@@ -653,7 +653,6 @@ class AuthRoutesTest {
         assertFalse(kit.store().totpEnabled(kit.store().findByUsername(AuthRoutesKit.OWNER_NAME).id));
     }
 
-    // --- R37 fix round 1 ---
 
     private static final String OWNER_PW = AuthRoutesKit.OWNER_PASSWORD;
 
@@ -772,7 +771,7 @@ class AuthRoutesTest {
         assertEquals(AuthRoutesKit.OWNER_NAME, rows.get(0).actor());
     }
 
-    // --- R37 task 6: lockout per account, equal time, audit ---
+    // Lockout per account, equal time, audit
 
     private java.util.List<dev.mcstatus.watchtower.core.audit.AuditEvent> failedLoginRows() throws Exception {
         DashboardAuthServices.failedLoginAudit().flushAll();

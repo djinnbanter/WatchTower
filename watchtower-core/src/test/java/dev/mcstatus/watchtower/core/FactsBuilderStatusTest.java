@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The brief and health.status say what the status block says (R64 12a). */
+/** The brief and health.status say what the status block says. */
 class FactsBuilderStatusTest {
 
     private static final Instant NOW = Instant.parse("2026-11-07T12:00:00Z");

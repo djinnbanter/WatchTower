@@ -9,7 +9,7 @@ import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
 
 /**
- * LL2 #1: FML logs a missing access transformer file and keeps loading. On its own that line is not a failed mod
+ * FML logs a missing access transformer file and keeps loading. On its own that line is not a failed mod
  * (970 lab logs raised "Mod failed to load" for it). It stays severe when the same mod logged other errors too, as
  * in the AMP thirstcanteen case (AmpModVersionMismatchTest).
  */
@@ -48,7 +48,7 @@ class ModVersionMismatchAloneTest {
         assertEquals("pride", r.severeIssues().get(0).modId());
     }
 
-    /** LL4 task 14 (I1): a total above the count proves no other error, since an old row counts repeats of one line. */
+    /** A total above the count proves no other error, since an old row counts repeats of one line. */
     @Test
     void anUncountedRestIsNoOtherError() {
         ModIssueAdvisor.AdvisorResult r = ModIssueAdvisor.analyze(optional(13, 12), null);
@@ -67,7 +67,7 @@ class ModVersionMismatchAloneTest {
                 + others + "},\"sample_line\":\"x\"}]}").getAsJsonObject();
     }
 
-    /** LL2 21f: an info-level AT-only row must not say it blocks startup. */
+    /** An info-level AT-only row must not say it blocks startup. */
     @Test
     void bootOnlyMismatchAloneDoesNotBlock() {
         JsonObject rec = ModIssueAdvisor.analyze(bootOnly("mod_version_mismatch", 1, 1), null)
@@ -84,7 +84,7 @@ class ModVersionMismatchAloneTest {
         assertTrue(rec.get("blocking").getAsBoolean());
     }
 
-    /** Only the mismatch-alone row changed: a boot-only row of another kind still blocks, as before LL2. */
+    /** Only the mismatch-alone row changed: a boot-only row of another kind still blocks. */
     @Test
     void bootOnlyOtherCategoryStillBlocks() {
         JsonObject rec = ModIssueAdvisor.analyze(bootOnly("loot_parse", 1, 1), null)

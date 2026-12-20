@@ -479,7 +479,7 @@
       "last_evidence_at": "<TS>",
       "evidence_fingerprint": "issue.script.kubejs",
       "source": "ops",
-      "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+      "message": "KubeJS script error: `kubejs/server_scripts/machines.js:42`",
       "evidence_refs": [],
       "fix_steps": [
         "Back up the server first. Then open the script at the reported path and fix the line it names.",

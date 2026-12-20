@@ -209,7 +209,7 @@ class MetricsStoreContractTest {
         assertEquals(0, samples.getAsJsonArray("host_cpu").size());
     }
 
-    /** R53 T4f: a snapshot with no MSPT adds no MSPT point. It is never drawn as 0 or 50. */
+    /** A snapshot with no MSPT adds no MSPT point. It is never drawn as 0 or 50. */
     @ParameterizedTest
     @MethodSource("adapters")
     void missingMsptIsMissing(Adapter a) {
@@ -399,7 +399,7 @@ class MetricsStoreContractTest {
         assertEquals(json.snapshotForFlush().series(), reloaded.snapshotForFlush().series());
     }
 
-    /** R53 T4 fix 1 (M4): the JSON store also keeps players, heap and cpu from a second with no MSPT, across a reload. */
+    /** The JSON store also keeps players, heap and cpu from a second with no MSPT, across a reload. */
     @Test
     void jsonReloadKeepsPointsFromASecondWithoutMspt(@TempDir Path folder) throws IOException {
         JsonMetricsStore json = jsonStoreIn(folder);

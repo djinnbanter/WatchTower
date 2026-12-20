@@ -187,7 +187,7 @@ public final class IssuesLiveStore {
         b.textVersion(incoming.textVersion());
     }
 
-    /** Mark condition cleared on the rows with no window (every row written before R44). */
+    /** Mark condition cleared on the rows with no window (every row written by older versions). */
     public static List<IssuesLiveRecord> resolve(List<IssuesLiveRecord> existing, String key, String nowIso) {
         return resolve(existing, key, null, nowIso);
     }
@@ -287,7 +287,7 @@ public final class IssuesLiveStore {
             return upsert(existing, incoming.toBuilder().source(IssuesLiveSchema.SOURCE_CATCHUP).build(), nowIso);
         }
         // The report pass may see the same issue at a lower severity. Keep the higher one, so a lowered row is
-        // not read as "severity rose" by the next live pass, which would reopen a reviewed row (RC A6).
+        // not read as "severity rose" by the next live pass, which would reopen a reviewed row.
         String severity = severityRank(incoming.severity()) >= severityRank(prev.severity())
                 ? prefer(incoming.severity(), prev.severity()) : prev.severity();
         IssuesLiveRecord.Builder b = prev.toBuilder()

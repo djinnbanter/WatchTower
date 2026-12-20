@@ -139,7 +139,7 @@ class JarClassIndexTest {
     }
 
     /**
-     * R53 T4e: reading the cache header or the class list never builds a tree of one JSON object per class. With
+     * Reading the cache header or the class list never builds a tree of one JSON object per class. With
      * 2,000 classes, peeking at the header allocates less than the file is long.
      */
     @Test

@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15 T6 (ruling D9, D18): the official copy's {@code min_watchtower} / {@code max_watchtower} range is checked on
+ * The official copy's {@code min_watchtower} / {@code max_watchtower} range is checked on
  * every load, boot included, not only on download. Out of range: the official book is not loaded, the loader's
  * usual bad-official diagnostic is raised with the download's wording, and the built-in book carries on.
  */
@@ -132,7 +132,7 @@ class BundleRangeTest {
         assertEquals(List.of(BUILTIN_ID), ids(book), "an out-of-range official copy must not load on reload");
     }
 
-    /** The mod jar's version carries a Minecraft tag (1.2.0-beta.2+mc1.21). The tag must not move the range answer. */
+    /** The mod jar's version carries a Minecraft tag (for example 1.2.0+mc1.21). The tag must not move the range answer. */
     @Test
     void mcTaggedJarVersion() throws Exception {
         String tagged = "1.2.0-beta.2+mc1.21";

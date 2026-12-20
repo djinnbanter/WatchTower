@@ -26,10 +26,10 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R49 T4a: what a world stop clears, and what may not start again after a stop (plan Task 4, WorldStopTest).
- * The plan's {@code releaseRunningLocksClearsScanAndMutate} and {@code composeFinishesOnce} live in T4b's
- * {@link LocksAndRunnersTest} ({@code releaseRunningLocksClearsScanAndMutate}, {@code composeFinishOnTheServerThreadRunsOnce}).
- * T4c adds the stop of a running mods-deep, activity-gap and mod-jar-meta run on real threads.
+ * What a world stop clears, and what may not start again after a stop.
+ * The tests {@code releaseRunningLocksClearsScanAndMutate} and {@code composeFinishOnTheServerThreadRunsOnce}
+ * live in {@link LocksAndRunnersTest}.
+ * The stop of a running mods-deep, activity-gap and mod-jar-meta run is tested on real threads.
  */
 class WorldStopTest {
 
@@ -186,7 +186,7 @@ class WorldStopTest {
         }
     }
 
-    // T4c (T4a review carry 1): a run in progress ends at the server stop, not on its own daemon thread.
+    // A run in progress ends at the server stop, not on its own daemon thread.
     @Test
     void stopAllInterruptsARunningModsDeepRun() throws Exception {
         assertRunInterruptedByStop("mods-deep", server -> ModsDeepJobScheduler.enqueue(server, "test"),
@@ -254,7 +254,7 @@ class WorldStopTest {
                 });
     }
 
-    // T4c fix round 1 (D12 item 2): after a server start has bound its Jobs, a caller that comes after
+    // After a server start has bound its Jobs, a caller that comes after
     // ModRuntime.clear() gets that stopped Jobs, which refuses; it does not get the shared unbound one.
     @Test
     void lateCallerAfterTheServerStopIsRefused() {
@@ -288,7 +288,7 @@ class WorldStopTest {
         assertSame(unbound, WatchtowerRuntimeState.jobsOf(null), "with no server Jobs the test fallback is back");
     }
 
-    // Fix round 2 (review I2): once stopAll has waited for the host sampler's thread and named it, the loader's
+    // Once stopAll has waited for the host sampler's thread and named it, the loader's
     // LiveHostSampler.stop() must not wait for it again (it used to join for up to 5 s after the budget).
     @Test
     void hostSamplerStopAddsNoWaitAfterTheJobsBudget() throws Exception {

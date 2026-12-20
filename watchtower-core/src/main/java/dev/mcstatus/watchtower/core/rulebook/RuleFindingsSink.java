@@ -150,7 +150,7 @@ public final class RuleFindingsSink {
         return key.toString();
     }
 
-    // ------------------------------------------------------------------ issues
+    // Issues
 
     /**
      * The in-document form, used inside a save the caller already holds. Applies the issue findings to the
@@ -275,7 +275,7 @@ public final class RuleFindingsSink {
     }
 
     /**
-     * Before R44 a rule row's clean scans were counted in the doc key {@code rulebook_clean_scans}. Each count
+     * Older versions counted a rule row's clean scans in the doc key {@code rulebook_clean_scans}. Each count
      * moves once onto the open row it belongs to, as its {@code clear_passes}. An open rule row whose pass count
      * is out of range reads as the default, as the old counter did.
      */
@@ -316,7 +316,7 @@ public final class RuleFindingsSink {
         });
     }
 
-    // ------------------------------------------------------------------ crashes
+    // Crashes
 
     /**
      * Labels a crash row with where its matching rule came from ({@code rule_source}, not for built-in rules)
@@ -398,7 +398,7 @@ public final class RuleFindingsSink {
         return cut.stripTrailing();
     }
 
-    // ------------------------------------------------------------------ insights and advice
+    // Insights and advice
 
     /** Appends one card per insight finding after the cards already there. Nothing is sorted or trimmed. */
     public void toInsights(List<Finding> findings, InsightsOut out) {
@@ -555,7 +555,7 @@ public final class RuleFindingsSink {
             }
         });
         // A built-in row that replaces an old Java check keeps the old key, so a conf mute on the old id still
-        // reaches it. R11 (Q6): the intelligence pack no longer rewords these rows; the rule's own text is shown.
+        // reaches it. The intelligence pack no longer rewords these rows; the rule's own text is shown.
         Optional<String> legacy = f.ruleId().startsWith("issue.join.")
                 ? IssueIdMoves.legacyJoinKey(factText(facts, "join.group.kind"), String.join("", rawSuffix(f, facts)))
                 : IssueIdMoves.legacyKeyFor(f.ruleId(), rawSuffix(f, facts));

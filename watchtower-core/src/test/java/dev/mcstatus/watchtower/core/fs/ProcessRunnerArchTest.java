@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R50 (plan Task 4, spec 3.3): {@code ProcessBuilder} appears only in {@code core/fs/ProcessRunner.java}. Every
+ * {@code ProcessBuilder} appears only in {@code core/fs/ProcessRunner.java}. Every
  * other process launch goes through the runner (and {@code Runtime.getRuntime().exec} is banned everywhere), which owns timeouts, output readers and the PATH lookup.
  */
 class ProcessRunnerArchTest {

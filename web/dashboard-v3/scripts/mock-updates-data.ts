@@ -1,5 +1,5 @@
 /**
- * Beta.5 Updates drafts: twenty more update rows on top of the eleven in reports-latest.json, so the preview matches the
+ * Updates drafts: twenty more update rows on top of the eleven in reports-latest.json, so the preview matches the
  * AMP screenshots (31 updates, 18 safe, Architectury with one mod relying on it, one update that needs Pym, a few that
  * could not be checked). Every mod here is already in the mock mod list, at the version shown as "from".
  */
@@ -150,7 +150,7 @@ export const EXTRA_UPDATE_ROWS: UpdateRow[] = [
 ];
 
 /**
- * Adds the extra rows to reports-latest.json and injects the beta.19 grouped AMP update_plan + blocked row
+ * Adds the extra rows to reports-latest.json and injects the grouped AMP update_plan + blocked row
  * into preview ops-cache.json (without altering the raw mock JSON file asserted by unit tests).
  */
 export function withExtraUpdates<T>(name: string, doc: T): T {

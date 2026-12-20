@@ -203,7 +203,7 @@ class ModConfigServiceTest {
         return java.nio.file.FileSystems.getDefault().supportedFileAttributeViews().contains("posix");
     }
 
-    /** R50 final review I3a: a config that is a link to a real file inside config/ stays a link after a save. */
+    /** A config that is a link to a real file inside config/ stays a link after a save. */
     @Test
     void saveWritesThroughASymlinkedFile() throws Exception {
         Path server = serverWithConfig("config/real/a.toml", "x = 1\n");
@@ -222,7 +222,7 @@ class ModConfigServiceTest {
         assertEquals("x = 1\n", Files.readString(server.resolve("config/real/a.toml")));
     }
 
-    /** R50 final review I3c: a config the admin made read-only is refused, as before the safe-write move. */
+    /** A config the admin made read-only is refused, as before the safe-write move. */
     @Test
     void saveAndUndoRefuseAReadOnlyConfig() throws Exception {
         Path server = serverWithConfig("config/a.toml", "x = 1\n");
@@ -242,7 +242,7 @@ class ModConfigServiceTest {
         }
     }
 
-    /** R50 final review I3b (POSIX only; the VM proves it): the mode of the old file survives a save and an undo. */
+    /** The mode of the old file survives a save and an undo. */
     @Test
     void saveAndUndoKeepTheFileMode() throws Exception {
         Assumptions.assumeTrue(posix(), "POSIX modes only");

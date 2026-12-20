@@ -59,21 +59,21 @@ class SparkRecommendationBuilderTextTest {
         assertEquals(List.of(limitations), strings(f, "limitations"), id + " limitations");
     }
 
-    // ------------------------------------------------------------------ capture mode, tick, players, repeat
+    // capture mode, tick, players, repeat
 
     @Test
     void allocationCaptureModeAndRepeat() {
         JsonObject p = profile("{\"mode\":\"allocation\"}");
         finding(p, "spark.capture.mode",
                 "Memory allocation profile",
-                "Percentages show where memory was allocated during the capture — not how long each tick took.",
+                "Percentages show where memory was allocated during the capture. They do not show how long each tick took.",
                 "A profile only covers the time window that was recorded.");
         JsonObject r = byId(p, "recommendations", "spark.capture.repeat");
         assertNotNull(r);
         assertEquals("Also take a normal CPU-time profile", r.get("title").getAsString());
         assertEquals("A normal CPU-time profile shows tick lag that a memory-allocation profile cannot.",
                 r.get("detail").getAsString());
-        assertEquals("Useful as a follow-up after a concrete change — not the first move when the profile already points somewhere.",
+        assertEquals("Useful as a follow-up after a concrete change. It is not the first move when the profile already points somewhere.",
                 r.get("why").getAsString());
         assertEquals(List.of("Compare captures only when player activity and server setup are similar."),
                 strings(r, "limitations"));
@@ -88,7 +88,7 @@ class SparkRecommendationBuilderTextTest {
         JsonObject p = profile("{\"mode\":\"execution\",\"context\":{\"tps_1m\":19.9,\"mspt_p95_1m\":30.0,\"players\":2}}");
         finding(p, "spark.capture.mode",
                 "CPU time profile",
-                "Percentages show how often Spark saw each piece of code on the main Server thread during the capture — not every millisecond of the whole machine.",
+                "Percentages show how often Spark saw each piece of code on the main Server thread during the capture. They do not cover every millisecond of the whole machine.",
                 "A profile only covers the time window that was recorded.");
         JsonObject tick = byId(p, "key_findings", "spark.tick.health");
         assertNotNull(tick);
@@ -130,7 +130,7 @@ class SparkRecommendationBuilderTextTest {
                 byId(server, "key_findings", "spark.tick.health").get("title").getAsString());
     }
 
-        // ------------------------------------------------------------------ capture quality
+        // capture quality
 
     @Test
     void captureQuality() {
@@ -150,11 +150,11 @@ class SparkRecommendationBuilderTextTest {
                 "Mods, settings, players, and hardware may have changed since then.");
         finding(p, "spark.quality.tick-filtered",
                 "This capture only includes slow ticks",
-                "The percentages are for those slow ticks — not normal smooth play.",
+                "The percentages are for those slow ticks. They do not describe normal smooth play.",
                 "Useful for explaining spikes, but not a normal-load baseline.");
     }
 
-    // ------------------------------------------------------------------ timeline
+    // timeline
 
     @Test
     void timelineSustainedAndAligned() {
@@ -175,11 +175,11 @@ class SparkRecommendationBuilderTextTest {
         finding(p, "spark.timeline.entities-aligned",
                 "Loaded entities peaked in the slowest minute",
                 "Minute 3 had 1500 entities and a worst tick of 150.0 ms.",
-                "Happening at the same time is a clue — not proof this made the server lag.");
+                "Happening at the same time is a clue. It does not prove this made the server lag.");
         finding(p, "spark.timeline.chunks-aligned",
                 "Loaded chunks peaked in the slowest minute",
                 "Minute 3 had 2600 chunks and a worst tick of 150.0 ms.",
-                "Happening at the same time is a clue — not proof this made the server lag.");
+                "Happening at the same time is a clue. It does not prove this made the server lag.");
         JsonObject sustained = profile("""
                 {"mode":"execution","context":{"target_tps":20,"target_mspt":50},
                  "timeline":[
@@ -209,7 +209,7 @@ class SparkRecommendationBuilderTextTest {
                 "One-minute slices can hide shorter spikes inside that minute.");
     }
 
-    // ------------------------------------------------------------------ jvm waits, unknown attribution
+    // jvm waits, unknown attribution
 
     @Test
     void idleShareAndUnresolvedAttribution() {
@@ -238,10 +238,10 @@ class SparkRecommendationBuilderTextTest {
                 "Don’t invent a mod name from a package prefix.");
     }
 
-    // ------------------------------------------------------------------ entity composition
+    // entity composition
 
-    private static final String LIMIT_COUNTS = "These are counts of what is loaded — not proof they made the server lag.";
-    private static final String LIMIT_SUSPECTS = "Worth checking in-world first — common lag suspects, not a proven tick cost.";
+    private static final String LIMIT_COUNTS = "These are counts of what is loaded. They do not prove they made the server lag.";
+    private static final String LIMIT_SUSPECTS = "Worth checking in-world first. These are common lag suspects, not a proven tick cost.";
 
     private static JsonObject composition(String compositionJson) {
         return profile("{\"mode\":\"execution\",\"context\":{\"tps_1m\":18.0,\"mspt_p95_1m\":55.0,\"world_entities\":2000,"
@@ -304,10 +304,10 @@ class SparkRecommendationBuilderTextTest {
                 LIMIT_COUNTS, LIMIT_SUSPECTS);
     }
 
-    // ------------------------------------------------------------------ concentration and hotspots
+    // concentration and hotspots
 
-    private static final String LIMIT_CONC = "This helps you know where to look — it does not prove those chunks made the server lag.";
-    private static final String LIMIT_HOT = "A crowded chunk is a clue to check in-world — not proof it made the server lag.";
+    private static final String LIMIT_CONC = "This helps you know where to look. It does not prove those chunks made the server lag.";
+    private static final String LIMIT_HOT = "A crowded chunk is a clue to check in-world. It does not prove it made the server lag.";
 
     @Test
     void concentration() {
@@ -324,7 +324,7 @@ class SparkRecommendationBuilderTextTest {
                  "entity_concentration":{"chunks_with_entities":537,"top_n_share_pct":{"20":45.7}}}}"""),
                 "spark.entity.concentration",
                 "Entities are packed into a few chunks (tick speed still looked fine)",
-                "The top 20 busy chunks hold 46% of loaded entities (across 537 chunks that have any). Tick speed looked healthy with nobody online — useful map context, not an urgent lag alarm.",
+                "The top 20 busy chunks hold 46% of loaded entities (across 537 chunks that have any). Tick speed looked healthy with nobody online. It is useful map context and not an urgent lag alarm.",
                 LIMIT_CONC);
     }
 
@@ -338,7 +338,7 @@ class SparkRecommendationBuilderTextTest {
         assertNotNull(r, "missing hotspot rec");
         assertEquals(title, r.get("title").getAsString());
         assertEquals(detail, r.get("detail").getAsString());
-        assertEquals("This capture’s busiest chunk is a concrete place to look — clearer than guessing from mod percentages alone.",
+        assertEquals("This capture’s busiest chunk is a concrete place to look. That is clearer than guessing from mod percentages alone.",
                 r.get("why").getAsString());
         assertEquals(List.of("Clearing entities without fixing what makes them will not prove a lasting fix."),
                 strings(r, "limitations"));
@@ -389,7 +389,7 @@ class SparkRecommendationBuilderTextTest {
                  "entity_hotspots":[{"dimension":"overworld","chunk_x":1,"chunk_z":2,"total_entities":150,
                   "top_type":"minecraft:marker","top_count":140}]}}""");
         finding(quiet, "spark.entity.hotspots", "Marker-heavy chunk (server still looked healthy)",
-                "overworld chunk 1,2 has 150 entities (mostly markers). Useful later if lag appears — not a primary next step while TPS looks fine with nobody online.",
+                "overworld chunk 1,2 has 150 entities (mostly markers). Useful later if lag appears. It is not a main next step while TPS looks fine with nobody online.",
                 LIMIT_HOT);
     }
 
@@ -420,11 +420,11 @@ class SparkRecommendationBuilderTextTest {
                  ]}}""");
         finding(p, "spark.entity.distant-hotspots", "Busy chunks were far from online players",
                 "1 busy chunks were at least 32 chunks away from the nearest player in that world (farthest 50).",
-                "This can mean chunk loaders or leftover loaded areas — the profile cannot prove which.",
+                "This can mean chunk loaders or leftover loaded areas. The profile cannot prove which.",
                 "The profile has no chunk-ticket list, so force-loading is not proven.");
         finding(p, "spark.entity.unattended-hotspots", "Busy chunks with nobody in that world",
                 "2 busy chunks were in worlds with no located players (the_nether, the_end).",
-                "No one online there can mean chunk loaders or leftover loaded farms — not proven from this profile alone.",
+                "No one online there can mean chunk loaders or leftover loaded farms. This profile alone cannot prove it.",
                 "The profile has no chunk-ticket list, so force-loading is not proven.");
         JsonObject q = profile("""
                 {"mode":"execution","context":{"tps_1m":18.0,"mspt_p95_1m":55.0,
@@ -434,11 +434,11 @@ class SparkRecommendationBuilderTextTest {
                  ]}}""");
         finding(q, "spark.entity.unattended-hotspots", "Busy chunks with nobody in that world",
                 "1 busy chunks were in worlds with no located players.",
-                "No one online there can mean chunk loaders or leftover loaded farms — not proven from this profile alone.",
+                "No one online there can mean chunk loaders or leftover loaded farms. This profile alone cannot prove it.",
                 "The profile has no chunk-ticket list, so force-loading is not proven.");
     }
 
-    // ------------------------------------------------------------------ create, datapacks
+    // create, datapacks
 
     @Test
     void createPresence() {
@@ -447,7 +447,7 @@ class SparkRecommendationBuilderTextTest {
                  "source_rollups":[{"mod_id":"create","own_pct":5.0,"pct":5.0}]}"""),
                 "spark.create.present",
                 "Create showed up in the sample stacks",
-                "Create accounted for about 5.0% of measured Server-thread time — visible in stacks, below the share that counts as large.",
+                "Create accounted for about 5.0% of measured Server-thread time. It is visible in stacks but below the share that counts as large.",
                 "Presence is not proof Create caused lag; check World composition and call stacks if machines look busy.");
     }
 
@@ -460,11 +460,11 @@ class SparkRecommendationBuilderTextTest {
         finding(profile("{\"mode\":\"execution\",\"context\":{\"tps_1m\":19.0,\"datapacks\":[" + rows + "]}}"),
                 "spark.context.datapacks",
                 "Many datapacks were loaded",
-                "8 datapacks appear in this capture (8 marked world/unknown source). Worldgen and custom packs can change what loads — not a proven tick cost by themselves.",
-                "Datapack names are metadata from Spark — disable or compare packs only with a before/after profile.");
+                "8 datapacks appear in this capture (8 marked world/unknown source). Worldgen and custom packs can change what loads. On their own they are not a proven tick cost.",
+                "Datapack names are metadata from Spark. Disable or compare packs only with a before/after profile.");
     }
 
-    // ------------------------------------------------------------------ host: cpu, swap, gc
+    // host: cpu, swap, gc
 
     @Test
     void cpuPressureBothTitles() {
@@ -527,10 +527,10 @@ class SparkRecommendationBuilderTextTest {
                 "spark.system.gc-context",
                 "Garbage collection was active",
                 "For context: about 12 GC collections were reported in the capture metadata. This is background, not a problem on its own.",
-                "Collection count is not pause length — check average pause time if lag feels hitchy.");
+                "Collection count is not pause length. Check average pause time if lag feels hitchy.");
     }
 
-    // ------------------------------------------------------------------ config context
+    // config context
 
     @Test
     void configContext() {
@@ -542,27 +542,27 @@ class SparkRecommendationBuilderTextTest {
                  "context":{"gamerules":{"spectatorsGenerateChunks":{"default":"true"}}}}""");
         finding(p, "spark.context.distance-settings",
                 "View or simulation distance is set high",
-                "These settings can add load. Try lowering one of them for a test — not a proven cause by itself.",
+                "These settings can add load. Try lowering one of them for a test. On its own this is not a proven cause.",
                 "Distance alone does not prove chunk loading was the lag.");
         finding(p, "spark.context.idle-timeout",
                 "AFK players are never kicked for idle",
                 "For context: player-idle-timeout=0 lets AFK players keep areas loaded forever. This is background, not a problem on its own.",
-                "That’s an ops choice — farm fail-safes matter more than the timeout alone.");
+                "That’s an ops choice. Farm fail-safes matter more than the timeout alone.");
         finding(p, "spark.context.entity-broadcast",
                 "Full entity tracking range with high view distance",
                 "entity-broadcast-range-percentage=100 with view-distance=20 can make dense entity areas cost more to track for players.",
-                "Tracking cost is a secondary clue — not primary proof of tick lag.");
+                "Tracking cost is a secondary clue. It is not the main proof of tick lag.");
         finding(p, "spark.context.chained-neighbor-updates",
                 "Neighbor-update chain limit is very high",
                 "max-chained-neighbor-updates=2000000 is outside the usual range (the default is 1000000), so long chains of block updates are allowed.",
-                "This is a spike-risk setting — not proof of the worst tick in this capture.");
+                "This is a spike-risk setting. It does not prove the worst tick in this capture.");
         finding(p, "spark.context.spectators-generate-chunks",
                 "Spectators can generate new chunks",
                 "For context: spectatorsGenerateChunks is on, so flying in spectator mode can generate terrain and add load. This is background, not a problem on its own.",
-                "This is an occasional spike risk — not enough alone to explain long low TPS.");
+                "This is an occasional spike risk. It is not enough alone to explain long low TPS.");
     }
 
-    // ------------------------------------------------------------------ 12b: tick summary, source and config advice, log merge
+    // 12b: tick summary, source and config advice, log merge
 
     private static void tickDetail(String contextJson, String expected) {
         JsonObject p = profile("{\"mode\":\"execution\",\"context\":" + contextJson + "}");
@@ -605,7 +605,7 @@ class SparkRecommendationBuilderTextTest {
         assertEquals(List.of(steps), strings(r, "reversible_actions"), id + " steps");
     }
 
-    private static final String SHARE_LIMIT_1 = "This shows where time showed up in the sample — not proof this mod alone made the server lag.";
+    private static final String SHARE_LIMIT_1 = "This shows where time showed up in the sample. It does not prove this mod alone made the server lag.";
     private static final String SHARE_LIMIT_2 = "Sampling can miss short bursts or mis-label some code.";
 
     @Test
@@ -616,7 +616,7 @@ class SparkRecommendationBuilderTextTest {
                 SHARE_LIMIT_1, SHARE_LIMIT_2);
         compare(p, "spark.compare.mod.foo",
                 "Test one foo change aimed at “tickAll”",
-                "About 20.0% of measured Server-thread time was inside foo itself. Hottest step: com.foo.Bar.tickAll. Change one setting or feature that feeds that path — not a random update.",
+                "About 20.0% of measured Server-thread time was inside foo itself. Hottest step: com.foo.Bar.tickAll. Change one setting or feature that feeds that path, and leave version updates for later.",
                 "foo is the top actionable mod by exclusive time in this sample.",
                 "Back up the world and the foo config folder, and note the foo version",
                 "Look in the foo config for a setting that matches “tickAll”, or turn off one heavy foo feature for a test.",
@@ -624,7 +624,7 @@ class SparkRecommendationBuilderTextTest {
         JsonObject blank = rollupProfile("{\"mod_id\":\"foo\",\"own_pct\":9.0,\"top_label\":\"\"}", "");
         compare(blank, "spark.compare.mod.foo",
                 "Test one foo change aimed at “top method”",
-                "About 9.0% of measured Server-thread time was inside foo itself. Hottest step: . Change one setting or feature that feeds that path — not a random update.",
+                "About 9.0% of measured Server-thread time was inside foo itself. Hottest step: . Change one setting or feature that feeds that path, and leave version updates for later.",
                 "foo is the top actionable mod by exclusive time in this sample.",
                 "Back up the world and the foo config folder, and note the foo version",
                 "Look in the foo config for a setting that matches “top method”, or turn off one heavy foo feature for a test.",
@@ -632,7 +632,7 @@ class SparkRecommendationBuilderTextTest {
         JsonObject bare = rollupProfile("{\"mod_id\":\"foo\",\"own_pct\":9.0}", "");
         compare(bare, "spark.compare.mod.foo",
                 "Test one foo change aimed at “unavailable”",
-                "About 9.0% of measured Server-thread time was inside foo itself. Hottest step: unavailable. Change one setting or feature that feeds that path — not a random update.",
+                "About 9.0% of measured Server-thread time was inside foo itself. Hottest step: unavailable. Change one setting or feature that feeds that path, and leave version updates for later.",
                 "foo is the top actionable mod by exclusive time in this sample.",
                 "Back up the world and the foo config folder, and note the foo version",
                 "Look in the foo config for a setting that matches “unavailable”, or turn off one heavy foo feature for a test.",
@@ -657,7 +657,7 @@ class SparkRecommendationBuilderTextTest {
     @Test
     void createSourceAdvice() {
         String crowdedDetailHead = "Create shows up in stacks (~10.0% own";
-        String crowdedDetailTail = ") and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them — a Create config tweak won’t clear a flooded farm.";
+        String crowdedDetailTail = ") and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them. A Create config tweak won’t clear a flooded farm.";
         String crowdedWhy = "Create time plus a crowded automation/item composition usually means an in-world setup, not a random version bump.";
         JsonObject items = rollupProfile("{\"mod_id\":\"create\",\"own_pct\":10.0,\"involvement_pct\":30.0,\"top_label\":\"x.Y.z\"}",
                 ",\"entity_composition\":{\"item_share_pct\":40.0}");
@@ -682,7 +682,7 @@ class SparkRecommendationBuilderTextTest {
 
     @Test
     void createHotPathHints() {
-        String why = "The profile names a Create code path — better than “change a Create setting at random.”";
+        String why = "The profile names a Create code path. That is better than “change a Create setting at random.”";
         String[][] cases = {
                 {"a.b.OrientedBB.collide", "collide", "Look for overlapping/moving contraptions or dense collision setups near players."},
                 {"a.b.SmartBlockEntity.work", "work", "Look for always-on ticking Create machines (fans, depots, sequencers) in loaded chunks."},
@@ -707,7 +707,7 @@ class SparkRecommendationBuilderTextTest {
         compare(p, "spark.compare.mod.create",
                 "Inspect one Create setup tied to the hot stack",
                 "Create used about 10.0% of measured Server-thread time (hot step: a.b.Foo.bar). Find the in-world machine behind that stack before updating Create or flipping unrelated configs.",
-                "Create is measurable here, but the next step is locating the busy setup — not a blind version change.",
+                "Create is measurable here, and the next step is to locate the busy setup before changing any versions.",
                 "Jump to Create in the Mods tab and note the top sampled method",
                 "Find one contraption or ticking machine that matches that behavior",
                 "Disable or simplify that one setup, then profile again");
@@ -744,7 +744,7 @@ class SparkRecommendationBuilderTextTest {
     void configViewDistanceAdvice() {
         config(laggy("\"view-distance\":20", "", ""), "spark.compare.view-distance",
                 "Lower view-distance from 20 for a short test",
-                "This capture used view-distance=20 while ticks looked slow. Try 18 temporarily — that cuts how far chunks stay loaded for players without touching simulation yet.",
+                "This capture used view-distance=20 while ticks looked slow. Try 18 temporarily. That cuts how far chunks stay loaded for players without touching simulation yet.",
                 "View distance is high in the captured server.properties, so the advice names that setting instead of a generic tweak.",
                 "Back up server.properties",
                 "Set view-distance=18 and restart/reload as your host requires",
@@ -781,7 +781,7 @@ class SparkRecommendationBuilderTextTest {
         config(laggy("\"view-distance\":14,\"entity-broadcast-range-percentage\":100", ",\"world_entities\":2500", ""),
                 "spark.compare.entity-broadcast",
                 "Lower entity-broadcast-range-percentage from 100 for a test",
-                "Entity tracking is at 100% with view-distance=14 and 2500 loaded entities. Lowering broadcast range can ease tracking cost in dense areas — it won’t clear farms by itself.",
+                "Entity tracking is at 100% with view-distance=14 and 2500 loaded entities. Lowering broadcast range can ease tracking cost in dense areas. It won’t clear farms by itself.",
                 "Full entity tracking plus a crowded world is a concrete config lever.",
                 "Back up server.properties",
                 "Try entity-broadcast-range-percentage=75 for one session",
@@ -819,7 +819,7 @@ class SparkRecommendationBuilderTextTest {
                         "Fix or pause that one setup, then profile again with a similar player count"));
     }
 
-    // ------------------------------------------------------------------ log-based merge
+    // log-based merge
 
     private static final String LOG_LIMIT = "Log events and profiler ownership are correlated observations; neither proves causality.";
     private static final String LOG_BACKUP = "Back up the current mod file and configuration before applying changes";
@@ -860,7 +860,7 @@ class SparkRecommendationBuilderTextTest {
         assertEquals("D W", r.get("detail").getAsString());
         assertEquals(List.of(LOG_BACKUP, LOG_RESTORE), strings(r, "reversible_actions"));
     }
-    // ------------------------------------------------------------------ evidence summary
+    // evidence summary
 
     private static final String CANNOT_PROVE = "A profile shows what was busy during the capture. It doesn’t prove the single cause or how much faster the server will get.";
 

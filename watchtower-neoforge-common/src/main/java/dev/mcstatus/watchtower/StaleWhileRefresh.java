@@ -21,7 +21,7 @@ import java.util.function.UnaryOperator;
  * {@link #invalidate}.
  *
  * <p>Each cache owns one daemon thread with its own name so a slow scan in one
- * cache never queues behind a slow scan in another. The thread is a world job on {@code Jobs} (R49 D10).
+ * cache never queues behind a slow scan in another. The thread is a world job on {@code Jobs}.
  */
 final class StaleWhileRefresh<T> {
     @FunctionalInterface
@@ -43,7 +43,7 @@ final class StaleWhileRefresh<T> {
 
     /**
      * Refreshes run on one thread per cache, made and registered on the {@code Jobs} that {@code jobs} answers at
-     * the time (D10). A stop ends the thread; the next refresh after {@code Jobs.start} makes a new one, and a
+     * the time. A stop ends the thread; the next refresh after {@code Jobs.start} makes a new one, and a
      * refresh Jobs refuses answers "not refreshing".
      */
     StaleWhileRefresh(Supplier<Jobs> jobs, String threadName, UnaryOperator<T> copier) {
@@ -153,7 +153,7 @@ final class StaleWhileRefresh<T> {
             });
             return true;
         } catch (RuntimeException rejected) {
-            // Refused (stopped world, executor shut down): nothing is refreshing (D10).
+            // Refused (stopped world, executor shut down): nothing is refreshing.
             slot.running.set(false);
             return false;
         }

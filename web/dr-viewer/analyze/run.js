@@ -195,7 +195,7 @@ export async function runAnalysis(bundle, options = {}) {
   for (const m of Array.isArray(staging.optional.mods) ? staging.optional.mods : []) if (m?.id) knownIds.add(String(m.id).toLowerCase());
   const { reports, events } = scanCrashReports(bundle.crashes, staging._cutoffEpoch, knownIds);
   staging.minecraft.new_crash_reports = reports;
-  // A boot with no Done, a fatal line and no crash report becomes a crash row built from latest.log (LL2 #5).
+  // A boot with no Done, a fatal line and no crash report becomes a crash row built from latest.log.
   // A bundle with no file named latest.log but a single log file reads that one, like the Java side's one log.
   const allLogs = bundle.logs || [];
   const latestFiles = allLogs.some((f) => f.name.includes('latest.log'))
@@ -203,7 +203,7 @@ export async function runAnalysis(bundle, options = {}) {
     : (allLogs.length === 1 ? allLogs : []);
   const latestLines = latestFiles
     .flatMap((f) => String(f.content || '').split(/\r?\n/));
-  // Only a report written since this boot began hides the row (I7). A file with no real time (a zip entry reads as
+  // Only a report written since this boot began hides the row. A file with no real time (a zip entry reads as
   // "now") counts as new, so the viewer can only err toward showing no row, as before.
   // DR has no jar folder, so the installed set is the log's own mod list (the Java side prefers jar ids).
   const logCrash = fatalCrashRow(latestLines, reports.length > 0, {
@@ -235,7 +235,7 @@ export async function runAnalysis(bundle, options = {}) {
   staging.meta.collection_warnings = warnings;
 
   const kinds = await crashKindDecider(bundle, staging, options);
-  // The book is chosen before buildFacts: its advice.mod.* rules decide the mod advice (R15b spec 5.7).
+  // The book is chosen before buildFacts: its advice.mod.* rules decide the mod advice.
   const modBook = await chosenBook(bundle, options);
   const facts = buildFacts(staging, { ...kinds, modBook });
   // The server rows come from the built-in rulebook (issue.server.down, issue.server.abnormal-stop).

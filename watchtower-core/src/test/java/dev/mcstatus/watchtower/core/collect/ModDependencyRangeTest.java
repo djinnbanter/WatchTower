@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-/** R13 T16 (Q6): the server says whether a dependency's installed version is inside its declared range. */
+/** The server says whether a dependency's installed version is inside its declared range. */
 class ModDependencyRangeTest {
 
     @Test

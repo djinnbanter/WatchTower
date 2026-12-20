@@ -14,7 +14,7 @@
       "likelyCauseConfidence": "medium",
       "likelyCauseSummary": "Looks stuck while ticking entities",
       "suspectMod": "example",
-      "suspectModNote": "Hint from the hang dump — not proof."
+      "suspectModNote": "Hint from the hang dump. Treat it as a lead to check."
     }
   },
   "case": "hang-dump-suspect-mod",
@@ -24,7 +24,7 @@
   },
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B12: each startup warning says which boot phase it came in, and each phase counts its warnings. */
+/** Each startup warning says which boot phase it came in, and each phase counts its warnings. */
 class StartupProfileScannerPhaseWarningsTest {
 
     private static final String RECIPE = "Parsing error loading recipe create:crushing/gravel";

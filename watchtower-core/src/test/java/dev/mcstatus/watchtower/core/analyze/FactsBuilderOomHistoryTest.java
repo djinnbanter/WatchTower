@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * G13 finding: a kernel journal OOM line dated before this boot is history in the report, the same way an
+ * A kernel journal OOM line dated before this boot is history in the report, the same way an
  * older "can't keep up" count is. The row is still raised, with the rule's severity and wording.
  */
 class FactsBuilderOomHistoryTest {
@@ -135,7 +135,7 @@ class FactsBuilderOomHistoryTest {
         assertFalse(o.get("historical").getAsBoolean());
     }
 
-    // G13 round 2: a historical row never opens an issue, so it must not raise the grade either.
+    // A historical row never opens an issue, so it must not raise the grade either.
 
     @Test
     void historicalCriticalOomDoesNotRaiseTheGrade() {
@@ -154,7 +154,7 @@ class FactsBuilderOomHistoryTest {
         assertTrue(oom(facts).get("historical").getAsBoolean());
         assertEquals("critical", oom(facts).get("severity").getAsString(), "the row keeps the rule's severity");
         JsonObject health = facts.getAsJsonObject("health");
-        // R64 12a: issue rows no longer set the word; only an unreviewed crash does.
+        // Issue rows no longer set the word; only an unreviewed crash does.
         assertEquals("ok", health.get("status").getAsString());
         assertEquals("warning", health.get("current_status").getAsString());
         assertEquals("Overall ok; current session status is warning.", health.get("status_note").getAsString());

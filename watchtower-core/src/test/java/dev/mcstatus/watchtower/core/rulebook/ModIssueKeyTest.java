@@ -22,7 +22,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** R44 task 6: a mod issue id is MOD-&lt;mod&gt; with no rank, and saved history follows the rename. */
+/** A mod issue id is MOD-&lt;mod&gt; with no rank, and saved history follows the rename. */
 class ModIssueKeyTest {
 
     record Engine(String name, StateStore state, OpsStore ops) {

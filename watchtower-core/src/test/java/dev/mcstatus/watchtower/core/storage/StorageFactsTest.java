@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5e-3 part 2: the per-world facts that used to be statics on {@code WatchtowerStorage} (last move, skipped
+ * The per-world facts that used to be statics on {@code WatchtowerStorage} (last move, skipped
  * files, availability) live on the handle and go with it.
  */
 class StorageFactsTest {
@@ -127,7 +127,7 @@ class StorageFactsTest {
     }
 
     /**
-     * R51 T5e-3 part 2 fix: a closed handle is kept as a tombstone so late callers get the stopped refusal. It must not
+     * A closed handle is kept as a tombstone so late callers get the stopped refusal. It must not
      * keep what the open handed its probe (the SQLite driver bytes in the tests, 13 MB each), or a long run of worlds
      * fills the heap.
      */

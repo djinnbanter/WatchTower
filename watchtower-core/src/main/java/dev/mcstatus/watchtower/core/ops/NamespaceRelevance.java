@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 /**
  * Tells a mod-log error line that is optional compat data (a recipe or loot entry for a mod that is not installed,
  * or a line with a skip phrase from {@code list.mod_errors.optional_compat_skip}) from a broken file of a mod that is
- * there (LL5 Seam 5).
+ * there.
  */
 public final class NamespaceRelevance {
 

@@ -19,7 +19,7 @@ import static dev.mcstatus.watchtower.core.ops.write.ReconcileWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** Writers for the live backup block, the verify result and external backups. Moved from OpsCacheWriter without changes (R65 task 18). */
+/** Writers for the live backup block, the verify result and external backups. */
 public final class BackupWriters {
 
     private BackupWriters() {
@@ -94,7 +94,7 @@ public final class BackupWriters {
                 summary.addProperty("total_gb", Math.round(totalGb * 10.0) / 10.0);
                 block.add("inventory_summary", summary);
             } else if (backupInventory != null && backupInventory.isJsonObject()) {
-                // One shape for inventory_summary (R45 spec 3.5): only {file_count, total_gb}, as on the list path.
+                // One shape for inventory_summary: only {file_count, total_gb}, as on the list path.
                 JsonObject given = backupInventory.getAsJsonObject();
                 if (isNumber(given, "file_count") && isNumber(given, "total_gb")) {
                     JsonObject summary = new JsonObject();
@@ -145,7 +145,7 @@ public final class BackupWriters {
                     JsonObject item = el.getAsJsonObject();
                     if (key.equals(BackupVerifyAttacher.pathKey(item))) {
                         JsonObject v = verify.deepCopy();
-                        // The first-sight count (R29) rides in with the verify but lives on the row.
+                        // The first-sight count rides in with the verify but lives on the row.
                         if (v.has(BackupVerifyAttacher.COUNT_FILES) && v.has(BackupVerifyAttacher.COUNT_SIZE)) {
                             item.add(BackupVerifyAttacher.COUNT_FILES, v.remove(BackupVerifyAttacher.COUNT_FILES));
                             item.add(BackupVerifyAttacher.COUNT_SIZE, v.remove(BackupVerifyAttacher.COUNT_SIZE));

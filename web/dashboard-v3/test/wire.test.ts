@@ -10,10 +10,10 @@ import type { AuthSession } from '../src/auth/types';
 const root = path.resolve(import.meta.dirname, '..');
 
 test('route table has every dashboard route', () => {
-  // Beta.5 (maintainer, 15 Dec findings): POST /api/modrinth/cache/clear and GET /api/mods/log-lines.
-  // Beta.6: GET /api/mods/modrinth-text (descriptions leave the polled ops-cache).
-  // Beta.17: GET /api/mods/history, GET /api/settings/data-kept, POST /api/settings/data-kept/preview.
-  // Beta.19: POST /api/mods/updates/plan, GET /api/storage/browse.
+  // POST /api/modrinth/cache/clear and GET /api/mods/log-lines.
+  // GET /api/mods/modrinth-text (descriptions leave the polled ops-cache).
+  // GET /api/mods/history, GET /api/settings/data-kept, POST /api/settings/data-kept/preview.
+  // POST /api/mods/updates/plan, GET /api/storage/browse.
   assert.equal(ROUTES.length, 143);
 });
 
@@ -27,12 +27,14 @@ test('accounts is owner only', () => {
   assert.equal(routeAccess('/api/accounts'), 'ROLE_OWNER');
 });
 
-test('generated files match a fresh run (drift check)', () => {
+const GEN_WIRE = path.join(root, '../../tools/gen-wire-types.mjs');
+
+test('generated files match a fresh run (drift check)', { skip: fs.existsSync(GEN_WIRE) ? false : 'the wire generator lives in tools/, which the public export leaves out' }, () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wt-v3-gen-'));
   try {
     const wire = path.join(tmp, 'wire.gen.ts');
     const routes = path.join(tmp, 'routes.gen.ts');
-    execFileSync(process.execPath, [path.join(root, '../../tools/gen-wire-types.mjs'), '--out', wire], { cwd: root });
+    execFileSync(process.execPath, [GEN_WIRE, '--out', wire], { cwd: root });
     execFileSync(process.execPath, [path.join(root, 'scripts/gen-routes.mjs'), '--out', routes], { cwd: root });
     assert.ok(fs.readFileSync(wire).equals(fs.readFileSync(path.join(root, 'src/api/wire.gen.ts'))), 'wire.gen.ts drifted');
     assert.ok(fs.readFileSync(routes).equals(fs.readFileSync(path.join(root, 'src/api/routes.gen.ts'))), 'routes.gen.ts drifted');

@@ -13,7 +13,7 @@ import java.util.Map;
  * A word that is not set reads as an empty string, never null.
  *
  * <p>{@code textId} is the winning rule's {@code text_id}: the text pack id of the sentence the advisor says for
- * this answer (R15b spec 5.8). It is empty on a fallback answer and when the rule names none; the advisor then
+ * this answer. It is empty on a fallback answer and when the rule names none; the advisor then
  * says today's sentence.
  */
 public record AdviceDecision(String ruleId, String verdict, String action, Map<String, Object> data,

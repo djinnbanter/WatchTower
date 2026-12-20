@@ -1,5 +1,5 @@
 /**
- * Watchtower UI v3 — motion orchestrator
+ * WatchTower UI v3: motion orchestrator
  */
 const TowerMotion = (function () {
   function prefersReducedMotion() {

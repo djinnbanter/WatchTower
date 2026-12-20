@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The facts card and the Overview card are built from the same inputs (R64 12a). Both tests drive the real
+ * The facts card and the Overview card are built from the same inputs. Both tests drive the real
  * callers: {@link FactsStatusStep#safeRestart} and {@link OverviewMetaBuilder#safeRestartInput}.
  */
 class SafeRestartInputsTest {
@@ -130,7 +130,7 @@ class SafeRestartInputsTest {
         }
     }
 
-    // I2: which issue set the card keeps. It keeps the status block's: issue severity does not set the word,
+    // Which issue set the card keeps. It keeps the status block's: issue severity does not set the word,
     // so an open critical issue alone gives no health_critical reason; an unreviewed crash does. Suppressing
     // an issue changes nothing about the card. This is the same answer Overview gives.
 

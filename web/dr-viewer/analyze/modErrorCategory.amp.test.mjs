@@ -28,7 +28,7 @@ test('another missing file stays a corrupt jar', () => {
   assert.equal(hit.category, ModErrorCategory.MOD_CORRUPT);
 });
 
-// LL4 #3: the integration folder word is not a mod, and a related mod must be installed when the set is known.
+// The integration folder word is not a mod, and a related mod must be installed when the set is known.
 const COMPAT_LINE = '[12:00:00] [Worker-Main-1/ERROR] [minecraft/RecipeManager]: '
   + 'Parsing error loading recipe examplemod:recipes/compat/gear';
 const PAIR_LINE = '[12:00:00] [Worker-Main-1/ERROR] [minecraft/RecipeManager]: '
@@ -48,7 +48,7 @@ test('a related mod must be installed when the installed set is known', () => {
   assert.equal(classifyModErrorLine(PAIR_LINE).relatedMod, 'otherpart');
 });
 
-// T6 bug: the folder word is skipped and the next folder is the mod; a file name right after it is not a mod.
+// The folder word is skipped and the next folder is the mod; a file name right after it is not a mod.
 const folderLine = (id) => `[12:00:00] [Worker-Main-1/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe ${id}`;
 
 test('integration folder then a mod takes the mod', () => {

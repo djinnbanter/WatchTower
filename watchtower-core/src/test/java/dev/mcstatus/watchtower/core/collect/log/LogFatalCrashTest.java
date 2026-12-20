@@ -11,7 +11,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** LL2 #5: a boot that stops with no Done line and no crash report gets a crash summary from latest.log. */
+/** A boot that stops with no Done line and no crash report gets a crash summary from latest.log. */
 class LogFatalCrashTest {
 
     @TempDir
@@ -59,7 +59,7 @@ class LogFatalCrashTest {
         assertTrue(BOOK.fromBootWindow(List.of(MIXIN, DONE), true, false).isEmpty());
     }
 
-    // LL2 final fix C (M1): the crash-report announcement after an ERROR stack is not itself a fatal line.
+    // The crash-report announcement after an ERROR stack is not itself a fatal line.
     private static final String ANNOUNCE = "[28Nov2026 10:00:03.000] [main/FATAL] [net.minecraft.server.Main/]: "
             + "Preparing crash report with UUID 00000000-0000-0000-0000-000000000000";
 
@@ -104,7 +104,7 @@ class LogFatalCrashTest {
     @Test
     void reportPresentWins() {
         assertTrue(BOOK.fromBootWindow(List.of(DEP_1, DEP_2), false, true).isEmpty());
-        // Control (MN1 B2): the same lines with no report present are a crash.
+        // Control: the same lines with no report present are a crash.
         assertTrue(BOOK.fromBootWindow(List.of(DEP_1, DEP_2), false, false).isPresent());
     }
 
@@ -187,7 +187,7 @@ class LogFatalCrashTest {
             + "java.lang.NullPointerException: x\n\tat TRANSFORMER/examplemod@1.0/com.ex.examplemod.A.run(A.java:1)\n"
             + "[28Nov2026 10:05:00.100] [Server thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 0\n";
 
-    /** LL4 #8: a server that was running and stopped on an exception, with no report file. */
+    /** A server that was running and stopped on an exception, with no report file. */
     @Test
     void logScannerAddsTheStopAfterDoneOnlyWithoutAReportAndWhenTheServerIsDown() throws Exception {
         var reports = scanWith(STOPPED, false, false).getAsJsonObject("minecraft").getAsJsonArray("new_crash_reports");
@@ -250,7 +250,7 @@ class LogFatalCrashTest {
                 ? staging.getAsJsonObject("minecraft").getAsJsonArray("new_crash_reports").size() : 0;
     }
 
-    /** I7: a report from an earlier run does not hide a later failed boot. */
+    /** A report from an earlier run does not hide a later failed boot. */
     @Test
     void olderReportDoesNotHideFailedBoot() throws Exception {
         JsonObject staging = scanWithReportAt(DEP_1 + "\n" + DEP_2 + "\n" + STOP + "\n",
@@ -295,7 +295,7 @@ class LogFatalCrashTest {
                 && running.getAsJsonObject("minecraft").getAsJsonArray("new_crash_reports").size() > 0);
     }
 
-    // LL3 Task 2: log-only crash mod naming. The cases are shared with the DR viewer.
+    // Log-only crash mod naming. The cases are shared with the DR viewer.
     private static com.google.gson.JsonObject modCases() throws Exception {
         java.nio.file.Path p = java.nio.file.Path.of("").toAbsolutePath();
         while (p != null) {
@@ -330,7 +330,7 @@ class LogFatalCrashTest {
 
     @Test
     void frameModNamedWhenInstalled() throws Exception {
-        // A frame with no TRANSFORMER id names none. Its class is kept for the jar class index (LL4 task 10 round 4).
+        // A frame with no TRANSFORMER id names none. Its class is kept for the jar class index.
         assertEquals(null, modOf("frameModNamedWhenInstalled"));
         List<String> lines = caseLines("frameModNamedWhenInstalled");
         assertEquals("com.beta.core.Thing", BOOK.fromBootWindow(lines, false, false, LogModList.builtin().installed(lines))
@@ -374,7 +374,7 @@ class LogFatalCrashTest {
         assertTrue(LogFatalCrash.libraryOf(List.of("Athena", "XaeroLib")).containsAll(List.of("athena", "xaerolib")));
     }
 
-    // LL3 Task 3: the announcement line takes the exception text from the boot window above it.
+    // The announcement line takes the exception text from the boot window above it.
     private static final LogFatalCrash WITH_ANNOUNCE = LogFatalCrash.of(List.of(
             "announce regex /FATAL\\].*Preparing crash report", "regex ModLoadingException"));
     private static final String BOOT_START = "[28Nov2026 10:00:00.000] [main/INFO] "
@@ -400,7 +400,7 @@ class LogFatalCrashTest {
         JsonObject rec = WITH_ANNOUNCE.fromBootWindow(List.of(BOOT_START, info, ANNOUNCE, STOP), false, false)
                 .orElseThrow();
         assertTrue(rec.get("exception").getAsString().startsWith("Preparing crash report"));
-        // Control (MN1 B2): the same window with an exception in it does use that exception. With the scan
+        // Control: the same window with an exception in it does use that exception. With the scan
         // off the line above is never taken, so this fails, and the test no longer passes with the scan off.
         JsonObject withExc = WITH_ANNOUNCE.fromBootWindow(List.of(BOOT_START, EXC, info, ANNOUNCE, STOP), false, false)
                 .orElseThrow();
@@ -412,7 +412,7 @@ class LogFatalCrashTest {
         List<String> lines = List.of(EXC, AT, BOOT_START, ANNOUNCE, STOP);
         JsonObject rec = WITH_ANNOUNCE.fromBootWindow(lines, false, false).orElseThrow();
         assertTrue(rec.get("exception").getAsString().startsWith("Preparing crash report"));
-        // Control (MN1 B2): take the boot start out and the same exception is used, so the stop at the boot
+        // Control: take the boot start out and the same exception is used, so the stop at the boot
         // start is what kept it out above. With the stop removed the first assert fails.
         JsonObject sameBoot = WITH_ANNOUNCE.fromBootWindow(List.of(EXC, AT, ANNOUNCE, STOP), false, false)
                 .orElseThrow();
@@ -421,7 +421,7 @@ class LogFatalCrashTest {
 
     @Test
     void aFrameOfAStrangerAboveNamesNone() throws Exception {
-        // LL4 final review B1: the frame on top has no id and is no library, so the mod under it is not proven. Was: beta.
+        // The frame on top has no id and is no library, so the mod under it is not proven. Was: beta.
         assertEquals(null, modOf("libraryFrameNotNamed"));
     }
 
@@ -441,7 +441,7 @@ class LogFatalCrashTest {
         assertEquals("beta", rec.get("primary_mod_id").getAsString());
     }
 
-    // LL3 Task 16a: the built-in list has an announce item that needs an exception above it.
+    // The built-in list has an announce item that needs an exception above it.
     @Test
     void builtinAnnounceTakesExceptionAbove() {
         String err = "[28Nov2026 10:00:02.900] [main/ERROR] [net.minecraft.server.Main/]: "
@@ -463,12 +463,12 @@ class LogFatalCrashTest {
         String err = "[28Nov2026 10:00:02.900] [main/ERROR] [net.minecraft.server.Main/]: "
                 + "java.lang.IllegalStateException: test";
         assertTrue(BOOK.fromBootWindow(List.of(BOOT_START, err, ANNOUNCE, STOP), false, true).isEmpty());
-        // Control (MN1 B2): the same window with no report present is a crash, so the empty result above
+        // Control: the same window with no report present is a crash, so the empty result above
         // comes from the report flag and nothing else.
         assertTrue(BOOK.fromBootWindow(List.of(BOOT_START, err, ANNOUNCE, STOP), false, false).isPresent());
     }
 
-    // LL3 Task 16a fix round 1: only an ERROR or FATAL entry counts, and only within the scan size.
+    // Only an ERROR or FATAL entry counts, and only within the scan size.
     private static final String WARN_EXC = "[28Nov2026 10:00:01.000] [main/WARN] [net.minecraft.server.Main/]: "
             + "java.lang.RuntimeException: old";
     private static final String REAL_EXC = "[28Nov2026 10:00:02.900] [main/ERROR] [net.minecraft.server.Main/]: "
@@ -502,14 +502,14 @@ class LogFatalCrashTest {
         assertTrue(BOOK.fromBootWindow(lines, false, false).isEmpty());
     }
 
-    // LL3 final review I1: an exception line with no leveled line above it must not throw.
+    // An exception line with no leveled line above it must not throw.
     @Test
     void builtinAnnounceWithUnleveledExceptionDoesNotThrow() {
         assertTrue(BOOK.fromBootWindow(List.of(BOOT_START, "java.lang.IllegalStateException: bare", ANNOUNCE, STOP),
                 false, false).isEmpty());
     }
 
-    // LL5 Task 6 (Patch 10): separate fatal RegistryDataLoader.load boot blockers from non-fatal parse warnings.
+    // Separate fatal RegistryDataLoader.load boot blockers from non-fatal parse warnings.
     @Test
     void registryDataLoaderAbortBeforeDoneEmitsWorldgenBootBlocker() {
         List<String> lines = List.of(
@@ -546,7 +546,7 @@ class LogFatalCrashTest {
         assertEquals(0, rowCount(done));
     }
 
-    // LL5 Task 8 (Patch 12, 2421042407): host panel "[Error]"/"[Fatal]" lines count as server lines.
+    // Host panel "[Error]"/"[Fatal]" lines count as server lines.
     @Test
     void panelErrorPrefixWithFatalExceptionIsServerCrash() {
         List<String> lines = List.of(
@@ -561,7 +561,7 @@ class LogFatalCrashTest {
         assertEquals("crash.mod.client-on-server", ruleId(rec.get()));
     }
 
-    // LL5 Task 8 (Patch 12, 2600738506): a client class refused by RuntimeDistCleaner, then the server stops with no Done.
+    // A client class refused by RuntimeDistCleaner, then the server stops with no Done.
     private static final String DIST_CAUGHT = "[28Nov2026 10:00:05.000] [main/ERROR] [net.neoforged.fml.ModContainer/LOADING]: "
             + "Caught exception during event net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent@1a2b3c dispatch for modid examplemod";
     private static final List<String> DIST_STACK = List.of(

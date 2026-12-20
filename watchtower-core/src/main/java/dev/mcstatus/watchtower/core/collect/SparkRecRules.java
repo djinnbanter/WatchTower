@@ -15,11 +15,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * R13 T13: whether each Spark recommendation exists, and its severity word, come from the {@code spark.*} rules.
+ * Whether each Spark recommendation exists, and its severity word, come from the {@code spark.*} rules.
  * The row text, ids, evidence, priorities and the ranking stay in {@link SparkRecommendationBuilder}. One rule
  * pass answers every family of one profile.
  *
- * <p>The frozen answer below is the pre-T13 Java logic. It decides a family when no rule does, when a rule's answer
+ * <p>The frozen answer below is the earlier Java logic. It decides a family when no rule does, when a rule's answer
  * is not one the family allows (a verdict word that is not the family's, a blank one, a severity that is not a row
  * word), and every family when a number is not finite.
  *
@@ -107,7 +107,7 @@ public final class SparkRecRules {
         return "critical".equals(sev) || "warn".equals(sev) || "info".equals(sev);
     }
 
-    /** The pre-T13 Java answer for one family. */
+    /** The earlier Java answer for one family. */
     static AdviceDecision frozen(String family, Inputs in, SparkCuts cuts) {
         SparkWorldRules.Inputs w = in.world();
         String sev = "warn";

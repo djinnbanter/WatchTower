@@ -197,7 +197,7 @@ public final class ChunkWritePressureAnalyzer {
                 heavyDetail(growth, label),
                 List.of(
                         "Pause pregen or slow exploration bursts while players are on.",
-                        "Check view distance and worldgen load — WatchTower will not name a mod without evidence.",
+                        "Check view distance and worldgen load. WatchTower will not name a mod without evidence.",
                         "Prefer waiting for chunk load to settle before restarting."),
                 heavyEvidence);
 

@@ -63,10 +63,10 @@ A damaged file is moved into `watchtower/corrupt-quarantine/` and never deleted.
 
 ## Where it has been tested
 
-- **Tested:** Windows x64, and Linux x86_64 with glibc (Ubuntu 24.04). On Ubuntu it also started normally with `/tmp` mounted `noexec`, because the database library is unpacked into `watchtower/.native/lib`.
-- **Not tested:** Alpine Linux (musl) and ARM64. The jar carries database libraries for many kinds of machine, so it may work there. WatchTower does not promise it.
-- **If the database cannot start:** WatchTower keeps using JSON files and writes a line to the log saying SQLite could not start on this system.
-- **Disks:** WatchTower refuses a network disk unless `STORAGE_SQLITE_ALLOW_NETWORK_FS` is `true`. Nothing more is promised for container file systems or network disks.
+- Tested: Windows x64, and Linux x86_64 with glibc (Ubuntu 24.04). On Ubuntu it also started normally with `/tmp` mounted `noexec`, because the database library is unpacked into `watchtower/.native/lib`.
+- Not tested: Alpine Linux (musl) and ARM64. The jar carries database libraries for many kinds of machine, so it may work there. WatchTower does not promise it.
+- If the database cannot start and you have not used it before, WatchTower stays on JSON files and writes a line to the log saying SQLite could not start on this system. If a database file already exists, WatchTower does not go back to JSON. It keeps watching from memory, saves nothing new until you restart, and shows a warning in the dashboard.
+- Disks: WatchTower refuses a network disk unless `STORAGE_SQLITE_ALLOW_NETWORK_FS` is `true`. Nothing more is promised for container file systems or network disks.
 
 ## Protecting the database file
 

@@ -1,4 +1,4 @@
-/** Watchtower DR dashboard viewer 1.0.0 — fix-first crisis UI */
+/** WatchTower DR dashboard viewer 1.0.0: fix-first crisis UI */
 const LOG_RENDER_MAX_LINES = 12000;
 
 const DrDashboard = {
@@ -39,7 +39,7 @@ const DrDashboard = {
   },
 
   fmtTime(iso) {
-    if (!iso) return '—';
+    if (!iso) return '-';
     try {
       const d = new Date(iso);
       if (Number.isNaN(d.getTime())) return String(iso).slice(0, 19);
@@ -57,7 +57,7 @@ const DrDashboard = {
   },
 
   fmtTimeShort(iso) {
-    if (!iso) return '—';
+    if (!iso) return '-';
     try {
       return new Date(iso).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
     } catch {
@@ -216,7 +216,7 @@ const DrDashboard = {
       : `Disaster recovery · ${sourceLabel}`;
 
     const titleEl = document.getElementById('nav-title');
-    if (titleEl) titleEl.textContent = meta.report_mode === 'dr' ? 'Watchtower DR' : 'Watchtower';
+    if (titleEl) titleEl.textContent = meta.report_mode === 'dr' ? 'WatchTower DR' : 'WatchTower';
 
     const subtitleEl = document.getElementById('nav-subtitle');
     if (subtitleEl) subtitleEl.textContent = subtitle;
@@ -232,8 +232,8 @@ const DrDashboard = {
     }
 
     document.title = hostname && hostname !== 'DR'
-      ? `Watchtower DR — ${hostname}`
-      : 'Watchtower DR';
+      ? `WatchTower DR: ${hostname}`
+      : 'WatchTower DR';
 
     this.refreshIcons();
   },
@@ -255,8 +255,8 @@ const DrDashboard = {
     if (hintEl) {
       if (facts.meta?.report_mode === 'dr') {
         hintEl.textContent = this.state.ingestSource === 'cli'
-          ? 'Disaster recovery snapshot — upload from watchtower-cli dr output'
-          : 'Disaster recovery snapshot — analyzed from files on your device';
+          ? 'Disaster recovery snapshot: upload from watchtower-cli dr output'
+          : 'Disaster recovery snapshot: analyzed from files on your device';
         hintEl.classList.remove('hidden');
       } else {
         hintEl.textContent = '';
@@ -319,7 +319,7 @@ const DrDashboard = {
       <div class="wt-signal-grid vitals-static-only">
         <div class="wt-signal">
           <span class="wt-signal__question">Disk used</span>
-          <div class="wt-signal__value ${this.esc(diskPct != null && diskPct >= 85 ? 'wt-signal__value--warn' : '')}">${diskPct != null ? `${Math.round(diskPct)}%` : '—'}</div>
+          <div class="wt-signal__value ${this.esc(diskPct != null && diskPct >= 85 ? 'wt-signal__value--warn' : '')}">${diskPct != null ? `${Math.round(diskPct)}%` : '-'}</div>
         </div>
         <div class="wt-signal">
           <span class="wt-signal__question">Mods</span>
@@ -393,7 +393,7 @@ const DrDashboard = {
       <div class="dr-correlation-callout wt-panel" role="alert">
         <i data-lucide="alert-triangle" width="18" height="18"></i>
         <div>
-          <strong>Restart #${s.attempt || '?'} — startup failed, no crash report</strong>
+          <strong>Restart #${s.attempt || '?'}: startup failed, no crash report</strong>
           <p class="text-caption">${this.esc(s.user_message || 'The server stopped during startup but did not write a file under crash-reports/.')}</p>
         </div>
       </div>`).join('');
@@ -406,7 +406,7 @@ const DrDashboard = {
       return `<div class="dr-correlation-callout wt-panel" role="alert">
         <i data-lucide="alert-triangle" width="18" height="18"></i>
         <div><strong>No successful start found in logs</strong>
-        <p class="text-caption">Using 24h fallback window — review all bundled logs carefully.</p></div>
+        <p class="text-caption">Using 24h fallback window. Review all bundled logs carefully.</p></div>
       </div>`;
     }
     if (anchor?.found && anchor.time) {
@@ -425,7 +425,7 @@ const DrDashboard = {
     const opt = f.optional || {};
 
     if (h.java_running === false) {
-      items.push('Minecraft is <strong>not running</strong> — the bundled logs show startup did not complete.');
+      items.push('Minecraft is <strong>not running</strong>. The bundled logs show startup did not complete.');
     } else if (h.java_running === true) {
       items.push('Java process was running when this report was generated.');
     }
@@ -440,7 +440,7 @@ const DrDashboard = {
     if (anchor?.found && anchor.time) {
       items.push(`Last successful <code>Done!</code> start: <strong>${this.esc(this.fmtTime(anchor.time))}</strong>.`);
     } else if (f.meta?.dr_bundle?.anchor_status === 'not_found' || anchor?.found === false) {
-      items.push('No successful server start found in logs — analysis uses a <strong>24h fallback</strong> window.');
+      items.push('No successful server start found in logs. Analysis uses a <strong>24h fallback</strong> window.');
     }
 
     const activeIssues = (f.issues || []).filter((i) => i.active !== false && !i.historical);
@@ -462,7 +462,7 @@ const DrDashboard = {
     const modDiff = opt.dr_mod_diff;
     if (modDiff?.has_changes) {
       const n = (modDiff.added?.length || 0) + (modDiff.removed?.length || 0) + (modDiff.updated?.length || 0);
-      items.push(`Mod list changed since last good boot — <strong>${n}</strong> add/remove/update${n === 1 ? '' : 's'}.`);
+      items.push(`Mod list changed since last good boot: <strong>${n}</strong> add/remove/update${n === 1 ? '' : 's'}.`);
     }
 
     const crashes = opt.crash_summaries ?? [];
@@ -504,9 +504,9 @@ const DrDashboard = {
     }
 
     if (top) {
-      parts.push(`<p class="dr-report-lead"><strong>Most likely cause:</strong> ${this.esc(Labels.issueSummary(top))}${top.message ? ` — ${this.esc(top.message)}` : ''}</p>`);
+      parts.push(`<p class="dr-report-lead"><strong>Most likely cause:</strong> ${this.esc(Labels.issueSummary(top))}${top.message ? `: ${this.esc(top.message)}` : ''}</p>`);
     } else if (!sortedIssues.length && !recs.length) {
-      parts.push('<p class="dr-report-lead">No single blocker stood out — review restart attempts and raw logs.</p>');
+      parts.push('<p class="dr-report-lead">No single blocker stood out. Review restart attempts and raw logs.</p>');
     }
 
     const issueList = sortedIssues.slice(0, 5).map((i) => {
@@ -519,7 +519,7 @@ const DrDashboard = {
     }
 
     const modDiagnosis = recs.slice(0, 3).map((r) =>
-      `<li><strong>${this.esc(Labels.modFriendlyName(r.mod_id))}</strong>${r.why ? ` — ${this.esc(r.why)}` : ''}</li>`).join('');
+      `<li><strong>${this.esc(Labels.modFriendlyName(r.mod_id))}</strong>${r.why ? `: ${this.esc(r.why)}` : ''}</li>`).join('');
     if (modDiagnosis) {
       parts.push(`<p class="dr-report-subhead">Mod log analysis</p><ul class="dr-report-mod-list">${modDiagnosis}</ul>`);
     }
@@ -604,7 +604,7 @@ const DrDashboard = {
 
     const fixHtml = fixSteps.length
       ? `<ol class="dr-report-fix-steps">${fixSteps.map((s) => `<li>${this.esc(s)}</li>`).join('')}</ol>`
-      : '<p class="text-caption">No automated fix steps — inspect Logs and Attempts.</p>';
+      : '<p class="text-caption">No automated fix steps. Inspect Logs and Attempts.</p>';
 
     const top = sortedIssues[0];
     const evidence = top ? this.renderIssueEvidence(top) : '';
@@ -627,7 +627,7 @@ const DrDashboard = {
 
           <div class="dr-report-section dr-report-section-diagnosis">
             <h3><i data-lucide="crosshair" width="16" height="16"></i> What we think is wrong</h3>
-            ${diagnosis || '<p class="text-caption">No diagnosis from facts alone — use Logs for the failing line.</p>'}
+            ${diagnosis || '<p class="text-caption">No diagnosis from facts alone. Use Logs for the failing line.</p>'}
             ${evidence}
           </div>
 
@@ -703,7 +703,7 @@ const DrDashboard = {
         label: 'Startup failed · no crash report',
         badgeClass: 'warn',
         cardClass: 'dr-attempt-failed',
-        short: 'Failed — no crash report saved',
+        short: 'Failed: no crash report saved',
       };
     }
     if (status === 'crash_only') {
@@ -727,7 +727,7 @@ const DrDashboard = {
         label: 'Startup failed · crash report saved',
         badgeClass: 'bad',
         cardClass: 'dr-attempt-failed',
-        short: 'Failed — crash report available',
+        short: 'Failed: crash report available',
       };
     }
     if (failed) {
@@ -753,7 +753,7 @@ const DrDashboard = {
       return (a.attempt || 0) - (b.attempt || 0);
     });
     if (!sessions.length) {
-      return `<section class="wt-panel"><p class="empty-state">No restart attempts in this bundle — upload a DR bundle from a crash loop.</p></section>`;
+      return `<section class="wt-panel"><p class="empty-state">No restart attempts in this bundle. Upload a DR bundle from a crash loop.</p></section>`;
     }
     const failedCount = sessions.filter((s) => s.failure_signals).length;
     return `${this.renderAnchorBanner()}
@@ -867,7 +867,7 @@ const DrDashboard = {
     }
     const logs = this.state.bundleLogs;
     if (!logs) {
-      return `<section class="wt-panel"><p class="text-caption">No bundled log files — upload a DR bundle zip from the CLI for full log viewers.</p></section>`;
+      return `<section class="wt-panel"><p class="text-caption">No bundled log files. Upload a DR bundle zip from the CLI for full log viewers.</p></section>`;
     }
     const cat = this.state.logView.category;
     const files = logs[cat] || [];
@@ -878,7 +878,7 @@ const DrDashboard = {
     const file = files[idx];
     let content = file?.content || '';
     if (!content && file?.compressed && file?.raw) {
-      content = '(gzip — decompress failed or empty)';
+      content = '(gzip: decompress failed or empty)';
     }
     const search = (this.state.logView.search || '').toLowerCase();
     const allLines = content.split('\n');
@@ -904,7 +904,7 @@ const DrDashboard = {
 
     return `
       <section class="wt-panel dr-logs-panel">
-        ${truncated ? `<p class="text-caption dr-log-truncated">Showing last ${LOG_RENDER_MAX_LINES.toLocaleString()} lines of ${allLines.length.toLocaleString()} — use Search to narrow.</p>` : ''}
+        ${truncated ? `<p class="text-caption dr-log-truncated">Showing last ${LOG_RENDER_MAX_LINES.toLocaleString()} lines of ${allLines.length.toLocaleString()}. Use Search to narrow.</p>` : ''}
         <div class="dr-logs-toolbar">
           <div class="dr-logs-tabs">
             ${['regular', 'debug', 'crashes'].map((c) => `
@@ -1050,7 +1050,7 @@ const DrDashboard = {
     const nowBlock = attentionCount
       ? this.renderActionQueueGroup('Needs attention now', nowItems, f)
       : `<section class="wt-panel issue-inbox-ok">
-          <p class="issue-inbox-ok-line"><i data-lucide="circle-check" width="18" height="18"></i> Nothing blocking you — expand sections below for optional or historical items.</p>
+          <p class="issue-inbox-ok-line"><i data-lucide="circle-check" width="18" height="18"></i> Nothing blocking you. Expand sections below for optional or historical items.</p>
         </section>`;
 
     const soonBlock = soonItems.length
@@ -1093,7 +1093,7 @@ const DrDashboard = {
 
     return `
       <details class="pre-crash-block">
-        <summary>Before this crash (${mins} min)${summary ? ` — ${this.esc(summary)}` : ''}</summary>
+        <summary>Before this crash (${mins} min)${summary ? `: ${this.esc(summary)}` : ''}</summary>
         ${emptyNote}
         ${chunkLine}
         <div class="pre-crash-commands-wrap"><strong>Commands</strong>${cmdList}</div>
@@ -1118,7 +1118,7 @@ const DrDashboard = {
       ? `<ul class="fix-list">${hints.map((h) => `<li>${this.esc(h)} <button type="button" class="wt-btn wt-btn--ghost wt-btn--sm copy-hint" data-copy="${this.escAttr(h)}">Copy</button></li>`).join('')}</ul>`
       : (manualReview
         ? `<ul class="fix-list">${Labels.fixHints('CRASH_REPORT').map((h) => `<li>${this.esc(h)}</li>`).join('')}</ul>`
-        : '<p class="text-caption">No specific fix steps — see technical detail below.</p>');
+        : '<p class="text-caption">No specific fix steps. See technical detail below.</p>');
     const modFix = c.mod_fix;
     const modFixBlock = modFix
       ? `<div class="crash-mod-fix-block">
@@ -1231,7 +1231,7 @@ const DrDashboard = {
   modErrorRowForManifest(modId, modErrs, recs) {
     const err = modErrs.find((e) => e.mod_id === modId);
     const rec = recs.find((r) => r.mod_id === modId);
-    if (!err && !rec) return '<td class="mod-manifest-errors"><span class="text-caption">—</span></td>';
+    if (!err && !rec) return '<td class="mod-manifest-errors"><span class="text-caption">-</span></td>';
     const cats = err?.by_category || rec?.by_category || {};
     const chips = Object.entries(cats).map(([cat, count]) =>
       `<span class="mod-error-chip">${this.esc(Labels.modCategoryLabel(cat))} ×${count}</span>`
@@ -1255,7 +1255,7 @@ const DrDashboard = {
     const rows = [...mods];
     for (const err of modErrs) {
       if (!err.mod_id || err.mod_id === 'client_noise' || seen.has(err.mod_id)) continue;
-      rows.push({ id: err.mod_id, version: '—', synthetic: true });
+      rows.push({ id: err.mod_id, version: '-', synthetic: true });
       seen.add(err.mod_id);
     }
     return rows;
@@ -1343,7 +1343,7 @@ const DrDashboard = {
             ${clientOnly.map((m) => {
               const name = showTech ? m.mod_id : Labels.modFriendlyName(m.mod_id);
               const bucket = Labels.clientModVerdict(m.bucket) || m.bucket || '';
-              return `<li><strong>${this.esc(name)}</strong> <span class="text-caption">${this.esc(bucket)}</span>${m.reason ? ` — ${this.esc(m.reason)}` : ''}</li>`;
+              return `<li><strong>${this.esc(name)}</strong> <span class="text-caption">${this.esc(bucket)}</span>${m.reason ? `: ${this.esc(m.reason)}` : ''}</li>`;
             }).join('')}
           </ul>
         </section>`
@@ -1359,7 +1359,7 @@ const DrDashboard = {
     const problemSection = allProblems.length
       ? `<section class="wt-panel mod-cards-section dr-mod-problems">
           <h2><i data-lucide="alert-triangle" width="16" height="16"></i> Mods to fix first</h2>
-          <p class="text-caption">${allProblems.length} mod${allProblems.length === 1 ? '' : 's'} flagged in logs — start here before scrolling the full list.</p>
+          <p class="text-caption">${allProblems.length} mod${allProblems.length === 1 ? '' : 's'} flagged in logs. Start here before scrolling the full list.</p>
           ${allProblems.map((r) => this.renderModProblemCard(r)).join('')}
         </section>`
       : '';
@@ -1388,7 +1388,7 @@ const DrDashboard = {
                 const name = showTech ? m.id : Labels.modFriendlyName(m.id);
                 return `<tr class="${this.esc(hasErr ? 'row-error dr-mod-row-error' : '')}">
                   <td>${this.esc(name)}${m.synthetic ? ' <span class="text-caption">(from logs)</span>' : ''}${hasErr ? ' <span class="dr-mod-flag">!</span>' : ''}</td>
-                  <td class="mono-cell">${this.esc(m.version || '—')}</td>
+                  <td class="mono-cell">${this.esc(m.version || '-')}</td>
                   ${this.modErrorRowForManifest(m.id, modErrs, recs)}
                 </tr>`;
               }).join('')}</tbody>
@@ -1431,8 +1431,8 @@ const DrDashboard = {
     return `<table class="mod-table mod-table-zebra"><thead><tr><th>Change</th><th>Mod</th><th>Detail</th><th>Source</th></tr></thead><tbody>
       ${all.map((c) => {
         const ch = c.change || c.changeType || '?';
-        const detail = ch === 'updated' ? `${c.from || '?'} → ${c.to || '?'}` : (c.to || c.from || '—');
-        const src = c.first_seen ? `${c.first_seen.file || ''}:${c.first_seen.line || ''}` : '—';
+        const detail = ch === 'updated' ? `${c.from || '?'} → ${c.to || '?'}` : (c.to || c.from || '-');
+        const src = c.first_seen ? `${c.first_seen.file || ''}:${c.first_seen.line || ''}` : '-';
         return `<tr><td>${this.esc(ch)}</td><td><strong>${this.esc(c.id)}</strong></td><td class="mono-cell">${this.esc(detail)}</td><td class="mono-cell">${this.esc(src)}</td></tr>`;
       }).join('')}
     </tbody></table>`;

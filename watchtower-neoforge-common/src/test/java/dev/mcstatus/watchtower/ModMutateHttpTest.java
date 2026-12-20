@@ -445,11 +445,11 @@ class ModMutateHttpTest {
 
     @Test
     void theRefusalWordsKeepTheirOldSentences() {
-        assertEquals("Confirm again after reviewing impact — impact_fingerprint is required",
+        assertEquals("Confirm again after reviewing impact. The impact_fingerprint field is required",
                 ModMutateHttp.batchPreRefusal(new JsonObject()).message());
         JsonObject body = new JsonObject();
         body.addProperty("impact_fingerprint", "ifp_x");
-        assertEquals("This batch includes Caution or Break updates — confirm allow_non_safe after reviewing impact",
+        assertEquals("This batch includes Caution or Break updates. Confirm allow_non_safe after reviewing impact",
                 ModMutateHttp.batchRefusal(body, steps("a", "1"), false, id -> snap("break")).message());
     }
 

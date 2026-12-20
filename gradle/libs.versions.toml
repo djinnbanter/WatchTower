@@ -1,4 +1,4 @@
-# One place for every dependency version the build pins (R54). Build scripts read these as libs.<name>.
+# One place for every dependency version the build pins. Build scripts read these as libs.<name>.
 # The root settings.gradle picks this file up on its own. buildSrc/settings.gradle imports it by path.
 
 [versions]

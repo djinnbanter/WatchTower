@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Today's Java answer for the report's pregen rows (R15b task 9): the Distant Horizons stall and high-load rows, and
+ * Today's Java answer for the report's pregen rows: the Distant Horizons stall and high-load rows, and
  * the Chunky stall, slow-rate, high-load and chunk-error rows. It is used only when no rulebook can decide an id (a
  * broken or missing book, a time-out, a stall, the budget). The conditions are the ones {@code FactsBuilder} raised
  * these rows with before they moved into rules, read from the report bag. A fact that is absent makes its test
@@ -18,8 +18,8 @@ import java.util.Set;
  * <p>The Chunky slow-rate and high-load rows are checked only when neither Chunky stall branch fired: Chunky is
  * running, its last progress line is known, and it logged progress within the stall limit. The stall has two
  * branches (running but quiet, or stopped and quiet or paused) and the slow rate has two (under the floor, or under
- * half the recent average); the report keeps one row per id, the first branch's (ruling D27). The one hour, the half
- * and the 10 minutes after a restart have no limit key (ruling D25) and stay literals here and in the rules.
+ * half the recent average); the report keeps one row per id, the first branch's. The one hour, the half
+ * and the 10 minutes after a restart have no limit key and stay literals here and in the rules.
  */
 public final class ReportPregenFrozen {
 
@@ -48,7 +48,7 @@ public final class ReportPregenFrozen {
     public static final String CHUNK_FAIL_COUNT = "report.pregen.chunk_fail_count";
     public static final String CPU_PCT = "report.host.cpu_pct";
     public static final String WORST_LAG = "report.lag.worst_ms";
-    /** Players online; -1 means the count is unknown. Chunky's throttle row needs at least one player (D12). */
+    /** Players online; -1 means the count is unknown. Chunky's throttle row needs at least one player. */
     public static final String PLAYERS_ONLINE = "report.players.online";
 
     /** Every fact this family puts in its bag. */
@@ -56,9 +56,9 @@ public final class ReportPregenFrozen {
             CHUNKY_ACTIVE, CHUNKY_PAUSED, CHUNKY_MINUTES_SINCE, CHUNKY_HAS_LAST, CHUNKY_RATE, CHUNKY_AVG_RATE,
             CHUNKY_RATE_TO_AVG, CHUNK_FAIL_COUNT, CPU_PCT, WORST_LAG, PLAYERS_ONLINE);
 
-    /** Hours of Distant Horizons quiet after which it counts as stalled (no limit key, D25). */
+    /** Hours of Distant Horizons quiet after which it counts as stalled (no limit key). */
     static final double DH_STALL_HOURS = 1.0;
-    /** A Chunky rate under this share of its recent average counts as slow (no limit key, D25). */
+    /** A Chunky rate under this share of its recent average counts as slow (no limit key). */
     static final double CHUNKY_AVG_SHARE = 0.5;
 
     /**

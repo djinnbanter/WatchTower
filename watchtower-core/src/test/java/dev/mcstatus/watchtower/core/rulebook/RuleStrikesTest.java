@@ -74,7 +74,7 @@ class RuleStrikesTest {
         return RuleStrikes.hit(r, t).pausedMinutes();
     }
 
-    // ------------------------------------------------------------------ strikes and pauses
+    // strikes and pauses
 
     @Test
     void pauseThenTrialThenBack() throws Exception {
@@ -213,7 +213,7 @@ class RuleStrikesTest {
 
     @Test
     void timeoutsIsTheStateCounter() throws Exception {
-        // Ruling D6: Rule.timeouts() is the live, settable strike count of the state object.
+        // Rule.timeouts() is the live, settable strike count of the state object.
         Rule r = rule("counter");
         AtomicInteger c = r.timeouts();
         RuleStrikes.hit(r, T0);
@@ -273,7 +273,7 @@ class RuleStrikesTest {
 
     @Test
     void manyThreadsPauseOnce() throws Exception {
-        // Ruling D9: strike, clean and pause checks for one rule run under its state's lock.
+        // Strike, clean and pause checks for one rule run under its state's lock.
         Rule base = rule("threads");
         for (int round = 0; round < 50; round++) {
             Rule r = base.withFreshTimeouts();
@@ -304,7 +304,7 @@ class RuleStrikesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the runner
+    // the runner
 
     private static final class Seen implements RuleRunner.Observer {
         final List<String> ran = new ArrayList<>();

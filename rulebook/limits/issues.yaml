@@ -67,7 +67,7 @@
   value: 15
   min: 1
   max: 20
-# LL5 Patch 13: how many repeated lines turn a grouped known issue from info into a warning.
+# How many repeated lines turn a grouped known issue from info into a warning.
 - name: limit.known.far_setblock_flood
   value: 500
   min: 1

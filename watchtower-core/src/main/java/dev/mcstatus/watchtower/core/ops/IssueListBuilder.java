@@ -347,7 +347,7 @@ public final class IssueListBuilder {
     }
 
     /**
-     * One row per kind of startup warning (AMP beta.2: 277 loot table lines were 22 rows). The count is the whole
+     * One row per kind of startup warning (277 loot table lines became 22 rows). The count is the whole
      * boot's (warning_totals), not just the capped samples. A kind an open issue already shows gets no row. The
      * startup scan grades these as info, so they are worth knowing, not asks. The key is the kind (and the mod when
      * every sample names the same one), so a reviewed row stays reviewed across boots.

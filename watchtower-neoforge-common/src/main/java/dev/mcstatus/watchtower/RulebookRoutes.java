@@ -143,7 +143,7 @@ public final class RulebookRoutes {
         }
     }
 
-    // ------------------------------------------------------------------ GET /api/rulebook
+    // GET /api/rulebook
 
     static Result summary(Context ctx) {
         LoadedSources loaded = load(ctx);
@@ -214,7 +214,7 @@ public final class RulebookRoutes {
         return n;
     }
 
-    // ------------------------------------------------------------------ GET /api/rulebook/limits
+    // GET /api/rulebook/limits
 
     /** The limits the Desk shows, with the number the live resolver gives now and where it came from. */
     static Result limits(Context ctx) {
@@ -240,7 +240,7 @@ public final class RulebookRoutes {
         return Result.ok(out);
     }
 
-    // ------------------------------------------------------------------ GET /api/rulebook/rules
+    // GET /api/rulebook/rules
 
     static Result rules(Context ctx) {
         LoadedSources loaded = load(ctx);
@@ -364,7 +364,7 @@ public final class RulebookRoutes {
         return dev.mcstatus.watchtower.core.config.ConfSwitch.onNamed(raw, key);
     }
 
-    // ------------------------------------------------------------------ POST /api/rulebook/rules/switch
+    // POST /api/rulebook/rules/switch
 
     private static Result switchRule(JsonObject body, SessionManager.SessionState session, Context ctx, String ip) {
         if (body == null || !body.has("id") || !body.get("id").isJsonPrimitive()
@@ -515,13 +515,13 @@ public final class RulebookRoutes {
 
     private static LoadedSources load(Context ctx) {
         InputStream builtin = RulebookService.builtinResourceStream();
-        // The same keys the update step checks a download with (R15 T13, D19).
+        // The same keys the update step checks a download with.
         List<byte[]> keys = keysForTest;
         return RulebookSources.load(ctx.serverDir(), builtin, ctx.modVersion(),
                 keys != null ? keys : RulebookKeys.fromClasspath());
     }
 
-    // ------------------------------------------------------------------ POST /api/rulebook/update
+    // POST /api/rulebook/update
 
     /** Test seam: builds the body source for "check" from the User-Agent. Null in production (real HTTPS). */
     static volatile Function<String, RulebookBodySource> bodySourceForTest;
@@ -720,7 +720,7 @@ public final class RulebookRoutes {
         return s.isBlank() ? null : s;
     }
 
-    // ------------------------------------------------------------------ HTTP plumbing
+    // HTTP plumbing
 
     static List<Route> routes(Deps deps) {
         return List.of(
@@ -764,7 +764,7 @@ public final class RulebookRoutes {
         serve(req.exchange(), contextFor(req.server()), req.body());
     }
 
-    /** The context for one request or reload on this server. Holds stores for the call only (D31). */
+    /** The context for one request or reload on this server. Holds stores for the call only. */
     public static Context contextFor(ServerContext serverContext) {
         Path serverDir = serverContext.serverDirectory().toAbsolutePath();
         return new Context(serverDir, WatchtowerPaths.confPath(serverDir),

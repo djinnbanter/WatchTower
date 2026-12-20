@@ -32,7 +32,7 @@ const storage = (over: Record<string, unknown> = {}): StorageDoc =>
 
 const NOW = new Date('2026-10-30T12:00:00Z');
 
-// ---------- link moves ----------
+// link moves
 
 test('Spark internet-off link and the storage banner use panel=', () => {
   const err = sparkIngestError(new ApiError(403, '/api/spark/import', JSON.stringify({ error: 'turned_off' }), 'turned_off'));
@@ -42,7 +42,7 @@ test('Spark internet-off link and the storage banner use panel=', () => {
   assert.equal(bannerFor(live, 'UTC', new Date('2026-11-20T22:00:00Z'))?.href, '?tab=settings&panel=storage');
 });
 
-// ---------- storage: board DeskSettings Storage ----------
+// storage: board DeskSettings Storage
 
 test('engine model for the owner on the database: confirm text, switch label, no cancel', () => {
   const m = engineModel(storage(), 'owner', 'UTC', NOW);
@@ -156,7 +156,7 @@ test('last move sentence reads from kind, at, ok and message', () => {
   assert.ok(moveWhen('2026-10-17T09:15:00Z', 'Not/AZone'));
 });
 
-// ---------- Internet use ----------
+// Internet use
 
 test('Internet use: owner only, loading, failed, list', () => {
   assert.equal(internetView('admin', undefined).kind, 'owner_only');
@@ -170,14 +170,14 @@ test('Internet use: owner only, loading, failed, list', () => {
   assert.equal(internetGoes('cdn.modrinth.com', ['Read mod version details from Modrinth']), 'Goes to cdn.modrinth.com. Also covers: Read mod version details from Modrinth.');
 });
 
-// ---------- Rules ----------
+// Rules
 
 test('rule switch body, lock tip and undo word', () => {
   assert.deepEqual(ruleSwitchBody('crash.oom', false), { id: 'crash.oom', on: false });
   assert.equal(RULE_LOCKED_TIP, 'This rule needs a newer WatchTower');
 });
 
-// ---------- Checks ----------
+// Checks
 
 test('check rows carry the board help line and post {checks:{KEY:bool}}', () => {
   const rows = checkRows([

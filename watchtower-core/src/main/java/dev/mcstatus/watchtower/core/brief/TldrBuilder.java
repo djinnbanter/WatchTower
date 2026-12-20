@@ -162,10 +162,7 @@ public final class TldrBuilder {
             JsonObject suIssue = findIssue(issues, "issue.session.attach-historical");
             if (suIssue != null) {
                 String message = strOr(suIssue, "message", RulebookText.say("text.brief.crafty_default", RulebookText.values()));
-                int dashIdx = message.indexOf(" —");
-                if (dashIdx >= 0) {
-                    message = message.substring(0, dashIdx);
-                }
+                message = firstSentence(message);
                 parts.add(RulebookText.say("text.brief.crafty_service", RulebookText.values("message", message)));
             }
         }
@@ -283,6 +280,39 @@ public final class TldrBuilder {
             return def;
         }
         return o.get(key).getAsInt();
+    }
+
+    private static final String[] ABBREVIATIONS = {"e.g", "i.e", "etc", "vs", "approx", "incl"};
+
+    /**
+     * The first sentence of {@code message}, without its closing period. A period ends the sentence only
+     * when a space and a capital letter follow it and the word before it is not an abbreviation.
+     */
+    static String firstSentence(String message) {
+        int from = 0;
+        while (true) {
+            int at = message.indexOf(". ", from);
+            if (at < 0) {
+                break;
+            }
+            from = at + 1;
+            if (at + 2 >= message.length() || !Character.isUpperCase(message.charAt(at + 2))) {
+                continue;
+            }
+            String before = message.substring(0, at).toLowerCase(java.util.Locale.ROOT);
+            boolean abbreviation = false;
+            for (String abbr : ABBREVIATIONS) {
+                if (before.endsWith(abbr)) {
+                    abbreviation = true;
+                    break;
+                }
+            }
+            if (!abbreviation) {
+                message = message.substring(0, at);
+                break;
+            }
+        }
+        return message.endsWith(".") ? message.substring(0, message.length() - 1) : message;
     }
 
 }

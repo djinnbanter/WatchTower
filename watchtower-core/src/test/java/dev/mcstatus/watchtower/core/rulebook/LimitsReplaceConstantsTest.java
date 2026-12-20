@@ -47,7 +47,7 @@ class LimitsReplaceConstantsTest {
         return LimitResolver.bookOnly(bookWith(numbers, Map.of()));
     }
 
-    // ---- weekly digest -------------------------------------------------------------------
+    // weekly digest
 
     private static int lowTpsMinutes(double tps, LimitResolver limits) {
         JsonObject row = new JsonObject();
@@ -83,7 +83,7 @@ class LimitsReplaceConstantsTest {
         assertEquals(0, lowTpsMinutes(18.2, builtinLimits()));
     }
 
-    // ---- gc advisor ----------------------------------------------------------------------
+    // gc advisor
 
     private static JsonObject gcInput(double heap) {
         JsonObject in = new JsonObject();
@@ -166,7 +166,7 @@ class LimitsReplaceConstantsTest {
         org.junit.jupiter.api.Assertions.assertFalse(std.contains("G1ReservePercent=15"), std);
     }
 
-    // ---- restart hygiene -----------------------------------------------------------------
+    // restart hygiene
 
     private static JsonObject stats(double heapP95) {
         JsonObject o = new JsonObject();
@@ -206,7 +206,7 @@ class LimitsReplaceConstantsTest {
         assertTrue(out.get("active").getAsBoolean());
     }
 
-    // ---- safe restart --------------------------------------------------------------------
+    // safe restart
 
     @Test
     void safeRestartDiskInclusive() {
@@ -227,7 +227,7 @@ class LimitsReplaceConstantsTest {
         assertTrue(warn, "disk at exactly the warn value counts as warn: " + r);
     }
 
-    // ---- lists ---------------------------------------------------------------------------
+    // lists
 
     private static JsonArray mods(String... ids) {
         JsonArray a = new JsonArray();

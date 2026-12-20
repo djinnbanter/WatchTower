@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5a (D26, D31): the state helpers reach the state document through the storage handle that owns the path.
+ * The state helpers reach the state document through the storage handle that owns the path.
  * They keep their Path API, follow a rebind to memory, and refuse once the handle is closed instead of building a
  * JSON store (M9, M-A).
  */

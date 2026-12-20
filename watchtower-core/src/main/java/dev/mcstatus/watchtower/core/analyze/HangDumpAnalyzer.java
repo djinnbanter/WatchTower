@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
  */
 public final class HangDumpAnalyzer {
 
-    public static final String NOTE_HINT = "Hint from the hang dump — not proof.";
+    public static final String NOTE_HINT = "Hint from the hang dump. Treat it as a lead to check.";
 
     private static final Pattern THREAD_HEADER = Pattern.compile("^\"([^\"]+)\"", Pattern.MULTILINE);
     private static final Pattern FRAME = Pattern.compile(

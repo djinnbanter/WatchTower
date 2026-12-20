@@ -8,7 +8,7 @@ import java.util.Locale;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-/** R53 T2: text helpers that do not depend on the host locale. */
+/** Text helpers that do not depend on the host locale. */
 class TextTest {
 
     private final Locale saved = Locale.getDefault();

@@ -66,6 +66,30 @@
       "vanilla_done_sec": 142.3,
       "wall_clock_sec": 142.0,
       "warning_event_count": 3,
+      "warning_mod_count": 3,
+      "warning_mods": [
+        {
+          "by_kind": {
+            "loot_parse": 1
+          },
+          "mod_id": "create",
+          "total": 1
+        },
+        {
+          "by_kind": {
+            "loot_parse": 1
+          },
+          "mod_id": "pride",
+          "total": 1
+        },
+        {
+          "by_kind": {
+            "loot_parse": 1
+          },
+          "mod_id": "example",
+          "total": 1
+        }
+      ],
       "warning_totals": {
         "loot_parse": 3
       },
@@ -100,30 +124,6 @@
           "sample": "[20Jun2026 00:36:20.100] [Worker-Main-1/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:loot_table / example:broken_poo…",
           "title": "Loot table parse failure"
         }
-      ],
-      "warning_mod_count": 3,
-      "warning_mods": [
-        {
-          "by_kind": {
-            "loot_parse": 1
-          },
-          "mod_id": "create",
-          "total": 1
-        },
-        {
-          "by_kind": {
-            "loot_parse": 1
-          },
-          "mod_id": "pride",
-          "total": 1
-        },
-        {
-          "by_kind": {
-            "loot_parse": 1
-          },
-          "mod_id": "example",
-          "total": 1
-        }
       ]
     }
   },
@@ -132,7 +132,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R52 T3 fix round 3, coordinator rulings: a tail that starts inside a PEM body is redacted up to the END marker;
+ * Coordinator rulings: a tail that starts inside a PEM body is redacted up to the END marker;
  * a line longer than LINE_CAP is removed whole (never sliced), counted, and streamed past without buffering.
  * Every test searches the output for distinctive substrings of the secret.
  */
@@ -71,7 +71,7 @@ class RedactingWriterFixRound3Test {
         }
     }
 
-    // ---- (a) PEM, tail and chunk ----
+    // (a) PEM, tail and chunk
 
     @Test
     void tailStartingInsidePemBodyIsRedactedUpToEnd() throws IOException {
@@ -117,7 +117,7 @@ class RedactingWriterFixRound3Test {
         assertTrue(out.get("open.log").startsWith("ok\n"));
     }
 
-    // ---- (b) oversize lines ----
+    // (b) oversize lines
 
     @Test
     void passwordRunningAcrossTheCapRemovesTheWholeLine() throws IOException {

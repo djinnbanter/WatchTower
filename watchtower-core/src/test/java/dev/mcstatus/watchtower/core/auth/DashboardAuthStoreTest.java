@@ -19,7 +19,7 @@ class DashboardAuthStoreTest {
     @TempDir
     Path tempDir;
 
-    // RC A8 (tidy-up L315): a non-owner reset before R37 kept the old shared default. Boot locks it.
+    // A non-owner reset once kept the old shared default. Boot locks it.
     private static final String OLD_DEFAULT = "password";
 
     /** Owner with a chosen password, "marco" still on the old default, "nina" with her own password. */
@@ -132,7 +132,7 @@ class DashboardAuthStoreTest {
         GeneratedCredentials creds = store.ensureDefaultAccount();
         assertNotNull(creds);
         assertTrue(store.exists());
-        // spec R37 3.1: a fresh install has a random first password, never the old shared one
+        // A fresh install has a random first password, never the old shared one
         assertEquals(16, creds.password().length());
         assertFalse("password".equals(creds.password()));
         String ownerId = store.ownerAccount().id;
@@ -165,7 +165,7 @@ class DashboardAuthStoreTest {
 
         GeneratedCredentials reset = store.resetAccountPassword(ownerId, false);
         assertNotNull(reset);
-        // spec R37 3.1: a reset gives a new random password, not "password"
+        // A reset gives a new random password, not "password"
         assertEquals(16, reset.password().length());
         assertFalse("password".equals(reset.password()));
         assertTrue(store.mustChangePassword(ownerId));
@@ -210,7 +210,7 @@ class DashboardAuthStoreTest {
         assertTrue(store.mustChangePassword(owner.id));
 
         assertTrue(store.alignPendingDefaultPassword());
-        // spec R37 3.1: the seeded first password is random and lives in the first-password file
+        // The seeded first password is random and lives in the first-password file
         assertFalse(store.verifyPassword(owner.id, "password".toCharArray()));
         String seeded = Files.readAllLines(tempDir.resolve("first-password.txt")).get(1);
         assertTrue(store.verifyPassword(owner.id, seeded.toCharArray()));
@@ -228,7 +228,7 @@ class DashboardAuthStoreTest {
         String secret = store.beginTotpSetup(ownerId);
         assertNotNull(secret);
         TotpService totp = store.totpService();
-        String code = totp.buildOtpAuthUri("Watchtower", store.ownerAccount().username, secret);
+        String code = totp.buildOtpAuthUri("WatchTower", store.ownerAccount().username, secret);
         assertTrue(code.startsWith("otpauth://"));
 
         // Generate current TOTP code using library internals is hard in test;
@@ -467,7 +467,7 @@ class DashboardAuthStoreTest {
         assertTrue(store.verifyPassword(marcoId, reset.password().toCharArray()));
         assertFalse(store.verifyPassword(marcoId, "marco-chosen-pw".toCharArray()));
         assertTrue(store.mustChangePassword(marcoId));
-        // the owner keeps the random first password; "password" no longer exists (spec R37 3.1)
+        // the owner keeps the random first password; "password" no longer exists
         String ownerFirst = Files.readAllLines(tempDir.resolve("first-password.txt")).get(1);
         assertTrue(store.verifyPassword(ownerId, ownerFirst.toCharArray()));
     }
@@ -847,7 +847,7 @@ class DashboardAuthStoreTest {
         assertFalse(store.verifyPassword(marcoId, "marco-second-secret".toCharArray()));
     }
 
-    // ---- Every method that changes an account puts the whole record back when the save fails. ----
+    // Every method that changes an account puts the whole record back when the save fails.
 
     private DashboardAuthStore rollbackStore;
     private Path rollbackAuthPath;
@@ -1029,7 +1029,7 @@ class DashboardAuthStoreTest {
                 "marco-known-secret".toCharArray(), code));
     }
 
-    // Beta.4 task 7.1: spacing and motion are saved with the font; density keeps its own rules.
+    // Spacing and motion are saved with the font; density keeps its own rules.
     @Test
     void spacingMotionAndDensityRoundTrip() throws Exception {
         Path authPath = tempDir.resolve("dashboard-auth.json");

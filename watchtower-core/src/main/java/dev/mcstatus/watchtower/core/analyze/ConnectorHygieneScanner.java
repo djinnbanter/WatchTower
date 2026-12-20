@@ -7,7 +7,7 @@ import dev.mcstatus.watchtower.core.rulebook.RulebookText;
 
 /**
  * Warn when Sinytra Connector is loaded — Fabric mods can be unstable.
- * Non-blocking vs crash Fix (G-05).
+ * Non-blocking vs crash Fix.
  */
 public final class ConnectorHygieneScanner {
 

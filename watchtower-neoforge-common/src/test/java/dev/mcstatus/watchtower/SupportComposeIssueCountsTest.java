@@ -7,7 +7,7 @@ import dev.mcstatus.watchtower.core.report.support.SupportComposer;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 
-/** R52 T4b: a finished support compose reports its real issue counts, and a failed one leaves them alone. */
+/** A finished support compose reports its real issue counts, and a failed one leaves them alone. */
 class SupportComposeIssueCountsTest {
 
     private static SupportComposer.ComposeResult result(String factsJson) {

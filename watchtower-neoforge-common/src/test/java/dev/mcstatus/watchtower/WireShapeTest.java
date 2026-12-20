@@ -135,7 +135,7 @@ class WireShapeTest {
         assertTrue(shape(small.toString()).fields().containsKey("o.k0"), "32 keys is still an object");
     }
 
-    /** D19: a not-maps.txt path stays a typed object past the 32-key rule; other paths keep the rule. */
+    /** A not-maps.txt path stays a typed object past the 32-key rule; other paths keep the rule. */
     @Test
     void notMapsBeatsKeyLimit() {
         StringBuilder big = new StringBuilder("{");
@@ -254,7 +254,7 @@ class WireShapeTest {
                 "a listed field name passes only at its exact path");
     }
 
-    /** D8: no recorded key is a sample server's player name, mod id or file name. */
+    /** No recorded key is a sample server's player name, mod id or file name. */
     @Test
     void noSampleNameInKeys() throws IOException {
         Path dir = WireShapeRecorder.contractDir();
@@ -279,7 +279,7 @@ class WireShapeTest {
         }
     }
 
-    // ---- T5b: shell-free host disk and time-windowed history ----
+    // Shell-free host disk and time-windowed history
 
     @Test
     void pinnedDiskHasTheDfShape() {
@@ -315,7 +315,7 @@ class WireShapeTest {
         assertEquals(0, WireShapeRecorder.historyShift(List.of(), now), "no history, no shift");
     }
 
-    /** T6 (D27): ops-cache activity events move with the history, so the 24 h activity window holds them. */
+    /** Ops-cache activity events move with the history, so the 24 h activity window holds them. */
     @Test
     void activityEventsMoveWithHistory() {
         JsonObject ops = JsonParser.parseString("{\"activity\":{\"scanned_at\":\"2026-06-20T05:59:00Z\",\"events\":["
@@ -333,7 +333,7 @@ class WireShapeTest {
         assertEquals(0, empty.size(), "no activity block, nothing written");
     }
 
-    /** T6 (D3/D-50): fields the live capture wrote (source live) stay through a sample re-record or compare. */
+    /** Fields the live capture wrote (source live) stay through a sample re-record or compare. */
     @Test
     void liveFieldsCarryOverWhenSamplesLackThem() {
         JsonObject recorded = JsonParser.parseString("{\"route\":\"/api/live\",\"fields\":{"
@@ -360,7 +360,7 @@ class WireShapeTest {
         assertEquals("a", f.firstKey());
     }
 
-    /** R65 T12 (WIRE-07): every POST or PUT route is in writes.json, or in skipped.json with a reason. */
+    /** Every POST or PUT route is in writes.json, or in skipped.json with a reason. */
     @Test
     void everyWriteRouteHasARow() throws IOException {
         Path dir = WireShapeRecorder.contractDir();

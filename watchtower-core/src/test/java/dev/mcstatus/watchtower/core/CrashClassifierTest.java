@@ -85,8 +85,8 @@ class CrashClassifierTest {
         assertEquals(CrashClassifier.CREATE_ISSUE_CONTRAPTION, c.details().get("create_issue").getAsString());
         assertTrue(c.details().has("exception_class"));
         String hints = c.fixHints().toString();
-        // LL4 task 7: the null-axis message has its own text, so the old assembly steps no longer lead. This crash has no
-        // mod list, so the Create version is unknown and the text that makes no claim about 6.0.10 is used (fix round 1).
+        // The null-axis message has its own text, so the old assembly steps no longer lead. This crash has no
+        // mod list, so the Create version is unknown and the text that makes no claim about 6.0.10 is used.
         assertTrue(hints.contains("moving structure hit a block at its own centre"), "null-axis text should lead");
         assertFalse(hints.contains("There is no fixed Create for this yet"), "no version, so no claim about 6.0.10");
         assertFalse(hints.toLowerCase().contains("flywheel"),
@@ -292,7 +292,7 @@ class CrashClassifierTest {
         assertEquals(CrashClassifier.FK_WATCHDOG, c.failureKind());
     }
 
-    /** LL5 Patch 6: the loader cannot read a Java 22 class (2485367501). The server's Java is too new; no mod is blamed. */
+    /** The loader cannot read a Java 22 class (2485367501). The server's Java is too new; no mod is blamed. */
     @Test
     void asmMajorVersion66IsJavaTooNewWithNoModBlamed() {
         JsonObject crash = new JsonObject();

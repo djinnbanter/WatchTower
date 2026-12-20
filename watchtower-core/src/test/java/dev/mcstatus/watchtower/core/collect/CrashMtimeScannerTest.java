@@ -111,7 +111,7 @@ class CrashMtimeScannerTest {
         CrashMtimeScanner.ScanResult forced = CrashMtimeScanner.scan(
                 server.toString(), statePath, true, true);
         assertEquals(1, forced.entries().size());
-        // Was mod_load_dependency. LL4 G5: the report says the load failed, not that a dependency is missing.
+        // Was mod_load_dependency. The report says the load failed, not that a dependency is missing.
         assertEquals(CrashClassifier.FK_MOD_LOAD_FAILED, forced.entries().get(0).failureKind());
         assertEquals("alloyed", forced.entries().get(0).primaryModId());
         assertNotNull(forced.entries().get(0).plainEnglish());
@@ -157,7 +157,7 @@ class CrashMtimeScannerTest {
         assertEquals("alloyed", fml.primaryModId());
     }
 
-    // LL4 task 11 round 1: rows read by an older jar are read again, so their kind and words are the new ones.
+    // Rows read by an older jar are read again, so their kind and words are the new ones.
     @Test
     void theStoredRowFormatIsNew() {
         assertEquals(6, CrashMtimeScanner.HEAD_FORMAT);
@@ -324,7 +324,7 @@ class CrashMtimeScannerTest {
         assertEquals(before, CrashMtimeScanner.headParseCount());
     }
 
-    // Gate-fix, review S2: unledgered files with a weak head must not take narrate slots on every poll.
+    // Unledgered files with a weak head must not take narrate slots on every poll.
     @Test
     void scan_weakFirstReads_doNotStarveTheBookChangeReread() throws IOException {
         Path dir = crashDir();
@@ -351,7 +351,7 @@ class CrashMtimeScannerTest {
         }
     }
 
-    // Gate-fix, review M4: a rewritten crash file whose head comes back weak keeps its new content.
+    // A rewritten crash file whose head comes back weak keeps its new content.
     @Test
     void scan_rewrittenFileWithAWeakHead_keepsTheNewContent() throws IOException {
         CrashMtimeScanner.setBookVersionForTest("b1");
@@ -365,7 +365,7 @@ class CrashMtimeScannerTest {
         assertFalse(r.entries().get(0).displayLabel() == null || r.entries().get(0).displayLabel().isBlank());
     }
 
-    // Gate-fix, review M5: the book version is read once per scan, so a swap in the middle gives one stamp.
+    // The book version is read once per scan, so a swap in the middle gives one stamp.
     @Test
     void scan_readsTheBookVersionOnce() throws IOException {
         writeCrashes(3);

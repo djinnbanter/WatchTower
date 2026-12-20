@@ -150,7 +150,7 @@ public final class CrashRoutes {
     /**
      * The {@code rule_id} saved for this crash file in live {@code crashes.entries} (or legacy
      * {@code optional.crash_summaries}), or null when the document, the crash or the id are missing or blank.
-     * Rows saved before R10 hold the id under {@code matched_rule_id}; that key is still read.
+     * Older saved rows hold the id under {@code matched_rule_id}; that key is still read.
      */
     public static String ruleId(JsonObject source, String file) {
         if (source == null || file == null) {
@@ -192,7 +192,7 @@ public final class CrashRoutes {
         return null;
     }
 
-    /** The key that holds this row's rule id: {@code rule_id}, else the pre-R10 {@code matched_rule_id}, else null. */
+    /** The key that holds this row's rule id: {@code rule_id}, else the older {@code matched_rule_id}, else null. */
     private static String ruleIdKey(JsonObject row) {
         for (String key : new String[] {"rule_id", "matched_rule_id"}) {
             if (row.has(key) && !row.get(key).isJsonNull()) {
@@ -784,7 +784,7 @@ public final class CrashRoutes {
     }
 
     /**
-     * Rows saved before R10 hold the rule id under {@code matched_rule_id}. The route sends one key only: the
+     * Older saved rows hold the rule id under {@code matched_rule_id}. The route sends one key only: the
      * old id moves to {@code rule_id} when the row has none, and the old key is dropped. The rows are copies,
      * so the saved input is not changed.
      */

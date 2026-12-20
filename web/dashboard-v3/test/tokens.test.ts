@@ -45,7 +45,7 @@ for (const [name, value] of Object.entries(EXPECTED)) {
   });
 }
 
-// F1-2: themes, accents, contrast.
+// Themes, accents, contrast.
 import { parseTokens, ratio } from './support/contrast';
 
 const T = parseTokens(css);
@@ -176,7 +176,7 @@ test('tokens.css has no em or en dash', () => {
   assert.ok(!/[–—]/.test(css));
 });
 
-// F1-10: text that sits on an --ink fill needs its own token; --on-fill is dark in every theme and vanishes on light ink.
+// Text that sits on an --ink fill needs its own token; --on-fill is dark in every theme and vanishes on light ink.
 test('--on-ink reaches 4.5:1 on --ink in dark, black and light', () => {
   const dark = T.root['--on-ink'];
   assert.ok(dark, '--on-ink missing from :root');

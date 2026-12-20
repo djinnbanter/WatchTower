@@ -29,9 +29,9 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T7: the three hygiene signal rows come from the advice.restart.* rules (families restart.gc and
- * restart.heap). The gate, the overall severity and the quiet window stay Java (D20).
- * {@link RestartHygieneReference} is the verbatim pre-T7 advisor; the grid compares the whole output object.
+ * The three hygiene signal rows come from the advice.restart.* rules (families restart.gc and
+ * restart.heap). The gate, the overall severity and the quiet window stay Java.
+ * {@link RestartHygieneReference} is the verbatim advisor from before the rules took over; the grid compares the whole output object.
  */
 class RestartHygieneRulesTest {
 
@@ -42,7 +42,7 @@ class RestartHygieneRulesTest {
         AdviceRules.install(null);
     }
 
-    // ---- inputs ---------------------------------------------------------------------------------------
+    // inputs
 
     private static JsonObject stats(int samples, Double gc, Double p95, Double avg) {
         JsonObject o = new JsonObject();
@@ -132,7 +132,7 @@ class RestartHygieneRulesTest {
         assertEquals(RestartHygieneReference.evaluate(in, limits()).toString(), out.toString(), verdict);
     }
 
-    // ---- one test per signal -----------------------------------------------------------------------------
+    // one test per signal
 
     @Test
     void gcRising() {
@@ -187,7 +187,7 @@ class RestartHygieneRulesTest {
         assertEquals(RestartHygieneReference.evaluate(in, limits()).toString(), out.toString());
     }
 
-    // ---- the gate and the quiet window stay Java ---------------------------------------------------------------
+    // the gate and the quiet window stay Java
 
     @Test
     void quietWindowStaysJava() {
@@ -224,7 +224,7 @@ class RestartHygieneRulesTest {
         assertEquals("warning", eval(input(stats(12.0, 70.0), stats(5.0, 68.0)), sink).get("severity").getAsString());
     }
 
-    // ---- grid -------------------------------------------------------------------------------------------
+    // grid
 
     @Test
     void everyInputGivesHeadsOutputByteForByte() {
@@ -300,7 +300,7 @@ class RestartHygieneRulesTest {
         }
     }
 
-    // ---- odd answers fall back, naming the family ---------------------------------------------------------
+    // odd answers fall back, naming the family
 
     private static final List<String> FAMILIES = List.of("restart.gc", "restart.heap");
 
@@ -431,7 +431,7 @@ class RestartHygieneRulesTest {
         assertNull(signal(out, "heap_pressure"));
     }
 
-    // ---- the bag ----------------------------------------------------------------------------------------
+    // the bag
 
     @Test
     void factNamesAreTheKeysOfTheBag() {
@@ -453,7 +453,7 @@ class RestartHygieneRulesTest {
         assertEquals(RestartHygieneAdvisor.factNames(), keys);
     }
 
-    // ---- live limits reach every production caller -------------------------------------------------------------
+    // live limits reach every production caller
 
     @Test
     void theRulesReadTheLiveGcRiseLimitsInBothDirections() {

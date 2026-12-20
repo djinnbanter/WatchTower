@@ -1,5 +1,5 @@
 # Log lines from two tech mods that count as a problem for the mod hints: a KubeJS script error and an Applied
-# Energistics (AE2) grid error. Create is read by list.log.mod_errors, not here.
+# Energistics 2 grid error. Create is read by list.log.mod_errors, not here.
 # Each item: <category> <regex> <keyword,keyword>
 #   category: kubejs_script or ae2_grid.
 #   regex: found anywhere in the line, case-insensitive, at most 200 characters. It may hold spaces.

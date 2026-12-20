@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R50 T4a: the core state writes go through {@link SafeFiles}, and the three shared files take the lock (D15). */
+/** The core state writes go through {@link SafeFiles}, and the three shared files take the lock. */
 class T4aStateWritesTest {
 
     @TempDir

@@ -48,13 +48,13 @@
   "issues": [
     {
       "id": "SERVER_DOWN",
-      "message": "Server did not reach \"Done!\" — likely failed during startup.",
+      "message": "Server did not reach \"Done!\". It likely failed during startup.",
       "severity": "critical",
       "historical": false
     },
     {
       "id": "MOD_LOAD_FAILED",
-      "message": "pride may be a bad download — confirm by removing it and testing startup.",
+      "message": "pride may be a bad download. Confirm by removing it and testing startup.",
       "severity": "warning",
       "historical": false,
       "mod_id": "pride"
@@ -82,12 +82,12 @@
         },
         "sample_line": "[16Jun2026 12:00:06.012] [main/ERROR] [net.neoforged.fml.ModLoader/]: File provided by mod pride does not exist!",
         "why": "Mod jar for pride appears corrupt or incomplete on disk.",
-        "fix": "pride may be a bad download — confirm by removing it and testing startup.",
+        "fix": "pride may be a bad download. Confirm by removing it and testing startup.",
         "fix_steps": [
           "Remove Pride (pride.jar) from your server mods/ folder.",
-          "Start the server and wait for \"Done!\" — if it boots, that mod was blocking startup.",
+          "Start the server and wait for \"Done!\". If it boots, that mod was blocking startup.",
           "Re-download Pride from the official source (Modrinth/CurseForge) and put the jar back in mods/.",
-          "Start again — if it fails the same way, leave the mod out or try a different version; you have confirmed the culprit."
+          "Start again. If it fails the same way, leave the mod out or try a different version; you have confirmed the culprit."
         ],
         "action": "remove",
         "action_detail": "Confirm pride is the problem by removing it, testing startup, then reinstalling if needed."

@@ -26,8 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5e-3 (T5b m2): the six readers that degrade a stopped world catch only the stopped refusal. Any other
- * {@link IllegalStateException} from a store is a bug and must reach the caller, as it did before T5b.
+ * The six readers that degrade a stopped world catch only the stopped refusal. Any other
+ * {@link IllegalStateException} from a store is a bug and must reach the caller, as it did before stopped stores were handled.
  */
 class StoppedOnlyCatchesTest {
 

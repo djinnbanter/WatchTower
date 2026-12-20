@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R40 task 5: SERVER_DOWN and ABNORMAL_STOP need a known "not running", never an unknown one. */
+/** SERVER_DOWN and ABNORMAL_STOP need a known "not running", never an unknown one. */
 class FactsBuilderJavaUnknownTest {
 
     private static JsonObject stagingWith(boolean javaRunning, boolean unknown) {

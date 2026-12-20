@@ -43,7 +43,7 @@ class LiveHostSamplerTest {
         Path root = Files.createTempDirectory("wt-host-cpu");
         try {
             CpuUsageSampler.Reading before = LiveHostSampler.cpu();
-            // R49 T4a: wait for the first finished pass instead of polling with sleeps.
+            // Wait for the first finished pass instead of polling with sleeps.
             CountDownLatch pass = new CountDownLatch(1);
             LiveHostSampler.setAfterPassForTest(pass::countDown);
             LiveHostSampler.start(new StubServer(root));
@@ -102,7 +102,7 @@ class LiveHostSamplerTest {
         }
     }
 
-    /** A4: no device found, but the fsync probe worked. /api/live must still carry the latency, top level. */
+    /** No device found, but the fsync probe worked. /api/live must still carry the latency, top level. */
     @Test
     void liveAnswerCarriesWriteLatencyWhenNoDeviceIsFound() throws Exception {
         Path root = Files.createTempDirectory("wt-live-latency");

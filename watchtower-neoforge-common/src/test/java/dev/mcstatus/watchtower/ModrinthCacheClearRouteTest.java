@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Beta.5 task 1.1: POST /api/modrinth/cache/clear empties the cache and starts a scan, admins and owner only. */
+/** POST /api/modrinth/cache/clear empties the cache and starts a scan, admins and owner only. */
 class ModrinthCacheClearRouteTest {
 
     private static final String PATH = "/api/modrinth/cache/clear";

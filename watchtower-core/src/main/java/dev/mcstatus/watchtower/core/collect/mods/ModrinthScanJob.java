@@ -253,7 +253,7 @@ public final class ModrinthScanJob {
         } catch (IOException ignored) {
             return buildSyntheticFacts(serverDir, config, ops);
         } catch (IllegalStateException e) {
-            // A stopped world (D34) reads like an I/O failure here: synthetic facts, no 500 on the Mods page.
+            // A stopped world reads like an I/O failure here: synthetic facts, no 500 on the Mods page.
             dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(e);
             return buildSyntheticFacts(serverDir, config, ops);
         }

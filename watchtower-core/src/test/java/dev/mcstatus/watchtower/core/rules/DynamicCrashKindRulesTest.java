@@ -174,7 +174,7 @@ class DynamicCrashKindRulesTest {
         assertTrue(narrative.plainEnglish().contains("Trying to access unbound value"), narrative.plainEnglish());
     }
 
-    // LL5 Task 8 (Patch 12, 2554192960): a "> " quoted JPMS split-package boot failure names the clash, not Java.
+    // A "> " quoted JPMS split-package boot failure names the clash, not Java.
     @Test
     void markdownQuotedJpmsSplitPackageIsLoaderCrashNarratedFromYaml() {
         List<String> lines = List.of(
@@ -204,7 +204,7 @@ class DynamicCrashKindRulesTest {
         assertFalse(narrative.plainEnglish().toLowerCase().contains("java version"), narrative.plainEnglish());
     }
 
-    // LL5 Task 10 (Patch 5, 3656055220 / 3208934801): an unquoted unbound value is a cascade of an earlier load error.
+    // An unquoted unbound value is a cascade of an earlier load error.
     @Test
     void unquotedUnboundValueIsIntdynCascadeWithEarlierErrorGuidance() {
         JsonObject crash = new JsonObject();
@@ -221,7 +221,7 @@ class DynamicCrashKindRulesTest {
         assertTrue(hints.contains("ModernFix"), hints);
     }
 
-    // LL5 Task 10 (Patch 5, 3607257230): a quoted FeatureSorter unbound placed feature is a worldgen data problem,
+    // A quoted FeatureSorter unbound placed feature is a worldgen data problem,
     // and the dimension mod whose chunk generator called FeatureSorter is not blamed.
     @Test
     void quotedFeatureSorterUnboundPlacedFeatureIsWorldgenFeatureCycle() {

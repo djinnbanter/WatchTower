@@ -24,7 +24,7 @@ class StatusProjectionTest {
     void removingTheOnlyCriticalIssueRewindsToHealthy() {
         JsonArray withCritical = new JsonArray();
         withCritical.add(issue("critical", false));
-        // R64 12a: an open issue no longer sets the status; it feeds the count and the worst severity only.
+        // An open issue no longer sets the status; it feeds the count and the worst severity only.
         assertEquals("ok", ofRows(withCritical, 0, false).status());
         assertEquals("critical", ofRows(withCritical, 0, false).worstOpenSeverity());
 
@@ -132,7 +132,7 @@ class StatusProjectionTest {
     void criticalBeatsEmptyRollup() {
         JsonArray issues = new JsonArray();
         issues.add(issue("critical", false));
-        // R64 12a: the crash count is what outranks the empty rollup now, not an issue's severity.
+        // The crash count is what outranks the empty rollup now, not an issue's severity.
         assertEquals("critical", ofRows(issues, 1, true).status());
     }
 
@@ -140,7 +140,7 @@ class StatusProjectionTest {
     void historicalWarningIsDegraded() {
         JsonArray issues = new JsonArray();
         issues.add(issue("warning", true));
-        // R64 12a: a warning issue alone no longer degrades the status; an empty rollup does.
+        // A warning issue alone no longer degrades the status; an empty rollup does.
         assertEquals("ok", ofRows(issues, 0, false).status());
         Status result = ofRows(issues, 0, true);
         assertEquals("warning", result.status());

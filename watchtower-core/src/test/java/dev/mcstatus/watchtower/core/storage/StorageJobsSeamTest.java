@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R51 T4d (D24): the daily backup, the one-off backup and the audit retry run as jobs handed in through
+ * The daily backup, the one-off backup and the audit retry run as jobs handed in through
  * {@link StorageJobs}, not on threads of their own. A stop cancels them.
  */
 class StorageJobsSeamTest {

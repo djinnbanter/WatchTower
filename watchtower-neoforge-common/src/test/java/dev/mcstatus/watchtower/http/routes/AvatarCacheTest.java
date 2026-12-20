@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R52 T2c: the picture cache keeps to its count and size limits and drops the oldest first. */
+/** The picture cache keeps to its count and size limits and drops the oldest first. */
 class AvatarCacheTest {
 
     @TempDir

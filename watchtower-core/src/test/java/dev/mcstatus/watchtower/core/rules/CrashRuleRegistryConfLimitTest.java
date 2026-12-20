@@ -25,7 +25,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Crash rules read their limits the way every other rule does: a value in watchtower.conf beats the book
- * (tidy-up item :346). The registry's own engine follows the conf the live service was given by
+ * . The registry's own engine follows the conf the live service was given by
  * {@link RulebookService#useConf}.
  */
 class CrashRuleRegistryConfLimitTest {

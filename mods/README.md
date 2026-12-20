@@ -18,7 +18,7 @@ See [../CONTRIBUTING.md](../CONTRIBUTING.md) and [../docs/ROADMAP.md](../docs/RO
 | Loader | MC line | Folder | Release artifact | Status |
 |--------|---------|--------|------------------|--------|
 | NeoForge | 1.21.x | [`neoforge-1.21/`](neoforge-1.21/) | `watchtower-neoforge-*+mc1.21.jar` | Active |
-| Fabric | 1.21.x | `fabric-1.21/` (planned) | `watchtower-neoforge-*+mc1.21-fabric.jar` | Planned, first in line |
+| Fabric | 1.21.x | `fabric-1.21/` (planned) | not decided | Planned, first in line |
 | NeoForge | 26.x | not created | not decided | Planned, after Fabric 1.21 |
 | Fabric | 26.x | not created | not decided | Planned, after Fabric 1.21 |
 | Forge | 1.20.1 | not created | not decided | Planned, after 26.x |

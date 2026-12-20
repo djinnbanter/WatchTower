@@ -53,7 +53,7 @@ class PackChangeActivityScannerTest {
         PackChangeActivityScanner.Result base = PackChangeActivityScanner.scan(root, null, t0);
         Files.delete(root.resolve("mods").resolve("gone.jar"));
         Files.writeString(root.resolve("mods").resolve("keep.jar"), "jar-bytes-updated-longer");
-        // bump mtime if needed — content change usually updates mtime; force via setLastModifiedTime
+        // bump mtime if needed: content change usually updates mtime; force via setLastModifiedTime
         Files.setLastModifiedTime(
                 root.resolve("mods").resolve("keep.jar"),
                 java.nio.file.attribute.FileTime.fromMillis((t0 + 120) * 1000L));
@@ -165,7 +165,7 @@ class PackChangeActivityScannerTest {
 
     @Test
     void emptyFirstListingIsABaselineAndLaterJarsAreAdded() throws Exception {
-        // Ruling: a listing that worked and was empty is a true baseline, so jars that appear later are real adds.
+        // A listing that worked and was empty is a true baseline, so jars that appear later are real adds.
         Path root = tempServerWithMods();
         PackChangeActivityScanner.Result first = PackChangeActivityScanner.scan(root, null, 1_700_000_000L);
         assertTrue(first.nextSnapshot().has("mods"), "an empty folder that listed fine is a baseline");
@@ -206,7 +206,7 @@ class PackChangeActivityScannerTest {
         assertEquals("mod_jar_removed", r.events().get(0).get("type").getAsString());
     }
 
-    // ---- A3: content hash, boot re-saves, ignore list, jar updates ----
+    // Content hash, boot re-saves, ignore list, jar updates
 
     private static void touch(Path file, long epochSec) throws Exception {
         Files.setLastModifiedTime(file, java.nio.file.attribute.FileTime.fromMillis(epochSec * 1000L));
@@ -250,7 +250,7 @@ class PackChangeActivityScannerTest {
         assertTrue(r.nextSnapshot().getAsJsonObject("configs").getAsJsonObject("config/foo.toml").has("hash"));
     }
 
-    // Gate-fix, review S4: an unhashable file (binary, too big) is not read again while its size and time stand.
+    // An unhashable file (binary, too big) is not read again while its size and time stand.
     @Test
     void anUnhashableConfigIsNotReadAgainWhileUnchanged() throws Exception {
         long t0 = 1_700_000_000L;
@@ -270,7 +270,7 @@ class PackChangeActivityScannerTest {
                 .get("hash").getAsString());
     }
 
-    // Gate-fix, review M1: a file that could not be hashed last time and is now edited text is a real change.
+    // A file that could not be hashed last time and is now edited text is a real change.
     @Test
     void anEditAfterAnUnhashableScanIsReported() throws Exception {
         long t0 = 1_700_000_000L;

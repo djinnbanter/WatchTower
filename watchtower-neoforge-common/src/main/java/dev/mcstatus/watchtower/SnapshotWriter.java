@@ -96,7 +96,7 @@ public final class SnapshotWriter {
             root.addProperty("minecraft_version", mcVersion.strip());
         } else {
             ModRuntime.logger().warn(
-                    "snapshot.json written without minecraft_version — Modrinth updates may guess from jars");
+                    "snapshot.json written without minecraft_version: Modrinth updates may guess from jars");
         }
 
         if (!sample.mods().isEmpty()) {

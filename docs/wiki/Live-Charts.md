@@ -56,5 +56,5 @@ WatchTower copies the old `liveRetentionHours` value from the NeoForge config in
 ## See also
 
 - [[Insights]] for patterns over days and weeks
-- [[Using-Spark-with-Watchtower]] to prove which mod causes lag
+- [[Using-Spark-with-WatchTower]] to prove which mod causes lag
 - [[Troubleshooting]] when charts stay empty

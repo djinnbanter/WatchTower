@@ -114,7 +114,7 @@ public final class ModIssuePeekBuilder {
         boolean quietRow = quietMismatch(modErrorRow) || ModLogCause.unproven(modErrorRow, topCat);
         entry.addProperty("severity", quietRow ? "info" : severityName(modErrorRow, modId, loadedModIds));
         entry.addProperty("time", ZonedDateTime.now(ZoneId.systemDefault()).format(ISO));
-        entry.addProperty("title", String.format(Locale.US, "%s — %d log error%s (%s)",
+        entry.addProperty("title", String.format(Locale.US, "%s: %d log error%s (%s)",
                 modId, total, total == 1 ? "" : "s",
                 quietMismatch(modErrorRow) ? "access transformer file missing" : categoryLabel));
         entry.addProperty("narrative", buildNarrative(modId, total, categoryLabel, modErrorRow));
@@ -237,7 +237,7 @@ public final class ModIssuePeekBuilder {
         return sb.toString();
     }
 
-    /** LL4 #2: a missing access transformer line alone stays info, as the advisor row does. */
+    /** A missing access transformer line alone stays info, as the advisor row does. */
     private static boolean quietMismatch(JsonObject row) {
         // Other errors count only when they are counted on this row: the same line again is no other error.
         return "mod_version_mismatch".equals(leadingId(row)) && !ModLogCause.unproven(row, "mod_version_mismatch")
@@ -269,7 +269,7 @@ public final class ModIssuePeekBuilder {
         return ModErrorCategory.LOGGER_ERROR;
     }
 
-    /** The data, recipe and loot categories: a broken file of a loaded mod is a warning (LL5 Patch 9). */
+    /** The data, recipe and loot categories: a broken file of a loaded mod is a warning. */
     private static final java.util.Set<String> DATA_CATEGORIES = java.util.Set.of(
             ModErrorCategory.RECIPE_MISSING_ITEM.id(), ModErrorCategory.RECIPE_COMPAT.id(),
             ModErrorCategory.RECIPE_FORMAT.id(), ModErrorCategory.REGISTRY_MISSING.id(),
@@ -280,7 +280,7 @@ public final class ModIssuePeekBuilder {
     /**
      * A failed load, a damaged jar and a broken config are critical. An ERROR line about a data, recipe or loot file
      * of a loaded mod is a warning, unless it is optional compat data ({@link NamespaceRelevance}). Any other error line
-     * alone is info (LL4 G10).
+     * alone is info.
      */
     static String severityName(JsonObject row, String modId, java.util.Set<String> loadedModIds) {
         if (severityRank(row) >= 4) {

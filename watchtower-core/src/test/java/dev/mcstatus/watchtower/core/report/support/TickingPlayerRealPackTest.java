@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R66: a crash that was ticking a player names that player. The pack is built the real way (compose), the
+ * A crash that was ticking a player names that player. The pack is built the real way (compose), the
  * player is in neither the directory nor the online list, and the name must appear in no zip entry.
  */
 class TickingPlayerRealPackTest {

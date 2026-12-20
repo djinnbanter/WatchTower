@@ -126,7 +126,7 @@ public final class ExternalKillDetector {
         // Suppressed (crash present) returns early above; empty "not detected" is size 0.
         // A real verdict always has failure_kind.
         JsonObject verdict = buildVerdict(subtype, confidence, kernelReadable, evidence, killedAt, bootAt, nowIso);
-        // B17: the last memory split the heartbeat saw, so the board can show who held the RAM.
+        // The last memory split the heartbeat saw, so the board can show who held the RAM.
         if (prevSession.has("host_memory") && prevSession.get("host_memory").isJsonObject()) {
             verdict.add("host_memory", prevSession.getAsJsonObject("host_memory").deepCopy());
         }

@@ -24,7 +24,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * R11 task 13, fix round 2: the one-time carry moves an old world row by the severity it stored. A stored critical
+ * The one-time carry moves an old world row by the severity it stored. A stored critical
  * row goes to the critical twin and a warning row to the warning rule, so the row the live pass raises next is the
  * row the carry made. The admin's review and the first-seen day survive, on json, memory and sqlite.
  */

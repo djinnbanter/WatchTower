@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R51 T4b (carry M-C): a crash scan saves the crash index to the state store. That write can wait on the storage
+ * A crash scan saves the crash index to the state store. That write can wait on the storage
  * writer, so it must not run while the ops lock is held, or every other ops writer waits behind it.
  */
 class ApplyScanResultLockTest {

@@ -154,8 +154,8 @@ public final class PerformanceContext {
     }
 
     /**
-     * This context for the server {@code meta} describes, so the insight rules see its Minecraft version and loader
-     * (R15b spec 5.9). A null meta means no server scope.
+     * This context for the server {@code meta} describes, so the insight rules see its Minecraft version and loader.
+     * A null meta means no server scope.
      */
     public PerformanceContext withMeta(JsonObject meta) {
         return new PerformanceContext(this, meta);

@@ -163,13 +163,13 @@ test('detailSaysNotAmbiguousForNoMatch', () => {
   assert.deepEqual(resolveFrameDetail('com.nothing.here.X', set('examplemod')), { id: null, ambiguous: false });
 });
 
-// Final fix I1: a logger word that is an installed library names that library; frames still do not.
+// A logger word that is an installed library names that library; frames still do not.
 test('resolveWordInstalledLibraryNamesIt', () => {
   assert.equal(resolveWord('examplelib', set('examplelib', 'examplemod')), 'examplelib');
   assert.equal(resolveFrame('com.examplelib.X', set('examplelib')), null);
 });
 
-// Final fix I2: spaces and hyphens fold to _, then one separator-free match.
+// Spaces and hyphens fold to _, then one separator-free match.
 test('resolveWordFoldsSpacesAndHyphens', () => {
   assert.equal(resolveWord('Example Mod', set('example_mod')), 'example_mod');
   assert.equal(resolveWord('example-mod', set('example_mod')), 'example_mod');
@@ -182,7 +182,6 @@ test('resolveWordTwoIdsThatFoldTheSameNameNone', () => {
   assert.equal(resolveWord('examplemod', set('example_mod', 'examplemod')), 'examplemod');
 });
 
-// Final fix M2
 test('loggerSegmentZeroNamesAnInstalledMod', () => {
   assert.equal(resolveLoggerFrame('examplemod.core.Thing', set('examplemod')), 'examplemod');
   assert.equal(resolveLoggerFrame('examplelib.core.Thing', set('examplelib')), null);

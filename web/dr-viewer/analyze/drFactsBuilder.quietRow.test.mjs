@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildFacts } from './drFactsBuilder.js';
 
-// LL4 #2/#3 through the real entry point: a crash whose suspect mod has only the quiet access transformer row
+// A crash whose suspect mod has only the quiet access transformer row
 // gets no fix row and no link to it.
 test('a crash suspect with only the quiet access transformer row gets no mod_fix and no link', () => {
   const staging = {

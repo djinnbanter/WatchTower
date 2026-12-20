@@ -100,7 +100,7 @@ class CpuUsageSamplerTest {
     }
 
     private Path writeProcStat(Path procStat, long idle, long total) throws Exception {
-        // cpu user nice system idle ...  — keep other fields 0 so total = user+nice+system+idle
+        // cpu user nice system idle ... : keep other fields 0 so total = user+nice+system+idle
         long busy = Math.max(0, total - idle);
         long user = busy;
         String line = "cpu  " + user + " 0 0 " + idle + " 0 0 0 0 0 0";

@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T12: the entity, system, context, attribution and datapack findings of a Spark profile are decided by the
+ * The entity, system, context, attribution and datapack findings of a Spark profile are decided by the
  * spark.* rules. The row text, ids and evidence stay in {@link SparkRecommendationBuilder}.
  *
  * <p>This class names the new rules class only through reflection, so it compiles before that class exists.
@@ -54,7 +54,7 @@ class SparkWorldRulesTest {
         AdviceRules.install(null);
     }
 
-    // ---- one test input per shipped rule id ---------------------------------------------------------------------
+    // one test input per shipped rule id
 
     /** A rule id, its family, the verdict word it answers and an input where it is the winner. */
     private record Rule(String id, String family, String verdict, Supplier<JsonObject> fires) {
@@ -262,7 +262,7 @@ class SparkWorldRulesTest {
         assertNull(recommendation(noSwap, "spark.host.check-swap"));
     }
 
-    // ---- the answers match the frozen (pre-T12) logic over a grid ----------------------------------------------
+    // the answers match the frozen older logic over a grid
 
     /** The grid of profiles, over every cut of the seventeen families: at, just below and just above. */
     private static List<Supplier<JsonObject>> grid() {
@@ -507,8 +507,8 @@ class SparkWorldRulesTest {
         }
     }
 
-    /** Digest of the grid output as the tree before T12 (T11 closed) printed it; re-pinned for the new tick TPS lines 15/18 (finding D6). */
-    private static final String HEAD_DIGEST = "63c867d15a064115cf4886cf538ecd2b5e8c519cb90fe682f4e8029f0fe51a0a";
+    /** Digest of the grid output as the earlier tree printed it; re-pinned for the new tick TPS lines 15/18. */
+    private static final String HEAD_DIGEST = "40ea9fb7949bdacef409d21dd112c6befa2f65f1961ade2d081842379d12ee40";
 
     @Test
     void theGridOutputIsWhatHeadPrinted() throws Exception {
@@ -538,7 +538,7 @@ class SparkWorldRulesTest {
         }
     }
 
-    // ---- an odd answer never reaches a row -----------------------------------------------------------------------
+    // an odd answer never reaches a row
 
     /** One family: a rule input where it fires. The variant a local rule must carry, when the family has some. */
     private static Map<String, Supplier<JsonObject>> firingInputs() {
@@ -682,7 +682,7 @@ class SparkWorldRulesTest {
         assertNull(finding(noShare, "spark.entity.composition"));
     }
 
-    // ---- live limits reach the rules and the scan --------------------------------------------------------------
+    // live limits reach the rules and the scan
 
     @Test
     void movedTickLimitsReachTheTickVsCpuRule() {
@@ -746,7 +746,7 @@ class SparkWorldRulesTest {
         }
     }
 
-    // ---- the facts these rules read ----------------------------------------------------------------------------
+    // the facts these rules read
 
     @Test
     void factNamesAreTheKeysOfTheBagAndInTheCatalogue() throws Exception {
@@ -799,7 +799,7 @@ class SparkWorldRulesTest {
         assertEquals(names, keys);
     }
 
-    // ---- no cut left in Java for these families ------------------------------------------------------------------
+    // no cut left in Java for these families
 
     private static final Pattern CUT = Pattern.compile(
             "(<=|>=|<|>|==)\\s*(40|15|50|20|8|80|100|64|90|25|55|16|12|500_000|24|32)(\\.0+)?[dDfFlL]?\\b");
@@ -843,7 +843,7 @@ class SparkWorldRulesTest {
         throw new AssertionError(signature);
     }
 
-    // ---- mutation hook: the answer a rule gives must be the one printed -----------------------------------------
+    // mutation hook: the answer a rule gives must be the one printed
 
     @Test
     void theRuleAnswerIsWhatIsPrinted(@TempDir Path dir) throws Exception {
@@ -856,7 +856,7 @@ class SparkWorldRulesTest {
         assertEquals("warn", finding(quietInput, "spark.attribution.unresolved").get("severity").getAsString());
     }
 
-    // ---- helpers ----------------------------------------------------------------------------------------------------
+    // helpers
 
     static Path repoRoot() {
         Path p = Path.of("").toAbsolutePath();
@@ -1081,7 +1081,7 @@ class SparkWorldRulesTest {
         return p;
     }
 
-    /** B9: the entity rows need a crowd; fixtures that build one get 2000 loaded entities unless a test sets its own. */
+    /** The entity rows need a crowd; fixtures that build one get 2000 loaded entities unless a test sets its own. */
     private static void crowd(JsonObject p) {
         JsonObject ctx = sub(p, "context");
         if (!ctx.has("world_entities")) {
@@ -1128,7 +1128,7 @@ class SparkWorldRulesTest {
         return datapackRows(ids, sources);
     }
 
-    // ---- Batch B: floors, guards and the RAM check ------------------------------------------------------------
+    // Batch B: floors, guards and the RAM check
 
     private static AdviceDecision answer(JsonObject profile, String family) {
         SparkWorldRules.Inputs in = SparkRecommendationBuilderTestAccess.worldInputs(profile, limits());
@@ -1184,7 +1184,7 @@ class SparkWorldRulesTest {
 
     @Test
     void onlyTheXpRowNeedsACrowd() {
-        // B9: only composition-xp has a sourced entity floor (500). Concentration and hotspots keep their pre-sprint cuts.
+        // Only composition-xp has a sourced entity floor (500). Concentration and hotspots keep their pre-sprint cuts.
         JsonObject few = composition(busy(base()), c -> c.addProperty("xp_items_share_pct", 45));
         few.getAsJsonObject("context").addProperty("world_entities", 300);
         assertFalse(SparkWorldRules.fires(answer(few, COMPOSITION)), "xp row with 300 entities");

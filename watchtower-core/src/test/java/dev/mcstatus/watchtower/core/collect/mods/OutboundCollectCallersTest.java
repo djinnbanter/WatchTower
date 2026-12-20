@@ -85,7 +85,7 @@ class OutboundCollectCallersTest {
                 OutboundTestSeam.onLoopback(call, Duration.ofSeconds(10)));
     }
 
-    // ---- ModrinthFileFetcher
+    // ModrinthFileFetcher
 
     @Test
     void fileFetcherSaysTurnedOffWhenTheSharedDoorIsOff() {
@@ -110,7 +110,7 @@ class OutboundCollectCallersTest {
         assertEquals(0, hits.get());
     }
 
-    // ---- ModrinthLookupService
+    // ModrinthLookupService
 
     @Test
     void lookupTransportRefusedWhenOffAndSendsNothing() {
@@ -133,7 +133,7 @@ class OutboundCollectCallersTest {
         assertEquals(java.util.List.of("djinnbanter/WatchTower (mod side lookup)", "djinnbanter/WatchTower (mod side lookup)"), agents);
     }
 
-    // ---- SparkBytebinImport
+    // SparkBytebinImport
 
     private ReportConfig sparkConfig() throws IOException {
         Path serverDir = temp.resolve("server");
@@ -169,7 +169,7 @@ class OutboundCollectCallersTest {
         assertEquals(0, hits.get());
     }
 
-    // ---- a refusal is never stored as an answer
+    // a refusal is never stored as an answer
 
     private static ModrinthLookupService.HttpTransport refusing() {
         return new ModrinthLookupService.HttpTransport() {

@@ -165,7 +165,7 @@ final class DatabaseRecords implements AutoCloseable {
                 records.bindStores(stagingServer);
             } catch (RuntimeException e) {
                 records.close();
-                // close() leaves a closed-world mark on this server's paths (D33), which would make the report code
+                // close() leaves a closed-world mark on this server's paths, which would make the report code
                 // refuse. Nothing was bound, so give the world a fresh empty handle: its slots read the disk files,
                 // as they did before the bind was tried.
                 StorageHandles.of(serverDir);

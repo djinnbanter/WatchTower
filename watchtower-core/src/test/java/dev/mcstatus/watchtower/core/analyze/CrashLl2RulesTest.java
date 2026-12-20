@@ -10,7 +10,7 @@ import com.google.gson.JsonObject;
 import dev.mcstatus.watchtower.core.collect.mods.MixinConfigIndex;
 import org.junit.jupiter.api.Test;
 
-/** LL2 #13-#20: each new crash rule owns the row for its sample text, and its near-miss gives another owner. */
+/** Each new crash rule owns the row for its sample text, and its near-miss gives another owner. */
 class CrashLl2RulesTest {
 
     private static JsonObject crash(String description, String text) {

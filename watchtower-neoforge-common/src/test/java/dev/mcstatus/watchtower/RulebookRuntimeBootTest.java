@@ -29,7 +29,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R65 T17 (MOD-09): the rulebook boot body lives in {@link RulebookRuntime#start}; storage only delegates. */
+/** The rulebook boot body lives in {@link RulebookRuntime#start}; storage only delegates. */
 class RulebookRuntimeBootTest {
 
     private static final String FILE = "crash-2026-10-20_12.00.00-server.txt";

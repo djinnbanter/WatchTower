@@ -192,7 +192,7 @@ export function takesLine(text) {
   return entries.some((e) => !e.stop && e.line.test(capped) && !isBenignNativeFallback(e.id, capped));
 }
 
-// The id a line= pattern captured: its first group that matched (LL5 Patch 14). Twin of LogKnownIssues.lineWord.
+// The id a line= pattern captured: its first group that matched. Twin of LogKnownIssues.lineWord.
 function lineWord(m) {
   for (let g = 1; g < m.length; g++) {
     if (m[g] != null && String(m[g]).trim()) return String(m[g]).trim().toLowerCase();
@@ -482,7 +482,7 @@ export function newKnownScan(installed = null) {
       r.hits.set(key, hit);
       if (!done) holdFailed(r, key, hit);
     }
-    // A grouped hit that names no mod counts every line: the row's count is how often the line came (LL5 Patch 13).
+    // A grouped hit that names no mod counts every line: the row's count is how often the line came.
     if (!seen.has(key) || (hit.group && hit.mod == null)) {
       seen.add(key);
       hits.push(hit);

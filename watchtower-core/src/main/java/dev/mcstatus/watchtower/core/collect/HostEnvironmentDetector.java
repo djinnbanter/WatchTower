@@ -171,17 +171,17 @@ public final class HostEnvironmentDetector {
         if ("container".equals(deployment)) {
             String name = PanelLabels.displayName(hosting);
             if ("Native".equals(name) || "Unknown".equals(name)) {
-                return "Game server runs in a container — interpret host CPU/RAM with care.";
+                return "Game server runs in a container. Interpret host CPU/RAM with care.";
             }
-            return "Game server runs on " + name + " — interpret host CPU/RAM with care.";
+            return "Game server runs on " + name + ". Interpret host CPU/RAM with care.";
         }
         if ("vps".equals(deployment)) {
-            return "Game server runs on a VPS — host metrics may reflect the whole VM.";
+            return "Game server runs on a VPS. Host metrics may reflect the whole VM.";
         }
         if ("bare_metal".equals(deployment)) {
             return "Game server appears to run directly on the host.";
         }
-        return "Deployment context is unclear — verify CPU and RAM readings manually.";
+        return "Deployment context is unclear: verify CPU and RAM readings manually.";
     }
 
     private static boolean detectVps() {

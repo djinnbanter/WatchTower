@@ -1532,7 +1532,7 @@
       "engine": "java",
       "evidence_summary": {
         "do_this_next": "Profile again under the same kind of play",
-        "what_happened": "Tick speed looked okay — still review findings below",
+        "what_happened": "Tick speed looked okay. Still review findings below",
         "what_this_cannot_prove": "A profile shows what was busy during the capture. It doesn’t prove the single cause or how much faster the server will get.",
         "why_watchtower_says_this": "About 20.0 TPS; typical tick ~1 ms; slow ticks (p95) ~2 ms; worst tick ~5 ms (1 min); worst recent tick ~175 ms (5 min)."
       },
@@ -1540,7 +1540,7 @@
       "key_findings": [
         {
           "confidence": "observed",
-          "detail": "Percentages show how often Spark saw each piece of code on the main Server thread during the capture — not every millisecond of the whole machine.",
+          "detail": "Percentages show how often Spark saw each piece of code on the main Server thread during the capture. They do not cover every millisecond of the whole machine.",
           "evidence": [
             {
               "metric": "mode",
@@ -1698,8 +1698,8 @@
           "id": "spark.entity.composition",
           "kind": "entity_composition",
           "limitations": [
-            "These are counts of what is loaded — not proof they made the server lag.",
-            "Worth checking in-world first — common lag suspects, not a proven tick cost."
+            "These are counts of what is loaded. They do not prove they made the server lag.",
+            "Worth checking in-world first. These are common lag suspects, not a proven tick cost."
           ],
           "rule_id": "spark.entity.composition",
           "severity": "info",
@@ -1707,7 +1707,7 @@
         },
         {
           "confidence": "observed",
-          "detail": "The top 20 busy chunks hold 96% of loaded entities (across 29 chunks that have any). Tick speed looked healthy with nobody online — useful map context, not an urgent lag alarm.",
+          "detail": "The top 20 busy chunks hold 96% of loaded entities (across 29 chunks that have any). Tick speed looked healthy with nobody online. It is useful map context and not an urgent lag alarm.",
           "evidence": [
             {
               "metric": "top_20_share_pct",
@@ -1727,7 +1727,7 @@
           "id": "spark.entity.concentration",
           "kind": "entity_concentration",
           "limitations": [
-            "This helps you know where to look — it does not prove those chunks made the server lag."
+            "This helps you know where to look. It does not prove those chunks made the server lag."
           ],
           "rule_id": "spark.entity.concentration",
           "severity": "info",
@@ -1735,7 +1735,7 @@
         },
         {
           "confidence": "observed",
-          "detail": "overworld chunk -3,34 has 102 entities (mostly markers). Useful later if lag appears — not a primary next step while TPS looks fine with nobody online.",
+          "detail": "overworld chunk -3,34 has 102 entities (mostly markers). Useful later if lag appears. It is not a main next step while TPS looks fine with nobody online.",
           "evidence": [
             {
               "metric": "dimension",
@@ -1788,7 +1788,7 @@
           "id": "spark.entity.hotspots",
           "kind": "entity_hotspots",
           "limitations": [
-            "A crowded chunk is a clue to check in-world — not proof it made the server lag."
+            "A crowded chunk is a clue to check in-world. It does not prove it made the server lag."
           ],
           "rule_id": "spark.entity.hotspots",
           "severity": "info",
@@ -1796,7 +1796,7 @@
         },
         {
           "confidence": "observed",
-          "detail": "Create accounted for about 0.1% of measured Server-thread time — visible in stacks, below the share that counts as large.",
+          "detail": "Create accounted for about 0.1% of measured Server-thread time. It is visible in stacks but below the share that counts as large.",
           "evidence": [
             {
               "metric": "own_pct",
@@ -1818,7 +1818,7 @@
         },
         {
           "confidence": "contextual",
-          "detail": "25 datapacks appear in this capture (17 marked world/unknown source). Worldgen and custom packs can change what loads — not a proven tick cost by themselves.",
+          "detail": "25 datapacks appear in this capture (17 marked world/unknown source). Worldgen and custom packs can change what loads. On their own they are not a proven tick cost.",
           "evidence": [
             {
               "metric": "datapack_count",
@@ -1838,7 +1838,7 @@
           "id": "spark.context.datapacks",
           "kind": "datapack_context",
           "limitations": [
-            "Datapack names are metadata from Spark — disable or compare packs only with a before/after profile."
+            "Datapack names are metadata from Spark. Disable or compare packs only with a before/after profile."
           ],
           "rule_id": "spark.context.datapacks",
           "severity": "info",
@@ -1881,7 +1881,7 @@
           "id": "spark.system.gc-context",
           "kind": "gc_context",
           "limitations": [
-            "Collection count is not pause length — check average pause time if lag feels hitchy."
+            "Collection count is not pause length. Check average pause time if lag feels hitchy."
           ],
           "rule_id": "spark.system.gc-context",
           "severity": "info",
@@ -1902,7 +1902,7 @@
           "id": "spark.context.idle-timeout",
           "kind": "config_context",
           "limitations": [
-            "That’s an ops choice — farm fail-safes matter more than the timeout alone."
+            "That’s an ops choice. Farm fail-safes matter more than the timeout alone."
           ],
           "rule_id": "spark.context.idle-timeout",
           "severity": "info",
@@ -5232,7 +5232,7 @@
           ],
           "severity": "info",
           "title": "Profile again under the same kind of play",
-          "why": "Useful as a follow-up after a concrete change — not the first move when the profile already points somewhere."
+          "why": "Useful as a follow-up after a concrete change. It is not the first move when the profile already points somewhere."
         }
       ],
       "settings_advice": [
@@ -5258,7 +5258,7 @@
         },
         {
           "band": "30–60",
-          "detail": "player-idle-timeout=0 never kicks AFK players — they can keep chunks loaded. Consider 30–60 minutes.",
+          "detail": "player-idle-timeout=0 never kicks AFK players. They can keep chunks loaded. Consider 30–60 minutes.",
           "drivers": [],
           "key": "player-idle-timeout",
           "recommended": "30",
@@ -5318,7 +5318,7 @@
         },
         {
           "band": "true",
-          "detail": "Native transport enabled — fine on Linux.",
+          "detail": "Native transport enabled. Fine on Linux.",
           "drivers": [],
           "key": "use-native-transport",
           "recommended": "true",
@@ -5328,7 +5328,7 @@
         },
         {
           "band": "0–16",
-          "detail": "Spawn protection 0 is an ops choice — not a primary lag lever.",
+          "detail": "Spawn protection 0 is an ops choice. It is not a main lag lever.",
           "drivers": [],
           "key": "spawn-protection",
           "recommended": "0",
@@ -5338,7 +5338,7 @@
         },
         {
           "band": "0",
-          "detail": "Packet rate-limit 0 — leave alone unless you are mitigating connection abuse.",
+          "detail": "Packet rate-limit 0. Leave alone unless you are mitigating connection abuse.",
           "drivers": [],
           "key": "rate-limit",
           "recommended": "0",
@@ -6122,7 +6122,7 @@
       ],
       "verdict": {
         "grade": "healthy",
-        "headline": "Tick speed looked okay — still review findings below",
+        "headline": "Tick speed looked okay. Still review findings below",
         "summary": "TPS 20.0 · typical tick 1 ms · slow ticks (p95) 2 ms · 0 players · 200 entities"
       },
       "window": {
@@ -6139,7 +6139,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

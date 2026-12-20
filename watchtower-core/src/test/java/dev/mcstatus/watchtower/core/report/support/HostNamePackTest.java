@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The machine host name is [HOST] in a support pack (maintainer, 24 Nov), and only there. */
+/** The machine host name is [HOST] in a support pack, and only there. */
 class HostNamePackTest {
 
     private static final String HOST = "ZEPHYR-PC7";

@@ -17,7 +17,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Ratchet for sprint 24a (ops store seam). Callers must reach ops-cache.json through an OpsStore,
+ * Ratchet for the ops store seam. Callers must reach ops-cache.json through an OpsStore,
  * not by naming the file path. This scans main sources for text that names the path.
  *
  * <p>Rule 1: none of {@link #FORBIDDEN_TEXT} appears (plain substring, any line).
@@ -70,7 +70,7 @@ class OpsStoreSeamArchitectureTest {
             CORE + "ops/JsonOpsStore.java",
             CORE + "ops/OpsCacheReader.java",
             CORE + "ops/OpsCacheWriter.java",
-            // The writers moved out of OpsCacheWriter keep its path-form wrappers (R65 task 18).
+            // The writers moved out of OpsCacheWriter keep its path-form wrappers.
             CORE + "ops/write/ScanWriters.java",
             CORE + "ops/write/ModWriters.java",
             CORE + "ops/write/IssueWriters.java",
@@ -101,7 +101,7 @@ class OpsStoreSeamArchitectureTest {
     private static final int DASHBOARD_PATH_CALLS = 0;
     private static final Pattern HANDLER_LINE = Pattern.compile("^    private void (handle\\w*)");
 
-    // ---- tests -------------------------------------------------------------------------------
+    // tests
 
     @Test
     void movedFilesDoNotNameTheOpsCachePath() throws IOException {
@@ -179,7 +179,7 @@ class OpsStoreSeamArchitectureTest {
 
     /**
      * The ops/write files are in ALLOWED because their deprecated path overloads name the path. Pin how often each
-     * does, as {forbidden text, opsCachePath word}, so a new direct read in any of them fails (R65 task 18).
+     * does, as {forbidden text, opsCachePath word}, so a new direct read in any of them fails.
      */
     private static final Map<String, int[]> WRITE_FILE_COUNTS = Map.ofEntries(
             Map.entry("BackupWriters", new int[] {3, 6}),
@@ -237,7 +237,7 @@ class OpsStoreSeamArchitectureTest {
                 + String.join("\n", bad));
     }
 
-    // ---- rules -------------------------------------------------------------------------------
+    // rules
 
     /** Every violation of the rules that apply to this file, as "path:line: text". */
     private static List<String> violationsFor(String rel, List<String> lines) {
@@ -314,7 +314,7 @@ class OpsStoreSeamArchitectureTest {
         return out;
     }
 
-    // ---- plumbing ----------------------------------------------------------------------------
+    // plumbing
 
     /** Fails with a clear message when a listed path is missing, so a typo cannot weaken the guard. */
     private static void checkListsAreReal() {

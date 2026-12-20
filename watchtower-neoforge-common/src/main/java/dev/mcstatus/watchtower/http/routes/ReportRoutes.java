@@ -174,7 +174,7 @@ public final class ReportRoutes {
         state.setReportStage("compose", "Composing support bundle");
         SupportComposeOptions finalOptions = options;
         if (!state.handOff(SupportComposeRunner.JOB, () -> SupportComposeRunner.continueAfterBegin(
-                        serverContext, state, msg -> ModRuntime.logger().info("[Watchtower] {}", msg), false, finalOptions),
+                        serverContext, state, msg -> ModRuntime.logger().info("[WatchTower] {}", msg), false, finalOptions),
                 () -> state.finishReport(false, WatchtowerRuntimeState.STOPPED_MESSAGE, null, null, null, null))) {
             DashboardHttpServer.send(ex, 503, "text/plain", "Server not ready");
             return;
@@ -199,7 +199,7 @@ public final class ReportRoutes {
         if (state.isReportRunning()) {
             JsonObject err = new JsonObject();
             err.addProperty("error", "compose_running");
-            err.addProperty("message", "Support compose still running — wait for zip_ready.");
+            err.addProperty("message", "Support compose still running. Wait for zip_ready.");
             DashboardHttpServer.sendJson(ex, 409, err);
             return;
         }
@@ -207,7 +207,7 @@ public final class ReportRoutes {
         if (zipPath == null || !Files.isRegularFile(zipPath)) {
             JsonObject err = new JsonObject();
             err.addProperty("error", "not_ready");
-            err.addProperty("message", "No support zip ready — POST /api/support/compose first.");
+            err.addProperty("message", "No support zip ready. POST /api/support/compose first.");
             DashboardHttpServer.sendJson(ex, 404, err);
             return;
         }
@@ -378,7 +378,7 @@ public final class ReportRoutes {
     }
 
     /**
-     * A report saved before beta.6 still holds each mod's Modrinth page text; the report answers leave it out, as new
+     * A report saved by an older build still holds each mod's Modrinth page text; the report answers leave it out, as new
      * reports do. GET /api/mods/modrinth-text serves the text one mod at a time. Changes the object it is given.
      */
     static void dropPageText(JsonObject facts) {
@@ -464,7 +464,7 @@ public final class ReportRoutes {
         state.setReportStage("compose", "Composing support bundle");
         SupportComposeOptions finalOptions = options;
         if (!state.handOff(SupportComposeRunner.JOB, () -> SupportComposeRunner.continueAfterBegin(
-                        serverContext, state, msg -> ModRuntime.logger().info("[Watchtower] {}", msg), false, finalOptions),
+                        serverContext, state, msg -> ModRuntime.logger().info("[WatchTower] {}", msg), false, finalOptions),
                 () -> state.finishReport(false, WatchtowerRuntimeState.STOPPED_MESSAGE, null, null, null, null))) {
             DashboardHttpServer.send(ex, 503, "text/plain", "Server not ready");
             return;
@@ -647,7 +647,7 @@ public final class ReportRoutes {
         }
     }
 
-    /** Whether the report list comes back with equal times in SQLite order (D30: asked of the engine kind). */
+    /** Whether the report list comes back with equal times in SQLite order (asked of the engine kind). */
     static boolean sqliteOrder(ServerContext serverContext) {
         return serverContext.storage().engine() == StorageHandle.Engine.SQLITE;
     }

@@ -18,13 +18,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R42 review M2: a write that dropped the Overview cache before R42 still drops it, so the Overview does not show
+ * A write that dropped the Overview cache in the old route code still drops it, so the Overview does not show
  * the state from before a mod change, a config edit, a report run or a restore test.
  */
 class OverviewInvalidationParityTest {
 
     /**
-     * Writes that dropped the Overview before R42 and, by the R42 spec, no longer do: they run a question or a
+     * Writes that dropped the Overview in the old route code and no longer do: they run a question or a
      * check and change nothing the Overview shows. Anything else that dropped it must still drop it.
      */
     private static final Set<String> NOT_OVERVIEW_STATE = Set.of(

@@ -220,7 +220,7 @@ export type StartupView = {
     /** Under the list: "No mod failed to load." when the profile sent no mod error. */
     footer: string | null;
     rows: StartupWarningRow[];
-    /** B2: per-mod cards, the top line, and the fallback for a server that sends no per-mod totals. */
+    /** Per-mod cards, the top line, and the fallback for a server that sends no per-mod totals. */
     cards: StartupWarningCards;
     /** Mods the server counted warnings for; null when it sent no per-mod totals. */
     modCount: number | null;

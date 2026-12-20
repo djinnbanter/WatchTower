@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R52 T3: one rule set for every pack entry, player tokens per pack, counts-only report. */
+/** One rule set for every pack entry, player tokens per pack, counts-only report. */
 class RedactingWriterTest {
 
     private static final String SECRET = "V4lue1234xyz";
@@ -237,7 +237,7 @@ class RedactingWriterTest {
 
     @Test
     void undashedUuidMatched() throws IOException {
-        // Directory holds a dashed id and a log holds the undashed form, and the other way round (R31 roster).
+        // Directory holds a dashed id and a log holds the undashed form, and the other way round.
         Map<String, String> out = pack(players(true), w -> w.addText("a.txt", NOTCH_HEX + "\n"));
         assertEquals("player-1\n", out.get("a.txt"));
         PlayerTokens undashedDir = PlayerTokens.hiding().addPlayer("Notch", NOTCH_HEX);

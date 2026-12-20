@@ -69,7 +69,7 @@ class CrashRoutesLegacyKindTest {
         assertEquals("host_resource", out.get(1).getAsJsonObject().get("failure_kind").getAsString());
     }
 
-    /** A row saved before R10 comes out with one rule key, rule_id; the saved rows are not changed. */
+    /** A row saved by an older build comes out with one rule key, rule_id; the saved rows are not changed. */
     @Test
     void oldMatchedRuleIdComesOutAsRuleId() {
         JsonArray summaries = arr("[{\"file\":\"a.txt\",\"failure_kind\":\"watchdog\",\"matched_rule_id\":\"crash.old\"},"

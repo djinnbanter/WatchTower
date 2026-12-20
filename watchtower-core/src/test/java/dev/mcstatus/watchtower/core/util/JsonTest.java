@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R53 T2: one rule for every JSON read. Missing, null and wrong type all read as empty (D-14). */
+/** One rule for every JSON read. Missing, null and wrong type all read as empty. */
 class JsonTest {
 
     private static JsonObject o(String json) {

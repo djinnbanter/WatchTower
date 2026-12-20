@@ -11,7 +11,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** D18: pre-migrate files count once under backups, have their own figures, and are not server backups. */
+/** Pre-migrate files count once under backups, have their own figures, and are not server backups. */
 class StorageUsagePreMigrateTest {
 
     private static void file(Path p, int bytes) throws Exception {

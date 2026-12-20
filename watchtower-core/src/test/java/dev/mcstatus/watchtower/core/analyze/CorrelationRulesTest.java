@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T10: the five correlation cards take "does the card exist, and how severe" from {@code insight.*} rules, in
+ * The five correlation cards take "does the card exist, and how severe" from {@code insight.*} rules, in
  * two passes. Pass 1 answers outliers-up, mspt-trend, idle and sticky-sessions; Java then publishes how many cards
  * exist; pass 2 answers busy-mspt. Java keeps titles, details, the order and the cap of six.
  */
@@ -61,7 +61,7 @@ class CorrelationRulesTest {
         return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 
-    // ------------------------------------------------------------------ inputs
+    // inputs
 
     private static JsonObject busyQuiet(Double topAvgMspt) {
         JsonObject bq = new JsonObject();
@@ -167,7 +167,7 @@ class CorrelationRulesTest {
         return s;
     }
 
-    // ------------------------------------------------------------------ one test per id
+    // one test per id
 
     @Test
     void outliersUpRuleNeedsAGrowthOverAPositivePrior() {
@@ -243,7 +243,7 @@ class CorrelationRulesTest {
         silent(BUSY, pass2(new In(noAvg, sticky(0), NO_COMPARE, 0), 3));
     }
 
-    // ------------------------------------------------------------------ the idle count (Q1)
+    // the idle count
 
     @Test
     void theIdleCardPrintsTheFullSlowMinuteCount() {
@@ -287,7 +287,7 @@ class CorrelationRulesTest {
         assertEquals(List.of(IDLE), ids(list));
     }
 
-    // ------------------------------------------------------------------ order and cap
+    // order and cap
 
     @Test
     void javaKeepsTheInsertionOrderAndAllFiveCards() {
@@ -298,7 +298,7 @@ class CorrelationRulesTest {
         assertEquals(List.of("warning", "warning", "warning", "warning", "info"), severities(list));
     }
 
-    // ------------------------------------------------------------------ the grid
+    // the grid
 
     private static void sameAsFrozen(String label, In in) {
         Map<String, AdviceDecision> all = pass1(in);
@@ -381,7 +381,7 @@ class CorrelationRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the facts
+    // the facts
 
     @Test
     void factNamesAreTheKeysOfTheBag() {
@@ -412,7 +412,7 @@ class CorrelationRulesTest {
         assertEquals("warning", up.get("insights.mspt_trend.severity").orElseThrow());
     }
 
-    // ------------------------------------------------------------------ local rules and odd severity
+    // local rules and odd severity
 
     private RulebookService localBook(String id, String when, String severity) throws IOException {
         Path root = Files.createTempDirectory(temp, "lbook");

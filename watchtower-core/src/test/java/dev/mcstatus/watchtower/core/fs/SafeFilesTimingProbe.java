@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * R50 D16 timing probe. Skipped unless {@code -Dwatchtower.timingProbe=true}, so the gate never runs it. Copies a
+ * Skipped unless {@code -Dwatchtower.timingProbe=true}, so the gate never runs it. Copies a
  * real-size ops cache into a temp folder and times 50 saves through {@link JsonOpsStore}. Prints the median in ms.
  *
  * <p>Run: set the environment variable {@code WATCHTOWER_TIMING_PROBE=true} (the Gradle test JVM inherits it; core's

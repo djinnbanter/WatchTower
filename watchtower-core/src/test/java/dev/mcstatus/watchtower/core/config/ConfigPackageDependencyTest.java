@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * The config package sits under the report package, so it must not import back from it. This locks the state at R41
+ * The config package sits under the report package, so it must not import back from it. This locks the current state
  * (it passed the first time it ran). It may import the JDK, gson and tomlj, which ModConfigService and
  * TomlFormModel already use.
  */

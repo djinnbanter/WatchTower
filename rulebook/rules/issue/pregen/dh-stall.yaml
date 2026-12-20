@@ -1,6 +1,6 @@
 # Distant Horizons pregen is not running and has logged no progress for over an hour, or says it is paused, and
 # the pause is not only the server's restart. This is the old report check DH_PREGEN_STALL. The report raises it
-# while the game runs; the live scan never runs this rule. The one hour has no limit key (ruling D25).
+# while the game runs; the live scan never runs this rule. The one hour has no limit key.
 id: issue.pregen.dh-stall
 shows_on: issues
 priority: 100

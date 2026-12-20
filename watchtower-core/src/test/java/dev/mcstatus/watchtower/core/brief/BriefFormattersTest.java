@@ -25,7 +25,7 @@ class BriefFormattersTest {
         return JsonParser.parseString(json).getAsJsonArray();
     }
 
-    // ------------------------------------------------------------------ DH pieces
+    // DH pieces
 
     @Test
     void dhEta() {
@@ -49,7 +49,7 @@ class BriefFormattersTest {
         assertEquals("", BriefFormatters.fmtDhProgressSuffix(j("{}")));
     }
 
-    // ------------------------------------------------------------------ backups
+    // backups
 
     @Test
     void externalBackupLines() {
@@ -68,7 +68,7 @@ class BriefFormattersTest {
                         + "\"age_days\":3.4,\"source\":\"s\"}")));
         assertEquals("Backup (external): STALE",
                 BriefFormatters.fmtBackupLine(null, j("{\"configured\":true,\"status\":\"success\",\"stale\":true}")));
-        assertEquals("Backup (external): NOT FOUND — no heartbeat file or webhook yet",
+        assertEquals("Backup (external): none found yet (no heartbeat file or webhook)",
                 BriefFormatters.fmtBackupLine(null, j("{\"configured\":true,\"status\":\"missing\"}")));
         assertEquals("Backup (external): FAILED | boom",
                 BriefFormatters.fmtBackupLine(null, j("{\"configured\":true,\"status\":\"failed\",\"detail\":\"boom\"}")));
@@ -83,25 +83,25 @@ class BriefFormattersTest {
         assertEquals("Backup: SUCCESS (2.0 GB) | t2",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"success\",\"size_gb\":2.0,\"time\":\"t2\"}")));
         assertEquals("Backup: SUCCESS | unknown", BriefFormatters.fmtBackupLine(j("{\"status\":\"success\"}")));
-        assertEquals("Backup: NOT FOUND in 24h window (newest on disk: t3 (0.5 GB))",
+        assertEquals("Backup: none found in the last 24 h (newest on disk: t3 (0.5 GB))",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"not_found\",\"newest_on_disk\":\"t3\","
                         + "\"newest_size_gb\":0.5}")));
-        assertEquals("Backup: NOT FOUND in 24h window (newest on disk: t3)",
+        assertEquals("Backup: none found in the last 24 h (newest on disk: t3)",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"not_found\",\"newest_on_disk\":\"t3\"}")));
-        assertEquals("Backup: NOT FOUND in 24h window — searched: /b (empty) (4 file(s) scanned)",
+        assertEquals("Backup: none found in the last 24 h. Searched: /b (empty) (4 file(s) scanned)",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"not_found\",\"dir\":\"/b\",\"reason\":\"empty\","
                         + "\"files_seen\":4}")));
-        assertEquals("Backup: NOT FOUND in 24h window — searched: /b (no matching archive suffix)",
+        assertEquals("Backup: none found in the last 24 h. Searched: /b (no matching archive suffix)",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"not_found\",\"dir\":\"/b\","
                         + "\"reason\":\"no_suffix_match\"}")));
-        assertEquals("Backup: NOT FOUND in 24h window — searched: ? (no backup matching this server)",
+        assertEquals("Backup: none found in the last 24 h. Searched: ? (no backup matching this server)",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"not_found\",\"reason\":\"no_server_match\"}")));
-        assertEquals("Backup: NOT FOUND in 24h window — searched: /b (no backup in window) (0 file(s) scanned)",
+        assertEquals("Backup: none found in the last 24 h. Searched: /b (no backup in window) (0 file(s) scanned)",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"not_found\",\"dir\":\"/b\",\"reason\":\"other\","
                         + "\"files_seen\":0}")));
-        assertEquals("Backup: NOT FOUND in 24h window — searched: ? (no backup in window)",
+        assertEquals("Backup: none found in the last 24 h. Searched: ? (no backup in window)",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"not_found\"}")));
-        assertEquals("Backup: unconfigured — choose a folder in the dashboard Backups tab or set BACKUP_DIR in "
+        assertEquals("Backup: unconfigured. Choose a folder in the dashboard Backups tab or set BACKUP_DIR in "
                 + "watchtower/watchtower.conf", BriefFormatters.fmtBackupLine(j("{\"status\":\"unconfigured\"}")));
         assertEquals("Backup: STALE (3d ago) (1.2 GB) | /p/x",
                 BriefFormatters.fmtBackupLine(j("{\"status\":\"stale\",\"age_days\":2.6,\"size_gb\":1.2,"
@@ -121,7 +121,7 @@ class BriefFormattersTest {
                         j("{\"configured\":true,\"status\":\"running\"}")));
     }
 
-    // ------------------------------------------------------------------ cpu, performance
+    // cpu, performance
 
     @Test
     void cpuLinesHostSources() {
@@ -151,7 +151,7 @@ class BriefFormattersTest {
                 BriefFormatters.fmtCpuLines(j("{\"java_cpu_cores_equiv\":1.26,\"java_cpu_pct_avg\":126.4}")));
         assertEquals(List.of(
                         "  Host utilization: unavailable (install sysstat or run reports on a schedule)",
-                        "  Load (queue depth, not %): 1.23, 2.50, 3.46 on 4 cores — ~0.3 runnable jobs/core",
+                        "  Load (queue depth, not %): 1.23, 2.50, 3.46 on 4 cores (~0.3 runnable jobs/core)",
                         "  (Load counts waiting processes; utilization is % of CPU time spent working.)"),
                 BriefFormatters.fmtCpuLines(j("{\"load_avg\":[1.234,2.5,3.456],\"cpu_count\":4,"
                         + "\"load_1m_per_core\":0.31}")));
@@ -212,15 +212,15 @@ class BriefFormattersTest {
 
     @Test
     void trendMaturity() {
-        assertEquals("  Trends: warming up (2 TPS / 1 CPU samples — run again or /watchtower schedule set 60)",
+        assertEquals("  Trends: warming up (2 TPS / 1 CPU samples; run again or /watchtower schedule set 60)",
                 BriefFormatters.fmtTrendMaturityLine(j("{\"cpu_sample_count\":1,\"tps_sample_count\":2}")));
-        assertEquals("  Trends: warming up (0 TPS / 0 CPU samples — run again or /watchtower schedule set 60)",
+        assertEquals("  Trends: warming up (0 TPS / 0 CPU samples; run again or /watchtower schedule set 60)",
                 BriefFormatters.fmtTrendMaturityLine(j("{}")));
         assertNull(BriefFormatters.fmtTrendMaturityLine(j("{\"cpu_sample_count\":3,\"tps_sample_count\":10}")));
         assertNull(BriefFormatters.fmtTrendMaturityLine(null));
     }
 
-    // ------------------------------------------------------------------ log errors
+    // log errors
 
     @Test
     void logErrorsGlance() {
@@ -269,7 +269,7 @@ class BriefFormattersTest {
         assertNull(BriefFormatters.fmtLoadAttributionLine(null));
     }
 
-    // ------------------------------------------------------------------ storage, disk, security, bandwidth
+    // storage, disk, security, bandwidth
 
     @Test
     void storageLine() {
@@ -314,7 +314,7 @@ class BriefFormattersTest {
         assertNull(BriefFormatters.fmtBandwidthLine(j("{}")));
     }
 
-    // ------------------------------------------------------------------ evidence, window, status
+    // evidence, window, status
 
     @Test
     void evidenceLine() {
@@ -357,11 +357,11 @@ class BriefFormattersTest {
                 BriefFormatters.fmtPlayersLine(j("{\"players_online_now\":2,\"players_online_names\":[\"Ann\",\"Bob\"]}")));
     }
 
-    // ------------------------------------------------------------------ startup
+    // startup
 
     @Test
     void startupNoiseLine() {
-        String tail = " (informational; client-class lines = client code blocked on dedicated server — usually harmless)";
+        String tail = " (informational; client-class lines = client code blocked on dedicated server; usually harmless)";
         assertEquals("Startup noise: 3 recipe errors, 2 registry warnings, 1 loot parse errors" + tail,
                 BriefFormatters.fmtStartupNoiseLine(j("{\"startup_warnings\":[{\"id\":\"recipe_parse\",\"count\":3},"
                         + "{\"id\":\"registry_missing\",\"count\":2},{\"id\":\"loot_parse\",\"count\":1},"
@@ -379,9 +379,9 @@ class BriefFormattersTest {
     void startupProfileLine() {
         String profile = "{\"startup_profile\":{\"total_sec\":95.4,\"slowest\":[{\"phase\":\"mods\",\"sec\":40.2}],"
                 + "\"phases\":[{\"id\":\"mods\",\"label\":\"Mod Loading\"}],\"warnings\":[1,2]}}";
-        assertEquals("Boot 95s — slowest phase: mod loading (40s). 2 non-blocking warnings.",
+        assertEquals("Boot 95s; slowest phase: mod loading (40s). 2 non-blocking warnings.",
                 BriefFormatters.fmtStartupProfileLine(j(profile)));
-        assertEquals("Boot 95s — slowest phase: mods (40s). 1 non-blocking warning.",
+        assertEquals("Boot 95s; slowest phase: mods (40s). 1 non-blocking warning.",
                 BriefFormatters.fmtStartupProfileLine(j("{\"startup_profile\":{\"total_sec\":95.4,"
                         + "\"slowest\":[{\"phase\":\"mods\",\"sec\":40.2}],"
                         + "\"errors\":[{\"blocking\":false},{\"blocking\":true}]}}")));
@@ -398,13 +398,13 @@ class BriefFormattersTest {
         assertEquals("Mixin config failed to initialise.", ca("mod_load_mixin", null));
         assertEquals("Mixin conflict involving mymod.", ca("mod_load_mixin_conflict", "mymod"));
         assertEquals("Mixin conflict between mods.", ca("mod_load_mixin_conflict", null));
-        assertEquals("Duplicate mods found — remove the extra jar.", ca("mod_load_duplicate", "mymod"));
+        assertEquals("Duplicate mods found. Remove the extra jar.", ca("mod_load_duplicate", "mymod"));
         assertEquals("Corrupt SERVER config for mymod.", ca("mod_load_config", "mymod"));
         assertEquals("Corrupt SERVER config detected.", ca("mod_load_config", null));
         assertEquals("Invalid resource location blocked load.", ca("mod_load_asset", null));
         assertEquals("Missing dependency or language provider for mymod.", ca("mod_load_dependency", "mymod"));
         assertEquals("Missing dependency or language provider.", ca("mod_load_dependency", null));
-        assertEquals("Worldgen feature order cycle — check datapacks.", ca("mod_load_worldgen", null));
+        assertEquals("Worldgen feature order cycle. Check datapacks.", ca("mod_load_worldgen", null));
         assertEquals("Compatibility issue with mymod.", ca("mod_load_compat", "mymod"));
         assertEquals("Mod compatibility issue.", ca("mod_load_compat", null));
         assertEquals("Mod ecosystem version mismatch (Create/Railways or similar).", ca("mod_load_ecosystem", null));
@@ -415,11 +415,11 @@ class BriefFormattersTest {
                 BriefFormatters.fmtCaCrashOneLiner(j("{\"crash_summaries\":[{\"failure_kind\":\"mod_load_mixin\","
                         + "\"suspect_mod_id\":\"sus\"}]}")));
         assertNull(ca("unknown_kind", null));
-        assertEquals("Security: denylisted mod present — remove immediately.",
+        assertEquals("Security: denylisted mod present. Remove immediately.",
                 BriefFormatters.fmtCaCrashOneLiner(j("{\"crash_summaries\":[],\"security_flags\":[1]}")));
-        assertEquals("Corrupt mod jar detected — re-download the jar (do not auto-delete).",
+        assertEquals("Corrupt mod jar detected. Re-download the jar (do not auto-delete).",
                 BriefFormatters.fmtCaCrashOneLiner(j("{\"crash_summaries\":[],\"mod_forensics\":{\"corrupt_jars\":[1]}}")));
-        assertEquals("Broken SERVER config file detected — fix or delete it manually.",
+        assertEquals("Broken SERVER config file detected. Fix or delete it manually.",
                 BriefFormatters.fmtCaCrashOneLiner(j("{\"crash_summaries\":[],\"config_health\":[1]}")));
         assertEquals("Note: one or more MCreator-generated mods are installed (informational).",
                 BriefFormatters.fmtCaCrashOneLiner(j("{\"crash_summaries\":[],\"mods\":[{\"is_mcreator\":true}]}")));
@@ -432,7 +432,7 @@ class BriefFormattersTest {
         return BriefFormatters.fmtCaCrashOneLiner(j("{\"crash_summaries\":[{\"failure_kind\":\"" + kind + "\"" + pm + "}]}"));
     }
 
-    // ------------------------------------------------------------------ mods
+    // mods
 
     @Test
     void modChangesLine() {
@@ -585,19 +585,19 @@ class BriefFormattersTest {
         assertEquals(List.of(
                         "CLIENT-ONLY MODS ON SERVER",
                         "-".repeat(40),
-                        "  Client-class log warnings: 9 (usually harmless — see MOD LOG HEALTH)",
+                        "  Client-class log warnings: 9 (usually harmless; see MOD LOG HEALTH)",
                         "  These mods look like mods for the game client. One that loads fine is not a problem:",
                         "",
                         "  For the game client (can stay; removing is optional):",
-                        "    r1  1.0  — visual",
-                        "    r2  ?  — ",
+                        "    r1  1.0: visual",
+                        "    r2  ?: ",
                         "",
                         "  Keep (libraries / uncertain):",
-                        "    k1  — library",
+                        "    k1: library",
                         "",
                         "  This list is a best guess. If you remove any, back up the server first and remove one at a time.",
                         "  Players can keep client mods in their own game.",
-                        "  2 mod(s) appear MCreator-generated — higher support risk.",
+                        "  2 mod(s) appear MCreator-generated. Higher support risk.",
                         ""),
                 BriefFormatters.fmtClientOnlyModsSection(optional));
         assertEquals(List.of(
@@ -606,7 +606,7 @@ class BriefFormattersTest {
                         "  These mods look like mods for the game client. One that loads fine is not a problem:",
                         "",
                         "  For the game client (can stay; removing is optional):",
-                        "    r  ?  — x",
+                        "    r  ?: x",
                         "",
                         "  This list is a best guess. If you remove any, back up the server first and remove one at a time.",
                         "  Players can keep client mods in their own game.",
@@ -617,7 +617,7 @@ class BriefFormattersTest {
         assertEquals(List.of(), BriefFormatters.fmtClientOnlyModsSection(null));
     }
 
-    // ------------------------------------------------------------------ footer, spark
+    // footer, spark
 
     @Test
     void sourcePathsFooter() {
@@ -663,7 +663,7 @@ class BriefFormattersTest {
                         "  Server thread: create ~18% (TPS 18.6, MSPT p95 70ms)",
                         "  → Title: Detail",
                         "  Full report: open Spark tab in WatchTower dashboard",
-                        "  Tip: /spark profiler stop --save-to-file — or drop .sparkprofile in watchtower/spark-upload/"),
+                        "  Tip: /spark profiler stop --save-to-file, or drop .sparkprofile in watchtower/spark-upload/"),
                 BriefFormatters.formatSparkSection(facts, 24));
     }
 

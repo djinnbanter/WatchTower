@@ -234,7 +234,7 @@ class SqliteMetricsStoreTest {
         }
     }
 
-    /** R53 T4 fix 1 (M4): a second with no MSPT still restores its players, heap and cpu points at boot. */
+    /** A second with no MSPT still restores its players, heap and cpu points at boot. */
     @Test
     void loadLiveRestoresPointsFromASecondWithoutMspt() throws Exception {
         SqliteWriter writer = openWriter();
@@ -329,7 +329,7 @@ class SqliteMetricsStoreTest {
                         ServerThread.bind(Thread.currentThread());
                         try {
                             second.loadLive();
-                            // D14: loadLive returns at once; the restored points land when the writer answers.
+                            // LoadLive returns at once; the restored points land when the writer answers.
                             long deadline = System.nanoTime() + 5_000_000_000L;
                             JsonObject got = second.liveSamplesForMinutes(1, 2000);
                             while (got.getAsJsonArray("thermal_package").size() == 0
@@ -397,7 +397,7 @@ class SqliteMetricsStoreTest {
         }
     }
 
-    /** D14: a slow disk answers loadLive after the first fresh sample. The old "latest" must not come back. */
+    /** A slow disk answers loadLive after the first fresh sample. The old "latest" must not come back. */
     @Test
     void lateLoadLiveDoesNotBringBackTheOldLatest() throws Exception {
         SqliteWriter writer = openWriter();
@@ -650,7 +650,7 @@ class SqliteMetricsStoreTest {
         return snap;
     }
 
-    /** R51 T5-0 n3: a read the writer refused must not leave the "already asked" flag set for good. */
+    /** A read the writer refused must not leave the "already asked" flag set for good. */
     @Test
     void aFailedRollupReadOnTheServerThreadDoesNotBlockTheNextOne() throws Exception {
         SqliteWriter writer = openWriter();
@@ -680,7 +680,7 @@ class SqliteMetricsStoreTest {
         }
     }
 
-    /** R51 T5-0 m6: a read that fails inside the database (not a stopped writer) also clears the flag. */
+    /** A read that fails inside the database (not a stopped writer) also clears the flag. */
     @Test
     void aRollupReadThatErrorsInTheDatabaseDoesNotBlockTheNextOne() throws Exception {
         SqliteWriter writer = openWriter();
@@ -710,7 +710,7 @@ class SqliteMetricsStoreTest {
         }
     }
 
-    /** R51 T5e-3 (T4 n1): each window has its own "already asked" flag, so two windows asked in one tick both load. */
+    /** Each window has its own "already asked" flag, so two windows asked in one tick both load. */
     @Test
     void twoWindowsAskedInOneServerTickBothLoad() throws Exception {
         SqliteWriter writer = openWriter();
@@ -738,7 +738,7 @@ class SqliteMetricsStoreTest {
         }
     }
 
-    /** R51 T5e-3 (T4 n2): a cache entry past its age limit is not "ready"; the read is asked for again. */
+    /** A cache entry past its age limit is not "ready"; the read is asked for again. */
     @Test
     void anOldCacheEntryCountsAsNotReady() throws Exception {
         SqliteWriter writer = openWriter();
@@ -772,7 +772,7 @@ class SqliteMetricsStoreTest {
     }
 
     /**
-     * R51 T5e-3 (T4 n5): the boot backfill on SQLite. On the Server thread the empty check does not wait: it says
+     * The boot backfill on SQLite. On the Server thread the empty check does not wait: it says
      * "not empty" until the writer has answered, then "empty"; the backfill then fills the table from live history.
      */
     @Test

@@ -29,13 +29,13 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * The one-time carry for the R11 id moves: an old issue id ({@code DISK_HIGH}, {@code MOD-create},
+ * The one-time carry for the issue id moves: an old issue id ({@code DISK_HIGH}, {@code MOD-create},
  * {@code WORLD_PRESSURE:item_storm:minecraft:overworld}) becomes the key of the built-in rule that replaces it.
  * Runs after {@link IssueKeyMigration}, so a join row is already grouped and a mod id already unranked.
  *
  * <p>A live row is renamed and becomes a built-in rule row: {@code rule_id}, {@code rule_source: builtin},
  * window {@code live}, and the fingerprint the rule sends ({@link IssueIdMoves#fingerprint}). Without the
- * fingerprint a reviewed row would reopen on the first pass (the R44 final-review bug). A report-window row is only
+ * fingerprint a reviewed row would reopen on the first pass. A report-window row is only
  * renamed: the rule pass does not own the report window, so a rule stamp there would stop the row from ever
  * clearing. Acknowledgements and mutes in the state file follow; an id that splits by window ({@code DISK_HIGH},
  * {@code TICK_LAG}) leaves a copy for each half. A marker in {@code rulebook_migrations} makes it run once per
@@ -90,7 +90,7 @@ public final class IssueIdMigration {
         }
     }
 
-    // ------------------------------------------------------------------ state
+    // State
 
     /** The new keys for a stored id (live first), with its {@code issue:} prefix kept. */
     private static List<String> targets(String key) {
@@ -177,7 +177,7 @@ public final class IssueIdMigration {
         return renamed;
     }
 
-    // ------------------------------------------------------------------ issue history
+    // Issue history
 
     /**
      * Which window a history row is in. The row's own {@code window} wins. With none, a row that came from the

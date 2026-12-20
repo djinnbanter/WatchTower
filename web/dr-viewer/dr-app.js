@@ -1,5 +1,5 @@
 /**
- * Watchtower DR — main app shell (1.0.0)
+ * WatchTower DR: main app shell (1.0.0)
  */
 import { writeBrief } from './analyze/briefWriter.js';
 import { ingestDrBundle, loadFflate, decompressLogEntry } from './analyze/bundleIngest.js';
@@ -118,7 +118,7 @@ async function setBundle(bundle) {
   const ok = bundle && (bundle.logs.length || bundle.crashes.length);
   if (els.btnAnalyze) els.btnAnalyze.disabled = !ok;
   if (!ok && bundle) {
-    setStatus('No logs or crash reports found — include at least latest.log or crash-reports/*.txt', true);
+    setStatus('No logs or crash reports found. Include at least latest.log or crash-reports/*.txt', true);
     return;
   }
   setStatus(bundle
@@ -147,7 +147,7 @@ async function showResults(facts, brief, warnings, options = {}) {
   if (sessions > 0) {
     DrApp.showToast(anchorOk
       ? `${sessions} restart attempt(s) since last good boot`
-      : `${sessions} attempt(s) — no successful start found in logs`);
+      : `${sessions} attempt(s). No successful start found in logs`);
   } else {
     DrApp.showToast('Report loaded');
   }
@@ -218,7 +218,7 @@ async function handleFiles(fileList) {
 }
 
 async function handleZip(file) {
-  setLoadingScreen('Opening zip…', 'Checking for a Watchtower DR bundle…');
+  setLoadingScreen('Opening zip…', 'Checking for a WatchTower DR bundle…');
   try {
     const result = await ingestDrBundle(await file.arrayBuffer(), ({ title, detail }) => {
       setLoadingScreen('Opening DR bundle…', title || 'Please wait…', detail || '');
@@ -336,14 +336,14 @@ els.inputFactsBrief?.addEventListener('change', async (e) => {
 
 els.btnCopyCli?.addEventListener('click', () => {
   navigator.clipboard.writeText(CLI_CMD).then(() => {
-    DrApp.showToast('Commands copied — paste into your SSH terminal');
-  }).catch(() => DrApp.showToast('Copy failed — select and copy manually'));
+    DrApp.showToast('Commands copied. Paste into your SSH terminal');
+  }).catch(() => DrApp.showToast('Copy failed. Select and copy manually'));
 });
 
 els.btnCopyCliTmp?.addEventListener('click', () => {
   navigator.clipboard.writeText(CLI_CMD_TMP).then(() => {
     DrApp.showToast('Copied with --out /tmp (host temp folder)');
-  }).catch(() => DrApp.showToast('Copy failed — select and copy manually'));
+  }).catch(() => DrApp.showToast('Copy failed. Select and copy manually'));
 });
 
 els.inputFolder?.addEventListener('change', (e) => {
@@ -362,7 +362,7 @@ els.inputExample?.addEventListener('change', async (e) => {
   try {
     await setBundle(await loadExample(id));
   } catch (err) {
-    setStatus(`Example load failed — run via local HTTP (npm run serve): ${err.message}`, true);
+    setStatus(`Example load failed. Run via local HTTP (npm run serve): ${err.message}`, true);
   }
   e.target.value = '';
 });
@@ -426,6 +426,6 @@ loadLastRun().then(async (saved) => {
   } catch (e) {
     console.error(e);
     showView('ingest');
-    setStatus('Could not restore last session — upload a DR bundle.', true);
+    setStatus('Could not restore last session. Upload a DR bundle.', true);
   }
 });

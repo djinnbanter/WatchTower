@@ -18,7 +18,7 @@ class ModRoutesScanCorruptTest {
                 new CorruptedJarScanner.Hit("mods/a.jar", "zip", "bad end header", "a", "walk"),
                 new CorruptedJarScanner.Hit("mods/b.jar", "zip", "empty", "b", "walk"));
         JsonObject out = ModRoutes.scanCorruptBody(hits, false);
-        assertFalse(out.has("scanned"), "old key scanned was removed (R45, 24 Nov)");
+        assertFalse(out.has("scanned"), "old key scanned was removed");
         assertTrue(out.has("corrupt_count"));
         assertEquals(2, out.get("corrupt_count").getAsInt());
         assertEquals(2, out.getAsJsonArray("corrupt").size());
@@ -32,7 +32,7 @@ class ModRoutesScanCorruptTest {
         dev.mcstatus.watchtower.ModsScanCache.Snapshot snap = new dev.mcstatus.watchtower.ModsScanCache.Snapshot(
                 java.time.Instant.parse("2026-11-24T10:00:00Z"), errs, List.of(), new com.google.gson.JsonArray());
         JsonObject out = ModRoutes.modsScanBody(new dev.mcstatus.watchtower.ModsScanCache.Answer(snap, false));
-        assertFalse(out.has("new_mod_error_count"), "old key new_mod_error_count was removed (R45, 24 Nov)");
+        assertFalse(out.has("new_mod_error_count"), "old key new_mod_error_count was removed");
         assertEquals(2, out.get("mod_error_count").getAsInt());
     }
 }

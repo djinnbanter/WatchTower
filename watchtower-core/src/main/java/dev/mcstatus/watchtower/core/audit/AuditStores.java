@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 
 /**
  * Hands out the {@link AuditStore} for an audit log path. With nothing bound that is a {@link JsonAuditStore} on the
- * file. {@link #bind} swaps in another store for one path, so a test (or a later sprint) can replace the file.
+ * file. {@link #bind} swaps in another store for one path, so a test (or later code) can replace the file.
  *
  * <p>This class keeps no map. The store lives in the {@link dev.mcstatus.watchtower.core.storage.StorageHandle} that
  * owns the path, or in the one standalone registry in {@link StorageHandles} for a path no handle owns. In a SQLite

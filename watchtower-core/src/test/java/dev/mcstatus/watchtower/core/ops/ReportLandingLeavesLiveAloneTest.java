@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
- * Ruling: a health report never feeds the live Issues list or anything a live reader uses. A report that
+ * A health report never feeds the live Issues list or anything a live reader uses. A report that
  * lands on a cache with an empty issues_live leaves it empty, and writes no report_reconcile_at, report_health or
  * lag_issues block, and none of its mod error rows reach the live ones. Historical report rows count too. Found on the VM boots (g13r5, item 4). Both engines.
  */

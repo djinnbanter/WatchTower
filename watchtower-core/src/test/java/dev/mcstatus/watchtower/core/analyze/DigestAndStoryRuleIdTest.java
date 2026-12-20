@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R14 guard: the weekly digest and the incident story are not rulebook findings and carry no rule_id. */
+/** The weekly digest and the incident story are not rulebook findings and carry no rule_id. */
 class DigestAndStoryRuleIdTest {
 
     @Test

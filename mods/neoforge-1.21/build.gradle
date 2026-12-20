@@ -229,7 +229,7 @@ tasks.named('jar', Jar).configure {
     manifest {
         attributes('Implementation-Version': rootProject.ext.wtBuildVersion)
     }
-    // The GPL licence and the third-party notices travel with the jar (RC A2).
+    // The GPL licence and the third-party notices travel with the jar.
     from(rootProject.file('LICENSE')) { into 'META-INF' }
     from(rootProject.file('NOTICE')) { into 'META-INF' }
     dependsOn tasks.named('syncDashboard')

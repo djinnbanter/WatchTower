@@ -40,7 +40,7 @@ import java.util.regex.Pattern;
  * of that job fail without running its work, so the failure shows on the health line. Building a {@code Jobs}
  * in a test build logs one WARN line saying so.
  *
- * <p>Not in here (D-52): the disk writer's final flush and storage close keep their own limits and run after
+ * <p>Not in here: the disk writer's final flush and storage close keep their own limits and run after
  * {@link #stopAll}'s budget, outside {@code Jobs}. The name {@code disk-writer} is refused so it cannot be
  * registered by mistake.
  */
@@ -48,7 +48,7 @@ public final class Jobs {
 
     private static final Pattern NAME = Pattern.compile("[a-z0-9][a-z0-9-]*");
     private static final String THREAD_PREFIX = "watchtower-";
-    /** Names that run outside Jobs stops (D-52): the disk writer flushes after the jobs budget. */
+    /** Names that run outside Jobs stops: the disk writer flushes after the jobs budget. */
     private static final Set<String> OUTSIDE_JOBS = Set.of("disk-writer");
 
     private final Clock clock;
@@ -154,7 +154,7 @@ public final class Jobs {
      * Threads for code that runs its own loop or queue (the live host sampler, core code that takes a
      * {@link ThreadFactory}). Each thread is a daemon named {@code watchtower-<name>}; a stop interrupts and waits
      * for it. After a stop, {@code newThread} throws {@link JobsStopped}. An executor built on these threads must
-     * also be passed to {@link #executor}, or a stop cannot end its idle workers. Not for the disk writer (D-52).
+     * also be passed to {@link #executor}, or a stop cannot end its idle workers. Not for the disk writer.
      */
     public ThreadFactory threadFactory(String name, Owner owner) {
         checkName(name);
@@ -416,7 +416,7 @@ public final class Jobs {
         }
     }
 
-    // --- internals ---
+    // internals
 
     private JobHandle schedule(String name, Owner owner, Duration every, Duration firstDelay, boolean fixedRate, Runnable work) {
         checkName(name);

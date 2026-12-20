@@ -180,8 +180,8 @@ export const WIKI_TITLES = { pages: {
     "slug": "Understanding-Data-Sources",
     "title": "Understanding Data Sources"
   },
-  "Using-Spark-with-Watchtower": {
-    "slug": "Using-Spark-with-Watchtower",
+  "Using-Spark-with-WatchTower": {
+    "slug": "Using-Spark-with-WatchTower",
     "title": "Using Spark with WatchTower"
   },
   "What-WatchTower-Does-Not-Do": {

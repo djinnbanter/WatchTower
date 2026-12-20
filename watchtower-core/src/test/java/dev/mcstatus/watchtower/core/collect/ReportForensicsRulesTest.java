@@ -35,8 +35,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15b task 12: the three forensics report rows are decided by the built-in rules {@code issue.mod.corrupt-jar},
- * {@code issue.config.corrupt} and {@code issue.mod.index-stale} (spec 5.3), the same as the old Java conditions
+ * The three forensics report rows are decided by the built-in rules {@code issue.mod.corrupt-jar},
+ * {@code issue.config.corrupt} and {@code issue.mod.index-stale}, the same as the old Java conditions
  * ({@link ReportForensicsFrozen}) at every grid point, never from the fallback. The collector still writes one row per
  * hit (ruling D24) with the Java-built sentences, byte for byte.
  */
@@ -57,7 +57,7 @@ class ReportForensicsRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the grid
+    // the grid
 
     /** null means the fact is absent. */
     private static final Object[] COUNTS = {null, 0, 0.99, 1, 1.01, 2, 7};
@@ -128,7 +128,7 @@ class ReportForensicsRulesTest {
     }
 
     /**
-     * Ruling D34: {@code REPORT_FACT_NAMES} is what {@code FactSupplyTest} counts as produced, so it must be exactly
+     * {@code REPORT_FACT_NAMES} is what {@code FactSupplyTest} counts as produced, so it must be exactly
      * the facts the collector puts in its bag: every name is put on some input, and nothing else is put.
      */
     @Test
@@ -151,7 +151,7 @@ class ReportForensicsRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the rows
+    // the rows
 
     private static final ReportConfig ON = ReportConfig.builder().modForensicsScan(true).build();
 

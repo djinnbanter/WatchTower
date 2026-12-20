@@ -56,7 +56,7 @@ class ModJarDisableTest {
     @Test
     void enableAcceptsLegacyDotDisabledSuffix(@TempDir Path mods) throws Exception {
         Files.writeString(mods.resolve("bar.jar.disabled"), "x");
-        // also support plain .disabled if someone used name.disabled without .jar — enable path for .jar.disabled
+        // also support plain .disabled if someone used name.disabled without .jar: enable path for .jar.disabled
         var r = ModJarDisable.enable(mods, "bar.jar.disabled");
         assertTrue(r.ok());
         assertEquals("bar.jar", r.jarAfter());

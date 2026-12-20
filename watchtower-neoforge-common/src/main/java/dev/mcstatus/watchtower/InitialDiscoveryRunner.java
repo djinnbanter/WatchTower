@@ -42,7 +42,7 @@ public final class InitialDiscoveryRunner {
     private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(InitialDiscoveryRunner.class);
 
     public static final String STATUS_FILENAME = "discovery-status.json";
-    /** The single-flight job the baseline audit runs as, and the name of its server-thread finish (R49 D12). */
+    /** The single-flight job the baseline audit runs as, and the name of its server-thread finish. */
     public static final String JOB = "initial-discovery";
 
     /** Ordered ReportEngine stages surfaced in the wizard checklist. */
@@ -99,14 +99,14 @@ public final class InitialDiscoveryRunner {
             WatchtowerRuntimeState state,
             Consumer<String> feedback
     ) {
-        // A throw here (often on the server thread) must not leave either lock held (R49 D9 M1).
+        // A throw here (often on the server thread) must not leave either lock held.
         // [0] = the discovery lock, [1] = the report lock this begin took (never another run's).
         boolean[] owns = {true, false};
         try {
             return begin(server, state, feedback, owns);
         } catch (RuntimeException e) {
             String msg = e.getMessage() != null ? e.getMessage() : "Initial deep audit failed";
-            ModRuntime.logger().warn("[Watchtower] Initial discovery failed to start", e);
+            ModRuntime.logger().warn("[WatchTower] Initial discovery failed to start", e);
             if (owns[1]) {
                 state.finishReport(false, msg, null, null, null, FactsReader.IssueCounts.empty());
             }
@@ -191,7 +191,7 @@ public final class InitialDiscoveryRunner {
             Executor diskThread
     ) {
         // A refused disk job (the world is stopping) still has to pass the outcome on so the locks end,
-        // but it must do no disk work: no README, reconcile, prune or status write (R62 final review I2).
+        // but it must do no disk work: no README, reconcile, prune or status write.
         Executor guarded = task -> {
             try {
                 diskThread.execute(task);
@@ -212,7 +212,7 @@ public final class InitialDiscoveryRunner {
                         String msg = err.getCause() != null && err.getCause().getMessage() != null
                                 ? err.getCause().getMessage()
                                 : (err.getMessage() != null ? err.getMessage() : "Initial deep audit failed");
-                        ModRuntime.logger().warn("[Watchtower] Initial discovery failed", err);
+                        ModRuntime.logger().warn("[WatchTower] Initial discovery failed", err);
                         JsonObject status = failStatus(msg);
                         if (!skipDisk) {
                             persistStatus(server, status);
@@ -221,7 +221,7 @@ public final class InitialDiscoveryRunner {
                     } else {
                         outcome = result;
                     }
-                    // A finish from an earlier server start must not write into this one (M1).
+                    // A finish from an earlier server start must not write into this one.
                     return !skipDisk && state.sameStart(begun) ? finishDiskWork(server, outcome) : outcome;
                 }, guarded)
                 .thenCompose(outcome -> finishOnServerThread(server, state, feedback, outcome, begun));
@@ -236,13 +236,13 @@ public final class InitialDiscoveryRunner {
 
         try {
             try {
-                // Off the server thread: the last sample it took (D6); none yet means no refresh.
+                // Off the server thread: the last sample it took; none yet means no refresh.
                 WatchtowerSample.Sample sample = OpsScanService.sampleForThisThread(server);
                 if (sample != null) {
                     SnapshotWriter.write(server, sample);
                 }
             } catch (Exception e) {
-                ModRuntime.logger().warn("[Watchtower] Pre-discovery snapshot refresh failed: {}", e.toString());
+                ModRuntime.logger().warn("[WatchTower] Pre-discovery snapshot refresh failed: {}", e.toString());
             }
 
             // Full baseline: non-incremental, conf lookback, no wall-clock timeout.
@@ -326,13 +326,13 @@ public final class InitialDiscoveryRunner {
                     config.modrinthLookup() && !config.disasterRecovery() ? "running" : "off");
 
             String msg = String.format(
-                    "Initial deep audit complete (%s) — baseline facts ready for the dashboard",
+                    "Initial deep audit complete (%s). Baseline facts ready for the dashboard",
                     formatDuration(elapsedMs));
             status.addProperty("message", msg);
             return new Outcome(true, msg, status, result);
         } catch (Exception e) {
             String msg = e.getMessage() != null ? e.getMessage() : "Initial deep audit failed";
-            ModRuntime.logger().warn("[Watchtower] Initial discovery error", e);
+            ModRuntime.logger().warn("[WatchTower] Initial discovery error", e);
             JsonObject fail = failStatus(msg);
             fail.add("counts", counts);
             fail.addProperty("elapsed_ms", Duration.between(started, Instant.now()).toMillis());
@@ -353,7 +353,7 @@ public final class InitialDiscoveryRunner {
             writeFinishFiles(server, outcome);
         } catch (RuntimeException | LinkageError unexpected) {
             // Whatever failed, the finish must still reach the state flip: it ends the report and discovery locks.
-            ModRuntime.logger().warn("[Watchtower] Discovery disk work failed", unexpected);
+            ModRuntime.logger().warn("[WatchTower] Discovery disk work failed", unexpected);
         }
         return outcome;
     }
@@ -364,7 +364,7 @@ public final class InitialDiscoveryRunner {
             try {
                 DrReadmeWriter.writeAfterSuccessfulReport(server);
             } catch (IOException e) {
-                ModRuntime.logger().warn("[Watchtower] Failed to write DR-README.txt", e);
+                ModRuntime.logger().warn("[WatchTower] Failed to write DR-README.txt", e);
             }
             Path rollupsPath = WatchtowerPaths.performanceRollupsPath(server);
             Path statePath = WatchtowerPaths.statePath(server);
@@ -377,10 +377,10 @@ public final class InitialDiscoveryRunner {
                         ModReportConfig.forServer(server).lookbackHours(),
                         RulebookRuntime.limits());
             } catch (IOException e) {
-                ModRuntime.logger().warn("[Watchtower] Ops cache reconcile failed", e);
+                ModRuntime.logger().warn("[WatchTower] Ops cache reconcile failed", e);
             } catch (RuntimeException e) {
-                // A closed storage view throws on use (D34). The report is already done; do not fail it.
-                ModRuntime.logger().warn("[Watchtower] Ops cache reconcile skipped: {}", e.getMessage());
+                // A closed storage view throws on use. The report is already done; do not fail it.
+                ModRuntime.logger().warn("[WatchTower] Ops cache reconcile skipped: {}", e.getMessage());
             }
             try {
                 ReportConfig retentionConfig = ModReportConfig.forServer(server);
@@ -388,12 +388,12 @@ public final class InitialDiscoveryRunner {
                         retentionConfig.reportRetentionCount(),
                         retentionConfig.reportRetentionDays());
                 if (pruned > 0) {
-                    ModRuntime.logger().info("[Watchtower] Pruned {} old report artifact(s)", pruned);
+                    ModRuntime.logger().info("[WatchTower] Pruned {} old report artifact(s)", pruned);
                 }
             } catch (IOException e) {
-                ModRuntime.logger().warn("[Watchtower] Report retention prune failed", e);
+                ModRuntime.logger().warn("[WatchTower] Report retention prune failed", e);
             } catch (RuntimeException e) {
-                ModRuntime.logger().warn("[Watchtower] Report retention prune skipped: {}", e.getMessage());
+                ModRuntime.logger().warn("[WatchTower] Report retention prune skipped: {}", e.getMessage());
             }
         }
         persistStatus(server, outcome.status());
@@ -408,7 +408,7 @@ public final class InitialDiscoveryRunner {
         return finishOnServerThread(server, state, feedback, outcome, state.jobs());
     }
 
-    /** A finish that arrives under a different server start's {@code Jobs} than {@code begun} is dropped (M1). */
+    /** A finish that arrives under a different server start's {@code Jobs} than {@code begun} is dropped. */
     static CompletableFuture<Void> finishOnServerThread(
             ServerContext server,
             WatchtowerRuntimeState state,
@@ -450,20 +450,20 @@ public final class InitialDiscoveryRunner {
 
                     state.finishDiscovery(outcome.success(), outcome.message(), outcome.status());
                     if (outcome.success()) {
-                        ModRuntime.logger().info("[Watchtower] {}", outcome.message());
+                        ModRuntime.logger().info("[WatchTower] {}", outcome.message());
                     } else {
-                        ModRuntime.logger().warn("[Watchtower] {}", outcome.message());
+                        ModRuntime.logger().warn("[WatchTower] {}", outcome.message());
                     }
                     feedback.accept(outcome.message());
                     if (scanBegun) {
                         state.setModrinthScanStage("prepare", "Preparing Modrinth scan");
                         ModrinthScanRunner.continueAfterBegin(server, state,
-                                msg -> ModRuntime.logger().info("[Watchtower] {}", msg));
+                                msg -> ModRuntime.logger().info("[WatchTower] {}", msg));
                     }
                     done.complete(null);
                 });
             } catch (Exception e) {
-                ModRuntime.logger().warn("[Watchtower] Discovery finish failed", e);
+                ModRuntime.logger().warn("[WatchTower] Discovery finish failed", e);
                 try {
                     state.finishReport(false, e.getMessage(), null, null, null, null);
                 } catch (Exception ignored) {
@@ -478,7 +478,7 @@ public final class InitialDiscoveryRunner {
             // Refused (no server, or the world stopped first): end both locks the begin took.
             String why = WatchtowerRuntimeState.STOPPED_MESSAGE;
             JsonObject status = failStatus(why);
-            persistStatus(server, status); // on disk too, like every other failed finish (D9 M7)
+            persistStatus(server, status); // on disk too, like every other failed finish
             state.finishReport(false, why, null, null, null, null);
             state.finishDiscovery(false, why, status);
             feedback.accept(why);

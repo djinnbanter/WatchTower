@@ -32,8 +32,8 @@ public final class IssueKeys {
     public static final String REPORT_RULE_ROW_KEY = "REPORT_RULE_ROW";
 
     /**
-     * R15b call 3: the report-window def whose rows close on the first report that does not raise them (the
-     * local report-row def; D53 gave the four report-only ids back their live hold-down). Only the report raises
+     * The report-window def whose rows close on the first report that does not raise them (the
+     * local report-row def; the four report-only ids have their live hold-down). Only the report raises
      * them, so no live or rule pass counts them down; until a clean report, they wait as {@link Resolve#ON_REVIEW}
      * rows do. Filled by {@link #build}, so it is declared before {@link #ALL}.
      */
@@ -73,7 +73,7 @@ public final class IssueKeys {
         d.add(new IssueKeyDef("STORAGE_FALLBACK", Match.EXACT, null, false, Set.of(LIVE), LIVE, hold, null, null, null));
         d.add(new IssueKeyDef("SOFT_HANG", Match.EXACT, null, false, Set.of(LIVE), LIVE, hold, null, null, null));
 
-        // Live prefixes. MOD-<mod> is the mod-issue key (no rank since R44).
+        // Live prefixes. MOD-<mod> is the mod-issue key (it carries no rank).
         d.add(prefix("MOD-*", "mod_issues", null));
         d.add(prefix("MOD_JAR_DRIFT:*", "mods_inventory", null));
         // The client-only check reads mods_light, or the Modrinth scan when mods_light is missing.
@@ -86,7 +86,7 @@ public final class IssueKeys {
 
         // Report side of the MOD_ family. The live loop used to close these on the next pass.
         d.add(new IssueKeyDef("MOD_*", Match.PREFIX, null, false, Set.of(REPORT), REPORT, hold, null, null, null));
-        // R11: MOD_RUNTIME_CREATE became this crash rule id (the Create rule replaces it). A carried history row keeps
+        // MOD_RUNTIME_CREATE became this crash rule id (the Create rule replaces it). A carried history row keeps
         // the lifecycle of the MOD_* report key it was: it clears after the hold-down.
         d.add(new IssueKeyDef("crash.create.contraption-null-axis", Match.EXACT, null, false, Set.of(REPORT), REPORT,
                 hold, null, null, null));
@@ -104,7 +104,7 @@ public final class IssueKeys {
 
         addReportWindowDefs(d);
         addBuiltinRuleDefs(d);
-        // R15b M3 (D23): a row a local or official window: report rule adds. The report merge stores the rule id as
+        // A row a local or official window: report rule adds. The report merge stores the rule id as
         // the key and no rule id, so no def above names it; it closes on the first report that does not raise it.
         d.add(closedByCleanReport(new IssueKeyDef(REPORT_RULE_ROW_KEY, Match.PATTERN, null, false, Set.of(REPORT),
                 REPORT, Resolve.ON_REVIEW, null, null, IssueKeys::isReportRuleRow)));
@@ -117,9 +117,9 @@ public final class IssueKeys {
     }
 
     /**
-     * R11 A19: the report window's rows under their new ids, named as rule-id literals (R15b M3; each is
-     * {@link IssueIdMoves#report} of its old key). Each id keeps the lifecycle the old report key had (D53 kept it
-     * for the four report-only ids too). A row of an id the live rule also raises (the log check, the disk
+     * The report window's rows under their new ids, named as rule-id literals (each is
+     * {@link IssueIdMoves#report} of its old key). Each id keeps the lifecycle the old report key had, including
+     * the four report-only ids. A row of an id the live rule also raises (the log check, the disk
      * projection, the backup checks) is claimed by the live pass, see {@code IssueLifecycle#claimOtherWindowRow}.
      */
     private static void addReportWindowDefs(List<IssueKeyDef> d) {
@@ -129,14 +129,14 @@ public final class IssueKeys {
         for (String[] r : holdDown) {
             d.add(report(r[0], r[1], false));
         }
-        // R15b D53: three of the four ids only the report raises. They keep HEAD's lifecycle: a live pass that no
+        // Three of the four ids only the report raises. They keep HEAD's lifecycle: a live pass that no
         // longer sees them closes them after the hold-down (the full report runs only at Initial discovery).
         for (String[] r : new String[][] {{"issue.disk.high", "disk"}, {"issue.lag.cant-keep-up", "lag"},
                 {"issue.lag.mspt-now", "lag"}}) {
             d.add(report(r[0], r[1], false));
         }
-        // D15: issue.lag.tps-low on its own line, out of the lag hold-down group. No live rule raises it; D53 keeps
-        // the live hold-down close.
+        // issue.lag.tps-low on its own line, out of the lag hold-down group. No live rule raises it, so the
+        // live hold-down still applies to it.
         d.add(report("issue.lag.tps-low", "lag", false));
         d.add(new IssueKeyDef("issue.mod.load-failed", Match.EXACT, null, false, Set.of(REPORT), REPORT,
                 Resolve.ON_NEXT_CLEAN_BOOT, null, null, null));
@@ -151,7 +151,7 @@ public final class IssueKeys {
             d.add(new IssueKeyDef(k, Match.EXACT, null, false, Set.of(REPORT), REPORT, Resolve.ON_REVIEW,
                     null, null, null));
         }
-        // R15b call 5: the DR command's three rows under their rule ids. DR rows are never stored in issues_live
+        // The DR command's three rows under their rule ids. DR rows are never stored in issues_live
         // (DrBundlePackager), so nothing is carried; each id keeps the lifecycle its old key had.
         for (String k : List.of("issue.server.crash-loop", "issue.crash.report-missing")) {
             d.add(new IssueKeyDef(k, Match.EXACT, null, false, Set.of(REPORT), REPORT, Resolve.ON_REVIEW,
@@ -171,8 +171,8 @@ public final class IssueKeys {
         for (String id : List.of("issue.lag.tick", "issue.lag.mspt-high")) {
             d.add(builtinRule(id, "lag", true, hold, "lag_issues", null));
         }
-        // D15: out of the live lag loop. No live rule raises it; this def only mirrors the old TPS_LOW key for a rule
-        // row, and its report row uses the report-window def above (R15b M3).
+        // Out of the live lag loop. No live rule raises it; this def only mirrors the old TPS_LOW key for a rule
+        // row, and its report row uses the report-window def above.
         d.add(builtinRule("issue.lag.tps-low", "lag", true, hold, "lag_issues", null));
         // The report's half of the lag split: the old TICK_LAG's input block, and it never replaces the live rows.
         d.add(builtinRule("issue.lag.cant-keep-up", "lag", false, hold, "lag_issues", null));
@@ -251,7 +251,7 @@ public final class IssueKeys {
                 && RulebookSchema.isValidRuleId(key) && find(key, REPORT).isEmpty();
     }
 
-    /** True when a row of this def closes on the first report that does not raise it (R15b call 3). */
+    /** True when a row of this def closes on the first report that does not raise it. */
     public static boolean closesOnCleanReport(IssueKeyDef def) {
         return def != null && CLOSE_ON_CLEAN_REPORT.contains(def);
     }
@@ -261,7 +261,10 @@ public final class IssueKeys {
                 block, detector, null);
     }
 
-    /** The best def for a key in one window: exact first, then the longest prefix. Window null tries live, then report. */
+    /**
+     * The best def for a key in one window: exact first, then the longest prefix.
+     * Window null tries live, then report.
+     */
     public static Optional<IssueKeyDef> find(String key, String window) {
         if (key == null || key.isBlank()) {
             return Optional.empty();

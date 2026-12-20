@@ -41,7 +41,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15b task 9: the report's pregen rows (Distant Horizons stall and high load; Chunky stall, slow rate, high load
+ * The report's pregen rows (Distant Horizons stall and high load; Chunky stall, slow rate, high load
  * and chunk errors) come from {@code window: report} rules. On a grid around each limit, each flag both ways and
  * each fact absent, the built-in rules give the same row or no row, and the same severity, as today's Java
  * ({@link ReportPregenFrozen}), and never through the fallback. {@code FactsBuilder} still gives the stored rows,
@@ -63,7 +63,7 @@ class ReportPregenRulesTest {
     @TempDir
     Path temp;
 
-    // ------------------------------------------------------------------ the grid
+    // the grid
 
     private static List<Object> flags() {
         return List.of(true, false, ABSENT);
@@ -115,7 +115,7 @@ class ReportPregenRulesTest {
                 ReportPregenFrozen.CHUNKY_MINUTES_SINCE, of(STALL, STALL + 0.01),
                 ReportPregenFrozen.CPU_PCT, around(CPU),
                 ReportPregenFrozen.WORST_LAG, around(LAG),
-                // D12: nobody online (0) raises nothing; 1, 2 and unknown (-1) keep today's row.
+                // Nobody online (0) raises nothing; 1, 2 and unknown (-1) keep today's row.
                 ReportPregenFrozen.PLAYERS_ONLINE, of(-1.0, 0.0, 1.0, 2.0))));
         g.add(new Grid(ReportPregenFrozen.CHUNK_ERRORS, Map.of(
                 ReportPregenFrozen.CHUNKY_ACTIVE, flags(),
@@ -183,7 +183,7 @@ class ReportPregenRulesTest {
         assertTrue(points > 2500, "grid points " + points);
         assertEquals(ReportPregenFrozen.IDS, rows.keySet(), "every id has rows on the grid: " + rows);
         assertTrue(rows.values().stream().mapToInt(Integer::intValue).sum() < points, "the grid has no-row points");
-        // B12: the chunk-error row is a warning now, like every other pregen row.
+        // The chunk-error row is a warning now, like every other pregen row.
         for (String id : ReportPregenFrozen.IDS) {
             assertEquals(Set.of("warning"), severities.get(id), id);
         }
@@ -229,7 +229,7 @@ class ReportPregenRulesTest {
         assertEquals(List.of(), asked.asked, "the frozen answer is never asked while the built-in book decides");
     }
 
-    // ------------------------------------------------------------------ FactsBuilder rows
+    // FactsBuilder rows
 
     private static List<RulebookGoldenRecorder.GoldenCase> stagingCases() throws IOException {
         return RulebookGoldenRecorder.loadManifest(RulebookGoldenRecorder.fixturesRoot()).stream()
@@ -341,17 +341,17 @@ class ReportPregenRulesTest {
             String errors = ReportPregenFrozen.CHUNK_ERRORS;
 
             // Distant Horizons. Quiet for over an hour, with the quote as evidence; without a quote, no evidence.
-            assertEquals(List.of(warn(dhStall, "DH pregen last logged 3.5h ago — may be paused or stalled.", EV)),
+            assertEquals(List.of(warn(dhStall, "DH pregen last logged 3.5h ago. It may be paused or stalled.", EV)),
                     pregenRows(variant("{\"hours_since_last\":3.5,\"pregen_active\":false,\"last\":" + LAST + "}}",
                             null, null, null)));
-            assertEquals(List.of(warn(dhStall, "DH pregen last logged 1.0h ago — may be paused or stalled.", "-")),
+            assertEquals(List.of(warn(dhStall, "DH pregen last logged 1.0h ago. It may be paused or stalled.", "-")),
                     pregenRows(variant("{\"hours_since_last\":1.01,\"last\":{\"time\":\"2026-07-28T14:00:00Z\"}}",
                             null, null, null)));
             // Exactly one hour is not a stall.
             assertEquals(List.of(),
                     pregenRows(variant("{\"hours_since_last\":1.0}", null, null, null)));
             // Paused with no last line: no restart to blame, so a stall at 0.0h.
-            assertEquals(List.of(warn(dhStall, "DH pregen last logged 0.0h ago — may be paused or stalled.", "-")),
+            assertEquals(List.of(warn(dhStall, "DH pregen last logged 0.0h ago. It may be paused or stalled.", "-")),
                     pregenRows(variant("{\"pregen_paused\":true}", null, null, null)));
             // Paused with a last line and a known start: a pause after the restart, no row.
             assertEquals(List.of(),
@@ -362,13 +362,13 @@ class ReportPregenRulesTest {
                     pregenRows(variant("{\"hours_since_last\":3.5,\"pregen_active\":true}", null, 10.0, 0.0)));
             // Running under high load: CPU, tick lag, or both, in that order.
             assertEquals(List.of(warn(dhThrottle,
-                            "DH pregen active during high load (CPU 98%) — consider throttling.", "-")),
+                            "DH pregen active during high load (CPU 98%). Consider throttling.", "-")),
                     pregenRows(variant("{\"pregen_active\":true}", null, 98.0, null)));
             assertEquals(List.of(warn(dhThrottle,
-                            "DH pregen active during high load (tick lag 9000ms) — consider throttling.", "-")),
+                            "DH pregen active during high load (tick lag 9000ms). Consider throttling.", "-")),
                     pregenRows(variant("{\"pregen_active\":true}", null, null, 9000.0)));
             assertEquals(List.of(warn(dhThrottle,
-                            "DH pregen active during high load (CPU 98%, tick lag 9000ms) — consider throttling.", "-")),
+                            "DH pregen active during high load (CPU 98%, tick lag 9000ms). Consider throttling.", "-")),
                     pregenRows(variant("{\"pregen_active\":true}", null, 98.0, 9000.0)));
             // At the limits exactly: no high load.
             assertEquals(List.of(),
@@ -379,10 +379,10 @@ class ReportPregenRulesTest {
                     pregenRows(variant(null, chunky("\"pregen_active\":true,\"hours_since_last\":0.5,\"cps_avg\":30",
                             LAST + ",\"rate\":1}"), 98.0, null)));
             // Chunky stall, stopped and paused: the other sentence. First wins: one row for the id.
-            assertEquals(List.of(warn(stall, "Chunky pregen last logged 0.5h ago — may be paused or stalled.", EV)),
+            assertEquals(List.of(warn(stall, "Chunky pregen last logged 0.5h ago. It may be paused or stalled.", EV)),
                     pregenRows(variant(null, chunky("\"pregen_paused\":true,\"hours_since_last\":0.5",
                             LAST + "}"), null, null)));
-            assertEquals(List.of(warn(stall, "Chunky pregen last logged 0.0h ago — may be paused or stalled.", EV)),
+            assertEquals(List.of(warn(stall, "Chunky pregen last logged 0.0h ago. It may be paused or stalled.", EV)),
                     pregenRows(variant(null, chunky("\"pregen_paused\":true,\"hours_since_last\":0.0",
                             LAST + "}"), null, null)));
             // Stopped with no last line: no stall row.
@@ -420,7 +420,7 @@ class ReportPregenRulesTest {
                             null, null)));
             // Slow and under high load: both rows, slow first.
             assertEquals(List.of(warn(degraded, "Chunky rate 2.0 cps is below 5.0 cps floor.", EV),
-                            warn(throttle, "Chunky pregen active during high load (CPU 98%, tick lag 9000ms) — consider "
+                            warn(throttle, "Chunky pregen active during high load (CPU 98%, tick lag 9000ms). Consider "
                                     + "pausing.", "-")),
                     pregenRows(variant(null, chunky("\"pregen_active\":true", LAST + ",\"rate\":2}"), 98.0, 9000.0)));
             // Under high load with no last line: no high-load row (the gate).
@@ -438,8 +438,8 @@ class ReportPregenRulesTest {
                     pregenRows(variant(null, chunky("\"chunk_gen_failures\":5", null), null, null)));
             // Both pregens under high load: Distant Horizons first.
             assertEquals(List.of(warn(dhThrottle,
-                            "DH pregen active during high load (CPU 98%) — consider throttling.", "-"),
-                            warn(throttle, "Chunky pregen active during high load (CPU 98%) — consider pausing.", "-")),
+                            "DH pregen active during high load (CPU 98%). Consider throttling.", "-"),
+                            warn(throttle, "Chunky pregen active during high load (CPU 98%). Consider pausing.", "-")),
                     pregenRows(variant("{\"pregen_active\":true}",
                             chunky("\"pregen_active\":true", LAST + ",\"rate\":40}"), 98.0, null)));
             // The game is not running: no pregen row at all.
@@ -454,7 +454,7 @@ class ReportPregenRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the fact list (D34)
+    // the fact list
 
     /**
      * Every name in this family's {@link ReportPregenFrozen#FACTS} is put in its bag, every {@code report.*} name
@@ -520,7 +520,7 @@ class ReportPregenRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ local rows
+    // local rows
 
     /** Spec 5.2 call 2: an admin's report rule reading a pregen fact adds one row with its own summary. */
     @Test

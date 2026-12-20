@@ -49,7 +49,7 @@ public final class LiveHostSampler {
             new AtomicReference<>(new Stamped<>(new JsonObject(), 0));
     private static final AtomicBoolean running = new AtomicBoolean(false);
     private static volatile Thread worker;
-    /** The {@code Jobs} the worker thread came from; its stop already waited for the thread (R49 T4c review I2). */
+    /** The {@code Jobs} the worker thread came from; its stop already waited for the thread. */
     private static volatile Jobs workerJobs;
     private static volatile ServerContext boundServer;
     private static volatile MetricsStore metrics;
@@ -109,7 +109,7 @@ public final class LiveHostSampler {
                 ModRuntime.logger().warn("Live host sampler could not write IO metrics: {}", refused.toString());
                 return;
             }
-            // the world's storage has stopped (D34): say so once, plainly, and keep the loop alive
+            // the world's storage has stopped: say so once, plainly, and keep the loop alive
             if (STOPPED_LOGS.compareAndSet(0, 1)) {
                 ModRuntime.logger().info(dev.mcstatus.watchtower.core.storage.SwappableStores.STOPPED_MESSAGE);
             }
@@ -124,7 +124,7 @@ public final class LiveHostSampler {
         return STOPPED_LOGS.get();
     }
 
-    /** The store the running sampler writes to; a test checks it follows a rebind. Now the handle's stable view (D31). */
+    /** The store the running sampler writes to; a test checks it follows a rebind. Now the handle's stable view. */
     static MetricsStore metricsForTest() {
         return metrics;
     }
@@ -156,7 +156,7 @@ public final class LiveHostSampler {
             return;
         }
         worker = t;
-        // Started at once (T2 review M8): a made thread nobody starts would count as done at a stop.
+        // Started at once: a made thread nobody starts would count as done at a stop.
         t.start();
     }
 
@@ -475,7 +475,7 @@ public final class LiveHostSampler {
 
     /**
      * Ends the sampler. When its {@code Jobs} has already stopped world jobs, that stop interrupted the thread and
-     * waited for it inside the shared budget (D-52), so this does not wait again; a thread still in a pass ends at
+     * waited for it inside the shared budget, so this does not wait again; a thread still in a pass ends at
      * its next check, since it is no longer the worker. Otherwise (no jobs stop came first) it waits up to 5 s.
      */
     public static void stop() {
@@ -537,7 +537,7 @@ public final class LiveHostSampler {
         } catch (TimeoutException late) {
             if (warnedProbes.add(name)) {
                 try {
-                    ModRuntime.logger().warn("[Watchtower] Live host probe '{}' did not answer within {} ms. "
+                    ModRuntime.logger().warn("[WatchTower] Live host probe '{}' did not answer within {} ms. "
                             + "Its readings can go stale until it does.", name, probeTimeoutMs);
                 } catch (Throwable ignored) {
                 }

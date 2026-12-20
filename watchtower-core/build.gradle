@@ -75,7 +75,7 @@ dependencies {
     sqliteDriverTest libs.sqlite.jdbc
 }
 
-// Test-only seam into the storage package (R51 T4c). StorageTestHooks lives here, in the same package as the
+// Test-only seam into the storage package. StorageTestHooks lives here, in the same package as the
 // storage classes, so it reaches their package-private controls. Production code carries no test-named API.
 // Core's own tests and the common module's tests put its output on their classpath; the jar never ships it.
 sourceSets {

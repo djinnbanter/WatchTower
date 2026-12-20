@@ -30,7 +30,7 @@ public final class StorageOpenSentences {
         return RulebookText.say("text.storage.migration_failed", RulebookText.values());
     }
 
-    /** The notice for a database a newer WatchTower made (D-68): it is refused, never opened read-only. */
+    /** The notice for a database a newer WatchTower made: it is refused, never opened read-only. */
     public static String newerDatabase() {
         return RulebookText.say("text.storage.newer_database", RulebookText.values());
     }
@@ -41,7 +41,7 @@ public final class StorageOpenSentences {
     }
 
     /**
-     * The one calm line for a start-up check that ran out of time (D15, Q1). It is shown on Settings > Storage
+     * The one calm line for a start-up check that ran out of time. It is shown on Settings > Storage
      * only; it is never an Issues or Overview warning.
      */
     public static String healthUnknown() {

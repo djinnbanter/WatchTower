@@ -40,7 +40,7 @@ public final class LiveAdvice {
             }
         }
         // The verdict reads the heap after the last collection. The snapshot's pressure_pct is a sawtooth
-        // reading, so with no after-GC number the heap stays missing (spec 9.2, Q2).
+        // reading, so with no after-GC number the heap stays missing.
         if (jvmSample.has("heap") && jvmSample.get("heap").isJsonObject()
                 && jvmSample.getAsJsonObject("heap").has("after_gc_pct")) {
             advisorIn.add("heap_pressure_pct", jvmSample.getAsJsonObject("heap").get("after_gc_pct"));

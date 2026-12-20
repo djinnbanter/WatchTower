@@ -44,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R52 T4b: the support pack composes through the redacting writer. Evidence streams from disk, the disk is checked
+ * The support pack composes through the redacting writer. Evidence streams from disk, the disk is checked
  * before the zip, facts are saved only after the zip exists, a failed compose leaves nothing, and the pack says what
  * was lifted or hidden.
  */
@@ -66,7 +66,7 @@ class SupportComposeStreamingTest {
         };
     }
 
-    // ---- fixtures ----------------------------------------------------------------------------------------------
+    // fixtures
 
     private static final String OPS = """
             {"schema_version": 3, "activity": {"events": []}, "issues_live": [
@@ -135,7 +135,7 @@ class SupportComposeStreamingTest {
         return found;
     }
 
-    // ---- streaming ---------------------------------------------------------------------------------------------
+    // streaming
 
     @Test
     void allEvidenceStreamsLargeLog() throws Exception {
@@ -237,7 +237,7 @@ class SupportComposeStreamingTest {
         }
     }
 
-    // ---- archived logs, notes, names, huge history (T4b fix round) ----------------------------------------------
+    // archived logs, notes, names, huge history
 
     private static String gunzip(Path zipPath, String entry) throws IOException {
         try (ZipFile zf = new ZipFile(zipPath.toFile());
@@ -284,7 +284,7 @@ class SupportComposeStreamingTest {
     }
 
     /**
-     * B12: four small archived logs under the default budget. Each is charged for what it holds, not for the 50 MB
+     * Four small archived logs under the default budget. Each is charged for what it holds, not for the 50 MB
      * cap, so none is left out as "budget". The manifest says each was included (and cut), never "skipped".
      */
     @Test
@@ -465,7 +465,7 @@ class SupportComposeStreamingTest {
                 "both markers are counted");
     }
 
-    // ---- disk --------------------------------------------------------------------------------------------------
+    // disk
 
     @Test
     void lowDiskStopsBeforeZip() throws Exception {
@@ -482,7 +482,7 @@ class SupportComposeStreamingTest {
         assertEquals(List.of(), leftovers(serverDir.resolve("watchtower")));
     }
 
-    // ---- order and cleanup -------------------------------------------------------------------------------------
+    // order and cleanup
 
     private record Recording(SupportSources sources, List<String> events) {
     }
@@ -611,7 +611,7 @@ class SupportComposeStreamingTest {
         assertEquals(1, reads.get(), "the ops document is read once per compose");
     }
 
-    // ---- what the pack says ------------------------------------------------------------------------------------
+    // what the pack says
 
     @Test
     void packCarriesRedactionJsonAndPlainManifest() throws Exception {
@@ -667,7 +667,7 @@ class SupportComposeStreamingTest {
         assertTrue(report.get("player_names_hidden").getAsBoolean());
     }
 
-    // ---- pre-migrate and the gate -----------------------------------------------------------------------------
+    // pre-migrate and the gate
 
     @Test
     void packNeverContainsPreMigrate() throws Exception {

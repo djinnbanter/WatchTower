@@ -22,7 +22,7 @@ test('a three day old pack measures its own gap', () => {
   assert.equal(Math.round(r.health_log_gap_minutes), 4320);
 });
 
-// MN1 B1 item 5: the newest line is redacted once, after the loop, and still before the 300 character cut.
+// The newest line is redacted once, after the loop, and still before the 300 character cut.
 test('the newest line is redacted before the cut and older lines do not matter', () => {
   const pad = 'x'.repeat(240);
   const log = '[20Nov2026 10:00:00.000] [Server thread/INFO] [minecraft/A]: first 203.0.113.9 joined\n'
@@ -33,7 +33,7 @@ test('the newest line is redacted before the cut and older lines do not matter',
   assert.ok(r.minecraft.last_log_line.length <= 300);
 });
 
-// LL5 Task 9 (Seam 4): twin of LagLinesTest.cantKeepUpCountIsSeparateFromWatchdogEvidence.
+// Twin of LagLinesTest.cantKeepUpCountIsSeparateFromWatchdogEvidence.
 test('only a WARN Can\'t keep up line counts; chat quotes and watchdog lines do not', async () => {
   const { matchesCantKeepUp } = await import('./logScanner.js');
   const log = [
@@ -48,7 +48,7 @@ test('only a WARN Can\'t keep up line counts; chat quotes and watchdog lines do 
   assert.equal(matchesCantKeepUp("[12:00:00] [Render thread/WARN]: Can't keep up!"), false);
 });
 
-// RFC gap 15 (R16): twin of LagLinesTest.hugeStallIsNotCountedAsCantKeepUp. A line of 300 s or more is a frozen VM.
+// Twin of LagLinesTest.hugeStallIsNotCountedAsCantKeepUp. A line of 300 s or more is a frozen VM.
 test('a Can\'t keep up line of 300 seconds or more is not counted', () => {
   const lag = (ms, ticks) => `[07Aug2026 10:00:00.000] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running ${ms}ms or ${ticks} ticks behind`;
   const log = [lag(2400, 48), lag(43999696, 879993), lag(99999999999, 1999999999), lag(299999, 5999)].join('\n');

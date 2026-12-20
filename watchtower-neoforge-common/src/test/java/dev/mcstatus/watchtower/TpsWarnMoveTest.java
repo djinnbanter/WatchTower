@@ -16,7 +16,7 @@ import java.time.Clock;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** D10 (C-8): the old template value TPS_WARN=19.5 moves to 18 once per server, with a copy of the file kept. */
+/** The old template value TPS_WARN=19.5 moves to 18 once per server, with a copy of the file kept. */
 class TpsWarnMoveTest {
 
     @TempDir

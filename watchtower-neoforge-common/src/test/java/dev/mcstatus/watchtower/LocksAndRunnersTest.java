@@ -29,7 +29,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 
-/** R49 T4b (D12): every begin-then-run lock goes through Jobs and is released when its work is refused. */
+/** Every begin-then-run lock goes through Jobs and is released when its work is refused. */
 class LocksAndRunnersTest {
 
     private TestJobExecutors exec;
@@ -230,7 +230,7 @@ class LocksAndRunnersTest {
 
     @Test
     void aFinishFromAnEarlierServerStartIsDroppedAndLeavesTheNewLockAlone() {
-        // R49 final review M1: a start-1 finish arriving under start 2's Jobs must not end start 2's lock.
+        // A start-1 finish arriving under start 2's Jobs must not end start 2's lock.
         bindInlineServerThread();
         Jobs begun = jobs;
         TestJobExecutors secondExec = new TestJobExecutors();
@@ -276,7 +276,6 @@ class LocksAndRunnersTest {
         assertEquals(List.of(WatchtowerRuntimeState.STOPPED_MESSAGE), feedback);
     }
 
-    // --- Fix round 1 (D9) ---
 
     @org.junit.jupiter.api.io.TempDir
     java.nio.file.Path serverDir;

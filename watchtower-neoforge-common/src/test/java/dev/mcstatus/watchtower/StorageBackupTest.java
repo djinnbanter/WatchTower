@@ -43,7 +43,7 @@ class StorageBackupTest {
     @TempDir
     Path server;
 
-    /** A started registry of its own, so an earlier test's stop cannot refuse the backup jobs (R51 D24). */
+    /** A started registry of its own, so an earlier test's stop cannot refuse the backup jobs. */
     @org.junit.jupiter.api.BeforeEach
     void bindJobs() {
         dev.mcstatus.watchtower.runtime.Jobs jobs = new dev.mcstatus.watchtower.runtime.Jobs(

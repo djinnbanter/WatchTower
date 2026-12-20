@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * Pins what the writers that the golden cases and the other writer tests do not reach put into the cache, so the
- * split of {@link OpsCacheWriter} (R65 task 18) cannot change it. Clock fields are dropped before the compare.
+ * split of {@link OpsCacheWriter} cannot change it. Clock fields are dropped before the compare.
  * Set {@code WT_RECORD=1} to write a missing golden file.
  */
 class OpsCacheWriterPinTest {

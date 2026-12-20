@@ -120,7 +120,7 @@ public final class Outbound {
         }
     }
 
-    // ------------------------------------------------------------------ request
+    // Request
 
     private HttpResponse<byte[]> send(String callName, String method, URI uri, byte[] body,
             Map<String, String> headers) throws IOException {
@@ -252,7 +252,7 @@ public final class Outbound {
         }
     }
 
-    // ------------------------------------------------------------------ hosts, client, stats
+    // Hosts, client, stats
 
     private static Set<String> allowedHosts(OutboundCall call, WatchtowerConf conf) {
         Set<String> out = new TreeSet<>();

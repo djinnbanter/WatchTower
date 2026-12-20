@@ -244,7 +244,7 @@ test('rulebook says how many rules each source holds and flags sources with noti
   assert.equal(build().rulebook.sourceLine, '');
 });
 
-// F1-11: the board's fold rows lead with a 14 px chevron that turns when the fold opens.
+// The board's fold rows lead with a 14 px chevron that turns when the fold opens.
 test('fold rows draw the board chevron and turn it when open', async () => {
   const { readFileSync } = await import('node:fs');
   const css = readFileSync(new URL('../src/pages/sources/sources.css', import.meta.url), 'utf8');

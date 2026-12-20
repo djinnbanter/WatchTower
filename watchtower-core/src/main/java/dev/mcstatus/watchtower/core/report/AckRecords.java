@@ -3,8 +3,8 @@ package dev.mcstatus.watchtower.core.report;
 import com.google.gson.JsonObject;
 
 /**
- * New ack records store the time as {@code acked_at} and also as {@code ackedAt}, so a jar from before R42 that
- * is put back after a rollback still sees every review (R42 review M10). The reader prefers {@code acked_at}.
+ * New ack records store the time as {@code acked_at} and also as {@code ackedAt}, so an older jar that
+ * is put back after a rollback still sees every review. The reader prefers {@code acked_at}.
  * Remove the camelCase write and read when the maintainer says the old files are gone.
  */
 public final class AckRecords {

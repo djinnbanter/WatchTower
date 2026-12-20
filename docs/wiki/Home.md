@@ -29,7 +29,7 @@ These guides are for server owners. They're the same here and on GitHub.
 | Crash reading | Crashes grouped, with fix steps. See [[Crashes]]. |
 | Support pack | A redacted zip to share with your host or a mod author. See [[Build-a-Support-Pack]]. |
 | Recovery tool | A command-line jar that builds a disaster-recovery zip when the server will not boot. See [[Disaster-Recovery]]. |
-| Help Center | These guides, searchable from the dashboard. |
+| Docs page | These guides, searchable from the dashboard. |
 
 WatchTower advises. It does not restart your server, and it does not change your world or mods on its own. [[What-WatchTower-Does-Not-Do]] lists what it leaves to other tools.
 

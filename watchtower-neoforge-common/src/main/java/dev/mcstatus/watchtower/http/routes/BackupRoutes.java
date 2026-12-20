@@ -424,7 +424,7 @@ public final class BackupRoutes {
             if (shouldRejectCleanupBecauseBusy(BackupVerifyScheduler.get().isRestoreBusy(), persistedStatus)) {
                 JsonObject err = new JsonObject();
                 err.addProperty("error", "busy");
-                err.addProperty("message", "Test restore is still running — wait for it to finish before Cleanup.");
+                err.addProperty("message", "Test restore is still running. Wait for it to finish before Cleanup.");
                 DashboardHttpServer.sendJson(ex, 409, err);
                 return;
             }

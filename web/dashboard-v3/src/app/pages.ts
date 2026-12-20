@@ -76,7 +76,7 @@ export function sectionForLocation(search: string): string | null {
   return settingsParams(search).panel ?? null;
 }
 
-/** Issues view and deep-linked issue key from the URL query string. P1: tools maps to active. */
+/** Issues view and deep-linked issue key from the URL query string. Tools maps to active. */
 export function issuesParams(search: string): { view: 'active' | 'reviewed'; issue?: string; hasView: boolean } {
   const params = new URLSearchParams(search);
   const rawView = params.get('view');
@@ -85,7 +85,7 @@ export function issuesParams(search: string): { view: 'active' | 'reviewed'; iss
   return { view, issue, hasView: rawView !== null };
 }
 
-/** Crashes view and deep-linked group/file from the URL query string. P6: active/inbox/tools map to review. */
+/** Crashes view and deep-linked group/file from the URL query string. Active/inbox/tools map to review. */
 export function crashesParams(search: string): { view: 'review' | 'reviewed'; group?: string; hasView: boolean } {
   const params = new URLSearchParams(search);
   const rawView = params.get('view');

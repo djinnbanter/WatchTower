@@ -138,7 +138,7 @@ test('the AMP mock board: 13 mods, 3,552 lines, Power Grid first under Needs act
   );
 });
 
-// beta.5: plain kind titles (task 1.4) and the open-row drafts (task 4.3).
+// Plain kind titles and the open-row drafts.
 
 test('the row shows category_title, and category_label only when the title is missing', () => {
   const row = {

@@ -28,7 +28,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * R44 task 6: a join-clinic row is one per kind and mod set, the players live on the row, the old per-player rows
+ * A join-clinic row is one per kind and mod set, the players live on the row, the old per-player rows
  * close as superseded, and saved acknowledgements and mutes follow to the new key.
  */
 class JoinClinicKeyTest {

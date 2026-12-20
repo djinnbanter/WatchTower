@@ -166,7 +166,7 @@ public final class LogKnownIssues {
     private static final class Holder {
         static final LogKnownIssues BUILTIN = ofBook(RulebookService.builtinBook());
 
-        /** Reads the lists without keeping the book: only RulebookHolder holds a rulebook (ruling D10). */
+        /** Reads the lists without keeping the book: only RulebookHolder holds a rulebook. */
         private static LogKnownIssues ofBook(Rulebook book) {
             return of(book.lists().get(LIST), book.lists().get(BENIGN_NATIVE_FALLBACKS_LIST));
         }
@@ -343,7 +343,7 @@ public final class LogKnownIssues {
 
     /**
      * The id a line= pattern captured: its first group that matched. A pattern with two ways to say one thing
-     * ("Plugin (\S+)|enabling (\S+)") has the id in group 1 or group 2 (LL5 Patch 14).
+     * ("Plugin (\S+)|enabling (\S+)") has the id in group 1 or group 2.
      */
     private static String lineWord(Matcher m) {
         for (int g = 1; g <= m.groupCount(); g++) {
@@ -745,7 +745,7 @@ public final class LogKnownIssues {
                     holdFailed(r, key, hit);
                 }
             }
-            // A grouped hit that names no mod counts every line: the row's count is how often the line came (LL5 Patch 13).
+            // A grouped hit that names no mod counts every line: the row's count is how often the line came.
             if (seen.add(key) || (hit.group() && hit.mod() == null)) {
                 hits.add(hit);
             }

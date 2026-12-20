@@ -176,9 +176,9 @@ public final class LagIssueBuilder {
         List<String> hints = new ArrayList<>();
         int players = incident.has("players_online") ? incident.get("players_online").getAsInt() : 0;
         if (players >= 3) {
-            hints.add(players + " players online — lag may be player-driven (entities, chunk loading)");
+            hints.add(players + " players online: lag may be player-driven (entities, chunk loading)");
         } else if (players > 0) {
-            hints.add(players + " player(s) online — check player activity and loaded chunks");
+            hints.add(players + " player(s) online: check player activity and loaded chunks");
         }
 
         JsonObject ctx = incident.has("context") ? incident.getAsJsonObject("context") : null;
@@ -187,7 +187,7 @@ public final class LagIssueBuilder {
                 JsonObject job = el.getAsJsonObject();
                 String type = job.has("type") ? job.get("type").getAsString() : "job";
                 if (type.contains("chunky") || type.contains("pregen")) {
-                    hints.add("World pregen running — competes with tick time; consider pausing during peak hours");
+                    hints.add("World pregen running: competes with tick time; consider pausing during peak hours");
                     break;
                 }
             }
@@ -210,14 +210,14 @@ public final class LagIssueBuilder {
 
         if (incident.has("entities") && incident.get("entities").getAsLong() > 8000) {
             hints.add("Entity count elevated (" + incident.get("entities").getAsLong()
-                    + ") — check farms / mob caps");
+                    + "). Check farms / mob caps");
         }
 
         if (incident.has("heap_used_gb") && incident.has("heap_max_gb")) {
             double used = incident.get("heap_used_gb").getAsDouble();
             double max = incident.get("heap_max_gb").getAsDouble();
             if (max > 0 && used / max > 0.85) {
-                hints.add("JVM heap nearly full — GC pauses can spike MSPT");
+                hints.add("JVM heap nearly full: GC pauses can spike MSPT");
             }
         }
 
@@ -225,18 +225,18 @@ public final class LagIssueBuilder {
         if (attachedTop != null) {
             String label = attachedModLabel(attachedTop);
             hints.add(label + " ~" + Math.round(attachedTop.get("pct").getAsDouble())
-                    + "% (auto-profiled) — open Spark tab for full report");
+                    + "% (auto-profiled): open Spark tab for full report");
         } else if (sparkProfile != null && sparkCorrelates(incident, sparkProfile, sparkFreshHours, limits)) {
             JsonObject topMod = firstModHint(sparkProfile, limits);
             if (topMod != null) {
                 hints.add("Spark profile: " + topMod.get("mod_id").getAsString()
                         + " ~" + Math.round(topMod.get("pct").getAsDouble())
-                        + "% on Server thread — open Spark tab for full report");
+                        + "% on Server thread: open Spark tab for full report");
             } else {
-                hints.add("Spark profile available — open Spark tab for tick attribution");
+                hints.add("Spark profile available: open Spark tab for tick attribution");
             }
         } else if (hints.isEmpty()) {
-            hints.add("No single smoking gun — run Spark profiler and open Spark tab after your next report");
+            hints.add("No single smoking gun: run Spark profiler and open Spark tab after your next report");
         }
         return hints;
     }
@@ -268,7 +268,7 @@ public final class LagIssueBuilder {
                 String type = job.has("type") ? job.get("type").getAsString() : "job";
                 if (type.contains("chunky") || type.contains("pregen")) {
                     findings.add(finding("confirmed", "pregen",
-                            "World pregen was running — " + detail));
+                            "World pregen was running: " + detail));
                     break;
                 }
             }
@@ -286,7 +286,7 @@ public final class LagIssueBuilder {
                         || lower.contains("/execute") || lower.contains("/chunky") || lower.contains("/forceload")) {
                     String who = cmd.has("player") ? cmd.get("player").getAsString() + ": " : "";
                     findings.add(finding("confirmed", "command",
-                            "Recent heavy command — " + who + c));
+                            "Recent heavy command: " + who + c));
                     break;
                 }
             }
@@ -355,14 +355,14 @@ public final class LagIssueBuilder {
                 hasConfirmedCause = true;
             } else {
                 findings.add(finding("confirmed", "spark",
-                        "Spark profiler captured tick attribution — see Spark tab"));
+                        "Spark profiler captured tick attribution. See Spark tab"));
                 hasConfirmedCause = true;
             }
         }
 
         if (!hasConfirmedCause) {
             findings.add(finding("manual", "attribution",
-                    "No single mod/chunk/entity culprit from logs — run Spark profiler and check Spark tab"));
+                    "No single mod/chunk/entity culprit from logs. Run Spark profiler and check Spark tab"));
         }
 
         return findings;

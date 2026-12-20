@@ -146,7 +146,7 @@ public final class DrCliMain {
         try {
             Files.createDirectories(outDir);
         } catch (IOException e) {
-            System.err.println("Cannot create output directory: " + outDir + " — " + e.getMessage());
+            System.err.println("Cannot create output directory: " + outDir + ": " + e.getMessage());
             return CliExit.FAILED;
         }
 
@@ -170,7 +170,7 @@ public final class DrCliMain {
                     rawCopyDir = Files.createTempDirectory("watchtower-dr-raw-");
                     rawStorageFiles = copyRawDbFiles(serverDir, rawCopyDir);
                 } catch (IOException e) {
-                    System.err.println("Warning: could not copy the database files for the bundle — " + e.getMessage());
+                    System.err.println("Warning: could not copy the database files for the bundle: " + e.getMessage());
                 }
             }
         }
@@ -231,7 +231,7 @@ public final class DrCliMain {
         DrLogAnchorFinder.AnchorSelection anchorSel = DrLogAnchorFinder.resolve(serverDir, options.minutes());
         List<String> preWarnings = new ArrayList<>();
         if (!anchorSel.anchor().found()) {
-            preWarnings.add("No successful server start found in logs — using " + options.minutes()
+            preWarnings.add("No successful server start found in logs. Using " + options.minutes()
                     + " minute fallback window.");
         }
 
@@ -243,14 +243,14 @@ public final class DrCliMain {
             System.out.println("Output directory (host filesystem): " + outDir);
             System.out.println("Zip file: watchtower-dr-bundle-<timestamp>.zip in that folder");
             if (options.outExplicit()) {
-                System.out.println("  Download the zip from this path via SFTP or your panel — not from the Minecraft server folder.");
+                System.out.println("  Download the zip from this path via SFTP or your panel.");
             }
         }
         if (anchorSel.anchor().found()) {
             System.out.println("Selection: since_last_successful_start (anchor: "
                     + anchorSel.anchor().anchorTime() + ")");
         } else {
-            System.out.println("Selection: since_last_successful_start (anchor not found — "
+            System.out.println("Selection: since_last_successful_start (anchor not found, "
                     + options.minutes() + "m fallback)");
         }
         for (String w : preWarnings) {
@@ -435,7 +435,7 @@ public final class DrCliMain {
                 copyIfPresent(liveOpsCache, opsCopy);
             }
         } catch (IOException e) {
-            System.err.println("Cannot create report directory: " + reportDir + " — " + e.getMessage());
+            System.err.println("Cannot create report directory: " + reportDir + ": " + e.getMessage());
             return CliExit.FAILED;
         }
 
@@ -483,7 +483,7 @@ public final class DrCliMain {
                         StorageHandles.opsStore(opsCachePath, statePath), statePath, rollupsPath, result.facts(),
                         config.lookbackHours(), runtime.findings().limitResolver());
             } catch (IOException e) {
-                System.err.println("Warning: ops cache reconcile failed — " + e.getMessage());
+                System.err.println("Warning: ops cache reconcile failed: " + e.getMessage());
             }
         }
 
@@ -569,7 +569,7 @@ public final class DrCliMain {
 
     private static void printUsage() {
         System.out.println("""
-                Watchtower CLI — headless reports and offline mod recovery
+                WatchTower CLI: headless reports and offline mod recovery
 
                   java -jar watchtower-cli.jar dr [options]                         Disaster recovery bundle
                   java -jar watchtower-cli.jar report [options]                     Health report (live mode)
@@ -590,7 +590,7 @@ public final class DrCliMain {
 
     /**
      * The rulebook line for {@code serverDir}: the official copy is checked against {@code publicKeys} and its
-     * WatchTower range against {@code jarVersion} (R15 D25, D33; a blank version skips the range check).
+     * WatchTower range against {@code jarVersion} (a blank version skips the range check).
      */
     static String rulebookLine(Path serverDir, java.util.List<byte[]> publicKeys, String jarVersion) {
         try (java.io.InputStream builtin = dev.mcstatus.watchtower.core.rulebook.RulebookService.builtinResourceStream()) {
@@ -677,7 +677,7 @@ public final class DrCliMain {
 
     private static void printForensicsUsage() {
         System.out.println("""
-                watchtower forensics — class/package owning-jar lookup
+                watchtower forensics: class/package owning-jar lookup
 
                   java -jar watchtower-cli.jar forensics find-class <ClassName> [--server <path>] [--no-nested] [--out <folder>]
                   java -jar watchtower-cli.jar forensics find-package <package> [--server <path>] [--mode prefix|exact_package] [--out <folder>]
@@ -851,7 +851,7 @@ public final class DrCliMain {
 
     private static void printUpdateUndoUsage() {
         System.out.println("""
-                watchtower update undo — restore mods from WatchTower's mod backups
+                watchtower update undo: restore mods from WatchTower's mod backups
 
                   java -jar {jar} list-updates <server folder>
                   java -jar {jar} undo-last-update <server folder> [--force]
@@ -866,7 +866,7 @@ public final class DrCliMain {
 
     private static void printReportUsage() {
         System.out.println("""
-                watchtower report — headless health report
+                watchtower report: headless health report
 
                   java -jar watchtower-cli.jar report --server /path/to/server --preset full
 
@@ -897,17 +897,17 @@ public final class DrCliMain {
     private static void printDrUsage() {
         System.out.println("""
                 ═══════════════════════════════════════════════════════════════
-                  Watchtower DR — your server won't boot? Start here.
+                  WatchTower DR: your server won't boot? Start here.
                 ═══════════════════════════════════════════════════════════════
 
-                STEP 1 — SSH into your game server and open a terminal
+                STEP 1: SSH into your game server and open a terminal
 
                   Go to your server's mods folder, then run:
 
                     cd /path/to/your/server/mods
                     java -jar {jar} dr
 
-                STEP 2 — Upload the zip to the Watchtower DR viewer
+                STEP 2: Upload the zip to the WatchTower DR viewer
 
                   You get ONE file: watchtower-dr-bundle-<timestamp>.zip
                   By default it lands in watchtower/dr/ inside the server folder.

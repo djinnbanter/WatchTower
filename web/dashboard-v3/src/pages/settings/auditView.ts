@@ -170,7 +170,7 @@ export function filterAudit(rows: AuditRow[], band: AuditBand, query: string): A
 
 export const auditWhen = (r: AuditRow, now: Date, zone: string | undefined): string => stampLabel(r.at, now, zone, false) || 'Unknown time';
 
-// ---------- CSV ----------
+// CSV
 
 const CSV_HEAD = ['Time', 'Who', 'Role', 'Event', 'What happened', 'Target', 'Detail', 'Result'];
 
@@ -193,7 +193,7 @@ export const csvFileName = (day: string): string => `watchtower-audit-${day}.csv
 /** DeskSettings export toast. */
 export const exportToast = (count: number, file: string): string => `Exported ${count} ${count === 1 ? 'entry' : 'entries'} as ${file}.`;
 
-// ---------- words ----------
+// words
 
 export const AUDIT_FOOT = 'Entries cannot be edited or removed from the dashboard.';
 export const NO_MATCH = 'No entries match that.';

@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
-/** T9b C: the mixin config word pattern is bounded, so one very long line costs a bounded number of reads. */
+/** The mixin config word pattern is bounded, so one very long line costs a bounded number of reads. */
 class MixinJsonTokenBoundTest {
 
     /** Counts every charAt the matcher makes, so the bound does not depend on the clock. */

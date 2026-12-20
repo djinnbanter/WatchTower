@@ -100,7 +100,7 @@ class SqliteDegradedModeTest {
         StorageQuarantine.mover = StorageQuarantine.DEFAULT_MOVER;
     }
 
-    // ---- helpers -----------------------------------------------------------------------------
+    // helpers
 
     private static Path nativeDir() {
         return Path.of(System.getProperty("watchtower.test.nativeDir"));
@@ -222,7 +222,7 @@ class SqliteDegradedModeTest {
         return (System.nanoTime() - startNanos) / 1_000_000L;
     }
 
-    // ---- boot --------------------------------------------------------------------------------
+    // boot
 
     @Test
     void corruptFileIsQuarantined() throws Exception {
@@ -384,7 +384,7 @@ class SqliteDegradedModeTest {
         assertInstanceOf(InMemoryOpsStore.class, OpsStores.forServer(server));
     }
 
-    // ---- runtime switch ----------------------------------------------------------------------
+    // runtime switch
 
     @Test
     void runtimeWriterDeathSwitchesToMemory() throws Exception {
@@ -540,7 +540,7 @@ class SqliteDegradedModeTest {
         corruptDatabase();
         Path wal = db().resolveSibling("watchtower.db-wal");
         java.util.concurrent.atomic.AtomicBoolean walRefused = new java.util.concurrent.atomic.AtomicBoolean();
-        // R38 spec 3.6: only the move into the folder is refused; the in-place rename of the -wal then works
+        // Only the move into the folder is refused; the in-place rename of the -wal then works
         StorageQuarantine.mover = (from, to) -> {
             if (from.getFileName().toString().equals("watchtower.db-wal") && !to.getParent().equals(from.getParent())) {
                 walRefused.set(true);
@@ -634,7 +634,7 @@ class SqliteDegradedModeTest {
         assertFalse(Files.exists(WatchtowerFiles.root(server).resolve("backups").resolve("latest-safe-backup.db")));
         assertNoDbOwnedJson(server);
         assertTrue(WatchtowerStorage.degraded(), "health resets only at the next open");
-        // Ruling 44 (spec 4.11 over A15): the memory stores stay bound after a degraded stop
+        // The memory stores stay bound after a degraded stop
         assertInstanceOf(InMemoryOpsStore.class, OpsStores.forServer(server));
         assertInstanceOf(InMemoryStateStore.class, StateStores.at(WatchtowerFiles.state(server)));
         assertInstanceOf(InMemoryAuditStore.class, WatchtowerStorage.handle(server).current(dev.mcstatus.watchtower.core.storage.SwappableStores.Kind.AUDIT));
@@ -687,7 +687,7 @@ class SqliteDegradedModeTest {
         Path auditPath = WatchtowerFiles.auditLog(server);
         InMemoryAuditStore replacement = new InMemoryAuditStore();
         AtomicInteger refusals = new AtomicInteger();
-        dev.mcstatus.watchtower.core.storage.StorageHandles.of(server); // the audit log is read through the handle (R51 T5d)
+        dev.mcstatus.watchtower.core.storage.StorageHandles.of(server); // the audit log is read through the handle
         // a store that was handed over: it refuses, and the switch has bound the memory store in its place
         AuditStores.bind(auditPath, new dev.mcstatus.watchtower.core.audit.AuditStore() {
             @Override
@@ -724,7 +724,7 @@ class SqliteDegradedModeTest {
     void dashboardAuditDoesNotThrowWhenEveryStoreRefuses() throws Exception {
         Path auditPath = WatchtowerFiles.auditLog(server);
         AtomicInteger refusals = new AtomicInteger();
-        dev.mcstatus.watchtower.core.storage.StorageHandles.of(server); // the audit log is read through the handle (R51 T5d)
+        dev.mcstatus.watchtower.core.storage.StorageHandles.of(server); // the audit log is read through the handle
         AuditStores.bind(auditPath, new dev.mcstatus.watchtower.core.audit.AuditStore() {
             @Override
             public void append(AuditEvent event) throws IOException {

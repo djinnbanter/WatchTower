@@ -29,7 +29,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R49 T5 (spec 3.3): what the tick may and may not do, on the common side. */
+/** What the tick may and may not do, on the common side. */
 class TickSafetyTest {
 
     @TempDir

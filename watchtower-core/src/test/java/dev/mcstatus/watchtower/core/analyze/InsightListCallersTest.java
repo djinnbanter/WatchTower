@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T9: the list cards reach the callers that ask {@code PerformanceInsightEngine.analyze} for them. A limit moved in
+ * The list cards reach the callers that ask {@code PerformanceInsightEngine.analyze} for them. A limit moved in
  * the book and a local rule must both change what the caller gives back. {@code OverviewRoutes} and
  * {@code LiveMetricsService} cannot be driven from here, so their calls are pinned in the common module's
  * {@code InsightListCallerWiringTest}.
@@ -116,7 +116,7 @@ class InsightListCallersTest {
                 Map.of(), r.book().factsRead())));
     }
 
-    // ------------------------------------------------------------------ PerformanceDashboardBuilder
+    // PerformanceDashboardBuilder
 
     @Test
     void theDashboardBuilderTakesItsCardsFromTheBookAndTheLimits() throws Exception {
@@ -134,7 +134,7 @@ class InsightListCallersTest {
         assertEquals("insight.lag.outlier-idle", idsOf(withLocal).get(0), "a critical card sorts first");
     }
 
-    // ------------------------------------------------------------------ OverviewMetaBuilder
+    // OverviewMetaBuilder
 
     private JsonObject overviewTldr(LimitResolver limits) throws IOException {
         Path rollups = temp.resolve("rollups-" + System.nanoTime() + ".json");

@@ -237,7 +237,7 @@ public final class LogLagLines {
      * True for a "Can't keep up" line: a {@code both} item matches the start of the message, right after the log
      * header, on a line that is not a client thread's. Only these lines count toward {@code cant_keep_up_*} and the
      * live tail's tick-lag events. A chat line that quotes the words ("&lt;Bob&gt; Can't keep up!"), and the watchdog or
-     * TabTPS lines the full scan keeps as lag evidence, do not (LL5 Seam 4). The level is not checked: the server
+     * TabTPS lines the full scan keeps as lag evidence, do not. The level is not checked: the server
      * writes the line at WARN, but older tools and tests write it at INFO.
      */
     public boolean matchesCantKeepUp(String line) {

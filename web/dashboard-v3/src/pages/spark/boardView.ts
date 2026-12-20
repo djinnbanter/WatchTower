@@ -32,7 +32,7 @@ export function chunkHeading(x: number, z: number, entities: number | null): str
   return entities === null ? `Chunk ${x},${z}: no hotspot recorded` : `Chunk ${x},${z}: ${count(entities)} entities`;
 }
 
-// ---------- timeline strip ----------
+// timeline strip
 
 export const SPARK_TL_PLOT_PX = 116;
 const TL_BUDGET_MS = 50;

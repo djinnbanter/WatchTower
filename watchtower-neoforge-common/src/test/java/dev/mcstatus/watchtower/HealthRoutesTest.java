@@ -30,7 +30,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R49 T6: {@code GET /api/health/jobs}, owner only, through the real dashboard and its real request gate. */
+/** {@code GET /api/health/jobs}, owner only, through the real dashboard and its real request gate. */
 class HealthRoutesTest {
 
     @TempDir

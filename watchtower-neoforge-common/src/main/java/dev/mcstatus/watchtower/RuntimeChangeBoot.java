@@ -11,7 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** B16: notes at boot what differs from the last boot (heap limit, Minecraft, loader, Java, WatchTower). */
+/** Notes at boot what differs from the last boot (heap limit, Minecraft, loader, Java, WatchTower). */
 final class RuntimeChangeBoot {
 
     private RuntimeChangeBoot() {

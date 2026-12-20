@@ -64,7 +64,7 @@ public final class ModSideScorer {
     private static final String TEST_REMOVE_ADVICE =
             "WatchTower is not sure about this mod, and it can stay. Optional: back up the server first, then try without it, restart and watch for errors.";
     private static final String HYBRID_REASON =
-            "Client map UI — some packs sync waypoints via an optional server component. Verify before removing.";
+            "Client map UI: some packs sync waypoints via an optional server component. Verify before removing.";
 
     private ModSideScorer() {
     }
@@ -164,7 +164,7 @@ public final class ModSideScorer {
                 } else {
                     signals.add("dependent_of:create");
                 }
-                // Beta.5: "keep on the server" is a protection flag, not a side. The side comes from Modrinth's
+                // "keep on the server" is a protection flag, not a side. The side comes from Modrinth's
                 // client and server fields; with none, it stays unknown. A kept mod is never offered for removal.
                 mod.addProperty("keep_on_server", true);
                 String side = keptSide(modrinthById.get(id));
@@ -207,7 +207,7 @@ public final class ModSideScorer {
             if (score.bucket() == Bucket.LIKELY_REMOVABLE
                     && graph.hasServerDependents(id, candidateIds)) {
                 score = score.withBucket(Bucket.UNCERTAIN, Confidence.MEDIUM,
-                        "Other mods depend on this jar — review dependents before removing.");
+                        "Other mods depend on this jar: review dependents before removing.");
             }
 
             if (score.bucket() == Bucket.LIKELY_REMOVABLE && registersContent(mods, id, serverDir)) {
@@ -252,7 +252,7 @@ public final class ModSideScorer {
     }
 
     private static final String CONTENT_REASON =
-            "Adds blocks or items to the world — removing it deletes them. Review before removing.";
+            "Adds blocks or items to the world: removing it deletes them. Review before removing.";
 
     /** A mod that adds blocks or items is never above uncertain: the jar check, whatever the other signals say. */
     static Score capForContent(Score score) {
@@ -306,7 +306,7 @@ public final class ModSideScorer {
             signals.add("modrinth:server_required");
             return new Score(Bucket.SERVER_REQUIRED, Confidence.HIGH, signals,
                     "Modrinth marks this mod as server-required",
-                    "Do not remove — required on dedicated servers.");
+                    "Do not remove: required on dedicated servers.");
         }
         if ("required".equals(client) && "unsupported".equals(server)) {
             if (layer1.bucket() == Bucket.SERVER_REQUIRED) {
@@ -653,15 +653,15 @@ public final class ModSideScorer {
         }
         return switch (bucket) {
             case LIKELY_REMOVABLE -> switch (id) {
-                case "modmenu" -> "Mod list menu — client UI only";
-                case "lambdynlights" -> "Dynamic lights — client rendering";
+                case "modmenu" -> "Mod list menu: client UI only";
+                case "lambdynlights" -> "Dynamic lights: client rendering";
                 default -> warnCount > 0
                         ? "Client classes referenced in logs (" + warnCount + " warnings)"
                         : "Typically client-only on a dedicated server";
             };
-            case CLIENT_LIBRARY -> "Client-oriented library — may be required by other mods";
-            case UNCERTAIN -> "May provide server features — review before removing";
-            case TEST_REMOVE -> "Insufficient signals — test removal one mod at a time";
+            case CLIENT_LIBRARY -> "Client-oriented library: may be required by other mods";
+            case UNCERTAIN -> "May provide server features: review before removing";
+            case TEST_REMOVE -> "Insufficient signals: test removal one mod at a time";
             case SERVER_REQUIRED -> "Server-required gameplay or library mod";
         };
     }
@@ -673,7 +673,7 @@ public final class ModSideScorer {
             case CLIENT_LIBRARY -> "Do not remove unless you know no other mods need it.";
             case UNCERTAIN -> "Check mod documentation; some features may run on dedicated servers.";
             case TEST_REMOVE -> TEST_REMOVE_ADVICE;
-            case SERVER_REQUIRED -> "Do not remove — required on dedicated servers.";
+            case SERVER_REQUIRED -> "Do not remove: required on dedicated servers.";
         };
     }
 

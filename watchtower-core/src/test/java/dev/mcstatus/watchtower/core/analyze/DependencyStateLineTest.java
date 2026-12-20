@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-/** Fix round 2: the "Currently, X is ..." line of a dependency message is read through the rulebook item. */
+/** The "Currently, X is ..." line of a dependency message is read through the rulebook item. */
 class DependencyStateLineTest {
 
     @Test

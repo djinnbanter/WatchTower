@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 /** Pins the wording of the brief's TL;DR line, byte for byte, so the words can move out of Java. */
 class TldrBuilderTest {
 
-    private static final String DASH = "—";
     private static final String UP = "Server is up and logging normally.";
     private static final String NONE = "No immediate action required.";
     private static final String HEALTH = "\"health\":{\"java_running\":true,\"log_gap_minutes\":1}";
@@ -68,14 +67,14 @@ class TldrBuilderTest {
 
     @Test
     void activeIssueSentences() {
-        assertEquals(UP + " Out-of-memory detected " + DASH + " review heap and loaders."
+        assertEquals(UP + " Out-of-memory detected. Review heap and loaders."
                         + " Address active critical issues above.",
                 tldr(up("{\"id\":\"issue.memory.oom\",\"severity\":\"critical\"}")));
-        assertEquals(UP + " Log output has stalled " + DASH + " check if the process is hung.",
+        assertEquals(UP + " Log output has stalled. Check if the process is hung.",
                 tldr(up(issue("issue.log.stale"))));
         assertEquals(UP + " DH pregen appears paused or stalled.", tldr(up(issue("issue.pregen.dh-stall"))));
         assertEquals(UP + " Chunky pregen appears paused or stalled.", tldr(up(issue("issue.pregen.chunky-stall"))));
-        assertEquals(UP + " Chunk generation is failing during pregen " + DASH + " pause and inspect logs.",
+        assertEquals(UP + " Chunk generation is failing during pregen. Pause and inspect logs.",
                 tldr(up(issue("issue.pregen.chunk-errors"))));
     }
 
@@ -90,9 +89,9 @@ class TldrBuilderTest {
     @Test
     void hostedContainerOnlyWhenNothingElseSaid() {
         String host = ",\"optional\":{\"host_environment\":{\"deployment\":\"container\"}}";
-        assertEquals(UP + " Hosted container " + DASH + " trust Java heap over host RAM metrics. " + NONE,
+        assertEquals(UP + " This is a hosted container, so trust the Java heap over host RAM metrics. " + NONE,
                 tldr("{" + HEALTH + ",\"issues\":[]" + host + "}"));
-        assertEquals(UP + " Log output has stalled " + DASH + " check if the process is hung.",
+        assertEquals(UP + " Log output has stalled. Check if the process is hung.",
                 tldr("{" + HEALTH + ",\"issues\":[" + issue("issue.log.stale") + "]" + host + "}"));
     }
 
@@ -151,8 +150,8 @@ class TldrBuilderTest {
 
     @Test
     void sparkLine() {
-        assertEquals(UP + " Spark profile: Server thread: foo ~42% (TPS 19.5, MSPT p95 48ms) "
-                        + DASH + " see Spark tab for full report. " + NONE,
+        assertEquals(UP + " Spark profile: Server thread: foo ~42% (TPS 19.5, MSPT p95 48ms). "
+                        + "See Spark tab for full report. " + NONE,
                 tldr("{" + HEALTH + ",\"issues\":[],\"optional\":{\"spark_profile\":{\"fresh\":true,"
                         + "\"mod_hints\":[{\"mod_id\":\"foo\",\"pct\":42.0}],"
                         + "\"context\":{\"tps_1m\":19.5,\"mspt_p95_1m\":48}}}}"));
@@ -160,15 +159,28 @@ class TldrBuilderTest {
 
     @Test
     void craftySessionKill() {
-        String run = " " + DASH + " run Crafty as a systemd service. " + NONE;
-        assertEquals(UP + " A Crafty su session kill was recorded earlier." + run,
+        String run = ". Run Crafty as a systemd service. " + NONE;
+        assertEquals(UP + " A Crafty su session kill was recorded earlier" + run,
                 tldr(up("{\"id\":\"issue.session.attach-historical\",\"historical\":true}")));
         assertEquals(UP + " Crafty did a thing" + run,
                 tldr(up("{\"id\":\"issue.session.attach-historical\",\"historical\":true,"
-                        + "\"message\":\"Crafty did a thing " + DASH + " extra words\"}")));
+                        + "\"message\":\"Crafty did a thing. Extra words\"}")));
         assertEquals(UP + " Plain message" + run,
                 tldr(up("{\"id\":\"issue.session.attach-historical\",\"historical\":true,"
                         + "\"message\":\"Plain message\"}")));
+    }
+
+    @Test
+    void craftyMessageCutsAtTheFirstSentenceOnly() {
+        String run = ". Run Crafty as a systemd service. " + NONE;
+        String id = "{\"id\":\"issue.session.attach-historical\",\"historical\":true,\"message\":\"";
+        assertEquals(UP + " Crafty su session closed (1 instance in window)" + run,
+                tldr(up(id + "Crafty su session closed (1 instance in window). Server has since recovered.\"}")));
+        assertEquals(UP + " Crafty stopped" + run, tldr(up(id + "Crafty stopped.\"}")));
+        assertEquals(UP + " Crafty closed e.g. Su sessions" + run,
+                tldr(up(id + "Crafty closed e.g. Su sessions. It came back.\"}")));
+        assertEquals(UP + " Crafty on 1.21.1 closed a session" + run,
+                tldr(up(id + "Crafty on 1.21.1 closed a session. It came back.\"}")));
     }
 
     @Test

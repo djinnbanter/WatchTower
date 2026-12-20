@@ -11,7 +11,7 @@ import java.util.concurrent.ThreadFactory;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R51 T4 (D12): storage threads are made by the factory the handle was given, so the owner can name and count them. */
+/** Storage threads are made by the factory the handle was given, so the owner can name and count them. */
 class StorageThreadFactoryTest {
 
     @TempDir

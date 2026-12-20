@@ -7,8 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 description='''
-Server health monitoring: live TPS/MSPT sampling, scheduled reports,
-and /watchtower commands that run the embedded report engine.
+WatchTower tells you whether your modded Minecraft server is okay right now and what to fix next. It runs on your server and opens a web dashboard on the same machine.
 '''
 
 [[dependencies.${mod_id}]]

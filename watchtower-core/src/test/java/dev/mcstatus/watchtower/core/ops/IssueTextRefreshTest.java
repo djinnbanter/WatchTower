@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Beta.4 task 1.2: wording stored by an older jar or rulebook is made again on the next scan. The mod is
+ * Wording stored by an older jar or rulebook is made again on the next scan. The mod is
  * create_connected with 57 data files (the AMP case), not railways.
  */
 class IssueTextRefreshTest {

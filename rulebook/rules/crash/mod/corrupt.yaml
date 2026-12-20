@@ -1,4 +1,4 @@
-# A mod lists a file that does not exist. The line does not prove that the jar is damaged (LL4 task 14).
+# A mod lists a file that does not exist. The line does not prove that the jar is damaged.
 # Not a kind, so the result has no type and the classifier keeps its own kind. This rule only names the cause.
 # Both parts must sit on one line, in either order.
 id: crash.mod.corrupt

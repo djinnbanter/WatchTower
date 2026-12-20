@@ -8,9 +8,9 @@
 - name: text.brief.java_up
   text: "Server is up and logging normally."
 - name: text.brief.oom
-  text: "Out-of-memory detected — review heap and loaders."
+  text: "Out-of-memory detected. Review heap and loaders."
 - name: text.brief.log_stale
-  text: "Log output has stalled — check if the process is hung."
+  text: "Log output has stalled. Check if the process is hung."
 - name: text.brief.panel_down
   text: "Management panel is not running."
 - name: text.brief.dh_pregen_stall
@@ -18,9 +18,9 @@
 - name: text.brief.chunky_pregen_stall
   text: "Chunky pregen appears paused or stalled."
 - name: text.brief.chunk_gen_failing
-  text: "Chunk generation is failing during pregen — pause and inspect logs."
+  text: "Chunk generation is failing during pregen. Pause and inspect logs."
 - name: text.brief.container
-  text: "Hosted container — trust Java heap over host RAM metrics."
+  text: "This is a hosted container, so trust the Java heap over host RAM metrics."
 - name: text.brief.crash_earlier
   args: [count]
   text: "{count} crash report(s) from earlier in the 24h window remain on disk; the server has since restarted cleanly."
@@ -46,12 +46,12 @@
   text: "DH pregen active at {radius}{suffix}."
 - name: text.brief.spark_profile
   args: [line]
-  text: "Spark profile: {line} — see Spark tab for full report."
+  text: "Spark profile: {line}. See Spark tab for full report."
 - name: text.brief.crafty_default
   text: "A Crafty su session kill was recorded earlier."
 - name: text.brief.crafty_service
   args: [message]
-  text: "{message} — run Crafty as a systemd service."
+  text: "{message}. Run Crafty as a systemd service."
 - name: text.brief.lag_players
   args: [players]
   text: "Worst tick lag occurred with up to {players} player(s) online."
@@ -98,7 +98,7 @@
   args: [age, source]
   text: "Backup (external): STALE{age}{source}"
 - name: text.brief.fmt.backup_ext_missing
-  text: "Backup (external): NOT FOUND — no heartbeat file or webhook yet"
+  text: "Backup (external): none found yet (no heartbeat file or webhook)"
 - name: text.brief.fmt.backup_ext_failed
   args: [detail]
   text: "Backup (external): FAILED | {detail}"
@@ -107,10 +107,10 @@
   text: "Backup: SUCCESS{size} | {time}"
 - name: text.brief.fmt.backup_not_found_newest
   args: [time, size]
-  text: "Backup: NOT FOUND in 24h window (newest on disk: {time}{size})"
+  text: "Backup: none found in the last 24 h (newest on disk: {time}{size})"
 - name: text.brief.fmt.backup_not_found_searched
   args: [dir, reason, seen]
-  text: "Backup: NOT FOUND in 24h window — searched: {dir} ({reason}){seen}"
+  text: "Backup: none found in the last 24 h. Searched: {dir} ({reason}){seen}"
 - name: text.brief.fmt.backup_reason_empty
   text: "empty"
 - name: text.brief.fmt.backup_reason_no_suffix
@@ -123,7 +123,7 @@
   args: [count]
   text: " ({count} file(s) scanned)"
 - name: text.brief.fmt.backup_unconfigured
-  text: "Backup: unconfigured — choose a folder in the dashboard Backups tab or set BACKUP_DIR in watchtower/watchtower.conf"
+  text: "Backup: unconfigured. Choose a folder in the dashboard Backups tab or set BACKUP_DIR in watchtower/watchtower.conf"
 - name: text.brief.fmt.backup_stale
   args: [age, size, path]
   text: "Backup: STALE{age}{size} | {path}"
@@ -155,7 +155,7 @@
   text: " on {count} cores"
 - name: text.brief.fmt.cpu_runnable
   args: [per_core]
-  text: " — ~{per_core} runnable jobs/core"
+  text: " (~{per_core} runnable jobs/core)"
 - name: text.brief.fmt.cpu_load_line
   args: [one, five, fifteen, cores, per_core]
   text: "  Load (queue depth, not %): {one}, {five}, {fifteen}{cores}{per_core}"
@@ -205,7 +205,7 @@
   text: "  Online: {players}{more}"
 - name: text.brief.fmt.trends_warming
   args: [tps, cpu]
-  text: "  Trends: warming up ({tps} TPS / {cpu} CPU samples — run again or /watchtower schedule set 60)"
+  text: "  Trends: warming up ({tps} TPS / {cpu} CPU samples; run again or /watchtower schedule set 60)"
 - name: text.brief.fmt.log_errors_bit
   args: [message, count]
   text: "{message} ({count}x)"
@@ -294,13 +294,13 @@
   text: "client-class warnings"
 - name: text.brief.fmt.startup_noise_line
   args: [labels]
-  text: "Startup noise: {labels} (informational; client-class lines = client code blocked on dedicated server — usually harmless)"
+  text: "Startup noise: {labels} (informational; client-class lines = client code blocked on dedicated server; usually harmless)"
 - name: text.brief.fmt.boot_time
   args: [sec]
   text: "Boot {sec}s"
 - name: text.brief.fmt.boot_slowest
   args: [phase, sec]
-  text: " — slowest phase: {phase} ({sec}s)"
+  text: "; slowest phase: {phase} ({sec}s)"
 - name: text.brief.fmt.boot_warnings
   args: [count]
   text: ". {count:plural:non-blocking warning:non-blocking warnings}."
@@ -315,7 +315,7 @@
 - name: text.brief.fmt.ca_mixin_conflict_nomod
   text: "Mixin conflict between mods."
 - name: text.brief.fmt.ca_duplicate
-  text: "Duplicate mods found — remove the extra jar."
+  text: "Duplicate mods found. Remove the extra jar."
 - name: text.brief.fmt.ca_config
   args: [mod]
   text: "Corrupt SERVER config for {mod}."
@@ -329,7 +329,7 @@
 - name: text.brief.fmt.ca_dependency_nomod
   text: "Missing dependency or language provider."
 - name: text.brief.fmt.ca_worldgen
-  text: "Worldgen feature order cycle — check datapacks."
+  text: "Worldgen feature order cycle. Check datapacks."
 - name: text.brief.fmt.ca_compat
   args: [mod]
   text: "Compatibility issue with {mod}."
@@ -344,11 +344,11 @@
 - name: text.brief.fmt.ca_env_lock
   text: "A file is locked by another process (close extra server instances)."
 - name: text.brief.fmt.ca_security
-  text: "Security: denylisted mod present — remove immediately."
+  text: "Security: denylisted mod present. Remove immediately."
 - name: text.brief.fmt.ca_corrupt_jar
-  text: "Corrupt mod jar detected — re-download the jar (do not auto-delete)."
+  text: "Corrupt mod jar detected. Re-download the jar (do not auto-delete)."
 - name: text.brief.fmt.ca_config_health
-  text: "Broken SERVER config file detected — fix or delete it manually."
+  text: "Broken SERVER config file detected. Fix or delete it manually."
 - name: text.brief.fmt.ca_mcreator
   text: "Note: one or more MCreator-generated mods are installed (informational)."
 - name: text.brief.fmt.mods_baseline
@@ -414,7 +414,7 @@
   text: "CLIENT-ONLY MODS ON SERVER"
 - name: text.brief.fmt.client_only_warnings
   args: [count]
-  text: "  Client-class log warnings: {count} (usually harmless — see MOD LOG HEALTH)"
+  text: "  Client-class log warnings: {count} (usually harmless; see MOD LOG HEALTH)"
 - name: text.brief.fmt.client_only_no_list
   text: "  No client-only mods were scored for this pack. Optional: check the mod jars for client-side mods. If you remove any, back up the server first and remove one at a time."
 - name: text.brief.fmt.section_crashes
@@ -449,7 +449,7 @@
   text: "  Players can keep client mods in their own game."
 - name: text.brief.fmt.client_only_mcreator
   args: [count]
-  text: "  {count} mod(s) appear MCreator-generated — higher support risk."
+  text: "  {count} mod(s) appear MCreator-generated. Higher support risk."
 - name: text.brief.fmt.source_paths
   args: [paths]
   text: "Log and system sources on disk: {paths}"
@@ -465,7 +465,7 @@
 - name: text.brief.fmt.spark_full_report
   text: "  Full report: open Spark tab in WatchTower dashboard"
 - name: text.brief.fmt.spark_tip
-  text: "  Tip: /spark profiler stop --save-to-file — or drop .sparkprofile in watchtower/spark-upload/"
+  text: "  Tip: /spark profiler stop --save-to-file, or drop .sparkprofile in watchtower/spark-upload/"
 - name: text.brief.fmt.spark_allocations
   args: [mod, pct, tps, mspt]
   text: "Allocations: {mod} ~{pct}% of sample (TPS {tps}, MSPT p95 {mspt}ms at capture)"
@@ -504,7 +504,7 @@
 - name: text.brief.facts.action.disk_fill_projected_3
   text: "Check dimension growth on Insights → Storage if the world is the main driver."
 - name: text.brief.facts.action.mem_low_1
-  text: "Available system RAM is low — reduce heap, players, or loaded chunks."
+  text: "Available system RAM is low. Reduce heap, players, or loaded chunks."
 - name: text.brief.facts.action.gc_pressure_1
   text: "Check Live → GC health for pause % of wall and heap pressure."
 - name: text.brief.facts.action.gc_pressure_2
@@ -512,29 +512,29 @@
 - name: text.brief.facts.action.gc_pressure_3
   text: "Confirm with /spark gcmonitor; do not throw RAM at single-thread/mod lag."
 - name: text.brief.facts.action.tick_lag_1
-  text: "Server logged 'Can't keep up' warnings — reduce MSPT load, factories, or view distance."
+  text: "Server logged 'Can't keep up' warnings. Reduce MSPT load, factories, or view distance."
 - name: text.brief.facts.action.mspt_now_1
   text: "Run a Spark profile while the server is slow to see what is using the time. If it stays slow, lower the simulation distance or the number of loaded chunks."
 - name: text.brief.facts.action.tps_low_1
-  text: "TPS is below 20 — investigate tick time (MSPT), entity counts, and chunk loaders."
+  text: "TPS is below 20. Investigate tick time (MSPT), entity counts, and chunk loaders."
 - name: text.brief.facts.action.dh_pregen_throttle_1
-  text: "Consider: dh pregen stop minecraft:overworld — high CPU or tick lag during DH pregen."
+  text: "Consider: dh pregen stop minecraft:overworld (high CPU or tick lag during DH pregen)."
 - name: text.brief.facts.action.dh_pregen_throttle_2
   text: "Resume pregen when load drops: dh pregen start minecraft:overworld"
 - name: text.brief.facts.action.log_stale_1
   text: "Nothing has been written to latest.log for a while. If nobody is online this is normal. If players say the server is frozen, check whether the Java process uses CPU, and try /spark tps or a console command."
 - name: text.brief.facts.action.panel_down_1
-  text: "Management panel is not running — restart the panel service before using the web UI."
+  text: "Management panel is not running. Restart the panel service before using the web UI."
 - name: text.brief.facts.action.manual_reboot_1
   text: "The machine restarted during this period. If you did not plan it, check for power loss or automatic updates, and make sure the server starts on boot."
 - name: text.brief.facts.action.dh_pregen_stall_1
-  text: "DH pregen has not logged progress recently — run /dh pregen status in console."
+  text: "DH pregen has not logged progress recently. Run /dh pregen status in console."
 - name: text.brief.facts.action.dh_pregen_info_1
   text: "Run /dh pregen status in console to confirm progress and resume if needed."
 - name: text.brief.facts.action.chunky_pregen_stall_1
   text: "Run /chunky progress. If it is paused, run /chunky continue. If it stays stuck, stop the server cleanly, then start it and continue."
 - name: text.brief.facts.action.chunky_pregen_degraded_1
-  text: "Chunky generation rate is low — check CPU, mods, and chunk errors in logs."
+  text: "Chunky generation rate is low. Check CPU, mods, and chunk errors in logs."
 - name: text.brief.facts.action.chunky_pregen_throttle_1
   text: "Consider /chunky pause while tick lag or CPU is high, then continue when load drops."
 - name: text.brief.facts.action.chunk_gen_during_pregen_1
@@ -609,7 +609,7 @@
   text: "No backup in the last 24 hours."
 - name: text.brief.facts.issue_dh_stall
   args: [hours]
-  text: "DH pregen last logged {hours}h ago — may be paused or stalled."
+  text: "DH pregen last logged {hours}h ago. It may be paused or stalled."
 - name: text.brief.facts.reason_cpu
   args: [pct]
   text: "CPU {pct}%"
@@ -618,13 +618,13 @@
   text: "tick lag {ms}ms"
 - name: text.brief.facts.issue_dh_throttle
   args: [reasons]
-  text: "DH pregen active during high load ({reasons}) — consider throttling."
+  text: "DH pregen active during high load ({reasons}). Consider throttling."
 - name: text.brief.facts.issue_chunky_stall_active
   args: [minutes]
   text: "Chunky pregen has not logged progress for {minutes} minutes."
 - name: text.brief.facts.issue_chunky_stall_paused
   args: [hours]
-  text: "Chunky pregen last logged {hours}h ago — may be paused or stalled."
+  text: "Chunky pregen last logged {hours}h ago. It may be paused or stalled."
 - name: text.brief.facts.issue_chunky_degraded_floor
   args: [rate, floor]
   text: "Chunky rate {rate} cps is below {floor} cps floor."
@@ -633,32 +633,32 @@
   text: "Chunky rate {rate} cps is below 50% of recent average ({avg} cps)."
 - name: text.brief.facts.issue_chunky_throttle
   args: [reasons]
-  text: "Chunky pregen active during high load ({reasons}) — consider pausing."
+  text: "Chunky pregen active during high load ({reasons}). Consider pausing."
 - name: text.brief.facts.issue_chunk_gen
   args: [count]
   text: "{count} chunk generation failures logged during Chunky pregen."
 - name: text.brief.facts.pair_update_detail
-  text: "Align Create and Flywheel — remove conflicting separate Flywheel jars; Create bundles a matching build."
+  text: "Align Create and Flywheel. Remove conflicting separate Flywheel jars; Create bundles a matching build."
 - name: text.brief.facts.conflict_default
   text: "Mod version or compat conflict detected."
 - name: text.brief.facts.conflict_many
   args: [count]
-  text: "{count} mod update or compat conflicts — see Mods tab for actions."
+  text: "{count} mod update or compat conflicts. See Mods tab for actions."
 - name: text.brief.facts.security_default
   text: "Known backdoor mod detected in mods/."
 - name: text.brief.facts.gc_heap_pressure
-  text: "Heap pressure is high — the server may need more -Xmx or a leak check."
+  text: "Heap pressure is high. The server may need more -Xmx or a leak check."
 - name: text.brief.facts.gc_pause_share
-  text: "GC pause share of wall time is high while the heap is not full — check flags/Java before adding RAM."
+  text: "GC pause share of wall time is high while the heap is not full. Check flags/Java before adding RAM."
 - name: text.brief.facts.reboot_at
   args: [time]
   text: "Machine rebooted at {time}"
 - name: text.brief.facts.reboot_detail_suffix
   args: [detail]
-  text: " — {detail}"
+  text: ": {detail}"
 - name: text.brief.facts.reboot_with_detail
   args: [detail]
-  text: "System reboot recorded during lookback window — {detail}"
+  text: "System reboot recorded during lookback window: {detail}"
 - name: text.brief.facts.reboot_plain
   text: "System reboot recorded during lookback window."
 - name: text.brief.status_unknown

@@ -29,9 +29,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5b fix round 1: the stopped-world rule (D34), the no-counter ops view (D35), a rebind test for every slot
+ * The stopped-world rule, the no-counter ops view, a rebind test for every slot
  * a record lookup hands out (m4), the reopen order (M3, m2), the empty-state-slot refusal and the relative-path
- * key (M4), and the order of {@code bindEmptyMemory} (M5).
+ * key, and the order of {@code bindEmptyMemory}.
  */
 class StorageHandlesFixRound1Test {
 

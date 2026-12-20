@@ -10,7 +10,7 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** R13 T2 (D14, Q3): the Minecraft version Modrinth is asked for is the exact version the report names. */
+/** The Minecraft version Modrinth is asked for is the exact version the report names. */
 class ModrinthMinecraftVersionTest {
 
     private static JsonObject facts(String mc) {
@@ -66,7 +66,7 @@ class ModrinthMinecraftVersionTest {
         assertEquals("1.21.1", ModrinthLookupService.minecraftVersionFromMods(modsWithMinecraft("1.21.1-build.5")));
     }
 
-    /** Q3 (a): a release-candidate server never gets a file built for the release line. */
+    /** A release-candidate server never gets a file built for the release line. */
     @Test
     void releaseCandidateGetsNoParentLine() {
         com.google.gson.JsonArray versions = JsonParser.parseString("""

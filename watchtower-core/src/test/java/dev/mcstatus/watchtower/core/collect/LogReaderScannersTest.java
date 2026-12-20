@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** One scanner-level test per scanner moved onto {@code LogReader} (R53 T3). Fixture: samples/collect/bad-bytes. */
+/** One scanner-level test per scanner moved onto {@code LogReader}. Fixture: samples/collect/bad-bytes. */
 class LogReaderScannersTest {
 
     private static final Path FIX = Path.of("..", "samples", "collect", "bad-bytes");

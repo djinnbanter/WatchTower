@@ -12,8 +12,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The crash words the Desk used to build in {@code fix-plan.ts}: the row title, the one-line fix headline,
- * the fix steps and the confidence label. A line-for-line port of {@code humanFailureLabel},
+ * The crash words for a row: the title, the one-line fix headline,
+ * the fix steps and the confidence label. It covers {@code humanFailureLabel},
  * {@code formatConfidenceLabel} and {@code buildFixPlan(row, null)} (no mod catalogue rows). Every sentence
  * is read from {@code rulebook/text/crash.yaml}; this class holds the order of the choices, not the words.
  */
@@ -36,7 +36,7 @@ public final class CrashFixWords {
 
     private CrashFixWords() {}
 
-    // ------------------------------------------------------------------ public API
+    // Public API
 
     /** The row title, as {@code humanFailureLabel} words it. */
     public static String title(JsonObject row) {
@@ -211,7 +211,7 @@ public final class CrashFixWords {
         }
     }
 
-    // ------------------------------------------------------------------ title
+    // Title
 
     private static String label(String rawKind, String stallIn, String primaryIn, String createIssueIn, String ekIn) {
         String kind = rawKind.toLowerCase(Locale.ROOT);
@@ -279,14 +279,14 @@ public final class CrashFixWords {
         if (kind.equals("host_resource") || kind.startsWith("host")) {
             return RulebookText.say("text.crash.title.host", RulebookText.values());
         }
-        // An unclassified crash reads as the plain "Crash", not the placeholder word "unknown" (RC A6).
+        // An unclassified crash reads as the plain "Crash", not the placeholder word "unknown".
         if (!kind.isEmpty() && !kind.equals("unknown")) {
             return kind.replace('_', ' ');
         }
         return RulebookText.say("text.crash.title.crash", RulebookText.values());
     }
 
-    // ------------------------------------------------------------------ headline
+    // Headline
 
     record Headline(String text, boolean first) {}
 
@@ -436,7 +436,7 @@ public final class CrashFixWords {
         return out;
     }
 
-    // ------------------------------------------------------------------ steps
+    // Steps
 
     private static List<String> applyConcreteVersionSteps(List<String> steps, Ctx c, String markReviewed, int cap) {
         boolean isMixin = c.failureKind.equals("mod_load_mixin") || c.failureKind.equals("mod_load_mixin_conflict");
@@ -566,7 +566,7 @@ public final class CrashFixWords {
         return out;
     }
 
-    // ------------------------------------------------------------------ shared row facts
+    // Shared row facts
 
     /** What {@code buildFixPlan} reads from the row first. */
     static final class Ctx {
@@ -606,7 +606,7 @@ public final class CrashFixWords {
         }
     }
 
-    // ------------------------------------------------------------------ mod names
+    // Mod names
 
     /** {@code displayModName}: the five known names, the id itself for any other mod, "mod" for none. */
     static String displayText(String modId) {
@@ -627,7 +627,7 @@ public final class CrashFixWords {
         return displayText(modId);
     }
 
-    // ------------------------------------------------------------------ say / json helpers
+    // Say / json helpers
 
     static java.util.Map<String, Object> mv(String mod) {
         return RulebookText.values("mod", mod);

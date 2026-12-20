@@ -83,7 +83,7 @@ function Chevron() {
   );
 }
 
-// ---------- Accounts ----------
+// Accounts
 
 function Gated({ title, detail }: { title: string; detail: string }) {
   return (
@@ -417,7 +417,7 @@ export function AccountsPanel() {
   return <OwnerAccounts />;
 }
 
-// ---------- Audit log ----------
+// Audit log
 
 function AuditEntries({ doc }: { doc: ReturnType<typeof parseAuditRows> }) {
   const { session } = useSession();

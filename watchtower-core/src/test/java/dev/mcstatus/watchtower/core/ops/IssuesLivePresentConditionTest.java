@@ -30,9 +30,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
- * Sprint R44 rule 1: a present condition raises the same row on the same pass as before the lifecycle.
+ * A present condition raises the same row on the same pass as before the lifecycle.
  * One live pass runs over every sample ops cache, from an empty ledger and from the sample's own ledger.
- * The rows that pass detected (last seen now and not closed) must match the rows the pre-R44 code detected,
+ * The rows that pass detected (last seen now and not closed) must match the rows the earlier code detected,
  * recorded at HEAD 31fceb2 in {@code issues-lifecycle/head-detected-rows.json}. The lifecycle's own fields
  * (window and the hold-down counters) are left out, because they did not exist before.
  */

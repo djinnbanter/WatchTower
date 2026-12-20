@@ -23,7 +23,7 @@ import java.util.Set;
  * word keeps its frozen answer. A rule answers only for its own id: an id asked for but with no firing rule
  * gets its fallback, which may itself say "no card" by answering {@link AdviceDecision#none()}.
  *
- * <p>Hide path (R15b spec 5.9): an installed or official rule that wins with {@code severity: none} answers
+ * <p>Hide path: an installed or official rule that wins with {@code severity: none} answers
  * {@link AdviceDecision#none()}, so the card is not shown. A built-in rule with {@code severity: none} keeps the
  * frozen answer, as before. The server scope rides on the bag ({@link Facts#scope()}); callers build it from the
  * running server's meta.

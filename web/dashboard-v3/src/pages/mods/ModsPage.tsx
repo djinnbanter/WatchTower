@@ -489,7 +489,7 @@ export default function ModsPage() {
       {detailId || loading || loadError ? null : (
       <div className="mp-tabs-row">
         <Tabs label="Mods sections" items={tabs} value={detailId ? 'mods' : tab} onChange={goTab} />
-        {/* Mod tree has no design yet, so no tab leads to it (maintainer, 13 Dec). */}
+        {/* Mod tree has no design yet, so no tab leads to it. */}
       </div>
       )}
 

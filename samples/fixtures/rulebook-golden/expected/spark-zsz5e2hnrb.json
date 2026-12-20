@@ -1725,7 +1725,7 @@
       "engine": "async",
       "evidence_summary": {
         "do_this_next": "Check Create farms and item piles before tweaking Create configs",
-        "what_happened": "Your server was lagging — start with the findings below",
+        "what_happened": "Your server was lagging. Start with the findings below",
         "what_this_cannot_prove": "A profile shows what was busy during the capture. It doesn’t prove the single cause or how much faster the server will get.",
         "why_watchtower_says_this": "About 17.5 TPS (noticeably slow); typical tick ~55 ms; slow ticks (p95) ~68 ms; worst tick ~102 ms (1 min); worst recent tick ~894 ms (5 min)."
       },
@@ -1733,7 +1733,7 @@
       "key_findings": [
         {
           "confidence": "observed",
-          "detail": "Percentages show how often Spark saw each piece of code on the main Server thread during the capture — not every millisecond of the whole machine.",
+          "detail": "Percentages show how often Spark saw each piece of code on the main Server thread during the capture. They do not cover every millisecond of the whole machine.",
           "evidence": [
             {
               "metric": "mode",
@@ -1891,8 +1891,8 @@
           "id": "spark.entity.composition",
           "kind": "entity_composition",
           "limitations": [
-            "These are counts of what is loaded — not proof they made the server lag.",
-            "Worth checking in-world first — common lag suspects, not a proven tick cost."
+            "These are counts of what is loaded. They do not prove they made the server lag.",
+            "Worth checking in-world first. These are common lag suspects, not a proven tick cost."
           ],
           "rule_id": "spark.entity.composition",
           "severity": "info",
@@ -1926,7 +1926,7 @@
           "id": "spark.source.own-share.create",
           "kind": "source_share",
           "limitations": [
-            "This shows where time showed up in the sample — not proof this mod alone made the server lag.",
+            "This shows where time showed up in the sample. It does not prove this mod alone made the server lag.",
             "Sampling can miss short bursts or mis-label some code."
           ],
           "mod_id": "create",
@@ -2027,7 +2027,7 @@
           "id": "spark.system.gc-context",
           "kind": "gc_context",
           "limitations": [
-            "Collection count is not pause length — check average pause time if lag feels hitchy."
+            "Collection count is not pause length. Check average pause time if lag feels hitchy."
           ],
           "rule_id": "spark.system.gc-context",
           "severity": "info",
@@ -2048,7 +2048,7 @@
           "id": "spark.context.idle-timeout",
           "kind": "config_context",
           "limitations": [
-            "That’s an ops choice — farm fail-safes matter more than the timeout alone."
+            "That’s an ops choice. Farm fail-safes matter more than the timeout alone."
           ],
           "rule_id": "spark.context.idle-timeout",
           "severity": "info",
@@ -2068,7 +2068,7 @@
           "id": "spark.context.spectators-generate-chunks",
           "kind": "config_context",
           "limitations": [
-            "This is an occasional spike risk — not enough alone to explain long low TPS."
+            "This is an occasional spike risk. It is not enough alone to explain long low TPS."
           ],
           "rule_id": "spark.context.spectators-generate-chunks",
           "severity": "info",
@@ -4998,7 +4998,7 @@
           ],
           "category": "mod",
           "confidence": "observed",
-          "detail": "Create shows up in stacks (~10.2% own, ~46% involvement) and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them — a Create config tweak won’t clear a flooded farm.",
+          "detail": "Create shows up in stacks (~10.2% own, ~46% involvement) and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them. A Create config tweak won’t clear a flooded farm.",
           "evidence": [
             {
               "metric": "own_pct",
@@ -5075,7 +5075,7 @@
       "settings_advice": [
         {
           "band": "6–10",
-          "detail": "MSPT p95 68ms — prefer lowering simulation-distance first. Swap 14% in use — cut distances more aggressively. Suggested view-distance=5 (band 6–10).",
+          "detail": "MSPT p95 68ms. Prefer lowering simulation-distance first. Swap 14% in use. Cut distances more aggressively. Suggested view-distance=5 (band 6–10).",
           "drivers": [
             "mspt",
             "tps",
@@ -5090,7 +5090,7 @@
         },
         {
           "band": "4–8",
-          "detail": "MSPT p95 68ms — prefer lowering simulation-distance first. Swap 14% in use — cut distances more aggressively. Suggested simulation-distance=3 (band 4–8). Keep sim ≤ view.",
+          "detail": "MSPT p95 68ms. Prefer lowering simulation-distance first. Swap 14% in use. Cut distances more aggressively. Suggested simulation-distance=3 (band 4–8). Keep sim ≤ view.",
           "drivers": [
             "mspt",
             "tps",
@@ -5105,7 +5105,7 @@
         },
         {
           "band": "30–60",
-          "detail": "player-idle-timeout=0 never kicks AFK players — they can keep chunks loaded. Consider 30–60 minutes.",
+          "detail": "player-idle-timeout=0 never kicks AFK players. They can keep chunks loaded. Consider 30–60 minutes.",
           "drivers": [
             "players"
           ],
@@ -5177,7 +5177,7 @@
         },
         {
           "band": "true",
-          "detail": "Native transport enabled — fine on Linux.",
+          "detail": "Native transport enabled. Fine on Linux.",
           "drivers": [],
           "key": "use-native-transport",
           "recommended": "true",
@@ -5187,7 +5187,7 @@
         },
         {
           "band": "0–16",
-          "detail": "Spawn protection 0 is an ops choice — not a primary lag lever.",
+          "detail": "Spawn protection 0 is an ops choice. It is not a main lag lever.",
           "drivers": [],
           "key": "spawn-protection",
           "recommended": "0",
@@ -5197,7 +5197,7 @@
         },
         {
           "band": "0",
-          "detail": "Packet rate-limit 0 — leave alone unless you are mitigating connection abuse.",
+          "detail": "Packet rate-limit 0. Leave alone unless you are mitigating connection abuse.",
           "drivers": [],
           "key": "rate-limit",
           "recommended": "0",
@@ -7187,7 +7187,7 @@
       ],
       "verdict": {
         "grade": "degraded",
-        "headline": "Your server was lagging — start with the findings below",
+        "headline": "Your server was lagging. Start with the findings below",
         "summary": "TPS 17.5 · typical tick 55 ms · slow ticks (p95) 68 ms · worst tick 894 ms in the last 5 minutes (may have happened before this capture started) · 8 players · 2281 entities"
       },
       "window": {
@@ -7204,7 +7204,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

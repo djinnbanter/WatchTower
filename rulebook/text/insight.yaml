@@ -19,7 +19,7 @@
   text: "High MSPT with no players"
 - name: text.insight.outlier_idle_detail
   args: [count]
-  text: "{count} minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs."
+  text: "{count} minute(s) in window had elevated MSPT while idle. Check farms, chunk loaders, or background jobs."
 - name: text.insight.player_correlation_title
   text: "Ticks take longer with players online"
 - name: text.insight.player_correlation_detail
@@ -41,7 +41,7 @@
   text: "Repeated idle lag"
 - name: text.insight.idle_lag_detail
   args: [count]
-  text: "{count} minutes with high MSPT and zero players — background work may be the cause."
+  text: "{count} minutes with high MSPT and zero players. Background work may be the cause."
 - name: text.insight.sticky_sessions_title
   text: "Post-session sticky lag detected"
 - name: text.insight.sticky_sessions_detail

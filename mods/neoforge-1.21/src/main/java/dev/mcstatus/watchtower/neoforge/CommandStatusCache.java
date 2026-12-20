@@ -21,8 +21,8 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * What {@code /watchtower status} and {@code /watchtower issues} print from disk, read ahead of time off the tick
- * (R49 T5, spec 3.3). The commands run on the server thread and read only this copy and the state's memory.
+ * What {@code /watchtower status} and {@code /watchtower issues} print from disk, read ahead of time off the tick.
+ * The commands run on the server thread and read only this copy and the state's memory.
  */
 final class CommandStatusCache {
 
@@ -104,7 +104,7 @@ final class CommandStatusCache {
     static volatile Runnable AFTER_ROUNDS = () -> { };
 
     /**
-     * Asks for a refresh after an ops cache save (maintainer Q-2). The save thread only hands off: the read runs in
+     * Asks for a refresh after an ops cache save. The save thread only hands off: the read runs in
      * one single-flight job, and a request that arrives while it runs makes it go round once more. Never on the tick.
      */
     static void requestRefresh(ServerContext server, WatchtowerRuntimeState state) {

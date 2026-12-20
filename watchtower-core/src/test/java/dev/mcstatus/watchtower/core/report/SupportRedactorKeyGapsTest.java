@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-/** R52 T3: the static SupportRedactor entry points close the key-name gaps too (they delegate to the shared rules). */
+/** The static SupportRedactor entry points close the key-name gaps too (they delegate to the shared rules). */
 class SupportRedactorKeyGapsTest {
 
     @Test

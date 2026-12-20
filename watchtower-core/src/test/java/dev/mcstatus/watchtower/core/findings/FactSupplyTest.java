@@ -70,7 +70,7 @@ class FactSupplyTest {
         return FactSupply.build(new FactInputs(scope, new JsonObject(), new JsonObject(), new JsonObject(), List.of()));
     }
 
-    // ------------------------------------------------------------------ scope
+    // scope
 
     @Test
     void scopeAlwaysSet() {
@@ -174,7 +174,7 @@ class FactSupplyTest {
         assertEquals("scope", scoped.get(0).reason());
     }
 
-    // ------------------------------------------------------------------ producer equivalence
+    // producer equivalence
 
     private static JsonObject resource(String name) throws IOException {
         try (InputStream in = FactSupplyTest.class.getResourceAsStream("/rulebook-findings/" + name)) {
@@ -234,12 +234,12 @@ class FactSupplyTest {
         }
     }
 
-    /** The five facts the frozen old issue table knew. R11 T5 added more; the old five must not change. */
+    /** The five facts the frozen old issue table knew. Later work added more; the old five must not change. */
     private static final List<String> FROZEN_ISSUE_FACTS = List.of("system.disk_use_pct",
             "scorecard.performance.low_tps_minutes_24h", "scorecard.performance.mspt_p95_24h",
             "external_kill.subtype", "issues.open_count");
 
-    /** The two facts the frozen old insight table knew. R14 T9 added the list-card facts; the old two must not change. */
+    /** The two facts the frozen old insight table knew. Later work added the list-card facts; the old two must not change. */
     private static final List<String> FROZEN_INSIGHT_FACTS = List.of("insights.sufficient_data",
             "insights.generated_at");
 
@@ -353,7 +353,7 @@ class FactSupplyTest {
                 "server.watchtower_version"), new ScopeFactsProducer().produces());
     }
 
-    // ------------------------------------------------------------------ planned
+    // planned
 
     @Test
     void everyUnplannedFactHasProducer() {

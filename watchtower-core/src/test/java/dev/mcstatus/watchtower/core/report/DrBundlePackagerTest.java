@@ -42,7 +42,7 @@ class DrBundlePackagerTest {
         Path briefPath = outDir.resolve(WatchtowerFiles.BRIEF_PREFIX + "test.txt");
         Files.writeString(factsPath, "{\"meta\":{\"report_mode\":\"dr\"},\"health\":{},\"issues\":[]}\n",
                 StandardCharsets.UTF_8);
-        Files.writeString(briefPath, "Watchtower DR test brief\n", StandardCharsets.UTF_8);
+        Files.writeString(briefPath, "WatchTower DR test brief\n", StandardCharsets.UTF_8);
 
         Path incidentsDir = serverDir.resolve("watchtower").resolve("incidents");
         Files.createDirectories(incidentsDir);

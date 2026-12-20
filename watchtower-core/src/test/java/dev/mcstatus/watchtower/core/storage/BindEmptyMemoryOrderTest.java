@@ -15,9 +15,9 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R65 T10 fix (I2): {@code StorageHandle.bindEmptyMemory} says MEMORY before it fills any slot. An empty slot in a
+ * {@code StorageHandle.bindEmptyMemory} says MEMORY before it fills any slot. An empty slot in a
  * MEMORY world refuses, so a reader that arrives while the slots fill gets the stopped answer and never builds a
- * JSON store. This replaces the R51 T5e-3 rule (slots first, then MEMORY), which left a window where an empty slot
+ * JSON store. This replaces the earlier rule (slots first, then MEMORY), which left a window where an empty slot
  * of a JSON-kind handle built a JSON file. The order is the whole point, so the first test reads the method and
  * pins it: no slot swap may come before the engine is set.
  */

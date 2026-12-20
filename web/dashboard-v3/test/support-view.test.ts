@@ -376,9 +376,7 @@ test('no dash characters in the view copy', async () => {
   }
 });
 
-// ---------------------------------------------------------------------------------------------------------------
 // Beta 4: one choice up front, the rest folded
-// ---------------------------------------------------------------------------------------------------------------
 
 function ampCatalog(gzCount: number, gzKb: number): WireSupportCatalog {
   const t = 1_800_000_000;

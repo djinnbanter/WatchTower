@@ -223,7 +223,7 @@ class SettingsSaveTest {
         assertArrayEquals(before, Files.readAllBytes(file));
     }
 
-    /** A JSON array or object where text belongs is a 400 naming the key, not a 500 (R65 close, group 1-5 M3). */
+    /** A JSON array or object where text belongs is a 400 naming the key, not a 500. */
     @Test
     void aListOrObjectWhereTextBelongsIsRefusedNamingTheKey() throws Exception {
         Path file = dir.resolve("text.conf");

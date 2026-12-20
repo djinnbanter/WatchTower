@@ -7,7 +7,7 @@ import { emptyHistoryText } from '../../kit/pageState';
 const MIN = 60_000;
 const DAY = 86_400_000;
 
-// ---------- words and times ----------
+// words and times
 
 export const BOARD_KINDS: readonly { id: string; label: string }[] = [
   { id: 'lag', label: 'Lag' },
@@ -98,7 +98,7 @@ const ceilHalfHour = (ms: number, tz?: string): number => {
   return Math.ceil((ms + off) / (30 * MIN)) * 30 * MIN - off;
 };
 
-// ---------- the "Do this" line ----------
+// the "Do this" line
 
 export type StepParts = { text: string; code?: string; copyLabel?: string };
 
@@ -124,7 +124,7 @@ export function splitStep(step: string): StepParts {
   return { text: step };
 }
 
-// ---------- lag: tick time over the last hour ----------
+// lag: tick time over the last hour
 
 type Pt = { ms: number; v: number };
 
@@ -221,7 +221,7 @@ export function lagChart(samples: WireSamples | undefined, climbAtMs: number | u
   };
 }
 
-// ---------- crash: ran, down, running again ----------
+// crash: ran, down, running again
 
 /** The first server start after the crash. Source: activity events type server_start (LogScanner.java:485-493, written at the Done line). */
 export function restartAfter(events: WireActivity['events'] | undefined, crashMs: number): number | undefined {
@@ -305,7 +305,7 @@ export function crashTimeline(i: { crashMs: number; restartMs?: number; freezeMs
   };
 }
 
-// ---------- join: mods that did not match ----------
+// join: mods that did not match
 
 type JoinEntry = NonNullable<WireOpsCache['join_clinic']>['entries'][number];
 export type JoinRow = { name: string; server: string; theirs: string };
@@ -337,7 +337,7 @@ export function joinRows(entry: JoinEntry | undefined, names: Map<string, string
 
 export const joinSub = (n: number): string => plural(n, 'mod', 'mods');
 
-// ---------- client-only jars and host memory (split bars) ----------
+// client-only jars and host memory (split bars)
 
 export type BarSeg = { label: string; value: number; tone: 'faint' | 'needs' | 'ink' | 'heap' | 'other' | 'free' };
 export type SplitBar = { title: string; sub: string; aria: string; segments: BarSeg[]; unit: string };
@@ -398,7 +398,7 @@ export function hostMemory(latest: WireLive['latest'] | undefined): SplitBar | u
 
 export { ariaSegments };
 
-// ---------- History ----------
+// History
 
 export type HistoryItem = {
   key: string;

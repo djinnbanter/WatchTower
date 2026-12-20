@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 /**
- * R15b task 21 (spec 5.9, D46): the insights route hands the engine the running server's scope, built from the
+ * The insights route hands the engine the running server's scope, built from the
  * server context as {@code RuleCards.scopeOf} does. A rule narrowed to one Minecraft version fires there only.
  */
 class InsightScopeRouteTest {
@@ -129,7 +129,7 @@ class InsightScopeRouteTest {
                 LimitResolver.bookOnly(RulebookService.builtinBook()));
     }
 
-    /** R15b D47: the dashboard route hands the builder a context scoped to the running server. */
+    /** The dashboard route hands the builder a context scoped to the running server. */
     @Test
     void dashboardRouteNarrowRuleFiresOnlyOnItsServer() throws Exception {
         installNarrowIdleRule(temp);

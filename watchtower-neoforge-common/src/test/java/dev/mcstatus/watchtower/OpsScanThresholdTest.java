@@ -23,7 +23,7 @@ class OpsScanThresholdTest {
     }
 
     /**
-     * R14 T5: the weekly digest scorecard must read SCORECARD_LOW_TPS_MINUTES_24H, as the Overview
+     * The weekly digest scorecard must read SCORECARD_LOW_TPS_MINUTES_24H, as the Overview
      * does, not pass a literal. There is no seam to call, so this reads the call site.
      */
     @Test
@@ -73,7 +73,7 @@ class OpsScanThresholdTest {
         }
     }
 
-    /** R14 T5 (OpsScanService digest): a local limit of 2 reaches the digest scorecard; the shipped 5 does not trip on 3. */
+    /** OpsScanService digest: a local limit of 2 reaches the digest scorecard; the shipped 5 does not trip on 3. */
     @Test
     void digestScorecardCallFollowsTheLimit(@org.junit.jupiter.api.io.TempDir Path dir) {
         try {
@@ -87,7 +87,7 @@ class OpsScanThresholdTest {
         }
     }
 
-    /** R14 T5 (OverviewRoutes, five sites): they read the limit through the helpers, not conf or the config copy. */
+    /** OverviewRoutes, five sites: they read the limit through the helpers, not conf or the config copy. */
     @Test
     void overviewRoutesReadTheLimitsNotConf() throws Exception {
         Path src = Path.of("src", "main", "java", "dev", "mcstatus", "watchtower", "http", "routes",
@@ -107,7 +107,7 @@ class OpsScanThresholdTest {
         return n;
     }
 
-    /** R14 T5: the two helpers the routes call answer from the installed limits. */
+    /** The two helpers the routes call answer from the installed limits. */
     @Test
     void routeHelpersFollowTheInstalledLimits() {
         try {

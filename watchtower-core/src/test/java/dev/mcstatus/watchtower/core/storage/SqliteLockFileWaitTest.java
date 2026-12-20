@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * D-70: the wait is 12 s with the real timing, which is longer than the 5 s heartbeat. A second container with
+ * The wait is 12 s with the real timing, which is longer than the 5 s heartbeat. A second container with
  * the same PID (the Linux container case) must see one beat change before it may take the lock.
  */
 class SqliteLockFileWaitTest {

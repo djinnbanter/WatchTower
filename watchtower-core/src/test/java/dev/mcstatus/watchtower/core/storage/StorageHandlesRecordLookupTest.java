@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5b (D31, D33): the record lookups the record readers use in place of the path-keyed registries. They give the
+ * The record lookups the record readers use in place of the path-keyed registries. They give the
  * store installed now on every call (so a reader that asks again follows a rebind), and refuse in a closed world.
  */
 class StorageHandlesRecordLookupTest {

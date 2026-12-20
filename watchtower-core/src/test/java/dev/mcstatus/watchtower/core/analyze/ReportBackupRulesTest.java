@@ -44,7 +44,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15b task 8: the report's backup rows (not configured, not found, stale) come from rules ({@code window: report}
+ * The report's backup rows (not configured, not found, stale) come from rules ({@code window: report}
  * for not configured, {@code both} for the other two). On a grid over every flag both ways, each status and each
  * fact absent, the built-in rules give the same row or no row, and the same severity, as today's Java
  * ({@link ReportBackupFrozen}), and never through the fallback. {@code FactsBuilder} still gives the stored rows,
@@ -59,7 +59,7 @@ class ReportBackupRulesTest {
     @TempDir
     Path temp;
 
-    // ------------------------------------------------------------------ the grid
+    // the grid
 
     private static List<Object> flags() {
         return List.of(true, false, ABSENT);
@@ -207,7 +207,7 @@ class ReportBackupRulesTest {
         }
     }
 
-    /** A16: the report's third stale branch reads limit.backup.stale_hours, and the frozen twin reads the same value. */
+    /** The report's third stale branch reads limit.backup.stale_hours, and the frozen twin reads the same value. */
     @Test
     void reportBranchFollowsTheStaleHoursLimit() {
         LimitResolver wide = new LimitResolver(BUILTIN.current(), Map.of("BACKUP_STALE_HOURS", "48"));
@@ -244,7 +244,7 @@ class ReportBackupRulesTest {
         assertEquals(List.of(), asked.asked, "the frozen answer is never asked while the built-in book decides");
     }
 
-    // ------------------------------------------------------------------ FactsBuilder rows
+    // FactsBuilder rows
 
     private static List<RulebookGoldenRecorder.GoldenCase> stagingCases() throws IOException {
         return RulebookGoldenRecorder.loadManifest(RulebookGoldenRecorder.fixturesRoot()).stream()
@@ -391,7 +391,7 @@ class ReportBackupRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the fact list (D34)
+    // the fact list
 
     private static Facts bagOf(JsonObject staging) {
         JsonObject optional = staging.has("optional") && staging.get("optional").isJsonObject()
@@ -435,7 +435,7 @@ class ReportBackupRulesTest {
         assertEquals(put, read, "the family's rules read exactly the facts its bag holds");
     }
 
-    // ------------------------------------------------------------------ local rows
+    // local rows
 
     /** Spec 5.2 call 2: an admin's report rule reading a backup fact adds one row with its own summary. */
     @Test
@@ -471,7 +471,7 @@ class ReportBackupRulesTest {
         }
     }
 
-    // ------------------------------------------------------------------ the "both" files, live side
+    // the "both" files, live side
 
     /** The live not-found rule as it was before this task. */
     private static final String HEAD_NOT_FOUND = """
@@ -588,7 +588,7 @@ class ReportBackupRulesTest {
         Set<String> ids = new TreeSet<>();
         for (JsonObject cache : caches) {
             if (cache.toString().contains("\"missing\"")) {
-                // Round 12 (M2): a local status of "missing" is not a not-found, as in the report. The frozen book raised it.
+                // A local status of "missing" is not a not-found, as in the report. The frozen book raised it.
                 assertEquals(List.of(), liveRows(cache, BUILTIN), cache.toString());
                 continue;
             }

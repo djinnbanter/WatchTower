@@ -22,7 +22,7 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * R12 final fix: the Settings startup check and the ops disk scan read the live limits, the ones the running
+ * The Settings startup check and the ops disk scan read the live limits, the ones the running
  * server installed, and not only the built-in book.
  */
 class LiveLimitsReachCommonPathsTest {

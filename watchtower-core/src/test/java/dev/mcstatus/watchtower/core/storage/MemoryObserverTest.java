@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
- * R51 T5e-3 part 2: the live charts follow a move to memory through an observer the handle holds, not through a
+ * The live charts follow a move to memory through an observer the handle holds, not through a
  * static hop to the live metrics service.
  */
 class MemoryObserverTest {

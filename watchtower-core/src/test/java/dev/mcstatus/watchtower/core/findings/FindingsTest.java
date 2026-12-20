@@ -81,7 +81,7 @@ class FindingsTest {
         return new Findings(new RulebookService(book, LIMITS), clock);
     }
 
-    /** The window overload, {@code Findings.evaluate(FactSet, Set<String>)} (R15b task 3). */
+    /** The window overload, {@code Findings.evaluate(FactSet, Set<String>)}. */
     private static FindingSet evaluateIn(Findings f, FactSet facts, Set<String> windows) {
         return f.evaluate(facts, windows);
     }
@@ -418,7 +418,7 @@ class FindingsTest {
         assertEquals(0, set.stats().rulesRun());
     }
 
-    // ---- R11 T14: a switched-off group drops its built-in issue rules
+    // A switched-off group drops its built-in issue rules
 
     private static String groupRule(String id, String group) {
         return rule(id, "issues", "severity: warning", MSPT).replaceFirst("\n", "\ngroup: " + group + "\n");

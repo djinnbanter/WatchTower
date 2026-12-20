@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R45 D14 + RC: the four blocks whose old {@code scanned_at} held a write time carry only {@code updated_at}.
+ * The four blocks whose old {@code scanned_at} held a write time carry only {@code updated_at}.
  * The old key was removed on the maintainer's yes (24 Nov). The crash scan path stores a real scan time,
  * so it keeps its one name, {@code scanned_at}.
  */
@@ -121,7 +121,7 @@ class OpsCacheWriterTrueNameTest {
         assertOnlyUpdatedAt(cache, OpsCacheSchema.WORLD_PRESSURE);
     }
 
-    /** The crash scan writes the folder's real scan time, so the honest path keeps one name (D14). */
+    /** The crash scan writes the folder's real scan time, so the honest path keeps one name. */
     @Test
     void crashScanKeepsOneName() throws IOException {
         CrashMtimeScanner.ScanResult scan = new CrashMtimeScanner.ScanResult(

@@ -30,7 +30,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
 /**
- * R15 T9 (ruling D13, the T8 carry and ruling D17): the rule id migration is one shared method in
+ * The rule id migration is one shared method in
  * {@link WatchtowerStorage}, it counts official renames only while official rules are on, and a boot first puts
  * back the rulebook folders a crash left half moved.
  */
@@ -40,7 +40,7 @@ class MigrationOnReloadTest {
     private static final String OLD = "create-contraption-npe";
     private static final String NEW = "crash.create.contraption-null-axis";
 
-    /** D31: a day before the built-in book's aliases expire (2026.11.25 + 180 days = 2027-05-24). */
+    /** A day before the built-in book's aliases expire (2026.11.25 + 180 days = 2027-05-24). */
     private static final java.time.Clock CLOCK =
             java.time.Clock.fixed(java.time.Instant.parse("2026-11-12T12:00:00Z"), java.time.ZoneOffset.UTC);
 
@@ -85,7 +85,7 @@ class MigrationOnReloadTest {
                 "a second run finds the pair marked done and writes nothing");
     }
 
-    /** D14, D31: on the day the built-in book's aliases expire, its old ids stay as they are in saved history. */
+    /** On the day the built-in book's aliases expire, its old ids stay as they are in saved history. */
     @Test
     void aliasPastExpiryIsNotApplied() throws Exception {
         writeAck(OLD);
@@ -137,7 +137,7 @@ class MigrationOnReloadTest {
         Files.write(p, out.toByteArray());
     }
 
-    /** T8 carry: with official rules off (no RULEBOOK_SOURCE), an official rename never touches saved history. */
+    /** With official rules off (no RULEBOOK_SOURCE), an official rename never touches saved history. */
     @Test
     void officialOffDoesNotRenameAtBoot() throws Exception {
         writeOfficialCopy();
@@ -152,7 +152,7 @@ class MigrationOnReloadTest {
         Files.writeString(dir.resolve("rulebook.json.gz.sig"), "sig-" + tag);
     }
 
-    /** D17: an install that stopped after current/ went to previous/ is put back before the rulebook loads. */
+    /** An install that stopped after current/ went to previous/ is put back before the rulebook loads. */
     @Test
     void halfMovedInstallIsRecoveredAtBoot() throws Exception {
         Path root = WatchtowerFiles.rulebookDir(server);
@@ -170,7 +170,7 @@ class MigrationOnReloadTest {
         assertFalse(Files.exists(root.resolve("previous.old")), "the aside folder is cleared");
     }
 
-    // ------------------------------------------------------------------ reload (ruling D13, D21)
+    // reload
 
     private static final String RELOAD_OLD = "test.t9.reload-old";
     private static final String RELOAD_NEW = "issue.lag.t9-reload-new";
@@ -217,7 +217,7 @@ class MigrationOnReloadTest {
                         () -> new ByteArrayInputStream(bundle.get()), List.of(), "test"));
     }
 
-    /** D13: a reload that brings a new rename moves saved history at once, not at the next start. */
+    /** A reload that brings a new rename moves saved history at once, not at the next start. */
     @Test
     void migrationRunsOnReload() throws Exception {
         AtomicReference<byte[]> bundle = new AtomicReference<>(builtinBytes());
@@ -235,7 +235,7 @@ class MigrationOnReloadTest {
                 "a second reload finds the pair marked done and writes nothing");
     }
 
-    /** D21: a conf-only change keeps the book, so the migration does not run and nothing is read or written. */
+    /** A conf-only change keeps the book, so the migration does not run and nothing is read or written. */
     @Test
     void confOnlyChangeDoesNotMigrate() throws Exception {
         AtomicReference<byte[]> bundle = new AtomicReference<>(builtinBytes());
@@ -247,7 +247,7 @@ class MigrationOnReloadTest {
         assertEquals(RELOAD_OLD, ackedRuleId(), "no book change, no migration");
     }
 
-    /** D21: the conf link's crossed-band warning still fires once the runtime owns the service's listener. */
+    /** The conf link's crossed-band warning still fires once the runtime owns the service's listener. */
     @Test
     void crossedBandWarningStillFiresAfterInstall() throws Exception {
         RulebookService service = RulebookService.builtin();
@@ -273,7 +273,7 @@ class MigrationOnReloadTest {
     }
 
     /**
-     * D24: the rule switch route swaps while it holds the state lock. A sequenced ops save in flight holds the ops
+     * The rule switch route swaps while it holds the state lock. A sequenced ops save in flight holds the ops
      * lock and waits for the state lock. The reload migration must not run inline there (state, then ops), or the
      * two wait on each other for ever.
      */
@@ -332,7 +332,7 @@ class MigrationOnReloadTest {
         assertEquals(RELOAD_NEW, ackedRuleId(), "the migration still ran, after the switch let go of the lock");
     }
 
-    // ------------------------------------------------------------------ close (round 5)
+    // close
 
     private static Path nativeDir() {
         return Path.of(System.getProperty("watchtower.test.nativeDir"));
@@ -393,7 +393,7 @@ class MigrationOnReloadTest {
         RulebookRuntime.awaitMigrationsForTest();
     }
 
-    /** Round 5: a migration still queued when the storage closes is skipped (JSON engine). */
+    /** A migration still queued when the storage closes is skipped (JSON engine). */
     @Test
     @org.junit.jupiter.api.Timeout(60)
     void queuedMigrationAfterCloseWritesNothing() throws Exception {
@@ -404,7 +404,7 @@ class MigrationOnReloadTest {
         assertEquals(RELOAD_OLD, ackedRuleId(), "the late migration did not write");
     }
 
-    /** Round 5: the same on SQLite, and no state or ops JSON file appears beside the database. */
+    /** The same on SQLite, and no state or ops JSON file appears beside the database. */
     @Test
     @org.junit.jupiter.api.Timeout(60)
     void queuedMigrationAfterCloseWritesNothingOnSqlite() throws Exception {
@@ -435,7 +435,7 @@ class MigrationOnReloadTest {
         }
     }
 
-    /** Round 5: close waits for a migration only a few seconds, then goes on. */
+    /** Close waits for a migration only a few seconds, then goes on. */
     @Test
     @org.junit.jupiter.api.Timeout(60)
     void closeDoesNotHangOnASlowMigration() throws Exception {

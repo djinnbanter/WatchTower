@@ -12,7 +12,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * R11 task 13, fix round 2: a warning rule and its critical twin are one family. Before the split one old key held
+ * A warning rule and its critical twin are one family. Before the split one old key held
  * the row, so one storm was one row whose severity rose and fell. These cases walk the timelines the reviewer's
  * probe ran against the old single-key row (one key, a constant fingerprint, the classifier severity) and hold the
  * twins to the same answers: one active row at a time, the first-seen day kept, and the reviewed state moving the

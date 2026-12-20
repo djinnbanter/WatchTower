@@ -117,7 +117,7 @@ public final class IssueFactsProducer implements FactProducer {
         abnormalStop(root, out);
     }
 
-    // ---- log and disk: the live check's own verdict, and the words the old check put on the row
+    // Log and disk: the live check's own verdict, and the words the check puts on the row
 
     /** Stale is the live check's unrounded verdict ({@code active}, or the old {@code stale} flag), not the rounded gap. */
     private static void log(JsonObject root, Facts.Builder out) {
@@ -149,12 +149,12 @@ public final class IssueFactsProducer implements FactProducer {
         Double days = number(projection, "days_until_full");
         if (days != null) {
             // Warning when the disk fills within the edge, info while it is further off. Kept for local rules:
-            // the built-in fill-projected rule takes its severity from the same limit itself (R15b spec 5.5).
+            // the built-in fill-projected rule takes its severity from the same limit itself.
             out.put(DISK_FILL_SEVERITY, days <= limits.value("limit.disk.fill_warning_days") ? "warning" : "info");
         }
     }
 
-    // ---- backup: the newest check's status, age and stale flag
+    // Backup: the newest check's status, age and stale flag
 
     private static void backup(JsonObject root, Facts.Builder out, LimitResolver limits) {
         JsonObject backups = object(root, OpsCacheSchema.BACKUPS_LIVE);
@@ -301,7 +301,7 @@ public final class IssueFactsProducer implements FactProducer {
                 RulebookText.values("hours", String.format(Locale.US, "%.1f", staleHours)));
     }
 
-    // ---- lag: open incidents, whether one is critical, and the newest one's title
+    // Lag: open incidents, whether one is critical, and the newest one's title
 
     /** Seconds the live lag check has been in breach. Read before {@code lag()}, which returns early on no entries. */
     private static void lagStreak(JsonObject root, Facts.Builder out) {
@@ -357,7 +357,7 @@ public final class IssueFactsProducer implements FactProducer {
                 ? RulebookText.say("text.issue.lag_default", RulebookText.values()) : title);
     }
 
-    // ---- abnormal stop: a report-side row; the block is absent in the live cache
+    // Abnormal stop: a report-side row; the block is absent in the live cache
 
     private static void abnormalStop(JsonObject root, Facts.Builder out) {
         JsonObject block = object(root, ABNORMAL_STOP_BLOCK);
@@ -370,7 +370,7 @@ public final class IssueFactsProducer implements FactProducer {
                 ? RulebookText.say("text.crash.issue_abnormal_stop", RulebookText.values()) : message);
     }
 
-    // ---- soft hang: the freeze's start, and the words and steps the old check put on the row
+    // Soft hang: the freeze's start, and the words and steps the check puts on the row
 
     private static void softHang(JsonObject root, Facts.Builder out) {
         JsonObject hang = object(root, OpsCacheSchema.SOFT_HANG);
@@ -417,7 +417,7 @@ public final class IssueFactsProducer implements FactProducer {
                 : RulebookText.say("text.issue.soft_hang_step_dump_maybe", RulebookText.values()));
     }
 
-    // ---- small readers; a value of the wrong type reads as absent
+    // Small readers; a value of the wrong type reads as absent
 
     private static JsonObject object(JsonObject o, String key) {
         return o.has(key) && o.get(key).isJsonObject() ? o.getAsJsonObject(key) : null;

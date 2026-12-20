@@ -76,7 +76,7 @@ class IssuesLiveEvaluatorsTest {
         String t0 = "2026-07-21T12:00:00Z";
         List<IssuesLiveRecord> open = IssuesLiveStore.upsert(List.of(),
                 IssuesLiveRecord.builder().id("TICK_LAG").message("lag").build(), t0);
-        // R44: the lag block must be there for lag to count as checked; lag closes after one clear pass.
+        // The lag block must be there for lag to count as checked; lag closes after one clear pass.
         JsonObject empty = withEmptyBlock(OpsCacheSchema.LAG_ISSUES);
         List<IssuesLiveRecord> after = IssuesLiveEvaluators.evaluateAndMerge(empty, open, true, t0, limits());
         assertEquals(IssuesLiveSchema.STATUS_RESOLVED,
@@ -88,7 +88,7 @@ class IssuesLiveEvaluatorsTest {
         String t0 = "2026-07-21T12:00:00Z";
         List<IssuesLiveRecord> open = IssuesLiveStore.upsert(List.of(),
                 IssuesLiveRecord.builder().id("MOD_LOG:create").message("Create error").build(), t0);
-        // R44: the input block must be there for the key to count as checked, and the row closes after
+        // The input block must be there for the key to count as checked, and the row closes after
         // the hold-down: two clear passes ten minutes apart.
         JsonObject empty = withEmptyBlock(OpsCacheSchema.MOD_ISSUES);
         List<IssuesLiveRecord> first = IssuesLiveEvaluators.evaluateAndMerge(empty, open, true, t0, limits());
@@ -247,7 +247,7 @@ class IssuesLiveEvaluatorsTest {
         soft.addProperty(OpsCacheSchema.SOFT_HANG_ACTIVE, false);
         soft.addProperty(OpsCacheSchema.SOFT_HANG_RECOVERED_AT, t0);
         cache.add(OpsCacheSchema.SOFT_HANG, soft);
-        // R44 hold-down: still open after the first clear pass, closed after the second ten minutes later.
+        // Still open after the first clear pass, closed after the second ten minutes later.
         List<IssuesLiveRecord> first = IssuesLiveEvaluators.evaluateAndMerge(cache, List.of(open), true, t0, limits());
         assertTrue(first.stream().anyMatch(r ->
                 "SOFT_HANG".equals(r.normalizedKey())
@@ -373,7 +373,7 @@ class IssuesLiveEvaluatorsTest {
         assertEquals("issue.mod.jar-drift.swap-jar", rows.get(0).key());
         assertEquals("MOD_JAR_DRIFT:SWAP.JAR", rows.get(0).legacyKey().toUpperCase(java.util.Locale.ROOT));
         assertEquals("warning", rows.get(0).severity());
-        assertTrue(rows.get(0).message().contains("verify this was intentional"));
+        assertTrue(rows.get(0).message().contains("Verify this was intentional"));
     }
 
     @Test
@@ -410,7 +410,7 @@ class IssuesLiveEvaluatorsTest {
         assertEquals("/reload command failed", reload.message());
     }
 
-    /** R11 T13: an item storm the rule reads, seeded as the scan writes it (dimension, census, three scans in a row). */
+    /** An item storm the rule reads, seeded as the scan writes it (dimension, census, three scans in a row). */
     private static JsonObject itemStormCache() {
         return LiveRuleSupport.cache("{\"world_pressure\":{\"learning\":true,\"correlated_with_mspt\":false,"
                 + "\"dimensions\":[{\"id\":\"minecraft:overworld\",\"entities\":3000,\"items\":1840,\"living\":900,"
@@ -473,7 +473,7 @@ class IssuesLiveEvaluatorsTest {
         List<IssuesLiveRecord> open = IssuesLiveStore.upsert(List.of(),
                 IssuesLiveRecord.builder().id("JOIN_SYNC:mismatched_channel|Friend|create")
                         .message("join").build(), t0);
-        // R44: the input block must be there for the key to count as checked, and the row closes after
+        // The input block must be there for the key to count as checked, and the row closes after
         // the hold-down: two clear passes ten minutes apart.
         JsonObject empty = withEmptyBlock(OpsCacheSchema.JOIN_CLINIC);
         List<IssuesLiveRecord> first = IssuesLiveEvaluators.evaluateAndMerge(empty, open, true, t0, limits());
@@ -492,7 +492,7 @@ class IssuesLiveEvaluatorsTest {
         List<IssuesLiveRecord> open = IssuesLiveStore.upsert(List.of(),
                 IssuesLiveRecord.builder().id("WORLD_PRESSURE:item_storm:minecraft:overworld")
                         .message("storm").build(), t0);
-        // R44: the input block must be there for the key to count as checked, and the row closes after
+        // The input block must be there for the key to count as checked, and the row closes after
         // the hold-down: two clear passes ten minutes apart.
         JsonObject empty = withEmptyBlock(OpsCacheSchema.WORLD_PRESSURE);
         List<IssuesLiveRecord> first = IssuesLiveEvaluators.evaluateAndMerge(empty, open, true, t0, limits());
@@ -518,7 +518,7 @@ class IssuesLiveEvaluatorsTest {
         String t0 = "2026-07-28T12:00:00Z";
         List<IssuesLiveRecord> open = IssuesLiveStore.upsert(List.of(),
                 IssuesLiveRecord.builder().id("MOD_JAR_DRIFT:swap.jar").message("drift").build(), t0);
-        // R44: the input block must be there for the key to count as checked, and the row closes after
+        // The input block must be there for the key to count as checked, and the row closes after
         // the hold-down: two clear passes ten minutes apart.
         JsonObject empty = withEmptyBlock(OpsCacheSchema.MODS_INVENTORY);
         List<IssuesLiveRecord> first = IssuesLiveEvaluators.evaluateAndMerge(empty, open, true, t0, limits());
@@ -536,7 +536,7 @@ class IssuesLiveEvaluatorsTest {
         String t0 = "2026-07-28T12:00:00Z";
         List<IssuesLiveRecord> open = IssuesLiveStore.upsert(List.of(),
                 IssuesLiveRecord.builder().id("CLIENT_ON_SERVER:iris").message("client").build(), t0);
-        // R44: the input block must be there for the key to count as checked, and the row closes after
+        // The input block must be there for the key to count as checked, and the row closes after
         // the hold-down: two clear passes ten minutes apart.
         JsonObject empty = withEmptyBlock("mods_light");
         List<IssuesLiveRecord> first = IssuesLiveEvaluators.evaluateAndMerge(empty, open, true, t0, limits());
@@ -638,7 +638,7 @@ class IssuesLiveEvaluatorsTest {
         return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 
-    // --- R8 task 9: pins for the sentences that moved to rulebook/text/issue.yaml ---
+    // Pins for the sentences that moved to rulebook/text/issue.yaml
 
     @Test
     void pinLagDefaultMessage() {
@@ -659,7 +659,7 @@ class IssuesLiveEvaluatorsTest {
         JsonObject stale = new JsonObject();
         stale.addProperty("active", true);
         cache.add(OpsCacheSchema.LOG_STALE, stale);
-        assertEquals("Server log looks stale — the process may have stopped writing.",
+        assertEquals("Server log looks stale. The process may have stopped writing.",
                 LiveRuleSupport.raise(cache).getFirst().message());
     }
 
@@ -839,7 +839,7 @@ class IssuesLiveEvaluatorsTest {
         mod.add("world_risk", risk);
         return mod;
     }
-    // ---------------------------------------------------------------- R44: the live pass runs through IssueLifecycle
+    // The live pass runs through IssueLifecycle
 
     private static IssuesLiveRecord one(List<IssuesLiveRecord> rows, String key) {
         List<IssuesLiveRecord> hit = rows.stream().filter(r -> key.equals(r.normalizedKey())).toList();

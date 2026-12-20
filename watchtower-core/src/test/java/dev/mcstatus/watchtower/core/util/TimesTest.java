@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-/** R53 T2: one place for display zone, machine stamps and date patterns (D-100: no conf key). */
+/** One place for display zone, machine stamps and date patterns (no conf key). */
 class TimesTest {
 
     private final TimeZone savedZone = TimeZone.getDefault();

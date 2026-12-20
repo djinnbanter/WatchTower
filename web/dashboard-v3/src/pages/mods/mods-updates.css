@@ -1,4 +1,4 @@
-/* Update detail (B6): checks, dependency picture, how-sure meter. Update batch bar and popup (P7). */
+/* Update detail: checks, dependency picture, how-sure meter. Update batch bar and popup. */
 
 .md-impact {
   display: flex;
@@ -66,7 +66,7 @@
 .md-upd-foot-link { font-size: 14px; }
 .md-notes { list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--body); display: flex; flex-direction: column; gap: var(--sp-gap-1); }
 
-/* Update batch bar (P7): sticks to the top of the Updates panel while the list scrolls */
+/* Update batch bar: sticks to the top of the Updates panel while the list scrolls */
 .md-upd-bar {
   position: sticky;
   top: 0;
@@ -85,7 +85,7 @@
 .md-upd-bar-links { display: inline-flex; gap: var(--sp-gap-1); }
 .md-upd-bar-go { margin-left: auto; }
 
-/* Popup (P7) */
+/* Popup */
 .k-dialog.md-mutate-dialog { width: min(640px, calc(100vw - 32px)); max-width: 640px; }
 
 .md-mutate-lead { margin: 0; font-size: 15px; color: var(--body); }
@@ -217,7 +217,7 @@
 .md-upd-reason { flex-basis: 100%; font-size: 13px; color: var(--body); }
 .md-upd-panel .k-panel { overflow: clip; }
 
-/* ---- Update list (ud-): three groups, one line per update, the opened row folded under it ---- */
+/* Update list (ud-): three groups, one line per update, the opened row folded under it */
 
 .ud-hint {
   margin: 0;

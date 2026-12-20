@@ -79,7 +79,7 @@ class CrashReportParserTest {
                 + "\tat io.netty.channel.X.run(X.java:1)\n"
                 + "\tat com.simibubi.create.Foo.tick(Foo.java:2)\n";
         CrashReportParser.ParsedCrash parsed = CrashReportParser.parse(text, List.of("create"));
-        // A plain frame names no mod by its package words. Its class is kept for the jar class index (LL4 task 10 round 4).
+        // A plain frame names no mod by its package words. Its class is kept for the jar class index.
         assertNull(parsed.primaryModId());
         assertEquals("com.simibubi.create.Foo", parsed.owner().firstClass());
         assertEquals(1, parsed.stackFrames().size());
@@ -129,7 +129,7 @@ class CrashReportParserTest {
 
     @Test
     void modIdNotTakenFromVendorOrCompatSegment() {
-        // LL2 #6: no blame from a vendor or author segment unless it is an installed mod id.
+        // No blame from a vendor or author segment unless it is an installed mod id.
         String text = CRASH_HEAD + "\tat com.x.compat.jei.Foo.tick(Foo.java:2)\n";
         CrashReportParser.ParsedCrash parsed = CrashReportParser.parse(text, List.of("jei"));
         assertEquals(1, parsed.stackFrames().size());
@@ -248,13 +248,13 @@ class CrashReportParserTest {
         CrashReportParser.ParsedCrash parsed = CrashReportParser.parse(text, List.of());
         String all = parsed.stackFrames().toString();
         assertEquals(1, parsed.stackFrames().size(), all);
-        // LL2 #6: no blame from a vendor or author segment unless it is an installed mod id.
+        // No blame from a vendor or author segment unless it is an installed mod id.
         assertFalse(parsed.stackFrames().get(0).getAsJsonObject().has("mod_id"));
     }
 
     @Test
     void hiddenClassFrameNamesInstalledMod() {
-        // LL2 #6: no blame from a vendor or author segment unless it is an installed mod id.
+        // No blame from a vendor or author segment unless it is an installed mod id.
         String text = CRASH_HEAD
                 + "\tat me.lucko.luckperms.FileWatcher$$Lambda/0x00007f590f0ec498.run(Unknown Source)\n";
         CrashReportParser.ParsedCrash parsed = CrashReportParser.parse(text, List.of("luckperms"));
@@ -271,7 +271,7 @@ class CrashReportParserTest {
         return Files.readString(p);
     }
 
-    // LL5 Task 8 (Patch 12, 3786101895): a crash report printed through Bootstrap:realStdoutPrintln parses like a file.
+    // A crash report printed through Bootstrap:realStdoutPrintln parses like a file.
     private static final String STDOUT_BODY = "// Why did you do that?\n"
             + "Time: 2026-01-06 19:18:17\n"
             + "Description: Exception generating new chunk\n\n"
@@ -300,7 +300,7 @@ class CrashReportParserTest {
         assertFalse(CrashReportParser.clientReport(text));
     }
 
-    // LL5 Task 8 (Patch 12): a report pasted as a Discord/GitHub "> " quote parses once the quote is taken off.
+    // A report pasted as a Discord/GitHub "> " quote parses once the quote is taken off.
     @Test
     void markdownQuotedReportParsesAsServerCrash() {
         StringBuilder text = new StringBuilder("> ---- Minecraft Crash Report ----\n");

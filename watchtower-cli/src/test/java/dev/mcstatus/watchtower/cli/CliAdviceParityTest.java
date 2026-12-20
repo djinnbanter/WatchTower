@@ -94,7 +94,7 @@ class CliAdviceParityTest {
     }
 
     /**
-     * D18 (R13): the restart verdict and its reason ids, the {@code mod_recommendations} ids and the Spark finding and
+     * The restart verdict and its reason ids, the {@code mod_recommendations} ids and the Spark finding and
      * recommendation ids that {@code dr} writes equal the ones the report engine gives for the same server folder when
      * it runs the way the mod runs it (no {@code REPORT_MODE=dr}, same limits and rulebook). Each branch is named in the
      * assertion message. Not covered: restart hygiene is Overview-only and the DR carries no restart advice, so there

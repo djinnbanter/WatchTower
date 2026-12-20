@@ -6,7 +6,7 @@ import java.util.List;
 public interface AuditStore {
     /**
      * A null event is ignored. A write failure is ignored. The one exception: a SQLite store already handed over to
-     * memory throws {@code StorageStoppedException}, as the other five stores do after the switch (Ruling 46).
+     * memory throws {@code StorageStoppedException}, as the other five stores do after the switch.
      */
     void append(AuditEvent event) throws IOException;
 

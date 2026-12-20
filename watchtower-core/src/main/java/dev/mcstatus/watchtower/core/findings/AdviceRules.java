@@ -155,7 +155,7 @@ public final class AdviceRules {
 
     /**
      * Makes this the service whose advice rules answer. Null goes back to the built-in book alone. The service is
-     * held by {@link RulebookHolder}, the one live rulebook (spec 9.4).
+     * held by {@link RulebookHolder}, the one live rulebook.
      */
     public static void install(RulebookService service) {
         RulebookHolder.install(service);
@@ -235,7 +235,7 @@ public final class AdviceRules {
      * a finding answers for ({@code null} when it answers none) and how its schema severity is written into the
      * decision ({@code null} for a word the seam does not trust).
      *
-     * <p>{@code ranMeansAnswer} is the report seam's rule (R15b spec 5.2): a rule with the asked id that ran and
+     * <p>{@code ranMeansAnswer} is the report seam's rule: a rule with the asked id that ran and
      * did not fire, or that the admin switched off, answers "no row" ({@link AdviceDecision#noRow}), and the next
      * book and the fallback are not asked. {@code windows} are the issue windows its pass runs. {@code ceiling}
      * is the kind whose {@link SeverityCeiling} the findings pass through first; null for none.
@@ -309,10 +309,10 @@ public final class AdviceRules {
      * pass's record shows a rule with that id in the kind's windows took part and was not skipped (it ran and did
      * not fire, or every fact it reads was absent), or the admin switched it off: the rule is marked
      * {@code disabled} in this book, or {@code shippedBook} has the id and this merged book dropped it. Any skip
-     * (an R57 pause, which the runner names {@code switched_off}, a scope skip, a time-out, a stall, an error, the
+     * (a rule pause, which the runner names {@code switched_off}, a scope skip, a time-out, a stall, an error, the
      * budget, an unknown or planned fact) leaves the id undecided, also when the rule ran first. So does a book
      * with no rule for the id in the kind's windows, except a local copy narrowed out of them while the built-in
-     * rule runs there: that is "no row" (R15b D32). Undecided ids go to the next book, then the fallback.
+     * rule runs there: that is "no row". Undecided ids go to the next book, then the fallback.
      */
     private static void collect(Kind kind, RulebookService service, Rulebook shippedBook, java.util.Set<String> want,
                                 Facts bag, Pass pass, Map<String, AdviceDecision> won, java.util.Set<String> blocked,
@@ -399,7 +399,7 @@ public final class AdviceRules {
         List<Rule> inWindow = rules.stream().filter(r -> kind.windows().contains(r.window())).toList();
         if (inWindow.isEmpty()) {
             // A local copy narrowed out of the kind's windows, of a built-in rule that runs there, is the admin's
-            // "no row" (R15b D32). A book whose only rules are live leaves the id to the next book.
+            // "no row". A book whose only rules are live leaves the id to the next book.
             return shippedBook != null && rulesWithId(shippedBook, kind, id).stream()
                     .anyMatch(r -> kind.windows().contains(r.window()));
         }
@@ -472,7 +472,7 @@ public final class AdviceRules {
             if (d == null) {
                 return AdviceDecision.none();
             }
-            // A fallback answer never names a sentence: the advisor says today's (R15b spec 5.8).
+            // A fallback answer never names a sentence: the advisor says today's.
             return d.fromFallback() && d.textId().isEmpty() ? d
                     : new AdviceDecision(AdviceDecision.FALLBACK_ID, d.verdict(), d.action(), d.data());
         } catch (RuntimeException | StackOverflowError e) {
@@ -568,7 +568,7 @@ public final class AdviceRules {
         return out;
     }
 
-    /** The built-in service, the same object every call (ruling D10). */
+    /** The built-in service, the same object every call. */
     private static RulebookService shippedBuiltin() {
         return RulebookHolder.builtin();
     }

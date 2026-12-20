@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R14 T2: the order the brief prints issues and actions in, and that it never sets status. */
+/** The order the brief prints issues and actions in, and that it never sets status. */
 class BriefWriterTest {
 
     private static JsonObject issue(String id, String severity, String message) {

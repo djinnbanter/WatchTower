@@ -39,7 +39,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** The update step with a fake body source: every branch of spec 3.3, with no network. */
+/** The update step with a fake body source: every branch of the update spec, with no network. */
 class RulebookUpdateTest {
 
     private static final String JAR = "1.2.0-beta.2";
@@ -58,7 +58,7 @@ class RulebookUpdateTest {
     private Handles h;
     private final InMemoryOpsStore ops = new InMemoryOpsStore();
 
-    // ------------------------------------------------------------------ helpers
+    // helpers
 
     private static String ruleYaml(String id, String fact) {
         return """
@@ -238,7 +238,7 @@ class RulebookUpdateTest {
         return RulebookUpdate.attempt(h, NOW, f);
     }
 
-    // ------------------------------------------------------------------ good path
+    // good path
 
     @Test
     void goodBundleApplies() throws Exception {
@@ -278,7 +278,7 @@ class RulebookUpdateTest {
         assertFalse(hasRule(service, RULE_ID), "the admin's switch must still hold after a download");
     }
 
-    // ------------------------------------------------------------------ skips
+    // skips
 
     @Test
     void updatesOffDoesNotRead() throws Exception {
@@ -523,7 +523,7 @@ class RulebookUpdateTest {
         assertFalse(hasRule(service, RULE_ID));
     }
 
-    // ------------------------------------------------------------------ failures
+    // failures
 
     @Test
     void versionWithSlashDoesNotRead() throws Exception {
@@ -780,7 +780,7 @@ class RulebookUpdateTest {
         assertFalse(status().has("first_failure_at"));
     }
 
-    // ------------------------------------------------------------------ seven-day notice
+    // seven-day notice
 
     private static final String NOTICE = "issue.rulebook.update-failed";
 
@@ -966,7 +966,7 @@ class RulebookUpdateTest {
         assertTrue(dev.mcstatus.watchtower.core.rulebook.RuleFindingsSink.isRulebookNotice(NOTICE));
     }
 
-    // ------------------------------------------------------------------ import
+    // import
 
     private void dropImport(Signed s) throws IOException {
         Path dir = WatchtowerFiles.rulebookImport(server);
@@ -1054,7 +1054,7 @@ class RulebookUpdateTest {
         assertEquals(1, st2.get("consecutive_failures").getAsInt());
     }
 
-    // ------------------------------------------------------------------ rollback
+    // rollback
 
     @Test
     void rollbackRestoresPrevious() throws Exception {
@@ -1107,7 +1107,7 @@ class RulebookUpdateTest {
         assertEquals("1+5", service.current().version());
     }
 
-    // ------------------------------------------------------------------ failed moves and the lock
+    // failed moves and the lock
 
     private Path previousGz() {
         return WatchtowerFiles.rulebookPrevious(server).resolve("rulebook.json.gz");
@@ -1490,7 +1490,7 @@ class RulebookUpdateTest {
         release.countDown();
         t1.join(10_000);
         assertFalse(t1.isAlive());
-        // The install re-read the status after the rollback and saw its marker, so 6 did not undo it (RC L285).
+        // The install re-read the status after the rollback and saw its marker, so 6 did not undo it.
         assertEquals("skipped", first[0].result(), first[0].reason());
         JsonObject st = status();
         assertEquals("4", st.get("current_version").getAsString());
@@ -1578,7 +1578,7 @@ class RulebookUpdateTest {
         assertEquals("6", status().get("previous_version").getAsString());
     }
 
-    // ------------------------------------------------------------------ due, source
+    // due, source
 
     @Test
     void dueAfter24Hours() throws Exception {
@@ -1776,7 +1776,7 @@ class RulebookUpdateTest {
         other.failure = new RulebookBodySource.Failure(RulebookBodySource.Failure.Kind.REDIRECT,
                 dev.mcstatus.watchtower.core.rulebook.RulebookText.say("text.outbound.rulebook_other_host",
                         dev.mcstatus.watchtower.core.rulebook.RulebookText.values()));
-        // The check shows one sentence for every redirect, as before R64: the detail stays in the body source.
+        // The check shows one sentence for every redirect: the detail stays in the body source.
         String general = "The download was redirected. WatchTower does not follow redirects.";
         assertEquals(general, run(other).reason());
         Fake coded = new Fake();

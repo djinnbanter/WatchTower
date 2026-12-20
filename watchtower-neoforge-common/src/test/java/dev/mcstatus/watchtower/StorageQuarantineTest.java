@@ -61,7 +61,7 @@ class StorageQuarantineTest {
     void failedWalMoveStillReturnsTheFolder() throws Exception {
         writeDb("main");
         Files.writeString(db().resolveSibling("watchtower.db-wal"), "wal", StandardCharsets.UTF_8);
-        // R38 spec 3.6: the move into the folder fails, so the -wal is renamed in place instead of left at its live name
+        // The move into the folder fails, so the -wal is renamed in place instead of left at its live name
         StorageQuarantine.mover = (from, to) -> {
             if (from.getFileName().toString().endsWith("-wal") && !to.getParent().equals(from.getParent())) {
                 throw new IOException("in use");
@@ -203,7 +203,7 @@ class StorageQuarantineTest {
 
     @Test
     void sameSecondInPlaceRenamesDoNotClash() throws Exception {
-        // RC A8 (tidy-up L319): two quarantines in one second whose -wal can only be renamed in place.
+        // Two quarantines in one second whose -wal can only be renamed in place.
         StorageQuarantine.mover = (from, to) -> {
             if (from.getFileName().toString().endsWith("-wal") && !to.getParent().equals(from.getParent())) {
                 throw new IOException("in use");

@@ -18,8 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T2: the six version comparators from the T1 inventory (section 6). Each one must hand its
- * ordering to {@code VersionCompare} (R13 D12, D13). Today none does.
+ * The six version comparators from the comparator inventory. Each one must hand its
+ * ordering to {@code VersionCompare}. Today none does.
  *
  * <p>Row 31 {@code ModIssueAdvisor.compareVersions}, row 32 {@code crashClassifier.js compareVersions},
  * row 33 {@code ModVersionRange.ComparableVersion}, row 34 {@code ModrinthLookupService.compareDotted}
@@ -35,7 +35,7 @@ class VersionCompareCallersTest {
     private static final String RELEASE_CHECKER = CORE + "update/ReleaseVersionChecker.java";
     private static final String DR_CLASSIFIER = "web/dr-viewer/analyze/crashClassifier.js";
     private static final String DESK_FIX_PLAN = "web/dashboard-archive-2026-12/src/features/crashes/fix-plan.ts";
-    /** The crash fix plan moved to the server (R64): this is where the in_range verdict is read now. */
+    /** The crash fix plan moved to the server: this is where the in_range verdict is read now. */
     private static final String SERVER_FIX_PLAN = CORE + "analyze/CrashFixPlan.java";
 
     /** A real call into the shared comparator, not a mention of its name. */
@@ -45,7 +45,7 @@ class VersionCompareCallersTest {
             "compareVersions", "compareWatchtowerVersions", "compareNumericVersions",
             "compareMcTaggedVersions", "compareDotted");
 
-    /** Rows 31 to 35: the Java comparators and the JS twin. Fixed in T15. */
+    /** The Java comparators and the JS twin. */
     @Test
     void noOtherComparatorJavaAndDr() throws IOException {
         List<String> notDelegating = new ArrayList<>();
@@ -74,8 +74,8 @@ class VersionCompareCallersTest {
     }
 
     /**
-     * Row 36, the Desk comparator. Q6 (a): the server sends the in-range answer, so the Desk has no comparator
-     * at all (a delegation is impossible from TypeScript). Fixed in T16. Since R64 the fix plan is built by
+     * Row 36, the Desk comparator. The server sends the in-range answer, so the Desk has no comparator
+     * at all (a delegation is impossible from TypeScript). Fixed since. The fix plan is built by
      * {@code CrashFixPlan} on the server, which reads the verdict and orders no versions itself; the Desk file
      * only reads {@code fix_plan}.
      */
@@ -160,7 +160,7 @@ class VersionCompareCallersTest {
                 Matcher m = scriptDecl.matcher(text);
                 while (m.find()) {
                     String fn = m.group(1);
-                    // The Desk has no listed comparator any more (Q6 a): any Desk match is a failure. Only the dr-viewer copy is listed.
+                    // The Desk has no listed comparator any more: any Desk match is a failure. Only the dr-viewer copy is listed.
                     boolean listed = dir.equals("web/dr-viewer/analyze") && name.equals("crashClassifier.js")
                             && fn.equals("compareVersions");
                     if (!listed) {

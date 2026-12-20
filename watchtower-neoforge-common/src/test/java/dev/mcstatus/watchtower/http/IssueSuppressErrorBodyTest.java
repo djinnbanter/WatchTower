@@ -24,7 +24,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** R47 T5c fix round 3: a failing suppress or suppressions read answers a stable code and a plain sentence, never the exception text. */
+/** A failing suppress or suppressions read answers a stable code and a plain sentence, never the exception text. */
 class IssueSuppressErrorBodyTest {
 
     private static final String SECRET = "disk full at C:/srv/watchtower/state.json";

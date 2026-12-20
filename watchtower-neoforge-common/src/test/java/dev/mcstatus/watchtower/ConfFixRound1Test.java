@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R41 Task 5 fix round 1: I-1, I-3, I-4, M-1 and the invalid trackingMode answer. */
+/** The invalid trackingMode answer. */
 class ConfFixRound1Test {
 
     @TempDir

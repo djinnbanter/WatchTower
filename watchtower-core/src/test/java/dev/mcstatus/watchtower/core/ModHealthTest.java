@@ -83,7 +83,7 @@ class ModHealthTest {
         assertFalse(result.recommendations().isEmpty());
         JsonObject rec = result.recommendations().get(0).getAsJsonObject();
         assertEquals("recipe_compat", rec.get("category").getAsString());
-        // LL4 task 14: the line does not say that an update is the fix.
+        // The line does not say that an update is the fix.
         assertFalse(rec.has("action"), rec.toString());
         assertEquals(3, rec.getAsJsonArray("fix_steps").size());
     }
@@ -191,7 +191,7 @@ class ModHealthTest {
         ModIssueAdvisor.AdvisorResult result = ModIssueAdvisor.analyze(optional, limits());
         assertFalse(result.recommendations().isEmpty());
         JsonObject rec = result.recommendations().get(0).getAsJsonObject();
-        // G-05: FML/boot hygiene stays demoted when an active watchdog crash exists
+        // FML/boot hygiene stays demoted when an active watchdog crash exists
         assertTrue(rec.get("demoted").getAsBoolean());
         assertEquals("boot_hygiene", rec.get("demotion_reason").getAsString());
         assertEquals("info", rec.get("severity").getAsString());
@@ -274,7 +274,7 @@ class ModHealthTest {
         LogKnownIssues.Scan scan = LogKnownIssues.builtin().newScan();
         List<LogKnownIssues.Hit> hits = new ArrayList<>(scan.line(
                 "[main/ERROR] Attempted to load class net/minecraft/client/Options for invalid dist DEDICATED_SERVER"));
-        // LL2 final I3: the known-issue entry reads the TRANSFORMER/<id>@ module id, not a bare package segment.
+        // The known-issue entry reads the TRANSFORMER/<id>@ module id, not a bare package segment.
         hits.addAll(scan.line(
                 "\tat TRANSFORMER/smithingtemplateviewer@1.0.0/com.example.smithingtemplateviewer.client.Viewer.<clinit>(Viewer.java:12)"));
         hits.addAll(scan.finish());
@@ -296,8 +296,8 @@ class ModHealthTest {
         assertTrue(BriefFormatters.fmtModLogErrorsGlance(optional).contains("Smithing Template Viewer"));
     }
 
-    // LL3 task 7: a client-class load line is a known issue, so ModErrorCategory.classify skips it. The analyzer turns
-    // the known-issue hit back into the client_noise entry it gave before LL3.
+    // A client-class load line is a known issue, so ModErrorCategory.classify skips it. The analyzer turns
+    // the known-issue hit back into the client_noise entry it gave earlier.
     @Test
     void clientNoiseFromKnownRow() {
         String msg = "[12:00:00] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen"

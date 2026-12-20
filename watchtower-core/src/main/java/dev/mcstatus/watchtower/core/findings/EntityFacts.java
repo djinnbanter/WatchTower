@@ -35,7 +35,7 @@ import java.util.function.Consumer;
  * <p>{@link #names()} is also what {@link Findings} uses to tell the two kinds of rule apart: a rule that reads
  * any of these facts is an entity rule and runs on the entity bags that carry one; every other issue rule
  * runs once, on the server bag. A rule never needs a flag for it. The chunk write, pre-generation and save
- * facts of the world check (spec 3.13) sit on one more bag of their own, because they come from a block that is
+ * facts of the world check sit on one more bag of their own, because they come from a block that is
  * not per dimension: it holds the busiest dimension and the players of every dimension.
  */
 public final class EntityFacts {
@@ -141,7 +141,7 @@ public final class EntityFacts {
         }
     }
 
-    // ---- world, one per dimension
+    // World, one per dimension
 
     private static void world(JsonObject ops, List<FactProducer> out) {
         JsonObject wp = object(ops, OpsCacheSchema.WORLD_PRESSURE);
@@ -202,7 +202,7 @@ public final class EntityFacts {
         }
     }
 
-    // ---- world chunk writes, one bag for the whole server
+    // World chunk writes, one bag for the whole server
 
     private static void chunkWrite(JsonObject ops, List<FactProducer> out) {
         JsonObject wp = object(ops, OpsCacheSchema.WORLD_PRESSURE);
@@ -247,7 +247,7 @@ public final class EntityFacts {
         return n == null ? 0 : n.longValue();
     }
 
-    // ---- join problems, one per group (same kind and mod set, any number of players)
+    // Join problems, one per group (same kind and mod set, any number of players)
 
     private static final class Group {
         final String kind;
@@ -371,7 +371,7 @@ public final class EntityFacts {
         return ids;
     }
 
-    // ---- mod problems, drifted jars, client mods on the server, disabled mods with world data
+    // Mod problems, drifted jars, client mods on the server, disabled mods with world data
 
     private static void modIssues(JsonObject ops, List<FactProducer> out) {
         Set<String> seen = new LinkedHashSet<>();
@@ -529,7 +529,7 @@ public final class EntityFacts {
         }));
     }
 
-    /** The three steps of a mod-log entry. An entry without them (saved before LL4, or by another writer) gets the general ones. */
+    /** The three steps of a mod-log entry. An entry without them (saved by an older version, or by another writer) gets the general ones. */
     private static List<String> modLogSteps(JsonObject entry, String modId) {
         List<String> steps = new ArrayList<>();
         if (entry.has("issue_steps") && entry.get("issue_steps").isJsonArray()) {
@@ -811,7 +811,7 @@ public final class EntityFacts {
         }
     }
 
-    // ---- silent failures and the external kill
+    // Silent failures and the external kill
 
     private static void silentFails(JsonObject ops, List<FactProducer> out) {
         Set<String> seen = new LinkedHashSet<>();
@@ -831,7 +831,7 @@ public final class EntityFacts {
             String key = Json.str(e, "key", "");
             int line = lineOf(e);
             if (key.isBlank() && !path.isBlank()) {
-                // The same key the old Java raiser built (it was deleted in R11).
+                // The same key the Java raiser builds.
                 key = kind + "|" + path + (line >= 0 ? ":" + line : "");
             }
             if (key.isBlank() || !seen.add(key)) {
@@ -970,7 +970,7 @@ public final class EntityFacts {
         }));
     }
 
-    // ---- JSON reading
+    // JSON reading
 
     private static JsonObject object(JsonObject o, String key) {
         if (o == null || !o.has(key) || !o.get(key).isJsonObject()) {

@@ -59,7 +59,7 @@ public interface MetricsStore extends RollupSource {
 
     void flushRollups() throws IOException;
 
-    /** 0 for both adapters this sprint. */
+    /** 0 for both adapters. */
     long droppedPoints();
 
     void close() throws IOException;

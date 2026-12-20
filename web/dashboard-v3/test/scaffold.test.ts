@@ -12,7 +12,6 @@ test('dependencies are exactly the allow-list', () => {
     'recharts',
     'wouter',
     '@number-flow/react',
-    'lucide-react',
     '@fontsource-variable/inter',
     '@fontsource-variable/jetbrains-mono',
     '@fontsource-variable/archivo',

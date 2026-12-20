@@ -26,7 +26,7 @@ test('a fatal line and no crash report raises the row', () => {
 
 test('a crash report already present means no second row', () => {
   assert.equal(fatalCrashRow([START, DEP, STOP], true), null);
-  // Control (MN1 B2): the same lines with no report present are a crash, so the null above comes from the flag.
+  // Control: the same lines with no report present are a crash, so the null above comes from the flag.
   assert.ok(fatalCrashRow([START, DEP, STOP], false));
 });
 
@@ -68,7 +68,7 @@ test('without a list the check is off', () => {
   useFatalLines(book.lists);
 });
 
-// I5: the row ends up in facts.json, so no raw address, user folder or UUID may stay in it.
+// The row ends up in facts.json, so no raw address, user folder or UUID may stay in it.
 test('row fields are redacted like the Java twin', () => {
   const line = '[28Nov2026 10:00:01.100] [main/ERROR] [FMLLoader/]: Mod examplemod requires azurelib 2.3.0 or above'
     + ' at 203.0.113.7 in C:\\Users\\someone\\mods';
@@ -84,7 +84,7 @@ test('row fields are redacted like the Java twin', () => {
   assert.equal(row.primary_mod_id, 'examplemod');
 });
 
-// I7: only a report written during this boot hides the row.
+// Only a report written during this boot hides the row.
 const BOOT_START_SEC = Date.parse(new Date(2026, 10, 28, 10, 0, 0).toISOString()) / 1000;
 
 test('an older report does not hide a later failed boot', () => {
@@ -100,7 +100,7 @@ test('without report times the old yes/no answer stands', () => {
   assert.equal(fatalCrashRow([START, DEP, DEP2, STOP], true), null);
 });
 
-// LL3 Task 2: log-only crash mod naming. The cases are shared with the Java LogFatalCrashTest.
+// Log-only crash mod naming. The cases are shared with the Java LogFatalCrashTest.
 const modCases = JSON.parse(readFileSync(new URL('../../../samples/rulebook-conformance/log-only-crash-mods.json', import.meta.url), 'utf8')).cases;
 
 for (const c of modCases) {
@@ -117,7 +117,7 @@ test('an installed set given by the caller wins over the log list', () => {
   assert.equal(row.primary_mod_id, undefined);
 });
 
-// LL3 Task 3: the announcement line takes the exception text from the boot window above it.
+// The announcement line takes the exception text from the boot window above it.
 const withAnnounce = { 'list.log.fatal_lines': ['announce regex /FATAL\].*Preparing crash report', 'regex ModLoadingException'] };
 const EXC = '[28Nov2026 10:00:02.900] [main/ERROR] [net.minecraft.server.Main/]: java.lang.IllegalStateException: Bad thing';
 const AT = '\tat java.base/java.lang.Thread.run(Thread.java:1)';
@@ -135,7 +135,7 @@ test('announceWithNoExceptionKeepsToday', () => {
   useFatalLines(withAnnounce);
   const info = '[28Nov2026 10:00:02.900] [main/INFO] [net.minecraft.server.Main/]: Loading things';
   const row = fatalCrashRow([START, info, ANNOUNCE, STOP], false);
-  // Control (MN1 B2): the same window with an exception in it uses that exception. With the scan off this fails.
+  // Control: the same window with an exception in it uses that exception. With the scan off this fails.
   const withExc = fatalCrashRow([START, EXC, info, ANNOUNCE, STOP], false);
   useFatalLines(book.lists);
   assert.match(row.exception, /^Preparing crash report/);
@@ -149,14 +149,14 @@ test('announceWithNoExceptionKeepsToday', () => {
 test('exceptionInEarlierBootNotUsed', () => {
   useFatalLines(withAnnounce);
   const row = fatalCrashRow([EXC, AT, START, ANNOUNCE, STOP], false);
-  // Control (MN1 B2): with no boot start between, the same exception is used, so the boot start is what kept it out.
+  // Control: with no boot start between, the same exception is used, so the boot start is what kept it out.
   const sameBoot = fatalCrashRow([EXC, AT, ANNOUNCE, STOP], false);
   useFatalLines(book.lists);
   assert.match(row.exception, /^Preparing crash report/);
   assert.equal(sameBoot.exception, 'java.lang.IllegalStateException: Bad thing');
 });
 
-// M9: a log-only crash row carries the time of the last log line (the Java twin uses the file's mtime), not the
+// A log-only crash row carries the time of the last log line (the Java twin uses the file's mtime), not the
 // time the viewer happened to run or the bundle was made.
 test('fatalRowTimeIsLastLogTime', () => {
   const last = new Date('2026-11-28T10:00:30.000Z').toISOString();
@@ -178,7 +178,7 @@ test('fatalRowTimeFallsBackToNow', () => {
   assert.equal(row.time, now);
 });
 
-// LL3 task 12: the mod a fatal line names is a 'mod=' item of the same list, not a pattern in this file.
+// The mod a fatal line names is a 'mod=' item of the same list, not a pattern in this file.
 test('the named mod comes from the mod= item', () => {
   const lists = book.lists;
   const edited = { ...lists, [FATAL_LIST_NAME]: lists[FATAL_LIST_NAME].map((x) => (x.startsWith('mod=') ? 'mod=unrelated ([a-z]+)' : x)) };
@@ -197,7 +197,7 @@ test('the named mod comes from the mod= item', () => {
 });
 const FATAL_LIST_NAME = 'list.log.fatal_lines';
 
-// LL3 task 12 fix round 1: a list with no mod= item keeps the built-in ones, as the Java twin does.
+// A list with no mod= item keeps the built-in ones, as the Java twin does.
 test('a list with no mod= item still names the mod through the built-in item', () => {
   const lists = book.lists;
   try {
@@ -210,7 +210,7 @@ test('a list with no mod= item still names the mod through the built-in item', (
   }
 });
 
-// LL3 Task 16a: the built-in list has an announce item that needs an exception above it.
+// The built-in list has an announce item that needs an exception above it.
 test('builtinAnnounceTakesExceptionAbove', () => {
   const err = '[28Nov2026 10:00:02.900] [main/ERROR] [net.minecraft.server.Main/]: java.lang.IllegalStateException: test';
   const row = fatalCrashRow([START, err, AT, ANNOUNCE, STOP], false);
@@ -227,11 +227,11 @@ test('builtinAnnounceWithNoExceptionGivesNoRow', () => {
 test('builtinAnnounceWithReportPresentGivesNoRow', () => {
   const err = '[28Nov2026 10:00:02.900] [main/ERROR] [net.minecraft.server.Main/]: java.lang.IllegalStateException: test';
   assert.equal(fatalCrashRow([START, err, ANNOUNCE, STOP], true), null);
-  // Control (MN1 B2): the same window with no report present is a crash.
+  // Control: the same window with no report present is a crash.
   assert.ok(fatalCrashRow([START, err, ANNOUNCE, STOP], false));
 });
 
-// LL3 Task 16a fix round 1: only an ERROR or FATAL entry counts, and only within the scan size.
+// Only an ERROR or FATAL entry counts, and only within the scan size.
 const WARN_EXC = '[28Nov2026 10:00:01.000] [main/WARN] [net.minecraft.server.Main/]: java.lang.RuntimeException: old';
 const REAL_EXC = '[28Nov2026 10:00:02.900] [main/ERROR] [net.minecraft.server.Main/]: java.lang.IllegalStateException: real';
 const FILLER = '[28Nov2026 10:00:02.000] [main/INFO] [net.minecraft.server.Main/]: Loading';
@@ -251,12 +251,12 @@ test('builtinAnnounceIgnoresExceptionBeyondScanSize', () => {
   assert.equal(fatalCrashRow(lines, false), null);
 });
 
-// LL3 final review I1: an exception line with no leveled line above it gives no row, the same as Java.
+// An exception line with no leveled line above it gives no row, the same as Java.
 test('builtinAnnounceWithUnleveledExceptionDoesNotThrow', () => {
   assert.equal(fatalCrashRow([START, 'java.lang.IllegalStateException: bare', ANNOUNCE, STOP], false), null);
 });
 
-// LL4 task 10 round 4: a frame with no TRANSFORMER id names none, whatever hint its package has.
+// A frame with no TRANSFORMER id names none, whatever hint its package has.
 test('a namespace hint names no mod of a plain frame', async () => {
   const { useNamespaces } = await import('./modResolver.js');
   useFatalLines(book.lists);
@@ -271,7 +271,7 @@ test('a namespace hint names no mod of a plain frame', async () => {
   }
 });
 
-// LL5 Task 8 (Patch 12): twin of LogFatalCrashTest panel and RuntimeDistCleaner cases.
+// Twin of LogFatalCrashTest panel and RuntimeDistCleaner cases.
 test('a host panel [Error]/[Fatal] boot with a crash announcement raises the row', () => {
   const lines = [START,
     '13:15:19  [Error] [net.neoforged.fml.ModContainer/LOADING]: Caught exception during event net.neoforged.neoforge.registries.RegisterEvent@7b267d24 dispatch for modid examplemod',

@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 
 /**
- * LL2 #24: the rulebook list of known log-line problems. The list-matching cases live in
+ * The rulebook list of known log-line problems. The list-matching cases live in
  * samples/rulebook-conformance/log-known-issues.json and are shared with the DR viewer (logKnownIssues.test.mjs);
  * the tests that need Java (a swapped book, the grade) stay here.
  */
@@ -131,7 +131,7 @@ class LogKnownIssuesTest {
         return tests.stream();
     }
 
-    // ---- Batch B (B11): rows that false-hit, proved on a real line and a near-miss ------------------------------
+    // Rows that false-hit, proved on a real line and a near-miss
 
     private static String row(String list, String prefix) {
         return RulebookService.builtinBook().lists().get(list).stream().filter(i -> i.startsWith(prefix)).findFirst()
@@ -206,7 +206,7 @@ class LogKnownIssuesTest {
         assertEquals(List.of(), LogKnownIssues.problems(RulebookService.builtinBook().lists().get(LogKnownIssues.LIST)));
     }
 
-    // LL3 task 4: the info plugin notice is an issue row of severity info; a lone info row leaves the grade healthy.
+    // The info plugin notice is an issue row of severity info; a lone info row leaves the grade healthy.
     @Test
     void infoPluginNoticeDoesNotChangeGrade() {
         com.google.gson.JsonArray rows = new com.google.gson.JsonArray();
@@ -228,7 +228,7 @@ class LogKnownIssuesTest {
         assertEquals(List.of(), LogKnownIssues.problems(List.of("grouped info group line=alpha")));
     }
 
-    // LL3 task 9 (M2): runtime callers read the live book, so a swapped list reaches them. builtin() stays the jar's list.
+    // Runtime callers read the live book, so a swapped list reaches them. builtin() stays the jar's list.
     @Test
     void activeListsFollowBookSwap() {
         var base = RulebookService.builtinBook();
@@ -251,7 +251,7 @@ class LogKnownIssuesTest {
         assertFalse(LogKnownIssues.active().takesLine("zzswapzz here"));
     }
 
-    // T9b E: a book that leaves the known-issues list out falls back to the built-in list, like the fatal-crash and
+    // A book that leaves the known-issues list out falls back to the built-in list, like the fatal-crash and
     // mod-list checks, so a pack missing a list never turns the checks off.
     @Test
     void activeFallsBackToTheBuiltInListWhenTheBookHasNoList() {
@@ -268,7 +268,7 @@ class LogKnownIssuesTest {
         }
     }
 
-    // LL5 Patch 13: five grouped runtime errors of Minecraft 1.21, and a grouped row with no mod counts every line.
+    // Five grouped runtime errors of Minecraft 1.21, and a grouped row with no mod counts every line.
 
     private static List<JsonObject> rowsOf(String... lines) {
         LogKnownIssues.Scan scan = LogKnownIssues.builtin().newScan(java.util.Set.of());
@@ -336,7 +336,7 @@ class LogKnownIssuesTest {
         assertEquals("info", row.get("severity").getAsString());
     }
 
-    /** LL5 Patch 14: both plugin sentences name the plugin, in group 1 or group 2 of the item. */
+    /** Both plugin sentences name the plugin, in group 1 or group 2 of the item. */
     @Test
     void pluginErrorNamesThePluginFromEitherSentence() {
         List<JsonObject> rows = rowsOf(

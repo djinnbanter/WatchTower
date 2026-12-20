@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The GC verdict tree. R12 T2 reproduced spec 9.4 (parked until T12). R12 T6 moved the four verdict steps into
+ * The GC verdict tree. The four verdict steps moved into
  * {@code advice.gc.*} rules, so each step is pinned by the rule that answers it.
  */
 class GcTreeTest {
@@ -75,12 +75,12 @@ class GcTreeTest {
         return GcAdvisor.buildJvmHealth(heapSample(pressure, afterGc), in, limits()).get("verdict").getAsString();
     }
 
-    /** R12 T12, spec 9.2: a sawtooth peak before the collection is not heap bound; only the after-GC reading counts. */
+    /** Spec 9.2: a sawtooth peak before the collection is not heap bound; only the after-GC reading counts. */
     @Test
     void sawtoothPeakIsNotHeapBound() {
         assertEquals(GcAdvisor.VERDICT_HEALTHY, collectorVerdict(95.0, 40.0));
         assertEquals(GcAdvisor.VERDICT_HEAP_BOUND, collectorVerdict(95.0, 95.0));
-        // Q2: no after-GC reading means the heap is missing, not guessed from the peak.
+        // No after-GC reading means the heap is missing, not guessed from the peak.
         assertEquals(GcAdvisor.VERDICT_HEALTHY, collectorVerdict(95.0, null));
     }
 
@@ -109,7 +109,7 @@ class GcTreeTest {
                 .get("jvm.heap_after_gc_pct").isPresent());
     }
 
-    /** Q2: with no after-GC reading the advice says the memory number is missing, never "about ?% full". */
+    /** With no after-GC reading the advice says the memory number is missing, never "about ?% full". */
     @Test
     void missingHeapSaysSoInThePlainAdvice() {
         JsonObject in = new JsonObject();
@@ -281,7 +281,7 @@ class GcTreeTest {
     @Test
     void actionStaysOnObject() {
         // The rule's answer is a verdict only; the action word is still chosen by the advisor and the
-        // object carries no new field (D3).
+        // object carries no new field.
         AdviceDecision d = decide(92, 3, 40, false, false);
         assertEquals("", d.action());
         JsonObject in = new JsonObject();
@@ -318,7 +318,7 @@ class GcTreeTest {
         return in;
     }
 
-    /** Q2 fix round: with no after-GC reading every verdict says so; none reads as a clean bill for memory. */
+    /** With no after-GC reading every verdict says so; none reads as a clean bill for memory. */
     @Test
     void missingAfterGcIsSaidForEveryVerdict() {
         String says = "no after-cleanup memory readings";

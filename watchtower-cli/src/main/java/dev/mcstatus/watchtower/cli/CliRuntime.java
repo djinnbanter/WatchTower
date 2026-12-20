@@ -88,7 +88,7 @@ public final class CliRuntime {
         return forServer(serverDir, stateFile, publicKeys, err, reader, CliVersion.current());
     }
 
-    /** Same, with the WatchTower version the official copy's range is checked against (R15 D9; blank skips it). */
+    /** Same, with the WatchTower version the official copy's range is checked against (blank skips it). */
     static CliRuntime forServer(Path serverDir, Path stateFile, List<byte[]> publicKeys, PrintStream err,
                                 FileReader reader, String jarVersion) {
         quietRegexClock();
@@ -167,7 +167,7 @@ public final class CliRuntime {
                     LoadResult official = RulebookLoader.loadBundle(new ByteArrayInputStream(gz), Source.OFFICIAL);
                     boolean broken = official.diagnostics().stream()
                             .anyMatch(d -> d.level() == Diagnostic.Level.ERROR);
-                    // The WatchTower range, checked on the verified bytes, as the server checks it at load (R15 D9).
+                    // The WatchTower range, checked on the verified bytes, as the server checks it at load.
                     String refused = RulebookSources.rangeRefusal(official.book(), jarVersion);
                     if (!broken && refused != null) {
                         err.println("Rulebook: " + refused + " Using the built-in rulebook.");

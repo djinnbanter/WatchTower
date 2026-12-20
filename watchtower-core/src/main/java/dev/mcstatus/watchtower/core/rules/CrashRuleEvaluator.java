@@ -228,7 +228,7 @@ public final class CrashRuleEvaluator {
                 current = appendHints(current, emit.fixHints(), false);
             }
         }
-        // F14: on an unknown crash the higher-priority pack's kind wins. Only the kind changes; the hints
+        // On an unknown crash the higher-priority pack's kind wins. Only the kind changes; the hints
         // the walk gathered stay as they were.
         if (bestEmit != null && CrashClassifier.FK_UNKNOWN.equals(javaClass.failureKind())
                 && !bestEmit.failureKind().equals(current.failureKind())) {

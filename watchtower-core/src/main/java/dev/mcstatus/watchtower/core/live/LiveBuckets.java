@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Clock-aligned buckets for the history route (B1).
+ * Clock-aligned buckets for the history route.
  *
  * <p>The old route kept every Nth point from a start that moved with the clock, so each refresh picked other points
  * out of noisy data and the line reshaped itself. Here a bucket is {@code [k * width, (k + 1) * width)} in epoch

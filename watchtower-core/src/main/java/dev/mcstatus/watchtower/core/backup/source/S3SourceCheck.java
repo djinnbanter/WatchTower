@@ -22,8 +22,8 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 /**
- * Lists a bucket on any service that speaks the S3 list call (Amazon S3, Backblaze B2, MinIO, Cloudflare R2,
- * Wasabi) with a signed GET and nothing else. Path style addresses, so one code path serves them all.
+ * Lists a bucket on any service that speaks the S3 list call (Amazon S3, Backblaze B2, MinIO, Wasabi,
+ * Cloudflare R2) with a signed GET and nothing else. Path style addresses, so one code path serves them all.
  */
 public final class S3SourceCheck implements BackupSourceCheck {
 

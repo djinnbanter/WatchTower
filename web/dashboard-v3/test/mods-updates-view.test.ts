@@ -94,7 +94,7 @@ test('not found names are sorted', () => {
   );
 });
 
-// ---- beta.5 drafts ----
+// drafts
 
 
 type Band = 'safe' | 'caution' | 'breaking' | 'unknown';
@@ -146,7 +146,7 @@ test('only http and https links pass', () => {
   assert.equal(safeExternalUrl(42), null);
 });
 
-// ---- opened row: lead sentence and facts panel ----
+// opened row: lead sentence and facts panel
 
 const chk = (id: string, state: 'ok' | 'warn' | 'fail' | 'unknown', detail = '') => ({ id, label: `Label ${id}`, state, detail });
 type Card = Parameters<typeof openRowView>[0];

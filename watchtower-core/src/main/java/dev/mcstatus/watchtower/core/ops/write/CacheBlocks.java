@@ -25,7 +25,7 @@ import static dev.mcstatus.watchtower.core.ops.write.LagWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.ReconcileWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** Builders for the right-now, crashes and scorecard blocks. Moved from OpsCacheWriter without changes (R65 task 18); the atomic file write stayed in OpsCacheWriter. */
+/** Builders for the right-now, crashes and scorecard blocks. The atomic file write is in OpsCacheWriter. */
 public final class CacheBlocks {
 
     private CacheBlocks() {

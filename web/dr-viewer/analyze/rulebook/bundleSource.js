@@ -26,7 +26,7 @@ export function parseBundleBytes(bytes, gunzip = gunzipSync) {
   return json;
 }
 
-/** The bundle format this viewer reads. Same rule as the Java loader (ruling D9). */
+/** The bundle format this viewer reads. Same rule as the Java loader. */
 export const BUNDLE_FORMAT = 1;
 const NEWER_WATCHTOWER = 'This rulebook needs a newer WatchTower.';
 

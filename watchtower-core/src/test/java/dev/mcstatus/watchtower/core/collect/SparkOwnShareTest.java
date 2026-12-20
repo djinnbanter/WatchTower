@@ -12,7 +12,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R13 T2: reproductions for the Spark own-share rows (Q1 and the dangling related id). */
+/** Reproductions for the Spark own-share rows and the dangling related id. */
 class SparkOwnShareTest {
 
     @Test

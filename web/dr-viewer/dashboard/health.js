@@ -385,7 +385,7 @@ const Health = {
         severity: 'warning',
         tier: modIssue?.historical ? 'historical' : 'now',
         title: `${modIdList.length} mods with log errors`,
-        summary: modIssue?.message || 'Multiple mods need attention — see Mods tab for details.',
+        summary: modIssue?.message || 'Multiple mods need attention. See Mods tab for details.',
         detail: modIssue?.message || null,
         primaryAction: { label: 'Open Mods', tab: 'mods' },
         fixes: Labels.fixHints('MOD_LOAD_FAILED'),
@@ -413,7 +413,7 @@ const Health = {
           tier: modIssue?.historical ? 'historical' : 'now',
           title: rec ? Labels.modProblemTitle(rec) : Labels.modFriendlyName(modId),
           summary: (rec?.why || rec?.explanation || err?.sample_line || modIssue?.message || 'Mod errors in logs.')
-            .split('—')[0].trim().slice(0, 140),
+            .split(/\u2014|\.\s/)[0].trim().slice(0, 140),
           detail: rec?.why || rec?.explanation || modIssue?.message || null,
           primaryAction: { label: 'Open Mods', tab: 'mods' },
           fixes: (() => {
@@ -534,7 +534,7 @@ const Health = {
     const overallWord = Labels.healthStatus(health.overall);
     const sessionWord = Labels.healthStatus(health.current);
     if (health.overall === health.current) {
-      parts.push(` Overall health is <strong class="severity-${health.overall}">${overallWord}</strong> — no split between long-term and current session status.`);
+      parts.push(` Overall health is <strong class="severity-${health.overall}">${overallWord}</strong>. No split between long-term and current session status.`);
     } else {
       parts.push(` Overall health is <strong class="severity-${health.overall}">${overallWord}</strong> (includes historical issues), but the <em>current session</em> is <strong class="severity-${health.current}">${sessionWord}</strong>.`);
     }
@@ -566,7 +566,7 @@ const Health = {
     }
 
     if (sys.host_cpu_pct_now != null && sys.host_cpu_pct_now >= 85) {
-      parts.push(` Host CPU is elevated at ${Math.round(sys.host_cpu_pct_now)}% — check Live tab if TPS drops.`);
+      parts.push(` Host CPU is elevated at ${Math.round(sys.host_cpu_pct_now)}%. Check Live tab if TPS drops.`);
     }
 
     const crashTldr = typeof state !== 'undefined' ? state.overviewMeta?.crash_tldr : null;
@@ -578,7 +578,7 @@ const Health = {
     const lagTldr = typeof state !== 'undefined' ? state.overviewMeta?.lag_tldr : null;
     if (lagTldr?.label) {
       const sev = lagTldr.severity === 'critical' ? 'Critical lag spike' : 'Lag spike';
-      parts.push(` <strong>${escHtml(sev)}:</strong> ${escHtml(lagTldr.label)}${lagTldr.narrative ? ` — ${escHtml(String(lagTldr.narrative).slice(0, 120))}` : ''}. <a href="#" class="tab-link" data-tab="issues">Open Issues tab →</a>`);
+      parts.push(` <strong>${escHtml(sev)}:</strong> ${escHtml(lagTldr.label)}${lagTldr.narrative ? `: ${escHtml(String(lagTldr.narrative).slice(0, 120))}` : ''}. <a href="#" class="tab-link" data-tab="issues">Open Issues tab →</a>`);
     }
 
     const modTldr = typeof state !== 'undefined' ? state.overviewMeta?.mod_tldr : null;

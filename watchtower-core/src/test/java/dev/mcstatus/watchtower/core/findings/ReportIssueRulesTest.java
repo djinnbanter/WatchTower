@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * The report seam (R15b spec 5.2, rulings D3 to D5): per asked id a row, "no row", or undecided. A rule that ran
+ * The report seam: per asked id a row, "no row", or undecided. A rule that ran
  * and did not fire, or that the admin switched off, is "no row" and the frozen answer is never asked. A pause,
  * a scope skip, a time-out, a stall, an error, a broken book or a book without the id is undecided: the next book
  * answers, then the fallback.
@@ -52,7 +52,7 @@ class ReportIssueRulesTest {
         RulebookText.install(null);
     }
 
-    // ------------------------------------------------------------------ books and bags
+    // books and bags
 
     private static String rule(String id, String when, String severity, String window, String minecraft) {
         return "id: " + id + "\n"
@@ -136,7 +136,7 @@ class ReportIssueRulesTest {
                 : real.observe(svc, facts));
     }
 
-    // ------------------------------------------------------------------ the named tests (spec 5.2)
+    // the named tests
 
     @Test
     void ranAndNoMatchIsNoRow() throws Exception {
@@ -167,7 +167,7 @@ class ReportIssueRulesTest {
 
     @Test
     void localRuleNarrowedOutOfTheReportWindowRemovesRow() throws Exception {
-        // Ruling D32: a local copy whose window no longer includes "report" is the admin's "no report row".
+        // A local copy whose window no longer includes "report" is the admin's "no report row".
         Frozen frozen = new Frozen();
         for (String builtinWindow : List.of("report", "both")) {
             Rulebook b = folder(Source.BUILTIN, fires(X, "warning", builtinWindow));
@@ -318,14 +318,14 @@ class ReportIssueRulesTest {
         assertEquals(List.of(X), frozen.asked, "and the built-in book does not answer in its place");
     }
 
-    // ------------------------------------------------------------------ rulings D3 to D5
+    // rulings D3 to D5
 
     @Test
     void pausedRuleIsUndecided() throws Exception {
         Rulebook b = folder(Source.BUILTIN, fires(X, "warning", "report"));
         RulebookService local = merged(b, folder(Source.LOCAL, fires(X, "info", "report")), Switches.none());
         Frozen frozen = new Frozen();
-        // RuleRunner reports an R57 pause with the reason word "switched_off"; that is not the admin's switch.
+        // RuleRunner reports a pause with the reason word "switched_off"; that is not the admin's switch.
         AdviceRules.Pass paused = recordedFor(local, Set.of(), Map.of(X, Set.of("switched_off")));
         assertRow(ReportIssueRules.decideAll(local, new RulebookService(b), ids(X), bag("go"), frozen, paused)
                 .get(X), X, "warning");
@@ -390,7 +390,7 @@ class ReportIssueRulesTest {
 
     @Test
     void twoHeapOomReportsGiveOneRow() {
-        // R66 T8: Metaspace got its own rule; a heap kind must still give exactly one row, the heap one.
+        // Metaspace got its own rule; a heap kind must still give exactly one row, the heap one.
         RulebookService shipped = RulebookService.builtin();
         Frozen frozen = new Frozen();
         int heapRows = 0;

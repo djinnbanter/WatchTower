@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.storage;
 
 /**
- * The small seam storage uses to run its background work as jobs (R51 D24). Core cannot reach the Jobs registry in
+ * The small seam storage uses to run its background work as jobs. Core cannot reach the Jobs registry in
  * the common module, so common hands the handle one of these, built on that registry. A stop is then a Jobs stop:
  * it cancels the job and interrupts a run in progress.
  */
@@ -21,7 +21,7 @@ public interface StorageJobs {
 
     /**
      * Runs {@code task} once, now, on a daemon thread of its own named exactly {@code threadName}. It is not a Jobs
-     * job: storage closes after the Jobs stop, which refuses new jobs, and the stop backup must still run (D-52).
+     * job: storage closes after the Jobs stop, which refuses new jobs, and the stop backup must still run.
      */
     Handle once(String threadName, Runnable task);
 

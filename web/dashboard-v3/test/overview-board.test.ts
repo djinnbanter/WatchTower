@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import type { WireIssuesAcks, WireLive, WireOpsCache, WireOverviewMeta, WirePerformanceDashboard, WireWeeklyDigest } from '../src/api/wire.gen';
 import { overviewView, type OverviewView } from '../src/pages/overview/view';
 
-// F2 Task 3: the Overview cards carry the DeskOverview board words and numbers, from the preview fixtures.
+// The Overview cards carry the DeskOverview board words and numbers, from the preview fixtures.
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../mock/routes/${p}`, import.meta.url), 'utf8'));
 const meta = read('overview-meta.json') as WireOverviewMeta;
 const live = read('live.json') as WireLive;

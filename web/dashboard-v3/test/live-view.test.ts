@@ -45,7 +45,7 @@ test('full mock builds headline with climbingSince, main chart, server/host grid
   );
 
   assert.equal(view.headline.title, 'Tick time is 52 ms, over the 50 ms budget.');
-  assert.equal(view.headline.climbingSince, '21:08'); // the series first passes the 40 ms warn line at 21:08 (F2 T1 board series)
+  assert.equal(view.headline.climbingSince, '21:08'); // the series first passes the 40 ms warn line at 21:08
   assert.match(view.headline.subtitle, /It started climbing at 21:08./);
   assert.match(view.headline.subtitle, /TPS is 18\.8, with 27 of 40 players on/); // 18.8 is above the new 18 warn line, so no 'under the 20 target' clause (finding D10)
   assert.match(view.headline.subtitle, /27 of 40 players on/);

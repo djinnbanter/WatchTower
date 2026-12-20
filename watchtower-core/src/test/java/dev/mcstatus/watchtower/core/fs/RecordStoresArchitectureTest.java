@@ -16,7 +16,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Ratchet for sprint 24d (record store seams). State callers must reach the state document through
+ * Ratchet for the record store seams. State callers must reach the state document through
  * {@link dev.mcstatus.watchtower.core.report.StateStores}, not by naming {@code StateFile} APIs.
  * This scans main sources for those names. Later tasks extend the same guard for audit, incidents,
  * reports and snapshots.
@@ -157,7 +157,7 @@ class RecordStoresArchitectureTest {
     private static final int DASHBOARD_SNAPSHOT_PATH_CALLS = 0;
     private static final Pattern HANDLER_LINE = Pattern.compile("^    private void (handle\\w*)");
 
-    // ---- tests -------------------------------------------------------------------------------
+    // tests
 
     @Test
     void movedFilesDoNotCallStateFileDirectly() throws IOException {
@@ -198,7 +198,7 @@ class RecordStoresArchitectureTest {
                         + String.join("\n", violations));
     }
 
-    // ---- rules -------------------------------------------------------------------------------
+    // rules
 
     /** Every violation of rule 1 for this file, as "path:line: text". */
     private static List<String> violationsFor(String rel, List<String> fileLines) {
@@ -259,7 +259,7 @@ class RecordStoresArchitectureTest {
         return out;
     }
 
-    // ---- plumbing ----------------------------------------------------------------------------
+    // plumbing
 
     /** Fails with a clear message when a listed path is missing, so a typo cannot weaken the guard. */
     private static void checkListsAreReal() {

@@ -1,5 +1,5 @@
 /**
- * Twin of ModLogCause.java (LL4 task 14): what a mod-log row says. A recipe or loot table error names the file and often
+ * Twin of ModLogCause.java: what a mod-log row says. A recipe or loot table error names the file and often
  * the id that the server does not have. Only ids are kept, never the text of the line. The patterns are places of
  * list.log.mod_errors, read by modErrorCategory.js.
  */
@@ -233,7 +233,7 @@ export function rowWords(text, modId, categoryId, row, quiet = false) {
   return { why: say(group === 'config' && v.file ? 'log_why_config_file' : `log_why_${group}`, v), steps };
 }
 
-// ---------------------------------------------------------------- the rows of one mod
+// The rows of one mod
 
 /** The counts of a row. Lines that an older version counted in the total only belong to the top category. */
 function counts(row) {

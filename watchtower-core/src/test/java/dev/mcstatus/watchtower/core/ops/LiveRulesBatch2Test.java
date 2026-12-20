@@ -16,14 +16,14 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R11 T9: the lag and soft-hang checks are built-in rules, and the old Java raisers are gone. */
+/** The lag and soft-hang checks are built-in rules, and the old Java raisers are gone. */
 class LiveRulesBatch2Test {
 
     @TempDir
     Path temp;
 
     private static final String CRIT_TITLED = "{\"lag_issues\":{\"entries\":[{\"id\":\"LAG-1\",\"severity\":\"critical\","
-            + "\"title\":\"Lag spike — MSPT 120ms · TPS 8.0\",\"time\":\"2026-11-09T11:00:00Z\"}]}}";
+            + "\"title\":\"Lag spike: MSPT 120ms · TPS 8.0\",\"time\":\"2026-11-09T11:00:00Z\"}]}}";
     private static final String CRIT_UNTITLED = "{\"lag_issues\":{\"entries\":[{\"id\":\"LAG-1\","
             + "\"severity\":\"critical\"}]}}";
     private static final String WARN_UNTITLED = "{\"lag_issues\":{\"entries\":[{\"id\":\"LAG-2\","
@@ -31,18 +31,18 @@ class LiveRulesBatch2Test {
     private static final String HANG = "{\"soft_hang\":{\"active\":true,\"started_at\":\"2026-11-09T11:58:00Z\","
             + "\"stall_seconds\":42,\"phase\":\"saving\",\"likely_cause\":\"saving\"}}";
 
-    // ------------------------------------------------------------------ lag (F2, D11)
+    // lag (F2, D11)
 
-    /** F2: a titled open entry now gives its title as the message. */
+    /** A titled open entry now gives its title as the message. */
     @Test
     void lagMessageIsTheTitleOfTheNewestOpenEntry() {
         IssuesLiveRecord row = one(raise(cache(CRIT_TITLED)), "issue.lag.tick");
-        assertEquals("Lag spike — MSPT 120ms · TPS 8.0", row.message());
+        assertEquals("Lag spike: MSPT 120ms · TPS 8.0", row.message());
         assertEquals("critical", row.severity());
         assertEquals("issue.lag.tick", row.evidenceFingerprint());
     }
 
-    /** F2: no title gives the default. */
+    /** No title gives the default. */
     @Test
     void lagMessageWithoutATitleIsTheDefault() {
         assertEquals("Tick lag detected", one(raise(cache(CRIT_UNTITLED)), "issue.lag.tick").message());
@@ -81,7 +81,7 @@ class LiveRulesBatch2Test {
         assertEquals(IssuesLiveSchema.STATUS_OPEN, one(after, "issue.lag.mspt-high").status());
     }
 
-    // ------------------------------------------------------------------ soft hang (A22)
+    // soft hang
 
     @Test
     void softHangStartsWithItsOwnFingerprintAndWords() {
@@ -104,7 +104,7 @@ class LiveRulesBatch2Test {
         assertEquals(IssuesLiveSchema.STATUS_RESOLVED, one(ledger, "issue.server.soft-hang").status());
     }
 
-    // ------------------------------------------------------------------ the ledger (A18, A26)
+    // the ledger (A18, A26)
 
     private static final String[][] CASES = {
         {"issue.lag.tick", CRIT_UNTITLED, "issue.lag.tick", "TICK_LAG", "critical"},

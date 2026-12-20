@@ -316,7 +316,7 @@ public final class RuleRunner {
         }
     }
 
-    // ------------------------------------------------------------------ order
+    // Order
 
     private static final Comparator<Rule> BASE_ORDER = Comparator
             .comparingInt(Rule::priority).reversed()
@@ -354,7 +354,7 @@ public final class RuleRunner {
         return r.appliesMinecraft().size() + r.appliesLoader().size();
     }
 
-    // ------------------------------------------------------------------ applies_to
+    // Applies_to
 
     static boolean appliesTo(Rule r, ServerScope scope) {
         return versionMatches(r.appliesMinecraft(), scope.minecraftVersion())
@@ -416,7 +416,7 @@ public final class RuleRunner {
         return null;
     }
 
-    // ------------------------------------------------------------------ finding
+    // Finding
 
     private static Finding finding(Rule rule, Rulebook book, Facts facts, Cond.Ctx ctx, List<Diagnostic> skipped,
                                    String caseSeverity) {

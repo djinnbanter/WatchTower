@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R51 T4: the read pool hands out read-only connections and never waits forever. */
+/** The read pool hands out read-only connections and never waits forever. */
 class ReadPoolTest {
 
     @TempDir

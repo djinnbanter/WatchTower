@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R49 T4b (D6): off the server thread, the running-mods scan and discovery read the last sample, not the server. */
+/** Off the server thread, the running-mods scan and discovery read the last sample, not the server. */
 class OffThreadSampleTest {
 
     @TempDir

@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Background soft-hang watchdog: dual stall signals → ops-cache peek + Issues live.
- * The poll is the world job {@code soft-hang} on the server's {@code Jobs} (R49 T4c), every 5 s at a fixed rate.
+ * The poll is the world job {@code soft-hang} on the server's {@code Jobs}, every 5 s at a fixed rate.
  */
 public final class HangWatchdog {
 

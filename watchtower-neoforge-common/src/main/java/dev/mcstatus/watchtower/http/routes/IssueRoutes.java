@@ -100,7 +100,7 @@ public final class IssueRoutes {
                 issuesPeekBody(opsCache, staleReport, StatusLimits.of(RulebookRuntime.limits()), Instant.now()));
     }
 
-    /** The /api/issues/peek answer. The status block is the stored one, or one worked out now for an old cache (R46). */
+    /** The /api/issues/peek answer. The status block is the stored one, or one worked out now for an old cache. */
     static JsonObject issuesPeekBody(JsonObject opsCache, boolean staleReport, StatusLimits limits, Instant now) {
         JsonObject out = new JsonObject();
         out.addProperty("source", "ops_cache");
@@ -425,7 +425,7 @@ public final class IssueRoutes {
             }
         }
 
-        // R52 T7a: the once-only notice that three internet calls are now off. Dismissing it clears the flag.
+        // The once-only notice that three internet calls are now off. Dismissing it clears the flag.
         try {
             List<String> offCalls = OutboundUpgradeNotice.pending(statePath);
             if (!offCalls.isEmpty()) {

@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** MN1 task 6: a known-issue row names a mod only when it is installed; a frame names the mod of a client-class line. */
+/** A known-issue row names a mod only when it is installed; a frame names the mod of a client-class line. */
 class LogKnownIssuesMn1Test {
 
     private static final String CLIENT_LINE =
@@ -51,7 +51,7 @@ class LogKnownIssuesMn1Test {
         assertEquals("examplemod", rowOf(hits.get(0)).get("mod_id").getAsString());
     }
 
-    // Fix round 1 item 4: a frame that points at no installed mod makes no row that did not exist before frames were read.
+    // A frame that points at no installed mod makes no row that did not exist before frames were read.
     @Test
     void frameModNotInstalledGivesNoRow() {
         List<LogKnownIssues.Hit> hits = run(Set.of("othermod"), List.of(CLIENT_LINE, FRAMEWORK_FRAME,
@@ -70,7 +70,7 @@ class LogKnownIssuesMn1Test {
         assertEquals("examplemod", hits.get(0).mod());
     }
 
-    // Fix round 1 item 2: the frame of a client line is read only inside the record that holds the line.
+    // The frame of a client line is read only inside the record that holds the line.
     @Test
     void frameOfALaterRecordNamesNoMod() {
         List<LogKnownIssues.Hit> hits = run(Set.of("othermod"), List.of(DATED_CLIENT_LINE,
@@ -99,7 +99,7 @@ class LogKnownIssuesMn1Test {
         assertEquals(0, hits.size());
     }
 
-    // Fix round 1 item 6: a frame past the 40-line window is too late.
+    // A frame past the 40-line window is too late.
     @Test
     void frameAfterTheWindowNamesNoMod() {
         List<String> lines = new ArrayList<>();
@@ -111,7 +111,7 @@ class LogKnownIssuesMn1Test {
         assertEquals(0, run(Set.of("examplemod"), lines).size());
     }
 
-    // Fix round 1 item 6: the frame is kept in the saved state even while an earlier item still blocks the row.
+    // The frame is kept in the saved state even while an earlier item still blocks the row.
     @Test
     void nearFrameIsSavedAndRestoredWhileAnEarlierItemBlocks() {
         LogKnownIssues.Scan first = LogKnownIssues.builtin().newScan(Set.of("examplemod"));
@@ -126,7 +126,7 @@ class LogKnownIssuesMn1Test {
         assertEquals("examplemod", hits.get(0).mod());
     }
 
-    // Fix round 1 item 8: prose that says "at" before a word and a bracket is not a stack frame.
+    // Prose that says "at" before a word and a bracket is not a stack frame.
     @Test
     void proseWithAtIsNotAFrame() {
         LogKnownIssues.Near near = LogKnownIssues.builtin().nearOfItem("client-on-server",

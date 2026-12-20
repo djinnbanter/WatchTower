@@ -2,7 +2,7 @@
 
 This page covers getting WatchTower onto a NeoForge server: which files to download, where they go, and how to reach the dashboard. It is for server owners on Linux or Windows.
 
-NeoForge is the mod loader for your Minecraft server, the folder that already has a `mods/` folder.
+NeoForge is the mod loader. Your server folder already has a `mods/` folder inside it.
 
 ---
 

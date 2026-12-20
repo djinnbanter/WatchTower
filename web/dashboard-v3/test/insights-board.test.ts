@@ -183,7 +183,7 @@ test('answers with no data do not invent numbers', () => {
   assert.equal(a.head, m.overview.headline);
 });
 
-// ---- P9: Load and Schedule are two tabs, each with its own answer line ----
+// Load and Schedule are two tabs, each with its own answer line
 type Vm = ReturnType<typeof model>;
 function withBins(m: Vm, bins: Array<{ band: string; bandLabel: string; overBudget: boolean; minutes?: number; shareText?: string }>): Vm {
   return {

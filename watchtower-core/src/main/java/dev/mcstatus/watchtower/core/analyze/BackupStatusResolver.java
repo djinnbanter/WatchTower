@@ -66,7 +66,7 @@ public final class BackupStatusResolver {
 
         boolean extRunning = backupExternal != null && "running".equals(Json.str(backupExternal, "status", null));
         // A running job past its limit carries stale=true so its row can say "may be stuck". That is not an
-        // out-of-date backup, so it is not stale here (R17).
+        // out-of-date backup, so it is not stale here.
         boolean extStale = backupExternal != null && Json.bool(backupExternal, "stale", false) && !extRunning;
         boolean extMissing = backupExternal != null && "missing".equals(Json.str(backupExternal, "status", null));
         boolean extFailed = backupExternal != null && "failed".equals(Json.str(backupExternal, "status", null));

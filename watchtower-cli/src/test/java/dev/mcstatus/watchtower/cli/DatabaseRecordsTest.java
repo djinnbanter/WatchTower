@@ -419,7 +419,7 @@ class DatabaseRecordsTest {
         assertEquals(hashesBefore, hashes(before), "the server's files are byte-identical");
     }
 
-    /** R51 T3d: a version 1 file as it shipped (no v3 rollups column) is upgraded on work/ only. */
+    /** A version 1 file as it shipped (no v3 rollups column) is upgraded on work/ only. */
     @Test
     void shippedVersionOneIsUpgradedOnTheWorkCopyOnly() throws Exception {
         shippedOlderFileIsUpgradedOnTheWorkCopyOnly(1);
@@ -553,7 +553,7 @@ class DatabaseRecordsTest {
         assertEquals(0, leftoverTempDirs());
     }
 
-    /** R51 T5e-1: the staged records live in the world's storage handle, on the JSON engine kind (D30). */
+    /** The staged records live in the world's storage handle, on the JSON engine kind. */
     @Test
     void theStagedRecordsLiveInTheStorageHandleOnTheJsonEngine() throws Exception {
         layout();

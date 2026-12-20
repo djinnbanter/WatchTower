@@ -22,7 +22,7 @@ import static dev.mcstatus.watchtower.core.analyze.CrashFixWords.mv;
 import static dev.mcstatus.watchtower.core.analyze.CrashFixWords.truthyText;
 
 /**
- * The crash fix plan the Desk used to build in {@code fix-plan.ts} and {@code helpers.ts}: the headline and
+ * The crash fix plan: the headline and
  * steps that need the installed mod versions, and the chip and kind filters. It starts from the words
  * {@link CrashFixWords} already put on the row. Each sentence is read from {@code rulebook/text/crash.yaml}.
  * The kind's family comes from the rules ({@code meta.family}) and is passed in, never read from a static.
@@ -241,7 +241,7 @@ public final class CrashFixPlan {
         return out;
     }
 
-    // ------------------------------------------------------------------ chip and filters
+    // Chip and filters
 
     /** The chip words for a family key; every id is a literal so the text report sees it. */
     private static String chipLabel(String key) {
@@ -319,7 +319,7 @@ public final class CrashFixPlan {
         out.add("filters", filters);
     }
 
-    // ------------------------------------------------------------------ concrete version steps
+    // Concrete version steps
 
     private static List<String> concreteSteps(List<String> steps, CrashFixWords.Ctx c, String modId, String modName,
                                               String installed, String target, List<Partner> partners, int cap) {
@@ -374,7 +374,7 @@ public final class CrashFixPlan {
 
     private record Partner(String id, String label, String installed, String target) {}
 
-    // ------------------------------------------------------------------ the mod catalogue
+    // The mod catalogue
 
     private record Dep(String modId, boolean mandatory, String inRange) {}
 
@@ -496,7 +496,7 @@ public final class CrashFixPlan {
         return null;
     }
 
-    // ------------------------------------------------------------------ small helpers
+    // Small helpers
 
     private static String titleFallback(JsonObject row, String failureKind) {
         JsonElement t = row.get("title");

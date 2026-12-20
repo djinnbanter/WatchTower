@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B18: which boot stage a failed boot reached, joined to the crash group when the times are close. */
+/** Which boot stage a failed boot reached, joined to the crash group when the times are close. */
 class BootStageTest {
 
     private static final List<String> FAILED_BOOT = List.of(

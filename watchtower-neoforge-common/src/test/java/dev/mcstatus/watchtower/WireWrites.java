@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * R65 T12 (WIRE-07): which JSON keys each POST and PUT route reads. The keys come from the handler source, so a
+ * Which JSON keys each POST and PUT route reads. The keys come from the handler source, so a
  * Desk call that sends a key no handler reads shows up as a failing test. Written to {@code writes.json}; a write
  * route that reads no JSON goes to {@code skipped.json} with its reason.
  *
@@ -177,7 +177,7 @@ final class WireWrites {
                 + writes.size() + ",\n  \"writes\": [\n" + String.join(",\n", lines) + "\n  ]\n}\n";
     }
 
-    // ---- the source scan ----
+    // the source scan
 
     private TreeSet<String> fieldsOf(String cls, String name) {
         TreeSet<String> out = new TreeSet<>();

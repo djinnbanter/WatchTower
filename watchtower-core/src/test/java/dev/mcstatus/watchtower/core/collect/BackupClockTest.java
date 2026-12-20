@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R17: the two backup clocks. The heartbeat marker (external panel) and the folder scan (Crafty) both read them. */
+/** The two backup clocks. The heartbeat marker (external panel) and the folder scan (Crafty) both read them. */
 class BackupClockTest {
 
     private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
@@ -76,7 +76,7 @@ class BackupClockTest {
         return f;
     }
 
-    // ---- text keys (R17-T4b) ----
+    // text keys
 
     @Test
     void clockTextsComeFromTheRulebook() {
@@ -85,7 +85,7 @@ class BackupClockTest {
                 RulebookText.say("text.common.backup_running_too_long", RulebookText.values("hours", "13", "limit", "12")));
     }
 
-    // ---- running too long (external) ----
+    // running too long (external)
 
     @Test
     void runningStaysRunningUnderLimit(@TempDir Path tmp) throws Exception {
@@ -130,7 +130,7 @@ class BackupClockTest {
         assertFalse(b.get("stale").getAsBoolean());
     }
 
-    // ---- clock ahead ----
+    // clock ahead
 
     @Test
     void futureOver5MinUnknownAge(@TempDir Path tmp) throws Exception {
@@ -194,7 +194,7 @@ class BackupClockTest {
         assertTrue(inv.get(1).getAsJsonObject().get("age_days").getAsDouble() > 1.0);
     }
 
-    // ---- pre-migrate guard (a pin for Crafty: the suffix filter already drops .db files) ----
+    // pre-migrate guard (a pin for Crafty: the suffix filter already drops .db files)
 
     @Test
     void preMigrateFileIgnoredAsNewestBackup(@TempDir Path tmp) throws Exception {
@@ -213,7 +213,7 @@ class BackupClockTest {
         assertFalse(b.has("last_at"));
     }
 
-    // ---- the 7 day panel window, 60 s either side (a pin: strict greater-than) ----
+    // the 7 day panel window, 60 s either side (a pin: strict greater-than)
 
     @Test
     void justUnderSevenDaysIsFresh(@TempDir Path tmp) throws Exception {
@@ -255,7 +255,7 @@ class BackupClockTest {
         assertEquals("stale", b.get("status").getAsString());
     }
 
-    // ---- exact boundaries, with a fixed receive time ----
+    // exact boundaries, with a fixed receive time
 
     private static final ZonedDateTime FIXED = ZonedDateTime.parse("2026-11-16T12:00:00+00:00");
 

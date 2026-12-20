@@ -42,7 +42,7 @@ public final class WatchtowerBootStorage {
         moveOldTpsWarn(serverDir, log);
     }
 
-    /** D10 (C-8): once per server, after storage is open; see {@link TpsWarnMove}. Never throws. */
+    /** Once per server, after storage is open; see {@link TpsWarnMove}. Never throws. */
     private static void moveOldTpsWarn(Path serverDir, Logger log) {
         try {
             ServerThreadSaves.call("tps warn move", () -> TpsWarnMove.apply(WatchtowerConfStore.forServerDir(serverDir),
@@ -53,7 +53,7 @@ public final class WatchtowerBootStorage {
     }
 
     /**
-     * R52 T7a: tell an upgraded server once that three internet calls are now off. Runs after storage is open, so
+     * Tell an upgraded server once that three internet calls are now off. Runs after storage is open, so
      * the flag is kept on the engine in use. Never throws.
      */
     private static void noteOutboundDefaults(Path serverDir, Logger log) {

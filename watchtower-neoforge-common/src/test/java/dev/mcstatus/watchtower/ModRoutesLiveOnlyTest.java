@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Verifies Stage 3.1/3.2 ModRoutes behavior: live ops-cache/disk data wins over frozen report facts,
+ * Verifies ModRoutes behavior: live ops-cache/disk data wins over frozen report facts,
  * and /api/mods/history filters and overlays live Undo status accurately.
  */
 class ModRoutesLiveOnlyTest {

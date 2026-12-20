@@ -1,5 +1,5 @@
 /**
- * Watchtower toast v3 — queued notifications with kind-based styling.
+ * WatchTower toast v3: queued notifications with kind-based styling.
  */
 const WatchtowerToast = (function () {
   const MAX_VISIBLE = 3;

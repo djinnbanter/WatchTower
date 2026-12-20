@@ -96,7 +96,7 @@ public final class RulebookGoldenRecorder {
                              JsonObject params, List<String> masks) {
     }
 
-    // ---------------------------------------------------------------- paths
+    // paths
 
     public static Path fixturesRoot() {
         Path cur = Path.of("").toAbsolutePath().normalize();
@@ -147,7 +147,7 @@ public final class RulebookGoldenRecorder {
         return out;
     }
 
-    // ---------------------------------------------------------------- envelope
+    // envelope
 
     /** The full file content for a case, without the commit field (added by the writer). */
     public static JsonObject envelope(GoldenCase c, JsonObject answer, JsonObject staging) {
@@ -186,7 +186,7 @@ public final class RulebookGoldenRecorder {
         return readJson(fixtures.resolve(c.inputs().get(0))).getAsJsonObject();
     }
 
-    // ---------------------------------------------------------------- main
+    // main
 
     public static void main(String[] args) throws Exception {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
@@ -214,7 +214,7 @@ public final class RulebookGoldenRecorder {
                 + (write ? " to " + out : ". Pass -D" + WRITE_PROP + "=true to write."));
     }
 
-    // ---------------------------------------------------------------- producers
+    // producers
 
     public static JsonObject produce(Path fixtures, GoldenCase c) throws Exception {
         Instant now = c.now() != null ? Instant.parse(c.now()) : null;
@@ -246,7 +246,7 @@ public final class RulebookGoldenRecorder {
         };
     }
 
-    // ---- staging: FactsBuilder + brief
+    // staging: FactsBuilder + brief
 
     private static JsonObject staging(Path fx, GoldenCase c, Instant now) throws Exception {
         JsonObject staging = readJson(fx.resolve(c.inputs().get(0))).getAsJsonObject();
@@ -258,7 +258,7 @@ public final class RulebookGoldenRecorder {
         return out;
     }
 
-    // ---- crash paths
+    // crash paths
 
     private static JsonObject crashCaParity(Path fx, GoldenCase c) throws Exception {
         JsonObject p = c.params();
@@ -373,7 +373,7 @@ public final class RulebookGoldenRecorder {
                 IssuesLiveEvaluators.evaluateAndMerge(cache, ledger, true, nowIso, limits()), nowIso);
     }
 
-    // ---- ledger
+    // ledger
 
     private static JsonObject ledger(Path fx, GoldenCase c, Instant now) throws Exception {
         StorageNotices.clear();
@@ -394,7 +394,7 @@ public final class RulebookGoldenRecorder {
         List<IssuesLiveRecord> pass2 = livePass(cleared, IssuesLiveStore.readAll(cleared), later);
         out.add("pass2_evidence_gone", recordsJson(pass2));
         // Third pass ten minutes after the second, with every input block the case had kept but empty: the
-        // detectors look and find nothing, so the hold-down counts (R44).
+        // detectors look and find nothing, so the hold-down counts.
         JsonObject emptied = new JsonObject();
         for (String block : INPUT_BLOCKS) {
             if (cache.has(block)) {
@@ -423,7 +423,7 @@ public final class RulebookGoldenRecorder {
         return arr;
     }
 
-    // ---- join clinic
+    // join clinic
 
     private static JsonObject joinSignature(Path fx, GoldenCase c) throws Exception {
         String text = readText(fx.resolve(c.inputs().get(0)));
@@ -459,7 +459,7 @@ public final class RulebookGoldenRecorder {
         return out;
     }
 
-    // ---- mods and spark
+    // mods and spark
 
     private static JsonObject modScoring(Path fx, GoldenCase c) throws Exception {
         JsonObject input = readJson(fx.resolve(c.inputs().get(0))).getAsJsonObject().getAsJsonObject("input");
@@ -499,7 +499,7 @@ public final class RulebookGoldenRecorder {
         return out;
     }
 
-    // ---- performance, digest, story
+    // performance, digest, story
 
     private static JsonObject perfInsight(Path fx, GoldenCase c, Instant now) throws Exception {
         JsonObject root = readJson(fx.resolve(c.inputs().get(0))).getAsJsonObject();
@@ -562,7 +562,7 @@ public final class RulebookGoldenRecorder {
         return out;
     }
 
-    // ---- world pressure
+    // world pressure
 
     private static JsonObject worldCensus(Path fx, GoldenCase c) throws Exception {
         JsonObject census = readJson(fx.resolve(c.inputs().get(0))).getAsJsonObject().getAsJsonObject("census");
@@ -637,7 +637,7 @@ public final class RulebookGoldenRecorder {
         return out;
     }
 
-    // ---- config audit, forensics, ops log
+    // config audit, forensics, ops log
 
     private static JsonObject configAudit(Path fx, GoldenCase c, Instant now) throws Exception {
         Path tmp = Files.createTempDirectory("golden-config");
@@ -700,7 +700,7 @@ public final class RulebookGoldenRecorder {
         }
     }
 
-    // ---- advisors
+    // advisors
 
     private static JsonObject advice(Path fx, GoldenCase c) throws Exception {
         JsonObject in = readJson(fx.resolve(c.inputs().get(0))).getAsJsonObject();
@@ -738,7 +738,7 @@ public final class RulebookGoldenRecorder {
         return out;
     }
 
-    // ---------------------------------------------------------------- helpers
+    // helpers
 
     private static JsonElement orNull(JsonElement e) {
         return e == null ? JsonNull.INSTANCE : e;

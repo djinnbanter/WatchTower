@@ -42,22 +42,22 @@ public final class DrReadmeWriter {
 
         String nl = System.lineSeparator();
         StringBuilder sb = new StringBuilder();
-        sb.append("Watchtower — Disaster recovery").append(nl);
-        sb.append("==============================").append(nl).append(nl);
+        sb.append("WatchTower: Disaster recovery").append(nl);
+        sb.append("=============================").append(nl).append(nl);
         sb.append("If the server will not start, SSH to the host and run:").append(nl).append(nl);
-        sb.append("  STEP 1 — in your server mods folder:").append(nl);
+        sb.append("  STEP 1: In your server mods folder:").append(nl);
         sb.append("  cd ").append(serverDir.resolve("mods")).append(nl);
         sb.append("  java -jar watchtower-cli-").append(version).append(".jar dr").append(nl);
         sb.append(nl);
-        sb.append("  STEP 2 — upload watchtower-dr-bundle-*.zip to the DR viewer.").append(nl);
-        sb.append("  (One zip only — saved in mods/ by default.)").append(nl);
+        sb.append("  STEP 2: Upload watchtower-dr-bundle-*.zip to the DR viewer.").append(nl);
+        sb.append("  (One zip only. It is saved in mods/ by default.)").append(nl);
         sb.append(nl);
         sb.append("  Panel blocks writes? Run with --out /tmp instead:").append(nl);
         sb.append("  java -jar watchtower-cli-").append(version).append(".jar dr --out /tmp").append(nl);
         sb.append("  /tmp is on the game server HOST (Linux temp), not this server folder.").append(nl);
         sb.append("  Download the zip from /tmp via SFTP or your panel file manager.").append(nl);
         sb.append(nl);
-        sb.append("Upload the zip to the Watchtower DR viewer (only one file — no loose JSON).").append(nl);
+        sb.append("Upload the zip to the WatchTower DR viewer (one file only, no loose JSON).").append(nl);
         if (viewerUrl != null && !viewerUrl.isBlank()) {
             sb.append(nl);
             sb.append("DR viewer: ").append(viewerUrl.strip()).append(nl);

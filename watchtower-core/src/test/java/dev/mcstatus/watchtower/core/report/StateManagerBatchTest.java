@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R50 T4e (D8, D21): {@link StateManager#batch} reads once, applies every edit, writes once, under one lock. */
+/** {@link StateManager#batch} reads once, applies every edit, writes once, under one lock. */
 class StateManagerBatchTest {
 
     @TempDir

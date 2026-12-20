@@ -1,136 +1,129 @@
-/* Watchtower UI v3 — built from css/v3/ modules. Run: npm run build:css */
+/* WatchTower DR viewer styles. Built from css/v3/ modules. Run: npm run build:css */
 
-/* === css/v3/00-tokens/themes.css === */
-/* Watchtower UI v3 — Theme Tokens (CloudGuard palette) */
+/* css/v3/00-tokens/themes.css */
+/* Theme tokens. Values come from the dashboard's Night Watch Desk tokens. */
 
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
-  --wt-surface-0: #F4F4F5;
-  --wt-surface-1: #FFFFFF;
-  --wt-surface-2: #F0F0F2;
-  --wt-surface-3: #E8E8EC;
-  --wt-surface-4: #DCDCE2;
+  --faint: #625D53;
 
-  --wt-border: rgba(0, 0, 0, 0.08);
-  --wt-border-strong: rgba(0, 0, 0, 0.16);
+  --wt-surface-0: #F2ECDF;
+  --wt-surface-1: #FBF8F1;
+  --wt-surface-2: #EDE6D6;
+  --wt-surface-3: #E4DCC9;
+  --wt-surface-4: #D9D0BA;
 
-  --wt-text-primary: rgba(0, 0, 0, 0.88);
-  --wt-text-secondary: rgba(0, 0, 0, 0.58);
-  --wt-text-tertiary: rgba(0, 0, 0, 0.4);
-  --wt-text-ghost: rgba(0, 0, 0, 0.08);
+  --wt-border: rgba(10, 10, 11, 0.14);
+  --wt-border-strong: rgba(10, 10, 11, 0.24);
 
-  --wt-accent: #FF5722;
-  --wt-accent-soft: rgba(255, 107, 44, 0.12);
-  --wt-accent-glow: rgba(255, 107, 44, 0.28);
-  --wt-accent-on: #FFFFFF;
-  --wt-danger: #EF4444;
-  --wt-warning: #F59E0B;
-  --wt-info: #3B82F6;
-  --wt-healthy: #22C55E;
+  --wt-text-primary: #0A0A0B;
+  --wt-text-secondary: #46423B;
+  --wt-text-tertiary: var(--faint);
+  --wt-text-ghost: rgba(10, 10, 11, 0.08);
 
-  --wt-chart-grid: rgba(0, 0, 0, 0.06);
+  --wt-accent: #7F4F00;
+  --wt-accent-soft: rgba(127, 79, 0, 0.12);
+  --wt-accent-glow: rgba(127, 79, 0, 0.28);
+  --wt-accent-on: #FBF8F1;
+  --wt-danger: #B42318;
+  --wt-warning: #6F5300;
+  --wt-info: #17596B;
+  --wt-healthy: #0B6B47;
+  --wt-danger-on: #FBF8F1;
+  --wt-warning-on: #FBF8F1;
 
-  --wt-glass-bg: rgba(255, 255, 255, 0.85);
-  --wt-glass-border: rgba(0, 0, 0, 0.08);
+  --wt-chart-grid: rgba(10, 10, 11, 0.08);
+
+  --wt-glass-bg: #FBF8F1;
+  --wt-glass-border: rgba(10, 10, 11, 0.14);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --wt-surface-0: #0D0D0D;
-  --wt-surface-1: #161616;
-  --wt-surface-2: #1F1F1F;
-  --wt-surface-3: #282828;
-  --wt-surface-4: #323232;
+  --faint: #8C877D;
 
-  --wt-border: rgba(255, 255, 255, 0.08);
-  --wt-border-strong: rgba(255, 255, 255, 0.16);
+  --wt-surface-0: #0A0A0B;
+  --wt-surface-1: #121214;
+  --wt-surface-2: #18181B;
+  --wt-surface-3: #1F1F23;
+  --wt-surface-4: #27272B;
 
-  --wt-text-primary: rgba(255, 255, 255, 0.92);
-  --wt-text-secondary: rgba(255, 255, 255, 0.62);
-  --wt-text-tertiary: rgba(255, 255, 255, 0.42);
-  --wt-text-ghost: rgba(255, 255, 255, 0.12);
+  --wt-border: rgba(244, 239, 228, 0.14);
+  --wt-border-strong: rgba(244, 239, 228, 0.28);
 
-  --wt-accent: #FF5722;
-  --wt-accent-soft: rgba(255, 107, 44, 0.14);
-  --wt-accent-glow: rgba(255, 107, 44, 0.35);
-  --wt-accent-on: #FFFFFF;
-  --wt-danger: #EF4444;
-  --wt-warning: #F59E0B;
-  --wt-info: #60A5FA;
-  --wt-healthy: #22C55E;
+  --wt-text-primary: #F4EFE4;
+  --wt-text-secondary: #D9D3C6;
+  --wt-text-tertiary: var(--faint);
+  --wt-text-ghost: rgba(244, 239, 228, 0.12);
 
-  --wt-chart-grid: rgba(255, 255, 255, 0.06);
+  --wt-accent: #F5A524;
+  --wt-accent-soft: rgba(245, 165, 36, 0.14);
+  --wt-accent-glow: rgba(245, 165, 36, 0.3);
+  --wt-accent-on: #0A0A0B;
+  --wt-danger: #FF7A6B;
+  --wt-warning: #F2D24B;
+  --wt-info: #3F96A6;
+  --wt-healthy: #34D399;
+  --wt-danger-on: #0A0A0B;
+  --wt-warning-on: #0A0A0B;
 
-  --wt-glass-bg: rgba(26, 26, 26, 0.88);
-  --wt-glass-border: rgba(255, 255, 255, 0.08);
+  --wt-chart-grid: rgba(244, 239, 228, 0.08);
+
+  --wt-glass-bg: #121214;
+  --wt-glass-border: rgba(244, 239, 228, 0.14);
 }
 
 [data-theme="black"] {
   color-scheme: dark;
 
-  --wt-surface-0: #0A0A0A;
-  --wt-surface-1: #141414;
-  --wt-surface-2: #1E1E1E;
-  --wt-surface-3: #282828;
-  --wt-surface-4: #323232;
+  --faint: #8C877D;
 
-  --wt-border: rgba(255, 255, 255, 0.07);
-  --wt-border-strong: rgba(255, 255, 255, 0.14);
+  --wt-surface-0: #0A0A0B;
+  --wt-surface-1: #0F0F11;
+  --wt-surface-2: #161618;
+  --wt-surface-3: #1D1D20;
+  --wt-surface-4: #252528;
 
-  --wt-text-primary: rgba(255, 255, 255, 0.94);
-  --wt-text-secondary: rgba(255, 255, 255, 0.6);
-  --wt-text-tertiary: rgba(255, 255, 255, 0.4);
-  --wt-text-ghost: rgba(255, 255, 255, 0.1);
+  --wt-border: rgba(244, 239, 228, 0.14);
+  --wt-border-strong: rgba(244, 239, 228, 0.28);
 
-  --wt-accent: #FF5722;
-  --wt-accent-soft: rgba(255, 107, 44, 0.12);
-  --wt-accent-glow: rgba(255, 107, 44, 0.32);
-  --wt-accent-on: #FFFFFF;
-  --wt-danger: #EF4444;
-  --wt-warning: #F59E0B;
-  --wt-info: #60A5FA;
-  --wt-healthy: #22C55E;
+  --wt-text-primary: #F4EFE4;
+  --wt-text-secondary: #D9D3C6;
+  --wt-text-tertiary: var(--faint);
+  --wt-text-ghost: rgba(244, 239, 228, 0.1);
 
-  --wt-chart-grid: rgba(255, 255, 255, 0.05);
+  --wt-accent: #F5A524;
+  --wt-accent-soft: rgba(245, 165, 36, 0.12);
+  --wt-accent-glow: rgba(245, 165, 36, 0.28);
+  --wt-accent-on: #0A0A0B;
+  --wt-danger: #FF7A6B;
+  --wt-warning: #F2D24B;
+  --wt-info: #3F96A6;
+  --wt-healthy: #34D399;
+  --wt-danger-on: #0A0A0B;
+  --wt-warning-on: #0A0A0B;
 
-  --wt-glass-bg: rgba(20, 20, 20, 0.9);
-  --wt-glass-border: rgba(255, 255, 255, 0.07);
+  --wt-chart-grid: rgba(244, 239, 228, 0.07);
+
+  --wt-glass-bg: #0F0F11;
+  --wt-glass-border: rgba(244, 239, 228, 0.14);
 }
 
 :root {
-  --wt-glass-blur: 16px;
-
-  --wt-shadow-card: 0 2px 12px -2px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
-  --wt-shadow-card-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
-  --wt-shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.35), 0 8px 24px -4px rgba(0, 0, 0, 0.18);
-  --wt-shadow-bento: 0 2px 16px -4px rgba(0, 0, 0, 0.2);
-  --wt-shadow-bento-deep: 0 8px 32px -8px rgba(0, 0, 0, 0.35);
+  --wt-shadow-card: none;
+  --wt-shadow-card-hover: none;
+  --wt-shadow-modal: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+  --wt-shadow-bento: none;
+  --wt-shadow-bento-deep: none;
 
   --wt-survey-opacity: 0.22;
 }
 
-[data-theme="light"] {
-  --wt-shadow-card: 0 2px 12px -2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --wt-shadow-card-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.1);
-  --wt-shadow-bento: 0 2px 12px -2px rgba(0, 0, 0, 0.06);
-  --wt-shadow-bento-deep: 0 8px 28px -6px rgba(0, 0, 0, 0.1);
-}
-
-[data-theme="dark"] {
-  --wt-shadow-card: 0 2px 16px -2px rgba(0, 0, 0, 0.4);
-  --wt-shadow-card-hover: 0 8px 28px -4px rgba(0, 0, 0, 0.55);
-}
-
-[data-theme="black"] {
-  --wt-shadow-card: 0 2px 16px -2px rgba(0, 0, 0, 0.55);
-  --wt-shadow-card-hover: 0 8px 28px -4px rgba(0, 0, 0, 0.7);
-}
-
-/* === css/v3/00-tokens/spacing.css === */
-/* Watchtower UI v3 — Spacing, Layout & Radius Tokens */
+/* css/v3/00-tokens/spacing.css */
+/* Spacing, Layout & Radius Tokens */
 
 :root {
   /* Spacing Scale */
@@ -147,14 +140,14 @@
   --wt-space-16: 64px;
 
   /* Border Radius Scale */
-  --wt-radius-xs: 4px;
-  --wt-radius-sm: 6px;
-  --wt-radius-md: 8px;
-  --wt-radius-lg: 12px;
-  --wt-radius-xl: 16px;
-  --wt-radius-2xl: 24px;
-  --wt-radius-3xl: 28px;
-  --wt-radius-bento: 20px;
+  --wt-radius-xs: 2px;
+  --wt-radius-sm: 2px;
+  --wt-radius-md: 3px;
+  --wt-radius-lg: 4px;
+  --wt-radius-xl: 4px;
+  --wt-radius-2xl: 4px;
+  --wt-radius-3xl: 4px;
+  --wt-radius-bento: 4px;
   --wt-radius-full: 9999px;
 
   /* Layout Constants */
@@ -175,13 +168,13 @@
   --wt-text-micro: 12px;
 }
 
-/* === css/v3/00-tokens/motion.css === */
-/* Watchtower UI v3 — Motion & Animation Tokens */
+/* css/v3/00-tokens/motion.css */
+/* Motion & Animation Tokens */
 
 :root {
   /* Easing curves */
-  --wt-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --wt-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --wt-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wt-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --wt-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -274,7 +267,7 @@
 
 /* Base stagger class */
 .wt-stagger > * {
-  animation: wt-slide-up 250ms var(--wt-ease-spring) both;
+  animation: wt-slide-up 250ms var(--wt-ease-standard) both;
   animation-delay: calc(var(--wt-stagger-index, 0) * 60ms);
   will-change: transform, opacity;
 }
@@ -338,8 +331,8 @@
   border-radius: var(--wt-radius-sm);
 }
 
-/* === css/v3/01-base/reset.css === */
-/* Watchtower UI v3 — Reset */
+/* css/v3/01-base/reset.css */
+/* Reset */
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -398,8 +391,8 @@ img, picture, svg, video, canvas {
   max-width: 100%;
 }
 
-/* === css/v3/01-base/typography.css === */
-/* Watchtower UI v3 — Typography System */
+/* css/v3/01-base/typography.css */
+/* Typography System */
 
 :root {
   --wt-font-ui: "Inter", system-ui, -apple-system, sans-serif;
@@ -501,8 +494,8 @@ code {
   color: var(--wt-text-primary);
 }
 
-/* === css/v3/02-components/btn.css === */
-/* Watchtower UI v3 — Button System */
+/* css/v3/02-components/btn.css */
+/* Button System */
 
 .wt-btn {
   display: inline-flex;
@@ -550,12 +543,12 @@ code {
   background: var(--wt-accent);
   color: var(--wt-accent-on);
   border: 1px solid color-mix(in srgb, var(--wt-accent) 80%, #000);
-  box-shadow: 0 4px 12px var(--wt-accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  box-shadow: none;
 }
 
 .wt-btn--primary:hover:not(:disabled) {
   background: color-mix(in srgb, var(--wt-accent) 90%, #fff);
-  box-shadow: 0 6px 16px var(--wt-accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  box-shadow: none;
   border-color: color-mix(in srgb, var(--wt-accent) 70%, #fff);
 }
 
@@ -601,14 +594,14 @@ code {
 /* Danger Button */
 .wt-btn--danger {
   background: var(--wt-danger);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 12px rgba(255, 71, 87, 0.2);
+  color: var(--wt-danger-on);
+  border-color: var(--wt-border);
+  box-shadow: none;
 }
 
 .wt-btn--danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--wt-danger) 85%, #fff);
-  box-shadow: 0 6px 16px rgba(255, 71, 87, 0.4);
+  background: color-mix(in srgb, var(--wt-danger) 85%, var(--wt-text-primary));
+  box-shadow: none;
 }
 
 /* Icon Button */
@@ -728,8 +721,8 @@ code {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-/* === css/v3/02-components/panel.css === */
-/* Watchtower UI v3 — Panel/Card System */
+/* css/v3/02-components/panel.css */
+/* Panel/Card System */
 
 .wt-panel {
   background: var(--wt-surface-1);
@@ -739,16 +732,8 @@ code {
   box-shadow: var(--wt-shadow-card);
   position: relative;
   overflow: hidden;
-  transition: transform 300ms var(--wt-ease-spring), box-shadow 300ms var(--wt-ease-out), border-color 300ms ease;
+  transition: transform 300ms var(--wt-ease-standard), box-shadow 300ms var(--wt-ease-out), border-color 300ms ease;
   will-change: transform, box-shadow;
-}
-
-/* Glassmorphism variant (Liquid Glass) */
-.wt-panel--glass {
-  background: var(--wt-glass-bg);
-  backdrop-filter: blur(var(--wt-glass-blur));
-  -webkit-backdrop-filter: blur(var(--wt-glass-blur));
-  border: 1px solid var(--wt-glass-border);
 }
 
 .wt-panel:hover {
@@ -853,8 +838,7 @@ code {
   z-index: 1;
 }
 
-/* === css/v3/02-components/bento.css === */
-/* Watchtower UI v3 — CloudGuard grid & card system */
+/* css/v3/02-components/bento.css */
 
 .wt-bento {
   display: grid;
@@ -1375,7 +1359,11 @@ code {
   color: var(--wt-text-primary);
   border-color: var(--wt-accent);
   background: var(--wt-surface-3);
-  outline: none;
+}
+
+.wt-metric-hint:focus-visible {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
 }
 
 .wt-metric-hint__glyph {
@@ -1573,7 +1561,7 @@ a.wt-chip:hover {
   text-decoration: none;
 }
 
-/* Segment bar (CloudGuard hatch style) */
+/* Segment bar */
 .wt-segment-bar {
   display: flex;
   gap: 3px;
@@ -1611,8 +1599,8 @@ a.wt-chip:hover {
   );
 }
 
-/* === css/v3/02-components/signal.css === */
-/* Watchtower UI v3 — Signal Cards (Metrics) */
+/* css/v3/02-components/signal.css */
+/* Signal Cards (Metrics) */
 
 .wt-signal {
   position: relative;
@@ -1620,7 +1608,7 @@ a.wt-chip:hover {
   flex-direction: column;
   height: 100%;
   min-height: 140px;
-  transition: transform 300ms var(--wt-ease-spring), box-shadow 300ms var(--wt-ease-out);
+  transition: transform 300ms var(--wt-ease-standard), box-shadow 300ms var(--wt-ease-out);
 }
 
 .wt-signal:hover {
@@ -1798,8 +1786,8 @@ a.wt-chip:hover {
   transform: translateY(0);
 }
 
-/* === css/v3/02-components/verdict.css === */
-/* Watchtower UI v3 — Health Verdict Bento */
+/* css/v3/02-components/verdict.css */
+/* Health Verdict Bento */
 
 .wt-verdict {
   display: flex;
@@ -1939,7 +1927,7 @@ a.wt-chip:hover {
   animation: wt-pulse-glow 2s infinite;
 }
 
-/* === css/v3/02-components/primitives.css === */
+/* css/v3/02-components/primitives.css */
 /* Shared layout primitives used across tab renderers */
 
 .wt-rail.nav-disabled {
@@ -1956,7 +1944,7 @@ a.wt-chip:hover {
 }
 
 .wt-lift {
-  transition: transform 250ms var(--wt-ease-spring), box-shadow 250ms var(--wt-ease-out);
+  transition: transform 250ms var(--wt-ease-standard), box-shadow 250ms var(--wt-ease-out);
 }
 
 .wt-lift:hover {
@@ -2256,8 +2244,8 @@ a.wt-chip:hover {
   margin-top: var(--wt-space-2);
 }
 
-/* === css/v3/02-components/queue-table.css === */
-/* Watchtower UI v3 — Queue & Data Tables */
+/* css/v3/02-components/queue-table.css */
+/* Queue & Data Tables */
 
 .wt-table-wrap {
   background: var(--wt-surface-1);
@@ -2325,8 +2313,8 @@ a.wt-chip:hover {
   font-size: 13px;
 }
 
-/* === css/v3/02-components/states.css === */
-/* Watchtower UI v3 — Empty, Loading & Error States */
+/* css/v3/02-components/states.css */
+/* Empty, Loading & Error States */
 
 .wt-state {
   display: flex;
@@ -2342,7 +2330,7 @@ a.wt-chip:hover {
 .wt-state__icon {
   margin-bottom: var(--wt-space-4);
   color: var(--wt-text-tertiary);
-  animation: wt-slide-up 300ms var(--wt-ease-spring);
+  animation: wt-slide-up 300ms var(--wt-ease-standard);
 }
 
 .wt-state__icon svg {
@@ -2356,7 +2344,7 @@ a.wt-chip:hover {
   font-weight: 600;
   color: var(--wt-text-primary);
   margin-bottom: var(--wt-space-2);
-  animation: wt-slide-up 300ms var(--wt-ease-spring) 50ms both;
+  animation: wt-slide-up 300ms var(--wt-ease-standard) 50ms both;
 }
 
 .wt-state__desc {
@@ -2364,11 +2352,11 @@ a.wt-chip:hover {
   color: var(--wt-text-secondary);
   max-width: 400px;
   margin-bottom: var(--wt-space-6);
-  animation: wt-slide-up 300ms var(--wt-ease-spring) 100ms both;
+  animation: wt-slide-up 300ms var(--wt-ease-standard) 100ms both;
 }
 
 .wt-state__action {
-  animation: wt-slide-up 300ms var(--wt-ease-spring) 150ms both;
+  animation: wt-slide-up 300ms var(--wt-ease-standard) 150ms both;
 }
 
 /* All Clear (Celebration) State */
@@ -2461,8 +2449,8 @@ a.wt-chip:hover {
   border-radius: var(--wt-radius-xl);
 }
 
-/* === css/v3/03-layout/shell.css === */
-/* Watchtower UI v3 — App Shell Grid Layout */
+/* css/v3/03-layout/shell.css */
+/* App Shell Grid Layout */
 
 .wt-shell {
   display: grid;
@@ -2482,7 +2470,7 @@ a.wt-chip:hover {
   width: 100vw;
   overflow: hidden;
   background-color: var(--wt-surface-0);
-  transition: grid-template-columns 300ms var(--wt-ease-spring);
+  transition: grid-template-columns 300ms var(--wt-ease-standard);
 }
 
 /* Sidebar expanded state (desktop toggle only — no hover expand) */
@@ -2557,16 +2545,16 @@ a.wt-chip:hover {
 
 .wt-banner--warning {
   background: var(--wt-warning);
-  color: #000;
+  color: var(--wt-warning-on);
 }
 
 .wt-banner--danger {
   background: var(--wt-danger);
-  color: #fff;
+  color: var(--wt-danger-on);
 }
 
-/* === css/v3/03-layout/rail.css === */
-/* Watchtower UI v3 — Sidebar Rail Navigation */
+/* css/v3/03-layout/rail.css */
+/* Sidebar Rail Navigation */
 
 .wt-rail {
   background: var(--wt-surface-1);
@@ -2575,7 +2563,7 @@ a.wt-chip:hover {
   flex-direction: column;
   height: 100vh;
   padding: var(--wt-space-4) 0;
-  transition: width 300ms var(--wt-ease-spring);
+  transition: width 300ms var(--wt-ease-standard);
   position: relative;
   z-index: 40;
   overflow: hidden;
@@ -2619,8 +2607,7 @@ a.wt-chip:hover {
 .wt-rail-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.62);
   z-index: 35;
 }
 
@@ -2790,7 +2777,7 @@ a.wt-chip:hover {
   background-color: var(--wt-accent);
   opacity: 0;
   transform: scaleY(0.5);
-  transition: all 250ms var(--wt-ease-spring);
+  transition: all 250ms var(--wt-ease-standard);
 }
 
 .wt-rail__link.is-active::before {
@@ -2854,7 +2841,7 @@ a.wt-chip:hover {
   top: 6px;
   right: auto;
   background: var(--wt-danger);
-  color: #fff;
+  color: var(--wt-danger-on);
   font-size: 10px;
   font-weight: 700;
   padding: 0 4px;
@@ -2865,7 +2852,7 @@ a.wt-chip:hover {
   text-align: center;
   opacity: 1;
   transform: scale(1);
-  transition: all 200ms var(--wt-ease-spring);
+  transition: all 200ms var(--wt-ease-standard);
   z-index: 2;
   pointer-events: none;
 }
@@ -2883,7 +2870,7 @@ a.wt-chip:hover {
 }
 
 .wt-rail__badge--bounce {
-  animation: wt-badge-bounce 350ms var(--wt-ease-spring);
+  animation: wt-badge-bounce 350ms var(--wt-ease-standard);
 }
 
 /* Report actions (sidebar) */
@@ -3003,8 +2990,8 @@ a.wt-chip:hover {
   opacity: 1;
 }
 
-/* === css/v3/03-layout/cmdbar.css === */
-/* Watchtower UI v3 — Command Bar (CloudGuard) */
+/* css/v3/03-layout/cmdbar.css */
+/* Command Bar */
 
 .wt-cmdbar {
   display: grid;
@@ -3126,8 +3113,8 @@ a.wt-chip:hover {
   }
 }
 
-/* === css/v3/03-layout/canvas.css === */
-/* Watchtower UI v3 — Main Canvas */
+/* css/v3/03-layout/canvas.css */
+/* Main Canvas */
 
 .wt-canvas {
   width: 100%;
@@ -3207,15 +3194,13 @@ a.wt-chip:hover {
   .wt-grid { display: flex; flex-direction: column; gap: var(--wt-space-4); }
 }
 
-/* === css/v3/03-layout/modal.css === */
-/* Watchtower UI v3 — Modal System */
+/* css/v3/03-layout/modal.css */
+/* Modal System */
 
 .wt-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.62);
   z-index: 100;
   display: flex;
   align-items: center;
@@ -3244,7 +3229,7 @@ a.wt-chip:hover {
   flex-direction: column;
   transform: translateY(20px) scale(0.95);
   opacity: 0;
-  transition: all 300ms var(--wt-ease-spring);
+  transition: all 300ms var(--wt-ease-standard);
   will-change: transform, opacity;
   overflow: hidden; /* For header/footer radius */
 }
@@ -3331,8 +3316,8 @@ a.wt-chip:hover {
   background: var(--wt-danger);
 }
 
-/* === css/v3/04-surfaces/boot-auth.css === */
-/* Watchtower UI v3 — Boot & Auth Screens */
+/* css/v3/04-surfaces/boot-auth.css */
+/* Boot & Auth Screens */
 
 .wt-fullscreen {
   position: fixed;
@@ -3343,7 +3328,7 @@ a.wt-chip:hover {
   align-items: center;
   justify-content: center;
   z-index: 200;
-  transition: opacity 500ms var(--wt-ease-out), transform 500ms var(--wt-ease-spring);
+  transition: opacity 500ms var(--wt-ease-out), transform 500ms var(--wt-ease-standard);
 }
 
 .wt-fullscreen.is-hidden {
@@ -3442,7 +3427,6 @@ a.wt-chip:hover {
 }
 
 .wt-auth__card {
-  /* Extended from wt-panel--glass */
   padding: var(--wt-space-8) var(--wt-space-6);
   text-align: center;
   position: relative;
@@ -3450,7 +3434,7 @@ a.wt-chip:hover {
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
-  animation: wt-slide-up 500ms var(--wt-ease-spring);
+  animation: wt-slide-up 500ms var(--wt-ease-standard);
 }
 
 /* Subtle animated background gradient behind the card */
@@ -3513,6 +3497,11 @@ a.wt-chip:hover {
   box-shadow: 0 0 0 3px var(--wt-accent-soft);
 }
 
+.wt-input-group input:focus-visible {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
+}
+
 .wt-input-group label {
   position: absolute;
   left: 16px;
@@ -3540,14 +3529,11 @@ a.wt-chip:hover {
   width: 100%;
 }
 
-/* === css/v3/04-surfaces/cmdk.css === */
-/* Watchtower UI v3 — Command Palette (cmdk) */
+/* css/v3/04-surfaces/cmdk.css */
+/* Command Palette (cmdk) */
 
-/* The backdrop blur is handled by wt-modal-backdrop, 
-   but cmdk needs a bit more blur for focus */
+/* Darker scrim than the shared modal backdrop. */
 .wt-cmdk-backdrop {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   background: rgba(0, 0, 0, 0.6);
   align-items: flex-start; /* Align near top, not center */
   padding-top: 10vh;
@@ -3563,7 +3549,7 @@ a.wt-chip:hover {
   overflow: hidden;
   transform: translateY(-20px) scale(0.98);
   opacity: 0;
-  transition: all 250ms var(--wt-ease-spring);
+  transition: all 250ms var(--wt-ease-standard);
   display: flex;
   flex-direction: column;
   max-height: 80vh;
@@ -3597,6 +3583,11 @@ a.wt-chip:hover {
   font-size: var(--wt-text-subheading);
   outline: none;
   padding: 0;
+}
+
+.wt-cmdk__input:focus-visible {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
 }
 
 .wt-cmdk__input::placeholder {
@@ -3709,8 +3700,8 @@ a.wt-chip:hover {
   font-size: var(--wt-text-body);
 }
 
-/* === css/v3/04-surfaces/toast.css === */
-/* Watchtower UI v3 — Toast System (Notifications) */
+/* css/v3/04-surfaces/toast.css */
+/* Toast System (Notifications) */
 
 .wt-toast-container {
   position: fixed;
@@ -3737,7 +3728,7 @@ a.wt-chip:hover {
   position: relative;
   
   /* Entrance animation */
-  animation: wt-toast-enter 300ms var(--wt-ease-spring) forwards;
+  animation: wt-toast-enter 300ms var(--wt-ease-standard) forwards;
   will-change: transform, opacity;
 }
 
@@ -3745,11 +3736,9 @@ a.wt-chip:hover {
   animation: wt-toast-exit 200ms var(--wt-ease-out) forwards;
 }
 
-/* Glass variant for toast */
+/* Toast surface */
 .wt-toast {
   background: var(--wt-glass-bg);
-  backdrop-filter: blur(var(--wt-glass-blur));
-  -webkit-backdrop-filter: blur(var(--wt-glass-blur));
   border: 1px solid var(--wt-glass-border);
 }
 
@@ -3854,7 +3843,7 @@ a.wt-chip:hover {
   }
 }
 
-/* === css/v3/04-surfaces/tour.css === */
+/* css/v3/04-surfaces/tour.css */
 /* Guided tour overlay */
 
 .tour-overlay {
@@ -3928,8 +3917,8 @@ a.wt-chip:hover {
   z-index: 3001;
 }
 
-/* === css/v3/05-tabs/overview.css === */
-/* Watchtower UI v3 — Overview Tab (CloudGuard layout) */
+/* css/v3/05-tabs/overview.css */
+/* Overview Tab */
 
 .wt-tab-overview {
   display: flex;
@@ -3965,7 +3954,7 @@ a.wt-chip:hover {
   margin: var(--wt-space-3) 0 0;
 }
 
-/* Resource panel (CloudGuard sidebar) */
+/* Resource panel */
 .wt-overview-resource-card {
   display: flex;
   flex-direction: column;
@@ -5080,8 +5069,8 @@ a.wt-chip:hover {
   border: 1px solid var(--wt-border);
 }
 
-/* === css/v3/05-tabs/live.css === */
-/* Watchtower UI v3 — Live tab */
+/* css/v3/05-tabs/live.css */
+/* Live tab */
 
 .wt-tab-live {
   --wt-live-meta: 14px;
@@ -6019,7 +6008,7 @@ a.wt-chip:hover {
   background: var(--wt-danger);
 }
 
-/* === css/v3/05-tabs/performance.css === */
+/* css/v3/05-tabs/performance.css */
 /* Insights tab — page hero + compare cards */
 .wt-tab-performance .wt-bento {
   gap: var(--wt-space-4);
@@ -6507,8 +6496,8 @@ a.wt-chip:hover {
   color: var(--wt-text-secondary);
 }
 
-/* === css/v3/05-tabs/session.css === */
-/* Watchtower UI v3 — Session Tab */
+/* css/v3/05-tabs/session.css */
+/* Session Tab */
 
 .wt-tab-session .wt-live-toolbar {
   justify-content: flex-start;
@@ -6649,8 +6638,8 @@ a.wt-chip:hover {
   color: var(--wt-text-secondary);
 }
 
-/* === css/v3/05-tabs/issues.css === */
-/* Watchtower UI v3 — Issues Tab */
+/* css/v3/05-tabs/issues.css */
+/* Issues Tab */
 
 .wt-issues-summary {
   display: grid;
@@ -6885,8 +6874,8 @@ a.wt-chip:hover {
   margin-bottom: var(--wt-space-3);
 }
 
-/* === css/v3/05-tabs/crashes.css === */
-/* Watchtower UI v3 — Crashes Tab */
+/* css/v3/05-tabs/crashes.css */
+/* Crashes Tab */
 
 .wt-crashes-summary {
   /* reuses .wt-issues-summary grid from issues.css */
@@ -7261,7 +7250,7 @@ a.wt-chip:hover {
 .wt-tab-crashes .crash-cat-loader { background: color-mix(in srgb, var(--wt-text-tertiary) 15%, var(--wt-surface-3)); }
 .wt-tab-crashes .crash-cat-unknown { background: var(--wt-surface-3); }
 
-/* === css/v3/05-tabs/spark.css === */
+/* css/v3/05-tabs/spark.css */
 /* Spark profiler report tab */
 .wt-tab-spark .wt-bento {
   gap: var(--wt-space-5);
@@ -7750,8 +7739,8 @@ a.wt-chip:hover {
   margin-bottom: 0;
 }
 
-/* === css/v3/05-tabs/mods.css === */
-/* Watchtower UI v3 — Mods Tab */
+/* css/v3/05-tabs/mods.css */
+/* Mods Tab */
 
 .wt-tab-mods .wt-bento {
   gap: var(--wt-space-5);
@@ -7826,6 +7815,11 @@ a.wt-chip:hover {
   outline: none;
   border-color: color-mix(in srgb, var(--wt-brand) 45%, var(--wt-border));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--wt-brand) 15%, transparent);
+}
+
+.wt-mods-search:focus-visible {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
 }
 
 .wt-mods-toolbar__toggle {
@@ -8488,8 +8482,8 @@ a.wt-chip:hover {
   margin: 0 0 var(--wt-space-3);
 }
 
-/* === css/v3/05-tabs/backups.css === */
-/* Watchtower UI v3 — Backups Tab */
+/* css/v3/05-tabs/backups.css */
+/* Backups Tab */
 
 .wt-tab-backups .wt-bento {
   gap: var(--wt-space-5);
@@ -8626,6 +8620,11 @@ a.wt-chip:hover {
   outline: none;
   border-color: color-mix(in srgb, var(--wt-brand) 45%, var(--wt-border));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--wt-brand) 15%, transparent);
+}
+
+.wt-backups-search:focus-visible {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
 }
 
 /* Age tone chips (table + briefing) */
@@ -9128,8 +9127,8 @@ a.wt-chip:hover {
   color: var(--wt-info);
 }
 
-/* === css/v3/05-tabs/activity.css === */
-/* Watchtower UI v3 — Activity Tab */
+/* css/v3/05-tabs/activity.css */
+/* Activity Tab */
 
 .wt-tab-activity .wt-bento {
   gap: var(--wt-space-5);
@@ -9255,6 +9254,11 @@ a.wt-chip:hover {
   outline: none;
   border-color: color-mix(in srgb, var(--wt-brand) 45%, var(--wt-border));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--wt-brand) 15%, transparent);
+}
+
+.wt-activity-search:focus-visible {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
 }
 
 .wt-activity-filters {
@@ -9558,8 +9562,8 @@ a.wt-chip:hover {
   background: color-mix(in srgb, var(--wt-danger) 3%, var(--wt-surface-0));
 }
 
-/* === css/v3/05-tabs/settings.css === */
-/* Watchtower UI v3 — Settings & Drawer */
+/* css/v3/05-tabs/settings.css */
+/* Settings & Drawer */
 
 .wt-drawer-overlay,
 .settings-overlay,
@@ -9581,8 +9585,7 @@ a.wt-chip:hover {
 .help-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(var(--wt-glass-blur));
+  background: rgba(0, 0, 0, 0.62);
 }
 
 .wt-drawer,
@@ -9596,7 +9599,7 @@ a.wt-chip:hover {
   border-left: 1px solid var(--wt-border);
   display: flex;
   flex-direction: column;
-  animation: wt-drawer-slide 350ms var(--wt-ease-spring);
+  animation: wt-drawer-slide 350ms var(--wt-ease-standard);
 }
 
 @keyframes wt-drawer-slide {
@@ -9737,8 +9740,6 @@ a.wt-chip:hover {
   padding: var(--wt-space-4) var(--wt-space-6);
   border-top: 1px solid var(--wt-border);
   background: var(--wt-glass-bg);
-  backdrop-filter: blur(var(--wt-glass-blur));
-  -webkit-backdrop-filter: blur(var(--wt-glass-blur));
 }
 
 .wt-form-row {
@@ -9777,13 +9778,18 @@ a.wt-chip:hover {
   box-shadow: 0 0 0 3px var(--wt-accent-glow);
 }
 
+.wt-form-row input:focus-visible {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
+}
+
 .settings-section-lead {
   font-size: var(--wt-text-caption);
   color: var(--wt-text-tertiary);
   margin: 0 0 var(--wt-space-5);
 }
 
-/* === css/v3/06-utilities/content.css === */
+/* css/v3/06-utilities/content.css */
 /* Shared content utilities used by tab renderers */
 
 .text-caption {
@@ -10034,7 +10040,7 @@ a.wt-chip:hover {
   color: var(--wt-danger);
 }
 
-/* === css/v3/06-utilities/a11y.css === */
+/* css/v3/06-utilities/a11y.css */
 .is-hidden,
 .hidden {
   display: none !important;

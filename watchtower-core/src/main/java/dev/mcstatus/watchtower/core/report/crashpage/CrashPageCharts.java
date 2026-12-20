@@ -46,7 +46,7 @@ final class CrashPageCharts {
     static final double CAP_MSPT = 600_000;
     static final double CAP_PLAYERS = 100_000;
 
-    // ------------------------------------------------------------------ numbers
+    // Numbers
 
     /** True for a finite number from 0 up to {@code cap}. */
     static boolean sane(double v, double cap) {
@@ -166,7 +166,7 @@ final class CrashPageCharts {
         return ticks;
     }
 
-    // ------------------------------------------------------------------ charts
+    // Charts
 
     /** Tick time: line and area, dashed 50 ms budget line, y from 0 to at least 60. */
     static String mspt(List<Pt> pts, Domain d, String ariaName) {
@@ -239,7 +239,7 @@ final class CrashPageCharts {
         return s.append("</svg>").toString();
     }
 
-    // ------------------------------------------------------------------ parts
+    // Parts
 
     private static StringBuilder open(int h, String ariaName, Domain d) {
         String aria = d.windowKnown() && d.crashKnown()

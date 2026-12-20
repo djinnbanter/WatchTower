@@ -23,7 +23,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Old reports are not part of the grade (maintainer, 21 Nov). The latest report says health warning or critical, the
+ * Old reports are not part of the grade. The latest report says health warning or critical, the
  * ops cache keeps no report_health word (or a stale one), live inputs are calm and two warning issues are open.
  * /api/overview/meta must give one grade for its status block and its scorecard, every reader of the stored status
  * must give the same one, and the report word must not move it.

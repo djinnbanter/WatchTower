@@ -68,7 +68,7 @@ public final class ModMutateRunner {
     /** Error code when one or more staged jars have unmet requirements or incompatibilities. */
     public static final String REQUIREMENTS_UNMET = "requirements_unmet";
 
-    /** The single-flight job a mutate runs as (R49 D12). */
+    /** The single-flight job a mutate runs as. */
     public static final String JOB = "mod-mutate";
 
     private static final String USER_AGENT = "WatchTower/mod-mutate";
@@ -86,7 +86,7 @@ public final class ModMutateRunner {
     private ModMutateRunner() {
     }
 
-    /** The thread a started file step runs on, so a world-stop interrupt cannot cut it (R49 D10). */
+    /** The thread a started file step runs on, so a world-stop interrupt cannot cut it. */
     static final String APPLY_JOB = "mod-mutate-apply";
 
     /** Test hook: runs when a world-stop interrupt reaches a file step that is already going. */
@@ -96,7 +96,7 @@ public final class ModMutateRunner {
     static volatile Runnable onStepStartForTests;
 
     /**
-     * Runs one file step (a move, copy, quarantine or undo) whole (R49 D10). The step runs on its own
+     * Runs one file step (a move, copy, quarantine or undo) whole. The step runs on its own
      * server-owned thread and this thread waits for it without giving up on an interrupt, so a world stop never
      * cuts a mod swap halfway. The interrupt is kept and read before the next step. A step that runs past the stop
      * budget keeps the mutate job running, so it shows in the stop report.
@@ -131,7 +131,7 @@ public final class ModMutateRunner {
         }
         if (interrupted) {
             // Held, not set again yet: the bookkeeping after the step (restart nudge, records, job update) must
-            // still write while the server stops (D13 N1). The job sets it again when it ends.
+            // still write while the server stops. The job sets it again when it ends.
             DEFERRED_STOP.set(Boolean.TRUE);
         }
         Throwable t = failure.get();
@@ -147,10 +147,10 @@ public final class ModMutateRunner {
         return result.get();
     }
 
-    /** A world stop that reached a file step already going, held until the job ends (D13 N1). */
+    /** A world stop that reached a file step already going, held until the job ends. */
     private static final ThreadLocal<Boolean> DEFERRED_STOP = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
-    /** True when a world stop asked this job to end. Read between steps only (R49 D10). */
+    /** True when a world stop asked this job to end. Read between steps only. */
     static boolean stopAsked() {
         return Thread.currentThread().isInterrupted() || DEFERRED_STOP.get();
     }
@@ -163,7 +163,7 @@ public final class ModMutateRunner {
         }
     }
 
-    /** Cancels every batch step that has not finished; none of their file moves began (D13 N2). */
+    /** Cancels every batch step that has not finished; none of their file moves began. */
     private static void cancelStepsNotDone(ModMutateJob job) {
         cancelStepsNotDone(job, "server_stopped", WatchtowerRuntimeState.STOPPED_MESSAGE);
     }
@@ -225,7 +225,7 @@ public final class ModMutateRunner {
                 cancelStepsNotDone(job);
                 failJob(state, job, "turned_off", Internet.plainReason(e), false);
             } catch (Exception e) {
-                ModRuntime.logger().warn("[Watchtower] Mod mutate job {} failed", job.id, e);
+                ModRuntime.logger().warn("[WatchTower] Mod mutate job {} failed", job.id, e);
                 failJob(state, job, "internal_error",
                         e.getMessage() != null ? Mutations.stripPaths(e.getMessage()) : "Mutate job failed", true);
             } finally {
@@ -725,7 +725,7 @@ public final class ModMutateRunner {
         recordWatchtowerHistory(server, "install", job, List.of(historyItem(
                 "added", job.mod_id, basename, null, primary.versionNumber(), null, null)));
         refreshJarMetadataCache(server, "mutate_install");
-        ModRuntime.logger().info("[Watchtower] Installed mod {} as {} (job {})",
+        ModRuntime.logger().info("[WatchTower] Installed mod {} as {} (job {})",
                 job.mod_id, basename, job.id);
     }
 
@@ -1424,7 +1424,7 @@ public final class ModMutateRunner {
 
     /**
      * Every Modrinth version of a project, for every loader and Minecraft version, newest first, at most
-     * {@link #ALL_VERSIONS_CAP} (beta.6 Versions table). Metadata only; never a jar. Unlike
+     * {@link #ALL_VERSIONS_CAP} (for the Versions table). Metadata only; never a jar. Unlike
      * {@link #fetchProjectVersions} nothing is filtered, so a row here may not fit this server: swaps and installs
      * check the loader and Minecraft version again ({@link #platformMismatch}).
      */

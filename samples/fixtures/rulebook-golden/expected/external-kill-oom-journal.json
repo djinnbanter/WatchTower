@@ -16,7 +16,7 @@
       ],
       "failure_kind": "external_kill",
       "fix_hints": [
-        "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+        "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
         "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
         "Open Insights → Configs for the RAM sizing advisor before changing flags.",
         "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
@@ -35,7 +35,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

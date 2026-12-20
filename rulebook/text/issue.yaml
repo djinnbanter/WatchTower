@@ -1,8 +1,8 @@
-# Sentences of the live issue list (IssuesLiveEvaluators): the fallback message when the ops cache gives none, and the fix steps the evaluator adds itself. Issue ids stay in Java until R11.
+# Sentences of the live issue list (IssuesLiveEvaluators): the fallback message when the ops cache gives none, and the fix steps the evaluator adds itself. Issue ids stay in Java.
 - name: text.issue.lag_default
   text: "Tick lag detected"
 - name: text.issue.log_stale_default
-  text: "Server log looks stale — the process may have stopped writing."
+  text: "Server log looks stale. The process may have stopped writing."
 - name: text.issue.disk_fill_default
   text: "Disk may fill at the current growth rate."
 - name: text.issue.disk_jump_default
@@ -52,7 +52,7 @@
   text: "WatchTower's list of mod classes is older than your mods folder, so class-name lookups may miss new mods. Nothing is wrong with the server."
 - name: text.issue.dr_crash_loop_attempts
   args: [attempts]
-  text: "{attempts} restart attempts since last successful start — server appears stuck in a crash loop."
+  text: "{attempts} restart attempts since last successful start. Server appears stuck in a crash loop."
 - name: text.issue.dr_crash_loop_signals
   text: "Multiple failure signals detected since last successful start."
 - name: text.issue.dr_crash_loop_mod
@@ -64,7 +64,7 @@
   args: [count]
   text: "{count} restart attempt(s) show failure in logs but no crash report was written."
 - name: text.issue.dr_report_missing_fix
-  text: "Check panel/OOM killer logs; crash-reports/ may be empty for hard kills — use bundled regular/debug logs."
+  text: "Check panel/OOM killer logs; crash-reports/ may be empty for hard kills. Use bundled regular/debug logs."
 - name: text.issue.dr_server_rules_failed
   args: [reason]
   text: "The server checks could not run, so this report may be missing a 'server stopped' or 'server not running' row: {reason}"
@@ -118,10 +118,10 @@
   text: "Server tick frozen (phase: {phase})"
 - name: text.issue.soft_hang_with_cause
   args: [message, cause]
-  text: "{message} — {cause}"
+  text: "{message}: {cause}"
 - name: text.issue.soft_hang_with_dump
   args: [message]
-  text: "{message} — hang dump saved"
+  text: "{message}: hang dump saved"
 - name: text.issue.soft_hang_step_saving
   text: "Check whether a world save or disk I/O is stuck."
 - name: text.issue.soft_hang_step_world_gen
@@ -131,12 +131,12 @@
 - name: text.issue.soft_hang_step_network
   text: "Check connection handling / proxy / network mods."
 - name: text.issue.soft_hang_step_deadlock
-  text: "Capture a Support pack; a careful restart may be needed — WatchTower will not restart for you."
+  text: "Capture a Support pack; a careful restart may be needed. WatchTower will not restart for you."
 - name: text.issue.soft_hang_step_default
   text: "Check whether a world save or pregen is stuck."
 - name: text.issue.soft_hang_step_suspect
   args: [mod]
-  text: "Hang dump hint points at {mod} — treat as a lead, not proof."
+  text: "Hang dump hint points at {mod}. Treat as a lead, not proof."
 - name: text.issue.soft_hang_step_dump
   text: "Open the hang dump under watchtower/hangs/."
 - name: text.issue.soft_hang_step_dump_maybe
@@ -145,19 +145,19 @@
   text: "Silent script/datapack failure"
 - name: text.issue.script_with_path
   args: [title, path]
-  text: "{title} — `{path}`"
+  text: "{title}: `{path}`"
 - name: text.issue.join_rejected
   args: [names, kind]
-  text: "Join rejected — {names} ({kind})"
+  text: "Join rejected: {names} ({kind})"
 - name: text.issue.join_one
   args: [player, names, kind]
-  text: "{player} can't join — {names} ({kind})"
+  text: "{player} can't join: {names} ({kind})"
 - name: text.issue.join_other
   args: [player, names, kind]
-  text: "{player} and 1 other can't join — {names} ({kind})"
+  text: "{player} and 1 other can't join: {names} ({kind})"
 - name: text.issue.join_others
   args: [player, count, names, kind]
-  text: "{player} and {count} others can't join — {names} ({kind})"
+  text: "{player} and {count} others can't join: {names} ({kind})"
 # No mod is named (an "Incompatible client!" line): the label would only repeat itself.
 - name: text.issue.join_unnamed_rejected
   text: "Join rejected: the player's mods do not match the server"
@@ -208,7 +208,7 @@
   text: "{title}, {n:plural:line:lines} in the startup log"
 - name: text.issue.list.boot_err_title
   args: [mod, title]
-  text: "{mod} — {title}"
+  text: "{mod}: {title}"
 - name: text.issue.list.boot_sample
   args: [sample]
   text: "Sample: {sample}"
@@ -219,9 +219,9 @@
 - name: text.issue.list.boot_step_logs
   text: "Check latest.log around Done! for the full stack."
 - name: text.issue.list.boot_err_blocking
-  text: "This blocked a clean boot — remove or replace the jar, then restart."
+  text: "This blocked a clean boot. Remove or replace the jar, then restart."
 - name: text.issue.list.boot_err_nonblocking
-  text: "Non-blocking — server reached Done!, but fix or remove the jar before the next restart."
+  text: "Non-blocking: the server reached Done!, but fix or remove the jar before the next restart."
 - name: text.issue.list.boot_err_open_mods
   text: "Open Mods for jar metadata and recent log errors."
 - name: text.issue.list.crash_groups_title
@@ -238,7 +238,7 @@
 - name: text.issue.list.crash_reports_label
   text: "Crash reports need review"
 - name: text.issue.list.crash_detail
-  text: "Open Crashes for the numbered fix plan — Issues only tracks open review."
+  text: "Open Crashes for the numbered fix plan. Issues only tracks open review."
 - name: text.issue.list.crash_hint
   text: "Crash forensics and Fix/Evidence live on the Crashes tab."
 - name: text.issue.list.soft_hang_stalled
@@ -252,7 +252,7 @@
   text: "Hang dump: {path}"
 - name: text.issue.list.soft_hang_no_dump
   text: "No hang dump on disk (enable SOFT_HANG_THREAD_DUMP to capture one)."
-# World pressure words that WorldPressureAnalyzer wrote as Java literals (R64 task 7). Counts and shares come in already written out, with thousands separators, as the Java did.
+# World pressure words that WorldPressureAnalyzer wrote as Java literals. Counts and shares come in already written out, with thousands separators, as the Java did.
 - name: text.issue.world.method
   text: "quiet=p95 during Schedule quiet hours; busy=p95 during busy hours; peak=max minute in window"
 - name: text.issue.world.item_storm_headline
@@ -267,10 +267,10 @@
   text: "Capture a Spark profile and open World → busy chunks for a precise hotspot"
 - name: text.issue.world.item_storm_detail_learning
   args: [items, label, share]
-  text: "{items} item entities in {label} — {share}% of entities there."
+  text: "{items} item entities in {label}: {share}% of entities there."
 - name: text.issue.world.item_storm_detail
   args: [items, label, share, load]
-  text: "{items} item entities in {label} — {share}% of entities there; total load is {load}x quiet-hours normal."
+  text: "{items} item entities in {label}: {share}% of entities there; total load is {load}x quiet-hours normal."
 - name: text.issue.world.item_storm_pile
   args: [count, chunk_x, chunk_z, x, y, z]
   text: "Biggest pile: {count} items in chunk {chunk_x},{chunk_z}, near {x} {y} {z}."
@@ -279,7 +279,7 @@
   text: "Mob spike in {label}"
 - name: text.issue.world.mob_spike_detail
   args: [living, label, load]
-  text: "{living} living entities in {label} — total load is {load}x the quiet-hours normal."
+  text: "{living} living entities in {label}. Total load is {load}x the quiet-hours normal."
 - name: text.issue.world.mob_spike_step_1
   args: [label]
   text: "Check spawners, farms, and mob grinders in {label}"

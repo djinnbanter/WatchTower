@@ -16,7 +16,7 @@ import dev.mcstatus.watchtower.core.rulebook.LimitResolver;
 import dev.mcstatus.watchtower.core.rulebook.RulebookService;
 import org.junit.jupiter.api.Test;
 
-/** MN1 task 6, fix round 1 item 3: a named client-class row is handled like the client_noise row at every site. */
+/** A named client-class row is handled like the client_noise row at every site. */
 class ClientOnlyRowSitesTest {
 
     private static JsonObject json(String text) {

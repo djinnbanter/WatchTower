@@ -13,7 +13,7 @@ import { railFooter } from '../src/app/railFooter';
 const Z = 'UTC';
 const ms = (iso: string) => Date.parse(iso);
 
-// ---- A6: sparse series survive thinning ----
+// Sparse series survive thinning
 test('a sparse series keeps its points when the busy series is thinned', () => {
   const pts: MergedSample[] = [];
   for (let i = 0; i < 3000; i++) {
@@ -36,14 +36,14 @@ test('a card with no points anywhere says it is not reported on this host', () =
     mspt: [{ t: new Date(t0).toISOString(), v: 30 }],
   } as unknown as WireSamples;
   const v = buildLiveView({ samples, windowId: '1h', customRange: null, clockMs: t0 + 60_000 });
-  // No activity on the host: the Disk slot is the space card (A4), and it says so when space is missing too.
+  // No activity on the host: the Disk slot is the space card, and it says so when space is missing too.
   const disk = v.hostCards.find((c) => c.id === 'disk_space')!;
   assert.equal(disk.unavailableReason, 'Not reported on this host');
   assert.equal(v.hostCards.find((c) => c.id === 'disk_io'), undefined);
   assert.equal(v.hostCards.find((c) => c.id === 'disk_free'), undefined);
 });
 
-// ---- A11: window note ----
+// Window note
 test('window note says how far back the history really goes', () => {
   const end = ms('2026-12-14T23:50:00Z');
   const start = end - 6 * 3600_000;
@@ -56,7 +56,7 @@ test('window note says how far back the history really goes', () => {
   assert.equal(formatSpan(27 * 3600_000), '1 d 3 h');
 });
 
-// ---- A12: Insights history banner ----
+// Insights history banner
 test('history banner shows under three days and hides after', () => {
   const now = ms('2026-12-14T12:00:00Z');
   assert.equal(
@@ -70,7 +70,7 @@ test('history banner shows under three days and hides after', () => {
   assert.equal(historyBanner(undefined, true, now), 'WatchTower has less than an hour of history. Insights get useful after about 3 days.');
 });
 
-// ---- A13 ----
+// Mod log lines
 test('mod log lines are short and carry no resource names', () => {
   const m = {
     mod_id: 'railways',
@@ -83,7 +83,7 @@ test('mod log lines are short and carry no resource names', () => {
   assert.equal(modLogLine({ mod_id: 'm', title: 'weird', top_category: 'logger_error' }), 'm: errors in the log');
 });
 
-// ---- A14 ----
+// Old crash timeline
 test('an old crash gets no timeline and a "From" line', () => {
   const crash = ms('2026-11-25T07:44:00Z');
   const now = ms('2026-12-14T00:19:00Z');
@@ -105,13 +105,13 @@ test('the raw exception line is not the action', () => {
   assert.match(CRASH_ACTION, /^Open Crashes/);
 });
 
-// ---- A8 ----
+// Rail footer
 test('the rail footer has no Help and docs link', () => {
   const f = railFooter({ authenticated: true, username: 'ella', role: 'owner', auth_required: true });
   assert.equal(JSON.stringify(f).includes('Help and docs'), false);
 });
 
-// ---- D1 ----
+// Default storage engine
 test('SQLite is preselected and Recommended when it can start, plain files otherwise', () => {
   assert.equal(defaultEngine(true), 'sqlite');
   assert.equal(defaultEngine(false), 'json');
@@ -125,7 +125,7 @@ test('SQLite is preselected and Recommended when it can start, plain files other
   assert.equal(tagFor('json', '', false), 'Default');
 });
 
-// ---- A9 ----
+// First check Modrinth line
 test('first check carries the Modrinth line only when the server reports it', () => {
   assert.equal(modrinthLine(undefined), undefined);
   assert.equal(modrinthLine('off'), undefined);

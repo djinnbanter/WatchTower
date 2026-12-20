@@ -1,4 +1,4 @@
-// Twins of the Java engine-key tests (R15b task 2 and 3): result.window on issue rules and
+// Twins of the Java engine-key tests: result.window on issue rules and
 // result.severity.cases. RuleRunnerTest.firstMatchingCaseWins, firstOfSeveralMatchingCasesIsUsed,
 // missingFactSkipsCase, windowFilterKeepsLiveAndBothByDefault; FindingsTest.liveScanSkipsReportRules.
 import test from 'node:test';
@@ -148,7 +148,7 @@ test('result.link stays on the finding', () => {
   assert.equal(r.findings[0].result.link, 'backups');
 });
 
-// Twin of SuppressIfRaisedTest (LL3 task 10).
+// Twin of SuppressIfRaisedTest.
 test('suppress_if_raised holds a rule back when a listed rule is raised', () => {
   const held = { ...ruleOf('issue.test.held', { severity: 'warning' }), suppress_if_raised: ['issue.test.winner'] };
   const winner = ruleOf('issue.test.winner', { severity: 'warning' });

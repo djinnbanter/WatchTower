@@ -136,7 +136,7 @@ public final class BackupVerifier {
     }
 
     /**
-     * First-sight count (R29): {@code {fileCount, sizeBytes}}, or null when the backup cannot be counted cheaply
+     * First-sight count: {@code {fileCount, sizeBytes}}, or null when the backup cannot be counted cheaply
      * (a tar.gz, another format, or a missing path). A zip's count comes from its central directory, so no entry is
      * opened. A folder is walked by name and attributes only: no file is read and no link is followed. A stop
      * (interrupt or {@code stop}) throws {@link VerifyStoppedException}.
@@ -198,7 +198,7 @@ public final class BackupVerifier {
     }
 
     /**
-     * The first-sight count rides on the check's own listing (R29): no second walk or open. The writer moves
+     * The first-sight count rides on the check's own listing: no second walk or open. The writer moves
      * {@code file_count} and {@code size_bytes} from the result onto the backup row.
      */
     private static JsonObject withCount(JsonObject result, long fileCount, long sizeBytes) {

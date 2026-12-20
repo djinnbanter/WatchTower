@@ -12,9 +12,9 @@
 - name: text.mods.mutation.change_failed
   text: "The change failed."
 - name: text.mods.mutation.impact_changed
-  text: "Impact changed or version does not match what you confirmed — review again and confirm"
+  text: "Impact changed or version does not match what you confirmed. Review again and confirm"
 - name: text.mods.mutation.batch_impact_changed
-  text: "Batch selection or impact changed — review again and confirm"
+  text: "Batch selection or impact changed. Review again and confirm"
 - name: text.mods.mutation.io_failed
   args: [why]
   text: "The file could not be changed ({why})."
@@ -57,7 +57,7 @@
   text: "{count} of them"
 - name: text.mods.briefing.lead_breaking
   args: [jars, detail]
-  text: "{jars}. {detail} — start there."
+  text: "{jars}. {detail}. Start there."
 - name: text.mods.briefing.lead_caution
   args: [jars, detail]
   text: "{jars}. Nothing looks like a hard break; {detail}."
@@ -110,7 +110,7 @@
   args: [version]
   text: "Checking compatible updates for MC {version}"
 - name: text.mods.scan.stage_compat_loader_only
-  text: "Checking updates (Minecraft version unknown — loader filter only)"
+  text: "Checking updates (Minecraft version unknown, loader filter only)"
 - name: text.mods.scan.stage_impact
   text: "Analyzing update impact"
 - name: text.mods.scan.stage_persist
@@ -130,7 +130,7 @@
 - name: text.mods.scan.error_disabled
   text: "Modrinth lookup is disabled or unavailable in disaster-recovery mode."
 - name: text.mods.scan.error_no_inventory
-  text: "No mod inventory available — wait for Scanning or add jars to mods/."
+  text: "No mod inventory available. Wait for Scanning or add jars to mods/."
 - name: text.mods.scan.error_failed
   text: "Modrinth scan failed."
 - name: text.mods.scan.result_done
@@ -151,9 +151,9 @@
 - name: text.mods.scan.error_cache_clear
   text: "Could not delete the Modrinth cache file."
 - name: text.mods.mutation.fingerprint_required
-  text: "Confirm again after reviewing impact — impact_fingerprint is required"
+  text: "Confirm again after reviewing impact. The impact_fingerprint field is required"
 - name: text.mods.mutation.non_safe_confirm_required
-  text: "This batch includes Caution or Break updates — confirm allow_non_safe after reviewing impact"
+  text: "This batch includes Caution or Break updates. Confirm allow_non_safe after reviewing impact"
 # Why an update row has the band it has: the four reason labels, the one-line reason, the checks and the confidence line. The Java picks the entry; the values fill the gaps. Lists of mods arrive as one string.
 - name: text.mods.impact.label_needs_mod
   text: "Needs another mod"

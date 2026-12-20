@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T9: the two callers of {@code PerformanceInsightEngine.analyze} that sit behind a running server (the HTTP route
+ * The two callers of {@code PerformanceInsightEngine.analyze} that sit behind a running server (the HTTP route
  * and the live service's sticky-lag hook) cannot be driven from a unit test. Like {@link OverviewPeekArchitectureTest},
  * this pins their source: each hands the engine the live limits, so the list cards follow the installed book.
  * Behaviour of the same call is covered in the core module by {@code InsightListCallersTest} and

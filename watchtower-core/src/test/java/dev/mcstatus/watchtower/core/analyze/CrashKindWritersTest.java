@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R10 Task 7: code that used to write a crash kind or a rule id hands that job to a rule. */
+/** Code that used to write a crash kind or a rule id hands that job to a rule. */
 class CrashKindWritersTest {
 
     private static final String WATCHDOG_EXC =
@@ -127,7 +127,7 @@ class CrashKindWritersTest {
             stamped.add(m.group(1));
             kindCount++;
         }
-        // LL2 #4 client-on-server, LL2 #13-#20 (seven rules), LL4 task 10 kotlin-missing-library, LL4 task 12 duplicate-registry-key, LL4 task 10 mixin-injection-failed, LL4 task 12 round 3 data-file-corrupt, LL4 task 11 load-error, LL4 final review disk-full, open-files, file-access
+        // client-on-server, the seven newer crash rules, kotlin-missing-library, duplicate-registry-key, mixin-injection-failed, data-file-corrupt, load-error, disk-full, open-files, file-access
         assertEquals(36, kindCount, "kind map size");
         for (String id : stamped) {
             assertTrue(catalogue.contains(id), "writer stamps " + id + " but the catalogue has no such rule");

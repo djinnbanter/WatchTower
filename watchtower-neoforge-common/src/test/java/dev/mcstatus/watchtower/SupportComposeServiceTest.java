@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The Support pack reads the stores the server hands out, never the record files (sprint 30a, Task 4). */
+/** The Support pack reads the stores the server hands out, never the record files. */
 class SupportComposeServiceTest {
 
     @TempDir
@@ -111,7 +111,7 @@ class SupportComposeServiceTest {
         assertEquals("files", composeManifest().get("records_source").getAsString());
     }
 
-    /** R51 T5c (D30): the pack's records source follows the handle's engine kind, not the static storage flags. */
+    /** The pack's records source follows the handle's engine kind, not the static storage flags. */
     @Test
     void theRecordsSourceFollowsTheHandleKind() {
         dev.mcstatus.watchtower.core.storage.StorageHandle handle =

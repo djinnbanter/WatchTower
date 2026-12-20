@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R12 T12 fix: the JSON store and the SQLite store give the same report-window advice for the same rows. */
+/** The JSON store and the SQLite store give the same report-window advice for the same rows. */
 class RollupAfterGcParityTest {
 
     @TempDir

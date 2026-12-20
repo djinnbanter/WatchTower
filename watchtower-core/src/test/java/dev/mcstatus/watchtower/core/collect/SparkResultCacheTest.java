@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T14: Overview builds the Spark profile once per (profile file, limits, book) and reads the cached
+ * Overview builds the Spark profile once per (profile file, limits, book) and reads the cached
  * result on every later poll. Builds are counted through the cache's own seam, not timed.
  */
 class SparkResultCacheTest {

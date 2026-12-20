@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
-// F2 Task 1: the preview fixtures must carry the numbers the Concept 9 boards draw, and they must add up across routes.
+// The preview fixtures must carry the numbers the Concept 9 boards draw, and they must add up across routes.
 // Shape validity is checked by contract.test.ts; this file checks the sums and the story.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(here, '..', 'mock', 'routes');

@@ -56,7 +56,7 @@ const NAV = [
     label: 'Set up and secure',
     pages: [
       'Set-Up-Backup-Checks',
-      'Using-Spark-with-Watchtower',
+      'Using-Spark-with-WatchTower',
       'Build-a-Support-Pack',
       'Security-and-Access',
       'Accounts-And-Audit-Log',

@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R51 T5-0 (D29, D31): the handle says which engine it is on, owns its health, and carries the metrics slot. */
+/** The handle says which engine it is on, owns its health, and carries the metrics slot. */
 class StorageHandleEngineTest {
 
     @TempDir
@@ -163,7 +163,7 @@ class StorageHandleEngineTest {
         assertEquals(store.rollupsEmpty(), h.metrics().rollupsEmpty());
     }
 
-    /** R51 T5-0 m2: the view is an ordinary object for equality, hashing and printing, across a rebind. */
+    /** The view is an ordinary object for equality, hashing and printing, across a rebind. */
     @Test
     void theMetricsViewIsEqualToItselfAndHashesTheSameAcrossARebind() {
         StorageHandle h = handle("identity");

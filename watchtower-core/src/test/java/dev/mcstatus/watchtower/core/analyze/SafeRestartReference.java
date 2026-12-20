@@ -13,9 +13,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-/** R13 T6: the pre-move SafeRestartAdvisor, copied verbatim (renamed), the reference the grid compares to. Do not edit. */
+/** The pre-move SafeRestartAdvisor, copied verbatim (renamed), the reference the grid compares to. Do not edit. */
 /**
- * Safe-to-restart checklist (1.1.2). Pure evaluation over existing signals — informational only.
+ * Safe-to-restart checklist (1.1.2). Pure evaluation over existing signals: informational only.
  */
 public final class SafeRestartReference {
 
@@ -123,7 +123,7 @@ public final class SafeRestartReference {
         int unreviewed = crashes != null ? (int) dbl(crashes, "unreviewed", 0) : 0;
         String latestCrashAt = crashes != null ? str(crashes, "latest_unreviewed_at") : null;
         if (latestCrashAt == null && crashes != null) {
-            // Do not fall back to latest_at — that may be an acknowledged crash.
+            // Do not fall back to latest_at: that may be an acknowledged crash.
             latestCrashAt = null;
         }
         if (unreviewed > 0 && latestCrashAt != null) {

@@ -67,7 +67,7 @@ abstract class SqliteTestArgs implements CommandLineArgumentProvider {
 
 tasks.named('test', Test).configure {
     useJUnitPlatform()
-    // R45: -Dwire.record=true makes WireShapeRecorder write contracts/wire/ instead of comparing.
+    // -Dwire.record=true makes WireShapeRecorder write contracts/wire/ instead of comparing.
     ['wire.record'].each { k -> if (System.getProperty(k)) { systemProperty k, System.getProperty(k) } }
     jvmArgumentProviders.add(objects.newInstance(SqliteTestArgs).tap {
         driver.from(configurations.sqliteDriverTest)

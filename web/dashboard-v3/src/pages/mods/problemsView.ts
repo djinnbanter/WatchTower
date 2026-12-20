@@ -34,7 +34,7 @@ export type ProblemCard = ExplainerCard & {
   docUrl?: string;
   /** Namespaces the card names (named mods, missing ids, points_at) that are in the installed mod list, with their names. */
   installedNames?: Record<string, string>;
-  /** The server's lines per mod the recipes point at (`points_at`, beta.5). Absent from older servers. */
+  /** The server's lines per mod the recipes point at (`points_at`). Absent from older servers. */
   pointsAt?: PointsAt;
 };
 
@@ -176,7 +176,7 @@ export type ProblemsInput = {
   nameById: Map<string, string>;
 };
 
-/** The plain title of a log row's kind: `category_title`, or `category_label` from servers older than beta.5. */
+/** The plain title of a log row's kind: `category_title`, or `category_label` from older servers. */
 export function categoryTitleOf(raw: unknown): string {
   if (!raw || typeof raw !== 'object') return '';
   const r = raw as Record<string, unknown>;

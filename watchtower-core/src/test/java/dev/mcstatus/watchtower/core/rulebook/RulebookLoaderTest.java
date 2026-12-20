@@ -269,7 +269,7 @@ class RulebookLoaderTest {
         return GOOD + "#" + new String(Character.toChars(0x1F600)).repeat(pad) + "\n";
     }
 
-    // ---- bundle ----
+    // bundle
 
     private static byte[] gzip(byte[] raw) throws IOException {
         ByteArrayOutputStream bo = new ByteArrayOutputStream();
@@ -408,7 +408,7 @@ class RulebookLoaderTest {
         assertFalse(at(r, Level.ERROR).get(0).message().contains("already used"));
     }
 
-    // ---- bundle writer and rule tests ----
+    // bundle writer and rule tests
 
     private static final String WITH_TESTS = GOOD + "tests:\n  - must_match: [hot]\n  - must_not_match: [cool]\n";
 

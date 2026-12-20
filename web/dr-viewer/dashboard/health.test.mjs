@@ -23,7 +23,7 @@ test('a corrupt category still gives the mod load driver', () => {
   assert.equal(Health.modDriver(facts, {}).id, 'MOD_LOAD_FAILED');
 });
 
-// R63 / 23 Nov ruling: every unreviewed crash is Critical in the DR viewer, as on the dashboard.
+// Every unreviewed crash is Critical in the DR viewer, as on the dashboard.
 // A crash from before the last start is no longer called historical.
 test('unreviewedCrashIsCriticalEvenIfOld', () => {
   const facts = { optional: { crash_summaries: [{ file: 'crash-reports/crash-2026-06-16_12.00.00-server.txt', historical: true }] } };
@@ -36,7 +36,7 @@ test('unreviewedCrashIsCriticalEvenIfOld', () => {
   assert.equal(item.tier, 'now');
 });
 
-// R15b D45: a Java bundle carries rule ids; the viewer titles them like the rules do.
+// A Java bundle carries rule ids; the viewer titles them like the rules do.
 test('the three rule ids a Java bundle carries have their own titles', () => {
   assert.equal(Labels.issueTitle('issue.server.crash-loop'), 'Crash loop');
   assert.equal(Labels.issueTitle('issue.crash.report-missing'), 'Failure with no crash report');

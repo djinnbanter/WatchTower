@@ -21,7 +21,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * {@code GET /api/health/jobs} (R49, D-51): the state of WatchTower's own background jobs, for the one folded
+ * {@code GET /api/health/jobs}: the state of WatchTower's own background jobs, for the one folded
  * "Background jobs" line on Settings. Owner only. "Failed" means failed since this server start, the same count
  * {@link JobStatus#failedSinceStart()} keeps. The words (summary and job labels) come from the rulebook text;
  * the raw job id stays in {@code name}. The last error is redacted before it leaves.

@@ -1,5 +1,5 @@
 # The mods loaded by the latest failed start differ from the last successful start. This is the old DR check
-# MOD_SET_CHANGED, moved into the rulebook under a new id (R15b call 5). It is critical when an added or updated
+# MOD_SET_CHANGED, moved into the rulebook under a new id. It is critical when an added or updated
 # mod is already named in another issue of the same report. Only the DR command raises it; the live scan never
 # runs this rule.
 id: issue.mod.set-changed

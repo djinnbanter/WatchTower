@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T13: whether the Spark recommendations exist, and the severity word they print, come from the
+ * Whether the Spark recommendations exist, and the severity word they print, come from the
  * {@code spark.*} rules. Row text, ids, evidence, priorities and the ranking stay in
  * {@link SparkRecommendationBuilder}.
  *
@@ -86,7 +86,7 @@ class SparkRecRulesTest {
         return r;
     }
 
-    // ---- inputs --------------------------------------------------------------------------------------------------
+    // inputs
 
     /** lag 0: tps 18 and p95 55 (not lagging); 1: tps 14; 2: p95 70; 3: both. */
     static JsonObject cfg(Consumer<JsonObject> world, Integer view, Integer sim, Integer idle, Integer broadcast,
@@ -251,7 +251,7 @@ class SparkRecRulesTest {
         return out;
     }
 
-    // ---- one test per shipped rule id ---------------------------------------------------------------------------
+    // one test per shipped rule id
 
     private static void assertRuleFires(Rule rule) {
         AdviceRules.install(null);
@@ -370,7 +370,7 @@ class SparkRecRulesTest {
         }
     }
 
-    // ---- the rules answer like the frozen HEAD logic ---------------------------------------------------------------
+    // the rules answer like the frozen HEAD logic
 
     private static Class<?> recClass() throws Exception {
         return Class.forName("dev.mcstatus.watchtower.core.collect.SparkRecRules");
@@ -458,19 +458,21 @@ class SparkRecRulesTest {
         return out;
     }
 
-    // ---- the ranking is what HEAD printed -----------------------------------------------------------------------
+    // the ranking is what HEAD printed
 
     /**
-     * Digest of the grid and the nine real profiles as the tree before T13 (T12 closed) printed them, plus the
-     * one key the R13 final-review fix added (I1: the Create presence row now carries {@code mod_id}).
+     * Digest of the grid and the nine real profiles as the earlier tree printed them, plus the
+     * one key a later fix added (the Create presence row now carries {@code mod_id}).
      * Old digest da697a72a354...; the golden diff shows only that key added.
-     * LL2 #22: a timeline minute now counts as lag by its median tick, not its max. Old digest 992e9c64c3f7...;
+     * A timeline minute now counts as lag by its median tick, not its max. Old digest 992e9c64c3f7...;
      * the output diff shows only two spark.timeline.sustained-lag rows gone, on profiles whose minutes held one spike.
      * RFC close-out: the nine real profiles above are read from samples/fixtures/spark/expected-*.json, which the
      * close-out re-recorded (B3 timeline grading, B5 park credit, B9, C6 pehkui off the infrastructure list).
-     * Old digest 1fda8beeecb3...; no Spark rule or ranking code changed after the Task 4 pin.
+     * Old digest 1fda8beeecb3...; no Spark rule or ranking code changed after that pin.
+     * The wording of two rulebook texts was then shortened (the Create inspect reason and the mod test detail).
+     * Old digest fcdb003e1625...; only that wording moved the digest.
      */
-    private static final String HEAD_DIGEST = "0c9060e794ab82111dcca7b8600cb460b44b41a978ea895fecd8e26d25fb2e1a";
+    private static final String HEAD_DIGEST = "b57d2336a1e418b0a69dab248d76f31d1177d144021785fd02ad082cbefa4e5d";
 
     @Test
     void theRankingOverTheGridAndTheRealProfilesIsWhatHeadPrinted() throws Exception {
@@ -510,7 +512,7 @@ class SparkRecRulesTest {
         assertNull(SparkWorldRulesTest.recommendation(q, "spark.compare.simulation-distance"));
     }
 
-    // ---- an odd answer never reaches a row -----------------------------------------------------------------------
+    // an odd answer never reaches a row
 
     private static Map<String, Supplier<JsonObject>> firingInputs() {
         Map<String, Supplier<JsonObject>> m = new LinkedHashMap<>();
@@ -575,7 +577,7 @@ class SparkRecRulesTest {
         assertEquals(expected.toString(), actual.toString(), family + " " + verdict + "/" + severity);
     }
 
-    // ---- the rule answer is what is printed ------------------------------------------------------------------------
+    // the rule answer is what is printed
 
     @Test
     void aLocalRuleMayChangeTheSeverityWord(@TempDir Path dir) throws Exception {
@@ -604,7 +606,7 @@ class SparkRecRulesTest {
                 .get("severity").getAsString());
     }
 
-    // ---- local-rule safety: no row whose data is absent -------------------------------------------------------------
+    // local-rule safety: no row whose data is absent
 
     @Test
     void aLocalRuleThatFiresWithoutDataPrintsNoRow(@TempDir Path dir) throws Exception {
@@ -686,7 +688,7 @@ class SparkRecRulesTest {
         }
     }
 
-    // ---- live limits reach the rules -------------------------------------------------------------------------------
+    // live limits reach the rules
 
     @Test
     void theTickLimitsAreTheLaggingGate() {
@@ -713,7 +715,7 @@ class SparkRecRulesTest {
         assertNull(SparkWorldRulesTest.recommendation(calm, "spark.compare.view-distance"));
     }
 
-    // ---- Create and Sable come from lists ---------------------------------------------------------------------------
+    // Create and Sable come from lists
 
     private static LimitResolver withList(String name, List<String> items) {
         Rulebook b = RulebookService.builtinBook();
@@ -779,7 +781,7 @@ class SparkRecRulesTest {
         assertNotNull(SparkWorldRulesTest.recommendation(other, "spark.compare.chained-neighbor-updates"));
     }
 
-    // ---- the facts these rules read ----------------------------------------------------------------------------------
+    // the facts these rules read
 
     @Test
     void factNamesAreTheKeysOfTheBagAndInTheCatalogue() throws Exception {
@@ -810,7 +812,7 @@ class SparkRecRulesTest {
         assertTrue(bareKeys.contains("spark.source.create_present"));
     }
 
-    // ---- no cut left in Java for these recommendations ----------------------------------------------------------------
+    // no cut left in Java for these recommendations
 
     @Test
     void noCutOfTheseRecommendationsIsLeftInTheBuilder() throws Exception {

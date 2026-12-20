@@ -24,7 +24,7 @@ import static dev.mcstatus.watchtower.core.ops.write.ReconcileWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** Writers for crash acknowledgements, issue review and incident stories. Moved from OpsCacheWriter without changes (R65 task 18). */
+/** Writers for crash acknowledgements, issue review and incident stories. */
 public final class ReviewWriters {
 
     private ReviewWriters() {

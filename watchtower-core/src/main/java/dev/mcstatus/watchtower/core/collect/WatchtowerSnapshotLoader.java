@@ -35,7 +35,7 @@ public final class WatchtowerSnapshotLoader {
             raw = StorageHandles.snapshotStore(WatchtowerFiles.root(Path.of(serverDir))).read("snapshot");
         } catch (IOException e) {
             return null;
-        } catch (IllegalStateException e) { // a stopped world reads as no snapshot (D34)
+        } catch (IllegalStateException e) { // a stopped world reads as no snapshot
             dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(e);
             return null;
         }

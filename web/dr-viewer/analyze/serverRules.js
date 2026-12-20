@@ -1,5 +1,5 @@
 /**
- * The two server issues of the report window, run from the built-in rulebook (R63 T7). They used to be
+ * The two server issues of the report window, run from the built-in rulebook. They used to be
  * hard-coded in drFactsBuilder.js. The rules are issue.server.down and issue.server.abnormal-stop; the words
  * and the severity come from them, so the DR viewer says what the jar says.
  */

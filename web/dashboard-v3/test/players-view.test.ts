@@ -52,7 +52,7 @@ function story(over: Partial<PlayersInput> = {}): PlayersInput {
   };
 }
 
-// ---- names, ping ----
+// names, ping
 
 test('dimension names are plain and unknown ids are cleaned', () => {
   assert.equal(dimensionName('minecraft:overworld'), 'Overworld');
@@ -90,7 +90,7 @@ test('ping stats skip players with no ping', () => {
   assert.deepEqual(pingStats([]), { median: null, over: 0, sampled: 0 });
 });
 
-// ---- roster, filters, sorts, search ----
+// roster, filters, sorts, search
 
 test('the roster holds everyone seen this week with the can\'t-join flag on FridayGuest', () => {
   const roster = buildRoster({ dir, week, clinic, nowMs: NOW, tz: 'UTC' });
@@ -154,7 +154,7 @@ test('without the week the roster falls back to the directory', () => {
   assert.equal(roster.find((r) => r.name === 'Halcyon_')!.seenText, '21:44 today');
 });
 
-// ---- hourly bars ----
+// hourly bars
 
 test('hourly bars: 24 bars, the current hour marked, the empty hours stay empty', () => {
   const h = hourlyBars(story().samples, NOW, 'UTC');
@@ -192,7 +192,7 @@ test('hourly bars with no samples are calm', () => {
   assert.ok(!/NaN|undefined/.test(JSON.stringify(h)));
 });
 
-// ---- timeline ----
+// timeline
 
 const SESS = (join: string, leave: string | undefined, end?: string, minutes = 0) => ({ join, leave, minutes, end_reason: end });
 
@@ -259,7 +259,7 @@ test('an open visit for a player who is not online is left off the track', () =>
   assert.deepEqual(days[6].blocks, []);
 });
 
-// ---- end reasons, recent sessions ----
+// end reasons, recent sessions
 
 test('end tags, kicked included', () => {
   assert.deepEqual(endTag('left', false), { label: 'Left', tone: 'neutral' });
@@ -292,7 +292,7 @@ test('a turned-away row shows a clock and zero minutes', () => {
   assert.equal(rows[0].pct, 0);
 });
 
-// ---- can't join ----
+// can't join
 
 test('the can\'t-join verdict, tags, mods, message and the three refusals today', () => {
   const view = buildPlayersView(story());
@@ -361,7 +361,7 @@ test('a newer client version is never called older and never told to update', ()
   assert.equal(cj.verdict, "Their game has a different version of 1 mod. The server's mods changed since the last good baseline.");
 });
 
-// ---- joins and leaves ----
+// joins and leaves
 
 test('joins and leaves: today only, newest first, Stayed from minutes', () => {
   const ev = buildEvents(week, clinic, NOW, 'UTC');
@@ -403,7 +403,7 @@ test('a kicked visit reads Kicked in the feed', () => {
   assert.equal(ev.rows[0].tag, 'Left');
 });
 
-// ---- the whole view ----
+// the whole view
 
 test('headline and numbers for the mock story', () => {
   const v = buildPlayersView(story());
@@ -444,8 +444,8 @@ test('stripped payloads give calm text, never NaN or undefined', () => {
   const bare = buildPlayersView({ nowMs: NOW, tz: 'UTC' });
   assert.equal(bare.roster.length, 0);
   assert.equal(bare.headline, 'No one is on now.');
-  assert.equal(bare.kpis[1].v, 'No data');
-  assert.equal(bare.kpis[2].v, 'No data');
+  assert.equal(bare.kpis[1].v, 'Not recorded yet');
+  assert.equal(bare.kpis[2].v, 'Not recorded yet');
   assert.equal(bare.kpis[0].sub, '');
   assert.equal(bare.peakMeta, '');
   assert.ok(!/NaN|undefined/.test(JSON.stringify(bare)));
@@ -457,14 +457,14 @@ test('stripped payloads give calm text, never NaN or undefined', () => {
       maxPlayers: undefined,
     }),
   );
-  assert.equal(noPing.kpis[1].v, 'No data');
-  assert.equal(noPing.kpis[2].v, 'No data');
+  assert.equal(noPing.kpis[1].v, 'Not recorded yet');
+  assert.equal(noPing.kpis[2].v, 'Not recorded yet');
   assert.equal(noPing.kpis[3].v, '0');
   assert.equal(noPing.kpis[0].sub, '');
   assert.ok(!/NaN|undefined/.test(JSON.stringify(noPing.kpis)));
   const row = noPing.roster.find((r) => r.name === 'Kestrel_')!;
   assert.equal(row.where, '');
-  assert.equal(row.playtimeText, 'No data');
+  assert.equal(row.playtimeText, 'Not recorded yet');
   assert.equal(row.pingText, '');
 });
 
@@ -494,7 +494,7 @@ test('tiles: this session for online, last session for offline, week totals from
   assert.equal(fg.status, 'Tried to join at 21:12 and was turned away');
 });
 
-// ---- heads, gate ----
+// heads, gate
 
 test('a head is a repeatable 8 by 8 grid from the name', () => {
   const a = headGrid('Kestrel_');
@@ -519,7 +519,7 @@ test('the avatar gate opens on a clear 2xx, closes on turned_off, and stays unkn
   assert.equal(await probeAvatarGate('u', async () => { throw new Error('down'); }), 'unknown');
 });
 
-// ---- copy rules ----
+// copy rules
 
 test('the new files hold no em or en dashes', () => {
   const dirp = path.join(here, '..', 'src', 'pages', 'players');

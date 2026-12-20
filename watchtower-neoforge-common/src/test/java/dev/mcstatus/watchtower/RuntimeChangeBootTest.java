@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B16 at boot: the values come from the server context and the JVM, and the postmortem job writes them. */
+/** At boot the values come from the server context and the JVM, and the postmortem job writes them. */
 class RuntimeChangeBootTest {
 
     @TempDir

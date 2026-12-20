@@ -64,7 +64,7 @@ test('timeOfDay is local 24-hour HH:MM:SS', () => {
 });
 
 test('errorText: unknown error and non-JSON 200 (M4)', () => {
-  assert.equal(errorText(new TypeError('x')).title, 'Something went wrong.');
+  assert.equal(errorText(new TypeError('x')).title, 'WatchTower hit an error it did not expect.');
   assert.equal(errorText(new ApiError(200, '/api/live', '<html>')).title, "WatchTower sent something it couldn't read.");
   assert.equal(errorText(new ApiError(0, '/api/live')).title, "WatchTower isn't answering.");
 });

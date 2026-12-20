@@ -1,5 +1,5 @@
 /**
- * Port of MixinConfigIndex.java — maps mixin config paths/basenames to owning mods (CA-01).
+ * Port of MixinConfigIndex.java — maps mixin config paths/basenames to owning mods.
  */
 
 function str(o, key) {

@@ -184,7 +184,7 @@ class GcAdvisorTest {
 
     @Test
     void contextIncludesLoaderAndMc() {
-        JsonObject in = input(40, 2, 30, JvmFlagsClassifier.PROFILE_G1_BASIC); // D13: plain defaults on Java 21 carry no context sentence, so this uses a profile whose advice does
+        JsonObject in = input(40, 2, 30, JvmFlagsClassifier.PROFILE_G1_BASIC); // Plain defaults on Java 21 carry no context sentence, so this uses a profile whose advice does
         in.addProperty("mc_version", "1.21.1");
         in.addProperty("loader", "neoforge");
         JsonObject r = GcAdvisor.evaluate(in, limits());
@@ -267,7 +267,7 @@ class GcAdvisorTest {
         assertTrue(health.getAsJsonArray("missing_flags_paste").size() == 0);
     }
 
-    /** R64 T11 (ANA-09): with four cores neither the recommendation nor the advice text offers ZGC. */
+    /** With four cores neither the recommendation nor the advice text offers ZGC. */
     @Test
     void gcBoundTextAgreesWithRecommendation() {
         LimitResolver limits = limits();
@@ -287,7 +287,7 @@ class GcAdvisorTest {
         assertTrue(manyText.contains("ZGC"), manyText);
     }
 
-    /** R64 T11 (ANA-09): the gate condition is written once; the action decision calls it. */
+    /** The gate condition is written once; the action decision calls it. */
     @Test
     void oneFrozenGate() throws Exception {
         java.nio.file.Path src = java.nio.file.Path.of(
@@ -300,7 +300,7 @@ class GcAdvisorTest {
         assertEquals(1, gates, "the ZGC gate condition is written once");
     }
 
-    // ---- R8 Task 8: sentence pins (written against the old code) ----
+    // Sentence pins (written against the old code)
 
     private static GcAdvisor.Recommendation rec(String action) {
         return new GcAdvisor.Recommendation(action, null, null, new JsonArray(), false);
@@ -323,12 +323,12 @@ class GcAdvisorTest {
     private static final String CTX = "Forge, Minecraft 1.20.1, Java 17, 6G memory";
     private static final String HEAP_CORE = "Java’s memory limit is nearly full (92% used). Give the server a higher -Xmx, or look for a memory leak. "
             + "Tweaking GC flags alone will not help when memory is already maxed out.";
-    private static final String ST_CORE = "Memory looks fine right now — Java is not struggling to clean up "
+    private static final String ST_CORE = "Memory looks fine right now. Java is not struggling to clean up "
             + "(about 40% full, cleanup busy ~2% of the time). "
             + "Lag is more likely from mods or world work on the main game thread. "
             + "Profile with Spark; buying more RAM will not fix this.";
     private static final String GC_BASE = "Java is spending about 15% of its time cleaning up memory, but the memory limit itself is not full. "
-            + "Buying more RAM usually will not help — fix the launch flags first. ";
+            + "Buying more RAM usually will not help. Fix the launch flags first. ";
 
     private static String heapCore(GcAdvisor.Recommendation r) {
         return adv(GcAdvisor.VERDICT_HEAP_BOUND, JvmFlagsClassifier.PROFILE_DEFAULT, -1, null, null,
@@ -432,10 +432,10 @@ class GcAdvisorTest {
         assertEquals(ST_CORE + " You are already on WatchTower’s recommended Aikar / flags.sh setup.",
                 stCore(rec(GcAdvisor.ACTION_KEEP), false));
         assertEquals(ST_CORE + " Keep your current advanced/custom setup if the server feels smooth"
-                + " — WatchTower will not replace it with the Temurin Aikar default.",
+                + ". WatchTower will not replace it with the Temurin Aikar default.",
                 stCore(rec(GcAdvisor.ACTION_KEEP_ADVANCED), false));
         assertEquals(ST_CORE + " On this large heap with busy cleanup, Generational ZGC is an optional next step"
-                + " after measuring with Spark — not a must-switch.",
+                + " after measuring with Spark. You do not have to switch.",
                 stCore(rec(GcAdvisor.ACTION_OPTIONAL_ZGC), false));
         assertEquals(ST_CORE, stCore(rec(GcAdvisor.ACTION_FIX_JAVA_FIRST), false));
     }
@@ -472,13 +472,13 @@ class GcAdvisorTest {
         assertEquals(GC_BASE + "This server has a large memory limit (12G+) but still uses the small-server "
                 + "Aikar settings. Switch to the 12G+ recommended set on the next restart "
                 + "(bigger regions, higher young-gen %).", gcBound(JvmFlagsClassifier.PROFILE_AIKARS, 16, false, 21, 0));
-        String adv = GC_BASE + "You are already on advanced/custom Java flags — WatchTower will not replace them. "
+        String adv = GC_BASE + "You are already on advanced/custom Java flags. WatchTower will not replace them. "
                 + "Check /spark gcmonitor, and only change the collector after measuring.";
         assertEquals(adv, gcBound(JvmFlagsClassifier.PROFILE_CUSTOM, 8, true, 21, 0));
         assertEquals(adv, gcBound(JvmFlagsClassifier.PROFILE_OPENJ9, 8, true, 21, 0));
         String zgc = GC_BASE + "On Java 21 with a large memory limit you can try Generational ZGC "
                 + "(-XX:+UseZGC -XX:+ZGenerational) with matching start/max memory.";
-        // R64 T11 (ANA-09): four cores is under the ZGC gate, so the text no longer offers ZGC and then says skip it.
+        // Four cores is under the ZGC gate, so the text no longer offers ZGC and then says skip it.
         assertEquals(GC_BASE + "Optional check before changing collectors: /spark gcmonitor.",
                 gcBound(JvmFlagsClassifier.PROFILE_AIKARS, 16, true, 21, 4));
         assertEquals(zgc + " Some large hosts use ZGC at 32G+ with many cores (MeowIce); measure before switching.",
@@ -521,23 +521,23 @@ class GcAdvisorTest {
         assertEquals("Aikar-style flags are present, but this 12G+ server still uses small-server region settings. "
                 + "Apply the 12G+ recommended set on the next restart.", healthy(JvmFlagsClassifier.PROFILE_AIKARS, true, false));
         assertEquals("Launch flags look good (Aikar / flags.sh). If the server still lags, it is likely "
-                + "mods or world work — not memory cleanup.", healthy(JvmFlagsClassifier.PROFILE_AIKARS, true, true));
-        assertEquals("Advanced G1 settings (Bruce-style) detected. Keep them if the server feels smooth — "
+                + "mods or world work, not memory cleanup.", healthy(JvmFlagsClassifier.PROFILE_AIKARS, true, true));
+        assertEquals("Advanced G1 settings (Bruce-style) detected. Keep them if the server feels smooth. "
                 + "WatchTower will not force a different pause goal.", healthy(JvmFlagsClassifier.PROFILE_G1_BRUCE, true, true));
         assertEquals("MeowIce-style G1 settings detected. Keep them if the server feels smooth. "
                 + "WatchTower’s default recommendation for Temurin Java 21 remains Aikar / flags.sh.", healthy(JvmFlagsClassifier.PROFILE_G1_MEOWICE, true, true));
         String zgc = "Low-pause ZGC is in use. If TPS feels fine, keep it. Do not switch back to G1 without measuring.";
         assertEquals(zgc, healthy(JvmFlagsClassifier.PROFILE_ZGC, true, true));
         assertEquals(zgc, healthy(JvmFlagsClassifier.PROFILE_ZGC_MEOWICE, true, true));
-        assertEquals("Shenandoah cleanup is in use. Many Minecraft hosts prefer G1 or ZGC — "
-                + "keep Shenandoah only if measured cleanup stays healthy.", healthy(JvmFlagsClassifier.PROFILE_SHENANDOAH, true, true));
+        assertEquals("Shenandoah cleanup is in use. Many Minecraft hosts prefer G1 or ZGC. "
+                + "Keep Shenandoah only if measured cleanup stays healthy.", healthy(JvmFlagsClassifier.PROFILE_SHENANDOAH, true, true));
         assertEquals("Graal with G1 detected. Keep it if the server feels smooth; "
                 + "measure carefully before changing collectors.", healthy(JvmFlagsClassifier.PROFILE_GRAAL_G1, true, true));
-        assertEquals("OpenJ9 detected — it uses a different memory system. "
+        assertEquals("OpenJ9 detected. It uses a different memory system. "
                 + "Do not paste HotSpot Aikar flags into it blindly.", healthy(JvmFlagsClassifier.PROFILE_OPENJ9, true, true));
-        assertEquals("Custom Java flags detected — WatchTower will not replace them. "
+        assertEquals("Custom Java flags detected. WatchTower will not replace them. "
                 + "Use Spark’s GC tools if you notice stuttering from memory cleanup.", healthy(JvmFlagsClassifier.PROFILE_CUSTOM, true, true));
-        assertEquals("Memory and cleanup look fine — lag is more likely from mods or world work, not RAM.",
+        assertEquals("Memory and cleanup look fine. Lag is more likely from mods or world work, not RAM.",
                 healthy(JvmFlagsClassifier.PROFILE_UNKNOWN, true, true));
     }
 

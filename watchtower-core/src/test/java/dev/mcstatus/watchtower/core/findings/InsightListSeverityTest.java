@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T9: a rule that fires for a list card but carries a severity the seam cannot use (odd, blank or bad) keeps the
+ * A rule that fires for a list card but carries a severity the seam cannot use (odd, blank or bad) keeps the
  * frozen answer for that card. The rule pass is faked here because a real rule cannot carry such a word.
  */
 class InsightListSeverityTest {

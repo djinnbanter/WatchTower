@@ -44,10 +44,10 @@ class LagIssueBuilderTest {
         assertTrue(entry.getAsJsonArray("hints").size() >= 2);
         assertTrue(entry.has("findings"));
         assertTrue(entry.getAsJsonArray("findings").size() >= 2);
-        assertEquals("World pregen was running — overworld 42%", entry.get("primary_suspect").getAsString());
+        assertEquals("World pregen was running: overworld 42%", entry.get("primary_suspect").getAsString());
     }
 
-    /** R53 T4 fix 1 (I1): an incident with no tick reading shows no numbers, never "MSPT 0ms - TPS 20.0". */
+    /** An incident with no tick reading shows no numbers, never "MSPT 0ms - TPS 20.0". */
     @Test
     void noTickReadingShowsNoNumbers() {
         JsonObject incident = new JsonObject();

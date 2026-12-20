@@ -166,7 +166,7 @@ public final class IssueLifecycle {
     }
 
     /**
-     * One row per key until R11 splits ids. When a non-enrich pass detects a key it owns and the ledger holds
+     * One row per key unless ids are split. When a non-enrich pass detects a key it owns and the ledger holds
      * that key only in another window (the report raised it first), that row moves into the pass's window
      * before the upsert, keeping its status, review, first_seen and evidence. An unresolved row is taken first.
      */
@@ -304,7 +304,7 @@ public final class IssueLifecycle {
     }
 
     /**
-     * Before R44 a join-clinic row was one per player. When this pass detects the grouped row for a mod set, the
+     * An older join-clinic row was one per player. When this pass detects the grouped row for a mod set, the
      * old per-player rows of that set close as superseded by it. A reviewed or muted old row is moved to the new
      * key by the one-time carry instead.
      */
@@ -360,7 +360,7 @@ public final class IssueLifecycle {
             return cur;
         }
         if (IssueKeys.closesOnCleanReport(def.get())) {
-            // R15b call 3: only the report raises it, so only a report that does not raise it closes it.
+            // Only the report raises it, so only a report that does not raise it closes it.
             return ownWindow && IssueKeys.REPORT.equals(pass.writer())
                     ? close(cur, r, pass.nowIso(), REASON_CLEARED, null) : cur;
         }

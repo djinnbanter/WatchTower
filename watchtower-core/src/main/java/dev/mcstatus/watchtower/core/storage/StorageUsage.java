@@ -37,7 +37,7 @@ public record StorageUsage(Long databaseBytes, long backupBytes, long totalBytes
                 // an unreadable folder counts as empty
             }
         }
-        // D18: pre-migrate files count once under backups and again as their own figure, never twice in the total
+        // Pre-migrate files count once under backups and again as their own figure, never twice in the total
         long preBytes = 0;
         int preCount = 0;
         Path preDir = watchtowerDir.resolve("storage").resolve("backups");

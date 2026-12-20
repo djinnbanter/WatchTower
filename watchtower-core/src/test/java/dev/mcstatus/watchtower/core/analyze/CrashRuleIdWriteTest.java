@@ -9,7 +9,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** R10 Task 4: the crash row gets {@code rule_id} once, from the highest-priority hit. No {@code matched_rule_id}. */
+/** The crash row gets {@code rule_id} once, from the highest-priority hit. No {@code matched_rule_id}. */
 class CrashRuleIdWriteTest {
 
     private static CrashRuleEvaluator.Hit hit(String id, String pack, int priority) {

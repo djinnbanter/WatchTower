@@ -10,7 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * One-time move of the old {@code TPS_WARN=19.5} template line to {@code TPS_WARN=18} (D10, C-8).
+ * One-time move of the old {@code TPS_WARN=19.5} template line to {@code TPS_WARN=18}.
  *
  * <p>This class only decides. The write, the owner-only copy and the strict read belong to
  * {@link WatchtowerConfStore#update(java.util.function.UnaryOperator, String)}. The check runs once per server,

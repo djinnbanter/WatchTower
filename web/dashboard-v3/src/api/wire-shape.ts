@@ -1,7 +1,7 @@
 /**
  * Jar wire shapes: the field map recorded from the jar (`contracts/wire/*.shape.json`) and the check of a body against it.
- * Moved out of `contract.test.ts` (R48 T2a) so the view-model fixture freezer can reuse the same logic.
- * R65 T11 made the check run both ways: a body field the jar never sends is `missing`; a required jar field the body lacks is `absent`.
+ * Moved out of `contract.test.ts` so the view-model fixture freezer can reuse the same logic.
+ * The check runs both ways: a body field the jar never sends is `missing`; a required jar field the body lacks is `absent`.
  */
 
 
@@ -79,7 +79,7 @@ function requiredChildren(shape: Shape, path: string): string[] {
  * Both ways. Every field in `value` must exist in the jar shape with one of its types. A missing field is reported once
  * (its children are not walked). A non-empty list or object whose items the jar recorded nothing for (the
  * samples held it empty) is `unrecorded`: it cannot be checked, so it must be named in the allow file too.
- * The other way (R65 T11): a field the jar shape lists without `optional`, under an object the body has, that the body
+ * The other way: a field the jar shape lists without `optional`, under an object the body has, that the body
  * lacks is `absent` (the jar always sends it, the fixture does not). Array items are checked the same way.
  */
 export function shapeProblems(shape: Shape, value: unknown): ShapeProblem[] {

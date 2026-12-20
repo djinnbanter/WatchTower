@@ -15,7 +15,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R66 final fix 2b: only an allowlist of facts may fill a crash rule summary that reaches the crash row. */
+/** Only an allowlist of facts may fill a crash rule summary that reaches the crash row. */
 class CrashSummarySafeFactsTest {
 
     @TempDir

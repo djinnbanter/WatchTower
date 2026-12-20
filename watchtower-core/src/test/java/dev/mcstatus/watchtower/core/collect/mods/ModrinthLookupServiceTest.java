@@ -103,7 +103,7 @@ class ModrinthLookupServiceTest {
         assertEquals(0, ModrinthLookupService.httpClientCreationsForTests());
     }
 
-    // Beta.4 task 7.5: the long project text rides in the same response, is cut at a line end and cached.
+    // The long project text rides in the same response, is cut at a line end and cached.
     @Test
     void longBodyIsCutAtALineEndCachedAndWrittenToTheRow(@TempDir Path dir) throws Exception {
         Path jar = dir.resolve("bodymod.jar");
@@ -146,7 +146,7 @@ class ModrinthLookupServiceTest {
         byId.put("bodymod", again);
         mod.addProperty("modrinth_body", "text from a report saved before beta.6");
         ModrinthLookupService.applyIdentityToMods(mods, byId);
-        // beta.6: the row keeps no page text, an old one included; GET /api/mods/modrinth-text serves it.
+        // The row keeps no page text, an old one included; GET /api/mods/modrinth-text serves it.
         assertFalse(mods.get(0).getAsJsonObject().has("modrinth_body"));
     }
 
@@ -203,7 +203,7 @@ class ModrinthLookupServiceTest {
     }
 
     /**
-     * AMP beta.6: the route answered body null and url null for Create. The tests above use a jar with no mod
+     * The route answered body null and url null for Create. The tests above use a jar with no mod
      * metadata, which only the file-name fallback finds. This one is a real mod jar named like Create's.
      */
     @Test
@@ -611,7 +611,7 @@ class ModrinthLookupServiceTest {
 
             @Override
             public String getJson(String url) {
-                // Wrong-line "newest" for game_versions=["1.21"] — older than installed 1.21.1-1.3.2
+                // Wrong-line "newest" for game_versions=["1.21"]: older than installed 1.21.1-1.3.2
                 return "[{\"id\":\"ovSzG9pc\",\"version_number\":\"1.21-1.2.4\","
                         + "\"files\":[{\"primary\":true,\"hashes\":{\"sha512\":\"oldparent\"}}]}]";
             }
@@ -868,7 +868,7 @@ class ModrinthLookupServiceTest {
         assertTrue(said.contains("S:text.mods.scan.detail_need_lookup"), said.toString());
     }
 
-    // ---- A6: where the dependency list came from ----
+    // Where the dependency list came from
 
     private static String depStateAfterEnrich(Path dir, String listDependencies, String versionDetail)
             throws Exception {
@@ -951,7 +951,7 @@ class ModrinthLookupServiceTest {
         assertFalse(Character.isHighSurrogate(cut.charAt(cut.length() - 1)));
     }
 
-    // Beta.5 task 1.1: the cache remembers which WatchTower jar wrote it, and a new jar re-asks Modrinth once.
+    // The cache remembers which WatchTower jar wrote it, and a new jar re-asks Modrinth once.
     private static Path stampedCache(Path dir, String writtenBy) {
         ModrinthLookupService.SideInfo info = new ModrinthLookupService.SideInfo(
                 "p", "s", "required", "required", "T", false).withFetchedAt(Instant.now());
@@ -999,13 +999,13 @@ class ModrinthLookupServiceTest {
 
     @Test
     void cacheWithNoStampIsStaleForAKnownVersionOnly(@TempDir Path dir) {
-        // Caches written before beta.5 carry no stamp; the first known jar re-asks once.
+        // Caches written by older jars carry no stamp; the first known jar re-asks once.
         Path cache = stampedCache(dir, null);
         assertEquals(1, ModrinthLookupService.loadCache(cache, null).size());
         assertTrue(ModrinthLookupService.loadCache(cache, "1.0.0-beta.5").isEmpty());
     }
 
-    // ---- beta.6 A1: second try by mod id when Modrinth does not know the jar ----
+    // Second try by mod id when Modrinth does not know the jar
 
     private record IdFallbackRun(Map<String, ModrinthLookupService.SideInfo> result, List<String> gets,
             Path cache, String hash) {
@@ -1192,7 +1192,7 @@ class ModrinthLookupServiceTest {
                 "nothing cached, so the next scan asks again");
     }
 
-    // ---- Owed beta.7-13 checks & Stage 2.2 ----
+    // Owed checks
 
     @Test
     void byModIndexIsSavedAndPreservedAcrossSaveCache(@TempDir Path dir) throws Exception {

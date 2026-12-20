@@ -1,4 +1,4 @@
-// Pure helpers for the DeskInsights board pass (F2 task 5). No React, no CSS, so tsx can test them.
+// Pure helpers for the DeskInsights board pass. No React, no CSS, so tsx can test them.
 import type { WireOpsCache, WirePerformanceDashboard } from '../../api/wire.gen';
 import { quietStretch } from './boardTabs';
 import type { DailyChartSpec, InsightsViewModel } from './view';

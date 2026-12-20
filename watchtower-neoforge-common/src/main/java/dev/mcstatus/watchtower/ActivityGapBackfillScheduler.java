@@ -123,7 +123,7 @@ public final class ActivityGapBackfillScheduler {
             }
             LAST_STATUS.set(status);
             ModRuntime.logger().info(
-                    "[Watchtower] Activity gap backfill ({}) chunks={} events={} complete={}",
+                    "[WatchTower] Activity gap backfill ({}) chunks={} events={} complete={}",
                     trigger, result.chunksRun(), result.eventsMerged(), result.complete());
         } catch (Exception e) {
             JsonObject err = new JsonObject();
@@ -131,7 +131,7 @@ public final class ActivityGapBackfillScheduler {
             err.addProperty("trigger", trigger);
             err.addProperty("reason", e.getMessage() != null ? e.getMessage() : e.toString());
             LAST_STATUS.set(err);
-            ModRuntime.logger().warn("[Watchtower] Activity gap backfill failed: {}", e.toString());
+            ModRuntime.logger().warn("[WatchTower] Activity gap backfill failed: {}", e.toString());
         }
     }
 

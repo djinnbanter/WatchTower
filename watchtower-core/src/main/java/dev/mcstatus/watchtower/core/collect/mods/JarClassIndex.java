@@ -34,7 +34,7 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 
 /**
- * Headless jar class/package index (CA-19). Nested jarjar scanned one level only.
+ * Headless jar class/package index. Nested jarjar scanned one level only.
  * Cache: {@code watchtower/forensics-cache.json} keyed by jar path + size + mtime.
  */
 public final class JarClassIndex {

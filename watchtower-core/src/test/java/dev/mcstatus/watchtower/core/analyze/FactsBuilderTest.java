@@ -34,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class FactsBuilderTest {
 
-    // ------------------------------------------------------------------ helpers
+    // helpers
 
     private static JsonObject build(String stagingJson) {
         JsonObject staging = JsonParser.parseString(stagingJson).getAsJsonObject();
@@ -74,7 +74,7 @@ class FactsBuilderTest {
         return null;
     }
 
-    // ------------------------------------------------------------------ down and stop
+    // down and stop
 
     @Test
     void oneRowForOneStop() {
@@ -154,14 +154,14 @@ class FactsBuilderTest {
                 f.getAsJsonObject("health").get("java_running_note").getAsString());
     }
 
-    // ------------------------------------------------------------------ session close, OOM, crash
+    // session close, OOM, crash
 
     @Test
     void sessionAttach() {
         JsonObject f = build("{\"flags\":{\"java_running\":false},"
                 + "\"minecraft\":{\"last_log_time\":\"2026-07-28T10:00:00Z\"},"
                 + "\"events\":[{\"type\":\"session_close\",\"subtype\":\"other\",\"detail\":\"x\"}]}");
-        assertEquals("A user session closed around the time the server stopped — common when the panel runs inside SSH/su.",
+        assertEquals("A user session closed around the time the server stopped. Common when the panel runs inside SSH/su.",
                 msg(f, "issue.session.attach"));
     }
 
@@ -170,7 +170,7 @@ class FactsBuilderTest {
         JsonObject f = build("{\"flags\":{\"java_running\":true},\"minecraft\":{\"last_log_time\":\"2026-07-28T10:00:00Z\"},"
                 + "\"events\":[{\"type\":\"session_close\",\"subtype\":\"su_crafty\",\"time\":\"2026-07-28T09:00:00Z\"},"
                 + "{\"type\":\"session_close\",\"subtype\":\"su_crafty\",\"time\":\"2026-07-28T09:30:00Z\"}]}");
-        assertEquals("Crafty su session closed (2 instances in window) — server has since recovered.",
+        assertEquals("Crafty su session closed (2 instances in window). Server has since recovered.",
                 msg(f, "issue.session.attach-historical"));
         String quote = issue(f, "issue.session.attach-historical").getAsJsonArray("evidence").get(0)
                 .getAsJsonObject().get("quote").getAsString();
@@ -181,7 +181,7 @@ class FactsBuilderTest {
     void sessionAttachHistoricalSingular() {
         JsonObject f = build("{\"flags\":{\"java_running\":true},\"minecraft\":{\"last_log_time\":\"2026-07-28T10:00:00Z\"},"
                 + "\"events\":[{\"type\":\"session_close\",\"subtype\":\"su_crafty\",\"time\":\"2026-07-28T09:00:00Z\"}]}");
-        assertEquals("Crafty su session closed (1 instance in window) — server has since recovered.",
+        assertEquals("Crafty su session closed (1 instance in window). Server has since recovered.",
                 msg(f, "issue.session.attach-historical"));
         String quote = issue(f, "issue.session.attach-historical").getAsJsonArray("evidence").get(0)
                 .getAsJsonObject().get("quote").getAsString();
@@ -202,7 +202,7 @@ class FactsBuilderTest {
         JsonObject labelled = build("{\"flags\":{\"java_running\":true},\"minecraft\":{\"new_crash_reports\":["
                 + "{\"file\":\"crash-a.txt\",\"summary\":\"Ticking entity\"}]}}");
         String m = msg(labelled, "issue.crash.report-waiting");
-        assertEquals("New crash report(s) in lookback window: crash-a.txt — Latest: Ticking entity", m);
+        assertEquals("New crash report(s) in lookback window: crash-a.txt. Latest: Ticking entity", m);
     }
 
     @Test
@@ -239,7 +239,7 @@ class FactsBuilderTest {
         assertNull(issue(meta, "issue.memory.oom-native"));
     }
 
-    // ------------------------------------------------------------------ disk, memory, tick
+    // disk, memory, tick
 
     @Test
     void diskAndMemory() {
@@ -289,7 +289,7 @@ class FactsBuilderTest {
 
     @Test
     void tpsNineteenRaisesNoRowAndCostsNoGrade() {
-        // D10: the TPS band is 18 (warn) and 16 (danger). 19.0 is calm, so it raises nothing and the issue list
+        // The TPS band is 18 (warn) and 16 (danger). 19.0 is calm, so it raises nothing and the issue list
         // (the grade reads only the issue list) is the same as for 20.0. The tps-low rule has one severity.
         String head = "{\"flags\":{\"java_running\":true},\"minecraft\":{\"tps\":{\"overworld\":{\"tps\":";
         JsonObject calm = build(head + "20.0}}}}");
@@ -320,7 +320,7 @@ class FactsBuilderTest {
         assertEquals("Disk projected to fill within 14 days.", msg(f, "issue.disk.fill-projected"));
     }
 
-    /** R11 A1: the report raiser reads limit.disk.fill_warning_days (3): warning inside three days, info past it. */
+    /** The report raiser reads limit.disk.fill_warning_days (3): warning inside three days, info past it. */
     @Test
     void diskFillSeverityFollowsTheLimit() {
         String head = "{\"flags\":{\"java_running\":true},\"minecraft\":{},\"optional\":{\"disk_projection\":"
@@ -332,7 +332,7 @@ class FactsBuilderTest {
                 .get("severity").getAsString());
     }
 
-    // ------------------------------------------------------------------ client-only recs
+    // client-only recs
 
     @Test
     void clientOnlyRecommendations() {
@@ -352,7 +352,7 @@ class FactsBuilderTest {
                 b.get("fix").getAsString());
     }
 
-    // ------------------------------------------------------------------ mod issues
+    // mod issues
 
     @Test
     void modLoadFailedAndSingleConflict() {
@@ -373,7 +373,7 @@ class FactsBuilderTest {
         String m = msg(f, "issue.mod.load-failed");
         assertTrue(m.startsWith("Mod issue(s) detected: badmod: "), m);
         assertTrue(m.contains(" | othermod: "), m);
-        assertEquals("2 mod update or compat conflicts — see Mods tab for actions.", msg(f, "issue.mod.update-conflict"));
+        assertEquals("2 mod update or compat conflicts. See Mods tab for actions.", msg(f, "issue.mod.update-conflict"));
     }
 
     @Test
@@ -385,11 +385,11 @@ class FactsBuilderTest {
         JsonObject fix = new JsonObject();
         m.invoke(null, fix, mods, "create");
         assertEquals("pair_update", fix.get("action").getAsString());
-        assertEquals("Align Create and Flywheel — remove conflicting separate Flywheel jars; Create bundles a matching build.",
+        assertEquals("Align Create and Flywheel. Remove conflicting separate Flywheel jars; Create bundles a matching build.",
                 fix.get("action_detail").getAsString());
     }
 
-    // ------------------------------------------------------------------ backups
+    // backups
 
     @Test
     void backupNotConfigured() {
@@ -456,20 +456,20 @@ class FactsBuilderTest {
         assertEquals("No backup in the last 24 hours.", msg(f, "issue.backup.stale"));
     }
 
-    // ------------------------------------------------------------------ pregen
+    // pregen
 
     @Test
     void dhPregenStallAndThrottle() {
         JsonObject s = build("{\"flags\":{\"java_running\":true},\"minecraft\":{},\"optional\":{\"dh_pregen\":"
                 + "{\"hours_since_last\":3.25,\"pregen_paused\":false,\"pregen_active\":false}}}");
-        assertEquals("DH pregen last logged 3.3h ago — may be paused or stalled.", msg(s, "issue.pregen.dh-stall"));
+        assertEquals("DH pregen last logged 3.3h ago. It may be paused or stalled.", msg(s, "issue.pregen.dh-stall"));
         JsonObject both = build("{\"flags\":{\"java_running\":true},\"minecraft\":{\"worst_tick_lag_ms\":6200.0},"
                 + "\"system\":{\"host_cpu_pct_now\":97.2},\"optional\":{\"dh_pregen\":{\"pregen_active\":true}}}");
-        assertEquals("DH pregen active during high load (CPU 97%, tick lag 6200ms) — consider throttling.",
+        assertEquals("DH pregen active during high load (CPU 97%, tick lag 6200ms). Consider throttling.",
                 msg(both, "issue.pregen.dh-throttle"));
         JsonObject cpu = build("{\"flags\":{\"java_running\":true},\"minecraft\":{},"
                 + "\"system\":{\"host_cpu_pct_now\":99.0},\"optional\":{\"dh_pregen\":{\"pregen_active\":true}}}");
-        assertEquals("DH pregen active during high load (CPU 99%) — consider throttling.",
+        assertEquals("DH pregen active during high load (CPU 99%). Consider throttling.",
                 msg(cpu, "issue.pregen.dh-throttle"));
     }
 
@@ -480,7 +480,7 @@ class FactsBuilderTest {
         assertEquals("Chunky pregen has not logged progress for 30 minutes.", msg(a, "issue.pregen.chunky-stall"));
         JsonObject p = build("{\"flags\":{\"java_running\":true},\"minecraft\":{},\"optional\":{\"chunky_pregen\":"
                 + "{\"hours_since_last\":2.25,\"pregen_active\":false,\"pregen_paused\":true,\"last\":{\"quote\":\"x\"}}}}");
-        assertEquals("Chunky pregen last logged 2.3h ago — may be paused or stalled.", msg(p, "issue.pregen.chunky-stall"));
+        assertEquals("Chunky pregen last logged 2.3h ago. It may be paused or stalled.", msg(p, "issue.pregen.chunky-stall"));
     }
 
     @Test
@@ -518,24 +518,24 @@ class FactsBuilderTest {
         JsonObject f = build("{\"flags\":{\"java_running\":true},\"minecraft\":{\"worst_tick_lag_ms\":7000.0},"
                 + "\"system\":{\"host_cpu_pct_now\":98.0},\"optional\":{\"chunky_pregen\":"
                 + "{\"hours_since_last\":0.01,\"pregen_active\":true,\"chunk_gen_failures\":4,\"last\":{\"rate\":9.0}}}}");
-        assertEquals("Chunky pregen active during high load (CPU 98%, tick lag 7000ms) — consider pausing.",
+        assertEquals("Chunky pregen active during high load (CPU 98%, tick lag 7000ms). Consider pausing.",
                 msg(f, "issue.pregen.chunky-throttle"));
         assertEquals("4 chunk generation failures logged during Chunky pregen.", msg(f, "issue.pregen.chunk-errors"));
         JsonObject lag = build("{\"flags\":{\"java_running\":true},\"minecraft\":{\"worst_tick_lag_ms\":7000.0},"
                 + "\"optional\":{\"chunky_pregen\":{\"hours_since_last\":0.01,\"pregen_active\":true,\"last\":{\"rate\":9.0}}}}");
-        assertEquals("Chunky pregen active during high load (tick lag 7000ms) — consider pausing.",
+        assertEquals("Chunky pregen active during high load (tick lag 7000ms). Consider pausing.",
                 msg(lag, "issue.pregen.chunky-throttle"));
     }
 
-    // ------------------------------------------------------------------ reboot message
+    // reboot message
 
     @Test
     void rebootMessages() throws Exception {
         Method m = FactsBuilder.class.getDeclaredMethod("buildRebootIssueMessage", String.class, String.class);
         m.setAccessible(true);
         assertEquals("Machine rebooted at 10:00", m.invoke(null, "10:00", ""));
-        assertEquals("Machine rebooted at 10:00 — kernel boot", m.invoke(null, "10:00", "kernel boot"));
-        assertEquals("System reboot recorded during lookback window — kernel boot", m.invoke(null, "", "kernel boot"));
+        assertEquals("Machine rebooted at 10:00: kernel boot", m.invoke(null, "10:00", "kernel boot"));
+        assertEquals("System reboot recorded during lookback window: kernel boot", m.invoke(null, "", "kernel boot"));
         assertEquals("System reboot recorded during lookback window.", m.invoke(null, "", ""));
         assertEquals("System reboot recorded during lookback window.", m.invoke(null, null, null));
     }
@@ -544,23 +544,23 @@ class FactsBuilderTest {
     void rebootIssueFromEvent() {
         JsonObject f = build("{\"flags\":{\"java_running\":true},\"minecraft\":{},\"events\":["
                 + "{\"type\":\"reboot\",\"time\":\"2026-07-28T10:00:00Z\",\"detail\":\"kernel boot\"}]}");
-        assertEquals("Machine rebooted at 2026-07-28T10:00:00Z — kernel boot", msg(f, "issue.host.manual-reboot"));
+        assertEquals("Machine rebooted at 2026-07-28T10:00:00Z: kernel boot", msg(f, "issue.host.manual-reboot"));
     }
 
-    // ------------------------------------------------------------------ recommended actions
+    // recommended actions
 
     @Test
     void actionLists() {
         assertEquals(List.of("Start the server from your panel or service manager.",
                 "Check full report for last log lines and crash reports."), actions("issue.server.down"));
         assertEquals(List.of(
-                "Server stopped without a clean 'Stopping server' message — likely crash, hang, or process kill.",
+                "Server stopped without a clean 'Stopping server' message. Likely crash, hang, or process kill.",
                 "Avoid running the server attached to an SSH terminal; use systemd, screen, or tmux.",
                 "Check panel/service logs and kernel OOM entries in the full report."), actions("issue.server.abnormal-stop"));
         assertEquals(List.of("Panel or server process may be tied to an SSH/su session that closed.",
                 "Run Crafty/your panel as a systemd service so disconnects do not kill Minecraft."),
                 actions("issue.session.attach"));
-        assertEquals(List.of("A past su/SSH session kill was recorded in this window — ensure Crafty runs as a service."),
+        assertEquals(List.of("A past su/SSH session kill was recorded in this window. Ensure Crafty runs as a service."),
                 actions("issue.session.attach-historical"));
         assertEquals(List.of("Review JVM heap (-Xmx) and reduce chunk loaders / pregen aggressiveness.",
                 "Check for OutOfMemoryError or kernel OOM lines in the full report."), actions("issue.memory.oom"));
@@ -592,30 +592,30 @@ class FactsBuilderTest {
                 "Expand the volume or move large worlds/backups off the primary disk.",
                 "Check dimension growth on Insights → Storage if the world is the main driver."),
                 actions("issue.disk.fill-projected"));
-        assertEquals(List.of("Available system RAM is low — reduce heap, players, or loaded chunks."), actions("issue.memory.low"));
+        assertEquals(List.of("Available system RAM is low. Reduce heap, players, or loaded chunks."), actions("issue.memory.low"));
         assertEquals(List.of("Check Live → GC health for pause % of wall and heap pressure.",
                 "Heap-bound: raise -Xmx (leave OS headroom) or find a leak; GC-bound: adopt Paper/flags.sh Aikar G1 flags (Xms=Xmx) or fix ≥12G overrides.",
                 "Confirm with /spark gcmonitor; do not throw RAM at single-thread/mod lag."), actions("issue.gc.pressure"));
-        assertEquals(List.of("Server logged 'Can't keep up' warnings — reduce MSPT load, factories, or view distance."),
+        assertEquals(List.of("Server logged 'Can't keep up' warnings. Reduce MSPT load, factories, or view distance."),
                 actions("issue.lag.cant-keep-up"));
         assertEquals(List.of("Run a Spark profile while the server is slow to see what is using the time. If it stays slow, lower the simulation distance or the number of loaded chunks."),
                 actions("issue.lag.mspt-now"));
-        assertEquals(List.of("TPS is below 20 — investigate tick time (MSPT), entity counts, and chunk loaders."),
+        assertEquals(List.of("TPS is below 20. Investigate tick time (MSPT), entity counts, and chunk loaders."),
                 actions("issue.lag.tps-low"));
-        assertEquals(List.of("Consider: dh pregen stop minecraft:overworld — high CPU or tick lag during DH pregen.",
+        assertEquals(List.of("Consider: dh pregen stop minecraft:overworld (high CPU or tick lag during DH pregen).",
                 "Resume pregen when load drops: dh pregen start minecraft:overworld"), actions("issue.pregen.dh-throttle"));
         assertEquals(List.of("Nothing has been written to latest.log for a while. If nobody is online this is normal. If players say the server is frozen, check whether the Java process uses CPU, and try /spark tps or a console command."),
                 actions("issue.log.stale"));
-        assertEquals(List.of("Management panel is not running — restart the panel service before using the web UI."),
+        assertEquals(List.of("Management panel is not running. Restart the panel service before using the web UI."),
                 actions("issue.panel.down"));
         assertEquals(List.of("The machine restarted during this period. If you did not plan it, check for power loss or automatic updates, and make sure the server starts on boot."), actions("issue.host.manual-reboot"));
-        assertEquals(List.of("DH pregen has not logged progress recently — run /dh pregen status in console."),
+        assertEquals(List.of("DH pregen has not logged progress recently. Run /dh pregen status in console."),
                 actions("issue.pregen.dh-stall"));
         assertEquals(List.of("Run /dh pregen status in console to confirm progress and resume if needed."),
                 actions("DH_PREGEN_INFO"));
         assertEquals(List.of("Run /chunky progress. If it is paused, run /chunky continue. If it stays stuck, stop the server cleanly, then start it and continue."),
                 actions("issue.pregen.chunky-stall"));
-        assertEquals(List.of("Chunky generation rate is low — check CPU, mods, and chunk errors in logs."),
+        assertEquals(List.of("Chunky generation rate is low. Check CPU, mods, and chunk errors in logs."),
                 actions("issue.pregen.chunky-degraded"));
         assertEquals(List.of("Consider /chunky pause while tick lag or CPU is high, then continue when load drops."),
                 actions("issue.pregen.chunky-throttle"));
@@ -641,12 +641,12 @@ class FactsBuilderTest {
         assertEquals(31, ids.size());
     }
 
-    // ------------------------------------------------------------------ R15b task 11: rule ids only
+    // Rule ids only
 
-    /** The one Java-only key {@code actions()} still answers: it has no rule (R11 D14, R15b D10). */
+    /** The one Java-only key {@code actions()} still answers: it has no rule. */
     private static final String NON_RULE_KEY = "DH_PREGEN_INFO";
 
-    /** Each old upper-case id that had an action list before R15b task 11, and the report rule id that replaced it. */
+    /** Each old upper-case id that had an action list before the report rules took over, and the report rule id that replaced it. */
     private static Map<String, String> headActionIds() {
         Map<String, String> m = new LinkedHashMap<>();
         for (String old : List.of("SERVER_DOWN", "ABNORMAL_STOP", "SESSION_ATTACH", "SESSION_ATTACH_HISTORICAL",

@@ -10,7 +10,7 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R41: the CLI builders end in ReportConfig, which clamps LOOKBACK_HOURS to 1..720 like the running mod does. */
+/** The CLI builders end in ReportConfig, which clamps LOOKBACK_HOURS to 1..720 like the running mod does. */
 /** The DR builder passes LOOKBACK_MINUTES, not hours, so the hours clamp is exercised on the headless path only. */
 class ReportConfigClampTest {
 

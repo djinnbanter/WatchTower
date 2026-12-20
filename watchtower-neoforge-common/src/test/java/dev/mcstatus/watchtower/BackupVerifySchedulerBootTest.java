@@ -32,7 +32,7 @@ class BackupVerifySchedulerBootTest {
 
     @Test
     void aJobStartedAfterBootIsNotSettled() throws Exception {
-        // RC A8 (tidy-up L322): a test restore started just after bind must not be marked interrupted by the boot settle.
+        // A test restore started just after bind must not be marked interrupted by the boot settle.
         Path state = temp.resolve("watchtower").resolve("state.json");
         Files.createDirectories(state.getParent());
         java.time.Instant boot = java.time.Instant.now().minusSeconds(5);
@@ -46,7 +46,7 @@ class BackupVerifySchedulerBootTest {
     @Test
     @org.junit.jupiter.api.Timeout(60)
     void settleHoldsTheStateLockFromReadToWrite() throws Exception {
-        // RC A8 review: a restore written between the settle's read and its write was overwritten. The settle
+        // A restore written between the settle's read and its write was overwritten. The settle
         // must take the state-file lock before it reads, so a writer holding that lock keeps the settle waiting.
         Path state = temp.resolve("watchtower").resolve("state.json");
         Files.createDirectories(state.getParent());
@@ -99,13 +99,13 @@ class BackupVerifySchedulerBootTest {
 
     @Test
     void bindSettlesOnTheSchedulersOwnThreadNotTheCaller() throws Exception {
-        // R49 T4a: named rewrite. The sleep-and-poll loop and the source pin are replaced by a test Jobs: the settle
+        // Named rewrite. The sleep-and-poll loop and the source pin are replaced by a test Jobs: the settle
         // is queued as a job by bind (so it has not run on the caller when bind returns) and runs on runAll().
         Path state = WatchtowerPaths.statePath(new ModMutateRunnerTest.FakeServer(temp));
         Files.createDirectories(state.getParent());
         StateManager.setBackupTestRestore(state, BackupTestRestore.newJob("j2", "b.zip", "d"));
         dev.mcstatus.watchtower.runtime.TestJobExecutors exec = new dev.mcstatus.watchtower.runtime.TestJobExecutors();
-        // T4c fix round 1 (D12 item 5): boot is one second after the saved job started, on a fixed clock. With the
+        // Boot is one second after the saved job started, on a fixed clock. With the
         // system clock the two instants could be equal, and a job "started at or after boot" is rightly left alone.
         java.time.Instant started = java.time.Instant.parse(
                 StateManager.getBackupTestRestore(state).get("started_at").getAsString());

@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R66 live path (maintainer ruling 24 Nov): a running server never builds a report, so the crash scan itself must
+ * A running server never builds a report, so the crash scan itself must
  * put the matched rule's plain sentence ({@code rule_summary}) and the {@code ticking} object on the saved crash
  * row. Both storage engines keep the row the same, and the grouped member the Desk reads carries both.
  *

@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R51 T4: what the server tick hands to storage is a queue push. It never runs SQL and never waits. */
+/** What the server tick hands to storage is a queue push. It never runs SQL and never waits. */
 class TickNoJdbcTest {
 
     @TempDir

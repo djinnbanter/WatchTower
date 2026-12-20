@@ -161,7 +161,7 @@ class OpsCacheWriterBumpTest {
         assertBumpedOnce(store);
     }
 
-    // ---------------------------------------------------------------- scan, ledger and reconcile writers
+    // scan, ledger and reconcile writers
 
     private Path missingRollups() {
         return tmp.resolve("no-rollups.json");
@@ -286,7 +286,7 @@ class OpsCacheWriterBumpTest {
     }
 
     /**
-     * RC A6 L459: a quiet pass (no new log lines) still read the log, so it stamps live_scanned_at. Without it a
+     * A quiet pass (no new log lines) still read the log, so it stamps live_scanned_at. Without it a
      * clean boot waits for the next noisy line before it may close a mod-load error.
      */
     @Test
@@ -306,7 +306,7 @@ class OpsCacheWriterBumpTest {
         assertNeverBumps(store);
     }
 
-    /** R11 T10: a mod error seen again on a later scan moves last_seen_epoch, so the clean-boot check can tell it is newer. */
+    /** A mod error seen again on a later scan moves last_seen_epoch, so the clean-boot check can tell it is newer. */
     @Test
     void aRepeatedModErrorRefreshesItsLastSeen() throws IOException {
         InMemoryOpsStore store = new InMemoryOpsStore();

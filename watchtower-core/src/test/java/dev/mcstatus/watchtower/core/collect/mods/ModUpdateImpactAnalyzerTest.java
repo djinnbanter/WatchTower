@@ -334,7 +334,7 @@ class ModUpdateImpactAnalyzerTest {
                 null, null, null, null, null, null, deps);
     }
 
-    // ---- A6: reason code, labels, checks ----
+    // Reason code, labels, checks
 
     private static JsonObject enrichOne(JsonArray mods, String modId, String candidate,
                                         ModrinthLookupService.SideInfo info) {
@@ -477,7 +477,7 @@ class ModUpdateImpactAnalyzerTest {
         assertTrue(out.has("confidence_why"));
     }
 
-    // ---- Stage 2.2: cached TOML requirements & exact Modrinth version_id dependencies ----
+    // Cached TOML requirements & exact Modrinth version_id dependencies
 
     @Test
     void cachedTomlRequirementGroupsModWithAvailableLibraryUpdateAsUpdateTogether() {

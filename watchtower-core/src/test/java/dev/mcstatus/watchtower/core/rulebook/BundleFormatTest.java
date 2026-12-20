@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.Test;
 
-/** Ruling D9: bundles carry {@code "format": 1}; no format reads as 1; a higher format is refused. */
+/** Bundles carry {@code "format": 1}; no format reads as 1; a higher format is refused. */
 class BundleFormatTest {
 
     private static final String RULE = "{ \"file\": \"rules/issue/lag/mspt-high.yaml\", \"rule\": {"

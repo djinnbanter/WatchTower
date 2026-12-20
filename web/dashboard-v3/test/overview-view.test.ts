@@ -206,7 +206,7 @@ test('the Overview TPS fallbacks are 18 and 16 when the limits route is missing 
   assert.equal(Q6_DEFAULT['limit.band.tps.danger'], 16);
 });
 
-// Task 4.1: "This week" reads one source.
+// "This week" reads one source.
 const series = (values: number[], start = '2026-12-09') =>
   values.map((v, i) => {
     const d = new Date(Date.parse(`${start}T00:00:00Z`) + i * 86_400_000).toISOString().slice(0, 10);

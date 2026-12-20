@@ -92,7 +92,7 @@ abstract class Cond {
     /** True when the tree has a {@code present} test, the only test that can be true on a missing fact. */
     abstract boolean hasPresent();
 
-    // ------------------------------------------------------------------ parse
+    // Parse
 
     static Cond parse(Node n, int depth) {
         return parse(n, depth, null);
@@ -172,7 +172,7 @@ abstract class Cond {
         }
     }
 
-    // ------------------------------------------------------------------ combinators
+    // Combinators
 
     static final class All extends Cond {
         final List<Cond> items;
@@ -257,7 +257,7 @@ abstract class Cond {
         @Override boolean hasPresent() { return inner.hasPresent(); }
     }
 
-    // ------------------------------------------------------------------ mod tests
+    // Mod tests
 
     static final class ModInstalled extends Cond {
         final List<String> ids;
@@ -318,7 +318,7 @@ abstract class Cond {
         @Override boolean hasPresent() { return false; }
     }
 
-    // ------------------------------------------------------------------ fact leaf
+    // Fact leaf
 
     /** A value in a rule: a literal, {limit}, {limit, times} or {list}. */
     private record Operand(Object literal, String limit, Double times, String list) {
@@ -594,7 +594,7 @@ abstract class Cond {
         }
     }
 
-    // ------------------------------------------------------------------ leaf helpers
+    // Leaf helpers
 
     private static boolean equalsValue(Object fv, Object o) {
         if (o == null) {

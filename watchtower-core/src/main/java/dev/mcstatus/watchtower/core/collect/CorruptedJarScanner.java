@@ -18,7 +18,7 @@ import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 
 /**
- * CA-21 corrupted jar detection — log patterns + optional top-level zip walk.
+ * Corrupted jar detection — log patterns + optional top-level zip walk.
  */
 public final class CorruptedJarScanner {
 

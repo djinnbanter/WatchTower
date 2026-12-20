@@ -105,7 +105,7 @@ class StartupProfileScannerTest {
                 "[14Jul2026 11:26:40.000] [main/INFO]: ModLauncher starting: java version 21",
                 "[14Jul2026 11:26:50.000] [main/INFO]: Freezing registries",
                 "[14Jul2026 11:26:51.000] [main/INFO]: Common setup complete via FMLCommonSetupEvent",
-                // No leading MC timestamp — old bug treated line index as epoch → ~1.78e9s
+                // No leading MC timestamp: old bug treated line index as epoch → ~1.78e9s
                 "Couldn't parse element ResourceKey[minecraft:loot_table / foo]",
                 "[14Jul2026 11:27:00.000] [Server thread/INFO]: Starting Minecraft server on *:25565",
                 "[14Jul2026 11:27:08.000] [Server thread/INFO]: Done (28.3s)! For help, type \"help\""

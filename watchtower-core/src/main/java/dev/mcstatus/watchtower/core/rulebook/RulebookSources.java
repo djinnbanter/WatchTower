@@ -41,14 +41,14 @@ public final class RulebookSources {
 
     private RulebookSources() {}
 
-    // ------------------------------------------------------------------ load
+    // Load
 
     public static LoadedSources load(Path serverDir, InputStream builtinBundle) {
         return load(serverDir, builtinBundle, null);
     }
 
     /**
-     * Same, and checks the official copy's WatchTower range against {@code jarVersion} (ruling D9, D18). A null or
+     * Same, and checks the official copy's WatchTower range against {@code jarVersion}. A null or
      * blank version skips that check, as before.
      */
     public static LoadedSources load(Path serverDir, InputStream builtinBundle, String jarVersion) {
@@ -57,7 +57,7 @@ public final class RulebookSources {
 
     /**
      * Same, and checks the official copy against its {@code .sig} with {@code publicKeys}, the download's keys and
-     * verify code (R15 T13, RC L406, ruling D19). A missing or bad signature, or null or empty keys, refuses the
+     * verify code. A missing or bad signature, or null or empty keys, refuses the
      * copy: the built-in book runs and the official source carries the download's signature error. Production
      * passes {@link RulebookKeys#fromClasspath()}.
      */
@@ -103,7 +103,7 @@ public final class RulebookSources {
             return failed(OFFICIAL_FILE, "The official rulebook copy could not be read.");
         }
         // Same keys and verify code as the download (RulebookUpdate.verified), on the bytes that are then loaded.
-        // No keys never means "skip": the copy is refused (D19).
+        // No keys never means "skip": the copy is refused.
         if (checkSignature && !signed(file, gz, publicKeys)) {
             return failed(OFFICIAL_FILE, badSignature());
         }
@@ -113,7 +113,7 @@ public final class RulebookSources {
         } catch (RuntimeException e) {
             return failed(OFFICIAL_FILE, "The official rulebook copy could not be read.");
         }
-        // Same range check as the download (RulebookUpdate.check), on every load (D9). No version known: skip (D18).
+        // Same range check as the download (RulebookUpdate.check), on every load. No version known: skip.
         String refused = rangeRefusal(loaded.book(), jarVersion);
         return refused == null ? loaded : failed(OFFICIAL_FILE, refused);
     }
@@ -138,7 +138,7 @@ public final class RulebookSources {
     /**
      * Why {@code book} cannot run on WatchTower {@code jarVersion}, or null when it can. Same rules as the download:
      * below {@code min_watchtower}, above {@code max_watchtower}, or not comparable with either bound is refused. A
-     * null or blank version is not checked (R15 D18). The CLI calls it on the bytes it verified.
+     * null or blank version is not checked. The CLI calls it on the bytes it verified.
      */
     public static String rangeRefusal(Rulebook book, String jarVersion) {
         if (book == null || jarVersion == null || jarVersion.isBlank()) {
@@ -173,7 +173,7 @@ public final class RulebookSources {
         return new Rulebook("", "", List.of(), Map.of(), Map.of(), Map.of(), Set.of());
     }
 
-    // ------------------------------------------------------------------ rebuild
+    // Rebuild
 
     /** State section the switches live in. */
     static final String SWITCHES_SECTION = "rulebook_switches";
@@ -218,15 +218,15 @@ public final class RulebookSources {
         return replacesOf(loaded, includeOfficial, java.time.Clock.systemUTC());
     }
 
-    /** Same, on {@code clock}'s date (ruling D31). Production passes {@code Clock.systemUTC()}. */
+    /** Same, on {@code clock}'s date. Production passes {@code Clock.systemUTC()}. */
     public static Map<String, String> replacesOf(LoadedSources loaded, boolean includeOfficial,
                                                 java.time.Clock clock) {
         return replacesOf(loaded, includeOfficial, java.time.LocalDate.now(clock));
     }
 
     /**
-     * Same, on the given day. A book's renames stop once its aliases have expired (ruling D14,
-     * {@link RuleIdMigration#aliasesExpired}); its rules still count as live ids.
+     * Same, on the given day. A book's renames stop once its aliases have expired
+     * ({@link RuleIdMigration#aliasesExpired}); its rules still count as live ids.
      */
     public static Map<String, String> replacesOf(LoadedSources loaded, boolean includeOfficial,
                                                 java.time.LocalDate today) {
@@ -277,7 +277,7 @@ public final class RulebookSources {
         }
     }
 
-    // ------------------------------------------------------------------ merge
+    // Merge
 
     public static Rulebook merge(Rulebook builtin, Rulebook official, Switches switches) {
         return merge(builtin, official, switches, Map.of());
@@ -286,7 +286,7 @@ public final class RulebookSources {
     /**
      * Built-in first, an official rule with the same id replaces it. Then rules
      * marked {@code disabled} and rules the admin switched off are dropped. {@code conf} is accepted for
-     * group switches (sprint R11) and is not read yet. Limits, lists and text merge by name in the same
+     * group switches and is not read yet. Limits, lists and text merge by name in the same
      * order: the last source that has the name wins, and the source maps record which one that was. An entry
      * with metadata replaces the whole entry; a limit with no metadata keeps the earlier conf key, display flag
      * and range and takes only the new value, which must fit that range (else the earlier value stays).
@@ -308,7 +308,7 @@ public final class RulebookSources {
                 kept.add(r);
             }
         }
-        // Priority high to low, then id. R0 3.6 puts specificity between the two; R3 does not compute it.
+        // Priority high to low, then id. Specificity would sit between the two, but it is not computed.
         kept.sort(Comparator.comparingInt(Rule::priority).reversed().thenComparing(Rule::id));
         Set<String> read = new LinkedHashSet<>();
         kept.forEach(r -> read.addAll(r.factsRead()));
@@ -406,7 +406,7 @@ public final class RulebookSources {
                 defs, limitSources, listSources, textSources, textArgs, catalogue);
     }
 
-    // ------------------------------------------------------------------ listing
+    // Listing
 
     /**
      * Every rule from both sources after replacement, including switched-off ones, plus the rules a
@@ -494,7 +494,7 @@ public final class RulebookSources {
         return rows;
     }
 
-    // ------------------------------------------------------------------ manifest
+    // Manifest
 
     /**
      * What a support pack or recovery bundle says about the rulebook this server ran.

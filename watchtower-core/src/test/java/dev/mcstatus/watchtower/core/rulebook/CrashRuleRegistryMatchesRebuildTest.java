@@ -33,7 +33,7 @@ class CrashRuleRegistryMatchesRebuildTest {
     @TempDir
     Path server;
 
-    /** Test keys the planted official copy is signed with; the registry checks the copy against them (D30). */
+    /** Test keys the planted official copy is signed with; the registry checks the copy against them. */
     private static final KeyPair PAIR = newPair();
     private static final List<byte[]> KEYS = rawPublicKey(PAIR);
 

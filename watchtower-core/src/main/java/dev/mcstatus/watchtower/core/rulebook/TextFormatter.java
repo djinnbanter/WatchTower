@@ -115,7 +115,7 @@ public final class TextFormatter {
         return found;
     }
 
-    // ------------------------------------------------------------------ one placeholder
+    // One placeholder
 
     private static String render(String name, String spec, Object v, List<Diagnostic> out) {
         if (v == null) {
@@ -161,7 +161,7 @@ public final class TextFormatter {
         return UNKNOWN;
     }
 
-    // ------------------------------------------------------------------ values
+    // Values
 
     private static String plain(Object v) {
         if (v instanceof String s) {

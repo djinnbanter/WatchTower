@@ -57,7 +57,7 @@ test('checks array items and a root array', () => {
   assert.deepEqual(checkAgainstShape({}, s, []), ['type: (root) is object, shape says array']);
 });
 
-// R65 T13: v2's check also reports a list or object the jar sample recorded empty ('unrecorded'). v2 tolerates those
+// v2's check also reports a list or object the jar sample recorded empty ('unrecorded'). v2 tolerates those
 // through contracts/wire/preview-allow.json; v3 reads the same list through the same loader and drops only the
 // 'unrecorded:' lines an entry covers for that route. Every other line stays.
 // The jar sample never recorded an ack, so the shape cannot check the entries. preview-allow.json is the wire contract (not edited here); this one entry covers the mock's seeded acks.

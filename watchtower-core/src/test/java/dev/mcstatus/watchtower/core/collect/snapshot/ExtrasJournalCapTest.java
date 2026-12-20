@@ -15,7 +15,7 @@ import java.util.logging.Logger;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R50 final review M7 and D23: a journalctl read that hits the byte cap is reported once. */
+/** A journalctl read that hits the byte cap is reported once. */
 class ExtrasJournalCapTest {
 
     private final List<String> logged = new ArrayList<>();

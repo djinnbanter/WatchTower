@@ -32,7 +32,7 @@ test('still gives advice when no parent is installed', () => {
   assert.equal(rec.parent_mod, undefined);
 });
 
-// LL2 #1: a boot-only version mismatch alone is info, not a failed mod. (The DR viewer has no blocking field.)
+// A boot-only version mismatch alone is info, not a failed mod. (The DR viewer has no blocking field.)
 test('a boot-only version mismatch alone is info and not severe', () => {
   const alone = { mod_id: 'pride', total: 1, boot_only: true, by_category: { mod_version_mismatch: 1 } };
   const res = analyzeModIssues({ mod_log_errors: [alone] }, undefined, book);
@@ -40,14 +40,14 @@ test('a boot-only version mismatch alone is info and not severe', () => {
   assert.equal(res.severeIssues.length, 0);
 });
 
-// LL4 #2: the line alone carries no action and no remove-the-mod steps. Twin of AccessTransformerQuietTest.
+// The line alone carries no action and no remove-the-mod steps. Twin of AccessTransformerQuietTest.
 test('a version mismatch alone has no action and quiet steps, and says it keeps loading', () => {
   for (const bootOnly of [false, true]) {
     const alone = { mod_id: 'examplemod', total: 1, boot_only: bootOnly, by_category: { mod_version_mismatch: 1 } };
     const rec = analyzeModIssues({ mod_log_errors: [alone] }, undefined, book).recommendations[0];
     assert.equal(rec.action, undefined, JSON.stringify(rec));
     assert.equal(rec.action_detail, undefined);
-    // LL4 task 14: the steps of the issue row.
+    // The steps of the issue row.
     assert.deepEqual(rec.fix_steps, ['If the server runs and nothing is missing in play, you do not have to do anything.',
       'Do not remove examplemod because of this line.', 'If examplemod fails later, tell its author.']);
     assert.equal(rec.severity, 'info');
@@ -63,13 +63,13 @@ test('a version mismatch with other errors from the same mod needs a look and sa
   assert.equal(rec.action_needed, true);
   assert.doesNotMatch(JSON.stringify(rec), /[Rr]emove/);
   const failed = { mod_id: 'examplemod', total: 4, by_category: { mod_version_mismatch: 1, mod_load_failed: 3 } };
-  // LL4 task 14: a failed load stays severe; the line does not say that an update is the fix.
+  // A failed load stays severe; the line does not say that an update is the fix.
   const res = analyzeModIssues({ mod_log_errors: [failed] }, undefined, book);
   assert.equal(res.recommendations[0].action, undefined);
   assert.equal(res.severeIssues.length, 1);
 });
 
-// LL4 #2 at boot: the DR startup scan treats the access transformer line as quiet.
+// The DR startup scan treats the access transformer line as quiet.
 import { scanStartupProfile } from './startupProfileScanner.js';
 
 const AT_BOOT = '[12:00:01] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod examplemod does not exist!';

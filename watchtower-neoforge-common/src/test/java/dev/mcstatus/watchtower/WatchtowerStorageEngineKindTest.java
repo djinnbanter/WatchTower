@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5-0 (D29, review I1): the real boot path, {@link WatchtowerStorage#open}, sets the handle's engine kind on
+ * The real boot path, {@link WatchtowerStorage#open}, sets the handle's engine kind on
  * every route, so a caller that asks the handle gets the truth. {@link ServerContext#storage()} reports the same.
  */
 class WatchtowerStorageEngineKindTest {
@@ -60,7 +60,7 @@ class WatchtowerStorageEngineKindTest {
         assertKind(StorageHandle.Engine.MEMORY);
     }
 
-    /** R65 T10 (REP-02): the kind is SQLITE before the first slot is bound, so an early reader throws, not builds JSON. */
+    /** The kind is SQLITE before the first slot is bound, so an early reader throws, not builds JSON. */
     @Test
     void openSetsSqliteBeforeTheFirstBind() throws Exception {
         ImportBootKit.conf(server, "STORAGE_ENGINE=sqlite\n");

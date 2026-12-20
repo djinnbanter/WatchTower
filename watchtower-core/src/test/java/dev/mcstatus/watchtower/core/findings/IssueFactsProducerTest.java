@@ -26,7 +26,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R11 T5: the server facts the issue rules read from the ops cache. */
+/** The server facts the issue rules read from the ops cache. */
 class IssueFactsProducerTest {
 
     private static final FactCatalogue CAT = FactCatalogue.builtin();
@@ -46,7 +46,7 @@ class IssueFactsProducerTest {
         assertTrue(f.get(name).isEmpty(), name + " should be absent");
     }
 
-    // ---- log gap
+    // log gap
 
     @Test
     void logGapMinutesComesFromTheLogStaleBlock() {
@@ -86,7 +86,7 @@ class IssueFactsProducerTest {
         absent(b.build(), "log.gap_minutes");
     }
 
-    /** L462: the stale-log row says what to do, with the report's own sentence, byte for byte. */
+    /** The stale-log row says what to do, with the report's own sentence, byte for byte. */
     @Test
     void logStaleHasFixStep() {
         RulebookService builtin = RulebookService.builtin();
@@ -105,7 +105,7 @@ class IssueFactsProducerTest {
         assertEquals(List.of(step), rows.getFirst().text().fixSteps(), "the live row's fix steps");
     }
 
-    // ---- disk
+    // disk
 
     @Test
     void diskJumpActive() {
@@ -147,12 +147,12 @@ class IssueFactsProducerTest {
 
     @Test
     void systemDiskUsePctKeepsItsMeaning() {
-        // It still reads the disk-jump block, as it did before R11. It is not the report value.
+        // It still reads the disk-jump block. It is not the report value.
         Facts f = facts("{\"disk_jump\":{\"disk_use_pct\":91.0},\"disk_projection\":{\"disk_use_pct\":82.4}}");
         assertEquals(91.0, num(f, "system.disk_use_pct"));
     }
 
-    // ---- the disk-fill cut (R15b spec 5.5): the rule picks the severity, the producer keeps the old fact
+    // the disk-fill cut: the rule picks the severity, the producer keeps the old fact
 
     private static final String FILL_RULE = "issue.disk.fill-projected";
     private static final ServerScope SCOPE = new ServerScope("1.21.1", "neoforge");
@@ -228,7 +228,7 @@ class IssueFactsProducerTest {
         assertEquals(List.of(), readers, "built-in rules that read disk_projection.severity");
     }
 
-    // ---- backup
+    // backup
 
     @Test
     void backupStatusAndAgeFromLastBackup() {
@@ -271,7 +271,7 @@ class IssueFactsProducerTest {
         assertEquals(Boolean.FALSE, with.get("backup.not_found").orElseThrow());
     }
 
-    // ---- lag
+    // lag
 
     private static final String LAG = "{\"lag_issues\":{\"entries\":["
             + "{\"severity\":\"warning\",\"time\":\"2026-11-09T10:00:00Z\",\"title\":\"older warning\",\"resolved\":false},"
@@ -321,7 +321,7 @@ class IssueFactsProducerTest {
         absent(facts("{}"), "lag.incident.last_message");
     }
 
-    // ---- soft hang
+    // soft hang
 
     @Test
     void softHangActive() {
@@ -331,7 +331,7 @@ class IssueFactsProducerTest {
         absent(facts("{}"), "soft_hang.active");
     }
 
-    // ---- what the producer names
+    // what the producer names
 
     @Test
     void producesNamesTheNewFacts() {

@@ -112,7 +112,7 @@ public final class ServerPropertiesAdvisor {
 
     /**
      * Today's advice, frozen. It is the answer of last resort for each row, and the reference a test compares the
-     * rules against. It goes with the Java advisor (R15).
+     * rules against. It goes with the Java advisor.
      */
     static JsonArray frozenAdvise(JsonObject props, HostSignals host) {
         return assemble(props, host, null);
@@ -161,7 +161,7 @@ public final class ServerPropertiesAdvisor {
         return out;
     }
 
-    // ---- the settings-advice verdicts, decided by advice.properties.settings-* rules ----------------
+    // The settings-advice verdicts, decided by advice.properties.settings-* rules
 
     /** The advice family of the settings-advice rows. The startup-audit rows use their own. */
     static final String FAMILY = "properties.settings";
@@ -494,7 +494,7 @@ public final class ServerPropertiesAdvisor {
 
     private static JsonObject adviseSyncChunkWrites(String current) {
         boolean on = parseBool(current, true);
-        // D1 (R24): true is the safe default and is never advised against; false is allowed, with a caution sentence.
+        // True is the safe default and is never advised against; false is allowed, with a caution sentence.
         String recommended = "true";
         String verdict = VERDICT_FINE;
         String detail = on

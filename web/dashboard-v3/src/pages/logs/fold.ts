@@ -75,7 +75,7 @@ export type DisplayItem =
     };
 
 /**
- * Exact repeats only (maintainer, 15 Dec 2026): same level, logger and message. Time and thread never count,
+ * Exact repeats only: same level, logger and message. Time and thread never count,
  * so the same line from two threads folds. Similar-shaped lines do not: "Loading mod A" and "Loading mod B" stay apart.
  */
 function foldKey(r: LogRowView): string {

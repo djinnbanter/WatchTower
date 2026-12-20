@@ -20,7 +20,7 @@ import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R11 T14: a check group switched off in watchtower.conf closes its rows as "check turned off" on the next scan. */
+/** A check group switched off in watchtower.conf closes its rows as "check turned off" on the next scan. */
 class GroupSwitchLifecycleTest {
 
     private static final String OVER = "minecraft:overworld";

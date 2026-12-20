@@ -26,7 +26,7 @@ import static dev.mcstatus.watchtower.core.collect.spark.SparkParser.*;
 import static dev.mcstatus.watchtower.core.collect.spark.SparkReader.*;
 
 /**
- * R53 T5: the parsed model of a Spark profile: method frames, analysed threads and call-tree nodes, the weights
+ * The parsed model of a Spark profile: method frames, analysed threads and call-tree nodes, the weights
  * they carry, and the small number helpers the JSON writers share. Moved out of {@code SparkParser} without a
  * change of behaviour. ({@code SparkParser.ModRollup} stays in the wrapper: the verdict tests reach it by name.)
  */

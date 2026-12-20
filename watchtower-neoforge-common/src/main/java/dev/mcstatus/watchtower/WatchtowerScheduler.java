@@ -49,8 +49,8 @@ public final class WatchtowerScheduler {
     }
 
     /**
-     * Registers this scheduler's world-stop step with {@code jobs} (spec 3.2): a dashboard or command override of the
-     * report schedule belongs to one world and is dropped when it stops. The loader calls this at server start (T4c).
+     * Registers this scheduler's world-stop step with {@code jobs}: a dashboard or command override of the
+     * report schedule belongs to one world and is dropped when it stops. The loader calls this at server start.
      */
     public void bindJobs(Jobs jobs) {
         jobs.onWorldStop("report-schedule-override", this::clearOverride);
@@ -213,7 +213,7 @@ public final class WatchtowerScheduler {
         try {
             retryPersister.accept(retrySlot, retryCount);
         } catch (RuntimeException e) {
-            ModRuntime.logger().warn("[Watchtower] Failed to persist schedule retry count", e);
+            ModRuntime.logger().warn("[WatchTower] Failed to persist schedule retry count", e);
         }
         return true;
     }
@@ -390,7 +390,7 @@ public final class WatchtowerScheduler {
     }
 
     public void sampleNow(ServerContext server) {
-        // Waits for queued snapshot writes and keeps the writer (D4); stop() would end it.
+        // Waits for queued snapshot writes and keeps the writer; stop() would end it.
         WatchtowerDiskWriter.flush(Duration.ofSeconds(10));
         try {
             ServerThreadSaves.run("sample", () -> sampleBlocking(server));

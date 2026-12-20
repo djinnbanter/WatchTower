@@ -14,7 +14,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * R53 T6: the scanners that read a log with a staging object in scope report unreadable bytes as a collection
+ * The scanners that read a log with a staging object in scope report unreadable bytes as a collection
  * warning, once per file, instead of dropping the count. Fixture: samples/collect/bad-bytes.
  */
 class LogReaderStagingTest {
@@ -61,7 +61,7 @@ class LogReaderStagingTest {
     @Test
     void securityWarnsAboutBadBytesInCraftyAuditAndLogs() {
         JsonObject s = staging();
-        // R60 counts only audit lines inside the window. The fixture line is stamped 2026-07-26, so the window
+        // The fixture line is stamped 2026-07-26, so the window
         // starts before it; a null window would mean the last 24 hours and the fixed stamp would fall outside.
         java.time.ZonedDateTime windowStart = java.time.ZonedDateTime.of(2026, 7, 1, 0, 0, 0, 0, java.time.ZoneOffset.UTC);
         JsonObject r = ExtrasCollector.collectSecurity(windowStart, FIX.resolve("crafty/logs/audit.log").toString(),

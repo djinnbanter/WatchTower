@@ -37,7 +37,7 @@ class SparkProfileScanCacheTest {
         SparkProfileScanCache.resetForTests();
     }
 
-    /** R42 review I1: an upload drops the stored list, so the next read lists the new file at once. */
+    /** An upload drops the stored list, so the next read lists the new file at once. */
     @Test
     @Timeout(20)
     void invalidateMakesTheNextReadScanOnTheRequest() throws Exception {

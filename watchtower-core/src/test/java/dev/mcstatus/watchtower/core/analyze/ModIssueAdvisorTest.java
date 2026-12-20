@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Pins the two engine-packaging recommendations word for word (R8 task 14 moved their sentences to rulebook/text/common.yaml). */
+/** Pins the two engine-packaging recommendations word for word (the sentences live in rulebook/text/common.yaml). */
 class ModIssueAdvisorTest {
 
     @Test

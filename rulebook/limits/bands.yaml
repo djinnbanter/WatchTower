@@ -1,4 +1,4 @@
-# Q6 warn and danger bands. Shown on the Desk. Disk bands are inclusive (>=); TPS is inverted (below).
+# Warn and danger bands. Shown on the Desk. Disk bands are inclusive (>=); TPS is inverted (below).
 - name: limit.band.tps.warn
   value: 18
   conf: TPS_WARN

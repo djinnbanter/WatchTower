@@ -1690,7 +1690,7 @@
       "engine": "async",
       "evidence_summary": {
         "do_this_next": "Inspect Overworld chunk -32, -22 first",
-        "what_happened": "Your server was lagging — start with the findings below",
+        "what_happened": "Your server was lagging. Start with the findings below",
         "what_this_cannot_prove": "A profile shows what was busy during the capture. It doesn’t prove the single cause or how much faster the server will get.",
         "why_watchtower_says_this": "About 12.0 TPS (about half speed); typical tick ~82 ms; slow ticks (p95) ~123 ms; worst tick ~592 ms (1 min); worst recent tick ~778 ms (5 min)."
       },
@@ -1698,7 +1698,7 @@
       "key_findings": [
         {
           "confidence": "observed",
-          "detail": "Percentages show how often Spark saw each piece of code on the main Server thread during the capture — not every millisecond of the whole machine.",
+          "detail": "Percentages show how often Spark saw each piece of code on the main Server thread during the capture. They do not cover every millisecond of the whole machine.",
           "evidence": [
             {
               "metric": "mode",
@@ -1886,8 +1886,8 @@
           "id": "spark.entity.composition",
           "kind": "entity_composition",
           "limitations": [
-            "These are counts of what is loaded — not proof they made the server lag.",
-            "Worth checking in-world first — common lag suspects, not a proven tick cost."
+            "These are counts of what is loaded. They do not prove they made the server lag.",
+            "Worth checking in-world first. These are common lag suspects, not a proven tick cost."
           ],
           "rule_id": "spark.entity.composition",
           "severity": "warn",
@@ -1948,7 +1948,7 @@
           "id": "spark.entity.hotspots",
           "kind": "entity_hotspots",
           "limitations": [
-            "A crowded chunk is a clue to check in-world — not proof it made the server lag."
+            "A crowded chunk is a clue to check in-world. It does not prove it made the server lag."
           ],
           "rule_id": "spark.entity.hotspots",
           "severity": "warn",
@@ -1983,7 +1983,7 @@
           "id": "spark.entity.distant-hotspots",
           "kind": "entity_distance",
           "limitations": [
-            "This can mean chunk loaders or leftover loaded areas — the profile cannot prove which.",
+            "This can mean chunk loaders or leftover loaded areas. The profile cannot prove which.",
             "The profile has no chunk-ticket list, so force-loading is not proven."
           ],
           "rule_id": "spark.entity.distant-hotspots",
@@ -2018,7 +2018,7 @@
           "id": "spark.source.own-share.create",
           "kind": "source_share",
           "limitations": [
-            "This shows where time showed up in the sample — not proof this mod alone made the server lag.",
+            "This shows where time showed up in the sample. It does not prove this mod alone made the server lag.",
             "Sampling can miss short bursts or mis-label some code."
           ],
           "mod_id": "create",
@@ -2155,7 +2155,7 @@
           "id": "spark.system.gc-context",
           "kind": "gc_context",
           "limitations": [
-            "Collection count is not pause length — check average pause time if lag feels hitchy."
+            "Collection count is not pause length. Check average pause time if lag feels hitchy."
           ],
           "rule_id": "spark.system.gc-context",
           "severity": "info",
@@ -2163,7 +2163,7 @@
         },
         {
           "confidence": "contextual",
-          "detail": "These settings can add load. Try lowering one of them for a test — not a proven cause by itself.",
+          "detail": "These settings can add load. Try lowering one of them for a test. On its own this is not a proven cause.",
           "evidence": [
             {
               "metric": "view-distance",
@@ -2204,7 +2204,7 @@
           "id": "spark.context.idle-timeout",
           "kind": "config_context",
           "limitations": [
-            "That’s an ops choice — farm fail-safes matter more than the timeout alone."
+            "That’s an ops choice. Farm fail-safes matter more than the timeout alone."
           ],
           "rule_id": "spark.context.idle-timeout",
           "severity": "info",
@@ -2232,7 +2232,7 @@
           "id": "spark.context.entity-broadcast",
           "kind": "config_context",
           "limitations": [
-            "Tracking cost is a secondary clue — not primary proof of tick lag."
+            "Tracking cost is a secondary clue. It is not the main proof of tick lag."
           ],
           "rule_id": "spark.context.entity-broadcast",
           "severity": "info",
@@ -2252,7 +2252,7 @@
           "id": "spark.context.spectators-generate-chunks",
           "kind": "config_context",
           "limitations": [
-            "This is an occasional spike risk — not enough alone to explain long low TPS."
+            "This is an occasional spike risk. It is not enough alone to explain long low TPS."
           ],
           "rule_id": "spark.context.spectators-generate-chunks",
           "severity": "info",
@@ -5701,7 +5701,7 @@
           ],
           "severity": "warn",
           "title": "Inspect Overworld chunk -32, -22 first",
-          "why": "This capture’s busiest chunk is a concrete place to look — clearer than guessing from mod percentages alone."
+          "why": "This capture’s busiest chunk is a concrete place to look. That is clearer than guessing from mod percentages alone."
         },
         {
           "actions": [
@@ -5711,7 +5711,7 @@
           ],
           "category": "mod",
           "confidence": "observed",
-          "detail": "Create shows up in stacks (~8.2% own, ~50% involvement) and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them — a Create config tweak won’t clear a flooded farm.",
+          "detail": "Create shows up in stacks (~8.2% own, ~50% involvement) and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them. A Create config tweak won’t clear a flooded farm.",
           "evidence": [
             {
               "metric": "own_pct",
@@ -5792,7 +5792,7 @@
           ],
           "category": "config",
           "confidence": "contextual",
-          "detail": "This capture used view-distance=20 while ticks looked slow. Try 18 temporarily — that cuts how far chunks stay loaded for players without touching simulation yet.",
+          "detail": "This capture used view-distance=20 while ticks looked slow. Try 18 temporarily. That cuts how far chunks stay loaded for players without touching simulation yet.",
           "evidence": [
             {
               "metric": "view-distance",
@@ -5821,7 +5821,7 @@
       "settings_advice": [
         {
           "band": "6–10",
-          "detail": "MSPT p95 123ms — prefer lowering simulation-distance first. Swap 11% in use — cut distances more aggressively. Suggested view-distance=6 (band 6–10).",
+          "detail": "MSPT p95 123ms. Prefer lowering simulation-distance first. Swap 11% in use. Cut distances more aggressively. Suggested view-distance=6 (band 6–10).",
           "drivers": [
             "mspt",
             "tps",
@@ -5836,7 +5836,7 @@
         },
         {
           "band": "4–8",
-          "detail": "MSPT p95 123ms — prefer lowering simulation-distance first. Swap 11% in use — cut distances more aggressively. Suggested simulation-distance=3 (band 4–8). Keep sim ≤ view.",
+          "detail": "MSPT p95 123ms. Prefer lowering simulation-distance first. Swap 11% in use. Cut distances more aggressively. Suggested simulation-distance=3 (band 4–8). Keep sim ≤ view.",
           "drivers": [
             "mspt",
             "tps",
@@ -5851,7 +5851,7 @@
         },
         {
           "band": "30–60",
-          "detail": "player-idle-timeout=0 never kicks AFK players — they can keep chunks loaded. Consider 30–60 minutes.",
+          "detail": "player-idle-timeout=0 never kicks AFK players. They can keep chunks loaded. Consider 30–60 minutes.",
           "drivers": [
             "players"
           ],
@@ -5925,7 +5925,7 @@
         },
         {
           "band": "true",
-          "detail": "Native transport enabled — fine on Linux.",
+          "detail": "Native transport enabled. Fine on Linux.",
           "drivers": [],
           "key": "use-native-transport",
           "recommended": "true",
@@ -5935,7 +5935,7 @@
         },
         {
           "band": "0–16",
-          "detail": "Spawn protection 0 is an ops choice — not a primary lag lever.",
+          "detail": "Spawn protection 0 is an ops choice. It is not a main lag lever.",
           "drivers": [],
           "key": "spawn-protection",
           "recommended": "0",
@@ -5945,7 +5945,7 @@
         },
         {
           "band": "0",
-          "detail": "Packet rate-limit 0 — leave alone unless you are mitigating connection abuse.",
+          "detail": "Packet rate-limit 0. Leave alone unless you are mitigating connection abuse.",
           "drivers": [],
           "key": "rate-limit",
           "recommended": "0",
@@ -8468,7 +8468,7 @@
       ],
       "verdict": {
         "grade": "critical",
-        "headline": "Your server was lagging — start with the findings below",
+        "headline": "Your server was lagging. Start with the findings below",
         "summary": "TPS 12.0 · typical tick 82 ms · slow ticks (p95) 123 ms · worst tick 778 ms in the last 5 minutes (may have happened before this capture started) · 5 players · 2951 entities"
       },
       "window": {
@@ -8485,7 +8485,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

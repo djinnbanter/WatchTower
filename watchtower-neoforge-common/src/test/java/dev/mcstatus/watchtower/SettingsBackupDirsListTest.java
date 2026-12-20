@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * RC A5 (L328): the settings JSON sends BACKUP_DIRS as a list split the way the jar stores it, so a folder whose name
+ * The settings JSON sends BACKUP_DIRS as a list split the way the jar stores it, so a folder whose name
  * holds a comma reaches the Backups screen as one item. The old {@code backup_dirs} text stays as it was.
  */
 class SettingsBackupDirsListTest {

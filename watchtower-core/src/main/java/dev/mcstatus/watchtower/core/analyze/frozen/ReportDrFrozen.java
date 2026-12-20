@@ -9,7 +9,7 @@ import java.util.Map;
 
 /**
  * Today's Java answer for the three DR bundle report ids ({@link DrCrashLoopAnalyzer}, {@link DrModListDiffAnalyzer}),
- * copied unchanged from the analyzers' old conditions. Asked only when no book could decide an id (R15b spec 5.2):
+ * copied unchanged from the analyzers' old conditions. Asked only when no book could decide an id:
  * two or more restart attempts, or two or more attempts with failure signals, is a {@code critical} crash loop; a
  * failed attempt with no crash report is a {@code warning}; a changed mod set is a {@code warning}, or
  * {@code critical} when an added or updated mod is named in an issue already raised. Any other id, or no hit, is no

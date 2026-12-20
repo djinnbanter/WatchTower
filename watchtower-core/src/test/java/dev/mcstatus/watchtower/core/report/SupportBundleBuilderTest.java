@@ -208,7 +208,7 @@ class SupportComposerV4Test {
         try (ZipFile zip = new ZipFile(result.zipPath().toFile())) {
             String problem = readEntry(zip, "PROBLEM.txt");
             assertTrue(problem.startsWith(
-                    "WatchTower support \u2014 problem report\n===================================\n\n"), problem);
+                    "WatchTower support: problem report\n===================================\n\n"), problem);
             String readme = readEntry(zip, "README.txt");
             assertTrue(readme.startsWith("WatchTower support bundle\n=========================\n\n"), readme);
             assertTrue(readme.contains("\nWatchTower bug: PROBLEM.txt \u2192 environment.json"
@@ -223,7 +223,7 @@ class SupportComposerV4Test {
         Files.createDirectories(watchtower.resolve("logs").getParent());
         Files.createDirectories(serverDir.resolve("logs"));
         Files.writeString(watchtower.resolve("ops-cache.json"), "{\"issues_live\":[]}", StandardCharsets.UTF_8);
-        // 50k lines — ring buffer should only keep tail
+        // 50k lines: ring buffer should only keep tail
         Path log = serverDir.resolve("logs/latest.log");
         StringBuilder sb = new StringBuilder(50_000 * 20);
         for (int i = 0; i < 50_000; i++) {

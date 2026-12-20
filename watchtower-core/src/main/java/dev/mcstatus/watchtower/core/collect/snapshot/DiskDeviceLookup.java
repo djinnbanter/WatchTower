@@ -62,7 +62,7 @@ public final class DiskDeviceLookup {
         boolean isPartition(String path);
     }
 
-    // ------------------------------------------------------------------ parsing
+    // Parsing
 
     public static List<Mount> parseMountInfo(List<String> lines) {
         List<Mount> out = new ArrayList<>();
@@ -132,7 +132,7 @@ public final class DiskDeviceLookup {
         return out;
     }
 
-    // ------------------------------------------------------------------ lookup
+    // Lookup
 
     /** The mount whose mount point is the longest prefix of {@code path}; later lines win a tie. */
     public static Mount mountFor(List<Mount> mounts, String path) {
@@ -264,7 +264,7 @@ public final class DiskDeviceLookup {
         return i > 0 ? path.substring(0, i) : null;
     }
 
-    // ------------------------------------------------------------------ the real host
+    // The real host
 
     /** Reads {@code /sys} for real. */
     public static Sysfs hostSysfs() {

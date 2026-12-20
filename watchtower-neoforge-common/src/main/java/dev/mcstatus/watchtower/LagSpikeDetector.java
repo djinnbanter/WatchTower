@@ -393,7 +393,7 @@ public final class LagSpikeDetector {
                     refreshErr.toString());
         }
 
-        ModRuntime.logger().info("Watchtower auto-captured lag incident {} (MSPT {}, TPS {})",
+        ModRuntime.logger().info("WatchTower auto-captured lag incident {} (MSPT {}, TPS {})",
                 id, String.format(Locale.ROOT, "%.1f", mspt), String.format(Locale.ROOT, "%.1f", tps));
 
         if (shouldScheduleAutoSpark(severity) && config.sparkAutoCaptureOnLag()) {
@@ -482,7 +482,7 @@ public final class LagSpikeDetector {
         return "warning";
     }
 
-    /** The paths and stores one detector pass uses. Package-private so a test can check it follows a rebind (D31). */
+    /** The paths and stores one detector pass uses. Package-private so a test can check it follows a rebind. */
     record PathRefs(
             java.nio.file.Path statePath,
             OpsStore ops,

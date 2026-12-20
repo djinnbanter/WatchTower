@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R52 T3 fix round: streaming, key gaps, quoted JSON, URL/webhook/PEM rules, log-word player names. */
+/** Streaming, key gaps, quoted JSON, URL/webhook/PEM rules, log-word player names. */
 class RedactingWriterFixRoundTest {
 
     private static final String SECRET = "V4lue1234xyz";

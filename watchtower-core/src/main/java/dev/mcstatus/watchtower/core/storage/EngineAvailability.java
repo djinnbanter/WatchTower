@@ -3,7 +3,7 @@ package dev.mcstatus.watchtower.core.storage;
 import dev.mcstatus.watchtower.core.report.engine.ReportEngine;
 
 /**
- * Whether the report engine inside the mod jar loads. It replaces the mod layer's {@code EngineProbe} (R51 D28).
+ * Whether the report engine inside the mod jar loads. It replaces the mod layer's {@code EngineProbe}.
  * The answer is found once and kept. This class logs nothing; the mod layer logs the outcome at boot.
  */
 public final class EngineAvailability {

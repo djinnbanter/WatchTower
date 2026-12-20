@@ -69,9 +69,7 @@ export function pickerFiles(cat: BuiltCatalog, kind?: FileKind): PickFile[] {
 /** The line under the size in the picker. */
 export const ESTIMATE_NOTE = 'An estimate. Plain logs count at about a tenth of their size once zipped; .gz logs count at their own size.';
 
-// ---------------------------------------------------------------------------------------------------------------
 // The draft: what is ticked
-// ---------------------------------------------------------------------------------------------------------------
 
 export type Draft = { selected: string[] };
 
@@ -115,9 +113,7 @@ export function clearShown(d: Draft, shown: readonly PickFile[]): Draft {
   return { ...d, selected: d.selected.filter((k) => !drop.has(k)) };
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // What is shown
-// ---------------------------------------------------------------------------------------------------------------
 
 export type RangeId = 'any' | '24h' | '7d' | 'crash';
 export type SortId = 'newest' | 'oldest' | 'largest' | 'name';
@@ -180,9 +176,7 @@ export function typeChoices(files: readonly PickFile[]): Array<{ id: TypeFilter;
   return out;
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Words and sizes
-// ---------------------------------------------------------------------------------------------------------------
 
 type Kind = FileKind;
 

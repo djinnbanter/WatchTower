@@ -24,12 +24,12 @@ import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 
 /**
- * R65 T1: a route keeps its role and right when the check moves from the handler to the row. The before table is the
+ * A route keeps its role and right when the check moves from the handler to the row. The before table is the
  * live table at 2b636d74 plus the rule each handler enforced itself.
  */
 class RouteAccessTableTest {
 
-    /** The three WIRE-01 rows and the four WIRE-06 rows are the only ones the rulings change. */
+    /** These rows are the only ones that differ from the default access rule. */
     private static final Map<String, String> RULED = Map.of(
             "/api/issues/ack", "CAPABILITY crashes.review",
             "/api/issues/acknowledge-all", "CAPABILITY crashes.review",

@@ -8,7 +8,7 @@ import java.util.Optional;
 
 /**
  * One seam for time. Machine stamps are UTC ISO ({@link #iso}). Text a person reads, and local-time file name
- * stamps, are cut in {@link #displayZone()}, which is the system zone (D-100: no conf key). Date patterns come
+ * stamps, are cut in {@link #displayZone()}, which is the system zone (there is no conf key). Date patterns come
  * from {@link #pattern} so the host locale never changes a name or a number. Log parsing keeps the log's own zone rule.
  */
 public final class Times {

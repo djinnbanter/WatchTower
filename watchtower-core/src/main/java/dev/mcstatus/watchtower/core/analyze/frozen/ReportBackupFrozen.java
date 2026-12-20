@@ -9,14 +9,14 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Today's Java answer for the report's backup rows (R15b task 8): not configured, not found and stale. It is used
+ * Today's Java answer for the report's backup rows: not configured, not found and stale. It is used
  * only when no rulebook can decide an id (a broken or missing book, a time-out, a stall, the budget). The
  * conditions are the ones {@code FactsBuilder} raised these rows with before they moved into rules, read from the
  * report bag. A fact that is absent makes its test false, as it does in a rule.
  *
  * <p>Not found has three branches (no local archive, no external heartbeat, a failed external backup) and stale has
  * three (an old external backup, a stale local backup, no local backup in the last 24 hours). The report keeps one
- * row per id, the first branch's (ruling D27). The 24 hours has no limit key (ruling D25) and stays a literal here
+ * row per id, the first branch's. The 24 hours has no limit key and stays a literal here
  * and in the rule.
  */
 public final class ReportBackupFrozen {

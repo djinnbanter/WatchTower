@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 class SupportPackGradeTest {
 
     /**
-     * R46 (D2): the pack word is Overview's grade. The scorecard says the rollup has a full day of samples, so the
+     * The pack word is Overview's grade. The scorecard says the rollup has a full day of samples, so the
      * words below come from crashes and the other Overview inputs, not from an empty rollup.
      */
     private static String ops(String issues, String crashes) {
@@ -43,7 +43,7 @@ class SupportPackGradeTest {
         check("ok", ops(issue("info"), "{\"entries\":[],\"unreviewed\":0}"));
     }
 
-    /** R46 (D2, F-status: support pack): open issues feed the counts, not the grade word. */
+    /** Open issues feed the counts, not the grade word. */
     @Test
     void warningIssueDoesNotMoveTheWord() {
         check("ok", ops(issue("warning"), "{\"entries\":[],\"unreviewed\":0}"));

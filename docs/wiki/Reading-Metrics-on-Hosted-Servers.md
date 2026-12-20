@@ -50,7 +50,7 @@ Lag issues use the of-plan percentage when a limit is known, whatever mode you p
 
 1. **Java heap** is the room before `OutOfMemoryError` inside the game. It is set by `-Xmx`.
 2. **Container or host RAM** is the limit the host gives your server. It can kill the process before the heap fills.
-3. **Spark heap report** shows which mods hold memory during a profile. It is optional. See [[Using-Spark-with-Watchtower]].
+3. **Spark heap report** shows which mods hold memory during a profile. It is optional. See [[Using-Spark-with-WatchTower]].
 
 ---
 

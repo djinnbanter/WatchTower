@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Mod forensics toolbox (1.0.17 / WT-034): status + L3 scan orchestration.
+ * Mod forensics toolbox: status + L3 scan orchestration.
  * Index builds are on-demand or gated by {@code FORENSICS_INDEX_ON_REPORT} — never on live poll.
  */
 public final class ModForensicsCollector {
@@ -37,7 +37,7 @@ public final class ModForensicsCollector {
     public static final String STATE_IDLE = "idle";
     public static final String STATE_ERROR = "error";
 
-    /** The report rule ids this scan raises (R15b spec 5.3). */
+    /** The report rule ids this scan raises. */
     public static final String CORRUPT_JAR_ID = "issue.mod.corrupt-jar";
     public static final String CONFIG_CORRUPT_ID = "issue.config.corrupt";
     public static final String INDEX_STALE_ID = "issue.mod.index-stale";
@@ -213,7 +213,7 @@ public final class ModForensicsCollector {
      * Same, with the rulebook the report runs ({@code null}: the installed one), its limits ({@code null}: the
      * book's) and the server's scope ({@code null}: unknown). The rules {@code issue.mod.corrupt-jar},
      * {@code issue.config.corrupt} and {@code issue.mod.index-stale} decide whether each kind gives rows and their
-     * severity (R15b spec 5.3, through {@link ReportIssueRules}); the scan still writes one row per hit (ruling D24),
+     * severity (through {@link ReportIssueRules}); the scan still writes one row per hit,
      * with the sentences built here. A local report rule with a new id adds one row with its own summary.
      */
     public static List<JsonObject> apply(

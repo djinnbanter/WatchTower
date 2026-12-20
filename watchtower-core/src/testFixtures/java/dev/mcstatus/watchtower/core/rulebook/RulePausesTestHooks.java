@@ -2,7 +2,7 @@ package dev.mcstatus.watchtower.core.rulebook;
 
 /**
  * Test-only door to the rule pause state. It lives in the test source set, so these names no longer ship in
- * the mod jar. Moved out of {@link RulePauses} (R54 T5).
+ * the mod jar. Moved out of {@link RulePauses}.
  */
 public final class RulePausesTestHooks {
 

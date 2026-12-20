@@ -12,7 +12,7 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** R10 Task 5: one out-of-memory check, one FML banner gate, one mod-load check. */
+/** One out-of-memory check, one FML banner gate, one mod-load check. */
 class CrashSharedChecksTest {
 
     private static final Path MAIN = pick(
@@ -40,7 +40,7 @@ class CrashSharedChecksTest {
         return rows;
     }
 
-    // ---- spec 3.6: one OOM check ----
+    // One OOM check
 
     @Test
     void nativeThreadIsNative() {
@@ -174,7 +174,7 @@ class CrashSharedChecksTest {
         assertFalse(src.contains("blob.contains(\"outofmemory\")"));
     }
 
-    // ---- spec 3.7: one FML banner gate ----
+    // One FML banner gate
 
     @Test
     void crashOptionalDepsIsParsed() {
@@ -201,7 +201,7 @@ class CrashSharedChecksTest {
         assertFalse(optional.has("known_pattern_hits"));
     }
 
-    // ---- spec 3.8: one mod-load check ----
+    // One mod-load check
 
     @Test
     void modLoadOneCheck() throws Exception {
@@ -224,7 +224,7 @@ class CrashSharedChecksTest {
         assertFalse(src.contains("isModLoad("));
     }
 
-    // ---- one fixture, both sides (DR: tools/test-crash-shared-checks.mjs) ----
+    // one fixture, both sides (DR: tools/test-crash-shared-checks.mjs)
 
     private static JsonObject sharedFixture() throws Exception {
         Path dir = Path.of("").toAbsolutePath();

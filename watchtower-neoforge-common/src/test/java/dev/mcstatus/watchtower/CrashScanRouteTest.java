@@ -24,7 +24,7 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-/** R42 review I1: a pressed Scan button answers with the scan it just ran, not the one before. */
+/** A pressed Scan button answers with the scan it just ran, not the one before. */
 class CrashScanRouteTest {
 
     private static final Gson GSON = new Gson();

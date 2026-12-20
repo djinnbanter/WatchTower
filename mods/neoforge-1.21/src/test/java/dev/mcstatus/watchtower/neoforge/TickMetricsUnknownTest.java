@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R53 T4f: before the first tick there is no MSPT. It is not 50. */
+/** Before the first tick there is no MSPT. It is not 50. */
 class TickMetricsUnknownTest {
 
     @Test

@@ -3,11 +3,9 @@ import type { AuthSession } from '../../auth/types';
 import type { GateCheck, GateReply, Identity, PartId, Phase, PresetId, Selection, SupportCatalog } from './types';
 import { VIEW_ONLY_TITLE } from '../mods/view';
 
-// ---------------------------------------------------------------------------------------------------------------
 // Constants. The labels and hints are front end words (the server sends ids only). The limits are the numbers
 // the board draws; the catalog's own budgets (`soft_budget_bytes`, `hard_budget_bytes`) are the pack builder's
 // caps, not Discord's or an inbox's.
-// ---------------------------------------------------------------------------------------------------------------
 
 export const MB = 1024 * 1024;
 export const DISCORD_LIMIT = 10 * MB;
@@ -53,9 +51,7 @@ export const RECORDS_WHAT = 'What WatchTower knows about this server.';
 
 export const COPIED_TOAST = 'Copied a short summary: the pack type, its size, what is in it, the loader and the port.';
 
-// ---------------------------------------------------------------------------------------------------------------
 // The catalog
-// ---------------------------------------------------------------------------------------------------------------
 
 type Options = SupportCatalog['presets'][number]['options'];
 
@@ -125,9 +121,7 @@ export function defaultSelection(cat: BuiltCatalog, id: PresetId): Selection {
   };
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Words and sizes
-// ---------------------------------------------------------------------------------------------------------------
 
 /** Board size words: under 1 MB in whole KB, else MB to one place. */
 export function packSize(bytes: number): string {
@@ -366,9 +360,7 @@ export function sizeMeters(bytes: number, discord = DISCORD_LIMIT, email = EMAIL
   };
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Who may build
-// ---------------------------------------------------------------------------------------------------------------
 
 export type ComposeGate = { state: 'ok' | 'viewer' | 'no_capability'; line?: string; title?: string };
 
@@ -384,9 +376,7 @@ export function composeBlocked(session: Pick<AuthSession, 'role' | 'can_compose_
   return { state: 'ok' };
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // What the request carries
-// ---------------------------------------------------------------------------------------------------------------
 
 /**
  * The body for the quality gate and for compose. Both routes read it with SupportComposeOptions.fromJson
@@ -417,9 +407,7 @@ export function composePayload(cat: BuiltCatalog, id: PresetId, sel: Selection, 
 
 export const qualityGatePayload = (cat: BuiltCatalog, id: PresetId, sel: Selection): Record<string, unknown> => composePayload(cat, id, sel, false);
 
-// ---------------------------------------------------------------------------------------------------------------
 // The check
-// ---------------------------------------------------------------------------------------------------------------
 
 const GATE_HEADS: Record<string, string> = {
   log_present: 'No log in this pack.',
@@ -449,9 +437,7 @@ export function gateWarnings(reply: GateReply | undefined): GateWarning[] {
   return out;
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // The button, the end of the build, the copy
-// ---------------------------------------------------------------------------------------------------------------
 
 export function buildLabel(phase: Phase): string {
   switch (phase) {

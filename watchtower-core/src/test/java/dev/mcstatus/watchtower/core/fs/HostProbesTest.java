@@ -59,7 +59,7 @@ class HostProbesTest {
         // Another Java first in the list must not win.
         assertEquals(100, HostProbes.findJavaPid("300\n100\n", self, parentOf));
         assertEquals(200, HostProbes.findJavaPid("300\n200\n", self, parentOf));
-        // D18: neither is self or a child, so the first PID wins (today's behaviour)
+        // Neither is self or a child, so the first PID wins (today's behaviour)
         assertEquals(300, HostProbes.findJavaPid("300\n400\n", self, parentOf));
         assertNull(HostProbes.findJavaPid("", self, parentOf));
         assertNull(HostProbes.findJavaPid("not a pid\n", self, parentOf));
@@ -92,7 +92,7 @@ class HostProbesTest {
         return new HostProbes(new ProcessRunner(null, fake));
     }
 
-    /** I3: du exits 1 when a file vanished mid-scan but still prints the total. */
+    /** Du exits 1 when a file vanished mid-scan but still prints the total. */
     @Test
     void duToleratesNonZeroExitWhenAsked() {
         HostProbes p = probesRunning("du1");

@@ -54,7 +54,7 @@ class BootModLoadTest {
                 "-- Mod loading issue for: examplemod --")));
     }
 
-    /** RC A6 (maintainer, 12 Nov): the loader's own context class names are not a mod-load failure. */
+    /** The loader's own context class names are not a mod-load failure. */
     @Test
     void modLoadingContextClassAloneDoesNotFailTheBoot() {
         assertEquals("unknown", status(List.of(

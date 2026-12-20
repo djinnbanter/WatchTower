@@ -9,7 +9,7 @@ import dev.mcstatus.watchtower.core.ops.OpsCacheSchema;
 import java.nio.file.Path;
 
 /**
- * Overview's grade rule exactly as {@code ScorecardBuilder.computeGrade} had it before R46 replaced it with
+ * Overview's grade rule exactly as {@code ScorecardBuilder.computeGrade} had it before it was replaced with
  * {@link StatusProjection#of}, frozen here with its English words. It is the fixed point the new rule is held to,
  * so the comparison cannot pass by the two sides being the same code. Do not "fix" it: if the shipped rule is meant
  * to change, change this copy in the same commit and say why. 21 Nov: the last report's health word left the rule
@@ -64,7 +64,7 @@ final class FrozenOverviewRule {
         }
 
         if (rollupEmpty) {
-            // G5-3 (maintainer ruling, 14 Nov): the empty rollup now says why the grade is degraded.
+            // The empty rollup now says why the grade is degraded.
             JsonObject r = new JsonObject();
             r.addProperty("code", "no_rollup_history");
             r.addProperty("severity", "warning");

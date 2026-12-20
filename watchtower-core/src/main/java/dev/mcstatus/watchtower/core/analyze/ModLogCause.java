@@ -22,7 +22,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * LL4 task 14: what a mod-log row says. A recipe or loot table error names the file and often the id that the server
+ * What a mod-log row says. A recipe or loot table error names the file and often the id that the server
  * does not have. Only those ids are kept ({@code data_files}), never the text of the line. The patterns are places of
  * {@code list.log.mod_errors}. DR twin: web/dr-viewer/analyze/modLogCause.js.
  */
@@ -258,7 +258,7 @@ public final class ModLogCause {
         return true;
     }
 
-    // ---------------------------------------------------------------- the files of one row
+    // The files of one row
 
     /** Adds the cause of one line to the files of a row. One file stands once, with the reason that says most. */
     public static void add(JsonObject row, JsonObject cause) {
@@ -318,7 +318,7 @@ public final class ModLogCause {
 
     /**
      * How many data files a row stands for: the files kept, the ones beyond the cap, and never fewer than the data
-     * lines the row counts. A row from before beta.3 has no count of the ones beyond the cap.
+     * lines the row counts. A row saved by an older version has no count of the ones beyond the cap.
      */
     static int fileCount(JsonObject row, int kept) {
         int data = 0;
@@ -563,7 +563,7 @@ public final class ModLogCause {
         return false;
     }
 
-    // ---------------------------------------------------------------- the words
+    // The words
 
     private static List<JsonObject> files(ModErrorCategory category, JsonObject row) {
         List<JsonObject> out = new ArrayList<>();

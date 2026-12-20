@@ -68,7 +68,7 @@ class SchedulerRefreshWiringTest {
                 "OpsPollScheduler.bind registers the conf listener");
     }
 
-    /** R49 T4a: named rewrite. The poll is now a Jobs handle, not a ScheduledFuture; same identity check. */
+    /** Named rewrite. The poll is now a Jobs handle, not a ScheduledFuture; same identity check. */
     @SuppressWarnings("unchecked")
     private static dev.mcstatus.watchtower.runtime.JobHandle pollFuture() throws Exception {
         var field = OpsPollScheduler.class.getDeclaredField("future");

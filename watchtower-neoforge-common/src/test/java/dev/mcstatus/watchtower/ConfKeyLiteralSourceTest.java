@@ -53,7 +53,7 @@ class ConfKeyLiteralSourceTest {
                 walk.filter(p -> p.toString().endsWith(".java")).forEach(files::add);
             }
         }
-        // R41: core ReportConfig names conf keys through ConfKeys too. SERVER_DIR, STATE_FILE and the other names
+        // Core ReportConfig names conf keys through ConfKeys too. SERVER_DIR, STATE_FILE and the other names
         // the builders inject at run time are not conf keys, so they are not in ConfKeys and never match here.
         Path reportConfig = Path.of("../watchtower-core/src/main/java/dev/mcstatus/watchtower/core/report/engine/ReportConfig.java");
         assertTrue(Files.isRegularFile(reportConfig), "core ReportConfig.java not found at " + reportConfig.toAbsolutePath());

@@ -31,7 +31,7 @@ export default function InternetPanel() {
     onError: (e, v) => toast.show({ id: `internet-${v.key}`, text: settingsWriteError(e) }),
   });
 
-  /** The rulebook switch waits for settings: turning it on needs the saved source to pick the right one (P17). */
+  /** The rulebook switch waits for settings: turning it on needs the saved source to pick the right one. */
   const waitForSettings = (key: string) => key === 'RULEBOOK_UPDATES' && !settingsQ.data;
   const view = internetView(session?.role, q.data, q.error);
   if (view.kind === 'owner_only') return <EmptyState title="Internet use is for the owner">{view.text}</EmptyState>;

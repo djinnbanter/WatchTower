@@ -25,7 +25,7 @@ import java.util.zip.GZIPOutputStream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-/** The report reads each log once and still builds both pregen blocks (R64 12b). */
+/** The report reads each log once and still builds both pregen blocks. */
 class StagingBuilderPregenTest {
 
     private static final DateTimeFormatter LOG_TS =

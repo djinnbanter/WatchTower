@@ -327,7 +327,7 @@ class PerformanceInsightEngineTest {
         Files.deleteIfExists(temp);
     }
 
-    // ---- R14 T2: reproduce tests (D23). Red ones are parked with @Disabled naming the fix task. ----
+    // Reproduce tests. Red ones are parked with @Disabled naming the fix task.
 
     private static final Instant R14_T0 = Instant.parse("2026-11-09T10:00:00Z");
     private static final Instant R14_NOW = Instant.parse("2026-11-10T12:00:00Z");
@@ -382,7 +382,7 @@ class PerformanceInsightEngineTest {
             rows.add(r);
         }
         // analyze() reaches other builders that still read mspt_avg directly; call the sticky
-        // builder alone so T6 can turn this green on its own.
+        // builder alone so the fix can turn this green on its own.
         java.lang.reflect.Method m = PerformanceInsightEngine.class.getDeclaredMethod(
                 "buildStickyLagEpisodes", List.class, double.class, LimitResolver.class);
         m.setAccessible(true);

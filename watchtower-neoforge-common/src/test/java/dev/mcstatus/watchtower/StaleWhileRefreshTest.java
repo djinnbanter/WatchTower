@@ -13,10 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The shared stale-while-refresh cache that nine scan caches now sit on (R42 review I1, M1). */
+/** The shared stale-while-refresh cache that nine scan caches now sit on. */
 class StaleWhileRefreshTest {
 
-    // R49 T4a: refreshes queue on a hand-run executor; runQueued() replaces the sleep-and-poll wait.
+    // Refreshes queue on a hand-run executor; runQueued() replaces the sleep-and-poll wait.
     private final java.util.ArrayDeque<Runnable> queued = new java.util.ArrayDeque<>();
     private final TestJobExecutors exec = new TestJobExecutors();
     private final Jobs jobs = JobsTestKit.jobs(exec);
@@ -106,7 +106,7 @@ class StaleWhileRefreshTest {
         cache.get("k", null, () -> "v1");
         StaleWhileRefresh.Result<String> again = cache.get("k", null, () -> "v2");
         assertEquals("v1", again.value());
-        assertFalse(again.refreshing(), "a refused refresh answers not refreshing (D10)");
+        assertFalse(again.refreshing(), "a refused refresh answers not refreshing");
         assertFalse(cache.running("k"), "a rejected refresh must not leave the slot marked running");
     }
 
@@ -117,7 +117,7 @@ class StaleWhileRefreshTest {
         jobs.stopWorld(java.time.Duration.ofSeconds(1));
         StaleWhileRefresh.Result<String> again = cache.get("k", null, () -> "v2");
         assertEquals("v1", again.value());
-        assertFalse(again.refreshing(), "Jobs refused the refresh, so nothing is refreshing (D10)");
+        assertFalse(again.refreshing(), "Jobs refused the refresh, so nothing is refreshing");
         assertFalse(cache.running("k"));
         assertEquals(0, exec.pending());
     }

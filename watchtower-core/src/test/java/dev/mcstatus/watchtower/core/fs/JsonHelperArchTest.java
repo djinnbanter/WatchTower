@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R53 T6: one rule for reading JSON fields. No helper (any modifier) named {@code str}, {@code dbl}, {@code num},
+ * One rule for reading JSON fields. No helper (any modifier) named {@code str}, {@code dbl}, {@code num},
  * {@code bool}, {@code string}, {@code getStr}, {@code getString} or {@code getDouble} that takes a {@code JsonObject}; call
  * {@code core/util/Json}. {@code Json} itself is exempt. {@code RulebookLoader} stays: it decodes strictly on purpose.
  */

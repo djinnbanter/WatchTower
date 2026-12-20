@@ -16,7 +16,7 @@ import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-/** R51 T5c (D31): a detector pass holds its ops store while a disk task is queued, so it holds the handle's view. */
+/** A detector pass holds its ops store while a disk task is queued, so it holds the handle's view. */
 class LagSpikeDetectorRebindTest {
 
     @TempDir

@@ -52,7 +52,7 @@ class ModAndCliFindingsTest {
         JsonObject ops = InstalledRulebook.opsCacheWithFullDisk();
         Instant now = Instant.parse("2026-11-07T12:00:00Z");
 
-        // The copy is signed with this test's key, so the mod boot checks it with that key (R15 T13, D19).
+        // The copy is signed with this test's key, so the mod boot checks it with that key.
         WatchtowerStorage.startRulebook(server, LoggerFactory.getLogger("test"),
                 dev.mcstatus.watchtower.core.rulebook.RulebookService::builtinResourceStream, null,
                 InstalledRulebook.publicKeys(pair));

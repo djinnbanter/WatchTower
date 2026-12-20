@@ -64,7 +64,7 @@ WatchTower will not pause pregeneration for you. The advice is to pause it and l
 ## Where you see it
 
 - **Insights**, **World** view: totals, classifier cards, **CHUNK LOADING FORENSICS** and the entity table. The link **Inspect Dimension in Spark →** opens the profile view.
-- **Issues**: the Active list, by severity. The action is **Open World pressure**.
+- In **Issues**, the Active list is sorted by severity. The action is **Open World pressure**.
 - Issue ids look like `issue.world.item-storm.minecraft-overworld`. A critical row adds `-critical` to the kind for item storms, chunk save backlogs and pregeneration outrunning the disk. Mob spikes and heavy chunk generation have no critical twin. One mute covers both. An old `WORLD_PRESSURE` id in `watchtower.conf` still mutes these rows.
 
 ## Work through a world pressure issue

@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R15b task 20 (R12 D2, spec 5.8): the disk projection says the sentence its winning rule names with
+ * The disk projection says the sentence its winning rule names with
  * {@code text_id}, else today's sentence. The values stay Java's. Only disk moves (ruling D20): gc, ram, launch and
  * properties pick their sentence by number, not by verdict, and stay on Java.
  */
@@ -172,7 +172,7 @@ class AdviceSentenceTest {
     }
 
     /**
-     * D21: the frozen tail, used when no rule gives a usable answer, reads the same limits as the rule path
+     * The frozen tail, used when no rule gives a usable answer, reads the same limits as the rule path
      * ({@code limit.disk.projection_ok_hours}, {@code limit.disk.stable_fill_gb_day}), not its own numbers.
      */
     @Test

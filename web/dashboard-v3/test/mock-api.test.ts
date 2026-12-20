@@ -911,7 +911,7 @@ test('Stage 6 configs and mutate jobs/swap/batch/quarantine/undo enforce capabil
   }
   assert.equal(uState, 'done');
 
-  // Stage 1 preview mock: Supplementaries without Moonlight fails at requirements check, then succeeds when Moonlight is added
+  // Preview mock: Supplementaries without Moonlight fails at requirements check, then succeeds when Moonlight is added
   const reqFail = await send(post('/api/mods/mutate/batch', {
     confirm: true,
     steps: [{ mod_id: 'supplementaries', modrinth_version_id: 'supplementaries-3.1.13' }],

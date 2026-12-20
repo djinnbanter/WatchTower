@@ -35,8 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T10: the Spark source family (own share, involvement, Create presence, log rows, compare card) is decided
- * by the spark.* rules. Q1: every platform-free mod at 8 % or more gets its own row. Create wording is chosen by
+ * The Spark source family (own share, involvement, Create presence, log rows, compare card) is decided
+ * by the spark.* rules. Every platform-free mod at 8 % or more gets its own row. Create wording is chosen by
  * list.spark.create_mods, not by a mod id.
  */
 class SparkSourceRulesTest {
@@ -46,7 +46,7 @@ class SparkSourceRulesTest {
         AdviceRules.install(null);
     }
 
-    // ---- Q1 and the row shape ----------------------------------------------------------------------------
+    // The row shape
 
     @Test
     void createAndOtherModShareOneRule() {
@@ -157,7 +157,7 @@ class SparkSourceRulesTest {
         return row.get("severity").getAsString();
     }
 
-    // ---- the limits and the list reach the rules --------------------------------------------------------------
+    // the limits and the list reach the rules
 
     @Test
     void theOwnShareLimitMovesEveryRowInBothDirections() {
@@ -247,7 +247,7 @@ class SparkSourceRulesTest {
         assertEquals("info", finding(profile, "spark.source.own-share.fourthmod").get("severity").getAsString());
     }
 
-    // ---- odd answers: the rule won, the advisor refused it -----------------------------------------------------
+    // odd answers: the rule won, the advisor refused it
 
     /** One family: how to build the input and run it, and an input where the family fires and one where not. */
     private record Case(String family, String key, java.util.function.Supplier<JsonObject> fires,
@@ -401,7 +401,7 @@ class SparkSourceRulesTest {
         assertEquals(SparkSourceRules.factNames(), keys);
     }
 
-    // ---- helpers -------------------------------------------------------------------------------------------------
+    // helpers
 
     private static void installOdd(Path dir, String family, String verdict, String severity) throws Exception {
         boolean bad = !List.of("critical", "warning", "info").contains(severity);

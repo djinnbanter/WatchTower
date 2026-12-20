@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R51 T5e-2: the handle decides which live metrics store a world gets (D29, D30). */
+/** The handle decides which live metrics store a world gets (D29, D30). */
 class StorageHandleMetricsStoreTest {
 
     @TempDir
@@ -66,7 +66,7 @@ class StorageHandleMetricsStoreTest {
         assertNull(handle.sqliteEngine());
     }
 
-    /** R51 T5e-2 fix round 1 (m4): a SQLite world gets the database metrics store through the handle. */
+    /** A SQLite world gets the database metrics store through the handle. */
     @Test
     void aSqliteWorldGetsTheDatabaseStore() {
         Path server = dir.resolve("sqlite");

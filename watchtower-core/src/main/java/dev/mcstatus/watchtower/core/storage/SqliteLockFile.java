@@ -177,7 +177,7 @@ public final class SqliteLockFile implements AutoCloseable {
         return acquire(lockPath, timing, clock, pause, null).lock();
     }
 
-    /** Like {@link #tryAcquire(Path)}, and a refusal names the holder's PID (D-70). */
+    /** Like {@link #tryAcquire(Path)}, and a refusal names the holder's PID. */
     public static Attempt acquire(Path lockPath, ThreadFactory threads) {
         return acquire(lockPath, Timing.DEFAULT, System::currentTimeMillis, Thread::sleep, threads);
     }

@@ -104,7 +104,7 @@ public final class JoinRejectionSignatures {
                             + "If that mod belongs in the pack, add it to the server instead.");
             case "wrong_version" -> List.of(EXACT_PACK_STEP);
             case "registry" -> List.of(
-                    "Client and server registries disagree — sync the pack (same loader + same mod set).");
+                    "Client and server registries disagree. Sync the pack (same loader and same mod set).");
             case "unknown_pack" -> List.of(EXACT_PACK_STEP);
             default -> List.of();
         };

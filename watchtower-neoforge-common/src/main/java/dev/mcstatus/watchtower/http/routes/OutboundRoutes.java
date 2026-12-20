@@ -35,7 +35,7 @@ import java.util.function.Function;
 import java.util.regex.Pattern;
 
 /**
- * Internet use (R52 T2c): the list of every call the server can make, and the player head proxy. The browser never
+ * Internet use: the list of every call the server can make, and the player head proxy. The browser never
  * contacts crafthead.net; this server does, through {@code Outbound}, only for players it has seen, and keeps the
  * picture for 24 hours. The fetch runs on the dashboard's own request pool, never on the server thread.
  */

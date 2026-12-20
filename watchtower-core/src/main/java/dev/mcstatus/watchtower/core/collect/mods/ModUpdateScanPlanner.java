@@ -69,7 +69,7 @@ public final class ModUpdateScanPlanner {
             }
         }
 
-        // 1. W1: read every uncached candidate version's neoforge.mods.toml via Range requests.
+        // 1. Read every uncached candidate version's neoforge.mods.toml via Range requests.
         List<Map.Entry<String, ModrinthLookupService.SideInfo>> toRead = new ArrayList<>();
         for (var e : byId.entrySet()) {
             ModrinthLookupService.SideInfo info = e.getValue();

@@ -15,11 +15,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * R13 T12: whether the entity, system, context, attribution and datapack findings exist, their severity word and
+ * Whether the entity, system, context, attribution and datapack findings exist, their severity word and
  * the wording variant they print come from the {@code spark.*} rules. The row text, ids and evidence stay in
  * {@link SparkRecommendationBuilder}. One rule pass answers every family of one profile.
  *
- * <p>The frozen answer below is the pre-T12 Java logic. It decides a family when no rule does, when a rule's answer
+ * <p>The frozen answer below is the earlier Java logic. It decides a family when no rule does, when a rule's answer
  * is not one the family allows (a verdict word that is not the family's, a blank one, a severity that is not a row
  * word, a variant the family does not print), and every family when a number is not finite (a fact bag cannot hold
  * one).
@@ -282,7 +282,7 @@ public final class SparkWorldRules {
         return variants == null || variants.contains(String.valueOf(d.data().get("variant")));
     }
 
-    /** The pre-T12 Java answer for one family. */
+    /** The earlier Java answer for one family. */
     static AdviceDecision frozen(String family, Inputs in, SparkCuts cuts) {
         String sev = "info";
         String variant = null;
@@ -370,7 +370,7 @@ public final class SparkWorldRules {
         return in.worldEntities() != null && in.worldEntities() >= floor;
     }
 
-    /** A healthy world nobody is on and nothing is slow in. The pre-T12 test, over the same numbers. */
+    /** A healthy world nobody is on and nothing is slow in. The earlier test, over the same numbers. */
     private static boolean quiet(Inputs in) {
         return "healthy".equals(in.worldGrade()) && in.players() != null && in.players() <= 0
                 && in.msptTypical() != null && in.msptTypical() <= 10

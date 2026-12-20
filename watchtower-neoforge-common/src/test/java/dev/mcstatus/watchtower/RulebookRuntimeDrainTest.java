@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-/** R51 m8: the migration drain job, when Jobs cancels it before it starts and when close gives up on it. */
+/** The migration drain job, when Jobs cancels it before it starts and when close gives up on it. */
 class RulebookRuntimeDrainTest {
 
     @AfterEach

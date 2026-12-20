@@ -70,7 +70,7 @@ class BackupDirsHttpTest {
     void stop() {
         BackupVerifyScheduler.get().unbind();
         // A queued verify runs as a world job and writes its verdict into watchtower/ under the temp folder. Stop and
-        // wait for it, and drain the disk writer, before JUnit deletes the folder (R54 flake, seen again 12 Dec).
+        // wait for it, and drain the disk writer, before JUnit deletes the folder (a flake seen more than once).
         dev.mcstatus.watchtower.runtime.Jobs shared = CurrentJobs.get();
         boolean clean = shared.stopWorld(java.time.Duration.ofSeconds(15)).clean();
         shared.start();
@@ -154,7 +154,7 @@ class BackupDirsHttpTest {
         assertEquals(true, reply.body().contains("Not a directory"));
     }
 
-    /** R42 review M9: a relative path the picker sent resolves under the server folder, not the JVM's folder. */
+    /** A relative path the picker sent resolves under the server folder, not the JVM's folder. */
     @Test
     void verifyResolvesARelativePathUnderTheServerDirectory() throws Exception {
         kit.makeOwnerReady();
@@ -182,13 +182,13 @@ class BackupDirsHttpTest {
             String error = json != null && json.has("error") ? json.get("error").getAsString() : "";
             org.junit.jupiter.api.Assertions.assertNotEquals("path_not_allowed", error, path + " " + reply.body());
             org.junit.jupiter.api.Assertions.assertNotEquals("not_found", error, path + " " + reply.body());
-            // R29-T4: the click is queued, not run on the HTTP thread, so the answer is pending at once.
+            // The click is queued, not run on the HTTP thread, so the answer is pending at once.
             assertEquals(200, reply.statusCode(), reply.body());
             assertEquals("pending", json.getAsJsonObject("verify").get("status").getAsString());
         }
     }
 
-    /** R29-T4 review I1: with no scheduler bound the click is refused, not answered "pending" for a check that never runs. */
+    /** With no scheduler bound the click is refused, not answered "pending" for a check that never runs. */
     @Test
     void verifyIsRefusedWhenChecksAreNotRunning() throws Exception {
         kit.makeOwnerReady();

@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * G16 boot finding: after a clean stop the bundle's facts carry the server-down row, but the terminal Issues
+ * After a clean stop the bundle's facts carry the server-down row, but the terminal Issues
  * list left it out. The terminal must list the server row the facts carry, and only one of the two stop rows.
  */
 class CliServerRowPrintTest {

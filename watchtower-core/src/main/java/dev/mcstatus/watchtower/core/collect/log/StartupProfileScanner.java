@@ -172,7 +172,7 @@ public final class StartupProfileScanner {
         Map<String, Integer> warnCounts = StartupWarnings.newCounter();
         List<JsonObject> warnSamples = StartupWarnings.newSampleList();
         Map<String, BootError> bootErrors = new LinkedHashMap<>();
-        // B2: every warning counted per mod, not only the capped samples.
+        // Every warning counted per mod, not only the capped samples.
         Map<String, Map<String, Integer>> warnByMod = new LinkedHashMap<>();
 
         for (int i = 0; i < lines.size(); i++) {
@@ -269,7 +269,7 @@ public final class StartupProfileScanner {
         }
 
         int bootEnd = doneIndex >= 0 ? doneIndex : lines.size() - 1;
-        // B12: the phase that was open when a warning line came, and how many warnings each phase saw.
+        // The phase that was open when a warning line came, and how many warnings each phase saw.
         Map<String, Integer> phaseWarnCounts = new LinkedHashMap<>();
         String currentPhaseId = null;
         for (int i = 0; i <= bootEnd; i++) {
@@ -310,7 +310,7 @@ public final class StartupProfileScanner {
                 String modId = hit.primaryMod();
                 BootError err = bootErrors.computeIfAbsent(modId,
                         k -> new BootError(modId, hit.category().id()));
-                // LL4 #2: a missing access transformer line never replaces a worse error from the same mod.
+                // A missing access transformer line never replaces a worse error from the same mod.
                 if (!ModErrorCategory.MOD_VERSION_MISMATCH.id().equals(hit.category().id())
                         || ModErrorCategory.MOD_VERSION_MISMATCH.id().equals(err.kind)) {
                     err.kind = hit.category().id();
@@ -642,7 +642,7 @@ public final class StartupProfileScanner {
     }
 
     /**
-     * Boot check only (RC A6): the loader's own class {@code FMLModLoadingContext} contains the phrase
+     * Boot check only: the loader's own class {@code FMLModLoadingContext} contains the phrase
      * {@code fmlmodloading}, so a normal line naming it is not a mod-load failure. The crash check keeps the phrase.
      */
     private static String withoutLoaderContextNames(String lowerLine) {

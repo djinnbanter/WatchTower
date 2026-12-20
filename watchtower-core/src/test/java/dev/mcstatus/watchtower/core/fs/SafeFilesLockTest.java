@@ -79,7 +79,7 @@ class SafeFilesLockTest {
     }
 
     /**
-     * I1: a second thread that times out must not drop the first thread's lock for other processes (on Linux,
+     * A second thread that times out must not drop the first thread's lock for other processes (on Linux,
      * closing any channel on the file drops the JVM's fcntl locks). Only a Linux run can show red.
      */
     @Test

@@ -748,7 +748,7 @@ class SqliteWriterTest {
         }
     }
 
-    /** R51 T5-0 m6: a read error reaches onFailed, not onRows, so a caller's "already asked" flag can be cleared. */
+    /** A read error reaches onFailed, not onRows, so a caller's "already asked" flag can be cleared. */
     @Test
     void anAsyncRollupReadThatErrorsCallsOnFailed() throws Exception {
         SqliteWriter writer = openWriter();

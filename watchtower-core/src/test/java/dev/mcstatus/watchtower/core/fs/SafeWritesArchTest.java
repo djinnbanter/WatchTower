@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R50 (plan Task 4, spec 3.3, rulings D2, D3, D13, D20): main code writes files through {@code SafeFiles}.
+ * Main code writes files through {@code SafeFiles}.
  * Reads stay free. Banned: {@code ATOMIC_MOVE}, {@code Files.write}, {@code Files.writeString},
  * {@code Files.move}, {@code Files.copy}, {@code Files.newOutputStream}, {@code Files.newBufferedWriter},
  * {@code new FileOutputStream}, {@code FileChannel.open} with WRITE or APPEND, and

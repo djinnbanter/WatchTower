@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B13: the scan writes one daily row from the live sizes and the stored backup total, once per local day. */
+/** The scan writes one daily row from the live sizes and the stored backup total, once per local day. */
 class DailyFactsScanTest {
 
     @TempDir

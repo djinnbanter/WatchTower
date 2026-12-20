@@ -13,8 +13,7 @@ import java.util.Map;
 /**
  * The yes / no / unknown answer to "is the installed version of this dependency inside the range the jar
  * declares". One answer, worked out with {@link ModVersionRange} (and so {@code VersionCompare}), and sent to
- * the Desk as {@code in_range} on each dependency. The Desk shows it and never compares versions itself
- * (R13 Q6).
+ * the Desk as {@code in_range} on each dependency. The Desk shows it and never compares versions itself.
  */
 public final class ModDependencyRange {
 

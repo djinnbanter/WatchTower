@@ -6,7 +6,7 @@ function zoned(ms: number, timeZone: string | undefined, opts: Intl.DateTimeForm
   }
 }
 
-/** HH:MM, plus " on d MMM" when the day is not today in that zone (v2 A9). */
+/** HH:MM, plus " on d MMM" when the day is not today in that zone. */
 export function clock(iso: string, timeZone: string | undefined, now: Date): string | null {
   const ms = Date.parse(iso);
   if (Number.isNaN(ms)) return null;

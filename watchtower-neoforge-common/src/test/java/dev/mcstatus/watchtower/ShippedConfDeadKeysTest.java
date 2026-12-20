@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * RC A5 (L326): OVERLAP_MINUTES, LOG_TAIL_LINES and REPORT_DIR are read by no Java code, so the confs WatchtowerSetup
+ * OVERLAP_MINUTES, LOG_TAIL_LINES and REPORT_DIR are read by no Java code, so the confs WatchtowerSetup
  * writes and the repo ships must not offer them. Old confs that still hold them keep working (the keys are ignored).
  */
 class ShippedConfDeadKeysTest {

@@ -212,7 +212,7 @@ class EntityFactsTest {
 
     @Test
     void twoJarsWithOneSegmentGetTwoTaggedBags() {
-        // A38: create.jar and create_jar both clean up to "create-jar". Each gets a tag so the keys differ.
+        // Create.jar and create_jar both clean up to "create-jar". Each gets a tag so the keys differ.
         List<Facts> bags = entities("{\"mods_inventory\":{\"diff\":{\"drift\":["
                 + "{\"jar\":\"create.jar\"},{\"jar\":\"create_jar\"},{\"jar\":\"jei-2.jar\"}]}}}");
         assertEquals(3, bags.size());
@@ -242,7 +242,7 @@ class EntityFactsTest {
 
     @Test
     void kindsAndSubtypesAreCaseBlind() {
-        // T11 M2: the per-kind rules compare with equals, so the producer writes lower case, like an `in` list.
+        // The per-kind rules compare with equals, so the producer writes lower case, like an `in` list.
         Facts silent = entities("{\"silent_fails\":{\"entries\":[{\"kind\":\"KubeJS\",\"path\":\"a.js\"}]}}").get(0);
         assertEquals("kubejs", fact(silent, "silent_fail.kind"));
         assertEquals("oom", fact(entities("{\"external_kill\":{\"subtype\":\"OOM\"}}").get(0), "external_kill.subtype"));
@@ -253,7 +253,7 @@ class EntityFactsTest {
 
     @Test
     void silentFailWithNoKindMakesNoBagAndAStringLineCounts() {
-        // T11 M3: no kind means no rule can match it, so the entry is skipped on purpose. A line sent as "12" counts.
+        // No kind means no rule can match it, so the entry is skipped on purpose. A line sent as "12" counts.
         List<Facts> bags = entities("{\"silent_fails\":{\"entries\":["
                 + "{\"path\":\"a.js\",\"key\":\"orphan\"},{\"kind\":\"kubejs\",\"path\":\"a.js\",\"line\":\"12\"}]}}");
         assertEquals(1, bags.size());

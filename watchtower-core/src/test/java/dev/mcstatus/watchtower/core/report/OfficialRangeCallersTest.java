@@ -22,8 +22,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15 D33: the support pack's rulebook entry and the crash registry's disk merge check the official copy's
- * WatchTower range, as the main load does (T6, D9, D18). Out of range, the built-in book is used; a null version
+ * The support pack's rulebook entry and the crash registry's disk merge check the official copy's
+ * WatchTower range, as the main load does. Out of range, the built-in book is used; a null version
  * skips the check, as before. The copy is signed with a test key, so only the range decides.
  */
 class OfficialRangeCallersTest {

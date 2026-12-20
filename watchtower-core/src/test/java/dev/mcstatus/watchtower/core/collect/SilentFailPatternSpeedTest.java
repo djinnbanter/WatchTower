@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** T9b C: no silent-fail shape reads a long line of repeats of its own opening words more than a bounded number of times. */
+/** No silent-fail shape reads a long line of repeats of its own opening words more than a bounded number of times. */
 class SilentFailPatternSpeedTest {
 
     private static final List<String> OPENINGS = List.of(

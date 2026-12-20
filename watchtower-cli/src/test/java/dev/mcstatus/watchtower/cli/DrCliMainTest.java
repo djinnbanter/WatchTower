@@ -305,7 +305,7 @@ class DrCliMainTest {
         }
         List<String> names = entryNames(zipPath);
         assertTrue(names.contains("storage/watchtower.db"), names.toString());
-        // R38 spec 3.6: the copy is one VACUUM INTO file, so no -wal or -shm goes into the zip
+        // The copy is one VACUUM INTO file, so no -wal or -shm goes into the zip
         assertFalse(names.contains("storage/watchtower.db-wal"), names.toString());
         assertFalse(names.contains("storage/watchtower.db-shm"), names.toString());
         assertTrue(names.contains("incidents/" + INCIDENT_ID + ".json"), names.toString());
@@ -318,7 +318,7 @@ class DrCliMainTest {
         assertFalse(Files.exists(WatchtowerFiles.databaseLock(serverDir)));
     }
 
-    /** R51 T3d: the CLI reads any schema version from 1 up to the one it was built with, and refuses a newer one. */
+    /** The CLI reads any schema version from 1 up to the one it was built with, and refuses a newer one. */
     @Test
     void acceptsSchemaRange() throws Exception {
         for (int version = 1; version <= 3; version++) {

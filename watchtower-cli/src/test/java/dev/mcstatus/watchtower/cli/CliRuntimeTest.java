@@ -157,7 +157,7 @@ class CliRuntimeTest {
         assertTrue(stderr().contains(reasonPart), stderr());
     }
 
-    /** RC A6 L343: the limits the CLI runs on follow watchtower.conf, the way the mod's do. */
+    /** The limits the CLI runs on follow watchtower.conf, the way the mod's do. */
     @Test
     void theConfLimitsReachTheResolver() throws Exception {
         assertEquals(85.0, CliRuntime.forServer(server, InstalledRulebook.publicKeys(keys), err)

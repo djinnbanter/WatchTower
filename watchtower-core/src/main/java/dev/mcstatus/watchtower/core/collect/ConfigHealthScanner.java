@@ -18,7 +18,7 @@ import java.util.Locale;
 import java.util.Properties;
 
 /**
- * CA-22 config health — L3 scan of {@code config/} and world {@code serverconfig/}.
+ * Config health — L3 scan of {@code config/} and world {@code serverconfig/}.
  * Skips {@code defaultconfigs/}. No deletion.
  */
 public final class ConfigHealthScanner {

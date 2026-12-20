@@ -208,7 +208,7 @@ class PlayerRosterOverlayTest {
                 .getAsJsonArray("players").size());
     }
 
-    /** R65 final review M1: the usual tick (everyone online is already listed) must copy nothing. */
+    /** The usual tick (everyone online is already listed) must copy nothing. */
     @Test
     void mergeNewlySeenReturnsTheSameObjectWhenEveryoneIsKnown() {
         JsonObject base = roster(row("Known", "3f2a9c1e4b6d4e8a9c0d112233445566"));

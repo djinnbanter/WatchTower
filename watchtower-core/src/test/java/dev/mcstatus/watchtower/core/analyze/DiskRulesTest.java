@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R12 T9: the disk verdict is decided by {@code advice.disk.*} rules on facts the analyzer publishes. The frozen
+ * The disk verdict is decided by {@code advice.disk.*} rules on facts the analyzer publishes. The frozen
  * analyzer ({@code frozenAnalyze}) is the reference every rule answer is compared with.
  */
 class DiskRulesTest {
@@ -78,7 +78,7 @@ class DiskRulesTest {
         return s;
     }
 
-    // ---- the driver hint ------------------------------------------------------------------------
+    // the driver hint
 
     @Test
     void driverHintFormatsLargeDelta() {
@@ -98,7 +98,7 @@ class DiskRulesTest {
         assertFalse(out.has("driver_hint"));
     }
 
-    // ---- one per verdict ------------------------------------------------------------------------
+    // one per verdict
 
     @Test
     void notEnoughHistoryIsInsufficient() {
@@ -143,7 +143,7 @@ class DiskRulesTest {
 
     @Test
     void aFullDiskThatIsNotFillingReadsFull() {
-        // RC A6 L463 (maintainer, 12 Nov: "Say full, no new issue"). A full disk that is not shrinking reads full,
+        // "Say full, no new issue"). A full disk that is not shrinking reads full,
         // not stable. It was stable before, because the stable check ran first.
         List<JsonObject> flat = rows(24, 40.0, 0.0);
         expect("advice.disk.full", DiskProjectionAnalyzer.VERDICT_FILLING, decide(flat, 0.0, 6));
@@ -173,7 +173,7 @@ class DiskRulesTest {
         expect("advice.disk.full", DiskProjectionAnalyzer.VERDICT_FILLING, decide(rows(24, 12.0, 0.5), null, 6));
     }
 
-    // ---- the issue paths do not move ------------------------------------------------------------
+    // the issue paths do not move
 
     @Test
     void fillIssueStillRaisedAfterMove() {
@@ -225,7 +225,7 @@ class DiskRulesTest {
         assertEquals(1, calls, "only the method's own declaration may name shouldRaiseIssue(");
     }
 
-    // ---- facts ----------------------------------------------------------------------------------
+    // facts
 
     @Test
     void factNamesAreTheKeysOfTheBag() {
@@ -255,7 +255,7 @@ class DiskRulesTest {
         assertTrue(shortSpan.get("disk_projection.fill_rate_gb_per_day").isPresent());
     }
 
-    // ---- odd answers from a winning rule fall back to the frozen answer -------------------------
+    // odd answers from a winning rule fall back to the frozen answer
 
     private static void installLocalRule(Path dir, String resultLine) throws Exception {
         Path f = dir.resolve("rules/advice/disk/odd.yaml");
@@ -311,7 +311,7 @@ class DiskRulesTest {
         oddFallsBack(dir, ", verdict: insufficient, data: { reason: nonsense }", rows(24, 36.0, 0.5), 24.0);
     }
 
-    // ---- the rules follow the frozen analyzer ---------------------------------------------------
+    // the rules follow the frozen analyzer
 
     @Test
     void rulesFollowTheFrozenAnalyzer() {

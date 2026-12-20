@@ -32,7 +32,7 @@ export function sectionFromSearch(search: string): { section?: SectionId } {
   return panel ? { section: panel } : {};
 }
 
-// ---------- edits, errors and the save bar ----------
+// edits, errors and the save bar
 
 const sameValue = (f: FieldSpec | undefined, base: unknown, edit: string | boolean): boolean => {
   if (f?.kind === 'number') return typeof edit === 'string' && edit.trim() !== '' && Number(edit) === Number(base);
@@ -104,7 +104,7 @@ export function fieldAccess(spec: FieldSpec, role: string | undefined, canWrite:
 export const fieldHelp = (spec: FieldSpec, form: SettingsForm): string =>
   spec.needs && fieldDisabled(spec, form) ? NEEDS_HELP[spec.needs] ?? spec.help ?? '' : spec.help ?? '';
 
-// ---------- panels ----------
+// panels
 
 export type PanelModel = { title: string; fields: FieldSpec[] };
 
@@ -156,7 +156,7 @@ export function hostPanelLine(panel: unknown, displayName: unknown): string {
   return `${lead} ${none ? 'No panel was found on this server.' : `WatchTower found ${name}.`}`;
 }
 
-// ---------- the tile grid ----------
+// the tile grid
 
 export type TileCtx = {
   role?: string;
@@ -283,7 +283,7 @@ export function tileGroups(form: SettingsForm, c: TileCtx): Array<{ name: string
   }));
 }
 
-// ---------- About ----------
+// About
 
 export const ABOUT_PARAGRAPH =
   'WatchTower runs on this Minecraft server. Files it writes stay in the server’s watchtower folder. Nothing is sent to us. Modrinth lookup is optional in Settings. WatchTower only downloads a jar when you turn on mod updates and ask it to.';
@@ -297,7 +297,7 @@ export function updateLine(update: Partial<WireUpdateCheck> | null | undefined, 
 
 type Facts = { config?: Partial<WireConfig> | null; settings?: Partial<WireSettings> | null; storage?: StorageDoc | null };
 
-/** The facts list. Minecraft and loader and the Spark and host panel versions have no server field (NEEDS DATA D6), so they are not drawn. */
+/** The facts list. Minecraft and loader and the Spark and host panel versions have no server field (needs data), so they are not drawn. */
 export function aboutFacts({ config, settings, storage }: Facts): Array<{ k: string; v: string }> {
   const host = hostOf(settings?.host);
   const panel = (settings?.panel_display_name || settings?.panel || '').trim();

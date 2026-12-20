@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * G-11: pair NPE/mod_runtime crashes with a watchdog within 120s (data only; UI in 1.0.14).
+ * Pair NPE/mod_runtime crashes with a watchdog within 120s (data only; UI in 1.0.14).
  */
 public final class IncidentChainBuilder {
 

@@ -48,7 +48,7 @@
       "stall_mod_id": "chunky",
       "confidence": "medium",
       "expected": {
-        "title": "Server tick hang — map/pregen (chunky)",
+        "title": "Server tick hang in map/pregen (chunky)",
         "fix_headline": "Pause pregen / defer chunky, then restart and watch for repeats",
         "fix_steps": [
           "Mark reviewed when the crash is fixed or confirmed historical"
@@ -66,7 +66,7 @@
       ],
       "confidence": 0.8,
       "expected": {
-        "title": "Server tick hang — map/pregen (squaremap)",
+        "title": "Server tick hang in map/pregen (squaremap)",
         "fix_headline": "Pause pregen / defer squaremap, then restart and watch for repeats",
         "fix_steps": [
           "Pause Chunky or Distant Horizons pregen if it was running",
@@ -113,7 +113,7 @@
       "confidence": 0.85,
       "expected": {
         "title": "Killed by the OS out-of-memory killer",
-        "fix_headline": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing",
+        "fix_headline": "Raise the container / host memory limit or lower -Xmx: check Insights → Configs for RAM sizing",
         "fix_steps": [
           "Mark reviewed when the crash is fixed or confirmed historical"
         ],
@@ -127,7 +127,7 @@
       "confidence": "High",
       "expected": {
         "title": "Killed by the OS out-of-memory killer",
-        "fix_headline": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing",
+        "fix_headline": "Raise the container / host memory limit or lower -Xmx: check Insights → Configs for RAM sizing",
         "fix_steps": [
           "Mark reviewed when the crash is fixed or confirmed historical"
         ],
@@ -763,7 +763,7 @@
         "mod_id": "chunky"
       },
       "expected": {
-        "title": "Server tick hang — map/pregen (chunky)",
+        "title": "Server tick hang in map/pregen (chunky)",
         "fix_headline": "Pause pregen / defer chunky, then restart and watch for repeats",
         "fix_steps": [
           "Mark reviewed when the crash is fixed or confirmed historical"
@@ -1745,7 +1745,7 @@
     {
       "ts_line": 33,
       "id": "text.crash.title.watchdog_pregen_mod",
-      "text": "Server tick hang — map/pregen ({mod})"
+      "text": "Server tick hang in map/pregen ({mod})"
     },
     {
       "ts_line": 33,
@@ -2070,7 +2070,7 @@
     {
       "ts_line": 700,
       "id": "text.crash.headline.external_kill_oom",
-      "text": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing"
+      "text": "Raise the container / host memory limit or lower -Xmx: check Insights → Configs for RAM sizing"
     },
     {
       "ts_line": 703,

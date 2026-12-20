@@ -1,13 +1,13 @@
 import { isProblem, statusFor, type StorageDoc } from '../../storage/storage-view';
 import { storageView } from './settingsView';
 
-/** Internet use, Storage and Checks: the parts of Settings Task 9 draws that settingsView.ts does not already hold. */
+/** Internet use, Storage and Checks: the parts of Settings that settingsView.ts does not already hold. */
 
 type Rec = Record<string, unknown>;
 const rec = (v: unknown): Rec => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Rec) : {});
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 
-// ---------- Internet use ----------
+// Internet use
 
 export const INTERNET_INTRO = 'Each call says what it sends and where it goes. Only rulebook updates start on.';
 export const INTERNET_FOOT = 'Only the owner can change these.';
@@ -23,7 +23,7 @@ export function internetGoes(hostText: string, alsoFor: readonly string[]): stri
 /** Toast after an Internet use switch saves. */
 export const internetToast = (label: string, on: boolean): string => (on ? `${label} is on.` : `${label} is off.`);
 
-// ---------- Rules ----------
+// Rules
 
 export const RULE_LOCKED_TIP = 'This rule needs a newer WatchTower';
 
@@ -31,7 +31,7 @@ export const RULE_LOCKED_TIP = 'This rule needs a newer WatchTower';
 export const ruleSwitchBody = (id: string, on: boolean) => ({ id, on });
 export const UNDONE = 'Undone. The old settings are back.';
 
-// ---------- Checks ----------
+// Checks
 
 /** One sentence per check, keyed by the conf key DetectorCheckCatalog.java:14-19 sends. The server sends the name and the state. */
 const CHECK_HELP: Record<string, string> = {
@@ -57,7 +57,7 @@ export function checkRows(checks: unknown): CheckRow[] {
 export const checkBody = (key: string, on: boolean) => ({ checks: { [key]: on } });
 export const checkToast = (name: string, on: boolean): string => (on ? `${name} is on again.` : `${name} is off. It no longer raises issues.`);
 
-// ---------- Storage ----------
+// Storage
 
 const SAVED_SWITCH = 'Set. The switch happens at the next restart.';
 const CANCELLED = 'Switch cancelled. Records stay in the database.';

@@ -1,6 +1,6 @@
 # WatchTower GitHub Wiki (source)
 
-Markdown source for the [GitHub Wiki](https://github.com/djinnbanter/WatchTower/wiki). The dashboard Help Center bundles the same pages.
+Markdown source for the [GitHub Wiki](https://github.com/djinnbanter/WatchTower/wiki). The dashboard Docs page bundles the same pages.
 
 `_Sidebar.md` and the `NAV` array in `web/dashboard-v3/scripts/build-wiki.mjs` must stay in step: same groups, same pages, same order. The audit rules `wikiNavMatchesSidebar` and `navOrderMatchesSidebar` in `tools/audit-docs.mjs` check it. After any page change, run `node web/dashboard-v3/scripts/build-wiki.mjs`.
 
@@ -52,7 +52,7 @@ Markdown source for the [GitHub Wiki](https://github.com/djinnbanter/WatchTower/
 | `Switching-Storage-Engines.md` | Switching Storage Engines |
 | `Troubleshooting.md` | Troubleshooting |
 | `Understanding-Data-Sources.md` | Understanding Data Sources |
-| `Using-Spark-with-Watchtower.md` | `Using Spark with Watchtower` |
+| `Using-Spark-with-WatchTower.md` | `Using Spark with WatchTower` |
 | `What-WatchTower-Does-Not-Do.md` | What WatchTower Does Not Do |
 | `World-Pressure.md` | World Pressure |
 | `_Footer.md` | Footer |

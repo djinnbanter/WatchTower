@@ -5,7 +5,7 @@
 - name: text.crash.action.server_down_2
   text: "Check full report for last log lines and crash reports."
 - name: text.crash.action.abnormal_stop_1
-  text: "Server stopped without a clean 'Stopping server' message — likely crash, hang, or process kill."
+  text: "Server stopped without a clean 'Stopping server' message. Likely crash, hang, or process kill."
 - name: text.crash.action.abnormal_stop_2
   text: "Avoid running the server attached to an SSH terminal; use systemd, screen, or tmux."
 - name: text.crash.action.abnormal_stop_3
@@ -15,7 +15,7 @@
 - name: text.crash.action.session_attach_2
   text: "Run Crafty/your panel as a systemd service so disconnects do not kill Minecraft."
 - name: text.crash.action.session_attach_historical_1
-  text: "A past su/SSH session kill was recorded in this window — ensure Crafty runs as a service."
+  text: "A past su/SSH session kill was recorded in this window. Ensure Crafty runs as a service."
 - name: text.crash.action.oom_1
   text: "Review JVM heap (-Xmx) and reduce chunk loaders / pregen aggressiveness."
 - name: text.crash.action.oom_2
@@ -46,10 +46,10 @@
 - name: text.crash.issue_abnormal_stop_startup
   text: "The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup."
 - name: text.crash.issue_session_attach
-  text: "A user session closed around the time the server stopped — common when the panel runs inside SSH/su."
+  text: "A user session closed around the time the server stopped. Common when the panel runs inside SSH/su."
 - name: text.crash.issue_session_attach_historical
   args: [count, suffix]
-  text: "Crafty su session closed ({count} instance{suffix} in window) — server has since recovered."
+  text: "Crafty su session closed ({count} instance{suffix} in window). Server has since recovered."
 - name: text.crash.evidence_su_crafty
   args: [count, times]
   text: "{count} su crafty session close(s): {times}"
@@ -68,7 +68,7 @@
   text: "New crash report(s) in lookback window: {names}"
 - name: text.crash.issue_crash_report_latest
   args: [label]
-  text: " — Latest: {label}"
+  text: ". Latest: {label}"
 # CrashNarrator: the plain-English crash sentence, the short cause label and the fix hints for each kind of crash.
 - name: text.crash.narrator.mixin_load_with_mod
   args: [config, mod]
@@ -266,7 +266,7 @@
   args: [mod, other]
   text: "{mod} called {other} before {other} was ready. Update both mods, or remove {mod} to confirm."
 # Source for the three api_mismatch entries: the Java SE API notes for NoSuchMethodError and AbstractMethodError, which say
-# the error happens at run time when a class changed incompatibly after the code that calls it was built. LL4 G3.
+# the error happens at run time when a class changed incompatibly after the code that calls it was built.
 - name: text.crash.narrator.mod_api_mismatch
   args: [mod, other]
   text: "{mod} calls code that the installed {other} does not have. The two mods were built for different versions of each other."
@@ -367,10 +367,10 @@
   text: "Search the mod id or exception online or in your pack issue tracker"
 - name: text.crash.narrator.hint_review_mark_reviewed
   text: "Mark reviewed after you confirm the crash is resolved or historical"
-# fix-plan.ts sentences copied word for word (R9). The Desk keeps its own copy until the Java port reads these.
+# fix-plan.ts sentences copied word for word. The Desk keeps its own copy until the Java port reads these.
 - name: text.crash.title.watchdog_pregen_mod
   args: [mod]
-  text: "Server tick hang — map/pregen ({mod})"
+  text: "Server tick hang in map/pregen ({mod})"
 - name: text.crash.title.watchdog_pregen
   text: "Hang during world gen / map render"
 - name: text.crash.title.watchdog
@@ -524,7 +524,7 @@
 - name: text.crash.headline.env_lock
   text: "Close other Minecraft/Java processes locking the file, then restart"
 - name: text.crash.headline.external_kill_oom
-  text: "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing"
+  text: "Raise the container / host memory limit or lower -Xmx: check Insights → Configs for RAM sizing"
 - name: text.crash.headline.external_kill
   text: "Raise the panel stop / watchdog timeout so a slow save is not force-killed"
 - name: text.crash.headline.host_resource
@@ -610,13 +610,13 @@
   text: "Update {mod} from {installed} to {version}, then restart"
 - name: text.crash.headline.mixin_conflicts_with
   args: [mod, installed, partner, partner_version]
-  text: "{mod} {installed} conflicts with {partner} {partner_version} — update {mod} on Modrinth"
+  text: "{mod} {installed} conflicts with {partner} {partner_version}: update {mod} on Modrinth"
 - name: text.crash.headline.update_arrow
   args: [mod, installed, version]
   text: "Update {mod} {installed} → {version}, then restart"
-# Fix hints and labels that CrashClassifier and ExternalKillDetector wrote as Java literals (R64 task 7). Words are the Java English, unchanged.
+# Fix hints and labels that CrashClassifier and ExternalKillDetector wrote as Java literals. Words are the Java English, unchanged.
 - name: text.crash.hint.oom_native_1
-  text: "Native/direct memory exhausted — do not raise -Xmx as the first fix."
+  text: "Native/direct memory exhausted. Do not raise -Xmx as the first fix."
 - name: text.crash.hint.oom_native_2
   text: "Lower direct-buffer / native pressure, or raise OS RAM / page file."
 - name: text.crash.hint.oom_native_3
@@ -659,13 +659,13 @@
 - name: text.crash.hint.data_file_3
   text: "Restore only that file from a backup. If no backup exists, ask in your support channel before deleting anything."
 - name: text.crash.hint.oom_heap_1
-  text: "Confirm the pack needs more heap before raising RAM — oversized packs and leaks look the same."
+  text: "Confirm the pack needs more heap before raising RAM. Oversized packs and leaks look the same."
 - name: text.crash.hint.oom_heap_2
   text: "Increase Java heap (-Xmx) only if the host still has free RAM; otherwise find leaks or shrink the pack."
 - name: text.crash.hint.oom_heap_3
   text: "Check duplicate mods, oversized chunk loaders, or run Spark heap analysis."
 - name: text.crash.hint.external_kill_oom_1
-  text: "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed."
+  text: "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed."
 - name: text.crash.hint.external_kill_oom_2
   text: "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit."
 - name: text.crash.hint.external_kill_oom_3
@@ -679,13 +679,13 @@
 - name: text.crash.hint.external_kill_panel_3
   text: "Check panel logs around the kill time for stop / kill / restart commands."
 - name: text.crash.hint.external_kill_panel_kernel
-  text: "Kernel logs are unreadable here, so an OS out-of-memory kill cannot be ruled out — also check your memory limit in Insights → Configs."
+  text: "Kernel logs are unreadable here, so an OS out-of-memory kill cannot be ruled out. Also check your memory limit in Insights → Configs."
 - name: text.crash.hint.mod_create_contraption_break
   text: "Back up the world first. Then find the contraption controller or bearing and break it to stop the stuck assembly, so the world can load."
 - name: text.crash.hint.mod_create_contraption_reduce
   text: "Reduce stress or split oversized contraptions near the crash location."
 - name: text.crash.hint.mod_create_contraption_known_npe
-  text: "Create 6.0.10 has a known contraption collision NPE — update Create when a fixed build is available, or temporarily roll back to 6.0.9."
+  text: "Create 6.0.10 has a known contraption collision NPE. Update Create when a fixed build is available, or temporarily roll back to 6.0.9."
 - name: text.crash.hint.mod_create_contraption_update
   text: "Update Create if a newer NeoForge build exists; check the Create issue tracker for collision NPEs."
 - name: text.crash.hint.mod_create_null_axis_cause
@@ -704,12 +704,12 @@
 - name: text.crash.hint.mod_create_restart
   text: "Restart the server and watch for repeats after any jar change."
 - name: text.crash.hint.mod_create_flywheel
-  text: "Flywheel appears on the stack — remove conflicting separate Flywheel jars (Create bundles the matching one)."
+  text: "Flywheel appears on the stack. Remove conflicting separate Flywheel jars (Create bundles the matching one)."
 - name: text.crash.hint.mod_update_or_remove
   args: [mod]
   text: "Back up the server first. Then update or temporarily remove mod '{mod}', and restart."
 - name: text.crash.hint.mod_redownload_jar
-  text: "Re-download the mod JAR from the official source — the jar may be corrupt."
+  text: "Re-download the mod JAR from the official source. The jar may be corrupt."
 - name: text.crash.hint.mod_open_report
   text: "Open the crash report and find the mod cited in the stack trace."
 - name: text.crash.hint.mod_update_or_remove_suspect
@@ -737,7 +737,7 @@
   text: "The server stopped abruptly with no clean shutdown and no Minecraft crash report. This usually means a hosting panel watchdog, stop timeout, or external SIGKILL terminated the process."
 - name: text.crash.external_kill.panel_cause
   text: "Panel watchdog or external force-kill"
-# A crash that names a client-only rendering mod (D10, AMP evidence 25 Nov 2026): the fix is to take it off the server.
+# A crash that names a client-only rendering mod (AMP evidence, 25 Nov 2026): the fix is to take it off the server.
 - name: text.crash.title.client_only_mod
   args: [mod]
   text: "Client-only mod on the server ({mod})"

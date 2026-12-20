@@ -186,7 +186,7 @@ public final class SqliteLiveDao {
         return out;
     }
 
-    /** One clock-aligned bucket summed in SQL (B1): start second, sum, count and peak of the stored values. */
+    /** One clock-aligned bucket summed in SQL: start second, sum, count and peak of the stored values. */
     public record BucketRow(long startSec, double sum, long count, double max) {
     }
 

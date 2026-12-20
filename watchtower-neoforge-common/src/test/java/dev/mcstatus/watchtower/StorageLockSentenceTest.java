@@ -8,7 +8,7 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** The refused-boot sentence for a held database lock comes from the rulebook text (D-70). */
+/** The refused-boot sentence for a held database lock comes from the rulebook text. */
 class StorageLockSentenceTest {
 
     @Test

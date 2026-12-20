@@ -214,14 +214,14 @@ public final class DashboardHttpServer {
     static volatile Runnable beforeStartForTests;
 
     void start(ServerContext mcServer, String host, int port) {
-        // Not stop(): a scan or mutate begun at boot before the dashboard keeps its lock (R49 D12).
+        // Not stop(): a scan or mutate begun at boot before the dashboard keeps its lock.
         stopServer();
         overviewMetaCache.reopen();
         this.serverContext = mcServer;
         this.browseRoots = null;
         this.browseRoots = takeBrowseRootsAtBoot(mcServer);
         // The pool first: if Jobs refuses it, no port is bound. Any failure undoes what was made, so neither a
-        // bound-but-unstarted server nor a throw into server start is left (R49 D9 M6).
+        // bound-but-unstarted server nor a throw into server start is left.
         java.util.concurrent.ThreadPoolExecutor pool = null;
         HttpServer created = null;
         try {
@@ -243,7 +243,7 @@ public final class DashboardHttpServer {
                 beforeStart.run();
             }
             created.start();
-            ModRuntime.logger().info("Watchtower dashboard: http://{}:{}", host, port);
+            ModRuntime.logger().info("WatchTower dashboard: http://{}:{}", host, port);
         } catch (IOException | RuntimeException e) {
             ModRuntime.logger().error("Failed to start dashboard HTTP server", e);
             if (created != null) {
@@ -317,7 +317,7 @@ public final class DashboardHttpServer {
 
     /** The HTTP pool's job name; its threads are {@code watchtower-http} and {@code watchtower-http-busy}. */
     static final String HTTP_POOL = "http";
-    /** The Overview meta background refresh (D11): a server single-flight job, stopped with the server's jobs. */
+    /** The Overview meta background refresh: a server single-flight job, stopped with the server's jobs. */
     static final String OVERVIEW_META_JOB = "overview-meta";
 
     /**
@@ -499,7 +499,7 @@ public static JsonObject buildGroupedCrashesResponse(ServerContext serverContext
         return null;
     }
 
-    /** B16 and B18: the heap-raised marker and the boot stage, from the state file. Never throws. */
+    /** The heap-raised marker and the boot stage, from the state file. Never throws. */
     static void addRuntimeFacts(JsonObject grouped, Path statePath) {
         try {
             JsonObject doc = dev.mcstatus.watchtower.core.report.state.StateManager.loadStateObject(statePath);

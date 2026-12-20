@@ -28,7 +28,7 @@ import java.util.Set;
  */
 public final class DrModListDiffAnalyzer {
 
-    /** The report rule id this analyzer raises (R15b spec 5.3, call 5). */
+    /** The report rule id this analyzer raises. */
     public static final String SET_CHANGED_ID = "issue.mod.set-changed";
 
     static final Set<String> REPORT_IDS = Set.of(SET_CHANGED_ID);
@@ -176,8 +176,8 @@ public final class DrModListDiffAnalyzer {
 
     /**
      * Same, with the rulebook the report runs ({@code null}: the installed one) and its limits ({@code null}: the
-     * book's). The rule {@code issue.mod.set-changed} decides whether the row shows and its severity (R15b spec 5.3,
-     * through {@link ReportIssueRules}); the sentence, fix steps and evidence are built here. A local report rule
+     * book's). The rule {@code issue.mod.set-changed} decides whether the row shows and its severity
+     * (through {@link ReportIssueRules}); the sentence, fix steps and evidence are built here. A local report rule
      * with a new id adds one row with its own summary.
      */
     public static void applyToFacts(JsonObject facts, ModDiffResult diff, DrLogAnchorFinder.LogAnchor anchor,

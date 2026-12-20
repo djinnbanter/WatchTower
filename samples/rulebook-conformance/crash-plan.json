@@ -103,7 +103,7 @@
       },
       "mods": [],
       "server": {
-        "title": "Server tick hang — map/pregen (chunky)",
+        "title": "Server tick hang in map/pregen (chunky)",
         "fix_headline": "Pause pregen / defer chunky, then restart and watch for repeats",
         "fix_headline_first": true,
         "fix_steps": [
@@ -137,7 +137,7 @@
       },
       "mods": [],
       "server": {
-        "title": "Server tick hang — map/pregen (squaremap)",
+        "title": "Server tick hang in map/pregen (squaremap)",
         "fix_headline": "Pause pregen / defer squaremap, then restart and watch for repeats",
         "fix_headline_first": true,
         "fix_steps": [
@@ -212,7 +212,7 @@
       },
       "confidence": 0.85,
       "expected": {
-        "headline": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing",
+        "headline": "Raise the container / host memory limit or lower -Xmx: check Insights → Configs for RAM sizing",
         "steps": [
           "Mark reviewed when the crash is fixed or confirmed historical"
         ],
@@ -226,7 +226,7 @@
       "mods": [],
       "server": {
         "title": "Killed by the OS out-of-memory killer",
-        "fix_headline": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing",
+        "fix_headline": "Raise the container / host memory limit or lower -Xmx: check Insights → Configs for RAM sizing",
         "fix_headline_first": false,
         "fix_steps": [
           "Mark reviewed when the crash is fixed or confirmed historical"
@@ -240,7 +240,7 @@
       "subtype": "OOM",
       "confidence": "High",
       "expected": {
-        "headline": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing",
+        "headline": "Raise the container / host memory limit or lower -Xmx: check Insights → Configs for RAM sizing",
         "steps": [
           "Mark reviewed when the crash is fixed or confirmed historical"
         ],
@@ -254,7 +254,7 @@
       "mods": [],
       "server": {
         "title": "Killed by the OS out-of-memory killer",
-        "fix_headline": "Raise the container / host memory limit or lower -Xmx — check Insights → Configs for RAM sizing",
+        "fix_headline": "Raise the container / host memory limit or lower -Xmx: check Insights → Configs for RAM sizing",
         "fix_headline_first": false,
         "fix_steps": [
           "Mark reviewed when the crash is fixed or confirmed historical"
@@ -1523,7 +1523,7 @@
       },
       "mods": [],
       "server": {
-        "title": "Server tick hang — map/pregen (chunky)",
+        "title": "Server tick hang in map/pregen (chunky)",
         "fix_headline": "Pause pregen / defer chunky, then restart and watch for repeats",
         "fix_headline_first": true,
         "fix_steps": [
@@ -3699,7 +3699,7 @@
         }
       ],
       "expected": {
-        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4 — update Create Additions on Modrinth",
+        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4: update Create Additions on Modrinth",
         "steps": [
           "Check for a newer build",
           "Check Modrinth for a Create Additions build newer than 1.0.0 that matches your loader",
@@ -3755,7 +3755,7 @@
         }
       ],
       "expected": {
-        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4 — update Create Additions on Modrinth",
+        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4: update Create Additions on Modrinth",
         "steps": [
           "Check for a newer build",
           "Check Modrinth for a Create Additions build newer than 1.0.0 that matches your loader",
@@ -3812,7 +3812,7 @@
         }
       ],
       "expected": {
-        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4 — update Create Additions on Modrinth",
+        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4: update Create Additions on Modrinth",
         "steps": [
           "Check for a newer build",
           "Check Modrinth for a Create Additions build newer than 1.0.0 that matches your loader",
@@ -3867,7 +3867,7 @@
         }
       ],
       "expected": {
-        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4 — update Create Additions on Modrinth",
+        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4: update Create Additions on Modrinth",
         "steps": [
           "Check for a newer build",
           "Check Modrinth for a Create Additions build newer than 1.0.0 that matches your loader",
@@ -3915,7 +3915,7 @@
         }
       ],
       "expected": {
-        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4 — update Create Additions on Modrinth",
+        "headline": "Create Additions 1.0.0 conflicts with Create 6.0.4: update Create Additions on Modrinth",
         "steps": [
           "Check for a newer build",
           "Check Modrinth for a Create Additions build newer than 1.0.0 that matches your loader",

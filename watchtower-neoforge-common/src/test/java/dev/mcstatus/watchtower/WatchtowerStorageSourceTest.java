@@ -68,7 +68,7 @@ class WatchtowerStorageSourceTest {
         String storage = source("WatchtowerStorage.java");
         assertAtomicConfWrite("failExport", body(storage, "static void failExport("));
         assertAtomicConfWrite("failImport", body(storage, "static void failImport("));
-        // StorageRecovery's JSON action has the same engine-key write (ledger ruling)
+        // StorageRecovery's JSON action has the same engine-key write
         assertAtomicConfWrite("StorageRecovery.apply", body(source("StorageRecovery.java"), "static Outcome apply("));
     }
 }

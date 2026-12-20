@@ -252,7 +252,7 @@ test('Stage 5 kit chart exports: ChartFrame, useFirstDraw, LineChart multi-serie
   assert.match(coloredBar, /role="img"/);
 });
 
-// F1-9: charts read tokens, so both themes work with no JS theme object.
+// Charts read tokens, so both themes work with no JS theme object.
 import { CURSOR, TOOLTIP } from '../src/kit/charts/theme';
 import { parseTokens, ratio } from './support/contrast';
 

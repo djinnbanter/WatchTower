@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R19: the restart card counts unreviewed crashes the same way the grade does. */
+/** The restart card counts unreviewed crashes the same way the grade does. */
 class RestartReviewCountTest {
 
     @Test

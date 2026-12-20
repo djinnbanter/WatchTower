@@ -27,7 +27,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 /**
  * The CLI report's issue seam reads the CLI's own merged book, the one {@link FactsGather#gather} is given, not the
- * holder (R15b D5). A built-in report rule the admin switched off in the state file gives no row there.
+ * holder. A built-in report rule the admin switched off in the state file gives no row there.
  */
 class CliReportSeamTest {
 

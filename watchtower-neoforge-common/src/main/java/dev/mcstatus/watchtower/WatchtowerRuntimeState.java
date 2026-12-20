@@ -518,7 +518,7 @@ public final class WatchtowerRuntimeState {
         recentMutateJobs.put(job.id, job);
     }
 
-    /** This server start's {@link Jobs}, once the loader has bound one (ledger D12 item 2). Null until then. */
+    /** This server start's {@link Jobs}, once the loader has bound one. Null until then. */
     private static volatile Jobs serverJobs;
 
     /**
@@ -569,7 +569,7 @@ public final class WatchtowerRuntimeState {
     }
 
     /**
-     * Hands {@code work} to the server thread (D12). When the handoff is refused (no server, {@code execute} threw,
+     * Hands {@code work} to the server thread. When the handoff is refused (no server, {@code execute} threw,
      * or world jobs stopped before it ran), {@code release} runs once instead, so the caller's begin lock ends.
      * False when it was refused before this returned.
      */

@@ -83,7 +83,7 @@ class ReplacesSourceTest {
         assertEquals(Map.of(OLD_ID, NEW_ID), RulebookSources.replacesOf(s, false));
     }
 
-    /** D14: an alias stops working alias_keep_days after the date of the book that holds the replaces line. */
+    /** An alias stops working alias_keep_days after the date of the book that holds the replaces line. */
     @Test
     void aliasExpires() throws Exception {
         LoadedSources s = RulebookSources.load(server, new ByteArrayInputStream(
@@ -95,7 +95,7 @@ class ReplacesSourceTest {
         assertEquals(Map.of(), RulebookSources.replacesOf(s, false, LocalDate.of(2026, 11, 12)));
     }
 
-    /** D14: a book whose version is not a date keeps its aliases. */
+    /** A book whose version is not a date keeps its aliases. */
     @Test
     void undatedBookKeepsAliases() throws Exception {
         LoadedSources s = RulebookSources.load(server, new ByteArrayInputStream(

@@ -127,7 +127,7 @@ public final class RulebookUpdate {
     /** version: the book now in current/ after this call, or null. */
     public record Attempt(boolean fetched, boolean applied, String result, String reason, String version) {}
 
-    // ------------------------------------------------------------------ conf
+    // Conf
 
     /** The last value of each key in watchtower.conf, read by the shared parser the Settings page also uses. */
     private static Map<String, String> readConf(Path serverDir) {
@@ -162,7 +162,7 @@ public final class RulebookUpdate {
         return serverDir != null && "official".equalsIgnoreCase(setting(readConf(serverDir), ConfKeys.RULEBOOK_SOURCE));
     }
 
-    // ------------------------------------------------------------------ entry points
+    // Entry points
 
     /**
      * One check. The lock is held to read the settings and run the gates, then let go for the two downloads (a
@@ -517,7 +517,7 @@ public final class RulebookUpdate {
         }
     }
 
-    // ------------------------------------------------------------------ shared checks
+    // Shared checks
 
     /** accept: all checks passed and the pair should move. Otherwise result and reason say why not. */
     private record Outcome(boolean accept, String result, String reason, String version) {}
@@ -533,7 +533,7 @@ public final class RulebookUpdate {
         }
         Rulebook book = loaded.book();
         String jar = h.jarVersion();
-        // One range rule for download and load (R15 D9): RulebookSources.rangeRefusal. It skips an unknown jar
+        // One range rule for download and load: RulebookSources.rangeRefusal. It skips an unknown jar
         // version, but a download with no jar version and a bounded book stays refused, as before.
         boolean bounded = !book.minWatchtower().isBlank() || !book.maxWatchtower().isBlank();
         if ((jar == null || jar.isBlank()) ? bounded : RulebookSources.rangeRefusal(book, jar) != null) {
@@ -600,7 +600,7 @@ public final class RulebookUpdate {
         return null;
     }
 
-    // ------------------------------------------------------------------ install and status
+    // Install and status
 
     /**
      * Moves incoming/ onto current/ and the old current/ onto previous/ by renaming whole folders. The old
@@ -957,7 +957,7 @@ public final class RulebookUpdate {
         }
     }
 
-    // ------------------------------------------------------------------ files
+    // Files
 
     /** Writes checked bytes: each file goes to a temp name first, then moves into place. */
     private static void writeIncoming(Path serverDir, byte[] gz, byte[] sig) throws IOException {
@@ -982,7 +982,7 @@ public final class RulebookUpdate {
         }
     }
 
-    // ------------------------------------------------------------------ download
+    // Download
 
     /**
      * The host (and port), then an optional path prefix, of an https address, or null when the address is not

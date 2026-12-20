@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-/** Starts an external command. A seam so tests can inject failures (R50 D5). */
+/** Starts an external command. A seam so tests can inject failures. */
 @FunctionalInterface
 public interface Launcher {
 

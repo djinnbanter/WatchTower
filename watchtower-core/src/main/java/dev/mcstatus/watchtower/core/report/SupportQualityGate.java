@@ -161,7 +161,7 @@ public final class SupportQualityGate {
             return new Check(
                     "secrets_redacted",
                     Status.WARN,
-                    "Secret scrubber failed a self-check — do not share this pack until WatchTower is updated.",
+                    "Secret scrubber failed a self-check. Do not share this pack until WatchTower is updated.",
                     false);
         }
         return new Check(
@@ -204,7 +204,7 @@ public final class SupportQualityGate {
         return new Check(
                 "log_present",
                 Status.WARN,
-                "No log file on disk for this pack — Discord helpers usually need latest.log.",
+                "No log file on disk for this pack. Discord helpers usually need latest.log.",
                 false);
     }
 
@@ -216,7 +216,7 @@ public final class SupportQualityGate {
         return new Check(
                 "mod_list",
                 Status.WARN,
-                "No mod list in the ops snapshot yet — wait for Scanning, then rebuild.",
+                "No mod list in the ops snapshot yet. Wait for Scanning, then rebuild.",
                 false);
     }
 
@@ -328,7 +328,7 @@ public final class SupportQualityGate {
             return new Check(
                     "crash_if_relevant",
                     Status.WARN,
-                    "This pack type usually needs a crash report — pick one if the incident crashed.",
+                    "This pack type usually needs a crash report. Pick one if the incident crashed.",
                     false);
         }
         return new Check(
@@ -350,7 +350,7 @@ public final class SupportQualityGate {
             return new Check(
                     "incident_window",
                     Status.SKIP,
-                    "No crash selected — skip log coverage check.",
+                    "No crash selected. Skip log coverage check.",
                     false);
         }
         Long crashMtime = maxCrashMtime(catalog, selected);
@@ -383,7 +383,7 @@ public final class SupportQualityGate {
         return new Check(
                 "incident_window",
                 Status.WARN,
-                "Selected log may not cover the crash time — check you picked the right log.",
+                "Selected log may not cover the crash time. Check you picked the right log.",
                 false);
     }
 
@@ -428,14 +428,14 @@ public final class SupportQualityGate {
             return new Check(
                     "hang_dump",
                     Status.WARN,
-                    "Hang dump on disk is too large for this pack's size limit — it will be omitted.",
+                    "Hang dump on disk is too large for this pack's size limit. It will be omitted.",
                     false);
         }
         if (softHangContext) {
             return new Check(
                     "hang_dump",
                     Status.WARN,
-                    "No hang dump on disk — enable SOFT_HANG_THREAD_DUMP or attach stacks another way.",
+                    "No hang dump on disk. Enable SOFT_HANG_THREAD_DUMP or attach stacks another way.",
                     false);
         }
         return new Check(

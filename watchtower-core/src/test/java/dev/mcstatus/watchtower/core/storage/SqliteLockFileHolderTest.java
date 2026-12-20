@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** D-70: a held lock refuses at once and names the holder's PID. */
+/** A held lock refuses at once and names the holder's PID. */
 class SqliteLockFileHolderTest {
 
     private static final long FOREIGN_PID = TestPids.deadPid();

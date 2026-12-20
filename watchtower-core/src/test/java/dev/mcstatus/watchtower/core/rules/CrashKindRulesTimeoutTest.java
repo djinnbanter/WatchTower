@@ -66,7 +66,7 @@ class CrashKindRulesTimeoutTest {
         Facts facts = FactsBuilder.crashFacts(CrashRuleEvaluator.EvalContext.of(longCrash, null, null, null, null, null,
                 null, CrashClassifier.sense(longCrash, CrashClassifier.ClassifyContext.empty())));
         RunLimits tight = new RunLimits(Duration.ofMillis(1), Duration.ofSeconds(5), 262_144);
-        // One clock base (D2): the pause end is in these nanos and the registry reads the live clock.
+        // One clock base: the pause end is in these nanos and the registry reads the live clock.
         long[] now = {System.nanoTime()};
         LongSupplier jumping = () -> now[0] += 1_000_000L;
         Findings slow = new Findings(new RulebookService(one, tight), jumping);

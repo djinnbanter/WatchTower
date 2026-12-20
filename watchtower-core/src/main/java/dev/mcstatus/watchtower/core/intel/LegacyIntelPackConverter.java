@@ -163,7 +163,7 @@ public final class LegacyIntelPackConverter {
         return out;
     }
 
-    // ------------------------------------------------------------------ reading raw JSON
+    // Reading raw JSON
 
     private static void readRules(JsonElement rulesEl, List<IntelligencePackSchema.Rule> out, List<String> notices) {
         if (rulesEl == null || rulesEl.isJsonNull()) {
@@ -317,7 +317,7 @@ public final class LegacyIntelPackConverter {
         return o == null ? null : String.valueOf(o);
     }
 
-    // ------------------------------------------------------------------ building the book
+    // Building the book
 
     private static LoadResult build(String packId, String version, List<IntelligencePackSchema.Rule> rules,
                                     List<String> notices) {

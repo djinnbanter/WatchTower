@@ -43,7 +43,7 @@ test('the footer links are not rail rows: Support and Footer pages never appear 
   assert.deepEqual(railItems(PAGES, {}).map((g) => g.group), ['Watch', 'Fix', 'Server', 'Help']);
 });
 
-// ---- F1-7: glyphs, spacing, collapse, no amber bar ----
+// Glyphs, spacing, collapse, no amber bar
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { PAGE_GLYPHS } from '../src/app/icons';

@@ -140,7 +140,7 @@ class SqliteSchemaTest {
         try (Connection c = SqliteTestSupport.openFile(dir.resolve("f.db"))) {
             SqliteSchema.createVersion1(c);
             assertThrows(SQLException.class, () -> SqliteMigrations.upgrade(c, 1, steps));
-            // one transaction for the whole upgrade (spec 3.2): the file never rests between versions
+            // one transaction for the whole upgrade: the file never rests between versions
             assertEquals(1, SqliteSchema.readUserVersion(c));
             assertFalse(tables(c).contains("two"));
             assertFalse(tables(c).contains("three"));

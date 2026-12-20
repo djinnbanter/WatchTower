@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R12 final fix: a limit changed in the live book must move the answer on every production path, not only in
+ * A limit changed in the live book must move the answer on every production path, not only in
  * the advisor's own tests. Each test runs one path twice, once with the shipped limits and once with a book that
  * changes one limit, and the output has to differ.
  */
@@ -55,7 +55,7 @@ public class LiveLimitsReachEveryPathTest {
         throw new AssertionError("no row " + key + " in " + rows);
     }
 
-    // ---- report: startup check (FactsBuilder) --------------------------------------------------------
+    // report: startup check (FactsBuilder)
 
     private static JsonObject stagingWithProps(Path dir, String properties) throws Exception {
         Files.writeString(dir.resolve("server.properties"), properties, StandardCharsets.UTF_8);
@@ -82,7 +82,7 @@ public class LiveLimitsReachEveryPathTest {
         assertEquals("fine", verdictOf(b, key));
     }
 
-    // ---- report: after-GC reading (FactsBuilder, jvm_health_l1) --------------------------------------
+    // report: after-GC reading (FactsBuilder, jvm_health_l1)
 
     private static JsonObject healthOf(JsonObject staging) {
         return FactsBuilder.buildFacts(staging, NOW, shipped()).getAsJsonObject("optional")
@@ -119,7 +119,7 @@ public class LiveLimitsReachEveryPathTest {
         assertNotEquals("heap_bound", low.get("verdict").getAsString(), low.toString());
     }
 
-    // ---- Spark profile (SparkRecommendationBuilder) --------------------------------------------------
+    // Spark profile (SparkRecommendationBuilder)
 
     @Test
     void theSparkProfileSettingsAdviceReadsTheLiveLimits() {
@@ -142,7 +142,7 @@ public class LiveLimitsReachEveryPathTest {
         return profile;
     }
 
-    // ---- Insights / Overview dashboard (PerformanceDashboardBuilder) ---------------------------------
+    // Insights / Overview dashboard (PerformanceDashboardBuilder)
 
     /** One row an hour for 25 hours, free space falling half a GB an hour, the last row now. */
     public static List<JsonObject> hourlyDiskRows(Instant now) {
@@ -174,7 +174,7 @@ public class LiveLimitsReachEveryPathTest {
         assertEquals("low", b.get("confidence").getAsString(), b.toString());
     }
 
-    /** R14 T5: the dashboard's baseline threshold, when the context has none of its own, is the limit. */
+    /** The dashboard's baseline threshold, when the context has none of its own, is the limit. */
     @Test
     void theDashboardBaselineThresholdReadsTheLiveLimits() {
         Instant now = Instant.now();

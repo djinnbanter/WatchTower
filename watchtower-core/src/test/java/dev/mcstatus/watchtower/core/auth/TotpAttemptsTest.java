@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R37 task 4: wrong-code counting per session and per account, on a fixed clock. */
+/** Wrong-code counting per session and per account, on a fixed clock. */
 class TotpAttemptsTest {
 
     private static final long T0 = 1_000_000L;

@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R51 T4: the main file moves first, then the side files. A cut in the middle then leaves a -wal with no database,
+ * The main file moves first, then the side files. A cut in the middle then leaves a -wal with no database,
  * which the opener refuses (ORPHAN_WAL). The old order could leave the database alone with its -wal renamed away,
  * which opens and silently loses what was only in the -wal.
  */

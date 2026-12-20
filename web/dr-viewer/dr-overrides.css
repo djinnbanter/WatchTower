@@ -1,17 +1,17 @@
-/* Watchtower DR — theme and layout overrides on shared dashboard v3 styles */
+/* WatchTower DR viewer: theme and layout overrides on the shared dashboard styles. */
 
 [data-app="dr"] {
-  --dr-brand-start: #f87171;
-  --dr-brand-mid: #ef4444;
-  --dr-brand-end: #b91c1c;
-  --dr-accent: #ef4444;
-  --dr-accent-text: #0f172a;
+  --dr-brand-start: var(--wt-accent);
+  --dr-brand-mid: var(--wt-accent);
+  --dr-brand-end: var(--wt-accent);
+  --dr-accent: var(--wt-accent);
+  --dr-accent-text: var(--wt-accent-on);
   --dr-banner-bg: color-mix(in srgb, var(--dr-brand-mid) 14%, var(--wt-surface-0));
 }
 
 [data-app="dr"][data-theme="black"],
 [data-app="dr"][data-theme="dark"] {
-  --dr-accent-text: #0f172a;
+  --dr-accent-text: var(--wt-accent-on);
 }
 
 .dr-mode-banner {
@@ -142,7 +142,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 16px;
+  border-radius: var(--wt-radius-lg);
   border: 2px solid color-mix(in srgb, var(--dr-brand-mid) 40%, transparent);
 }
 
@@ -161,7 +161,7 @@
 .dr-step-card {
   background: var(--wt-surface-1);
   border: 2px solid var(--wt-border);
-  border-radius: 14px;
+  border-radius: var(--wt-radius-lg);
   padding: 20px;
   margin-bottom: 16px;
   box-shadow: var(--wt-shadow-card);
@@ -224,7 +224,7 @@
 
 .dr-dropzone-main {
   border: 2px dashed color-mix(in srgb, var(--dr-brand-mid) 45%, transparent);
-  border-radius: 12px;
+  border-radius: var(--wt-radius-lg);
   padding: 28px 20px;
   text-align: center;
   background: color-mix(in srgb, var(--dr-brand-mid) 6%, transparent);
@@ -494,7 +494,7 @@
 
 .dr-dropzone {
   border: 2px dashed var(--wt-border);
-  border-radius: 10px;
+  border-radius: var(--wt-radius-lg);
   padding: 16px;
   margin-top: 12px;
   text-align: center;
@@ -603,35 +603,23 @@
 }
 
 .dr-terminal-panel {
-  background: #0a0e14;
-  border: 1px solid color-mix(in srgb, var(--dr-brand-mid) 35%, #333);
-  border-radius: 12px;
+  background: var(--wt-surface-1);
+  border: 1px solid var(--wt-border-strong);
+  border-radius: 3px;
   padding: 0;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 .dr-terminal-chrome {
   display: flex;
   align-items: center;
-  gap: 6px;
   padding: 10px 12px;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--wt-border);
 }
-
-.dr-terminal-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.dr-terminal-dot.red { background: #ff5f57; }
-.dr-terminal-dot.amber { background: #febc2e; }
-.dr-terminal-dot.green { background: #28c840; }
 
 .dr-terminal-label {
   margin-left: auto;
   font-size: 10px;
-  color: #666;
+  color: var(--wt-text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -642,7 +630,7 @@
   font-family: var(--wt-font-mono);
   font-size: 13px;
   line-height: 1.6;
-  color: #e6edf3;
+  color: var(--wt-text-primary);
   white-space: pre-wrap;
 }
 
@@ -659,8 +647,8 @@
 
 .dr-upload-hero {
   border: 2px dashed color-mix(in srgb, var(--dr-brand-mid) 45%, transparent);
-  border-radius: 16px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--dr-brand-mid) 10%, transparent), color-mix(in srgb, var(--dr-brand-end) 6%, transparent));
+  border-radius: var(--wt-radius-lg);
+  background: color-mix(in srgb, var(--dr-brand-mid) 8%, transparent);
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
   display: flex;
   flex-direction: column;
@@ -669,7 +657,6 @@
 .dr-upload-hero.dragover {
   border-color: var(--dr-brand-start);
   transform: scale(1.01);
-  box-shadow: 0 0 48px color-mix(in srgb, var(--dr-brand-mid) 30%, transparent);
 }
 
 .dr-upload-inner {
@@ -803,7 +790,7 @@
   text-align: left;
   background: var(--wt-surface-1);
   border: 1px solid var(--wt-border);
-  border-radius: 10px;
+  border-radius: var(--wt-radius-lg);
   padding: 12px 14px;
   cursor: pointer;
   color: inherit;
@@ -851,18 +838,6 @@
   position: relative;
 }
 
-.dr-rescue-glow {
-  position: fixed;
-  top: -120px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(640px, 90vw);
-  height: 360px;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--dr-brand-mid) 22%, transparent), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 .dr-rescue-hero {
   position: relative;
   z-index: 1;
@@ -876,9 +851,6 @@
 
 .dr-logo {
   border-radius: 50%;
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--dr-brand-start) 25%, transparent),
-    0 12px 40px color-mix(in srgb, var(--dr-brand-mid) 35%, transparent);
 }
 
 .dr-rescue-kicker {
@@ -887,10 +859,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  background: linear-gradient(90deg, var(--dr-brand-start), var(--dr-brand-end));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--wt-accent);
 }
 
 .dr-rescue-title {
@@ -901,10 +870,7 @@
 }
 
 .dr-rescue-title-accent {
-  background: linear-gradient(90deg, var(--dr-brand-start), var(--dr-brand-mid));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--wt-accent);
 }
 
 .dr-rescue-lead {
@@ -936,15 +902,14 @@
 .dr-step-marker {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--wt-radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 900;
   font-size: var(--wt-text-subheading);
-  color: #fff;
-  background: linear-gradient(135deg, var(--dr-brand-start), var(--dr-brand-end));
-  box-shadow: 0 4px 20px color-mix(in srgb, var(--dr-brand-mid) 40%, transparent);
+  color: var(--wt-accent-on);
+  background: var(--dr-brand-mid);
 }
 
 .dr-step-heading {
@@ -967,7 +932,7 @@
 }
 
 .dr-cmd-comment {
-  color: #6e7681;
+  color: var(--wt-text-tertiary);
 }
 
 .dr-terminal-actions {
@@ -984,7 +949,7 @@
 .dr-help-card {
   margin-top: 16px;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--wt-radius-lg);
   border: 1px solid color-mix(in srgb, var(--dr-brand-mid) 30%, var(--wt-border));
   background: color-mix(in srgb, var(--dr-brand-mid) 6%, var(--wt-surface-1));
 }
@@ -1016,7 +981,7 @@
 
 .dr-panel-help {
   margin-top: 14px;
-  border-radius: 12px;
+  border-radius: var(--wt-radius-lg);
   border: 1px solid color-mix(in srgb, var(--dr-brand-mid) 35%, var(--wt-border));
   background: color-mix(in srgb, var(--dr-brand-mid) 6%, var(--wt-surface-1));
   overflow: hidden;
@@ -1067,7 +1032,7 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--wt-radius-lg);
   background: color-mix(in srgb, var(--dr-brand-mid) 16%, transparent);
   color: var(--dr-brand-mid);
 }
@@ -1144,12 +1109,12 @@
 .dr-upload-icon-wrap {
   width: 72px;
   height: 72px;
-  border-radius: 20px;
+  border-radius: var(--wt-radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 14px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--dr-brand-start) 20%, transparent), color-mix(in srgb, var(--dr-brand-end) 20%, transparent));
+  background: color-mix(in srgb, var(--dr-brand-mid) 16%, transparent);
   border: 1px solid color-mix(in srgb, var(--dr-brand-mid) 35%, transparent);
 }
 
@@ -1162,7 +1127,7 @@
   gap: 10px;
   margin: 36px 0 0;
   padding: 16px 20px;
-  border-radius: 14px;
+  border-radius: var(--wt-radius-lg);
   text-align: center;
   font-size: var(--wt-text-caption);
   color: var(--wt-text-secondary);
@@ -1232,7 +1197,7 @@
   max-height: min(72vh, 960px);
   overflow: auto;
   border: 2px solid var(--wt-border);
-  border-radius: 12px;
+  border-radius: var(--wt-radius-lg);
 }
 
 .dr-mod-table thead th {
@@ -1261,7 +1226,7 @@
   border-radius: 50%;
   font-size: 11px;
   font-weight: 900;
-  color: #fff;
+  color: var(--wt-accent-on);
   background: var(--dr-brand-mid);
   vertical-align: middle;
 }
@@ -1427,7 +1392,7 @@
 
 .dr-report-section-fix {
   background: color-mix(in srgb, var(--dr-brand-mid) 6%, var(--wt-surface-1));
-  border-radius: 12px;
+  border-radius: var(--wt-radius-lg);
   padding: 16px;
   border: 1px solid color-mix(in srgb, var(--dr-brand-mid) 20%, transparent);
 }
@@ -1510,11 +1475,11 @@
 }
 
 [data-app="dr"] .wt-btn--primary.tab-link {
-  color: #fff;
+  color: var(--wt-accent-on);
 }
 
 [data-app="dr"] .wt-btn--primary.tab-link:hover {
-  color: #fff;
+  color: var(--wt-accent-on);
   text-decoration: none;
 }
 
@@ -1525,4 +1490,10 @@
 [data-app="dr"] .wt-btn--ghost.tab-link:hover {
   color: var(--wt-text-primary);
   text-decoration: none;
+}
+
+/* Keyboard focus stays visible on buttons, links and the drop zone. */
+[data-app="dr"] :where(:focus-visible) {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
 }

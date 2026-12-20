@@ -128,7 +128,7 @@ class RuleFindingsSinkTest {
         assertEquals(20, RuleFindingsSink.OPEN_CAP);
     }
 
-    // ------------------------------------------------------------------ crashes
+    // crashes
 
     private static final String CRASH_ID = "crash.example.demo";
 
@@ -293,7 +293,7 @@ class RuleFindingsSinkTest {
         assertEquals(before, row);
     }
 
-    // ---- insights and advice (R4 task 6)
+    // insights and advice
 
     private static Finding cardFinding(String id, String showsOn, Source src, Map<String, Object> result,
             Map<String, Object> data) {
@@ -419,7 +419,7 @@ class RuleFindingsSinkTest {
         return LimitResolver.bookOnly(RulebookService.builtin().current());
     }
 
-    // ---- R11 T3: built-in rows (D3 fingerprint, cap exemption, D15 fallback)
+    // Built-in rows (D3 fingerprint, cap exemption, D15 fallback)
 
     private static final String NOW = "2026-11-09T12:00:00Z";
 
@@ -450,7 +450,7 @@ class RuleFindingsSinkTest {
         assertEquals(25, open);
         assertEquals(null, rowOf(rows, RuleFindingsSink.HELD_BACK_ID));
 
-        // R4's local cap stays: 20 rows plus the held-back notice.
+        // 20 rows plus the held-back notice.
         List<IssuesLiveRecord> capped = run(new RuleFindingsSink(), local, facts("server.loader", "x"), List.of());
         long localOpen = capped.stream().filter(r -> r.ruleId().startsWith("issue.example.l")).count();
         assertEquals(20, localOpen);
@@ -544,7 +544,7 @@ class RuleFindingsSinkTest {
         return RulebookLoader.loadFolder(root, Source.OFFICIAL, RulebookLoader.TestHook.NONE);
     }
 
-    // ---- R11 T5 / A8: the fingerprint is a list, and a missing fact keeps its place
+    // The fingerprint is a list, and a missing fact keeps its place
 
     @Test
     void scalarFingerprintIsRefusedAtLoad(@org.junit.jupiter.api.io.TempDir java.nio.file.Path root)
@@ -578,7 +578,7 @@ class RuleFindingsSinkTest {
         assertFalse(a.equals(b));
     }
 
-    // ---- R11 T5 / A9: a conf hold-down reaches built-in rule rows
+    // A conf hold-down reaches built-in rule rows
 
     @Test
     void confHoldDownReachesBuiltinRuleRows() {

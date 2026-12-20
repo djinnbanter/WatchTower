@@ -225,8 +225,8 @@ public final class DrLogCorrelation {
         String timeShort = startedAt.length() >= 16 ? startedAt.substring(11, 16) : startedAt;
         if (status == CorrelationStatus.logs_only) {
             return String.format(Locale.US,
-                    "Restart attempt #%d (%s) shows a startup failure but no crash report was written — "
-                            + "common when the process was killed before Minecraft could write crash-reports/.",
+                    "Restart attempt #%d (%s) shows a startup failure but no crash report was written. "
+                            + "Common when the process was killed before Minecraft could write crash-reports/.",
                     attempt, timeShort);
         }
         if (status == CorrelationStatus.crash_only) {
@@ -236,7 +236,7 @@ public final class DrLogCorrelation {
         }
         if (status == CorrelationStatus.mismatch) {
             return String.format(Locale.US,
-                    "Attempt #%d (%s) log timestamps may be from different restarts — review all bundled files.",
+                    "Attempt #%d (%s) log timestamps may be from different restarts. Review all bundled files.",
                     attempt, timeShort);
         }
         if (failure) {

@@ -126,7 +126,7 @@ final class CrashPageSections {
         });
     }
 
-    // ------------------------------------------------------------------ stack
+    // Stack
 
     private record Frame(String mod, String method, String source) {}
 
@@ -207,7 +207,7 @@ final class CrashPageSections {
         return out;
     }
 
-    // ------------------------------------------------------------------ log and text
+    // Log and text
 
     static void logCard(StringBuilder h, JsonObject row) {
         JsonObject pre = Json.obj(row, "pre_crash").orElse(null);

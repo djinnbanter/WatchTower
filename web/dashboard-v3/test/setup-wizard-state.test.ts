@@ -126,7 +126,7 @@ test('shouldPostPause: no pause record is posted after a failed read of the save
   assert.equal(shouldPostPause(false), true);
 });
 
-// ---------- Task 4b: first check, backups, two-step, review, finish ----------
+// First check, backups, two-step, review, finish
 
 import {
   backupSummary, s3Requests, discoveryPatch, doneBadge, finishBody, issuesCount, laterNames, laterNote, rowsWithCodes, s3Body, s3Outcome, s3Problem, tfaGate, webhookAddress,
@@ -234,7 +234,7 @@ test('s3Requests saves the storage details first, then turns the check on, then 
   assert.deepEqual(r[1]!.body, { internetUse: { BACKUP_CLOUD_CHECK_ENABLED: true } });
 });
 
-// ---------- rail sub labels and the finished rail (board DeskSetup subFor) ----------
+// rail sub labels and the finished rail (board DeskSetup subFor)
 
 const facts = { theme: 'dark', accent: 'amber', days: 7, engine: 'json' as const, internetOn: 2, issues: 3, backup: 'Folder: backups/ironvale', tfa: true };
 

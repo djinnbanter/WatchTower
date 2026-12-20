@@ -19,7 +19,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R46 T3: the ops cache keeps one {@code status} block, stamped by every save and never written on a read. */
+/** The ops cache keeps one {@code status} block, stamped by every save and never written on a read. */
 class OpsCacheStatusTest {
 
     @TempDir

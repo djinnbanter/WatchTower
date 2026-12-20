@@ -7,7 +7,7 @@
     "DR has no class index"
   ],
   "answer": {
-    "brief": "================================================================================\nMINECRAFT SERVER — HEALTH REPORT\nGenerated: 2026-07-28 15:00:00  |  Host: golden-host\nWindow: full 24h since 2026-07-27 15:00:00  |  Overall: OK  |  Now: OK\nServer: [not detected]\nPanel: crafty  |  Loader: neoforge\n================================================================================\n\nTL;DR\n----------------------------------------\n  Server is up and logging normally. No immediate action required.\n\nAT A GLANCE\n----------------------------------------\n  Java: RUNNING (up 5.0h)   Panel: RUNNING   Logs: fresh (just now)\n  Issues: open 0 critical / 0 warning · reviewed 0 critical / 0 warning\n  Note: Overall/Issues open counts are continuous open issues only — not Overview scorecard grade.\n  Players: 0 online\n\nSUMMARY\n----------------------------------------\nJava process: RUNNING\nPanel process: RUNNING\nLast log activity: 2026-07-28 14:59:00 (1 min ago)\nMachine uptime: 1.4 hours\nRAM available: 10 GB  |  Disk used: 84%\nPlayers: 0 online\nLookback: 0 crash report(s), no OOM, 0 tick-lag warning(s)\n\nPLAYER ACTIVITY\n----------------------------------------\n  Players: 0 online\n  No joins in lookback window.\n\nSERVER LIFECYCLE\n----------------------------------------\n  Current session started: 2026-07-28 10:00:00\n  Start events in window: 0  |  Clean stops: 0\n\nPERFORMANCE\n----------------------------------------\n  CPU\n  Host utilization: unavailable (install sysstat or run reports on a schedule)\n\nRESOURCE PRESSURE\n----------------------------------------\n  RAM available: 10 GB (warn < 2 GB)\n  Disk used: 84% (warn >= 85%)\n  Swap used: 0 MB\n\nNOTABLE TIMELINE\n----------------------------------------\n  [no notable events in window]\n\nISSUES\n----------------------------------------\n  None detected — server looks healthy for this window.\n\nRECOMMENDED ACTIONS\n----------------------------------------\n  No actions required.\n\n================================================================================\nLog and system sources on disk: logs/latest.log | crash-reports/ | Crafty audit.log\n================================================================================\n",
+    "brief": "================================================================================\nMINECRAFT SERVER: HEALTH REPORT\nGenerated: 2026-07-28 15:00:00  |  Host: golden-host\nWindow: full 24h since 2026-07-27 15:00:00  |  Overall: OK  |  Now: OK\nServer: [not detected]\nPanel: crafty  |  Loader: neoforge\n================================================================================\n\nTL;DR\n----------------------------------------\n  Server is up and logging normally. No immediate action required.\n\nAT A GLANCE\n----------------------------------------\n  Java: RUNNING (up 5.0h)   Panel: RUNNING   Logs: fresh (just now)\n  Issues: open 0 critical / 0 warning · reviewed 0 critical / 0 warning\n  Note: Overall/Issues open counts cover continuous open issues only. The Overview scorecard grade is separate.\n  Players: 0 online\n\nSUMMARY\n----------------------------------------\nJava process: RUNNING\nPanel process: RUNNING\nLast log activity: 2026-07-28 14:59:00 (1 min ago)\nMachine uptime: 1.4 hours\nRAM available: 10 GB  |  Disk used: 84%\nPlayers: 0 online\nLookback: 0 crash report(s), no OOM, 0 tick-lag warning(s)\n\nPLAYER ACTIVITY\n----------------------------------------\n  Players: 0 online\n  No joins in lookback window.\n\nSERVER LIFECYCLE\n----------------------------------------\n  Current session started: 2026-07-28 10:00:00\n  Start events in window: 0  |  Clean stops: 0\n\nPERFORMANCE\n----------------------------------------\n  CPU\n  Host utilization: unavailable (install sysstat or run reports on a schedule)\n\nRESOURCE PRESSURE\n----------------------------------------\n  RAM available: 10 GB (warn < 2 GB)\n  Disk used: 84% (warn >= 85%)\n  Swap used: 0 MB\n\nNOTABLE TIMELINE\n----------------------------------------\n  [no notable events in window]\n\nISSUES\n----------------------------------------\n  None detected: server looks healthy for this window.\n\nRECOMMENDED ACTIONS\n----------------------------------------\n  No actions required.\n\n================================================================================\nLog and system sources on disk: logs/latest.log | crash-reports/ | Crafty audit.log\n================================================================================\n",
     "facts": {
       "events": [],
       "health": {
@@ -111,7 +111,7 @@
               "tab_params": null
             }
           ],
-          "summary": "No usable backup — No backup archive found in the configured search paths.",
+          "summary": "No usable backup. No backup archive found in the configured search paths.",
           "verdict": "caution"
         }
       },
@@ -156,7 +156,7 @@
   },
   "normalised": [],
   "now": "2026-07-28T15:00:00Z",
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-/** I1: the real "another process holds the OS lock" branch, with a second JVM holding the lock. */
+/** The real "another process holds the OS lock" branch, with a second JVM holding the lock. */
 class SqliteLockFileChildProcessTest {
 
     /** Child JVM entry point: take the lock, then hold it until stdin closes or the parent kills us. */

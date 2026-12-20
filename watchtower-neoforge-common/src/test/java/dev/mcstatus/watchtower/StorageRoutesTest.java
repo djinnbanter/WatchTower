@@ -428,7 +428,7 @@ class StorageRoutesTest {
         for (String path : WRITE_PATHS) {
             StorageRoutesKit.Reply reply = kit.send("GET", path, null, "owner");
             assertEquals(405, reply.code(), path);
-            // R65 T1: the route policy answers the wrong method, with its JSON error.
+            // The route policy answers the wrong method, with its JSON error.
             assertEquals("method_not_allowed", reply.body().get("error").getAsString(), path);
         }
         assertEquals(before, confText());
@@ -492,7 +492,7 @@ class StorageRoutesTest {
     @Test
     void nonOwnerGetsStorageCopy() throws Exception {
         sqliteMode();
-        // R65 T1: the refusal comes from the route row, so the admin and the viewer hear different words.
+        // The refusal comes from the route row, so the admin and the viewer hear different words.
         for (String[] case_ : new String[][] {{"admin", "owner_required"}, {"viewer", "read_only_account"}}) {
             StorageRoutesKit.Reply reply = kit.post("/api/storage/full-detail", "{\"hours\":72}", case_[0]);
 
@@ -609,7 +609,7 @@ class StorageRoutesTest {
         assertFalse(runBody.contains("api_write"), runBody);
     }
 
-    /** R51 T5e-2 (D29): the recovery route reads health from the handle. A handle that is degraded allows recovery. */
+    /** The recovery route reads health from the handle. A handle that is degraded allows recovery. */
     @Test
     void recoveryReadsHealthFromTheHandle() throws Exception {
         sqliteMode();

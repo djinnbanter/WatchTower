@@ -8,7 +8,7 @@ import com.google.gson.JsonParser;
 import dev.mcstatus.watchtower.core.config.WatchtowerConf;
 import org.junit.jupiter.api.Test;
 
-/** R52 T7a fix round: a value equal to the current one is not a change, so an admin can resend the Desk form. */
+/** A value equal to the current one is not a change, so an admin can resend the Desk form. */
 class OutboundSettingsChangesTest {
 
     private static JsonObject body(String json) {

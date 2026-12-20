@@ -38,7 +38,7 @@ export function ConfidenceMeter({ word, bars, why }: { word: string; bars: 1 | 2
 /**
  * The detail of one update row, in order: the dependency lists, how sure WatchTower is, the checks folded away.
  * `showWhy` adds the chip and sentence on top. Update rows pass false because their header already says it.
- * A row saved before beta.3 has no checks, so it falls back to the blocker and co-update lines it always had.
+ * A row saved by an older version has no checks, so it falls back to the blocker and co-update lines it always had.
  */
 export function UpdateImpactDetail({ u, showWhy = true }: { u: ModUpdateCard; showWhy?: boolean }) {
   const chip = riskChip(u.band, u.reasonLabel);

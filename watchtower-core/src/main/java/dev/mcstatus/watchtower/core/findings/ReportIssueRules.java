@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The report seam (R15b spec 5.2). A report raiser puts its {@code report.*} facts in one bag and asks which of its
+ * The report seam. A report raiser puts its {@code report.*} facts in one bag and asks which of its
  * issue ids get a row. It is {@link AdviceRules}' pass for the {@code REPORT_ISSUE} kind: the family of a finding is
  * its rule id, only {@code window: report} and {@code window: both} rules run, and the severity is the schema word
  * ({@code critical}, {@code warning}, {@code info}), capped at {@code warning} for a rule that is not built-in, as

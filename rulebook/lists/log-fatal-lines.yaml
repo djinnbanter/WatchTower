@@ -10,7 +10,7 @@
 #     when the next line names the exception and the stop is proven: a crash report announcement or a saved line comes later,
 #     or the log ends with that entry and its whole stack. The row is that one entry. In a boot without Done it counts only when no fatal line does.
 #     In a boot without Done, a later "Stopping server" line of the server also proves the stop: the boot gave up after
-#     that entry (LL5 Patch 12, a loader event entry such as a client class refused on the server).
+#     that entry (a loader event entry such as a client class refused on the server).
 #   saved regex <pattern>: the line that says a crash report was saved.
 #   alive regex <pattern>: a line below an unowned line that shows the server went on, so the unowned line ended nothing.
 #   unowned regex <pattern>: a line that stops the boot and proves no mod. It starts a row only when no other line does, and

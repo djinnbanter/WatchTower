@@ -33,7 +33,7 @@ public final class ThermalCollector {
     private ThermalCollector() {
     }
 
-    /** The thermal read with the book's own warn and danger temperatures (D17). */
+    /** The thermal read with the book's own warn and danger temperatures. */
     public static JsonObject collect(LimitResolver limits) {
         return collect(SYSFS_HWMON, limits);
     }

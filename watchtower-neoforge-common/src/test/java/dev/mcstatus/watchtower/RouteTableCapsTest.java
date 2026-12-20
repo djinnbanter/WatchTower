@@ -35,7 +35,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R65 T4: a route row names its body cap from RequestBodies; a handler never reads the body itself. */
+/** A route row names its body cap from RequestBodies; a handler never reads the body itself. */
 class RouteTableCapsTest {
 
     @TempDir
@@ -137,7 +137,7 @@ class RouteTableCapsTest {
         List<String> hits = new ArrayList<>();
         for (Path file : routeSources()) {
             String name = file.getFileName().toString();
-            // RequestBodies is the one reader; auth bodies are outside WIRE-03 and keep DashboardAuthHttp.parseBody.
+            // RequestBodies is the one reader; auth bodies are outside the body-size cap and keep DashboardAuthHttp.parseBody.
             if (name.equals("RequestBodies.java") || name.equals("DashboardAuthHttp.java")) {
                 continue;
             }

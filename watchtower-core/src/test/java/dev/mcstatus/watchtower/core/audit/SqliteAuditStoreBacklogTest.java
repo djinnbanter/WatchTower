@@ -76,7 +76,7 @@ class SqliteAuditStoreBacklogTest {
             Thread.sleep(10);
         }
         assertFalse(retryThreadAlive());
-        // Ruling 46: a cached reference refuses the append out loud, like the other five stores
+        // A cached reference refuses the append out loud, like the other five stores
         assertThrows(StorageStoppedException.class, () -> store.append(event(6)));
         assertEquals(5, copy.recent(10).size());
     }

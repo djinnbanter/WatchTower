@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-/** R51 T5-0 (D27): {@link ServerContext#storage()} is the one way common code reaches a world's handle. */
+/** {@link ServerContext#storage()} is the one way common code reaches a world's handle. */
 class ServerContextStorageTest {
 
     @TempDir
@@ -45,7 +45,7 @@ class ServerContextStorageTest {
         assertEquals(WatchtowerStorage.HANDLE_THREAD_NAME, t.getName());
     }
 
-    /** R51 T5b (D33): after a close, storage() is the closed handle. It does not make a fresh unbound JSON handle. */
+    /** After a close, storage() is the closed handle. It does not make a fresh unbound JSON handle. */
     @Test
     void afterACloseStorageIsTheClosedHandleThatRefuses() {
         ServerContext ctx = new FakeServerContext(server);
@@ -60,7 +60,7 @@ class ServerContextStorageTest {
         assertSame(handle, WatchtowerStorage.handle(server));
     }
 
-    /** R51 T5b (D33): a new open after the close makes a new handle again. */
+    /** A new open after the close makes a new handle again. */
     @Test
     void aNewOpenAfterTheCloseMakesANewHandle() {
         ServerContext ctx = new FakeServerContext(server);

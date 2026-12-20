@@ -1,5 +1,5 @@
 /**
- * Stage 8 mocks: the setup wizard record and the first check (discovery). `handleStage8` answers a route or returns
+ * Mocks for the setup wizard record and the first check (discovery). `handleStage8` answers a route or returns
  * undefined, the same way handleStage7 does. Java: J/http/routes/OnboardingRoutes.java (wizard :105-145, discovery
  * start and status), InitialDiscoveryRunner.java (stage ids and labels). Time is Sat 31 Oct 2026 21:46 UTC.
  */

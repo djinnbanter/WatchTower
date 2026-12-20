@@ -8887,7 +8887,7 @@
     "plain_english": "The server process was killed from outside the JVM by the OS or container out-of-memory killer. There is no Minecraft crash report because the process was terminated by the host, not by a mod exception.",
     "likely_cause": "Container or host memory limit exceeded",
     "fix_hints": [
-      "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+      "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
       "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
       "Open Insights → Configs for the RAM sizing advisor before changing flags.",
       "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
@@ -8977,7 +8977,7 @@
         "ops:external_kill"
       ],
       "fix_steps": [
-        "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+        "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
         "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
         "Open Insights → Configs for the RAM sizing advisor before changing flags."
       ]
@@ -8996,7 +8996,7 @@
       "rule_resolve_after": 2,
       "rule_source": "builtin",
       "source": "ops",
-      "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+      "message": "`create-addons-extra-1.0.0.jar` changed without a version bump. Verify this was intentional.",
       "evidence_refs": [
         "ops:mods_inventory"
       ],
@@ -9019,7 +9019,7 @@
       "rule_resolve_after": 2,
       "rule_source": "builtin",
       "source": "ops",
-      "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+      "message": "KubeJS script error: `kubejs/server_scripts/machines.js:42`",
       "evidence_refs": [
         "ops:silent_fails"
       ],
@@ -9111,7 +9111,7 @@
       "rule_resolve_after": 2,
       "rule_source": "builtin",
       "source": "ops",
-      "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+      "message": "Item storm in Overworld — 2,200 item entities in Overworld: 43% of entities there; total load is 2.8x quiet-hours normal.",
       "evidence_refs": [
         "ops:world_pressure"
       ],
@@ -9514,7 +9514,7 @@
         "first_seen": "2026-11-14T21:50:32.832Z",
         "last_seen": "2026-11-14T21:55:32.832Z",
         "headline": "Item storm in Overworld",
-        "detail": "2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "detail": "2,200 item entities in Overworld: 43% of entities there; total load is 2.8x quiet-hours normal.",
         "evidence": {
           "items": 2200,
           "entities": 5100,

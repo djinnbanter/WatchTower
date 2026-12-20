@@ -208,7 +208,7 @@ export type ModUpdateDependent = {
   mandatory: boolean;
   /** The version range this mod declares on the one being updated, when it declares one. */
   range?: string;
-  /** Whether the new version fits that range. Absent on rows saved before beta.3. */
+  /** Whether the new version fits that range. Absent on rows saved by older versions. */
   inRange?: 'yes' | 'no' | 'unknown';
 };
 
@@ -248,7 +248,7 @@ export type ModUpdateCard = {
   coUpdates: ModUpdateCoUpdate[];
   dependents: ModUpdateDependent[];
   bundledDeps?: string[];
-  /** Why the row has its band, from the server. Absent on rows saved before beta.3. */
+  /** Why the row has its band, from the server. Absent on rows saved by older versions. */
   reason?: UpdateReason;
   reasonLabel?: string;
   dependencyState?: string;
@@ -1818,7 +1818,7 @@ export function buildModDetail(input: {
 const UPDATE_REASONS: ReadonlySet<string> = new Set(['needs_mod', 'update_together', 'others_rely', 'could_not_check', 'clear']);
 const CHECK_STATES: ReadonlySet<string> = new Set(['ok', 'warn', 'fail', 'unknown']);
 
-/** The A6 fields of an update row. Every field is optional on the wire: rows saved before beta.3 carry none of them. */
+/** The extra fields of an update row. Every field is optional on the wire: rows saved by older versions carry none of them. */
 export function readImpactWhy(
   row: Record<string, unknown>,
 ): Pick<ModUpdateCard, 'checks' | 'inconclusive'> & Partial<Pick<ModUpdateCard, 'reason' | 'reasonLabel' | 'dependencyState' | 'confidenceWhy'>> {

@@ -1,5 +1,5 @@
 {
-  "note": "R65 T1 step 0 (write_checked and self_audited added in the T1/T4 fix round, read from the route constructors at 2b636d74). The route table before R65, read from contracts/wire/routes.json at 2b636d74. handler_check is the rule a handler enforced itself; the effective rule is handler_check when present, else access.",
+  "note": "The route table before the access-rule rework, read from contracts/wire/routes.json at commit 2b636d74. The write_checked and self_audited fields were added afterwards, read from the route constructors at the same commit. handler_check is the rule a handler enforced itself; the effective rule is handler_check when present, else access.",
   "count": 136,
   "routes": [
     {"path":"/","methods":["GET"],"access":"PUBLIC","write_checked":true,"self_audited":false},

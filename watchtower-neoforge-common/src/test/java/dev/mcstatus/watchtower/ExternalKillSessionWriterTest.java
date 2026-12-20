@@ -154,7 +154,7 @@ class ExternalKillSessionWriterTest {
     }
 
     /**
-     * Core too (T20 fix, group 6-10 M1). Core declares the Edit method and the path-level
+     * Core too. Core declares the Edit method and the path-level
      * StateManager/OffsetState shims, so those two files are skipped. The path-level shims have no main
      * caller: only tests seed a record with them (ExternalKillSessionWriterTest, ExternalKillPostmortemRollTest,
      * StateManagerBatchTest, OffsetStateTest), so a main caller anywhere else in core is a second writer.

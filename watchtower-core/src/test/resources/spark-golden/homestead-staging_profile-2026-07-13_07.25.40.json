@@ -1,5 +1,5 @@
 {
-  "sha256": "2da26e1bd89c9611c302c605b29cb082e9c9de28bc3d26fbb5dde3b980c53c3c",
+  "sha256": "a8ed6c1ce096035640a316471428a83b51f1bf54ccd274a6d54996492c4c0533",
   "keys": [
     "analysis_version",
     "captured_at",
@@ -48,16 +48,16 @@
     "mod_rollups": "8a070f46946ef3fae5d429216fefbe77c95d8cd3b76a01fb698ab9a557b50603",
     "mod_hints": "ddf515ce3be61a74f0e1b365ca659a02538a26a6b771c291a0e34f1910179b65",
     "source_rollups": "ffd223a3ab980ded0ec1e855a212d1c3faa9812523b9376b40f8017f2ad8fd6c",
-    "verdict": "7d4e92908e64480706834d4054c4aa75ea7a3d524e80617316522ac1a9d8a09a"
+    "verdict": "25261058a7bb60fa56d97d91f8453ec89ea9d4bb59422820659315b3fe3ce90e"
   },
   "verdict": {
     "grade": "healthy",
-    "headline": "Tick speed looked okay — still review findings below",
+    "headline": "Tick speed looked okay. Still review findings below",
     "summary": "TPS 20.0 · typical tick 1 ms · slow ticks (p95) 2 ms · 0 players · 200 entities"
   },
   "enriched_verdict": {
     "grade": "healthy",
-    "headline": "Tick speed looked okay — still review findings below",
+    "headline": "Tick speed looked okay. Still review findings below",
     "summary": "TPS 20.0 · typical tick 1 ms · slow ticks (p95) 2 ms · 0 players · 200 entities"
   }
 }

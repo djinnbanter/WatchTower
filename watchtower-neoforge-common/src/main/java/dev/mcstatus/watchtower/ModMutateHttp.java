@@ -127,7 +127,7 @@ public final class ModMutateHttp {
             err.addProperty("ok", false);
             err.addProperty("error", "mutate_busy");
             err.addProperty("error_code", "mutate_busy");
-            err.addProperty("message", "A mod jar change is running — wait for it to finish");
+            err.addProperty("message", "A mod jar change is running. Wait for it to finish");
             ModMutateJob live = mutateState.getActiveMutateJob();
             ModMutateJob active = live != null ? live.snapshot() : null;
             if (active != null) {
@@ -552,7 +552,7 @@ public final class ModMutateHttp {
         }
         String modId = queryParam(ex, "mod_id");
         String projectId = queryParam(ex, "project_id");
-        // beta.6: all=1 lists every version for every loader and Minecraft version (the Versions table).
+        // All=1 lists every version for every loader and Minecraft version (the Versions table).
         boolean all = "1".equals(queryParam(ex, "all")) || "true".equalsIgnoreCase(queryParam(ex, "all"));
         ReportConfig config = ModReportConfig.forServer(serverContext);
         JsonObject facts = null;
@@ -787,7 +787,7 @@ public final class ModMutateHttp {
             err.addProperty("error", "world_risk_confirm_required");
             err.addProperty("error_code", "world_risk_confirm_required");
             err.addProperty("message",
-                    "This mod may break the world if removed — set confirm_world_risk:true after reviewing");
+                    "This mod may break the world if removed. Set confirm_world_risk:true after reviewing");
             err.add("world_risk", worldRisk);
             DashboardAuthHttp.sendJson(ex, 400, err);
             return;
@@ -1005,7 +1005,7 @@ public final class ModMutateHttp {
                 modId, versionId, impact.verdict(), impact.summary(), impact.blockersCanonical());
     }
 
-    /** Computes the expected impact fingerprint for a server-suggested mod update (Stage 1 S2). */
+    /** Computes the expected impact fingerprint for a server-suggested mod update. */
     public static String expectedFingerprintFor(Path serverDir, String modId, String versionId) {
         return expectedFingerprint(modId, versionId, loadImpactSnapshot(serverDir, modId));
     }

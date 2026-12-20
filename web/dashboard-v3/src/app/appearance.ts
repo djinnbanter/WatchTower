@@ -1,4 +1,4 @@
-// Pure appearance logic. No DOM, no React. The provider (F1-4) applies the result.
+// Pure appearance logic. No DOM, no React. The provider applies the result.
 
 export type ThemeChoice = 'dark' | 'black' | 'light' | 'system';
 export type ThemeApplied = 'dark' | 'black' | 'light';

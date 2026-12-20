@@ -57,7 +57,7 @@ public final class OnboardingRoutes {
             return;
         }
         if (!state.handOff(InitialDiscoveryRunner.JOB, () -> InitialDiscoveryRunner.continueAfterBegin(
-                        server, state, msg -> ModRuntime.logger().info("[Watchtower] {}", msg)),
+                        server, state, msg -> ModRuntime.logger().info("[WatchTower] {}", msg)),
                 () -> state.finishDiscovery(false, WatchtowerRuntimeState.STOPPED_MESSAGE, null))) {
             DashboardHttpServer.send(ex, 503, "text/plain", "Server not ready");
             return;
@@ -67,7 +67,7 @@ public final class OnboardingRoutes {
         out.addProperty("status", "started");
         out.addProperty("running", true);
         out.addProperty("message",
-                "Initial deep audit started — poll GET /api/onboarding/discovery/status");
+                "Initial deep audit started: poll GET /api/onboarding/discovery/status");
         DashboardHttpServer.sendJson(ex, 202, out);
     }
 
@@ -87,7 +87,7 @@ public final class OnboardingRoutes {
             return;
         }
         if (!state.handOff(InitialDiscoveryRunner.JOB, () -> InitialDiscoveryRunner.continueAfterBegin(
-                        server, state, msg -> ModRuntime.logger().info("[Watchtower] {}", msg)),
+                        server, state, msg -> ModRuntime.logger().info("[WatchTower] {}", msg)),
                 () -> state.finishDiscovery(false, WatchtowerRuntimeState.STOPPED_MESSAGE, null))) {
             DashboardHttpServer.send(ex, 503, "text/plain", "Server not ready");
             return;
@@ -96,7 +96,7 @@ public final class OnboardingRoutes {
         ok.addProperty("status", "started");
         ok.addProperty("running", true);
         ok.addProperty("message",
-                "Initial deep audit started — building baseline facts for the dashboard.");
+                "Initial deep audit started: building baseline facts for the dashboard.");
         DashboardHttpServer.sendJson(ex, 202, ok);
     }
 

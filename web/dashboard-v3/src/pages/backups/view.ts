@@ -22,9 +22,7 @@ const rec = (v: unknown): Rec => (v && typeof v === 'object' && !Array.isArray(v
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 
-// ---------------------------------------------------------------------------------------------------------------
 // Rows
-// ---------------------------------------------------------------------------------------------------------------
 
 function verifyWord(status: string): VerifyWord {
   if (status === 'verified' || status === 'suspicious' || status === 'broken' || status === 'pending') return status;
@@ -82,9 +80,7 @@ export function backupRows(ops: WireOpsCache | undefined, now: number): BackupRo
   return rows.sort((a, b) => (b.mtime ?? -1) - (a.mtime ?? -1));
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Words and rules
-// ---------------------------------------------------------------------------------------------------------------
 
 export function isLate(ageHours: number | null | undefined, staleHours: number | null | undefined): boolean {
   if (typeof ageHours !== 'number' || !Number.isFinite(ageHours)) return false;
@@ -172,9 +168,7 @@ export function backupWriteGate(session: Pick<AuthSession, 'can_write'> | undefi
   return { disabled: !ok, title: ok ? undefined : VIEW_ONLY_TITLE };
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Times and the week strip
-// ---------------------------------------------------------------------------------------------------------------
 
 function safeZone(zone: string | undefined): string | undefined {
   if (!zone) return undefined;
@@ -293,9 +287,7 @@ function daysLeftText(days: number | null): string | null {
   return d === 1 ? '1 day' : `${d} days`;
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // The page
-// ---------------------------------------------------------------------------------------------------------------
 
 export type BackupsView = {
   status: BackupStatus;
@@ -526,9 +518,7 @@ export function backupErrorText(err: unknown): { kind: 'unavailable' | 'error'; 
   return { kind: 'error', text: /\s/.test(sentence) ? sentence : 'That did not work. Try again.' };
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Cloud storage block (GET /api/backups/sources, owner only; BackupSourceService.view, SourceResult.java)
-// ---------------------------------------------------------------------------------------------------------------
 
 export type CloudKind = 'not-set-up' | 'check-off' | 'not-checked' | 'ok' | 'stale' | 'empty' | 'error' | 'unknown';
 export type CloudLink = { text: string; href: string };

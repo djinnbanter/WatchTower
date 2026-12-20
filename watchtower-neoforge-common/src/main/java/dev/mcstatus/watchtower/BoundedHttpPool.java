@@ -40,7 +40,7 @@ final class BoundedHttpPool {
         return create(core, max, jobs.poolThreadFactory("http"), jobs.poolThreadFactory("http-busy"));
     }
 
-    /** The shipping pool on threads the caller owns (R49: {@code Jobs.poolThreadFactory}). */
+    /** The shipping pool on threads the caller owns ({@code Jobs.poolThreadFactory}). */
     static ThreadPoolExecutor create(ThreadFactory threads, ThreadFactory busyThreads) {
         return create(4, 32, threads, busyThreads);
     }

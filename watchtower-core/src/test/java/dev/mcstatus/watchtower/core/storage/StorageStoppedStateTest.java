@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R51 T5e-3 (T5b m2): only the stopped-storage refusal counts as "stopped". */
+/** Only the stopped-storage refusal counts as "stopped". */
 class StorageStoppedStateTest {
 
     @Test

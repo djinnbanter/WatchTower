@@ -190,7 +190,7 @@ test('rulebook: the update words are the ones Java sends (ok, skipped, failed)',
   for (const bad of ['current', 'rolled_back']) assert.ok(!JSON.stringify([get.body, check.body, back.body]).includes(`"${bad}"`));
 });
 
-// ---- the players story --------------------------------------------------------------------------------------
+// the players story
 
 type Sess = { join: string; leave?: string; minutes: number; end_reason?: string };
 type WeekP = { name: string; online: boolean; last_seen?: string; total_minutes: number; sessions: Sess[] };

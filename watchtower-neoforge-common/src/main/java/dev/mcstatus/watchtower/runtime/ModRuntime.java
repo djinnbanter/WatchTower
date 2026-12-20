@@ -57,7 +57,7 @@ public final class ModRuntime {
     public static ServerContext requireContext() {
         ServerContext ctx = context;
         if (ctx == null) {
-            throw new IllegalStateException("Watchtower ServerContext is not bound");
+            throw new IllegalStateException("WatchTower ServerContext is not bound");
         }
         return ctx;
     }
@@ -74,7 +74,7 @@ public final class ModRuntime {
     public static WatchtowerRuntimeState requireState() {
         WatchtowerRuntimeState s = state;
         if (s == null) {
-            throw new IllegalStateException("Watchtower runtime state is not bound");
+            throw new IllegalStateException("WatchTower runtime state is not bound");
         }
         return s;
     }
@@ -86,7 +86,7 @@ public final class ModRuntime {
     public static WatchtowerScheduler requireScheduler() {
         WatchtowerScheduler s = scheduler;
         if (s == null) {
-            throw new IllegalStateException("Watchtower scheduler is not bound");
+            throw new IllegalStateException("WatchTower scheduler is not bound");
         }
         return s;
     }

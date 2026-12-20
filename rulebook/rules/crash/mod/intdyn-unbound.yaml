@@ -2,8 +2,8 @@
 # Ranks above crash.mod.load-dependency (840), which would otherwise take it. No mod is blamed.
 # A minecraft: value is not matched: the text says another mod failed earlier, which a vanilla value does not show.
 # Only the unquoted form ("unbound value: ResourceKey[") is this cascade. The quoted form that FeatureSorter throws for a
-# placed feature a biome lists is crash.mod.worldgen-feature-cycle (LL5 Patch 5).
-# meta.category makes the row narrate from the title, summary and fix steps below (LL5 Seam 1).
+# placed feature a biome lists is crash.mod.worldgen-feature-cycle.
+# meta.category makes the row narrate from the title, summary and fix steps below.
 id: crash.mod.intdyn-unbound
 shows_on: crashes
 priority: 845

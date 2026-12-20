@@ -1,5 +1,5 @@
 {
-  "note": "R45 D4. Requests that did not answer 2xx JSON on a sample, and (R65 T12) the POST and PUT routes that read no JSON body, which carry a reason. Every row has a route and a method; a GET row also has a sample and a status. Written by WireShapeRecorder; compare mode fails when this list changes.",
+  "note": "Requests that did not answer 2xx JSON on a sample, and the POST and PUT routes that read no JSON body, which carry a reason. Every row has a route and a method; a GET row also has a sample and a status. Written by WireShapeRecorder; compare mode fails when this list changes.",
   "skipped": [
     {"route":"/api/activity/scan","method":"POST","reason":"reads no JSON body"},
     {"route":"/api/auth/logout","method":"POST","reason":"reads no JSON body"},

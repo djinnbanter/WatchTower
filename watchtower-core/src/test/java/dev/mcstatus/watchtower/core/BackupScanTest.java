@@ -108,7 +108,7 @@ class BackupScanTest {
         assertEquals(0, last.get("files_seen").getAsInt());
 
         String line = BriefFormatters.fmtBackupLine(last);
-        assertTrue(line.contains("NOT FOUND"));
+        assertTrue(line.contains("none found in the last 24 h"));
         assertTrue(line.contains("empty"));
     }
 
@@ -430,7 +430,7 @@ class BackupScanTest {
 
         Path archive = backupDir.resolve("world-2d-old.zip");
         Files.writeString(archive, "backup");
-        // ~48h old — outside 24h lookback, inside 7d warn
+        // ~48h old: outside 24h lookback, inside 7d warn
         long mtimeMs = System.currentTimeMillis() - (48L * 3600L * 1000L);
         Files.setLastModifiedTime(archive, java.nio.file.attribute.FileTime.fromMillis(mtimeMs));
 

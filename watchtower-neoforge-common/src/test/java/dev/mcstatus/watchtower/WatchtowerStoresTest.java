@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The ops store for a server comes from its storage handle (the old WatchtowerStores door is gone, R51 T5e-3). */
+/** The ops store for a server comes from its storage handle (the old WatchtowerStores door is gone). */
 class WatchtowerStoresTest {
 
     @TempDir

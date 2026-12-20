@@ -41,7 +41,7 @@ export function renderModForensicsPanel(optional) {
   if (stderr.length) {
     lines.push(`<p>Stderr sources: ${stderr.map(escapeHtml).join(', ')}</p>`);
   }
-  lines.push('<p class="muted">Owning-jar lookup is server-side (find-class). JDK jdeps is offline-only — not run in this viewer.</p>');
+  lines.push('<p class="muted">Owning-jar lookup is server-side (find-class). JDK jdeps is offline-only: not run in this viewer.</p>');
   return { html: lines.join('\n'), skipped: false };
 }
 

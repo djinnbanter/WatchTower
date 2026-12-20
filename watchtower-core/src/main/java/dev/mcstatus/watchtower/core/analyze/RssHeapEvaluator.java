@@ -26,7 +26,7 @@ public final class RssHeapEvaluator {
         out.addProperty("heap_max_gb", round2(heapMaxGb));
         out.addProperty("ratio", round2(rssGb / heapMaxGb));
         out.addProperty("message",
-                "Native memory (RSS) is elevated vs Java heap max — possible off-heap/native leak; "
+                "Native memory (RSS) is elevated vs Java heap max. Possible off-heap/native leak; "
                         + "check mods using JNI or large direct buffers.");
         return out;
     }

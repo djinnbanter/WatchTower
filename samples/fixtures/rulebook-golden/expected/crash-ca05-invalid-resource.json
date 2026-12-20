@@ -14,7 +14,7 @@
       },
       "failureKind": "mod_load_asset",
       "fixHints": [
-        "A resource path has an illegal character: coolmod:Bad — fix the datapack/mod asset name (only a-z 0-9 / . _ -)."
+        "A resource path has an illegal character: coolmod:Bad. Fix the datapack/mod asset name (only a-z 0-9 / . _ -)."
       ],
       "primaryModId": "coolmod",
       "stallModId": null,
@@ -23,7 +23,7 @@
     "narrative": {
       "confidence": "high",
       "fixHints": [
-        "A resource path has an illegal character: coolmod:Bad — fix the datapack/mod asset name (only a-z 0-9 / . _ -)."
+        "A resource path has an illegal character: coolmod:Bad. Fix the datapack/mod asset name (only a-z 0-9 / . _ -)."
       ],
       "likelyCause": "Invalid asset path",
       "manualReview": false,
@@ -38,7 +38,7 @@
   },
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

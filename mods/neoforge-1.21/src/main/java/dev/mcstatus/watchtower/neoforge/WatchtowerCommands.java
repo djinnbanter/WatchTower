@@ -92,7 +92,7 @@ public final class WatchtowerCommands {
                     .map(WatchtowerSample.PlayerSample::name)
                     .toList();
             if (!onlineNames.isEmpty() && onlineNames.size() <= 3) {
-                sb.append(" — ").append(String.join(", ", onlineNames));
+                sb.append(": ").append(String.join(", ", onlineNames));
             }
             WatchtowerSample.SessionMspt session = sample.sessionMspt();
             if (session != null && session.since() != null) {
@@ -113,7 +113,7 @@ public final class WatchtowerCommands {
 
         root.then(Commands.literal("issues").executes(timed("issues", ctx -> {
             MinecraftServer server = ctx.getSource().getServer();
-            // Memory and the copy the writer thread keeps: the tick never reads a file here (R49 T5).
+            // Memory and the copy the writer thread keeps: the tick never reads a file here.
             CommandStatusCache.Snapshot cache = CommandStatusCache.current();
             List<FactsReader.IssueSummary> issues = CommandStatusCache.issues(state, cache);
             String gradeWord = cache.gradeWord();
@@ -123,7 +123,7 @@ public final class WatchtowerCommands {
             }
             if (issues.isEmpty()) {
                 ctx.getSource().sendSuccess(
-                        () -> Component.literal("No active issues — Scanning keeps the Issues ledger current."),
+                        () -> Component.literal("No active issues. Scanning keeps the Issues list up to date."),
                         false
                 );
                 return 1;
@@ -310,7 +310,7 @@ public final class WatchtowerCommands {
         }
     }
 
-    /** Logs how long a command took to build its answer, in microseconds, at debug (R49: the tick stays short). */
+    /** Logs how long a command took to build its answer, in microseconds, at debug (the tick stays short). */
     private static com.mojang.brigadier.Command<CommandSourceStack> timed(
             String name, com.mojang.brigadier.Command<CommandSourceStack> body) {
         return ctx -> {
@@ -383,7 +383,7 @@ public final class WatchtowerCommands {
                     String id = incident.get("id").getAsString();
                     String narrative = incident.has("narrative") ? incident.get("narrative").getAsString() : id;
                     server.execute(() -> source.sendSuccess(
-                            () -> Component.literal("Lag incident pinned: " + id + " — " + narrative), false));
+                            () -> Component.literal("Lag incident pinned: " + id + ". " + narrative), false));
                 } catch (Exception e) {
                     server.execute(() -> source.sendFailure(Component.literal("Pin failed: " + e.getMessage())));
                 }
@@ -408,7 +408,7 @@ public final class WatchtowerCommands {
     }
 
     public static void sendFeedback(MinecraftServer server, ServerPlayer player, String message) {
-        WatchtowerMod.LOGGER.info("[Watchtower] {}", message);
+        WatchtowerMod.LOGGER.info("[WatchTower] {}", message);
         if (player != null) {
             player.sendSystemMessage(Component.literal("[WatchTower] " + message));
         }

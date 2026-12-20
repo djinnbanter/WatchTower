@@ -175,7 +175,7 @@ public final class RestartHygieneAdvisor {
         return out;
     }
 
-    // ---- the rule pass ----------------------------------------------------------------------------------
+    // The rule pass
 
     /** What the signal rows are written from. */
     private record Sig(Double curGc, Double priorGc, Double curHeap, Double priorHeap, boolean gcRising,

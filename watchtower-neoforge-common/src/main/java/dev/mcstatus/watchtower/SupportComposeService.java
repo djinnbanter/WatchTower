@@ -39,7 +39,7 @@ public final class SupportComposeService {
                 recordsSource(serverDir));
     }
 
-    /** Where the records are: memory when the world is degraded, the database, or the JSON files (D30). */
+    /** Where the records are: memory when the world is degraded, the database, or the JSON files. */
     private static String recordsSource(Path serverDir) {
         StorageHandle handle = StorageHandles.find(serverDir).or(() -> StorageHandles.closed(serverDir)).orElse(null);
         if (handle == null) {

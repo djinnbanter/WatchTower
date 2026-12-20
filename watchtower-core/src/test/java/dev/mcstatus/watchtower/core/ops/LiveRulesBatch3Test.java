@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R11 T10: the mod log, jar drift and client-on-server checks are built-in rules, and the old Java raisers are gone. */
+/** The mod log, jar drift and client-on-server checks are built-in rules, and the old Java raisers are gone. */
 class LiveRulesBatch3Test {
 
     @TempDir
@@ -53,9 +53,9 @@ class LiveRulesBatch3Test {
         return c;
     }
 
-    // ------------------------------------------------------------------ the mod log row (T7)
+    // the mod log row
 
-    /** T7: the cache entry's issue_id is not a row key. The row key comes from the rule and the mod id. */
+    /** The cache entry's issue_id is not a row key. The row key comes from the rule and the mod id. */
     @Test
     void issueIdIsNotARowKey() throws Exception {
         InMemoryOpsStore store = new InMemoryOpsStore();
@@ -90,7 +90,7 @@ class LiveRulesBatch3Test {
         assertEquals("warning", row.severity());
     }
 
-    /** A17: two entries for one mod give one row. */
+    /** Two entries for one mod give one row. */
     @Test
     void twoEntriesForOneModGiveOneRow() {
         List<IssuesLiveRecord> rows = raise(cache("{\"mod_issues\":{\"entries\":["
@@ -99,19 +99,19 @@ class LiveRulesBatch3Test {
         assertEquals("first", one(rows, "issue.mod.log.create").message());
     }
 
-    // ------------------------------------------------------------------ jar drift
+    // jar drift
 
     @Test
     void jarDriftRowKeepsItsOldWords() {
         IssuesLiveRecord row = one(raise(cache(JAR)), "issue.mod.jar-drift.create-1-21-jar");
-        assertEquals("`create-1.21.jar` changed without a version bump — verify this was intentional.", row.message());
+        assertEquals("`create-1.21.jar` changed without a version bump. Verify this was intentional.", row.message());
         assertEquals("warning", row.severity());
         assertEquals(List.of("Open Mods → Changes and confirm the jar swap was intentional.",
                 "If unexpected, restore the jar from a known-good backup and re-check."), row.fixSteps());
         assertEquals("MOD_JAR_DRIFT:create-1.21.jar", row.legacyKey());
     }
 
-    // ------------------------------------------------------------------ client on server
+    // client on server
 
     @Test
     void clientRowIsInfoWithAnOptionalTip() {
@@ -150,7 +150,7 @@ class LiveRulesBatch3Test {
                 + "{\"mod_id\":\"b\",\"bucket\":\"unknown\",\"confidence\":\"high\"}]}}")));
     }
 
-    // ------------------------------------------------------------------ Q5(b): a clean boot closes a MOD row
+    // A clean boot closes a MOD row
 
     @Test
     void modRowClosesAfterCleanBoot() {
@@ -164,7 +164,7 @@ class LiveRulesBatch3Test {
         assertEquals("clean_boot", row.resolvedReason());
     }
 
-    /** R11 final M2: a row carried from the old MOD_LOG: key closes on a clean boot like a native mod row. */
+    /** A row carried from the old MOD_LOG: key closes on a clean boot like a native mod row. */
     @Test
     void carriedModLogRowClosesAfterCleanBoot() {
         List<IssuesLiveRecord> ledger = raise(modCache("2026-11-09T10:59:00Z", null, null), List.of(),
@@ -196,7 +196,7 @@ class LiveRulesBatch3Test {
         assertEquals(IssuesLiveSchema.STATUS_OPEN, one(ledger, "issue.mod.log.create").status());
     }
 
-    /** Fix 1, I3: a clean boot closes nothing until the mod log scan has run after that boot. */
+    /** A clean boot closes nothing until the mod log scan has run after that boot. */
     @Test
     void noCloseBeforeFirstScanAfterBoot() {
         List<IssuesLiveRecord> ledger = raise(modCache("2026-11-09T10:59:00Z", null, null), List.of(),
@@ -211,7 +211,7 @@ class LiveRulesBatch3Test {
         assertEquals(IssuesLiveSchema.STATUS_RESOLVED, one(ledger, "issue.mod.log.create").status());
     }
 
-    /** Fix 1, I3: a mod that errors at startup is never closed and then reopened by the scan that follows. */
+    /** A mod that errors at startup is never closed and then reopened by the scan that follows. */
     @Test
     void startupErrorModNeverCloseThenReopen() {
         List<IssuesLiveRecord> ledger = raise(modCache("2026-11-09T10:59:00Z", null, null), List.of(),
@@ -228,7 +228,7 @@ class LiveRulesBatch3Test {
                 || one(ledger, "issue.mod.log.create").resolvedReason().isBlank());
     }
 
-    /** Fix 1, I1: two entries for one mod give one row at the first entry's severity, and a reviewed row stays reviewed. */
+    /** Two entries for one mod give one row at the first entry's severity, and a reviewed row stays reviewed. */
     @Test
     void twoEntriesForOneModFirstWinsAndStaysReviewed() {
         String two = "{\"mod_issues\":{\"entries\":["
@@ -248,7 +248,7 @@ class LiveRulesBatch3Test {
         }
     }
 
-    /** Fix 2, R1: a report merge-back sets scanned_at but not live_scanned_at, so it does not open the close gate. */
+    /** A report merge-back sets scanned_at but not live_scanned_at, so it does not open the close gate. */
     @Test
     void reportAfterBootDoesNotSatisfyTheScanGate() {
         List<IssuesLiveRecord> ledger = raise(modCache("2026-11-09T10:59:00Z", null, null), List.of(),
@@ -263,7 +263,7 @@ class LiveRulesBatch3Test {
         assertEquals(IssuesLiveSchema.STATUS_OPEN, one(ledger, "issue.mod.log.create").status());
     }
 
-    /** Fix 2, R2: a mod pushed out of the 5-entry peek that errored after the boot keeps its row. */
+    /** A mod pushed out of the 5-entry peek that errored after the boot keeps its row. */
     @Test
     void newerErrorOutsideThePeekKeepsTheRow() {
         List<IssuesLiveRecord> ledger = raise(modCache("2026-11-09T10:59:00Z", null, null), List.of(),
@@ -280,7 +280,7 @@ class LiveRulesBatch3Test {
         assertEquals(IssuesLiveSchema.STATUS_OPEN, row.status());
     }
 
-    /** Fix 2, R2: a row with no legacy_key has no mod to look up, so it uses the hold-down, not the clean-boot close. */
+    /** A row with no legacy_key has no mod to look up, so it uses the hold-down, not the clean-boot close. */
     @Test
     void aRowWithNoLegacyKeyFallsBackToTheHoldDown() {
         IssuesLiveRecord carried = IssuesLiveRecord.builder().id("issue.mod.log.create").key("issue.mod.log.create")
@@ -309,7 +309,7 @@ class LiveRulesBatch3Test {
         assertEquals(IssuesLiveSchema.STATUS_OPEN, one(ledger, "issue.mod.log.create").status());
     }
 
-    // ------------------------------------------------------------------ the ledger (A18, A26)
+    // the ledger (A18, A26)
 
     private static final String[][] CASES = {
         {"issue.mod.log.create", PEEK_LOG, "issue.mod.log", "MOD-create", "warning"},
@@ -352,7 +352,7 @@ class LiveRulesBatch3Test {
         }
     }
 
-    // ------------------------------------------------------------------ A34: a hang with no start time
+    // A hang with no start time
 
     @Test
     void aHangWithNoStartTimeHasTheDashFingerprint() {

@@ -14,13 +14,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R53 T6: classes on the scan path run a regex per log line, per crash line or per sample. A pattern there is
+ * Classes on the scan path run a regex per log line, per crash line or per sample. A pattern there is
  * compiled once, in a {@code static final} field or a {@code static} block, never inside a method body. The list is
  * by simple file name, so a move into another package keeps the check.
  */
 class HotRegexArchTest {
 
-    /** Hot classes from the T1 inventory (docs/dev/core-packages.md, ledger R53). */
+    /** Hot classes, as listed in the core package inventory. */
     static final Set<String> HOT = Set.of(
             "LogScanner", "LogLagLines", "LogPatterns", "SilentFailSignatures", "StartupPhaseMarkers",
             "JoinRejectionSignatures", "ChunkyLogSupport", "PregenLogSupport",

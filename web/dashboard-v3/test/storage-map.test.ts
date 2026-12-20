@@ -41,7 +41,7 @@ const node = (id: string, gb: number, over: Partial<StorageNode> = {}): StorageN
   ...over,
 });
 
-// ---- grouping ----
+// grouping
 
 test('groupSmall rolls everything under 1.5% into one "N smaller folders" tile that opens like a folder', () => {
   const parent = node('p', 100, {
@@ -92,7 +92,7 @@ test('crumbChain stops at an id that is not a tile and parentPath never goes abo
   assert.deepEqual(parentPath(['root']), ['root']);
 });
 
-// ---- size and layout ----
+// size and layout
 
 test('map height follows the width at about 16:9 with a floor of 320 and a ceiling of 560', () => {
   assert.equal(mapHeight(1000), 563 > 560 ? 560 : 563);
@@ -152,7 +152,7 @@ test('labels fall back from name and size, to the name alone, to nothing', () =>
   assert.equal(labelMode(300, 23), 'none');
 });
 
-// ---- colour by kind ----
+// colour by kind
 
 test('kinds come from the tone, and WatchTower is found by its folder', () => {
   assert.equal(kindOf(node('x', 1, { tone: 'world' })), 'world');
@@ -192,7 +192,7 @@ test('shade rises with size inside a kind and stays in range', () => {
   assert.equal(by('log').shade, 68, 'the only logs tile is the biggest of its kind');
 });
 
-// ---- tooltip and names ----
+// tooltip and names
 
 test('tile names and tooltips carry name, size, share and the file count when known', () => {
   const [t] = layoutMap([node('Backups', 158.9, { tone: 'backups', fileCount: 1578, children: [node('x', 1)] })], 800, 450);
@@ -210,7 +210,7 @@ test('the tooltip stays inside the map, below the tile when there is room and ab
   assert.ok(bottom.left <= 800 - 114);
 });
 
-// ---- keyboard ----
+// keyboard
 
 test('arrow keys move to the nearest tile in that direction', () => {
   const tiles = layoutMap([node('a', 50), node('b', 25), node('c', 15), node('d', 10)], 800, 450);
@@ -263,7 +263,7 @@ test('Enter goes in only where there is something inside, Escape goes up only be
   assert.equal(keyAction('a', { canEnter: true, depth: 1 }), null);
 });
 
-// ---- the Storage answer line ----
+// the Storage answer line
 
 test('runway words: days, weeks, more than a year, and nothing for a number that is not a runway', () => {
   assert.equal(runwayPhrase(99.5), 'about 14 weeks');
@@ -307,7 +307,7 @@ test('buildStorageView reads the same mock the other pages read', () => {
   assert.equal(buildStorageView({}, 'UTC').answer.head, 'Disk numbers are not reported yet.');
 });
 
-// ---- the component, rendered once on the server ----
+// the component, rendered once on the server
 
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -331,7 +331,7 @@ test('Insights has the tab order from the plan', () => {
   const src = readFileSync(new URL('../src/pages/insights/InsightsPage.tsx', import.meta.url), 'utf8');
   const ids = [...src.slice(src.indexOf('INSIGHTS_TABS'), src.indexOf('function readOmitHeap')).matchAll(/id: '([a-z]+)'/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['overview', 'incidents', 'load', 'schedule', 'world', 'configs', 'digest']);
-  // The look-back toggle shows on every tab (task 1.5); windowToggleState says where it is greyed.
+  // The look-back toggle shows on every tab; windowToggleState says where it is greyed.
   assert.match(src, /windowToggleState\(view\)/);
   assert.match(src, /label: 'Settings and Java flags'/);
 });

@@ -32,14 +32,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R51 T5d: the HTTP layer and the dashboard audit reach the stores through the storage handle (D27), not through the
- * static registries. Rebind (D31) and engine-kind (D30) checks for the callers that hold a store or ask for a kind.
+ * The HTTP layer and the dashboard audit reach the stores through the storage handle, not through the
+ * static registries. Rebind and engine-kind checks for the callers that hold a store or ask for a kind.
  */
 class HttpLayerStorageHandleTest {
 
     private static final Path MAIN = Path.of("src/main/java/dev/mcstatus/watchtower");
 
-    /** The 15 T5d files. */
+    /** The 15 files. */
     private static final List<String> FILES = List.of(
             "http/routes/BackupRoutes.java", "http/routes/CrashRoutes.java", "DashboardAudit.java",
             "DashboardAuthHttp.java", "DashboardHttpServer.java", "http/routes/DataSourcesRoutes.java",

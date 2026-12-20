@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R37 task 2: what the boot step prints and writes for the first sign-in password. */
+/** What the boot step prints and writes for the first sign-in password. */
 class DashboardAuthServicesFirstPasswordTest {
     @TempDir
     Path server;

@@ -16,7 +16,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * LL4 #2 at boot: a missing access transformer line is not blocking and says plainly that loading goes on.
+ * A missing access transformer line is not blocking and says plainly that loading goes on.
  * Also pins that the version mismatch category comes only from that line.
  */
 class StartupAccessTransformerQuietTest {
@@ -79,7 +79,7 @@ class StartupAccessTransformerQuietTest {
         assertTrue(err.get("blocking").getAsBoolean());
     }
 
-    // ---- the category is set by the access transformer line and nothing else
+    // the category is set by the access transformer line and nothing else
 
     @Test
     void onlyTheAccessTransformerLineReachesVersionMismatch() {

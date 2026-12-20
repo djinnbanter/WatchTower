@@ -256,7 +256,7 @@ public final class OverviewMetaBuilder {
                 opsCache, rollupsPath, tpsWarn, msptWarn, lowTpsThreshold);
         nameNewestUnreviewedCrash(scorecard, opsCache, statePath);
         meta.add("scorecard", scorecard);
-        // The stored status block, or one worked out now for an old cache; nothing is written back (R46).
+        // The stored status block, or one worked out now for an old cache; nothing is written back.
         JsonObject statusBlock = StatusStamp.readOrCompute(opsCache, facts,
                 limits == null ? StatusLimits.live() : StatusLimits.of(limits), Instant.now());
         meta.add("status", statusBlock);
@@ -266,7 +266,7 @@ public final class OverviewMetaBuilder {
                 int hours = PerformanceInsightEngine.windowToHours("7d");
                 List<JsonObject> rows = StorageHandles.rollupSource(rollupsPath).rollupsForHours(hours);
                 if (rows.size() >= 60) {
-                    // The report's meta is the running server's, so the insight rules see its scope (R15b 5.9).
+                    // The report's meta is the running server's, so the insight rules see its scope.
                     JsonObject serverMeta = facts != null && facts.has("meta") && facts.get("meta").isJsonObject()
                             ? facts.getAsJsonObject("meta") : null;
                     JsonObject insights = PerformanceInsightEngine.analyze(
@@ -720,7 +720,7 @@ public final class OverviewMetaBuilder {
             meta.addProperty("last_report_file", latest.factsName());
         } catch (IOException ignored) {
             meta.addProperty("stale", false);
-        } catch (IllegalStateException stopped) { // a stopped world (D34) reads as no report yet
+        } catch (IllegalStateException stopped) { // a stopped world reads as no report yet
             dev.mcstatus.watchtower.core.storage.StorageStoppedState.rethrowUnlessStopped(stopped);
             meta.addProperty("stale", false);
         }

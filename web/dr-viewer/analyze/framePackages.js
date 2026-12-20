@@ -8,11 +8,11 @@ export const FRAME_PREFIXES = [
   'java.', 'javax.', 'jdk.', 'sun.', 'com.sun.', 'net.minecraft.', 'net.minecraftforge.', 'com.mojang.',
   'net.neoforged.', 'cpw.mods.', 'org.spongepowered.', 'io.netty.', 'com.google.', 'org.apache.',
   'org.slf4j.', 'it.unimi.dsi.', 'org.objectweb.asm.', 'com.electronwill.nightconfig.', 'org.openjdk.',
-  // Added in R66 T6 from real logs.
+  // More libraries seen in real logs.
   'org.jline.', 'org.h2.', 'com.lmax.', 'org.xnio.',
-  // Added in LL2 #6: loader and graphics library frames never name a mod.
+  // Loader and graphics library frames never name a mod.
   'net.fabricmc.', 'org.lwjgl.',
-  // Added in LL5 #14: hybrid servers that run Bukkit plugins on a mod loader. org.cardboardpowered. is Fabric only.
+  // Hybrid servers that run Bukkit plugins on a mod loader. org.cardboardpowered. is Fabric only.
   'org.bukkit.', 'io.papermc.', 'org.spigotmc.', 'com.destroystokyo.paper.', 'io.izzel.arclight.', 'com.mohistmc.',
   'org.cardboardpowered.',
 ];

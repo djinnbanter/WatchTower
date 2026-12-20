@@ -100,7 +100,7 @@ public final class SqliteMetricsStore implements MetricsStore, MemoryWindowSourc
     @Override
     public void loadLive() throws IOException {
         if (ServerThread.isCurrent()) {
-            // D14: the tick never waits for the writer. The restored points land when the writer has read them.
+            // The tick never waits for the writer. The restored points land when the writer has read them.
             long askedAt = appendEpoch.get();
             writer.submitJob(writer::readLiveBootstrap).done().whenComplete((boot, error) -> {
                 if (error == null && boot != null) {
@@ -316,7 +316,7 @@ public final class SqliteMetricsStore implements MetricsStore, MemoryWindowSourc
             return false;
         }
         if (ServerThread.isCurrent()) {
-            // D14: no wait on the tick. Ask the writer, and answer "not empty" (no backfill) until it has said.
+            // No wait on the tick. Ask the writer, and answer "not empty" (no backfill) until it has said.
             Boolean known = rollupsTableEmpty;
             if (known == null && rollupsEmptyAsked.compareAndSet(false, true)) {
                 writer.submitJob(writer::rollupsTableEmptyOnWriter).done().whenComplete((empty, error) -> {
@@ -427,7 +427,7 @@ public final class SqliteMetricsStore implements MetricsStore, MemoryWindowSourc
     }
 
     /**
-     * D14: the tick cannot wait for the stored rows. It answers with the last rows it had (or only the rows still
+     * The tick cannot wait for the stored rows. It answers with the last rows it had (or only the rows still
      * queued) and asks the writer for fresh ones; the next read finds them in the cache.
      */
     private List<JsonObject> mergeRollupsOnServerThread(int hours, long gen, long minute, RollupCache stale) {

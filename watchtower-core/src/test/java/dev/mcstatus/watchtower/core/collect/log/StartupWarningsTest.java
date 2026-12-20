@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Every startup row carries its own title and detail. The expected words are the ones the Desk catalogue held before
- * sprint R64 task 8a deleted it, copied here word for word.
+ * it was deleted, copied here word for word.
  */
 class StartupWarningsTest {
 
@@ -30,13 +30,13 @@ class StartupWarningsTest {
 
     private static final String[][] WARNINGS = {
             {"recipe_parse", "Parsing error loading recipe", "Recipe parse failure",
-                    "A recipe failed to load during boot — often a datapack or mod recipe JSON issue."},
+                    "A recipe failed to load during boot. Often a datapack or mod recipe JSON issue."},
             {"registry_missing", "is not found from registry", "Missing registry entry",
                     "Something referenced an item, block, or entity that is not registered (missing mod or bad datapack)."},
             {"loot_parse", "Couldn't parse element ResourceKey", "Loot table parse failure",
                     "A loot table or datapack element could not be parsed while the world was loading."},
             {"postprocessing_spam", "Trying to mark a block for PostProcessing", "World post-processing spam",
-                    "The server repeatedly tried to mark chunks for post-processing — usually noisy, rarely fatal."},
+                    "The server repeatedly tried to mark chunks for post-processing. Usually noisy, rarely fatal."},
             {"client_on_server", "Attempted to load class net/minecraft/client", "Client class on dedicated server",
                     "A jar tried to load client-only Minecraft classes on the dedicated server."},
     };
@@ -57,7 +57,7 @@ class StartupWarningsTest {
     };
 
     private static final String BLOCKING = " Marked blocking because the server may not have reached Done! cleanly.";
-    private static final String NON_BLOCKING = " Non-blocking — the server still reached Done!.";
+    private static final String NON_BLOCKING = " Non-blocking: the server still reached Done!.";
 
     @Test
     void everyKindCarriesCatalogueWords() {

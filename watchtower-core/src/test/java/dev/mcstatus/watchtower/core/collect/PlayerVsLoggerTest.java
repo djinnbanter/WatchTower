@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R53 T4b: a player is the player, never the log level or the class that wrote the line.
+ * A player is the player, never the log level or the class that wrote the line.
  * Fixture: samples/collect/player-vs-logger.
  */
 class PlayerVsLoggerTest {

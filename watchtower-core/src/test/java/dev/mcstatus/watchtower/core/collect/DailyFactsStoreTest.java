@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B13 and B22: one row per local day (world, backups and server folder size), kept 90 days in the state file. */
+/** One row per local day (world, backups and server folder size), kept 90 days in the state file. */
 class DailyFactsStoreTest {
 
     private static final ZoneId NY = ZoneId.of("America/New_York");

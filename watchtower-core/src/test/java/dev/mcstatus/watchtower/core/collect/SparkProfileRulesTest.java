@@ -37,8 +37,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T11: the capture, tick, quality, timeline and capacity findings of a Spark profile are decided by the
- * spark.* rules, and the header grade (D11) follows the tick finding.
+ * The capture, tick, quality, timeline and capacity findings of a Spark profile are decided by the
+ * spark.* rules, and the header grade follows the tick finding.
  */
 class SparkProfileRulesTest {
 
@@ -47,7 +47,7 @@ class SparkProfileRulesTest {
         AdviceRules.install(null);
     }
 
-    // ---- the shipped rules answer every family --------------------------------------------------------------
+    // the shipped rules answer every family
 
     /** One family: an input where it fires and one where it does not. */
     private record Case(String family, String verdict, Supplier<JsonObject> fires, Supplier<JsonObject> quiet) {
@@ -131,7 +131,7 @@ class SparkProfileRulesTest {
         assertNull(finding(p, "spark.timeline.sustained-lag"));
     }
 
-    /** LL2 #22, lab capture vKTNS0Ybw3: a spike in every minute while the median tick stays low is not lasting lag. */
+    /** Lab capture vKTNS0Ybw3: a spike in every minute while the median tick stays low is not lasting lag. */
     @Test
     void aSpikeInEveryMinuteWithALowMedianIsNotSustainedLag() {
         JsonObject p = withTimelineTps(new double[] {19.3, 19.9}, new double[] {1630, 82});
@@ -159,7 +159,7 @@ class SparkProfileRulesTest {
         assertNotNull(finding(p, "spark.timeline.sustained-lag"));
     }
 
-    // ---- an odd answer never reaches a row ------------------------------------------------------------------
+    // an odd answer never reaches a row
 
     @Test
     void anOddVerdictFallsBack(@TempDir Path dir) throws Exception {
@@ -245,7 +245,7 @@ class SparkProfileRulesTest {
         assertEquals(SparkProfileRules.factNames(), keys);
     }
 
-    // ---- the tick rules read the six limits -------------------------------------------------------------------
+    // the tick rules read the six limits
 
     @Test
     void theShippedTickRulesMatchTheFrozenAnswerOnEveryEdge() {
@@ -289,11 +289,11 @@ class SparkProfileRulesTest {
         p.getAsJsonObject("context").remove("mspt_p95_1m");
         p.getAsJsonObject("context").addProperty("mspt_max_5m", 1500.0);
         SparkRecommendationBuilderTestAccess.enrich(p, limits());
-        // B3: the 5 minute max alone no longer grades the tick; it can predate the capture. Without a timeline it is info.
+        // The 5 minute max alone no longer grades the tick; it can predate the capture. Without a timeline it is info.
         assertEquals("info", finding(p, "spark.tick.health").get("severity").getAsString());
     }
 
-    // ---- LL2 #22: one hitch alone is not critical ----------------------------------------------------------------
+    // One hitch alone is not critical
 
     private static AdviceDecision tick(Double tps, Double p95, Double max) {
         SparkProfileRules.Inputs in = new SparkProfileRules.Inputs(false, tps, p95, max, null, null, null,
@@ -393,7 +393,7 @@ class SparkProfileRulesTest {
         assertEquals("critical", SparkProfileRules.severity(tick(11.0, 2.0, null)));
     }
 
-    // ---- D11: the header grade follows the tick finding ---------------------------------------------------------
+    // The header grade follows the tick finding
 
     @Test
     void headerGradeMatchesFinding() {
@@ -477,7 +477,7 @@ class SparkProfileRulesTest {
         assertEquals("healthy", p.getAsJsonObject("verdict").get("grade").getAsString());
     }
 
-    // ---- no tick number in Java ------------------------------------------------------------------------------
+    // no tick number in Java
 
     private static final String TICK_NUMBER = "(12|17|100|60|1000|250)(\\.0+)?[dDfFlL]?\\b";
     private static final Pattern TICK_LITERAL = Pattern.compile(
@@ -526,7 +526,7 @@ class SparkProfileRulesTest {
         assertTrue(hits.isEmpty(), "buildVerdict compares to a tick literal: " + hits);
     }
 
-    // ---- equal edges: at, just below, just above, against the frozen answer ------------------------------------
+    // equal edges: at, just below, just above, against the frozen answer
 
     private static String verdictOf(SparkProfileRules.Inputs in, String family) {
         String used = SparkProfileRules.decide(in, limits(), null).get(family).verdict();
@@ -566,7 +566,7 @@ class SparkProfileRulesTest {
             SparkProfileRules.Timeline t = new SparkProfileRules.Timeline(4, (Integer) c[0], 0, 90, 1, 1, 0, 1, 1, 0);
             assertEquals(c[1], verdictOf(timelineInputs(t), SparkProfileRules.LAG), "breached " + c[0]);
         }
-        // one window of one: nothing to call isolated (B8)
+        // one window of one: nothing to call isolated
         SparkProfileRules.Timeline one = new SparkProfileRules.Timeline(1, 1, 0, 90, 1, 1, 0, 1, 1, 0);
         assertEquals("", verdictOf(timelineInputs(one), SparkProfileRules.LAG));
         // two of two breached is a majority with more than one window
@@ -594,7 +594,7 @@ class SparkProfileRulesTest {
         assertEquals("", verdictOf(timelineInputs(under), SparkProfileRules.ENTITIES_ALIGNED));
     }
 
-    // ---- helpers ----------------------------------------------------------------------------------------------
+    // helpers
 
     private static void installOdd(Path dir, String family, String verdict, String severity) throws Exception {
         boolean bad = !List.of("critical", "warning", "info").contains(severity);

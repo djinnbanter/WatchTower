@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * R65 T10 (REP-02, STO-06): an empty record slot builds a JSON store only in JSON mode. In SQLite mode it throws, so
+ * An empty record slot builds a JSON store only in JSON mode. In SQLite mode it throws, so
  * a reader that runs while the database is opening or stopping never writes a JSON substitute beside the database.
  */
 class SwappableStoresTest {

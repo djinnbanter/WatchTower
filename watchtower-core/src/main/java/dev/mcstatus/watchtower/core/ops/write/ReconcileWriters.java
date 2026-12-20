@@ -28,7 +28,7 @@ import static dev.mcstatus.watchtower.core.ops.write.LagWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** The reconcile of the cache against the facts of one report. Moved from OpsCacheWriter without changes (R65 task 18). */
+/** The reconcile of the cache against the facts of one report. */
 public final class ReconcileWriters {
 
     private ReconcileWriters() {
@@ -176,7 +176,7 @@ public final class ReconcileWriters {
 
     /**
      * Reads the built-in book alone, so no conf limit reaches it. Tests use it. The DR command line and the mod
-     * pass their live {@link LimitResolver} (RC A6 L343).
+     * pass their live {@link LimitResolver}.
      */
     public static JsonObject reconcileFromFacts(
             OpsStore store,

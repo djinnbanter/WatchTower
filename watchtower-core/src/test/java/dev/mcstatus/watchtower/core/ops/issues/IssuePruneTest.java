@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R44 task 8: closed rows are kept for the admin's chosen days, and the list has a fixed size cap. */
+/** Closed rows are kept for the admin's chosen days, and the list has a fixed size cap. */
 class IssuePruneTest {
 
     private static final Instant NOW = Instant.parse("2026-11-09T12:00:00Z");

@@ -10,7 +10,7 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** R14 D20 guard: insight cards and rule cards in the facts never move either grade. */
+/** Insight cards and rule cards in the facts never move either grade. */
 class GradeUnchangedTest {
 
     private static JsonObject facts(String status, boolean withCards) {
@@ -52,7 +52,7 @@ class GradeUnchangedTest {
         JsonObject issue = new JsonObject();
         issue.addProperty("severity", "warning");
         warnOnly.add(issue);
-        // R64 12a: a warning issue alone no longer degrades the grade; only crashes, an empty rollup or a slow server do.
+        // A warning issue alone no longer degrades the grade; only crashes, an empty rollup or a slow server do.
         assertEquals("healthy", StatusRows.of(warnOnly, 0, false).grade());
         assertEquals("warning", StatusRows.of(warnOnly, 0, false).worstOpenSeverity());
     }

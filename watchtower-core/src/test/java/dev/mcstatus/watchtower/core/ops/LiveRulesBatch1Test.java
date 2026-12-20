@@ -21,13 +21,13 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R11 T8: the log, disk and backup checks are built-in rules, and the old Java raisers are gone. */
+/** The log, disk and backup checks are built-in rules, and the old Java raisers are gone. */
 class LiveRulesBatch1Test {
 
     @TempDir
     Path temp;
 
-    // ------------------------------------------------------------------ log (A13)
+    // log
 
     /** The log_stale block as the live check writes it, for a log last written {@code gapMillis} ago. */
     private JsonObject logBlock(long gapMillis) throws IOException {
@@ -66,13 +66,13 @@ class LiveRulesBatch1Test {
     void logStaleKeepsTheCacheMessageOrTheDefault() {
         assertEquals("Log is quiet.", one(raise(cache("{\"log_stale\":{\"active\":true,\"message\":\"Log is quiet.\"}}")),
                 "issue.log.stale").message());
-        assertEquals("Server log looks stale — the process may have stopped writing.", one(
+        assertEquals("Server log looks stale. The process may have stopped writing.", one(
                 raise(cache("{\"log_stale\":{\"active\":true}}")), "issue.log.stale").message());
         assertTrue(has(raise(cache("{\"log_stale\":{\"stale\":true}}")), "issue.log.stale"), "legacy flag name");
         assertFalse(has(raise(cache("{\"log_stale\":{\"active\":false}}")), "issue.log.stale"));
     }
 
-    // ------------------------------------------------------------------ disk
+    // disk
 
     @Test
     void diskJumpOpensWithoutPercent() {
@@ -135,7 +135,7 @@ class LiveRulesBatch1Test {
                 one(raise(fill("5")), "issue.disk.fill-projected").message());
     }
 
-    // ------------------------------------------------------------------ backups (A14)
+    // backups
 
     private static JsonObject backups(String lastBackup) {
         return cache("{\"backups_live\":{\"last_backup\":" + lastBackup + "}}");
@@ -202,7 +202,7 @@ class LiveRulesBatch1Test {
         assertTrue(has(raise(root, true, RulebookService.builtin()), "issue.backup.not-found"));
     }
 
-    // ------------------------------------------------------------------ the ledger (A16, A18, A26)
+    // the ledger (A16, A18, A26)
 
     /** Rule id, a cache that raises it, its fingerprint, the old key it moved from. */
     private static final String[][] CASES = {
@@ -303,23 +303,22 @@ class LiveRulesBatch1Test {
         assertEquals(List.of("issue.example.demo.oom"), ruleRows);
     }
 
-    // ------------------------------------------------------------------ fix round 1
 
-    /** M1: the old raiser matched the status word without regard to case. */
+    /** The old raiser matched the status word without regard to case. */
     @Test
     void backupStatusStaleMatchesInAnyCase() {
         JsonObject c = cache("{\"backups_live\":{\"last_backup\":{\"status\":\"STALE\"}}}");
         assertTrue(has(raise(c), "issue.backup.stale"));
     }
 
-    /** I4: with no entity rule the writer path builds one bag; an entity rule adds the entity bags. */
+    /** With no entity rule the writer path builds one bag; an entity rule adds the entity bags. */
     @Test
     void noEntityRuleBuildsNoEntityBags() {
         JsonObject c = cache("{\"external_kill\":{\"subtype\":\"oom\"},\"disk_jump\":{\"active\":true}}");
         assertEquals(1, LiveRuleSupport.bagCount(c, LiveRuleSupport.builtinWithoutEntityRules()));
     }
 
-    /** M4: the hold band of a fill row follows the conf: with a 5 day window a row at 6 days is held open, not cleared. */
+    /** The hold band of a fill row follows the conf: with a 5 day window a row at 6 days is held open, not cleared. */
     @Test
     void diskFillHoldBandFollowsTheConf() {
         RulebookService five = LiveRuleSupport.withConf("DISK_FILL_WARN_DAYS=5");

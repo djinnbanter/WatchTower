@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R53 T4f: a server with no MSPT reading says so. No 50, no 0, no made-up TPS. */
+/** A server with no MSPT reading says so. No 50, no 0, no made-up TPS. */
 class MissingMsptTest {
 
     @TempDir

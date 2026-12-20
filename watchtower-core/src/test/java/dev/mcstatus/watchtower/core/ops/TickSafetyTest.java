@@ -12,7 +12,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R49 T5, spec 3.3: a store's lock guards the in-memory swap only; rule evaluation runs outside it. */
+/** Spec 3.3: a store's lock guards the in-memory swap only; rule evaluation runs outside it. */
 class TickSafetyTest {
 
     @TempDir

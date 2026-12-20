@@ -3,7 +3,7 @@ package dev.mcstatus.watchtower.core.analyze;
 import com.google.gson.JsonObject;
 
 /**
- * Read-time map for crash rows stored before R10. Stored files are never rewritten.
+ * Read-time map for crash rows stored by older versions. Stored files are never rewritten.
  * The DR twin is {@code web/dr-viewer/analyze/legacyKindMap.js}; both read
  * {@code samples/rulebook-conformance/legacy-kind-map.json} in their tests.
  */
@@ -14,7 +14,7 @@ public final class LegacyKindMap {
 
     /**
      * @param moreSpecific true when the row names a rule: a non-blank {@code rule_id}, or on a row saved
-     *                     before R10 a non-blank {@code matched_rule_id}
+     *                     in older versions a non-blank {@code matched_rule_id}
      */
     public static String mapStoredKind(String failureKind, boolean moreSpecific) {
         if ("oom".equals(failureKind)) {
@@ -34,7 +34,7 @@ public final class LegacyKindMap {
         return mapStoredKind(row.get("failure_kind").getAsString(), hasRuleId(row));
     }
 
-    /** {@code rule_id}, else the key rows saved before R10 hold the rule under, {@code matched_rule_id}. */
+    /** {@code rule_id}, else the key rows saved by older versions hold the rule under, {@code matched_rule_id}. */
     private static boolean hasRuleId(JsonObject row) {
         return nonBlank(row, "rule_id") || nonBlank(row, "matched_rule_id");
     }

@@ -122,7 +122,7 @@ class StateSamplerTest {
     }
 
     /**
-     * R51 T5a (D30): a world with a handle and no SQLite store installed hands out a view, not a JsonStateStore. The
+     * A world with a handle and no SQLite store installed hands out a view, not a JsonStateStore. The
      * sampler must still take the JSON route: file lock, pretty-printed form, no store write.
      */
     @Test
@@ -142,7 +142,7 @@ class StateSamplerTest {
         assertEquals(List.of("zeta", "tps_samples"), List.copyOf(parsed.keySet()));
     }
 
-    /** R51 T5a (D26): after the world stops, the sampler must not make a state file in a stopped world. */
+    /** After the world stops, the sampler must not make a state file in a stopped world. */
     @Test
     void stateSamplerWritesNothingAfterTheHandleClosed() throws Exception {
         ServerContext ctx = new StubServer(server);
@@ -165,7 +165,7 @@ class StateSamplerTest {
         assertEquals(2, stored.getAsJsonArray("tps_samples").size());
     }
 
-    /** R53 T4d (A5): the sampler writes the same sample shape StateManager does. */
+    /** The sampler writes the same sample shape StateManager does. */
     @Test
     void oneStateSchema() throws Exception {
         ServerContext ctx = new StubServer(server);
@@ -179,7 +179,7 @@ class StateSamplerTest {
         assertEquals("watchtower", entry.get("source").getAsString());
     }
 
-    /** R53 T4d: a state file that is not JSON is kept beside, the sampler starts a new list. */
+    /** A state file that is not JSON is kept beside, the sampler starts a new list. */
     @Test
     void brokenStateKeptBeside() throws Exception {
         ServerContext ctx = new StubServer(server);
@@ -197,7 +197,7 @@ class StateSamplerTest {
         }
     }
 
-    /** R53 T4d: bad entries and a damaged section do not stop the good ones being kept. */
+    /** Bad entries and a damaged section do not stop the good ones being kept. */
     @Test
     void partialStateKeepsGood() throws Exception {
         ServerContext ctx = new StubServer(server);
@@ -275,7 +275,7 @@ class StateSamplerTest {
         assertEquals(1, StateStores.at(WatchtowerPaths.statePath(ctx)).read().getAsJsonArray("tps_samples").size());
     }
 
-    /** R53 leftover: a damaged state file that cannot be moved aside warns once, other failures stay at debug. */
+    /** A damaged state file that cannot be moved aside warns once, other failures stay at debug. */
     @Test
     void anUnmovableStateFileWarnsOnce() {
         StateSampler.resetWarnedForTest();

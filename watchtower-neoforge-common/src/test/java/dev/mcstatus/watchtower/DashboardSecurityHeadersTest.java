@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** beta.6 A3: the dashboard's Content-Security-Policy lets https pictures in and nothing else. */
+/** The dashboard's Content-Security-Policy lets https pictures in and nothing else. */
 class DashboardSecurityHeadersTest {
 
     private static List<String> directives() {

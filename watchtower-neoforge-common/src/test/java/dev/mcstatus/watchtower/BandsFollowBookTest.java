@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R15 T19: a local book that moves a lag band moves the lag incident and the Overview meta bands with no conf
+ * A local book that moves a lag band moves the lag incident and the Overview meta bands with no conf
  * change. Both read the band through the live limit resolver; conf still wins when the admin sets it.
  */
 class BandsFollowBookTest {

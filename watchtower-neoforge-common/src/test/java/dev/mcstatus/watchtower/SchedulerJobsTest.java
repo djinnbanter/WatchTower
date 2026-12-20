@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R49 T4a: the schedulers run on {@link Jobs} with today's timing (same delays, same rate, same fixed-rate or
+ * The schedulers run on {@link Jobs} with today's timing (same delays, same rate, same fixed-rate or
  * fixed-delay), and a stop leaves nothing scheduled behind.
  */
 class SchedulerJobsTest {
@@ -67,7 +67,7 @@ class SchedulerJobsTest {
 
     @Test
     void earlyJobStartsTheFirstInventoryScanAndSoTheBootModrinthScan() throws Exception {
-        // beta.24: the boot Modrinth scan must not wait for the first 60 s periodic check.
+        // The boot Modrinth scan must not wait for the first 60 s periodic check.
         JobsTestKit.conf(dir, "OPS_LOG_SCAN_SEC=60\nMODRINTH_LOOKUP=true\nMODS_DEEP_ON_JAR_CHANGE=false\n");
         com.google.gson.JsonObject saved = new com.google.gson.JsonObject();
         saved.addProperty("completedAt", 1_700_000_000_000L);
@@ -128,7 +128,7 @@ class SchedulerJobsTest {
 
     @Test
     void aJobBodyThatFailsIsCountedAndTheScheduleKeepsRunning() throws Exception {
-        // R49 final review I1: a body that caught its own failure made the health line say "all running".
+        // A body that caught its own failure made the health line say "all running".
         Path backups = Files.createDirectories(dir.resolve("backups"));
         JobsTestKit.conf(dir, "BACKUP_POLL_MIN=30\nBACKUP_DIRS="
                 + backups.toAbsolutePath().toString().replace('\\', '/') + "\n");
@@ -168,7 +168,7 @@ class SchedulerJobsTest {
         JobsTestKit.Recording rec = new JobsTestKit.Recording();
         try (AutoCloseable ignored = JobsTestKit.bound(rec.jobs())) {
             PlayerDirectoryPollScheduler.get().bind(JobsTestKit.server(dir, null));
-            // R65 T7: the first scan runs about 5 s after bind so the player list fills soon after boot.
+            // The first scan runs about 5 s after bind so the player list fills soon after boot.
             assertPlanned(rec, "watchtower-player-directory", "periodic", Duration.ofSeconds(5),
                     Duration.ofSeconds(900), false);
             PlayerDirectoryPollScheduler.get().unbind();

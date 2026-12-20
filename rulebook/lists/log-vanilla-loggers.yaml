@@ -23,7 +23,7 @@
     - 'tail dedicatedserver'
     - 'name commands'
     - 'tail main'
-    # Loggers of the loader and the game that a log may print with a cut package or with none (LL4 task 13).
+    # Loggers of the loader and the game that a log may print with a cut package or with none.
     - 'prefix ne.ne.'
     - 'prefix ne.mi.'
     - 'name eventbus'
@@ -38,7 +38,7 @@
     # The console streams the loader wraps. A line from them is not a mod's own log.
     - 'tail stdout'
     - 'tail stderr'
-    # Tools that log errors about other code. They are never the mod to blame (LL4 patch 7). Tail only, so a real mod
+    # Tools that log errors about other code. They are never the mod to blame. Tail only, so a real mod
     # such as mixinextras or embeddium keeps its row.
     - 'tail mixin'
     - 'tail embeddium-mixintaintdetector'

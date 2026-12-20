@@ -29,7 +29,7 @@ public final class WatchtowerSetup {
 
     static final String BACKUP_CONF_SECTION = """
 
-            # --- Backups (optional — choose folder in dashboard Backups tab) ---
+            # --- Backups (optional: choose folder in dashboard Backups tab) ---
             # Example Crafty: crafty-4/backups/<server-uuid>/  (timestamp .zip)
             # BACKUP_DIR=/var/opt/minecraft/crafty/crafty-4/backups
             # BACKUP_DIRS=/path/to/crafty-4/backups/<server-uuid>
@@ -67,13 +67,13 @@ public final class WatchtowerSetup {
         if (EngineAvailability.isAvailable()) {
             ready = true;
             message = "OK";
-            ModRuntime.logger().debug("Watchtower engine probe OK ({})", EngineAvailability.engineVersion());
-            ModRuntime.logger().info("Watchtower ready (pure-Java engine). Reports: {}", watchtowerRoot);
+            ModRuntime.logger().debug("WatchTower engine probe OK ({})", EngineAvailability.engineVersion());
+            ModRuntime.logger().info("WatchTower ready (pure-Java engine). Reports: {}", watchtowerRoot);
         } else {
             ready = false;
             message = EngineAvailability.getFailureReason();
-            ModRuntime.logger().error("Watchtower engine probe failed: {}", message, EngineAvailability.failure());
-            ModRuntime.logger().error("Watchtower reports disabled: {}", message);
+            ModRuntime.logger().error("WatchTower engine probe failed: {}", message, EngineAvailability.failure());
+            ModRuntime.logger().error("WatchTower reports disabled: {}", message);
         }
     }
 
@@ -236,7 +236,7 @@ public final class WatchtowerSetup {
 
     private static String buildDefaultConf(int lookback, boolean incremental, int liveRetention) {
         return String.format(Locale.ROOT, """
-                # Watchtower configuration (auto-created; safe to edit)
+                # WatchTower configuration (auto-created; safe to edit)
                 LOOKBACK_HOURS=%d
                 LIVE_RETENTION_HOURS=%d
                 INCREMENTAL=%s
@@ -309,7 +309,7 @@ public final class WatchtowerSetup {
                 # MODRINTH_LOOKUP_ON_REPORT=false
                 # MODRINTH_AUTO_SCAN_ON_MOD_CHANGES=false
                 # MODRINTH_RATE_LIMIT=5
-                # Mod forensics toolbox (1.0.17) — master on; zip walk / index-on-report off by default
+                # Mod forensics toolbox (1.0.17). Master on; zip walk / index-on-report off by default
                 # MOD_FORENSICS_SCAN=true
                 # FORENSICS_CORRUPT_JAR_WALK=false
                 # FORENSICS_INDEX_ON_REPORT=false

@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * R44 task 8: whether an issue row is open is decided in one place, {@link IssueLifecycle#isOpen} and
+ * Whether an issue row is open is decided in one place, {@link IssueLifecycle#isOpen} and
  * {@link IssueLifecycle#isActive}. No other main class compares a status against {@code STATUS_OPEN} or
  * {@code "open"}. Setting a status ({@code .status(STATUS_OPEN)}) is not a comparison and is not flagged.
  */

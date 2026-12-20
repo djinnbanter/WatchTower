@@ -65,7 +65,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "message": "FriendName can't join: create, flywheel (mismatched channels)",
         "players": [
           "FriendName"
         ],
@@ -93,7 +93,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "message": "FriendName can't join: create, flywheel (mismatched channels)",
         "players": [
           "FriendName"
         ],
@@ -126,7 +126,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "MOD_JAR_DRIFT:swap.jar",
-        "message": "`swap.jar` changed without a version bump — verify this was intentional.",
+        "message": "`swap.jar` changed without a version bump. Verify this was intentional.",
         "rule_id": "issue.mod.jar-drift",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -150,7 +150,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "MOD_JAR_DRIFT:swap.jar",
-        "message": "`swap.jar` changed without a version bump — verify this was intentional.",
+        "message": "`swap.jar` changed without a version bump. Verify this was intentional.",
         "rule_id": "issue.mod.jar-drift",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -188,7 +188,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "SILENT_FAIL:kubejs|kubejs/server_scripts/machines.js:42",
-        "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+        "message": "KubeJS script error: `kubejs/server_scripts/machines.js:42`",
         "rule_id": "issue.script.kubejs",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -234,7 +234,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "SILENT_FAIL:kubejs|kubejs/server_scripts/machines.js:42",
-        "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+        "message": "KubeJS script error: `kubejs/server_scripts/machines.js:42`",
         "rule_id": "issue.script.kubejs",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -378,7 +378,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "MOD_JAR_DRIFT:create-6.0.0.jar",
-        "message": "`create-6.0.0.jar` changed without a version bump — verify this was intentional.",
+        "message": "`create-6.0.0.jar` changed without a version bump. Verify this was intentional.",
         "rule_id": "issue.mod.jar-drift",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -402,7 +402,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "MOD_JAR_DRIFT:create-6.0.0.jar",
-        "message": "`create-6.0.0.jar` changed without a version bump — verify this was intentional.",
+        "message": "`create-6.0.0.jar` changed without a version bump. Verify this was intentional.",
         "rule_id": "issue.mod.jar-drift",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -438,7 +438,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "SOFT_HANG",
-        "message": "Server tick frozen for 48s (phase: ticking) — Looks stuck while ticking entities",
+        "message": "Server tick frozen for 48s (phase: ticking): Looks stuck while ticking entities",
         "rule_id": "issue.server.soft-hang",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -464,7 +464,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "SOFT_HANG",
-        "message": "Server tick frozen for 48s (phase: ticking) — Looks stuck while ticking entities",
+        "message": "Server tick frozen for 48s (phase: ticking): Looks stuck while ticking entities",
         "rule_id": "issue.server.soft-hang",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -524,7 +524,7 @@
         "evidence_refs": [],
         "first_seen": "2026-11-08T12:00:00Z",
         "fix_steps": [
-          "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+          "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
           "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
           "Open Insights → Configs for the RAM sizing advisor before changing flags.",
           "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
@@ -557,7 +557,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+        "message": "NotchFan42 can't join: create, flywheel (mismatched channels)",
         "players": [
           "NotchFan42"
         ],
@@ -583,7 +583,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|9b7c68a918b1",
-        "message": "Alex can't join — create (mismatched channels)",
+        "message": "Alex can't join: create (mismatched channels)",
         "players": [
           "Alex"
         ],
@@ -608,7 +608,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|4ba049a2b70c",
-        "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+        "message": "BuilderBob can't join: jei, farmersdelight (missing mods)",
         "players": [
           "BuilderBob"
         ],
@@ -633,7 +633,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|ec194f3b8728",
-        "message": "Steve can't join — jei (missing mods)",
+        "message": "Steve can't join: jei (missing mods)",
         "players": [
           "Steve"
         ],
@@ -658,7 +658,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:wrong_version|32c6a2ff82d9",
-        "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+        "message": "FridayGuest can't join: supplementaries (wrong mod versions)",
         "players": [
           "FridayGuest"
         ],
@@ -701,7 +701,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "LOG_STALE",
-        "message": "Server log looks stale — the process may have stopped writing.",
+        "message": "Server log looks stale. The process may have stopped writing.",
         "rule_id": "issue.log.stale",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -767,7 +767,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "MOD_JAR_DRIFT:create-addons-extra-1.0.0.jar",
-        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump. Verify this was intentional.",
         "rule_id": "issue.mod.jar-drift",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -882,7 +882,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "WORLD_PRESSURE:item_storm:minecraft:overworld",
-        "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "message": "Item storm in Overworld — 2,200 item entities in Overworld: 43% of entities there; total load is 2.8x quiet-hours normal.",
         "rule_id": "issue.world.item-storm-critical",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -945,7 +945,7 @@
         ],
         "first_seen": "2026-10-19T17:46:46.002Z",
         "fix_steps": [
-          "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+          "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
           "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
           "Open Insights → Configs for the RAM sizing advisor before changing flags.",
           "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
@@ -978,7 +978,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+        "message": "NotchFan42 can't join: create, flywheel (mismatched channels)",
         "players": [
           "NotchFan42"
         ],
@@ -1004,7 +1004,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|9b7c68a918b1",
-        "message": "Alex can't join — create (mismatched channels)",
+        "message": "Alex can't join: create (mismatched channels)",
         "players": [
           "Alex"
         ],
@@ -1029,7 +1029,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|4ba049a2b70c",
-        "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+        "message": "BuilderBob can't join: jei, farmersdelight (missing mods)",
         "players": [
           "BuilderBob"
         ],
@@ -1054,7 +1054,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|ec194f3b8728",
-        "message": "Steve can't join — jei (missing mods)",
+        "message": "Steve can't join: jei (missing mods)",
         "players": [
           "Steve"
         ],
@@ -1079,7 +1079,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:wrong_version|32c6a2ff82d9",
-        "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+        "message": "FridayGuest can't join: supplementaries (wrong mod versions)",
         "players": [
           "FridayGuest"
         ],
@@ -1122,7 +1122,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "LOG_STALE",
-        "message": "Server log looks stale — the process may have stopped writing.",
+        "message": "Server log looks stale. The process may have stopped writing.",
         "rule_id": "issue.log.stale",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -1197,7 +1197,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "MOD_JAR_DRIFT:create-addons-extra-1.0.0.jar",
-        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump. Verify this was intentional.",
         "rule_id": "issue.mod.jar-drift",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -1315,7 +1315,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "WORLD_PRESSURE:item_storm:minecraft:overworld",
-        "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "message": "Item storm in Overworld — 2,200 item entities in Overworld: 43% of entities there; total load is 2.8x quiet-hours normal.",
         "rule_id": "issue.world.item-storm-critical",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -1371,7 +1371,7 @@
         "evidence_refs": [],
         "first_seen": "2026-11-08T12:00:00Z",
         "fix_steps": [
-          "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+          "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
           "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
           "Open Insights → Configs for the RAM sizing advisor before changing flags.",
           "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
@@ -1404,7 +1404,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+        "message": "NotchFan42 can't join: create, flywheel (mismatched channels)",
         "players": [
           "NotchFan42"
         ],
@@ -1430,7 +1430,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|9b7c68a918b1",
-        "message": "Alex can't join — create (mismatched channels)",
+        "message": "Alex can't join: create (mismatched channels)",
         "players": [
           "Alex"
         ],
@@ -1455,7 +1455,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|32c6a2ff82d9",
-        "message": "FridayGuest can't join — supplementaries (missing mods)",
+        "message": "FridayGuest can't join: supplementaries (missing mods)",
         "players": [
           "FridayGuest"
         ],
@@ -1480,7 +1480,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|4ba049a2b70c",
-        "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+        "message": "BuilderBob can't join: jei, farmersdelight (missing mods)",
         "players": [
           "BuilderBob"
         ],
@@ -1505,7 +1505,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|ec194f3b8728",
-        "message": "Steve and 1 other can't join — jei (missing mods)",
+        "message": "Steve and 1 other can't join: jei (missing mods)",
         "players": [
           "Steve",
           "Alex"
@@ -1531,7 +1531,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:wrong_version|32c6a2ff82d9",
-        "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+        "message": "FridayGuest can't join: supplementaries (wrong mod versions)",
         "players": [
           "FridayGuest"
         ],
@@ -1574,7 +1574,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "LOG_STALE",
-        "message": "Server log looks stale — the process may have stopped writing.",
+        "message": "Server log looks stale. The process may have stopped writing.",
         "rule_id": "issue.log.stale",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -1640,7 +1640,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "MOD_JAR_DRIFT:create-addons-extra-1.0.0.jar",
-        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump. Verify this was intentional.",
         "rule_id": "issue.mod.jar-drift",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -1755,7 +1755,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "WORLD_PRESSURE:item_storm:minecraft:overworld",
-        "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "message": "Item storm in Overworld — 2,200 item entities in Overworld: 43% of entities there; total load is 2.8x quiet-hours normal.",
         "rule_id": "issue.world.item-storm-critical",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -1818,7 +1818,7 @@
         ],
         "first_seen": "2026-11-14T21:51:32.832Z",
         "fix_steps": [
-          "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+          "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
           "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
           "Open Insights → Configs for the RAM sizing advisor before changing flags.",
           "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
@@ -1854,7 +1854,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+        "message": "NotchFan42 can't join: create, flywheel (mismatched channels)",
         "players": [
           "NotchFan42"
         ],
@@ -1880,7 +1880,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|9b7c68a918b1",
-        "message": "Alex can't join — create (mismatched channels)",
+        "message": "Alex can't join: create (mismatched channels)",
         "players": [
           "Alex"
         ],
@@ -1905,7 +1905,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|32c6a2ff82d9",
-        "message": "FridayGuest can't join — supplementaries (missing mods)",
+        "message": "FridayGuest can't join: supplementaries (missing mods)",
         "players": [
           "FridayGuest"
         ],
@@ -1933,7 +1933,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|4ba049a2b70c",
-        "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+        "message": "BuilderBob can't join: jei, farmersdelight (missing mods)",
         "players": [
           "BuilderBob"
         ],
@@ -1958,7 +1958,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:missing_mod|ec194f3b8728",
-        "message": "Steve and 1 other can't join — jei (missing mods)",
+        "message": "Steve and 1 other can't join: jei (missing mods)",
         "players": [
           "Steve",
           "Alex"
@@ -1987,7 +1987,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "JOIN_SYNC:wrong_version|32c6a2ff82d9",
-        "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+        "message": "FridayGuest can't join: supplementaries (wrong mod versions)",
         "players": [
           "FridayGuest"
         ],
@@ -2030,7 +2030,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "LOG_STALE",
-        "message": "Server log looks stale — the process may have stopped writing.",
+        "message": "Server log looks stale. The process may have stopped writing.",
         "rule_id": "issue.log.stale",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -2105,7 +2105,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "MOD_JAR_DRIFT:create-addons-extra-1.0.0.jar",
-        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+        "message": "`create-addons-extra-1.0.0.jar` changed without a version bump. Verify this was intentional.",
         "rule_id": "issue.mod.jar-drift",
         "rule_priority": 100,
         "rule_resolve_after": 2,
@@ -2223,7 +2223,7 @@
         "last_evidence_at": "2026-11-08T12:00:00Z",
         "last_seen": "2026-11-08T12:00:00Z",
         "legacy_key": "WORLD_PRESSURE:item_storm:minecraft:overworld",
-        "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "message": "Item storm in Overworld — 2,200 item entities in Overworld: 43% of entities there; total load is 2.8x quiet-hours normal.",
         "rule_id": "issue.world.item-storm-critical",
         "rule_priority": 100,
         "rule_resolve_after": 2,

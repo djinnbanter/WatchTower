@@ -1,6 +1,6 @@
 # The JVM heap is the limit. This is step 1 of the GC verdict tree, the one that wins over every other step:
 # heap at or over the danger line; heap at or over the warn line while the pressure has been sustained; or
-# heap at or over the warn line with the pause at its line (spec 9.4, the gap that read "healthy").
+# heap at or over the warn line with the pause at its line (the gap that used to read "healthy").
 # The heap is the reading after the last collection (jvm.heap_after_gc_pct), never the peak before it.
 # A missing heap number matches no branch. The word is read by the JVM health card, the RAM sizing check
 # and the GC pressure issue. It is advice only: it never makes an Overview card.

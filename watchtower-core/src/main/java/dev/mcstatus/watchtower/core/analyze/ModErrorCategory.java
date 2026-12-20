@@ -130,7 +130,7 @@ public enum ModErrorCategory {
 
         ModErrorPatterns p = ModErrorPatterns.active();
 
-        // CA-04: SERVER NightConfig / FML config load failure (log line form)
+        // SERVER NightConfig / FML config load failure (log line form)
         if (p.found(SERVER_CONFIG_CORRUPT, 0, line) && p.found(SERVER_CONFIG_CORRUPT, 1, line)) {
             Matcher serverToml = p.match(SERVER_CONFIG_CORRUPT, 2, line);
             String modId = serverToml != null
@@ -344,7 +344,7 @@ public enum ModErrorCategory {
             return null;
         }
         String name = parts[i];
-        // LL4 #3: a known install list must contain the name.
+        // A known install list must contain the name.
         if (installed != null && !installed.isEmpty() && installed.stream().noneMatch(x -> x.equalsIgnoreCase(name))) {
             return null;
         }

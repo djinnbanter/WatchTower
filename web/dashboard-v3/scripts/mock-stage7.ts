@@ -1,5 +1,5 @@
 /**
- * Stage 7 mocks: Backups, Sources, Settings (with Account), Support. `handleStage7` answers a route or returns
+ * Mocks for Backups, Sources, Settings (with Account), Support. `handleStage7` answers a route or returns
  * undefined, so mock-api.ts can fall through to its own handlers and the mock/routes files.
  * Java paths below start at watchtower-neoforge-common/src/main/java/dev/mcstatus/watchtower/ ("core/" is
  * watchtower-core/src/main/java/dev/mcstatus/watchtower/core/). Time is fixed at Sat 31 Oct 2026 21:46 UTC.
@@ -215,10 +215,8 @@ function extraOf(state: Stage7State, a: S7User): Extra {
   return e;
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Access. RequestPolicy.java:40-215 and http/Route.java. The write check comes first for a non-GET on a writeChecked
 // route (a viewer gets read_only_account), then the role check, then the capability check.
-// ---------------------------------------------------------------------------------------------------------------
 
 type Access = 'full' | 'admin' | 'owner' | { cap: string };
 type Spec = { access: Access; write: boolean; run: (r: MockReq, c: MockCtx) => MockRes | undefined };
@@ -249,9 +247,7 @@ function gate(spec: Spec, req: MockReq, c: MockCtx): MockRes | undefined {
   return undefined;
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------------------------------------------
 
 /** A fake clock that moves on every write, so audit rows sort newest first and times differ. */
 function tick(s: Stage7State): string {
@@ -313,9 +309,7 @@ function canFlags(a: S7User): Body {
   };
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Accounts: DashboardAuthHttp.java:581-920
-// ---------------------------------------------------------------------------------------------------------------
 
 /** handleAccountsList, DashboardAuthHttp.java:581-644. */
 function accountsGet(_r: MockReq, c: MockCtx): MockRes {
@@ -516,9 +510,7 @@ function minecraftPost(r: MockReq, c: MockCtx): MockRes {
   return ok({ ok: true, minecraft_uuid: link.uuid, minecraft_name: link.name });
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Sign-in security: DashboardAuthHttp.java:345-512 and the recovery handler beside them
-// ---------------------------------------------------------------------------------------------------------------
 
 /** handleChangeUsername, DashboardAuthHttp.java:345-375. */
 function changeUsername(r: MockReq, c: MockCtx): MockRes {
@@ -585,9 +577,7 @@ function recoveryRegenerate(_r: MockReq, c: MockCtx): MockRes {
   return ok({ ok: true, recovery_codes: [...e.recovery] });
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Settings: http/routes/SettingsRoutes.java
-// ---------------------------------------------------------------------------------------------------------------
 
 const CAMEL_INTERNET: Record<string, string> = { modrinthLookup: 'MODRINTH_LOOKUP', rulebookUpdates: 'RULEBOOK_UPDATES', updateCheck: 'UPDATE_CHECK' };
 
@@ -853,9 +843,7 @@ function outboundGet(_r: MockReq, c: MockCtx): MockRes {
   return ok({ ...doc, calls });
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Jobs, data sources, audit log
-// ---------------------------------------------------------------------------------------------------------------
 
 /** HealthRoutes.java:50-110. */
 function jobsGet(): MockRes {
@@ -884,9 +872,7 @@ function auditGet(r: MockReq, c: MockCtx): MockRes {
 
 const configGet = (_r: MockReq, c: MockCtx): MockRes => ok({ ...CONFIG, ...(c.state.bindOpen ? { bind_exposed: true, dashboard_bind_host: '0.0.0.0' } : {}) });
 
-// ---------------------------------------------------------------------------------------------------------------
 // Backups: http/routes/BackupRoutes.java
-// ---------------------------------------------------------------------------------------------------------------
 
 function verifyOf(s: Stage7State, file: string, checkedAt: string): Verify {
   const v = s.verify.get(`${BACKUP_ROOT}/${file}`);
@@ -1106,9 +1092,7 @@ function backupExternalTest(_r: MockReq, c: MockCtx): MockRes {
   return ok({ ok: true, backup_external: { marker: c.state.settings.backup_external_marker, present: true, checked_at: NOW } });
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Folder browser: http/routes/FsRoutes.java, core/fs/FsBrowseService.java
-// ---------------------------------------------------------------------------------------------------------------
 
 /** FsRoutes.java:29-41. */
 const fsRoots = (): MockRes => ok({ roots: FS_ROOTS.map((x) => ({ ...x })) });
@@ -1135,9 +1119,7 @@ function fsList(r: MockReq): MockRes {
   });
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Support: http/routes/ReportRoutes.java and core/report/support
-// ---------------------------------------------------------------------------------------------------------------
 
 type Preset = 'QUICK' | 'SERVER_TRIAGE' | 'WATCHTOWER_BUG' | 'FULL_EVIDENCE';
 const PRESETS: Preset[] = ['QUICK', 'SERVER_TRIAGE', 'WATCHTOWER_BUG', 'FULL_EVIDENCE'];
@@ -1355,9 +1337,7 @@ function reportsStatus(_r: MockReq, c: MockCtx): MockRes {
   });
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Rulebook: http/routes/RulebookRoutes.java
-// ---------------------------------------------------------------------------------------------------------------
 
 const BAD_REQUEST = 'WatchTower could not read that request.';
 
@@ -1474,9 +1454,7 @@ function rulebookUpdate(r: MockReq, c: MockCtx): MockRes {
   return ok({ ...(doc.update as Body), result, applied });
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Storage: http/routes/StorageRoutes.java. The existing mock-api handlers keep /api/storage/recovery.
-// ---------------------------------------------------------------------------------------------------------------
 
 function storageWithPending(c: MockCtx): MockRes {
   return ok({ ...c.storageDoc(), pending: c.state.storage.pending, fullDetailPendingHours: c.state.storage.pendingHours });
@@ -1527,9 +1505,7 @@ function storageFullDetail(r: MockReq, c: MockCtx): MockRes {
   return storageWithPending(c);
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Cloud backup source (BackupSourceRoutes, owner only)
-// ---------------------------------------------------------------------------------------------------------------
 
 const CLOUD_HOST = /^[A-Za-z0-9.-]+(:[0-9]{1,5})?$/;
 
@@ -1614,9 +1590,7 @@ function cloudCheck(_r: MockReq, c: MockCtx): MockRes {
   return ok({ ran: true, results: [{ ...res }] });
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Route table
-// ---------------------------------------------------------------------------------------------------------------
 
 const ROUTES: Record<string, Spec> = {
   'POST /api/backups/scan': { access: 'full', write: true, run: backupScan },

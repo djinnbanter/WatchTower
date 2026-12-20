@@ -23,7 +23,7 @@ import java.util.zip.ZipOutputStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** R29-T4: the manual Verify click queues the check on the scheduler worker; "being checked" is memory only. */
+/** The manual Verify click queues the check on the scheduler worker; "being checked" is memory only. */
 class BackupManualVerifyTest {
 
     private static String p(String name) {

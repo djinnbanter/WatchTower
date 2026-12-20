@@ -291,7 +291,7 @@ class CrashPageV3Test {
         assertFalse(html.contains("<details open"));
     }
 
-    // ------------------------------------------------------------------ honest words
+    // honest words
 
     @Test
     void stayedOverIsNotClimbing() {
@@ -338,7 +338,7 @@ class CrashPageV3Test {
         assertFalse(unknown.contains("over the 10 minutes"));
     }
 
-    // ------------------------------------------------------------------ edge cases
+    // edge cases
 
     /** The page rendered whole and stayed small. */
     private static String sane(String html) {

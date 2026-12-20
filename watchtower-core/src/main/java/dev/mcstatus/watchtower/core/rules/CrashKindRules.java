@@ -61,7 +61,6 @@ public final class CrashKindRules {
         CATEGORY.put("crash.mod.load-script", "mod");
         CATEGORY.put("crash.mod.runtime", "mod");
         CATEGORY.put("crash.loader.failed", "loader");
-        // LL2 #13-#20
         CATEGORY.put("crash.mod.mekanism-cap-cache", "mod");
         CATEGORY.put("crash.mod.carryon-potion", "mod");
         CATEGORY.put("crash.mod.intdyn-unbound", "mod");
@@ -71,7 +70,6 @@ public final class CrashKindRules {
         CATEGORY.put("crash.world.nbt-too-big", "host_resource");
         CATEGORY.put("crash.host.native-library-sable", "host_resource");
         CATEGORY.put("crash.client.manual-debug", "unknown");
-        // LL4 task 12
         CATEGORY.put("crash.mod.duplicate-registry-key", "mod");
     }
 
@@ -242,7 +240,7 @@ public final class CrashKindRules {
         }
         JsonObject bareDetails = new JsonObject();
         if (NARRATED_BY_RULE.contains(bestId)) {
-            // The narrator has no rule id, and these two rules say a sentence of their own (LL4 task 12 round 3).
+            // The narrator has no rule id, and these two rules say a sentence of their own.
             bareDetails.addProperty("narrator_rule", bestId);
         }
         JsonArray fixHints = new JsonArray();

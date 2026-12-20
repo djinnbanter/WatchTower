@@ -101,7 +101,7 @@ function Err({ text }: { text: string }) {
   ) : null;
 }
 
-// ---------- You ----------
+// You
 
 function Row({ label, help, id, error, children }: { label: string; help: string; id: string; error?: string; children: ReactNode }) {
   return (
@@ -176,7 +176,7 @@ function YouPanel({ session }: { session: AuthSession }) {
   );
 }
 
-// ---------- change password ----------
+// change password
 
 function PasswordForm() {
   const toast = useToast();
@@ -246,7 +246,7 @@ function PasswordForm() {
   );
 }
 
-// ---------- two-step sign-in ----------
+// two-step sign-in
 
 function TwoStep({ on }: { on: boolean }) {
   const refresh = useSessionWrite();
@@ -463,7 +463,7 @@ function TwoStep({ on }: { on: boolean }) {
   );
 }
 
-// ---------- the panels the Settings page mounts ----------
+// the panels the Settings page mounts
 
 function Others({ role }: { role: string | undefined }) {
   const owner = role === 'owner';
@@ -519,7 +519,7 @@ export function AccountPanel() {
   );
 }
 
-// ---------- appearance ----------
+// appearance
 
 const ZONE_MODES: Array<{ id: ZoneMode; label: string }> = [
   { id: 'browser', label: 'Browser' },

@@ -24,15 +24,15 @@ class InboxDismissalTest {
         Instant when = Instant.parse("2026-01-01T00:00:00Z");
         StateManager.dismissInboxItem(
                 statePath, "update", when, "dashboard",
-                "Watchtower update available", "Version 2 is newer than 1.", "2.0.0");
+                "WatchTower update available", "Version 2 is newer than 1.", "2.0.0");
         JsonObject record = StateManager.getInboxDismissals(statePath).getAsJsonObject("update");
 
         assertTrue(CrashReviewState.dismissalHolds(
                 record, when.plus(Duration.ofDays(30)),
-                "Watchtower update available", "Version 2 is newer than 1.", "2.0.0"));
+                "WatchTower update available", "Version 2 is newer than 1.", "2.0.0"));
         assertFalse(CrashReviewState.dismissalHolds(
                 record, when.plus(Duration.ofDays(31)),
-                "Watchtower update available", "Version 2 is newer than 1.", "2.0.0"));
+                "WatchTower update available", "Version 2 is newer than 1.", "2.0.0"));
     }
 
     @Test
@@ -41,17 +41,17 @@ class InboxDismissalTest {
         Instant when = Instant.parse("2026-01-01T00:00:00Z");
         StateManager.dismissInboxItem(
                 statePath, "update", when, "dashboard",
-                "Watchtower update available", "Version 2 is newer than 1.", "2.0.0");
+                "WatchTower update available", "Version 2 is newer than 1.", "2.0.0");
         JsonObject record = StateManager.getInboxDismissals(statePath).getAsJsonObject("update");
         Instant nextDay = when.plus(Duration.ofDays(1));
 
         assertFalse(CrashReviewState.dismissalHolds(
-                record, nextDay, "Watchtower update available", "Version 3 is newer than 1.", "2.0.0"));
+                record, nextDay, "WatchTower update available", "Version 3 is newer than 1.", "2.0.0"));
         assertFalse(CrashReviewState.dismissalHolds(
-                record, nextDay, "Watchtower update available", "Version 2 is newer than 1.", "3.0.0"));
+                record, nextDay, "WatchTower update available", "Version 2 is newer than 1.", "3.0.0"));
         assertFalse(CrashReviewState.dismissalHolds(
                 record, nextDay, "Different title", "Version 2 is newer than 1.", "2.0.0"));
         assertTrue(CrashReviewState.dismissalHolds(
-                record, nextDay, "Watchtower update available", "Version 2 is newer than 1.", "2.0.0"));
+                record, nextDay, "WatchTower update available", "Version 2 is newer than 1.", "2.0.0"));
     }
 }

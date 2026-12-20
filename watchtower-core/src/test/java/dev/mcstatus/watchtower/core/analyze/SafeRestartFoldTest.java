@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T2 guard: pins today's verdict fold (blocker, then caution, then safe) before the reasons
+ * Pins today's verdict fold (blocker, then caution, then safe) before the reasons
  * move into rules. These stay green through the sprint.
  */
 class SafeRestartFoldTest {

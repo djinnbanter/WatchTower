@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** LL3 Task 2: the installed mod ids come from the mod list lines of latest.log. */
+/** The installed mod ids come from the mod list lines of latest.log. */
 class LogModListTest {
 
     @Test
@@ -53,7 +53,7 @@ class LogModListTest {
         assertEquals(Set.of("examplemod", "othermod"), LogModList.builtin().installed(lines));
     }
 
-    // Ruling (MN1 T5): a Fabric jar-in-jar child counts as installed; the loader really loaded it.
+    // A Fabric jar-in-jar child counts as installed; the loader really loaded it.
     @Test
     void fabricNestedChildrenCountAsInstalled() {
         List<String> lines = List.of(
@@ -102,7 +102,7 @@ class LogModListTest {
         assertTrue(LogModList.builtin().installed(lines).isEmpty());
     }
 
-    // Ruling (MN1 T5 fix 1): only the last boot's list counts; a mod removed between boots is not installed.
+    // Only the last boot's list counts; a mod removed between boots is not installed.
     @Test
     void onlyTheLastBootsListCounts() {
         List<String> lines = List.of(

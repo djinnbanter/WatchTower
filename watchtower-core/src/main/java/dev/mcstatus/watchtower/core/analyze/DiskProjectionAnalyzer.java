@@ -128,7 +128,7 @@ public final class DiskProjectionAnalyzer {
 
     /**
      * The sentence id to say for a rule answer: the winning rule's {@code text_id} when the live text has it, else
-     * {@code javaId}, today's sentence for that branch (R15b spec 5.8). The values are the branch's own either way.
+     * {@code javaId}, today's sentence for that branch. The values are the branch's own either way.
      */
     private static String sentence(AdviceDecision d, String javaId) {
         String id = d.textId();
@@ -250,7 +250,7 @@ public final class DiskProjectionAnalyzer {
 
     /**
      * Today's projection, frozen. It is the answer of last resort for {@link #analyze}, and the reference a test
-     * compares the rules against. It goes with the Java audit (R15).
+     * compares the rules against. It goes with the Java audit.
      */
     static JsonObject frozenAnalyze(
             List<JsonObject> l1Rows,
@@ -268,7 +268,7 @@ public final class DiskProjectionAnalyzer {
 
     /**
      * The frozen answer. It reads the same two limits as the rule path ({@code limit.disk.projection_ok_hours} for
-     * the confidence, {@code limit.disk.stable_fill_gb_day} for stable; R15b D21), from {@code limits}.
+     * the confidence, {@code limit.disk.stable_fill_gb_day} for stable), from {@code limits}.
      */
     private static JsonObject frozenTail(Prep p, Double diskFreeGbNow, JsonObject storageOptional,
                                          LimitResolver limits) {
@@ -307,7 +307,7 @@ public final class DiskProjectionAnalyzer {
             out.addProperty("driver_hint", driver);
         }
 
-        // A full disk reads full even when it is not shrinking (RC A6 L463), the order advice.disk.* keeps.
+        // A full disk reads full even when it is not shrinking, the order advice.disk.* keeps.
         if (freeNow <= 0) {
             out.addProperty("verdict", VERDICT_FILLING);
             out.addProperty("days_until_full", 0.0);

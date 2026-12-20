@@ -138,7 +138,7 @@ public final class RulebookCheck {
         // 7. A rule's group is one of the six check switches, and only an issue rule has one.
         failures.addAll(groupProblems(rules));
 
-        // 7b. suppress_if_raised names rules that exist (built-in book) and never forms a loop (MN1 B2).
+        // 7b. suppress_if_raised names rules that exist (built-in book) and never forms a loop.
         failures.addAll(suppressProblems(rules, builtinBook ? Set.of() : builtinRuleIds()));
 
         // 7c. Crash priority band lockout: family 'mod' may not claim host-reserved priority >= 965.
@@ -150,34 +150,34 @@ public final class RulebookCheck {
         // 8. The built-in book has a lag-line list, and its items are ones the scanners can read.
         if (builtinBook) {
             failures.addAll(LogLagLines.problems(loaded.book().lists().get(LogLagLines.LIST)));
-            // The fatal-line list (LL2 #5) has items the boot-stop check can read.
+            // The fatal-line list has items the boot-stop check can read.
             failures.addAll(dev.mcstatus.watchtower.core.collect.log.LogFatalCrash.problems(
                     loaded.book().lists().get(dev.mcstatus.watchtower.core.collect.log.LogFatalCrash.LIST)));
-            // 8c (missing list). The mod list (LL3 Task 2) is read from the built-in book by the scanners, so only
+            // 8c (missing list). The mod list is read from the built-in book by the scanners, so only
             // that book must carry it; a pack folder need not.
             if (!loaded.book().lists().containsKey(dev.mcstatus.watchtower.core.collect.log.LogModList.LIST)) {
                 failures.add(dev.mcstatus.watchtower.core.collect.log.LogModList.LIST
                         + ": the built-in book has no such list.");
             }
         }
-        // 8b. Known log-line problems (list.log.known_issues, LL2 #24) are items the scanners can read.
+        // 8b. Known log-line problems (list.log.known_issues) are items the scanners can read.
         failures.addAll(dev.mcstatus.watchtower.core.collect.LogKnownIssues.problems(
                 loaded.book().lists().get(dev.mcstatus.watchtower.core.collect.LogKnownIssues.LIST)));
 
-        // 8c. The log mod list (LL3 Task 2): when any book has one, its items give a mod id in group 1.
+        // 8c. The log mod list: when any book has one, its items give a mod id in group 1.
         List<String> modListItems = loaded.book().lists().get(dev.mcstatus.watchtower.core.collect.log.LogModList.LIST);
         if (modListItems != null) {
             failures.addAll(dev.mcstatus.watchtower.core.collect.log.LogModList.problems(modListItems));
         }
 
-        // 8d. The mod error lists (LL3 Task 11): when the book has them, every item is one the scanners can read.
+        // 8d. The mod error lists: when the book has them, every item is one the scanners can read.
         List<String> modErrorItems = loaded.book().lists().get(dev.mcstatus.watchtower.core.analyze.ModErrorPatterns.LIST);
         List<String> vanillaItems = loaded.book().lists().get(dev.mcstatus.watchtower.core.analyze.ModErrorPatterns.VANILLA_LIST);
         if (modErrorItems != null || vanillaItems != null) {
             failures.addAll(dev.mcstatus.watchtower.core.analyze.ModErrorPatterns.problems(modErrorItems, vanillaItems));
         }
 
-        // 8e. The silent-fail, tech mod and client class lists (LL3 Task 12): when the book has them, every item is
+        // 8e. The silent-fail, tech mod and client class lists: when the book has them, every item is
         // one the scanners can read.
         List<String> silentItems = loaded.book().lists().get(dev.mcstatus.watchtower.core.collect.LogDetectionLists.SILENT_FAILS_LIST);
         if (silentItems != null) {
@@ -205,7 +205,7 @@ public final class RulebookCheck {
         if (clientItems != null) {
             failures.addAll(dev.mcstatus.watchtower.core.collect.LogDetectionLists.clientClassProblems(clientItems));
         }
-        // 8f. The namespace list (MN1 Task 1): every item is a package word and at least one mod id.
+        // 8f. The namespace list: every item is a package word and at least one mod id.
         List<String> nsItems = loaded.book().lists().get(dev.mcstatus.watchtower.core.collect.mods.ModResolver.NAMESPACE_LIST);
         if (nsItems != null) {
             failures.addAll(dev.mcstatus.watchtower.core.collect.mods.ModResolver.problems(nsItems));
@@ -500,7 +500,7 @@ public final class RulebookCheck {
         return f;
     }
 
-    // ------------------------------------------------------------------ YAML scan
+    // YAML scan
 
     /** {@code badNamedRules} are the must_not_match_rule entries that are not a {sample, rule} pair. */
     private record Sample(List<String> mustMatch, List<String> mustNotMatch, List<String[]> namedRules,
@@ -612,7 +612,7 @@ public final class RulebookCheck {
         }
     }
 
-    // ------------------------------------------------------------------ planned facts
+    // Planned facts
 
     private static List<String> plannedFactProblems(Rule r) {
         List<String> out = new ArrayList<>();
@@ -626,7 +626,7 @@ public final class RulebookCheck {
         return out;
     }
 
-    // ------------------------------------------------------------------ placeholders
+    // Placeholders
 
     private static List<String> placeholderProblems(Rule r) {
         List<String> out = new ArrayList<>();
@@ -660,7 +660,7 @@ public final class RulebookCheck {
         return out;
     }
 
-    // ------------------------------------------------------------------ cross check
+    // Cross check
 
     private static void crossCheck(Path folder, Rulebook book, List<Rule> rules, Map<String, Sample> samples,
                                    List<String> failures, List<String> notes, LongSupplier clock,
@@ -820,7 +820,7 @@ public final class RulebookCheck {
         return facts;
     }
 
-    // ------------------------------------------------------------------ regex timing
+    // Regex timing
 
     private static void timeRegexes(Map<String, Set<String>> regexes, Path fixture, RegexClock clock,
                                     List<String> failures, List<String> notes) {

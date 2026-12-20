@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Findings from the real AMP test server, 25 Nov 2026 (NeoForge 1.21.1, Create 6.0.10, Railways 0.3.0-beta.2,
+ * Findings from the real AMP test server, 25 Nov 2026 (NeoForge 1.21.1, Create 6.0.10, Railways 0.3.0 beta 2,
  * Distant Horizons 3.3.3, Chunky 1.4.23). The crash files are trimmed copies of the real ones with the user
  * path redacted. Every test runs the whole path: scan the file, gather, build the facts.
  */
@@ -78,7 +78,7 @@ class AmpEvidenceTest {
                 .get(0).getAsJsonObject();
     }
 
-    // ---- Defect 1: a version-only Create/Railways clash must not set a crash's verdict ----
+    // Defect 1: a version-only Create/Railways clash must not set a crash's verdict
 
     @Test
     void defect1_chunkyCrashIsNotAnEcosystemMismatchJustBecauseRailwaysIsInstalled() throws Exception {
@@ -123,7 +123,7 @@ class AmpEvidenceTest {
                 "Railways 0.3.x is the 1.21.1 line for Create 6.0.x, not a mismatch");
     }
 
-    // ---- Defect 8: a provider that is not ready blames the mod that called it ----
+    // Defect 8: a provider that is not ready blames the mod that called it
 
     @Test
     void defect8_chunkyNotLoadedBlamesTheModThatCalledIt() throws Exception {
@@ -149,7 +149,7 @@ class AmpEvidenceTest {
         assertEquals("distanthorizons", entry.primaryModId());
     }
 
-    // ---- Defect 9: an FML crash with several loading failures lists every one ----
+    // Defect 9: an FML crash with several loading failures lists every one
 
     @Test
     void defect9_fmlCrashListsEveryLoadingFailure() throws Exception {
@@ -162,7 +162,7 @@ class AmpEvidenceTest {
         assertTrue(plain.contains("sodium"), plain);
     }
 
-    // ---- Defect 10: flerovium needs sodium, a client-only mod. On a server the fix is to remove flerovium ----
+    // Defect 10: flerovium needs sodium, a client-only mod. On a server the fix is to remove flerovium
 
     @Test
     void defect10_missingClientOnlyDependencyMeansRemoveTheMod() throws Exception {
@@ -190,7 +190,7 @@ class AmpEvidenceTest {
     }
 
 
-    // ---- AMP audit 4, defect 5: the Fabric jar in the same crash gets its own advice ----
+    // AMP audit 4, defect 5: the Fabric jar in the same crash gets its own advice
 
     @Test
     void defect5_fabricJarInTheSameCrashGetsFabricAdvice() throws Exception {

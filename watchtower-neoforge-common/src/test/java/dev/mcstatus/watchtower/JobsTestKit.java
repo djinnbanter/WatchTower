@@ -16,7 +16,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Shared bits for the R49 T4a scheduler tests: a test {@link Jobs}, a stub server, a sample. */
+/** Shared bits for the scheduler tests: a test {@link Jobs}, a stub server, a sample. */
 final class JobsTestKit {
 
     private JobsTestKit() {
@@ -64,7 +64,7 @@ final class JobsTestKit {
         return null;
     }
 
-    /** Binds {@code jobs} as the one holder (ruling D6) for the length of a try block, then puts back what was bound. */
+    /** Binds {@code jobs} as the one holder for the length of a try block, then puts back what was bound. */
     static AutoCloseable bound(Jobs jobs) {
         WatchtowerRuntimeState before = ModRuntime.state();
         WatchtowerScheduler beforeScheduler = ModRuntime.scheduler();

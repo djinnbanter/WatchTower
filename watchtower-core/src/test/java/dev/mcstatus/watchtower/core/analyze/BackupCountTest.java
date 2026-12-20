@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-/** R29: first-sight counting of a backup's files and size, and storing it on the backup row. */
+/** First-sight counting of a backup's files and size, and storing it on the backup row. */
 class BackupCountTest {
 
     @Test

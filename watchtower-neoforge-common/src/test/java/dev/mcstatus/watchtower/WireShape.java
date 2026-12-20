@@ -18,7 +18,7 @@ import java.util.TreeSet;
 import java.util.regex.Pattern;
 
 /**
- * The shape of one JSON answer: every field path the answer holds and the JSON types seen there (R45, D18 format).
+ * The shape of one JSON answer: every field path the answer holds and the JSON types seen there.
  *
  * <p>Paths use {@code .} between object keys, {@code []} for array items and {@code {*}} for the value of a map
  * (an object whose keys are data: mod ids, player names, file names). The root sits at the empty path; a
@@ -33,7 +33,7 @@ final class WireShape {
     static final Comparator<String> BY_TYPE = Comparator.comparingInt(TYPE_ORDER::indexOf);
     static final String MAP = "{*}";
     static final String ITEMS = "[]";
-    /** More keys than this makes an object a map (spec 3.1). */
+    /** More keys than this makes an object a map. */
     static final int MAP_KEY_LIMIT = 32;
 
     private static final Pattern UUID = Pattern.compile(
@@ -80,7 +80,7 @@ final class WireShape {
 
     /**
      * As above, with {@code notMaps}: exact paths ({@code ""} is the root) from {@code not-maps.txt} that stay
-     * objects with typed keys even past {@link #MAP_KEY_LIMIT} keys (ruling D19).
+     * objects with typed keys even past {@link #MAP_KEY_LIMIT} keys.
      */
     static WireShape of(JsonElement root, Set<String> forcedMaps, Set<String> notMaps) {
         return walk("", root, new Rules(forcedMaps, notMaps));
@@ -144,7 +144,7 @@ final class WireShape {
         return out;
     }
 
-    /** The D18 shape file for {@code route}: {@code {route, root?, fields}}. */
+    /** The shape file for {@code route}: {@code {route, root?, fields}}. */
     JsonObject toJson(String route) {
         JsonObject out = new JsonObject();
         out.addProperty("route", route);
@@ -168,7 +168,7 @@ final class WireShape {
         return out;
     }
 
-    /** Reads a D18 shape file back. */
+    /** Reads a shape file back. */
     static WireShape fromJson(JsonObject doc) {
         TreeMap<String, Field> out = new TreeMap<>();
         boolean array = doc.has("root") && "array".equals(doc.get("root").getAsString());
@@ -233,7 +233,7 @@ final class WireShape {
         return key.chars().allMatch(Character::isDigit) || UUID.matcher(key).matches();
     }
 
-    /** True when a key cannot be written as a path part (D18a): it holds {@code .}, ends {@code []} or is {@code {*}}. */
+    /** True when a key cannot be written as a path part: it holds {@code .}, ends {@code []} or is {@code {*}}. */
     static boolean unsafeKey(String key) {
         return key.isEmpty() || key.contains(".") || key.endsWith(ITEMS) || key.contains(MAP);
     }

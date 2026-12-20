@@ -12,7 +12,7 @@ import java.time.ZonedDateTime;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** MN1 task 6, fix round 1 item 3: a named client-class row is not a mod-error signal. */
+/** A named client-class row is not a mod-error signal. */
 class CacheBlocksClientRowTest {
 
     @Test

@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R12 T7: the ZGC gate and the seven GC actions are decided by {@code advice.gc.*} rules. The frozen matrix
+ * The ZGC gate and the seven GC actions are decided by {@code advice.gc.*} rules. The frozen matrix
  * ({@code frozenRecommendation}, {@code frozenZgcGate}) is the reference every rule answer is compared with.
  * The ZGC twin tests use the Aikar profile, because the sentence twin reaches its ZGC branch only there.
  */
@@ -99,7 +99,7 @@ class GcActionTest {
         return in;
     }
 
-    // ---- the ZGC gate ----------------------------------------------------------------------
+    // the ZGC gate
 
     @Test
     void zgcNeedsSixteenGb() {
@@ -162,7 +162,7 @@ class GcActionTest {
         }
     }
 
-    // ---- D5: the Java check reads a fact, not wording ---------------------------------------
+    // The Java check reads a fact, not wording
 
     @Test
     void localTextOverrideDoesNotTurnOffFixJavaFirst() {
@@ -178,7 +178,7 @@ class GcActionTest {
         assertTrue(r.get("recommended_flags").isJsonNull());
     }
 
-    // ---- one test per action ----------------------------------------------------------------
+    // one test per action
 
     @Test
     void fixJavaFirst() {
@@ -313,7 +313,7 @@ class GcActionTest {
         assertEquals("Xms=Xmx", asField.getAsJsonArray("missing_flags").get(0).getAsString());
     }
 
-    // ---- the rules against the frozen matrix --------------------------------------------------
+    // the rules against the frozen matrix
 
     @Test
     void rulesFollowTheFrozenMatrix() {
@@ -373,7 +373,7 @@ class GcActionTest {
         assertEquals(4 * 13 * 3 * 2 * 3 * 2 * 2 * 3 * 3, n);
     }
 
-    // ---- facts, odd answers, the way out ------------------------------------------------------
+    // facts, odd answers, the way out
 
     @Test
     void actionFactNamesAreTheKeysOfTheBag() {
@@ -395,7 +395,7 @@ class GcActionTest {
         assertEquals("other", bag.get("gc.flags_profile").orElseThrow());
     }
 
-    // ---- odd answers from a winning rule fall back to the frozen answer ------------------------
+    // odd answers from a winning rule fall back to the frozen answer
 
     private static void installLocalRule(Path dir, String family, String dataLine) throws Exception {
         Path f = dir.resolve("rules/advice/gc/odd.yaml");
@@ -466,7 +466,7 @@ class GcActionTest {
         oddGateFallsBack(dir, ", zgc: maybe");
     }
 
-    // ---- the sentence ---------------------------------------------------------------------------
+    // the sentence
 
     @Test
     void adviceSentenceFollowsTheFrozenMatrix() {
@@ -486,8 +486,8 @@ class GcActionTest {
                         if (f.optionalZgcFlags != null) {
                             assertEquals(f.optionalZgcFlags, r.get("optional_zgc_flags").getAsString(), where);
                         }
-                        // The sentence names ZGC on the Aikar set exactly when the frozen gate passes, cores included
-                        // (R64 T11: it used to leave the cores out and say ZGC on a 4-core host the action turned down).
+                        // The sentence names ZGC on the Aikar set exactly when the frozen gate passes, cores included.
+                        // It used to leave the cores out and say ZGC on a 4-core host the action turned down.
                         boolean zgcSentence = r.get("advice").getAsString().contains("Generational ZGC");
                         if (p.equals("aikars")) {
                             assertEquals(GcAdvisor.frozenZgcGate(GcAdvisor.VERDICT_GC_BOUND, p, j, x, cpu, l),

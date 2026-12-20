@@ -13,7 +13,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Early-return gate for mod-list–dependent crash rules (CA-17).
+ * Early-return gate for mod-list–dependent crash rules.
  *
  * <p>Connector detection: top-level mod ids {@code connector} / {@code connectormod},
  * plus nested ids on a mod entry when present ({@code nested_mod_ids}, {@code jar_in_jar},

@@ -30,7 +30,7 @@ export function problemLine(p: ShapeProblem, nodes: NodeTypes): string {
 
 /**
  * Returns the problems found; an empty list means the body matches the shape.
- * The walk is the v2 one (`shapeProblems`, R65 T13), so v2 and v3 cannot disagree. Line format is unchanged:
+ * The walk is the v2 one (`shapeProblems`), so v2 and v3 cannot disagree. Line format is unchanged:
  * a jar field the body lacks is `missing: <field>`, a body field the jar never sends is `unknown: <field>`.
  * A non-empty list or object the jar recorded nothing for is `unrecorded: <field>`.
  * `maps` names the map paths. A map node is a `{*}` node in the shape, so a name that matches paths in this shape

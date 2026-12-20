@@ -8,7 +8,7 @@
 - name: text.common.engine_packaging_install_hint
   text: "Replace WatchTower JAR in mods/."
 - name: text.common.support_problem_title
-  text: "WatchTower support — problem report"
+  text: "WatchTower support: problem report"
 - name: text.common.support_readme_title
   text: "WatchTower support bundle"
 - name: text.common.support_readme_bug_path
@@ -291,16 +291,16 @@
   args: [reason]
   text: "The audit log could not be written ({reason}). The action went ahead."
 - name: text.common.lag_title_no_reading
-  text: "Lag spike — no tick reading"
+  text: "Lag spike: no tick reading"
 - name: text.common.lag_title_both
   args: [mspt, tps]
-  text: "Lag spike — MSPT {mspt}ms · TPS {tps}"
+  text: "Lag spike: MSPT {mspt}ms · TPS {tps}"
 - name: text.common.lag_title_mspt
   args: [mspt]
-  text: "Lag spike — MSPT {mspt}ms"
+  text: "Lag spike: MSPT {mspt}ms"
 - name: text.common.lag_title_tps
   args: [tps]
-  text: "Lag spike — TPS {tps}"
+  text: "Lag spike: TPS {tps}"
 - name: text.common.lag_narrative_no_reading
   text: "A lag spike was noted before the server had a tick reading"
 - name: text.common.lag_narrative_both
@@ -347,7 +347,7 @@
 - name: text.startup.warning.recipe_parse.title
   text: "Recipe parse failure"
 - name: text.startup.warning.recipe_parse.detail
-  text: "A recipe failed to load during boot — often a datapack or mod recipe JSON issue."
+  text: "A recipe failed to load during boot. Often a datapack or mod recipe JSON issue."
 - name: text.startup.warning.registry_missing.title
   text: "Missing registry entry"
 - name: text.startup.warning.registry_missing.detail
@@ -359,7 +359,7 @@
 - name: text.startup.warning.postprocessing_spam.title
   text: "World post-processing spam"
 - name: text.startup.warning.postprocessing_spam.detail
-  text: "The server repeatedly tried to mark chunks for post-processing — usually noisy, rarely fatal."
+  text: "The server repeatedly tried to mark chunks for post-processing. Usually noisy, rarely fatal."
 - name: text.startup.warning.client_on_server.title
   text: "Client class on dedicated server"
 - name: text.startup.warning.client_on_server.detail
@@ -432,7 +432,7 @@
   text: "{base} Marked blocking because the server may not have reached Done! cleanly."
 - name: text.startup.error.non_blocking
   args: [base]
-  text: "{base} Non-blocking — the server still reached Done!."
+  text: "{base} Non-blocking: the server still reached Done!."
 - name: text.common.settings_not_number
   args: [key]
   text: "{key} needs a number."

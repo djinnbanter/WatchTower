@@ -292,7 +292,7 @@ public final class RamSizingAdvisor {
         if (Double.isFinite(safeMax)) {
             b.put("ram.safe_xmx_gb", safeMax);
             if (xmxKnown) {
-                // The safe cap wins over the ceil(Xmx) floor (RC A6): when even the smallest raise, ceil(Xmx), is
+                // The safe cap wins over the ceil(Xmx) floor: when even the smallest raise, ceil(Xmx), is
                 // past the cap, the host cannot spare more heap.
                 b.put("ram.safe_xmx_below_xmx", Math.round(safeMax) < Math.round(Math.ceil(xmxGb)));
             }
@@ -336,7 +336,7 @@ public final class RamSizingAdvisor {
 
     /**
      * Today's RAM sizing, frozen. It is the answer of last resort for {@link #evaluate}, and the reference a
-     * test compares the rules against. It goes with the Java audit (R15).
+     * test compares the rules against. It goes with the Java audit.
      */
     static JsonObject frozenEvaluate(
             String window,
@@ -537,7 +537,7 @@ public final class RamSizingAdvisor {
 
     /**
      * GB for the host-short words: whole numbers as before, one decimal otherwise, so a cut from -Xmx 8.4 to 7-8
-     * reads as a cut (RC A6 review).
+     * reads as a cut.
      */
     static String gb(double v) {
         double tenths = Math.round(v * 10.0) / 10.0;

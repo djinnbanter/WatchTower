@@ -52,7 +52,7 @@ class ModSideScorerTest {
         ModSideScorer.apply(optional, ReportConfig.builder().build(), "", limits());
         assertFalse(containsClientOnly(optional, "create"));
         assertFalse(containsClientOnly(optional, "flywheel"));
-        // Maintainer, 15 Dec findings: keep on the server is a flag, not a side; with no Modrinth data the side is unknown.
+        // Keep on the server is a flag, not a side; with no Modrinth data the side is unknown.
         assertTrue(keepOnServer(optional, "create"));
         assertTrue(keepOnServer(optional, "flywheel"));
         assertNull(sideScore(optional, "create"));
@@ -64,7 +64,7 @@ class ModSideScorerTest {
         JsonObject withCreate = baseOptional(mod("create", "1.0"), mod("ponder", "1.0"));
         ModSideScorer.apply(withCreate, ReportConfig.builder().build(), "", limits());
         assertFalse(containsClientOnly(withCreate, "ponder"));
-        // Maintainer, 15 Dec findings: the Create add-on is kept on the server; its side is not "server only".
+        // The Create add-on is kept on the server; its side is not "server only".
         assertTrue(keepOnServer(withCreate, "ponder"));
         assertNull(sideScore(withCreate, "ponder"));
 
@@ -105,7 +105,7 @@ class ModSideScorerTest {
 
         JsonObject optional = baseOptional(create, mod("somecorelib", "1.0"), railways);
         ModSideScorer.apply(optional, ReportConfig.builder().build(), "", limits());
-        // Maintainer, 15 Dec findings: protection is the keep flag, not the server_required side.
+        // Protection is the keep flag, not the server_required side.
         assertTrue(keepOnServer(optional, "railways"));
         assertTrue(keepOnServer(optional, "somecorelib"));
         assertFalse(containsClientOnly(optional, "railways"));
@@ -330,7 +330,7 @@ class ModSideScorerTest {
         return optional;
     }
 
-    // Beta.5 task 1.3: "keep on the server" is a protection flag; the side comes from Modrinth.
+    // "keep on the server" is a protection flag; the side comes from Modrinth.
     @Test
     void createWithModrinthBothRequiredIsBothAndKept(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir)
             throws Exception {
@@ -388,7 +388,7 @@ class ModSideScorerTest {
         assertEquals("likely_removable", bucketOf(optional, "decorblocks"));
     }
 
-    /** Q4: a jar that ships block or item resources adds content to the world, so never likely_removable. */
+    /** A jar that ships block or item resources adds content to the world, so never likely_removable. */
     @Test
     void contentModCappedAtUncertain(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
         JsonObject optional = decorOptional();
@@ -398,7 +398,7 @@ class ModSideScorerTest {
         assertEquals("uncertain", sideScore(optional, "decorblocks"));
     }
 
-    /** T18: the capped mod says why, so the Desk and the DR viewer can show it. */
+    /** The capped mod says why, so the Desk and the DR viewer can show it. */
     @Test
     void contentModRecordsTheSignal(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
         JsonObject optional = decorOptional();
@@ -411,7 +411,7 @@ class ModSideScorerTest {
         assertTrue(entry.get("registers_content").getAsBoolean());
     }
 
-    /** T18: no server folder (DR, goldens) means no jar to open, so nothing is capped and nothing throws. */
+    /** No server folder (DR, goldens) means no jar to open, so nothing is capped and nothing throws. */
     @Test
     void noServerFolderMeansNoCap() {
         JsonObject optional = decorOptional();
@@ -447,7 +447,7 @@ class ModSideScorerTest {
         }
     }
 
-    // Code review, beta.5: re-scoring stored facts drops a beta.4 side of a kept mod, and the flag of a mod off the list.
+    // Re-scoring stored facts drops an older side of a kept mod, and the flag of a mod off the list.
     @Test
     void rescoringDropsAStaleSideAndAStaleKeepFlag() {
         JsonObject create = mod("create", "1.0", "Create", "Mechanical contraptions");

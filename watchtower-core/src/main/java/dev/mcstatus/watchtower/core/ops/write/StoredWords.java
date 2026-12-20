@@ -11,7 +11,7 @@ import dev.mcstatus.watchtower.core.util.Json;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
-/** Words stored in the ops cache that a newer jar or rulebook says differently (beta.4). */
+/** Words stored in the ops cache that a newer jar or rulebook says differently. */
 final class StoredWords {
 
     private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_OFFSET_DATE_TIME;

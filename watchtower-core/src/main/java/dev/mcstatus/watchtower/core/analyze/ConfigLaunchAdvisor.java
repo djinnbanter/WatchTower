@@ -55,7 +55,7 @@ public final class ConfigLaunchAdvisor {
 
     /**
      * Today's audit, frozen (with the F1 sentence for a simulation distance just above the band). It is the answer
-     * of last resort for each row, and the reference a test compares the rules against. It goes with the Java audit (R15).
+     * of last resort for each row, and the reference a test compares the rules against. It goes with the Java audit.
      */
     static JsonObject frozenBuild(ServerPropertiesReader.Result props, JsonObject jvmHealth, Instant now) {
         return assemble(props, jvmHealth, now, null);
@@ -307,7 +307,7 @@ public final class ConfigLaunchAdvisor {
         rows.add(row);
     }
 
-    // ---- the startup-audit rows, decided by advice.properties.* rules -------------------------------
+    // The startup-audit rows, decided by advice.properties.* rules
 
     /** The advice family of the startup-audit rows. The settings-advice rows use their own. */
     static final String FAMILY = "properties.audit";

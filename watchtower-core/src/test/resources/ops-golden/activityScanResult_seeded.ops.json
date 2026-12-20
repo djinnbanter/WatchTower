@@ -168,7 +168,7 @@
         "mod_id": "examplecore",
         "severity": "info",
         "time": "<TS>",
-        "title": "examplecore — 3 log errors (logger error)",
+        "title": "examplecore: 3 log errors (logger error)",
         "narrative": "examplecore logged 3 error lines in the scan window (logger error). Sample: [Server thread/ERROR] [examplecore/]: Failed to load recipe example:widget",
         "top_category": "logger_error",
         "summary": "The log has an error line that names examplecore. WatchTower cannot tell from this line what caused it.",
@@ -207,7 +207,7 @@
         "mod_id": "samplelib",
         "severity": "info",
         "time": "<TS>",
-        "title": "samplelib — 1 log error (missing dependency)",
+        "title": "samplelib: 1 log error (missing dependency)",
         "narrative": "samplelib logged 1 error line in the scan window (missing dependency). Sample: [main/ERROR] [samplelib/]: Missing optional dependency exampleapi",
         "top_category": "missing_dependency",
         "summary": "The log has an error line that names samplelib. WatchTower cannot tell from this line what caused it.",
@@ -276,7 +276,7 @@
         "confidence": "high",
         "time": "<TS-SEED>",
         "sample_line": "alex_example lost connection: Mod mismatch",
-        "fix_copy": "Hey alex_example — the server rejected your join (pack sync mismatch).\n\nAsk the admin if you need the pack download."
+        "fix_copy": "Hey alex_example, the server rejected your join (pack sync mismatch).\n\nAsk the admin if you need the pack download."
       }
     ]
   },

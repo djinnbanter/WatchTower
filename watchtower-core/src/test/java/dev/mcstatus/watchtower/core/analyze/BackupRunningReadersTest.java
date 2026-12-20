@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R17 readers: a running backup past its limit (stale=true) and a backup of unknown age (age_unknown=true) must not
+ * A running backup past its limit (stale=true) and a backup of unknown age (age_unknown=true) must not
  * raise an out-of-date backup issue, and must not read as failed.
  */
 class BackupRunningReadersTest {

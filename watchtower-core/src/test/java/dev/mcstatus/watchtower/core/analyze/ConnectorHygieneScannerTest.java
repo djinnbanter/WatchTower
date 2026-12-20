@@ -73,7 +73,7 @@ class ConnectorHygieneScannerTest {
     void messageWordForWord() {
         JsonArray mods = new JsonArray();
         mods.add(mod("connector", "1.0"));
-        assertEquals("Sinytra Connector loaded — Fabric mods can be unstable.",
+        assertEquals("Sinytra Connector loaded. Fabric mods can be unstable.",
                 ConnectorHygieneScanner.scan(mods, limits()).get(0).getAsJsonObject().get("message").getAsString());
     }
 }

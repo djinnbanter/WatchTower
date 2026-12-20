@@ -3,7 +3,7 @@
   "answer": {
     "advisor": "gc",
     "result": {
-      "advice": "Memory looks fine right now — Java is not struggling to clean up (about 50% full, cleanup busy ~3% of the time). Lag is more likely from mods or world work on the main game thread. Profile with Spark; buying more RAM will not fix this. You are already on WatchTower’s recommended Aikar / flags.sh setup for Java 21, 8G memory.",
+      "advice": "Memory looks fine right now. Java is not struggling to clean up (about 50% full, cleanup busy ~3% of the time). Lag is more likely from mods or world work on the main game thread. Profile with Spark; buying more RAM will not fix this. You are already on WatchTower’s recommended Aikar / flags.sh setup for Java 21, 8G memory.",
       "baseline_name": "Aikar / flags.sh G1",
       "baseline_variant": "standard",
       "context": {
@@ -23,7 +23,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

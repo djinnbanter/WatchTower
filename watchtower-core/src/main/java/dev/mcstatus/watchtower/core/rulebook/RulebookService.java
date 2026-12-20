@@ -196,7 +196,7 @@ public final class RulebookService {
 
     /**
      * Drops the strike and pause state of the old book's rules that the next book no longer holds, so a pause
-     * never outlives the rule it belongs to (ruling D5). A rule object the next book still holds keeps its state.
+     * never outlives the rule it belongs to. A rule object the next book still holds keeps its state.
      */
     private static void forgetReplaced(Rulebook old, Rulebook next) {
         if (old == next) {

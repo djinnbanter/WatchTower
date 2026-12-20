@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R40 fix round 1: the brief and the TLDR must not call an unknown server down. */
+/** The brief and the TLDR must not call an unknown server down. */
 class BriefJavaUnknownTest {
 
     private static final String UNKNOWN_SENTENCE = "Could not tell whether the server is running.";

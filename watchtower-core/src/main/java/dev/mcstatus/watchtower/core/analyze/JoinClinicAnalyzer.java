@@ -127,7 +127,7 @@ public final class JoinClinicAnalyzer {
         };
         StringBuilder sb = new StringBuilder();
         if (!player.isBlank()) {
-            sb.append("Hey ").append(player).append(" — the server rejected your join (")
+            sb.append("Hey ").append(player).append(", the server rejected your join (")
                     .append(kindLabel).append(").\n\n");
         } else {
             sb.append("The server rejected a join (").append(kindLabel).append(").\n\n");
@@ -191,7 +191,7 @@ public final class JoinClinicAnalyzer {
             sb.append('\n');
         }
         if (entry.has("vs_known_good") && entry.get("vs_known_good").getAsBoolean()) {
-            sb.append("Note: server jars have drifted since the last baseline — confirm the pack pin with an admin.\n\n");
+            sb.append("Note: server jars have drifted since the last baseline. Confirm the pack pin with an admin.\n\n");
         }
         sb.append("Ask the admin if you need the pack download.");
         return SupportRedactor.redactText(sb.toString());

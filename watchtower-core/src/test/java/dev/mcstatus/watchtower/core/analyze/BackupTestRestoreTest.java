@@ -191,7 +191,7 @@ class BackupTestRestoreTest {
         assertFalse(BackupTestRestore.isInsideRestoreRoot(server, outside));
     }
 
-    // ---- GNU long names and PAX headers ----
+    // GNU long names and PAX headers
 
     private static void tarEntry(java.io.OutputStream gz, String name, char type, byte[] body) throws Exception {
         byte[] h = new byte[512];

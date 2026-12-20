@@ -76,7 +76,7 @@ public final class AnswerAlwaysFilter extends Filter {
         }
     }
 
-    /** D34: a closed storage view or a failed writer is 503 with plain text, not a bare 500. */
+    /** A closed storage view or a failed writer is 503 with plain text, not a bare 500. */
     private void failStopped(HttpExchange ex, Exception e) {
         fail(ex, 503, SwappableStores.STOPPED_MESSAGE, "text/plain; charset=utf-8", e);
     }

@@ -1,5 +1,5 @@
 /**
- * Port of BriefWriter (DR subset) — plain-text summary.
+ * Port of BriefWriter (DR subset): a plain-text summary.
  */
 const SEVERITY_RANK = { critical: 3, warning: 2, info: 1 };
 
@@ -18,7 +18,7 @@ function sortedForPrint(issues) {
 export function writeBrief(facts) {
   const lines = [];
   const h = facts.health || {};
-  lines.push(`Watchtower DR — ${facts.meta?.generated || 'analysis'}`);
+  lines.push(`WatchTower DR: ${facts.meta?.generated || 'analysis'}`);
   lines.push(`Status: ${(h.status || 'unknown').toUpperCase()}`);
   lines.push('');
 
@@ -26,7 +26,7 @@ export function writeBrief(facts) {
   if (summaries.length) {
     lines.push('Crashes:');
     for (const c of summaries) {
-      lines.push(`  • ${c.time || '?'} — ${c.plain_english || c.summary || c.file}`);
+      lines.push(`  • ${c.time || '?'}: ${c.plain_english || c.summary || c.file}`);
       for (const hint of c.fix_hints || []) {
         lines.push(`    → ${hint}`);
       }

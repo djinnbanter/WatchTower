@@ -57,7 +57,7 @@ public final class NeoForgeServerContext implements ServerContext {
     }
 
     /**
-     * Sends the command through a source that also reads Spark's reply (D15). Spark answers on its own thread, so
+     * Sends the command through a source that also reads Spark's reply. Spark answers on its own thread, so
      * the result for {@code spark profiler start} may complete later: {@code ALREADY_RUNNING} on "Profiler is
      * already running!", {@code STARTED} on "... is now running!". Every reply line still reaches the server log.
      * Other commands complete {@code STARTED} once dispatched.

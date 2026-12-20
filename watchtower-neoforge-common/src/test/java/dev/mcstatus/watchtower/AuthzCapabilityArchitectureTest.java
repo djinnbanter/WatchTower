@@ -12,7 +12,7 @@ class AuthzCapabilityArchitectureTest {
 
     @Test
     void handlersNameTheirCapability() throws Exception {
-        // R65 T1: the right lives on the route row; the policy words the refusal.
+        // The right lives on the route row; the policy words the refusal.
         String mods = Files.readString(file("http/routes/ModRoutes.java"));
         String crashes = Files.readString(file("http/routes/CrashRoutes.java"));
         String reports = Files.readString(file("http/routes/ReportRoutes.java"));

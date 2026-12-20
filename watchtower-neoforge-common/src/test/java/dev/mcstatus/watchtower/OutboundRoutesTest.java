@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R52 T2c: the Internet use list and the player head proxy. */
+/** The Internet use list and the player head proxy. */
 class OutboundRoutesTest {
 
     private static final String SEEN = "069a79f444e94726a5befca90e38aaf5";
@@ -245,7 +245,7 @@ class OutboundRoutesTest {
         assertFalse(Files.exists(WatchtowerPaths.watchtowerRoot(dir).resolve("avatars")));
     }
 
-    /** R52 T7a fix round 2: with avatars off every request is turned_off, a stranger included. */
+    /** With avatars off every request is turned_off, a stranger included. */
     @Test
     void avatarOffRefusesAnUnseenPlayerToo() throws Exception {
         int port = listen();
@@ -255,7 +255,7 @@ class OutboundRoutesTest {
         assertEquals(0, fetches.get());
     }
 
-    /** R52 T2c minor: crafthead sends PNG; a JPEG body is not an avatar. */
+    /** Crafthead sends PNG; a JPEG body is not an avatar. */
     @Test
     void jpegBodyIsRefused() throws Exception {
         avatarsOn();
@@ -266,7 +266,7 @@ class OutboundRoutesTest {
         assertFalse("image/jpeg".equals(r.headers().firstValue("Content-Type").orElse("")));
     }
 
-    /** R52 T2c minor: a refusal that is not OFF still shows the last good picture. */
+    /** A refusal that is not OFF still shows the last good picture. */
     @Test
     void staleCopyServedWhenTheDoorRefuses() throws Exception {
         avatarsOn();

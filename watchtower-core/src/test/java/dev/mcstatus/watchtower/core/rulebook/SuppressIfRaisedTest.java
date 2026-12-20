@@ -14,7 +14,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
-/** LL3 T10: a rule can stay quiet when another rule is raised in the same round, even from another bag. */
+/** A rule can stay quiet when another rule is raised in the same round, even from another bag. */
 class SuppressIfRaisedTest {
 
     private static final String JOIN = "\"join_clinic\":{\"entries\":[{\"key\":\"|Steve|a\",\"player\":\"Steve\","

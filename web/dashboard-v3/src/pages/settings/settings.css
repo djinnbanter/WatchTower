@@ -22,7 +22,7 @@
 .st-open { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .st-open:hover { text-decoration-color: var(--accent-ink); }
 
-/* Form panels and rows (ST8). */
+/* Form panels and rows. */
 .st-panel { background: var(--s1); border: 1px solid var(--hair); border-radius: var(--radius-panel); overflow: hidden; }
 .st-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 18px 24px 16px; border-bottom: 1px solid var(--hair); }
 .st-panel-head h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
@@ -56,13 +56,13 @@ input.st-input { font-size: 15px; font-family: var(--font-mono); }
 /* Switch size: the board draws 40 px, touch screens get 44 (the shared switch is 44). */
 .st-panel .en-sw { min-height: 40px; }
 
-/* Sticky save bar (ST6). */
+/* Sticky save bar. */
 .st-bar { position: sticky; bottom: 16px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 18px; border: 1px solid var(--needs-line); border-radius: var(--radius-panel); background: color-mix(in srgb, var(--needs-fill) 8%, var(--bg)); box-shadow: 0 20px 40px -20px color-mix(in srgb, var(--bg) 90%, transparent); }
 .st-bar > span { flex: 1 1 300px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .st-bar .k-btn { min-height: 40px; }
 .st-bar-save[aria-disabled='true'] { background: transparent; color: var(--faint); box-shadow: inset 0 0 0 1px var(--hair); cursor: not-allowed; }
 
-/* About (ST21). */
+/* About. */
 .st-about-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 18px 24px 16px; border-bottom: 1px solid var(--hair); }
 .st-about-head h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
 .st-ver { font-family: var(--font-mono); font-size: 14px; color: var(--mute); }
@@ -109,7 +109,7 @@ input.st-input { font-size: 15px; font-family: var(--font-mono); }
 .st-cloud-field input { min-height: 44px; padding: 0 12px; box-sizing: border-box; font: inherit; font-size: 15px; font-family: var(--font-mono); color: var(--ink); background: var(--s2); border: 1px solid var(--line); border-radius: 2px; }
 .st-cloud-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* Home tiles (B11): summary only, one shape and size. Title, one line of state, a link into the panel. */
+/* Home tiles: summary only, one shape and size. Title, one line of state, a link into the panel. */
 .st-home { gap: var(--sp-gutter); }
 .st-group h2 { margin-bottom: var(--sp-gap-3); }
 .st-tile { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--sp-gap-2); height: 168px; padding: var(--sp-row) var(--sp-ctl-l); box-sizing: border-box; }

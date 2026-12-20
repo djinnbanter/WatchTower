@@ -42,7 +42,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R49 T4b (D12): a begin route whose server-thread handoff is refused ends its lock and answers 503. */
+/** A begin route whose server-thread handoff is refused ends its lock and answers 503. */
 class BeginRoutesRefusedTest {
 
     private WatchtowerRuntimeState state;
@@ -85,7 +85,7 @@ class BeginRoutesRefusedTest {
         assertTrue(state.isDiscoveryRunning());
     }
 
-    // --- Fix round 1 (D9 M8): the Modrinth scan and both compose begins ---
+    // The Modrinth scan and both compose begins
 
     @Test
     void modrinthScanRefusedEndsTheLock() throws Exception {

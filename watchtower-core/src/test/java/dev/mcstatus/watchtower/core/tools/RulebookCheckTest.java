@@ -480,7 +480,7 @@ class RulebookCheckTest {
 
     @Test
     void aPackFolderNeedsNoLagList() throws IOException {
-        // T16: only the built-in book must carry list.log.lag_lines. An official or local pack folder need not.
+        // Only the built-in book must carry list.log.lag_lines. An official or local pack folder need not.
         Files.delete(folder.resolve("lists/log-lag-lines.yaml"));
         assertEquals(0, RulebookCheck.run(folder, shipped, fixture, new PrintStream(captured, true, StandardCharsets.UTF_8), System::nanoTime, false),
                 out());
@@ -536,7 +536,7 @@ class RulebookCheckTest {
         assertTrue(out().contains("suffix"), out());
     }
 
-    // LL3 Task 12: the silent-fail, tech-mod and client-class lists, and the mod= item of the fatal list.
+    // The silent-fail, tech-mod and client-class lists, and the mod= item of the fatal list.
 
     @Test
     void silentFailsBadItemFails() throws IOException {
@@ -667,7 +667,7 @@ class RulebookCheckTest {
         assertTrue(out().contains("crash.test.nope"), out());
     }
 
-    // MN1 B2 item 1: a missing mod list is a failure for the built-in book only.
+    // A missing mod list is a failure for the built-in book only.
 
     @Test
     void modListMissingFromBuiltinFails() throws IOException {
@@ -697,7 +697,7 @@ class RulebookCheckTest {
                 System::nanoTime, false);
     }
 
-    // MN1 B2 item 2: suppress_if_raised names real rules, and two rules never hold each other back.
+    // Suppress_if_raised names real rules, and two rules never hold each other back.
 
     private void twoIssueRules() throws IOException {
         sample("a-yes", "alpha boom");
@@ -779,7 +779,7 @@ class RulebookCheckTest {
                 && out().contains("issue.test.gamma"), out());
     }
 
-    // MN1 B2 item 4: must_not_match_rule entries that cannot be used are reported, never dropped.
+    // Must_not_match_rule entries that cannot be used are reported, never dropped.
 
     private void namedRuleEntry(String entry) throws IOException {
         sample("a-yes", "alpha boom");

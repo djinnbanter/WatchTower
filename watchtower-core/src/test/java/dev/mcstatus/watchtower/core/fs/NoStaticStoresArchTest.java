@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 (plan Task 2, ruling D1): the seven path-keyed store registries are thin delegates of
+ * The seven path-keyed store registries are thin delegates of
  * {@code StorageHandles}. Two checks:
  * <ol>
  *   <li>No main file outside the seven registries holds a static map from a path or string to a store. A new
@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *       The list is permanent, one reason per line. A line that no longer matches
  *       anything fails, so it cannot go stale.</li>
  * </ol>
- * Only the engine and handle parts of {@code WatchtowerStorage} move (D2); its static store fields are not maps
+ * Only the engine and handle parts of {@code WatchtowerStorage} move; its static store fields are not maps
  * and are not matched here.
  */
 class NoStaticStoresArchTest {
@@ -92,7 +92,7 @@ class NoStaticStoresArchTest {
     static final Pattern STATIC_COLLECTION_FIELD = Pattern.compile(
             "\\bstatic\\b[^;(){}]*\\b\\w*(?:Map|Set)\\s*<[^;(){}]*[=;]");
 
-    /** R65 T10 (REP-02): the seven registries keep no map or set of their own, whatever it is called. */
+    /** The seven registries keep no map or set of their own, whatever it is called. */
     @Test
     void noStoresClassKeepsItsOwnMap() throws IOException {
         List<String> found = new ArrayList<>();
@@ -149,10 +149,10 @@ class NoStaticStoresArchTest {
 
 
     /**
-     * R51 T5e-3: the old static entry points. {@code WatchtowerStores.} (retired), {@code EngineProbe.}
+     * The old static entry points. {@code WatchtowerStores.} (retired), {@code EngineProbe.}
      * (folded into core {@code EngineAvailability}, D28), {@code instanceof Sqlite}, {@code instanceof JsonStateStore}
      * and {@code instanceof JsonReportStore} (an engine-kind or behaviour check instead, D30) and the lifecycle and health statics of {@code WatchtowerStorage}. The
-     * {@code WatchtowerStorage.handle(} door is the one allowed form (D27).
+     * {@code WatchtowerStorage.handle(} door is the one allowed form.
      */
     static final Pattern RETIRED_ENTRY = Pattern.compile(
             "\\bWatchtowerStores\\s*\\.|\\bEngineProbe\\s*\\.|\\binstanceof\\s+(?:Sqlite\\w*|JsonStateStore|JsonReportStore)"

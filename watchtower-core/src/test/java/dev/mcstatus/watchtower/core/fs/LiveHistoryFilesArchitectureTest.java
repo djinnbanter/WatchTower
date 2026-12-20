@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Ratchet for sprint 24c. Chart history is two files (live-history.json and its tail). A reader
+ * Ratchet for the live history files. Chart history is two files (live-history.json and its tail). A reader
  * that builds the path itself sees only one of them, so only the files below may name either file
  * or resolve its path. Everyone else goes through {@code LiveHistoryFiles}.
  */

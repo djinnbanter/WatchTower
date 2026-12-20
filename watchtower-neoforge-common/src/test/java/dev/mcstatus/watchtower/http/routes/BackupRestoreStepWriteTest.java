@@ -12,7 +12,7 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** B24: the running test restore shows its step, the space it needs and who started it. */
+/** The running test restore shows its step, the space it needs and who started it. */
 class BackupRestoreStepWriteTest {
 
     @TempDir

@@ -71,7 +71,7 @@ class LegacyKindMapTest {
         }
     }
 
-    /** mapRow on a full stored row, driven by the shared fixture, with the old key as rows saved before R10 hold it. */
+    /** mapRow on a full stored row, driven by the shared fixture, with the old key as older saved rows hold it. */
     @Test
     void mapRowMatchesSharedFixture() throws Exception {
         for (JsonElement el : fixture().getAsJsonArray("rows")) {
@@ -124,7 +124,7 @@ class LegacyKindMapTest {
                 assertEquals(kind, LegacyKindMap.mapStoredKind(kind, false), f.getName() + " must pass through");
             }
         }
-        assertEquals(22, seen); // LL4 task 11: mod_load_failed
+        assertEquals(22, seen); // mOd_load_failed
     }
 
     @Test

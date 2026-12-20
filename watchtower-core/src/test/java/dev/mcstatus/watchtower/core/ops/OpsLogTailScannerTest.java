@@ -410,7 +410,7 @@ class OpsLogTailScannerTest {
                 .filter(r -> "known.client-on-server".equals(r.get("kind").getAsString())).count();
     }
 
-    // LL3 task 9 (M7): a poll that ends between a message and its frame must not lose the match.
+    // A poll that ends between a message and its frame must not lose the match.
     @Test
     void nearWindowSurvivesPollBoundary() throws Exception {
         Path server = newServer("near-boundary");
@@ -428,7 +428,7 @@ class OpsLogTailScannerTest {
         assertTrue(row.has("time"), "the row keeps the time of the message line");
     }
 
-    // LL3 task 9 (M7): an earlier item that is still waiting holds the row until its window closes, even across polls.
+    // An earlier item that is still waiting holds the row until its window closes, even across polls.
     @Test
     void heldWindowClosesAfterFortyLinesAcrossPolls() throws Exception {
         Path server = newServer("held-window");
@@ -445,7 +445,7 @@ class OpsLogTailScannerTest {
         assertEquals(1, knownRows(second), second.silentFails().toString());
     }
 
-    // LL3 task 9 fix round 1 (I2): a row held behind an earlier waiting item does not wait forever on a quiet
+    // A row held behind an earlier waiting item does not wait forever on a quiet
     // server. A message with no frame raises nothing at all, because these items need their frame line.
     @Test
     void stalePendingClosesOnAQuietPoll() throws Exception {
@@ -470,7 +470,7 @@ class OpsLogTailScannerTest {
         assertEquals(0, knownRows(after), "the window is gone after it closed");
     }
 
-    // MN1 B1 item 3: latest.log gone while a window is open. The frame cannot arrive, so the window closes on age.
+    // Latest.log gone while a window is open. The frame cannot arrive, so the window closes on age.
     @Test
     void stalePendingClosesWhenLatestLogIsMissing() throws Exception {
         Path server = newServer("stale-missing");
@@ -489,7 +489,7 @@ class OpsLogTailScannerTest {
         assertFalse(dev.mcstatus.watchtower.core.report.state.StateManager.getOpsLogOffset(state).has("known_pending"));
     }
 
-    // LL3 task 9 fix round 1: a backfill chunk keeps the window that is open when it rewrites the offset.
+    // A backfill chunk keeps the window that is open when it rewrites the offset.
     @Test
     void backfillChunkKeepsPendingWindow() throws Exception {
         Path server = newServer("backfill-pending");
@@ -509,7 +509,7 @@ class OpsLogTailScannerTest {
                 "a backfill chunk keeps the window");
     }
 
-    // LL3 task 9 (M7): once a carried match completes, a repeat of the same message adds no second row.
+    // Once a carried match completes, a repeat of the same message adds no second row.
     @Test
     void noDoubleRowAcrossPolls() throws Exception {
         Path server = newServer("no-double");
@@ -525,7 +525,7 @@ class OpsLogTailScannerTest {
         assertEquals(0, knownRows(third), "a stray frame with no message starts nothing");
     }
 
-    // LL4 task 11 round 1. The game prints "Couldn't parse data file" and the exception on the next line of the same record.
+    // The game prints "Couldn't parse data file" and the exception on the next line of the same record.
     private static final String PARSE = "[12Jun2024 10:00:00] [Worker-Main-1/ERROR] "
             + "[minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'alphamod:x' from 'alphamod:recipe/x.json'\n";
     private static final String NEXT_RECORD = "[12Jun2024 10:00:01] [Worker-Main-1/INFO] [minecraft/x]: next\n";
@@ -575,7 +575,7 @@ class OpsLogTailScannerTest {
                 + "com.google.gson.stream.MalformedJsonException: of another record\n"));
     }
 
-    // LL4 task 11 round 1 (m2): the second half of a DEBUG record that a poll cut raises no row.
+    // The second half of a DEBUG record that a poll cut raises no row.
     @Test
     void aQuietRecordCutByAPollRaisesNothing() throws Exception {
         for (String level : List.of("DEBUG", "INFO")) {

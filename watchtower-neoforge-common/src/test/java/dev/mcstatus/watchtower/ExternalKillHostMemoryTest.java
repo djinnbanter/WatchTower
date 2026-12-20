@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B17: the host memory split (Java, other programs, free) is stamped on each heartbeat and read by the post-mortem. */
+/** The host memory split (Java, other programs, free) is stamped on each heartbeat and read by the post-mortem. */
 class ExternalKillHostMemoryTest {
 
     private static final Instant B0 = Instant.parse("2026-11-20T10:00:00Z");

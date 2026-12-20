@@ -67,7 +67,7 @@ public record Finding(String ruleId, String showsOn, int priority, Map<String, O
         return m;
     }
 
-    // ------------------------------------------------------------------ writer
+    // Writer
 
     private static void write(StringBuilder sb, Object v, int depth) {
         if (depth > 60) {

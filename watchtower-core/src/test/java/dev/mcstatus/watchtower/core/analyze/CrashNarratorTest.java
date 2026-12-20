@@ -35,7 +35,7 @@ class CrashNarratorTest {
 
         CrashNarrator.Narrative n = CrashNarrator.narrate(crash, new JsonArray());
         assertFalse(n.manualReview());
-        // LL4 task 9 round 3. Old: contains "loading" (from "failed while loading"). New: "failed to load", because
+        // Old: contains "loading" (from "failed while loading"). New: "failed to load", because
         // the guessed-cause sentence is gone and the named mod gets "<mod> failed to load."
         assertTrue(n.plainEnglish().contains("failed to load"), n.plainEnglish());
         assertEquals("Mod failed to load", n.likelyCause());
@@ -173,7 +173,7 @@ class CrashNarratorTest {
         assertTrue(n.plainEnglish().toLowerCase().contains("pregen"));
     }
 
-    // ---- R8 task 4 pins: every moved sentence, byte for byte ----
+    // Every moved sentence, byte for byte
 
 
     private static java.nio.file.Path caFixture(String name) {
@@ -327,7 +327,7 @@ class CrashNarratorTest {
         unknown.addProperty("failure_message", "Mod create requires flywheel 1.0.0 or above");
         pin(narrateWith(unknown, new JsonArray(), false),
                 "create needs flywheel 1.0.0 or newer.",
-                // LL4 task 11 round 1. Old: "Required mod missing or too old". A range can also refuse a mod that is too new.
+                // Old: "Required mod missing or too old". A range can also refuse a mod that is too new.
                 "Required mod missing or the wrong version", "high");
     }
 
@@ -338,7 +338,7 @@ class CrashNarratorTest {
         withFile.addProperty("mod_file", "sable-neoforge-1.21.1");
         withFile.addProperty("failure_message", "Mod sable has failed to load");
         pin(narrateWith(withFile, new JsonArray(), false),
-                // LL4 task 9 round 4. Old: "sable failed to load. The log line does not say why." (round 3), and before
+                // Old: "sable failed to load. The log line does not say why.", and before
                 // that a guessed cause. New: the owner is named and the parsed failure message is quoted.
                 "sable failed to load. The log says: \"Mod sable has failed to load\"",
                 "Mod failed to load", "high");
@@ -346,7 +346,7 @@ class CrashNarratorTest {
         JsonObject noFile = new JsonObject();
         noFile.addProperty("exception", "net.neoforged.fml.ModLoadingException: Mod foo failed");
         pin(narrateWith(noFile, new JsonArray(), false),
-                // LL4 task 9 round 3. Old: "NeoForge failed while loading a mod - often a version mismatch ...".
+                // Old: "NeoForge failed while loading a mod - often a version mismatch ...".
                 // New: no parsed owner, so one neutral sentence with no guessed cause.
                 "A mod failed to load. WatchTower cannot tell which one, or why, from this log.",
                 "Mod failed to load", "medium");

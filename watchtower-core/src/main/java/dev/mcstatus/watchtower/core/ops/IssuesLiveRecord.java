@@ -22,7 +22,7 @@ public final class IssuesLiveRecord {
     /** How many clean scans resolve a rule-made row. Missing or 0 means the default of 2. */
     public static final String RULE_RESOLVE_AFTER = "rule_resolve_after";
     /**
-     * R11: the exact old issue id a row moved from, written only when set. A conf regex written against the old id
+     * The exact old issue id a row moved from, written only when set. A conf regex written against the old id
      * is tested against it. Rows without it are written as before.
      */
     public static final String LEGACY_KEY = "legacy_key";
@@ -246,7 +246,7 @@ public final class IssuesLiveRecord {
     public String ruleSource() { return ruleSource; }
     public int rulePriority() { return rulePriority; }
     public int ruleResolveAfter() { return ruleResolveAfter; }
-    /** Empty means a row with no window, which is every row written before R44. */
+    /** Empty means a row with no window, which is every row written by older versions. */
     public String window() { return window; }
     public int clearPasses() { return clearPasses; }
     public String clearSince() { return clearSince; }
@@ -257,7 +257,7 @@ public final class IssuesLiveRecord {
     public String legacyKey() { return legacyKey; }
     /** Episodes so far when 2 or more. 0 means no count is stored, which reads as one episode. */
     public int occurrences() { return occurrences; }
-    /** The jar and rulebook versions the stored words were made with, or empty (rows from before beta.4). */
+    /** The jar and rulebook versions the stored words were made with, or empty (rows saved by older versions). */
     public String textVersion() { return textVersion; }
 
     public String normalizedKey() {

@@ -303,7 +303,7 @@ public final class CrashClassifier {
     }
 
     /**
-     * Context for mod-gated / mixin-index rules (CA-01+).
+     * Context for mod-gated / mixin-index rules.
      */
     public record ClassifyContext(
             JsonArray mods,
@@ -987,7 +987,7 @@ public final class CrashClassifier {
     }
 
     /**
-     * CA-01: mixin config initialisation failure → {@link #FK_MOD_LOAD_MIXIN}.
+     * Mixin config initialisation failure → {@link #FK_MOD_LOAD_MIXIN}.
      */
     static Classification classifyMixinInit(String scanText, ClassifyContext ctx, String fallbackPrimary) {
         if (scanText == null || scanText.isBlank()) {
@@ -1212,7 +1212,7 @@ public final class CrashClassifier {
     }
 
     /**
-     * LL4 #4: a mixin could not attach to the code it expects. The sentence and the step name only the mod the text gives
+     * A mixin could not attach to the code it expects. The sentence and the step name only the mod the text gives
      * as the owner. A mod the report already blames stays the blamed mod, unless Mixin itself threw: the frames around it
      * only say which code loaded the class. Null when the failure text is absent.
      */
@@ -1240,7 +1240,7 @@ public final class CrashClassifier {
                 fallbackPrimary != null && (owner == null || !thrownByMixin) ? fallbackPrimary : owner, null, hints, details);
     }
 
-    /** CA-02: mixin apply conflict phrases (no jar class walk). */
+    /** Mixin apply conflict phrases (no jar class walk). */
     static Classification classifyMixinConflict(String scanText, ClassifyContext ctx, String fallbackPrimary) {
         if (scanText == null || scanText.isBlank()) {
             return null;
@@ -1296,12 +1296,12 @@ public final class CrashClassifier {
             JsonArray hints = new JsonArray();
             if (primary != null && conflictMod != null) {
                 hints.add("Update or align mods '" + primary + "' and '" + conflictMod
-                        + "' — mixin configs conflict.");
+                        + "'. Mixin configs conflict.");
             } else if (primary != null) {
                 hints.add("Update or temporarily remove mod '" + primary
                         + "' (mixin conflict on " + configA + ").");
             } else {
-                hints.add("Two mods' mixins conflict — update both or remove one.");
+                hints.add("Two mods' mixins conflict. Update both or remove one.");
             }
             return new Classification(
                     "mod",
@@ -1333,7 +1333,7 @@ public final class CrashClassifier {
             }
             JsonArray hints = new JsonArray();
             hints.add("Mixin configs conflict (" + configA + " vs " + configB
-                    + ") — update both mods to versions tested together.");
+                    + "). Update both mods to versions tested together.");
             return new Classification(
                     "mod",
                     FK_MOD_LOAD_MIXIN_CONFLICT,
@@ -1369,7 +1369,7 @@ public final class CrashClassifier {
         return !path.contains("..") && !path.startsWith("/") && !path.contains("\\") && !path.contains(":");
     }
 
-    /** CA-04: SERVER toml config parse failure. */
+    /** SERVER toml config parse failure. */
     static Classification classifyServerConfig(String scanText, String fallbackPrimary) {
         return classifyServerConfig(scanText, fallbackPrimary, null);
     }
@@ -1435,7 +1435,7 @@ public final class CrashClassifier {
                 details);
     }
 
-    /** CA-05: invalid ResourceLocation character. */
+    /** Invalid ResourceLocation character. */
     static Classification classifyInvalidResourceLocation(String scanText, String fallbackPrimary) {
         return classifyInvalidResourceLocation(scanText, fallbackPrimary, null);
     }
@@ -1462,7 +1462,7 @@ public final class CrashClassifier {
         details.addProperty("invalid_location", location);
         JsonArray hints = new JsonArray();
         hints.add("A resource path has an illegal character: " + location
-                + " — fix the datapack/mod asset name (only a-z 0-9 / . _ -).");
+                + ". Fix the datapack/mod asset name (only a-z 0-9 / . _ -).");
         return new Classification(
                 "mod",
                 FK_MOD_LOAD_ASSET,
@@ -1473,7 +1473,7 @@ public final class CrashClassifier {
                 details);
     }
 
-    /** CA-03: duplicate mods (boot failed only). */
+    /** Duplicate mods (boot failed only). */
     static Classification classifyDuplicateMods(String scanText, ClassifyContext ctx, String fallbackPrimary) {
         if (scanText == null || ctx == null || !ctx.bootFailed()) {
             return null;
@@ -1527,7 +1527,7 @@ public final class CrashClassifier {
                 details);
     }
 
-    /** CA-06: language provider mismatch (boot only). */
+    /** Language provider mismatch (boot only). */
     static Classification classifyLanguageProviderMismatch(
             String scanText, ClassifyContext ctx, String fallbackPrimary) {
         if (scanText == null || ctx == null || !ctx.bootFailed()) {
@@ -1622,7 +1622,7 @@ public final class CrashClassifier {
         return RulebookText.template("text.crash.platform." + id);
     }
 
-    /** CA-07: worldgen feature order cycle. */
+    /** Worldgen feature order cycle. */
     static Classification classifyFeatureOrderCycle(String scanText, String fallbackPrimary) {
         if (scanText == null) {
             return null;
@@ -1635,7 +1635,7 @@ public final class CrashClassifier {
         }
         JsonArray hints = new JsonArray();
         hints.add("Remove the last-added biome/terrain mod first, then retest boot.");
-        hints.add("Worldgen feature order cycle — remove or update the conflicting worldgen/biome mods.");
+        hints.add("Worldgen feature order cycle. Remove or update the conflicting worldgen/biome mods.");
         hints.add("Check Cyanide / feature-cycle reports in the log for the exact cycle path.");
         return new Classification(
                 "mod",
@@ -1646,7 +1646,7 @@ public final class CrashClassifier {
                 hints);
     }
 
-    /** CA-08: FerriteCore neighbor table. */
+    /** FerriteCore neighbor table. */
     static Classification classifyFerriteNeighborTable(String scanText, String fallbackPrimary) {
         if (scanText == null) {
             return null;
@@ -1673,7 +1673,7 @@ public final class CrashClassifier {
                 hints);
     }
 
-    /** CA-09: Create 6 / Railways / missing Create classes. */
+    /** Create 6 / Railways / missing Create classes. */
     static Classification classifyCreateEcosystem(String scanText, ClassifyContext ctx, String fallbackPrimary) {
         if (scanText == null || ctx == null) {
             return null;
@@ -1688,7 +1688,7 @@ public final class CrashClassifier {
         if (createVer != null && railwaysVer != null) {
             String railwaysBase = railwaysVer.split("-")[0];
             boolean create6 = createVer.startsWith("6");
-            // An unparseable Railways version is unknown, not a mismatch (R13 D12).
+            // An unparseable Railways version is unknown, not a mismatch.
             VersionCompare.Result vs = VersionCompare.compare(railwaysBase, "1.6.10");
             if (create6) {
                 // Railways for 1.21.1 restarted its numbers at 0.3.x, which is the current line for Create 6.0.x.
@@ -1725,7 +1725,7 @@ public final class CrashClassifier {
         }
         hints.add("Align Create addons to the same Create major version, then restart.");
         if (hasModId(ctx.mods(), "flywheel") || scanMentionsFlywheel(scanText)) {
-            hints.add("If a separate Flywheel jar is installed, remove conflicting copies — Create already bundles the matching Flywheel.");
+            hints.add("If a separate Flywheel jar is installed, remove conflicting copies: Create already bundles the matching Flywheel.");
         }
         return new Classification(
                 "mod",
@@ -1737,7 +1737,7 @@ public final class CrashClassifier {
                 details);
     }
 
-    /** CA-10: epicfight / azurelib CNFE gated by mod presence. */
+    /** Epicfight / azurelib CNFE gated by mod presence. */
     static Classification classifyEpicFightOrAzure(String scanText, ClassifyContext ctx, String fallbackPrimary) {
         if (scanText == null || ctx == null) {
             return null;
@@ -1747,7 +1747,7 @@ public final class CrashClassifier {
             JsonObject details = new JsonObject();
             details.addProperty("ecosystem", "epicfight");
             JsonArray hints = new JsonArray();
-            hints.add("Epic Fight class missing — update Epic Fight and its addons together.");
+            hints.add("Epic Fight class missing. Update Epic Fight and its addons together.");
             return new Classification(
                     "mod",
                     FK_MOD_LOAD_ECOSYSTEM,
@@ -1761,7 +1761,7 @@ public final class CrashClassifier {
             JsonObject details = new JsonObject();
             details.addProperty("ecosystem", "azurelib");
             JsonArray hints = new JsonArray();
-            hints.add("AzureLib class missing — update AzureLib and mods that depend on it.");
+            hints.add("AzureLib class missing. Update AzureLib and mods that depend on it.");
             return new Classification(
                     "mod",
                     FK_MOD_LOAD_ECOSYSTEM,
@@ -1774,7 +1774,7 @@ public final class CrashClassifier {
         return null;
     }
 
-    /** CA-12: KubeJS datapack parse (gated). */
+    /** KubeJS datapack parse (gated). */
     static Classification classifyKubeJsDatapack(String scanText, ClassifyContext ctx, String fallbackPrimary) {
         if (scanText == null || ctx == null || !ctx.gate().requiresMod("kubejs")) {
             return null;
@@ -1795,7 +1795,7 @@ public final class CrashClassifier {
                 hints);
     }
 
-    /** CA-14: UnsupportedClassVersionError → platform_mismatch. */
+    /** UnsupportedClassVersionError → platform_mismatch. */
     static Classification classifyUnsupportedClassVersion(
             String scanText, String fallbackPrimary, ClassifyContext ctx) {
         if (scanText == null) {
@@ -1862,7 +1862,7 @@ public final class CrashClassifier {
     /**
      * A class built for Java 22 or newer met a server on Java 21 or newer. Minecraft before 26.1 runs on Java 21 and
      * 26.1 on Java 25, so "move the server to Java 22" is the wrong answer: the words name both Javas and the mod.
-     * Java 25 is left out: a Java 25 class may be a 26.1 mod on a server that should move to Java 25 (LL4 task 15).
+     * Java 25 is left out: a Java 25 class may be a 26.1 mod on a server that should move to Java 25.
      */
     static boolean isJavaTooNew(int compiledJava, int runtimeJava) {
         return compiledJava > 21 && compiledJava != 25 && runtimeJava >= 21;
@@ -1924,7 +1924,7 @@ public final class CrashClassifier {
         return null;
     }
 
-    /** CA-15: Windows file lock. */
+    /** Windows file lock. */
     static Classification classifyEnvLock(String scanText, String fallbackPrimary) {
         if (scanText == null) {
             return null;
@@ -1958,7 +1958,7 @@ public final class CrashClassifier {
                 details);
     }
 
-    /** CA-16 helper: heap, native or metaspace OOM kind (crash kind stays host_resource). */
+    /** Heap, native or metaspace OOM kind (crash kind stays host_resource). */
     public static String resolveOomKind(String scanText, String combined) {
         String blob = ((scanText != null ? scanText : "") + " " + (combined != null ? combined : ""))
                 .toLowerCase(Locale.ROOT);
@@ -2042,7 +2042,7 @@ public final class CrashClassifier {
 
     /**
      * True when a mod is linked to the crash or the stack holds a frame outside the framework prefixes
-     * (list.frames.framework_prefixes). The loader rule fires only when this is false (LL4 patch 11).
+     * (list.frames.framework_prefixes). The loader rule fires only when this is false.
      */
     static boolean hasModFrame(JsonObject crash, String scanText, String primary) {
         if (primary != null) {
@@ -2194,7 +2194,7 @@ public final class CrashClassifier {
         return RulebookText.say("text.crash.hint." + name, RulebookText.values(values));
     }
 
-    /** Fix hints for a compressed data file that would not read (LL4 task 12 audit patch 15). */
+    /** Fix hints for a compressed data file that would not read. */
     private static JsonArray hintsDataFile() {
         return toArray(List.of(hint("data_file_1"), hint("data_file_2"), hint("data_file_3")));
     }
@@ -2312,10 +2312,10 @@ public final class CrashClassifier {
 
 
     /**
-     * Shared mod-load phrase test (sprint R34). Input must be lower-case.
+     * Shared mod-load phrase test. Input must be lower-case.
      *
      * <p>Callers: {@code isModLoad} (crash reports) and {@code StartupProfileScanner}
-     * (boot windows). Boot lines go here, never to {@code isModLoad}. R10 removed the
+     * (boot windows). Boot lines go here, never to {@code isModLoad}. The
      * narrator's copy. Copies still live in {@code ModErrorCategory},
      * {@code DrCrashLoopAnalyzer}, {@code DrLogCorrelation} and the dr-viewer.
      */
@@ -2351,7 +2351,7 @@ public final class CrashClassifier {
             return null;
         }
         // A mod counts only when its frames are on the Server thread. A mention in the text, or a frame of another
-        // thread in the dump, does not prove it held the tick (LL4 patch 13).
+        // thread in the dump, does not prove it held the tick.
         String serverStack = stackText == null ? "" : CrashReportParser.serverThreadView(stackText).toLowerCase(Locale.ROOT);
         for (String id : PREGEN_STALL_MODS) {
             if (hasWord(serverStack, id)) {
@@ -2431,7 +2431,7 @@ public final class CrashClassifier {
     }
 
     /**
-     * A missing method between two mods (LL4 G3), from the parser's {@code link_error}, or null. Both owners are proven by
+     * A missing method between two mods, from the parser's {@code link_error}, or null. Both owners are proven by
      * the report (a TRANSFORMER frame in the same package) or by the jar class index, when exactly one installed mod owns
      * the package. A package word is never an owner.
      */
@@ -2488,7 +2488,7 @@ public final class CrashClassifier {
         return null;
     }
 
-    /** G-13: reject placeholder / useless mod ids. */
+    /** Reject placeholder / useless mod ids. */
     public static String sanitizeModId(String raw) {
         return sanitizeModId(raw, null);
     }
@@ -2529,7 +2529,7 @@ public final class CrashClassifier {
             return null;
         }
         // A mod id is lower case letters, digits, underscore, dot and hyphen, and starts with a letter. "no file info" and
-        // display names such as "[xx] some-mod" are not ids (LL4 task 7).
+        // display names such as "[xx] some-mod" are not ids.
         if (!lower.matches("[a-z][a-z0-9_.-]*")) {
             return installed != null && installed.contains(lower) ? lower : null;
         }
@@ -2573,7 +2573,7 @@ public final class CrashClassifier {
             return unread.isEmpty() ? null : quotedRequirements(unread, text, ctx, null);
         }
         // The log lists pairs (mod, missing dependency, version). They are never merged: a pair keeps its own
-        // version, and every pair is decided for itself (review of LL4 task 9, round 2).
+        // version, and every pair is decided for itself.
         java.util.LinkedHashSet<String> requirers = new java.util.LinkedHashSet<>();
         pairs.forEach(p -> requirers.add(p.mod()));
         if (!unread.isEmpty()) {

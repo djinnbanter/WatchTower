@@ -1,5 +1,5 @@
 {
- "note": "LL4 task 13. Caught errors, plugin errors, boots that ended in the main thread and loggers that are no mod, with made-up mod names. Shared by Ll4Task13Test (Java) and ll4Task13.test.mjs (DR). hits: the known-issue rows left after the whole log. oneRow: the log gives a crash row with this mod and no handler-error row.",
+ "note": "LL4 task 13. Caught errors, plugin errors, boots that ended in the main thread and loggers that are no mod, with made-up mod names. Shared by CaughtErrorRowsTest (Java) and logKnownIssues.caughtErrors.test.mjs (DR). hits: the known-issue rows left after the whole log. oneRow: the log gives a crash row with this mod and no handler-error row.",
  "installed": [
   "alphamod",
   "betamod"

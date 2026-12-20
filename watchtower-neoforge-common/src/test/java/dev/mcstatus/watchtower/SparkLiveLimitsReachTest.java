@@ -18,7 +18,7 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * R13 T5: a Spark limit in the live book reaches the Spark route and the auto-capture trigger, the two common
+ * A Spark limit in the live book reaches the Spark route and the auto-capture trigger, the two common
  * callers of {@code SparkProfileBuilder.build}.
  */
 class SparkLiveLimitsReachTest {

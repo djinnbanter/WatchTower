@@ -207,7 +207,7 @@ final class ModUpdateImpactExplainer {
         }
     }
 
-    // ---- checks ----
+    // Checks
 
     private static JsonObject check(String id, String state, String detail) {
         JsonObject o = new JsonObject();
@@ -303,7 +303,7 @@ final class ModUpdateImpactExplainer {
         return say("confidence_high");
     }
 
-    // ---- names ----
+    // Names
 
     private static List<JsonObject> neededLibraryUpdates(List<JsonObject> coUpdates) {
         List<JsonObject> out = new ArrayList<>();

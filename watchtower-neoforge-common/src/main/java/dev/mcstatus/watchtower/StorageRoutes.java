@@ -39,7 +39,7 @@ final class StorageRoutes {
 
     /**
      * Whether the 14-day full-detail choice is offered. True only when the 14-day chart query measured under
-     * 1.5 s on a full database. It measured 2.6 s on 24 Oct 2026, so it is off; see the sprint 29b ledger.
+     * 1.5 s on a full database. It measured 2.6 s on 24 Oct 2026, so it is off.
      */
     static final boolean FOURTEEN_DAYS_OFFERED = false;
 
@@ -252,7 +252,7 @@ final class StorageRoutes {
         synchronized (WatchtowerConfWriter.CONF_LOCK) {
             try {
                 // A plain parse of the file, taken under the lock so two requests cannot both see "nothing
-                // pending". No cached store read while CONF_LOCK is held (R41 rule 6).
+                // pending". No cached store read while CONF_LOCK is held.
                 done = step.apply(WatchtowerConf.read(WatchtowerPaths.confPath(serverDir)));
             } catch (Refusal refusal) {
                 sendError(ex, refusal.code, refusal.getMessage());

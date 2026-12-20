@@ -14,10 +14,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R53 T5: summary building. For every Spark fixture, {@link SparkSummary#toFacts} and the thin
+ * Summary building. For every Spark fixture, {@link SparkSummary#toFacts} and the thin
  * {@code SparkParser.toFacts} wrapper give JSON that is byte for byte the JSON {@code SparkParser.toFacts} gave before
  * the split: same SHA-256 of the compact text, same key order, same hash for every section. The verdict after
- * {@code SparkRecommendationBuilder.enrich} (the R13 live-limits header grade) is compared too.
+ * {@code SparkRecommendationBuilder.enrich} (the live-limits header grade) is compared too.
  */
 class SparkSummaryTest {
 

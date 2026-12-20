@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R12 T2: reproduces spec 9.1 and 9.3 (D14). */
+/** Reproduces the fractional-Xmx defects. */
 class RamAdviceTest {
 
     private static LimitResolver limits() {
@@ -57,9 +57,9 @@ class RamAdviceTest {
     }
 
     /**
-     * RC A6 (maintainer, 12 Nov): the safe cap wins over the ceil(Xmx) floor. Xmx 8.4 on a 10 GB host has a
+     * The safe cap wins over the ceil(Xmx) floor. Xmx 8.4 on a 10 GB host has a
      * safe cap of 8 (0.75 of the host, D4), so any raise (9 or more) is past the cap: it reads as "host cannot spare more", never as
-     * "raise to 9". Rewrites the R12 test undersizedFractionalXmxNeverLowered, which pinned the 9.
+     * "raise to 9". Replaces the test undersizedFractionalXmxNeverLowered, which pinned the 9.
      */
     @Test
     void undersizedFractionalXmxPastTheSafeCapReadsAsHostShort() {
@@ -102,7 +102,7 @@ class RamAdviceTest {
         assertTrue(seen > 100, "sweep reached only " + seen + " answers");
     }
 
-    /** RC A6 review: the span is the span of the heap readings, so one heap day plus a week without a JVM is not a week. */
+    /** The span is the span of the heap readings, so one heap day plus a week without a JVM is not a week. */
     @Test
     void theSpanCountsOnlyRowsWithAHeapReading() {
         List<JsonObject> rows = new ArrayList<>(spread(1500, 1.0));
@@ -117,7 +117,7 @@ class RamAdviceTest {
         assertTrue(s.get("span_days").getAsDouble() < 1.1, "span counted JVM-less rows: " + s);
     }
 
-    /** RC A6 review: a fractional heap prints with one decimal, so a cut from 8.4 to 7-8 reads as a cut. */
+    /** A fractional heap prints with one decimal, so a cut from 8.4 to 7-8 reads as a cut. */
     @Test
     void hostShortWordsShowAFractionalHeap() {
         JsonObject out = RamSizingAdvisor.evaluate(
@@ -131,7 +131,7 @@ class RamAdviceTest {
         assertTrue(wholeAdvice.contains("Host memory ~8 GB") && wholeAdvice.contains("(-Xmx) 7 GB"), wholeAdvice);
     }
 
-    /** RC A6 (maintainer, 12 Nov): rows with no heap reading do not count toward the sample floor. */
+    /** Rows with no heap reading do not count toward the sample floor. */
     @Test
     void rowsWithNoHeapReadingDoNotCountTowardTheFloor() {
         List<JsonObject> rows = new ArrayList<>(spread(1439, 7.5));
@@ -171,7 +171,7 @@ class RamAdviceTest {
                 "120 rows over 7 days counted as sufficient: " + s);
     }
 
-    /** Rewrites the R12 test frozenAnswerNeverLowersFractionalXmxEither: the frozen answer obeys the cap too. */
+    /** Replaces the test frozenAnswerNeverLowersFractionalXmxEither: the frozen answer obeys the cap too. */
     @Test
     void frozenAnswerPutsTheSafeCapFirstToo() {
         double xmx = 8.4;

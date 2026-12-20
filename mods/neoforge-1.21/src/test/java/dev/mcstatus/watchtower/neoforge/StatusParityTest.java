@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R46 T3: Overview meta, the sidebar route, the facts, the support facts and the command text give one answer for
+ * Overview meta, the sidebar route, the facts, the support facts and the command text give one answer for
  * one ops cache. Each sample runs twice: as the old cache it is (no {@code status} key) and as a cache a save has
  * stamped. The command text reads the stored block and falls back to the remembered facts for an old cache, so it
  * is checked on the stamped form only.

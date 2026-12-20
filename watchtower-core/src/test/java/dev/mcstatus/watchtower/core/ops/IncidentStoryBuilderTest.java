@@ -188,7 +188,7 @@ class IncidentStoryBuilderTest {
                 story.getAsJsonArray("rule_matches").get(0).getAsString());
     }
 
-    /** Q6 says "at or before": a backup that fails the same second the server went down still gets "because". */
+    /** The rule says "at or before": a backup that fails the same second the server went down still gets "because". */
     @Test
     void backupAtTheStopKeepsBecause() throws Exception {
         // the stop is logged at 20:15:30, the first down event in the story

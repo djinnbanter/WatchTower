@@ -32,7 +32,7 @@ import static dev.mcstatus.watchtower.core.collect.spark.SparkSummary.*;
 /**
  * Parses Spark {@link SparkSamplerProtos.SamplerData} into {@code optional.spark_profile} JSON.
  *
- * <p>R53 T5 (D-102): a thin wrapper. The work is in {@link SparkReader} (read and decode), {@link SparkModel} (the
+ * <p>A thin wrapper. The work is in {@link SparkReader} (read and decode), {@link SparkModel} (the
  * parsed model) and {@link SparkSummary} (summary building). The list caps and key lists stay here, so the
  * limit pins still find them under {@code SparkParser}. {@code ModRollup} and {@code buildVerdict} stay here too,
  * because the verdict tests reach both by name.

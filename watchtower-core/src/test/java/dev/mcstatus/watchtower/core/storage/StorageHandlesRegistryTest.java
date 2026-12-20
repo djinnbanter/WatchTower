@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * R65 T10 (REP-02): the seven path registries hold no map of their own. A bind goes through the handle that owns the
+ * The seven path registries hold no map of their own. A bind goes through the handle that owns the
  * path; a bind for a path no handle owns goes to the one registry in {@link StorageHandles}.
  */
 class StorageHandlesRegistryTest {

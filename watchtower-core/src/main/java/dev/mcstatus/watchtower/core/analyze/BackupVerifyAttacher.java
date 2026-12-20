@@ -78,7 +78,7 @@ public final class BackupVerifyAttacher {
         return out;
     }
 
-    /** Row fields the first-sight count writes (R29). A rescan keeps them so a backup is counted once. */
+    /** Row fields the first-sight count writes. A rescan keeps them so a backup is counted once. */
     public static final String COUNT_FILES = "file_count";
     public static final String COUNT_SIZE = "size_bytes";
 

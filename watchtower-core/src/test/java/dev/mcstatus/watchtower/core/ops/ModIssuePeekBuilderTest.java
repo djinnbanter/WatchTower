@@ -41,7 +41,7 @@ class ModIssuePeekBuilderTest {
         assertFalse(peek.get(0).getAsJsonObject().get("id").getAsString().contains("client_noise"));
     }
 
-    /** R11 T10: the peek entry id stays MOD-<mod>. The Desk and the old-key migration read it. */
+    /** The peek entry id stays MOD-<mod>. The Desk and the old-key migration read it. */
     @Test
     void modPeekEventIdStays() {
         JsonObject row = new JsonObject();

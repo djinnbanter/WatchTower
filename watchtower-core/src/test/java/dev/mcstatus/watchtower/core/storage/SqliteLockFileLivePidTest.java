@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R51 T3b m1: "held" is decided by a live other PID in the lock file, not only by English Windows text. */
+/** "held" is decided by a live other PID in the lock file, not only by English Windows text. */
 class SqliteLockFileLivePidTest {
 
     @TempDir

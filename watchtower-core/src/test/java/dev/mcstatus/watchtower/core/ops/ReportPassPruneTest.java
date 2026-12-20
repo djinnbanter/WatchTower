@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R44 final fix round, I2: only the live pass trims closed rows, and only with the admin's keep setting. The
+ * Only the live pass trims closed rows, and only with the admin's keep setting. The
  * report pass (onboarding discovery, the DR command line, every report merge) never deletes a row, and a pass
  * that could not read the setting skips the age trim instead of falling back to the 30-day default.
  */

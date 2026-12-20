@@ -78,7 +78,7 @@ public final class SparkProfileUpload {
 
         try {
             Files.createDirectories(uploadDir);
-            // D-62: a Spark profile is rebuildable from the live Spark capture, so no fsync.
+            // A Spark profile is rebuildable from the live Spark capture, so no fsync.
             SafeFiles.write(destination, bytes, Durability.NO_SYNC);
 
             Instant mtime = Files.getLastModifiedTime(destination).toInstant();

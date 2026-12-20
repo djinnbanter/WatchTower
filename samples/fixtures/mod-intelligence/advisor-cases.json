@@ -328,7 +328,7 @@
             "explanation": "The log says that mod loading failed, and the line names examplemod. WatchTower cannot tell from this line why.",
             "worry_level": "critical",
             "action_needed": true,
-            "should_worry": "Server may not start reliably or players may be blocked — fix before opening."
+            "should_worry": "Server may not start reliably or players may be blocked. Fix before opening."
           }
         ],
         "severe": [
@@ -371,7 +371,7 @@
             "explanation": "WatchTower engine classes missing from mod packaging.",
             "worry_level": "critical",
             "action_needed": true,
-            "should_worry": "Server may not start reliably or players may be blocked — fix before opening.",
+            "should_worry": "Server may not start reliably or players may be blocked. Fix before opening.",
             "fix_steps": [
               "Back up the server first.",
               "Install WatchTower 1.0 or newer.",
@@ -740,7 +740,7 @@
             "explanation": "The log says that mod loading failed, and the line names livemod. WatchTower cannot tell from this line why.",
             "worry_level": "critical",
             "action_needed": true,
-            "should_worry": "Server may not start reliably or players may be blocked — fix before opening."
+            "should_worry": "Server may not start reliably or players may be blocked. Fix before opening."
           },
           {
             "mod_id": "bootmod",

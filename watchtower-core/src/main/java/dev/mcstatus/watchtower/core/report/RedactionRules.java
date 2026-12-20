@@ -129,7 +129,7 @@ public final class RedactionRules {
         return entry == null || !(entry.startsWith("mods/") || entry.startsWith("rulebook/"));
     }
 
-    // ---- text ----
+    // Text
 
     public String redactText(String input, PlayerTokens players, RedactionReport.Counter counter) {
         if (input == null || input.isEmpty()) {
@@ -549,7 +549,7 @@ public final class RedactionRules {
         return false;
     }
 
-    // ---- JSON ----
+    // JSON
 
     /** Text-level JSON redaction: same as {@link #redactText}, plus quoted secret values. Keeps the JSON valid. */
     public String redactJsonText(String json, PlayerTokens players, RedactionReport.Counter counter) {

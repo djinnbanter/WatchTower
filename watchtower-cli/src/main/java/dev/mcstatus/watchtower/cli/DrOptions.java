@@ -73,7 +73,7 @@ final class DrOptions {
         }
         if (serverDir == null || serverDir.isBlank()) {
             throw new IllegalArgumentException(
-                    "Could not infer server directory — run from server/mods/ or pass --server <path>");
+                    "Could not infer server directory. Run from server/mods/ or pass --server <path>");
         }
 
         Path serverPath = Path.of(serverDir).toAbsolutePath().normalize();

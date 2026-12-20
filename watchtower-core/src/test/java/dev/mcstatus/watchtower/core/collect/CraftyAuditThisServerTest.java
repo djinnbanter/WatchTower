@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
- * R53 T4c part A: the panel audit log covers every server on the panel; only this server's rows count.
+ * The panel audit log covers every server on the panel; only this server's rows count.
  * Fixture: samples/collect/crafty-other-server-audit (real row shape: "... for server NAME with ID: uuid").
  */
 class CraftyAuditThisServerTest {

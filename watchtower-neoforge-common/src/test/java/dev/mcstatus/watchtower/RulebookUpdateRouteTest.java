@@ -39,7 +39,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** POST /api/rulebook/update with a fake body source: the five actions of spec 3.6, no network. */
+/** POST /api/rulebook/update with a fake body source: the five actions, no network. */
 class RulebookUpdateRouteTest {
 
     private static final String JAR = "1.2.0-beta.2";
@@ -93,7 +93,7 @@ class RulebookUpdateRouteTest {
         RulebookRuntime.clearForTest();
     }
 
-    // ------------------------------------------------------------------ helpers
+    // helpers
 
     private static SessionManager.SessionState session(AccountRole role) {
         return new SessionManager.SessionState("s1", "acct-" + role.wire(), role.wire() + "-user", role, 0L,
@@ -178,7 +178,7 @@ class RulebookUpdateRouteTest {
         return JsonParser.parseString(Files.readString(WatchtowerFiles.rulebookStatus(server))).getAsJsonObject();
     }
 
-    // ------------------------------------------------------------------ tests
+    // tests
 
     @Test
     void checkWhileOff() throws Exception {

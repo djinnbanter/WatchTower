@@ -75,7 +75,7 @@ public final class RulebookLoader {
     static final int MAX_FILE_CODE_POINTS = 200_000;
     static final int MAX_BUNDLE_BYTES = 2 * 1024 * 1024;
     static final int MAX_BUNDLE_UNPACKED_BYTES = 8 * 1024 * 1024;
-    /** The bundle format this WatchTower writes and reads (ruling D9). A bundle with no format is format 1. */
+    /** The bundle format this WatchTower writes and reads. A bundle with no format is format 1. */
     static final int BUNDLE_FORMAT = 1;
     private static final int MAX_DEPTH = 30;
     private static final Set<Tag> PLAIN_TAGS = Set.of(Tag.STR, Tag.INT, Tag.FLOAT, Tag.BOOL, Tag.NULL, Tag.MAP, Tag.SEQ);
@@ -168,7 +168,7 @@ public final class RulebookLoader {
         }
     }
 
-    // ------------------------------------------------------------------ folder
+    // Folder
 
     private static void loadFolderInto(Path root, Run run) {
         loadFolderInto(root, run, p -> true);
@@ -253,7 +253,7 @@ public final class RulebookLoader {
         return result;
     }
 
-    // ------------------------------------------------------------------ header
+    // Header
 
     static final String HEADER_FILE = "rulebook.yaml";
     private static final Set<String> HEADER_KEYS = Set.of("id", "version", "min_watchtower", "max_watchtower",
@@ -352,12 +352,12 @@ public final class RulebookLoader {
         return null;
     }
 
-    // ------------------------------------------------------------------ limits, lists, text folders
+    // Limits, lists, text folders
 
     private static final Set<String> LIMIT_KEYS = Set.of("name", "value", "conf", "display", "min", "max");
     private static final Set<String> LIST_KEYS = Set.of("name", "items");
     /**
-     * Shape of a {@code text/*.yaml} entry (sprint R8): {@code name} (the text id), {@code args} (the
+     * Shape of a {@code text/*.yaml} entry: {@code name} (the text id), {@code args} (the
      * placeholder names the words may use; a list of plain words, may be empty or left out when the words
      * have no placeholder) and {@code text} (the words). Every {@code {name...}} placeholder must be in
      * {@code args} and every arg must be used, else ERROR. These entries are exempt from the fact-name
@@ -785,7 +785,7 @@ public final class RulebookLoader {
         return null;
     }
 
-    // ------------------------------------------------------------------ bundle
+    // Bundle
 
     private static LoadResult loadBundleInto(InputStream in, Run run) {
         byte[] packed;
@@ -1123,7 +1123,7 @@ public final class RulebookLoader {
         return new Rulebook("", "", List.of(), Map.of(), Map.of(), Map.of(), Set.of());
     }
 
-    // ------------------------------------------------------------------ shared checks
+    // Shared checks
 
     /** State of one load: the rules kept so far, the ids seen and the messages. */
     private static final class Run {

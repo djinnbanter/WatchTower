@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The report's pregen blocks, through the real scan entry point and real files (R64 12b fix). */
+/** The report's pregen blocks, through the real scan entry point and real files. */
 class PregenReportScanTest {
 
     private static final DateTimeFormatter LOG_TS =

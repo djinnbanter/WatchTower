@@ -17,7 +17,7 @@ import java.util.TreeSet;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-/** The built-in rulebook folder's limit and list files hold the spec 3.1 and 3.3 names and values. */
+/** The built-in rulebook folder's limit and list files hold the expected names and values. */
 class LimitFilesTest {
 
     private static Rulebook book;
@@ -68,7 +68,7 @@ class LimitFilesTest {
 
     @Test
     void displayOnlyOnBands() {
-        // R61 plan (2026-11-22-sprint-r61-honest-screens.md, GAP-01): "Add display: true to the six limits"
+        // The plan says: "Add display: true to the six limits"
         // (the six limit.spark.tick_* values), so the Desk can colour Spark tick bands from the route.
         Set<String> sparkTick = Set.of("limit.spark.tick_tps_critical", "limit.spark.tick_tps_warn",
                 "limit.spark.tick_mspt_critical", "limit.spark.tick_mspt_warn",
@@ -129,7 +129,7 @@ class LimitFilesTest {
         assertNull(def("limit.lag.critical_tps").conf(), "critical TPS has no conf key");
     }
 
-    /** R14 T5: the scorecard minutes clamp to 1 and default to 5; the baseline percent clamps to the settings range 1..100. */
+    /** The scorecard minutes clamp to 1 and default to 5; the baseline percent clamps to the settings range 1..100. */
     @Test
     void scorecardMinutesClamp() {
         String name = "limit.scorecard.low_tps_minutes_24h";
@@ -148,7 +148,7 @@ class LimitFilesTest {
         assertEquals(LimitResolver.LimitSource.CONF, base.source("limit.baseline.regression_pct"));
     }
 
-    /** R12 T5: conf wins over the book for the RSS ratio, and with no conf the book's 1.25 answers. */
+    /** Conf wins over the book for the RSS ratio, and with no conf the book's 1.25 answers. */
     @Test
     void rssRatioConfWins() {
         LimitResolver withConf = new LimitResolver(book, java.util.Map.of("RSS_HEAP_RATIO_WARN", "1.5"));
@@ -159,7 +159,7 @@ class LimitFilesTest {
         assertEquals(LimitResolver.LimitSource.BUILTIN, noConf.source("limit.memory.rss_heap_ratio_warn"));
     }
 
-    /** R12 T5: every new limit holds today's literal, so no output moves. */
+    /** Every new limit holds today's literal, so no output moves. */
     @Test
     void r12LimitsHoldTodaysLiterals() {
         java.util.Map<String, Double> want = new java.util.TreeMap<>();
@@ -195,7 +195,7 @@ class LimitFilesTest {
         assertEquals(16.0, def("limit.gc.zgc_min_gb").value());
     }
 
-    /** R13 T5: the Spark cuts hold today's literals, so no output moves. */
+    /** The Spark cuts hold today's literals, so no output moves. */
     @Test
     void r13LimitsHoldTodaysLiterals() {
         java.util.Map<String, Double> want = new java.util.TreeMap<>();

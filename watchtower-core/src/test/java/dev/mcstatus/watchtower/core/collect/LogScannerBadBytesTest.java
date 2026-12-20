@@ -17,7 +17,7 @@ import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** A corrupted log must show up as a collection warning, never as a clean report (R53 T3 fix 1). */
+/** A corrupted log must show up as a collection warning, never as a clean report. */
 class LogScannerBadBytesTest {
 
     private static final Path SERVER = Path.of("..", "samples", "collect", "bad-bytes", "server");

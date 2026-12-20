@@ -35,10 +35,10 @@ If the jar baseline has drifted, the message can mention pack drift.
 
 ## Where you see it
 
-- **Players**: a player who failed to join shows a **Can't join** tag in the list. Failed joins also appear on the **Joins and leaves** tab.
+- In **Players**, a player who failed to join shows a **Can't join** tag in the list. Failed joins also appear on the **Joins and leaves** tab.
 - A click opens a dialog headed **MODPACK SYNC DISCREPANCIES**. It lists **Missing on Client:** and **Wrong Mod Version on Client:**, and has the button **Copy Discord Fix Instructions**.
-- **Issues**: rows with ids that start `issue.join.`. The action is **Open Session activity**.
-- **Overview**: open issues reach the attention queue on their own.
+- In **Issues**, rows have ids that start `issue.join.`. The action is **Open Session activity**.
+- On **Overview**, open issues reach the attention queue on their own.
 
 One issue covers every player who hit the same kind of problem with the same mods. Ten players missing the same mod make one row. An id looks like `issue.join.mismatched-channel.3f9a1c0b7d42`: the kind, then 12 characters standing for the set of mods.
 

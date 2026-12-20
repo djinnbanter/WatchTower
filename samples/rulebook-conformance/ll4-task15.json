@@ -1,5 +1,5 @@
 {
- "note": "LL4 final review: one crash owner for every row, host errors, one row per error, chat raises nothing. Read by ll4Task15.test.mjs and Ll4Task15Test.java; the cases also by Ll4Task11Test.java.",
+ "note": "LL4 final review: one crash owner for every row, host errors, one row per error, chat raises nothing. Read by logFatalCrash.crashOwner.test.mjs and CrashOwnerRowsTest.java; the cases also by CrashRowTitlesTest.java.",
  "installed": [
   "alphamod",
   "betamod"

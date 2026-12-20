@@ -12,7 +12,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-/** R10 fix round 1: the ops-cache crash row carries the rule id the scanner stamped. */
+/** The ops-cache crash row carries the rule id the scanner stamped. */
 class OpsCacheRuleIdTest {
 
     private static CrashMtimeScanner.ScanResult scan(String ruleId) {

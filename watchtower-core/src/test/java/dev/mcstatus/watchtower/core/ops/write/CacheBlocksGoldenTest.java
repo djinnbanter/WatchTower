@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Direct pins for three builders the R65 task 18 split moved without a test of their own (close review, group 15-19
+ * Direct pins for three builders the ops-write split moved without a test of their own (close review, group 15-19
  * minor 7). Each expected value is what the code produced when the test was written; a change here is a change in
  * the ops-cache file.
  */
@@ -39,7 +39,7 @@ class CacheBlocksGoldenTest {
                 List.of(), List.of(), jobs, new JsonObject(), new JsonObject(), false);
     }
 
-    // ---- buildRightNowBlock ------------------------------------------------------------------
+    // buildRightNowBlock
 
     @Test
     void rightNowBlockListsEverySignalInOrder() {
@@ -92,7 +92,7 @@ class CacheBlocksGoldenTest {
         assertEquals(json("{\"updated_at\":\"2026-11-01T10:00:00Z\",\"signals\":[]}"), quiet);
     }
 
-    // ---- buildScorecardBlock -----------------------------------------------------------------
+    // buildScorecardBlock
 
     private record Rollups(boolean ready, JsonObject s24, JsonObject s7d) implements RollupSource {
         @Override
@@ -146,7 +146,7 @@ class CacheBlocksGoldenTest {
         }
     }
 
-    // ---- mergeSilentFails --------------------------------------------------------------------
+    // mergeSilentFails
 
     @Test
     void silentFailsMergeByKeyKeepFirstSeenDropOldRowsAndSortNewestFirst() {
@@ -193,7 +193,7 @@ class CacheBlocksGoldenTest {
         assertEquals(0, ModWriters.mergeSilentFails(new JsonObject(), null).size());
     }
 
-    // MN1 B1 item 2: a grouped row keeps the biggest count seen and merges its example ids (3 at most).
+    // A grouped row keeps the biggest count seen and merges its example ids (3 at most).
     private static JsonObject cacheWith(JsonObject... rows) {
         JsonObject cache = new JsonObject();
         JsonObject block = new JsonObject();
@@ -227,7 +227,7 @@ class CacheBlocksGoldenTest {
         assertEquals(List.of("a", "b", "z"), examples(row2));
     }
 
-    // MN1 B1 fix round 1: a cached row with no examples still gets the 3-id cap from a longer incoming list.
+    // A cached row with no examples still gets the 3-id cap from a longer incoming list.
     @Test
     void groupedRowWithoutCachedExamplesIsStillCapped() {
         long now = Instant.now().getEpochSecond();
@@ -237,7 +237,7 @@ class CacheBlocksGoldenTest {
         assertEquals(List.of("a", "b", "c"), examples(row));
     }
 
-    // MN1 B1 item 3: a full scan reads a log that is already written. It must not renew a row it saw before.
+    // A full scan reads a log that is already written. It must not renew a row it saw before.
     @Test
     void fullScanDoesNotRestampAKnownRow() {
         long old = Instant.now().getEpochSecond() - 3600;

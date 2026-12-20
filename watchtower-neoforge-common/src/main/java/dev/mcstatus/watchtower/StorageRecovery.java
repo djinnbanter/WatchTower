@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * The boot-time recovery actions an admin picks with {@code STORAGE_RECOVERY} in watchtower.conf (spec 4.8, A4).
+ * The boot-time recovery actions an admin picks with {@code STORAGE_RECOVERY} in watchtower.conf.
  * Runs before the engine opens. A database is never rebuilt with {@code .dump} or {@code .recover}: a restore
  * copies the last clean backup and the copy goes through every normal open check. Nothing in a quarantine folder
  * is deleted; files are moved aside, never removed.
@@ -110,7 +110,7 @@ final class StorageRecovery {
 
     /**
      * Moves the current database and any stray {@code -wal} / {@code -shm} into a new quarantine folder, so a new
-     * or restored database never opens beside a stale WAL (ruling 30). Does nothing when none of the three exist.
+     * or restored database never opens beside a stale WAL. Does nothing when none of the three exist.
      */
     private static void moveCurrentAside(Path serverDir, String reason) throws IOException {
         Path database = WatchtowerFiles.database(serverDir);

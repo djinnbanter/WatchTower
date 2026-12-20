@@ -8,7 +8,7 @@ import java.util.Map;
 
 /**
  * Today's Java answer for the three forensics report ids ({@link ModForensicsCollector}), copied unchanged from the
- * collector's old conditions. Asked only when no book could decide an id (R15b spec 5.2): a corrupt jar or a broken
+ * collector's old conditions. Asked only when no book could decide an id: a corrupt jar or a broken
  * config file gives a row, {@code info} while an unreviewed runtime crash exists and {@code warning} otherwise; a
  * class index that went stale after the report's rebuild gives an {@code info} row. Any other id, or no hit, is no
  * row ({@link AdviceDecision#none()}).

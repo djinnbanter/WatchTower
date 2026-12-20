@@ -42,7 +42,7 @@ final class StorageApi {
                 .orElse(false);
     }
 
-    /** True while the world's storage is degraded (D29: read from the handle, not the static). */
+    /** True while the world's storage is degraded (read from the handle, not the static). */
     static boolean degraded(Path serverDir) {
         return handleFor(serverDir).map(h -> h.health().current().isPresent()).orElse(false);
     }
@@ -185,7 +185,7 @@ final class StorageApi {
         Optional<StorageHealth.Snapshot> snap = handle.flatMap(x -> x.health().current());
         if (snap.isEmpty()) {
             if (handle.isPresent() && handle.get().healthUnknown()) {
-                // D15: open and saving, only the start-up check did not finish. One calm line, not an Issues row.
+                // Open and saving, only the start-up check did not finish. One calm line, not an Issues row.
                 h.addProperty("state", "unknown");
                 h.add("cause", JsonNull.INSTANCE);
                 h.add("since", JsonNull.INSTANCE);

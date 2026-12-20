@@ -36,7 +36,7 @@ class RamSizingAdvisorTest {
 
     @Test
     void borderlineStaysRightSized() {
-        // peak 7 of 12 (~58%) — above conservative 50% bar
+        // peak 7 of 12 (~58%): above conservative 50% bar
         JsonObject stats = baseStats(7.0, 40.0);
         JsonObject out = RamSizingAdvisor.evaluate("7d", stats, 12.0, "live", GcAdvisor.VERDICT_HEALTHY, limits());
         assertEquals(RamSizingAdvisor.VERDICT_RIGHT, out.get("verdict").getAsString());
@@ -154,7 +154,7 @@ class RamSizingAdvisorTest {
 
     @Test
     void eightGigHostSixGigXmxIsNowFine() {
-        // 6/8 = 0.75 is below the 0.80 line (D4).
+        // 6/8 = 0.75 is below the 0.80 line.
         assertEquals(RamSizingAdvisor.ENVELOPE_OK, RamSizingAdvisor.classifyEnvelope(8.0, 6.0, limits()));
         JsonObject out = RamSizingAdvisor.evaluate(
                 "7d", baseStats(5.0, 40.0), 6.0, "live", GcAdvisor.VERDICT_HEALTHY, 8.0, "cgroup_v2", limits());

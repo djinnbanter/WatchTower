@@ -80,19 +80,19 @@ public final class StagingBuilder {
                 p.collectStep(++step, collectTotal, "Scanning server logs…");
                 LogScanner.scanLogs(serverDir, staging, cutoff, config, p);
             } catch (Exception e) {
-                CollectionWarnings.add(staging, "log scan failed — " + safeMessage(e));
+                CollectionWarnings.add(staging, "log scan failed: " + safeMessage(e));
             }
             try {
                 p.collectStep(++step, collectTotal, "Reading crash reports…");
                 CrashReportScanner.scanCrashReports(serverDir, staging, cutoff, p, crashAcks(config.stateFile(), staging));
             } catch (Exception e) {
-                CollectionWarnings.add(staging, "crash report scan failed — " + safeMessage(e));
+                CollectionWarnings.add(staging, "crash report scan failed: " + safeMessage(e));
             }
             try {
                 p.collectStep(++step, collectTotal, "Scanning backup folders…");
                 CraftyCollector.scanBackups(staging, serverDir, cutoff, config);
             } catch (Exception e) {
-                CollectionWarnings.add(staging, "backup scan failed — " + safeMessage(e));
+                CollectionWarnings.add(staging, "backup scan failed: " + safeMessage(e));
             }
             try {
                 p.detail("[" + step + "/" + collectTotal + "] External backup heartbeat…");
@@ -100,7 +100,7 @@ public final class StagingBuilder {
                 optional.add("backup_external",
                         ExternalBackupDetector.readForReport(serverDir, config, limits));
             } catch (Exception e) {
-                CollectionWarnings.add(staging, "external backup heartbeat read failed — " + safeMessage(e));
+                CollectionWarnings.add(staging, "external backup heartbeat read failed: " + safeMessage(e));
             }
         } else {
             step = 4; // skip ahead when no server dir
@@ -110,13 +110,13 @@ public final class StagingBuilder {
             p.collectStep(++step, collectTotal, "Reading panel audit / host events…");
             CraftyCollector.scanCraftyAudit(staging, cutoff, config);
         } catch (Exception e) {
-            CollectionWarnings.add(staging, "Crafty audit.log not readable — " + safeMessage(e));
+            CollectionWarnings.add(staging, "Crafty audit.log not readable: " + safeMessage(e));
         }
         try {
             p.detail("[" + step + "/" + collectTotal + "] Host events…");
             HostEventScanner.scanHostEvents(staging, since, cutoff);
         } catch (Exception e) {
-            CollectionWarnings.add(staging, "journalctl unavailable — host events from auth.log only");
+            CollectionWarnings.add(staging, "journalctl unavailable: host events from auth.log only");
         }
 
         if (config.serverDirValid()) {
@@ -124,7 +124,7 @@ public final class StagingBuilder {
                 p.collectStep(++step, collectTotal, "Collecting mods, players, storage, and Spark…");
                 applyV3Collectors(staging, serverDir, cutoff, config, p, limits);
             } catch (Exception e) {
-                CollectionWarnings.add(staging, "extended collectors failed — " + safeMessage(e));
+                CollectionWarnings.add(staging, "extended collectors failed: " + safeMessage(e));
             }
         }
 
@@ -164,7 +164,7 @@ public final class StagingBuilder {
                 }
             }
         } catch (Exception e) {
-            CollectionWarnings.add(staging, "JVM health sample failed — " + safeMessage(e));
+            CollectionWarnings.add(staging, "JVM health sample failed: " + safeMessage(e));
         }
 
         p.collectStep(collectTotal, collectTotal, "Collection complete");
@@ -186,7 +186,7 @@ public final class StagingBuilder {
         try {
             return dev.mcstatus.watchtower.core.report.state.StateManager.getAcknowledgedCrashes(Path.of(stateFile));
         } catch (Exception e) {
-            CollectionWarnings.add(staging, "crash review state not readable — " + safeMessage(e)
+            CollectionWarnings.add(staging, "crash review state not readable: " + safeMessage(e)
                     + "; crash reports older than the window were not checked");
             return null;
         }
@@ -385,7 +385,7 @@ public final class StagingBuilder {
         double peakLog = mc.has("worst_tick_lag_ms") ? mc.get("worst_tick_lag_ms").getAsDouble() : 0;
 
         // With no live tick source the report has no tick time now. The largest "Can't keep up" value stays a past
-        // spike (worst_tick_lag_ms) for the cant-keep-up issue; it is never shown as current mspt or TPS (LL2 #2).
+        // spike (worst_tick_lag_ms) for the cant-keep-up issue; it is never shown as current mspt or TPS.
         if (tps != null) {
             JsonObject tpsForMc = new JsonObject();
             for (String key : tps.keySet()) {
@@ -541,7 +541,7 @@ public final class StagingBuilder {
                     }
                 });
             } catch (LinkageError e) {
-                CollectionWarnings.add(staging, "spark profile parse unavailable — " + safeMessage(e));
+                CollectionWarnings.add(staging, "spark profile parse unavailable: " + safeMessage(e));
             }
         }
     }

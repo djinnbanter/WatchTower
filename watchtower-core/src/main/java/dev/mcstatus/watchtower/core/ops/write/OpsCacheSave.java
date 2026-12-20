@@ -19,7 +19,7 @@ import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.ISO;
 
 /**
  * The one place the ops-cache writers in this package save. Every writer here calls {@link #save}; the
- * mutate and the evaluate-then-swap loop are moved from OpsCacheWriter without changes (R65 task 18).
+ * mutate and the evaluate-then-swap loop live here.
  * Not the one place in the repo: RuleFindingsSink, RulebookUpdate, RuleIdMigration, IssueIdMigration and
  * IssueKeyMigration call {@code StatusStamp.save} directly, as they did before the split.
  */
@@ -61,7 +61,7 @@ public final class OpsCacheSave {
     }
 
     /**
-     * Runs {@code evaluation} on a copy of the document, outside the store's lock (R49 T5, spec 3.3). The lock only
+     * Runs {@code evaluation} on a copy of the document, outside the store's lock. The lock only
      * swaps the result in, and only while nothing else was saved meanwhile; otherwise the pass runs again on the new
      * document. After {@link #EVAL_ATTEMPTS} misses it runs under the lock, as before, so a busy ledger still
      * refreshes. That loop is the one retry; a failed save is not retried.

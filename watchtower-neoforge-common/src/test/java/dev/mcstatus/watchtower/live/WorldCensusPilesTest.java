@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B11: the item pile table the world census builds on the server thread. */
+/** The item pile table the world census builds on the server thread. */
 class WorldCensusPilesTest {
     private static final String COBBLE = "minecraft:cobblestone";
     private static final String WHEAT = "minecraft:wheat";
@@ -236,7 +236,7 @@ class WorldCensusPilesTest {
         assertFalse(json.has("piles_truncated"));
     }
 
-    // ---- main thread cost -------------------------------------------------------------------
+    // main thread cost
 
     private static final int ENTITIES = 20_000;
     private static final int RUNS = 21;

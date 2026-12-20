@@ -8,7 +8,7 @@ import java.io.IOException;
 /**
  * The one door to the ops data: the issues ledger, the named sections and the scalars kept in
  * {@code ops-cache.json}. Callers read and save through this, not through the file. Support export still reads
- * the file directly until a later sprint.
+ * the file directly for now.
  */
 public interface OpsStore {
 

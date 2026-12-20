@@ -38,21 +38,21 @@ public final class RulebookPackEntries {
         return read(serverDir, state, dev.mcstatus.watchtower.core.rulebook.RulebookKeys.fromClasspath());
     }
 
-    /** Same, with the keys the official copy's signature is checked against (R15 T13, D29). Null keys refuse it. */
+    /** Same, with the keys the official copy's signature is checked against. Null keys refuse it. */
     public static Pack read(Path serverDir, StateStore state, List<byte[]> publicKeys) {
         return read(serverDir, state, publicKeys, null);
     }
 
     /**
-     * Same, and checks the official copy's WatchTower range against {@code jarVersion}, as the main load does (R15
-     * D9, D18, D33). A null or blank version skips that check; out of range, the manifest shows no official copy.
+     * Same, and checks the official copy's WatchTower range against {@code jarVersion}, as the main load does.
+     * A null or blank version skips that check; out of range, the manifest shows no official copy.
      */
     public static Pack read(Path serverDir, StateStore state, List<byte[]> publicKeys, String jarVersion) {
         if (serverDir == null) {
             return null;
         }
         try (InputStream builtin = RulebookService.builtinResourceStream()) {
-            // The manifest describes the book that would run, so the official copy is signature-checked (R15 D25).
+            // The manifest describes the book that would run, so the official copy is signature-checked.
             LoadedSources sources = RulebookSources.load(serverDir, builtin, jarVersion, publicKeys);
             Switches switches = RulebookSources.switchesFrom(state);
             JsonObject manifest = RulebookSources.manifestEntry(sources, switches,

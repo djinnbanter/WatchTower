@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5e-2 (D30, D31): the live metrics service and the host sampler reach their store through the storage
+ * The live metrics service and the host sampler reach their store through the storage
  * handle. A rebind done by the handle must reach both; the engine kind, not an instanceof, picks the store.
  */
 class LiveMetricsHandleRebindTest {
@@ -145,7 +145,7 @@ class LiveMetricsHandleRebindTest {
                 "a second world on JSON must not keep the memory store the last world left behind");
     }
 
-    /** Fix round 1 (I1): a backfill that runs after the handle moved the slot reads the new slot, not the old store. */
+    /** A backfill that runs after the handle moved the slot reads the new slot, not the old store. */
     @Test
     void aBackfillAfterARebindAsksTheNewSlot() {
         java.util.concurrent.atomic.AtomicInteger asked = new java.util.concurrent.atomic.AtomicInteger();
@@ -173,7 +173,7 @@ class LiveMetricsHandleRebindTest {
         assertEquals(before, asked.get(), "the backfill must read the slot, not the store the slot left");
     }
 
-    /** Fix round 1 (m3): a sampler write into a stopped world logs the plain sentence once and does not throw. */
+    /** A sampler write into a stopped world logs the plain sentence once and does not throw. */
     @Test
     void aStoppedViewLogsOnceAndDoesNotThrow() {
         ServerContext server = LiveMetricsServiceDegradedTest.stubServer(dir);
@@ -189,7 +189,7 @@ class LiveMetricsHandleRebindTest {
         assertEquals(1, LiveHostSampler.stoppedLogCountForTest());
     }
 
-    /** T5e-3 part 2: only the stopped refusal is quiet; any other IllegalStateException is warned with its text. */
+    /** Only the stopped refusal is quiet; any other IllegalStateException is warned with its text. */
     @Test
     void aRefusalThatIsNotTheStoppedOneIsWarnedWithItsText() {
         java.util.List<String> warns = new java.util.ArrayList<>();

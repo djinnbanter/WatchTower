@@ -1,5 +1,5 @@
 {
-  "sha256": "6415df90c2cda9c3c4a74297ea4497b598a0af2e30b7cbffcbdb812aa8ab522c",
+  "sha256": "542724b52d0de4de56c993dba4eb20ce61d4562c3022da55dbfb782447032a5a",
   "keys": [
     "analysis_version",
     "captured_at",
@@ -52,16 +52,16 @@
     "mod_rollups": "cd0222c3879910a86ed2177c3c5d3f896c29222a5f19c344d449d55a1e48117f",
     "mod_hints": "8040d0601fcfe54f5fb0c6bf8e37f4f9b7a7ff987a95e4fd13c4a23d387095b6",
     "source_rollups": "d33d27716c7951e79f39b54b5813971afae93079f0cd776e2f5d36c65215fa8f",
-    "verdict": "549404886b78846f06caf431d68fcb4c382b5ecdf1df85fb88bd8897b63817cf"
+    "verdict": "5406e5940e6bb073a27e3f461300cbb09299434a55fcea622761601da3ef9bda"
   },
   "verdict": {
     "grade": "degraded",
-    "headline": "Your server was lagging — start with the findings below",
+    "headline": "Your server was lagging. Start with the findings below",
     "summary": "TPS 17.5 · typical tick 55 ms · slow ticks (p95) 68 ms · worst tick 894 ms in the last 5 minutes (may have happened before this capture started) · 8 players · 2281 entities"
   },
   "enriched_verdict": {
     "grade": "degraded",
-    "headline": "Your server was lagging — start with the findings below",
+    "headline": "Your server was lagging. Start with the findings below",
     "summary": "TPS 17.5 · typical tick 55 ms · slow ticks (p95) 68 ms · worst tick 894 ms in the last 5 minutes (may have happened before this capture started) · 8 players · 2281 entities"
   }
 }

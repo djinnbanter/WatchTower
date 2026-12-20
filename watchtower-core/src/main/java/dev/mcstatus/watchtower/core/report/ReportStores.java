@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 
 /**
  * Hands out the {@link ReportStore} for a report directory. With nothing bound that is a {@link JsonReportStore} on the
- * directory. {@link #bind} swaps in another store for one path, so a test (or a later sprint) can replace the files.
+ * directory. {@link #bind} swaps in another store for one path, so a test (or later code) can replace the files.
  *
  * <p>This class keeps no map. The store lives in the {@link dev.mcstatus.watchtower.core.storage.StorageHandle} that
  * owns the path, or in the one standalone registry in {@link StorageHandles} for a path no handle owns. In a SQLite

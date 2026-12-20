@@ -3,7 +3,7 @@ import { readExplainerCards } from '../../features/modExplainer';
 import type { ExplainerCard } from '../../features/modExplainer';
 
 /**
- * Startup warnings by mod (B2).
+ * Startup warnings by mod.
  *
  * The server sends complete per-mod totals in `startup_profile.warning_mods[]` and the
  * verdict for each mod in `mod_log_errors.entries[]` (read through the shared mod explainer).

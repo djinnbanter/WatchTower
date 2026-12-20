@@ -45,7 +45,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15b task 6: the report's server, log, session and crash rows come from rules ({@code window: report}, or
+ * The report's server, log, session and crash rows come from rules ({@code window: report}, or
  * {@code both} for abnormal-stop and log.stale). On a grid around each limit, each flag both ways and each fact
  * absent, the built-in rules give the same row or no row, and the same severity, as today's Java
  * ({@link ReportServerFrozen}), and never through the fallback. {@code FactsBuilder} still gives the stored rows.
@@ -60,7 +60,7 @@ class ReportServerRulesTest {
     @TempDir
     Path temp;
 
-    // ------------------------------------------------------------------ the grid
+    // the grid
 
     private static List<Object> flags() {
         return List.of(true, false, ABSENT);
@@ -185,7 +185,7 @@ class ReportServerRulesTest {
         assertEquals(List.of(), asked.asked, "the frozen answer is never asked while the built-in book decides");
     }
 
-    // ------------------------------------------------------------------ FactsBuilder rows
+    // FactsBuilder rows
 
     private static List<RulebookGoldenRecorder.GoldenCase> stagingCases() throws IOException {
         return RulebookGoldenRecorder.loadManifest(RulebookGoldenRecorder.fixturesRoot()).stream()
@@ -237,7 +237,7 @@ class ReportServerRulesTest {
             assertEquals("Logging stopped ~45 minutes ago with no clean shutdown.",
                     row(issues, ReportServerFrozen.ABNORMAL_STOP).get("message").getAsString());
             assertEquals("critical", row(issues, ReportServerFrozen.ABNORMAL_STOP).get("severity").getAsString());
-            // D7: a clean stop with Java down is a warning, not a critical.
+            // A clean stop with Java down is a warning, not a critical.
             RulebookGoldenRecorder.GoldenCase down = cases.stream()
                     .filter(c -> c.id().equals("staging-server-down")).findFirst().orElseThrow();
             JsonArray downRows = FactsBuilder.buildFacts(stagingInput(down), Instant.parse(down.now()), LIMITS)
@@ -383,7 +383,7 @@ class ReportServerRulesTest {
                 FactsBuilder.localRows(decided));
     }
 
-    // ------------------------------------------------------------------ the two "both" files, live side
+    // the two "both" files, live side
 
     /** The live half of the two rules as they were before this task. */
     private static final String HEAD_ABNORMAL_STOP = """
@@ -405,7 +405,7 @@ class ReportServerRulesTest {
               title: Server stopped without a clean shutdown
               summary: "{abnormal_stop.summary}"
               fix_steps:
-                - "Server stopped without a clean 'Stopping server' message — likely crash, hang, or process kill."
+                - "Server stopped without a clean 'Stopping server' message. Likely crash, hang, or process kill."
                 - "Avoid running the server attached to an SSH terminal; use systemd, screen, or tmux."
                 - "Check panel/service logs and kernel OOM entries in the full report."
             """;
@@ -466,7 +466,7 @@ class ReportServerRulesTest {
     }
 
     /**
-     * R15b task 16 (L462, ruling D52): HEAD's {@code issue.log.stale} row had no fix step; the rule now has one,
+     * HEAD's {@code issue.log.stale} row had no fix step; the rule now has one,
      * the report's own sentence. Only that one field of that one row changes; every other field and row compares
      * exactly.
      */

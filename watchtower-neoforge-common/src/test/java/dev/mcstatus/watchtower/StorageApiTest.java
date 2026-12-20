@@ -41,7 +41,7 @@ class StorageApiTest {
         open();
     }
 
-    /** D15 / Q1: a start-up check that ran out of time is health "unknown" with one calm note, never an Issues row. */
+    /** A start-up check that ran out of time is health "unknown" with one calm note, never an Issues row. */
     @Test
     void healthIsUnknownWhenTheStartupCheckRanOutOfTime() throws Exception {
         ImportBootKit.conf(server, "STORAGE_ENGINE=sqlite\n");
@@ -248,7 +248,7 @@ class StorageApiTest {
         assertTrue(ready >= 0 && send > ready, method);
     }
 
-    /** R51 T5e-2 (D29): engine kind and health come from the world's storage handle, not from the statics. */
+    /** Engine kind and health come from the world's storage handle, not from the statics. */
     @Test
     void engineAndHealthComeFromTheHandle() throws Exception {
         dev.mcstatus.watchtower.core.storage.StorageHandle handle =
@@ -274,7 +274,7 @@ class StorageApiTest {
         assertFalse(StorageApi.onSqlite(server));
     }
 
-    /** Fix round 1 (m2): after storage stops the world no longer reads as being on the database. */
+    /** After storage stops the world no longer reads as being on the database. */
     @Test
     void aStoppedWorldIsNotOnTheDatabase() {
         dev.mcstatus.watchtower.core.storage.StorageHandle handle =

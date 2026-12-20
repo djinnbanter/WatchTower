@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { runAnalysis } from './run.js';
 import { loadBuiltinBundle } from './rulebook/bundleSource.js';
 
-// LL4 task 12 round 3, the DR twin of CrashLl4T12RulesTest: the gzip rule, the heap hint and the rule-id sentences.
+// The gzip rule, the heap hint and the rule-id sentences.
 async function rowFor(content) {
   const result = await runAnalysis(
     { logs: [], crashes: [{ name: 'crash-x.txt', content, mtime: Math.floor(Date.now() / 1000) }], mods: [], priorFacts: null },
@@ -44,14 +44,14 @@ test('a heap crash with room left does not say raise -Xmx; one near the limit ke
   assert.ok(JSON.stringify(none.fix_hints).includes('Increase Java heap'));
 });
 
-// Round 4: a GZIP error out of an HTTP client while "Saving NBT data" is not a damaged data file.
+// A GZIP error out of an HTTP client while "Saving NBT data" is not a damaged data file.
 test('gzip text with Saving NBT data and an HTTP frame stays unknown', async () => {
   const text = head('Saving NBT data', 'java.util.zip.ZipException: Not in GZIP format').replace(
     '\tat net.minecraft.nbt.NbtIo.readCompressed(NbtIo.java:40)',
     '\tat java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:100)');
   const row = await rowFor(text);
   assert.doesNotMatch(row.plain_english, /^A compressed data file/);
-  // Ruling: only description "Loading NBT data" with the GZIP text as the report's own exception counts.
+  // Only description "Loading NBT data" with the GZIP text as the report's own exception counts.
   const ticking = await rowFor(head('Ticking player', 'java.util.zip.ZipException: Not in GZIP format'));
   assert.doesNotMatch(ticking.plain_english, /^A compressed data file/);
 });

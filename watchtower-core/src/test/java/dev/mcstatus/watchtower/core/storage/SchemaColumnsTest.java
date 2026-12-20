@@ -16,7 +16,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R51 T3c: the open checks that each table has the columns the code expects. The list comes from SqliteSchema. */
+/** The open checks that each table has the columns the code expects. The list comes from SqliteSchema. */
 class SchemaColumnsTest {
 
     @TempDir

@@ -22,7 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * R41: lookback, incremental and live retention come from watchtower.conf. The consumers (DashboardHttpServer,
+ * Lookback, incremental and live retention come from watchtower.conf. The consumers (DashboardHttpServer,
  * LiveMetricsService, StateSampler, ModReportConfig) call {@code ModRuntime.config()}, so the conf must reach them there.
  */
 class ConfBackedRuntimeSettingsTest {

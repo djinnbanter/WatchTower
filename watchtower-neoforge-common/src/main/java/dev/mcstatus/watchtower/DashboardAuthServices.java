@@ -55,7 +55,7 @@ public final class DashboardAuthServices {
 
             if (authStore.migrationWriteFailure() != null) {
                 ModRuntime.logger().warn(
-                        "[Watchtower] Account file could not be saved. Running from memory this boot; "
+                        "[WatchTower] Account file could not be saved. Running from memory this boot; "
                                 + "fix disk permissions on watchtower/dashboard-auth.json"
                 );
             }
@@ -185,7 +185,7 @@ public final class DashboardAuthServices {
 
     /**
      * The audit store for this world: the storage handle's stable view, so a rebind to memory is followed without
-     * a new lookup (D31). Throws IllegalStateException before init and once the handle is closed.
+     * a new lookup. Throws IllegalStateException before init and once the handle is closed.
      */
     static dev.mcstatus.watchtower.core.audit.AuditStore auditStore() {
         Path dir = auditServerDir;

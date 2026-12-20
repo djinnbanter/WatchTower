@@ -38,7 +38,7 @@ class JoinClinicConditionTest {
             JsonObject cache = loadFixture("samples/fixtures/issues-live/join-sync-positive.json");
             List<IssuesLiveRecord> on = rows(cache, true);
             assertTrue(on.get(0).normalizedKey().startsWith("ISSUE.JOIN."));
-            assertEquals("FriendName can't join — create, flywheel (mismatched channels)", on.get(0).message());
+            assertEquals("FriendName can't join: create, flywheel (mismatched channels)", on.get(0).message());
             assertFalse(on.get(0).fixSteps().contains("Pack step."));
             assertTrue(rows(cache, false).isEmpty());
         } finally {

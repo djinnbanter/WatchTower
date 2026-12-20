@@ -24,7 +24,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
- * Beta.3: the mod error explainer, checked on the lines of the AMP server (support pack 14 Dec 2026, 123 mods). The
+ * The mod error explainer, checked on the lines of the AMP server (support pack 14 Dec 2026, 123 mods). The
  * fixture is every error line of that boot that the explainer sorts; the mod list is the pack's.
  */
 class ModLogExplainerTest {
@@ -162,7 +162,7 @@ class ModLogExplainerTest {
     @Test
     void aRowWhoseEveryDataLineIsStaleIsNotReadAsAnOldRow() {
         // Gate-fix (review S1): stale lines add no count, so reason_counts stays empty. An empty object still means
-        // "built by beta.3", so the old-row path must not turn the data lines into broken recipes.
+        // "built by <version>", so the old-row path must not turn the data lines into broken recipes.
         ModLogExplainer.setItemRegistry(id -> true);
         JsonObject railways = row(scan(), "railways");
         assertEquals(0, count(railways, "broken_recipe"), railways.toString());
@@ -171,7 +171,7 @@ class ModLogExplainerTest {
         assertFalse(railways.toString().contains("broken_recipe"), railways.toString());
     }
 
-    // Gate-fix, review S3: the overflow count is files, not lines.
+    // The overflow count is files, not lines.
     @Test
     void overflowCountsEachFileOnceHoweverOftenItErrors() {
         JsonObject row = new JsonObject();
@@ -293,7 +293,7 @@ class ModLogExplainerTest {
                 + s.get("safe_to_ignore").getAsInt());
     }
 
-    // Beta.4 task 2.10: the steps of a many-file row point at Technical details instead of listing ids.
+    // The steps of a many-file row point at Technical details instead of listing ids.
     @Test
     void manyFileStepsHoldNoRegistryIds() {
         JsonArray kept = new JsonArray();

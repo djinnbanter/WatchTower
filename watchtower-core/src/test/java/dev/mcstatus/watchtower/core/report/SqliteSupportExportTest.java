@@ -91,7 +91,7 @@ class SqliteSupportExportTest {
                 opts, null, null, "1.2.0", "1.21.1", null));
     }
 
-    /** The server path as a support pack shows it: the user folder name becomes [USER] (R66 Task 5). */
+    /** The server path as a support pack shows it: the user folder name becomes [USER]. */
     private static String userFolderHidden(String path) {
         return path.replaceFirst("(?i)^([A-Za-z]:[\\\\/]Users[\\\\/])[^\\\\/]+", "$1[USER]")
                 .replaceFirst("^(/(?:home|Users)/)[^/]+", "$1[USER]");

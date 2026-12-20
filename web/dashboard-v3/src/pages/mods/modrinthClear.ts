@@ -1,4 +1,4 @@
-/** View helper for the Clear cache button on the Modrinth tab (beta.5 task 2.6). */
+/** View helper for the Clear cache button on the Modrinth tab. */
 
 export const CLEAR_CONFIRM_TEXT =
   "Clear the Modrinth cache and look every mod up again now? This makes one batch of calls to Modrinth.";

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WatchTower DR — Disaster Recovery</title>
+  <title>WatchTower DR: Disaster Recovery</title>
   <link rel="icon" href="assets/watchtower-icon-simple.png" type="image/png" sizes="32x32">
   <link rel="icon" href="assets/watchtower-icon-simple.png" type="image/png" sizes="16x16">
   <link rel="shortcut icon" href="assets/watchtower-icon-simple.png">
@@ -15,7 +15,7 @@
 <body>
   <div class="dr-mode-banner" id="dr-mode-banner">
     <img src="assets/watchtower-logo.png" alt="" class="dr-banner-logo" width="18" height="18">
-    Everything runs in your browser — your logs are never uploaded to us.
+    Everything runs in your browser: your logs are never uploaded to us.
   </div>
 
   <div class="page-wrap">
@@ -24,21 +24,20 @@
         <img src="assets/watchtower-logo.png" alt="" class="wt-boot__logo dr-loading-logo" width="56" height="56">
         <div class="dr-spinner" aria-hidden="true"></div>
         <h2 class="wt-boot__title" id="loading-title">Working on your bundle…</h2>
-        <p class="wt-text-caption wt-text-tertiary" id="loading-message">Hang on — this usually takes a few seconds.</p>
+        <p class="wt-text-caption wt-text-tertiary" id="loading-message">This usually takes a few seconds.</p>
         <p class="wt-text-caption wt-text-tertiary hidden" id="loading-detail"></p>
       </div>
     </div>
 
     <section id="view-ingest">
       <div class="dr-rescue">
-        <div class="dr-rescue-glow" aria-hidden="true"></div>
 
         <header class="dr-rescue-hero">
           <img src="assets/watchtower-logo.png" alt="WatchTower" class="dr-logo" width="88" height="88">
           <div class="dr-rescue-intro">
             <p class="dr-rescue-kicker">WatchTower disaster recovery</p>
             <h1 class="dr-rescue-title">Server won&rsquo;t start?<br><span class="dr-rescue-title-accent">Start with the recovery zip.</span></h1>
-            <p class="dr-rescue-lead">Two quick steps — run one command on your host, then drop the zip here. No running mod required.</p>
+            <p class="dr-rescue-lead">Two quick steps: run one command on your host, then drop the zip here. No running mod required.</p>
             <p class="dr-rescue-lead">The Fix list is guidance from the zip. Someone still has to apply it on the server.</p>
           </div>
         </header>
@@ -52,9 +51,6 @@
 
               <div class="dr-terminal-panel">
                 <div class="dr-terminal-chrome">
-                  <span class="dr-terminal-dot red"></span>
-                  <span class="dr-terminal-dot amber"></span>
-                  <span class="dr-terminal-dot green"></span>
                   <span class="dr-terminal-label">your host</span>
                 </div>
                 <pre class="dr-terminal-body" id="dr-cli-display"><code><span class="dr-cmd-comment"># go to your server mods folder</span>
@@ -75,8 +71,8 @@ java -jar watchtower-cli-1.0.0-beta.24.jar dr</code></pre>
               <div class="dr-help-card">
                 <h3 class="dr-help-title"><i data-lucide="map-pin" width="16" height="16"></i> Where does the zip go?</h3>
                 <ul class="dr-help-list">
-                  <li><strong>Normal:</strong> saved in the folder you ran the command from — usually <code>mods/</code>.</li>
-                  <li><strong>Look for:</strong> <code>watchtower-dr-bundle-&lt;timestamp&gt;.zip</code> — that&rsquo;s the only file you need.</li>
+                  <li><strong>Normal:</strong> saved in the folder you ran the command from: usually <code>mods/</code>.</li>
+                  <li><strong>Look for:</strong> <code>watchtower-dr-bundle-&lt;timestamp&gt;.zip</code>. That&rsquo;s the only file you need.</li>
                 </ul>
               </div>
 
@@ -144,7 +140,7 @@ java -jar watchtower-cli-1.0.0-beta.24.jar undo-update /path/to/your/server &lt;
                 </div>
                 <p class="dr-trust-line" id="ingest-status">
                   <i data-lucide="shield-check" width="14" height="14"></i>
-                  Analysis stays on your device — nothing is sent to a server
+                  Analysis stays on your device: nothing is sent to a server
                 </p>
               </div>
             </div>
@@ -153,7 +149,7 @@ java -jar watchtower-cli-1.0.0-beta.24.jar undo-update /path/to/your/server &lt;
 
         <p class="dr-rescue-reassure">
           <i data-lucide="heart-pulse" width="16" height="16"></i>
-          Take a breath — most crash loops are a bad mod or config. We&rsquo;ll point you at the line in the log.
+          Most crash loops come from one mod or config file. The report points at the log line.
         </p>
 
         <details class="dr-other-options dr-other-ghost">
@@ -242,13 +238,13 @@ java -jar watchtower-cli-1.0.0-beta.24.jar undo-update /path/to/your/server &lt;
         <header class="wt-cmdbar wt-shell__cmd">
           <div class="wt-cmdbar__left">
             <h1 class="wt-cmdbar__title">
-              <span id="tower-host-name">—</span>
+              <span id="tower-host-name">-</span>
             </h1>
             <p class="wt-text-caption wt-text-tertiary wt-cmdbar__path" id="tower-server-path" title=""></p>
           </div>
           <div class="wt-cmdbar__center">
             <div class="wt-cmdbar__context">
-              <span id="tower-report-window">—</span>
+              <span id="tower-report-window">-</span>
             </div>
           </div>
           <div class="wt-cmdbar__right">

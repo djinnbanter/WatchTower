@@ -30,7 +30,7 @@ import java.util.function.Supplier;
 
 /**
  * Everything storage-shaped for one world, found by {@link StorageHandles#of}. It holds the seven store
- * references ({@link SwappableStores}) and the {@link ThreadFactory} storage threads are made with (D12: core
+ * references ({@link SwappableStores}) and the {@link ThreadFactory} storage threads are made with: core
  * takes a plain factory and never calls {@code Jobs.threadFactory}).
  *
  * <p>Two ways to read a store, on purpose:
@@ -42,9 +42,9 @@ import java.util.function.Supplier;
  *       {@code instanceof} checks. Most callers use the views; the few that must see the real store use this.</li>
  * </ul>
  *
- * <p>Nothing here takes the ops or state path locks (I8). A swap is one atomic set under the slot's own monitor.
+ * <p>Nothing here takes the ops or state path locks. A swap is one atomic set under the slot's own monitor.
  * A rebind never waits for an open {@code StateManager.batch}; the batch reads the state slot's sequence lock
- * (D22) and waits for, or re-runs after, the move instead.
+ * and waits for, or re-runs after, the move instead.
  *
  * <p>This class names neither engine's store classes: SQLite stores are copied through {@link CopiesToMemory},
  * and the JSON defaults live in {@link JsonDefaultStores}.
@@ -104,7 +104,7 @@ public final class StorageHandle {
         this.metricsView = newMetricsView();
     }
 
-    /** Which engine this world's stores are on (D29). MEMORY is a degraded world: nothing reaches a file or a database. */
+    /** Which engine this world's stores are on. MEMORY is a degraded world: nothing reaches a file or a database. */
     public enum Engine { JSON, SQLITE, MEMORY }
 
     private volatile Engine engine = Engine.JSON;
@@ -136,7 +136,7 @@ public final class StorageHandle {
                 Object cur = stores.current(Kind.ROLLUPS);
                 if (!(cur instanceof MetricsStore store)) {
                     if (closed) {
-                        // a stopped world says so in the one sentence callers tell apart from other faults (D33, D34)
+                        // a stopped world says so in the one sentence callers tell apart from other faults
                         throw new IllegalStateException(SwappableStores.STOPPED_MESSAGE);
                     }
                     throw new IllegalStateException("The live metrics store is not installed yet.");
@@ -179,7 +179,7 @@ public final class StorageHandle {
         this.sqliteEngine = null;
     }
 
-    /** True when the database is open and saving but its start-up check ran out of time (D15). */
+    /** True when the database is open and saving but its start-up check ran out of time. */
     public boolean healthUnknown() {
         SqliteEngine e = sqliteEngine;
         return e != null && e.quickCheckTimedOut();
@@ -259,7 +259,7 @@ public final class StorageHandle {
         return serverDir;
     }
 
-    /** The normalised absolute server directory this handle is registered under (D16). */
+    /** The normalised absolute server directory this handle is registered under. */
     String key() {
         return key;
     }
@@ -269,7 +269,7 @@ public final class StorageHandle {
         return stores;
     }
 
-    /** The plain factory storage threads are made with (D12). */
+    /** The plain factory storage threads are made with. */
     public ThreadFactory threadFactory() {
         return threadFactory;
     }
@@ -311,17 +311,17 @@ public final class StorageHandle {
         return stores.isBound(kind);
     }
 
-    /** The state slot's sequence-lock generation: odd while a move runs, even when settled (D22). */
+    /** The state slot's sequence-lock generation: odd while a move runs, even when settled. */
     public long stateGeneration() {
         return stores.generation(Kind.STATE);
     }
 
-    /** How long a state batch waits for a rebind that is moving the state slot (D21). Ten seconds by default. */
+    /** How long a state batch waits for a rebind that is moving the state slot. Ten seconds by default. */
     public Duration moveWait() {
         return moveWait;
     }
 
-    /** Changes the wait in {@link #moveWait()}. Tests in this package use a short one (M8). */
+    /** Changes the wait in {@link #moveWait()}. Tests in this package use a short one. */
     void moveWait(Duration wait) {
         this.moveWait = Objects.requireNonNull(wait, "wait");
     }
@@ -347,7 +347,7 @@ public final class StorageHandle {
      * Copies each installed store to memory and swaps its slot straight after its copy. State goes first, so the
      * ops counter, which counts through the state store, keeps counting from the copied value. Each store has
      * its own guard: a copy that throws installs an empty memory store for that slot, reports it to
-     * {@code listener} and does not stop the others (Ruling 45). A slot that is not bound stays unbound.
+     * {@code listener} and does not stop the others. A slot that is not bound stays unbound.
      */
     public void rebindToMemory(RebindListener listener) {
         Objects.requireNonNull(listener, "listener");
@@ -395,7 +395,7 @@ public final class StorageHandle {
     /** As {@link #bindEmptyMemory()}; {@code listener} sees the live charts' copy, as in {@link #rebindToMemory}. */
     public void bindEmptyMemory(RebindListener listener) {
         Objects.requireNonNull(listener, "listener");
-        // First: a reader that arrives while the slots fill gets the stopped answer, never a JSON store (R65 T10).
+        // First: a reader that arrives while the slots fill gets the stopped answer, never a JSON store.
         engine = Engine.MEMORY;
         Path statePath = WatchtowerFiles.state(serverDir);
         stores.swap(Kind.STATE, InMemoryStateStore.seeded(new JsonObject()));
@@ -448,7 +448,7 @@ public final class StorageHandle {
                     // reporting must not stop the switch
                 }
             }
-            stores.moveSwap(kind, next); // dropped when an unbind, close or newer install landed meanwhile (M2)
+            stores.moveSwap(kind, next); // dropped when an unbind, close or newer install landed meanwhile
         } finally {
             stores.endMove(kind);
         }
@@ -458,7 +458,7 @@ public final class StorageHandle {
     public static final long STILL_MOVING = SwappableStores.STILL_MOVING;
 
     /**
-     * Waits until the state slot is settled and returns its even generation (D22), until {@link System#nanoTime}
+     * Waits until the state slot is settled and returns its even generation, until {@link System#nanoTime}
      * passes {@code deadlineNanos} (a batch sets it from {@link #moveWait()}). Returns at once when nothing is
      * moving. Also returns when the slot is emptied or this handle is closed, so check for a stop straight after.
      * Returns {@link #STILL_MOVING} when the deadline passes first.
@@ -471,7 +471,7 @@ public final class StorageHandle {
 
     /**
      * Waits until the state slot's generation is no longer {@code from}, the slot is emptied or this handle is
-     * closed, until {@code deadlineNanos}; returns the generation then, or {@link #STILL_MOVING} (N3).
+     * closed, until {@code deadlineNanos}; returns the generation then, or {@link #STILL_MOVING}.
      *
      * @throws InterruptedException when interrupted while waiting
      */

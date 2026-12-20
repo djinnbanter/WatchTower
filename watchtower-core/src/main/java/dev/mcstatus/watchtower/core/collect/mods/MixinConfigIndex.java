@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Maps mixin config paths / basenames to owning mods from {@code optional.mods[]} (CA-01 index).
+ * Maps mixin config paths / basenames to owning mods from {@code optional.mods[]}.
  */
 public final class MixinConfigIndex {
 

@@ -217,7 +217,7 @@ class IssueLifecycleTest {
         assertEquals("open", liveRow.status());
         assertEquals(0, liveRow.clearPasses());
 
-        // Ruling Q3: the live pass still resolves a report row for a key it owns.
+        // The live pass still resolves a report row for a key it owns.
         List<IssuesLiveRecord> r = open("DISK_HIGH", "report");
         r = LIFE.apply(r, live(at(0), ops("disk_jump")).build());
         assertEquals("open", only(r, "DISK_HIGH").status());
@@ -227,7 +227,7 @@ class IssueLifecycleTest {
 
     @Test
     void liveKeepsReportRowOpenWhileLiveConditionPresent() {
-        // Task 5 fix round 1 (ruling I1): one row per key until R11. The live pass claims the report's row
+        // One row per key for now. The live pass claims the report's row
         // instead of opening a second one, and keeps it open while the condition is present.
         List<IssuesLiveRecord> r = open("DISK_HIGH", "report");
         for (int i = 0; i < 3; i++) {
@@ -808,7 +808,7 @@ class IssueLifecycleTest {
 
     @Test
     void liveDetectOnReportRowMakesNoSecondRow() {
-        // One row per key until R11: the live pass works on the row the report raised first.
+        // One row per key for now: the live pass works on the row the report raised first.
         List<IssuesLiveRecord> a = List.of(row("LOG_STALE").toBuilder().window("report")
                 .status(IssuesLiveSchema.STATUS_OPEN).firstSeen(at(-60)).lastSeen(at(-30))
                 .addEvidenceRef("facts:issues").build());
@@ -835,7 +835,7 @@ class IssueLifecycleTest {
         assertEquals("suppressed", only(s2, "LOG_STALE").status());
     }
 
-    /** The four built-in ids only the report raises (spec 5.4, M3). */
+    /** The four built-in ids only the report raises. */
     private static final List<String> REPORT_ONLY_IDS = List.of("issue.disk.high", "issue.lag.cant-keep-up",
             "issue.lag.mspt-now", "issue.lag.tps-low");
 
@@ -863,8 +863,8 @@ class IssueLifecycleTest {
 
     @Test
     void reportOnlyRowClosesAfterLiveHoldDown() {
-        // D53: a row of the four that a report raised closes after the hold-down once the live passes no longer see
-        // it, as before R15b task 14. A local report rule's row in the same passes stays open.
+        // A row of the four that a report raised closes after the hold-down once the live passes no longer see
+        // it. A local report rule's row in the same passes stays open.
         List<IssuesLiveRecord> a = new java.util.ArrayList<>(
                 REPORT_ONLY_IDS.stream().map(IssueLifecycleTest::reportRow).toList());
         a.add(reportRow("issue.test.local-new"));
@@ -888,7 +888,7 @@ class IssueLifecycleTest {
 
     @Test
     void cleanReportLeavesReportOnlyRowsToTheLivePass() {
-        // D53: the report pass looks at no key, so a report that does not raise one of the four leaves it open; the
+        // The report pass looks at no key, so a report that does not raise one of the four leaves it open; the
         // live hold-down closes it. The local report rule's row closes on the first report, which does not raise it.
         List<IssuesLiveRecord> a = new java.util.ArrayList<>(
                 REPORT_ONLY_IDS.stream().map(IssueLifecycleTest::reportRow).toList());
@@ -958,7 +958,7 @@ class IssueLifecycleTest {
         assertNotNull(Pass.builder("live", "live", "2026-11-08T12:00:00.123456Z").build().now());
     }
 
-    // ---- R65 task 15: one set of close guards --------------------------------------------------------------
+    // One set of close guards
 
     private static final DetectorSettings MODS_OFF = new DetectorSettings(false, true, true, true, true, true);
 
@@ -1195,7 +1195,7 @@ class IssueLifecycleTest {
         return n;
     }
 
-    // L724: a stale-log row saved by an earlier run closes on the first live check that finds the log fresh.
+    // A stale-log row saved by an earlier run closes on the first live check that finds the log fresh.
     // The hold-down still applies to a row this run raised.
 
     @Test

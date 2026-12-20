@@ -124,7 +124,7 @@ public final class SilentFailSignatures {
     /**
      * A stable token for a row with no file path: the sample line without its log header (time, thread, logger),
      * every number as #, spaces folded, lower case. The same message at another time or with another count gives the
-     * same token, so a line repeated on each reload or restart stays one row (LL5 Patch 7).
+     * same token, so a line repeated on each reload or restart stays one row.
      */
     public static String dedupeToken(String sampleLine) {
         if (sampleLine == null) {

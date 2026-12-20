@@ -141,7 +141,7 @@ class WatchtowerConfTest {
 
     @Test
     void boolWords() {
-        // Deviates from spec 3.1 on purpose: an unknown word reads false, as every reader does today.
+        // Deviates from the spec on purpose: an unknown word reads false, as every reader does today.
         for (String yes : new String[]{"1", "true", "TRUE", "Yes", "yes"}) {
             assertTrue(WatchtowerConf.parse("OTHER_SWITCH=" + yes + "\n").bool(OFF_BOOL), yes);
         }

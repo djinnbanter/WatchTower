@@ -93,14 +93,14 @@ public final class RuleIdMigration {
         return out;
     }
 
-    /** The limit that says how long an alias keeps working after the book that renamed it (ruling D14). */
+    /** The limit that says how long an alias keeps working after the book that renamed it. */
     public static final String ALIAS_KEEP_DAYS = "limit.rulebook.alias_keep_days";
 
     private static final Pattern DATE_VERSION =
             Pattern.compile("(\\d{4})\\.(\\d{2})\\.(\\d{2})");
 
     /**
-     * True when the {@code replaces} lines of {@code book} no longer rename (ruling D14). They stop on the day that
+     * True when the {@code replaces} lines of {@code book} no longer rename. They stop on the day that
      * is {@link #ALIAS_KEEP_DAYS} after the book's version date, written {@code 2026.11.25}. The limit comes from
      * {@code book}, else from {@code fallback} (the built-in book). A book whose version is not a date, or with no
      * such limit anywhere, keeps its aliases.
@@ -190,7 +190,7 @@ public final class RuleIdMigration {
 
     /**
      * One state read-modify-write under the lock every other state writer holds. The caller owns the lock and the
-     * disk (rulebook code never touches either, ruling D28): read the state document, let {@code change} edit it,
+     * disk (rulebook code never touches either): read the state document, let {@code change} edit it,
      * and write it back when {@code change} returns true, all inside the lock.
      *
      * <p>{@code apply} calls {@code update} at most once, with a non-null {@code change}. {@code update} must call
@@ -203,8 +203,8 @@ public final class RuleIdMigration {
     }
 
     /**
-     * As {@link #apply(Map, StateStore, IssueSuppressionStore, OpsStore)}, safe beside live writers (rulings D23,
-     * D28). After the ops save, the state document is read again and written through {@code lockedState}, which
+     * As {@link #apply(Map, StateStore, IssueSuppressionStore, OpsStore)}, safe beside live writers.
+     * After the ops save, the state document is read again and written through {@code lockedState}, which
      * holds the state lock on JSON and SQLite alike. That lock is never held over the ops save: a sequenced ops
      * save takes the ops lock and then the state lock, and the migration keeps that order.
      */
@@ -289,7 +289,7 @@ public final class RuleIdMigration {
         return out;
     }
 
-    // ------------------------------------------------------------------ places
+    // Places
 
     private static int rewriteCrashReviews(JsonObject doc, Map<String, Pair> pending, Set<String> applied) {
         if (!doc.has(ACK_CRASHES) || !doc.get(ACK_CRASHES).isJsonObject()) {
@@ -385,7 +385,7 @@ public final class RuleIdMigration {
     }
 
     /**
-     * R11: an old issue row that the issue id carry owns. That carry also stamps the rule fields and the new
+     * An old issue row that the issue id carry owns. That carry also stamps the rule fields and the new
      * fingerprint, so a plain rename here would leave a reviewed row to reopen. It is left alone.
      */
     private static boolean leftForIssueIdCarry(JsonObject row) {
@@ -508,7 +508,7 @@ public final class RuleIdMigration {
         }
     }
 
-    // ------------------------------------------------------------------ helpers
+    // Helpers
 
     /**
      * Copies the object with some keys renamed, in the same order. When a renamed key meets one that already

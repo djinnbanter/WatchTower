@@ -6,7 +6,7 @@
         {
           "confidence": "high",
           "extra": [],
-          "fix_copy": "Hey FriendName — the server rejected your join (mismatched channels).\n\nAsk the admin if you need the pack download.",
+          "fix_copy": "Hey FriendName, the server rejected your join (mismatched channels).\n\nAsk the admin if you need the pack download.",
           "key": "mismatched_channel|FriendName|modmenu",
           "kind": "mismatched_channel",
           "missing": [],
@@ -28,7 +28,7 @@
       "new_count": 1,
       "scanned_at": "2026-07-21T12:00:00Z"
     },
-    "player_safe_copy": "Hey FriendName — the server rejected your join (mismatched channels).\n\nAsk the admin if you need the pack download."
+    "player_safe_copy": "Hey FriendName, the server rejected your join (mismatched channels).\n\nAsk the admin if you need the pack download."
   },
   "case": "join-analyze-client-only-suppressed",
   "kind": "join_analyze",
@@ -37,7 +37,7 @@
   },
   "normalised": [],
   "now": "2026-07-21T12:00:00Z",
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

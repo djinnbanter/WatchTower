@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R50 T4f: shared source walk for the two arch tests. Scans main code of core, common, cli and both mods. */
+/** Shared source walk for the two arch tests. Scans main code of core, common, cli and both mods. */
 final class ArchSources {
 
     /** Module main source roots, relative to the repo root. */

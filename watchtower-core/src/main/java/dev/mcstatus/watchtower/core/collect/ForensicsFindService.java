@@ -10,7 +10,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Shared find-class / find-package helpers for HTTP + CLI (CA-19).
+ * Shared find-class / find-package helpers for HTTP + CLI.
  */
 public final class ForensicsFindService {
 

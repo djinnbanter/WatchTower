@@ -7,8 +7,8 @@ import java.util.Optional;
 /**
  * The test-build switch. The shipped jar carries it, off by default. It turns on only with the JVM flag
  * {@code -Dwatchtower.testBuild=true}; nothing in {@code watchtower.conf} or the dashboard can set it. With it on,
- * fault switches {@code -Dwatchtower.fault.<key>=<value>} take effect: {@code job=<name>} makes that job fail
- * (sprint R49), {@code killDuringWrite=true} is for R50. Without it every fault switch is ignored.
+ * fault switches {@code -Dwatchtower.fault.<key>=<value>} take effect: {@code job=<name>} makes that job fail,
+ * and {@code killDuringWrite=<file name>} halts the JVM during a safe write, once the temp file is written and before the move. Without it every fault switch is ignored.
  *
  * <p>Flags are read on each call, so a test can set and clear them.
  */

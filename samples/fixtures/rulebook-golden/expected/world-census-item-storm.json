@@ -64,7 +64,7 @@
       {
         "classifiers": [
           {
-            "detail": "1,840 item entities in Overworld — 44% of entities there; total load is 2.2x quiet-hours normal.",
+            "detail": "1,840 item entities in Overworld: 44% of entities there; total load is 2.2x quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -82,7 +82,7 @@
             "sustained_scans": 3
           },
           {
-            "detail": "2,100 living entities in Overworld — total load is 2.2x the quiet-hours normal.",
+            "detail": "2,100 living entities in Overworld. Total load is 2.2x the quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -109,7 +109,7 @@
       {
         "classifiers": [
           {
-            "detail": "1,840 item entities in Overworld — 44% of entities there; total load is 2.2x quiet-hours normal.",
+            "detail": "1,840 item entities in Overworld: 44% of entities there; total load is 2.2x quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -127,7 +127,7 @@
             "sustained_scans": 4
           },
           {
-            "detail": "2,100 living entities in Overworld — total load is 2.2x the quiet-hours normal.",
+            "detail": "2,100 living entities in Overworld. Total load is 2.2x the quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -154,7 +154,7 @@
       {
         "classifiers": [
           {
-            "detail": "1,840 item entities in Overworld — 44% of entities there; total load is 2.2x quiet-hours normal.",
+            "detail": "1,840 item entities in Overworld: 44% of entities there; total load is 2.2x quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -172,7 +172,7 @@
             "sustained_scans": 5
           },
           {
-            "detail": "2,100 living entities in Overworld — total load is 2.2x the quiet-hours normal.",
+            "detail": "2,100 living entities in Overworld. Total load is 2.2x the quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -215,7 +215,7 @@
       {
         "classifiers": [
           {
-            "detail": "1,840 item entities in Overworld — 44% of entities there.",
+            "detail": "1,840 item entities in Overworld: 44% of entities there.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -241,7 +241,7 @@
       {
         "classifiers": [
           {
-            "detail": "1,840 item entities in Overworld — 44% of entities there.",
+            "detail": "1,840 item entities in Overworld: 44% of entities there.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -267,7 +267,7 @@
       {
         "classifiers": [
           {
-            "detail": "1,840 item entities in Overworld — 44% of entities there.",
+            "detail": "1,840 item entities in Overworld: 44% of entities there.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 4210,
@@ -297,7 +297,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

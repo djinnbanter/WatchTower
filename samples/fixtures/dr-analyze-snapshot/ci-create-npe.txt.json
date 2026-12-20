@@ -1,8 +1,8 @@
 {
- "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — Create crashed because a moving structure hit a block at its own centre (create).\n    → A moving structure hit a block at its own centre. This crash was reported on Create 6.0.10, and WatchTower has no checked fix for the version on this server. Back up the server first. Then check the Create issue tracker.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): create-npe.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "brief": "WatchTower DR: 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z: Create crashed because a moving structure hit a block at its own centre (create).\n    → A moving structure hit a block at its own centre. This crash was reported on Create 6.0.10, and WatchTower has no checked fix for the version on this server. Back up the server first. Then check the Create issue tracker.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): create-npe.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
  "facts": {
   "collection_warnings": [
-   "No log files found — add logs/latest.log for best results."
+   "No log files found. Add logs/latest.log for best results."
   ],
   "events": [
    {
@@ -36,7 +36,7 @@
   ],
   "meta": {
    "collection_warnings": [
-    "No log files found — add logs/latest.log for best results."
+    "No log files found. Add logs/latest.log for best results."
    ],
    "engine": "dr-browser",
    "engine_version": "0.1.0",
@@ -148,6 +148,6 @@
   }
  },
  "warnings": [
-  "No log files found — add logs/latest.log for best results."
+  "No log files found. Add logs/latest.log for best results."
  ]
 }

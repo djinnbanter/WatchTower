@@ -11,7 +11,7 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R62 final review M5: a progress write must not bring back a test restore that Cancel cleared. */
+/** A progress write must not bring back a test restore that Cancel cleared. */
 class BackupRestoreProgressWriteTest {
 
     @TempDir

@@ -309,7 +309,7 @@ public final class ModUpdateImpactAnalyzer {
                     depRow.addProperty("in_range", "yes");
                     coUpdates.add(coUpdate(dependentId, displayNameForMod(dependentId, modsById),
                             Json.str(modsById.get(dependentId), "version", null),
-                            null, "Depends on " + displayNameForMod(modId, modsById) + " — retest after updating."));
+                            null, "Depends on " + displayNameForMod(modId, modsById) + ". Retest after updating."));
                 }
             }
         }
@@ -406,7 +406,7 @@ public final class ModUpdateImpactAnalyzer {
             if (dependents == 0 && coUpdates.isEmpty()) {
                 verdict = "unknown";
                 confidence = "low";
-                summary = "No dependency metadata for this candidate — verify manually before updating.";
+                summary = "No dependency metadata for this candidate. Verify manually before updating.";
             } else {
                 verdict = "caution";
                 confidence = "low";

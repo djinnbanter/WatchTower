@@ -12,7 +12,7 @@ import java.time.ZoneId;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** B22: the served ops-cache carries backup growth per day from two stored daily rows, and nothing without them. */
+/** The served ops-cache carries backup growth per day from two stored daily rows, and nothing without them. */
 class OpsCacheBackupGrowthTest {
 
     @TempDir

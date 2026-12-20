@@ -66,7 +66,7 @@ test('normalizers accept exactly the ids in the choice rows', async () => {
   assert.equal(normalizeAccent('pink'), undefined);
 });
 
-// Audit M5: write the cache only from a complete appearance.
+// Write the cache only from a complete appearance.
 import { shouldPersistAppearance } from '../src/app/appearance';
 
 test('shouldPersistAppearance: a signed in account or a full session may be stored, a half one may not', () => {

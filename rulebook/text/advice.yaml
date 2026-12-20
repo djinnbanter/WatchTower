@@ -2,19 +2,19 @@
 # The reason entries each end with one space: Java joins them by plain appending and trims the end of the result.
 - name: text.advice.reason_cpu
   args: [cpu]
-  text: "CPU {cpu}% — prefer lowering simulation-distance first. "
+  text: "CPU {cpu}%. Prefer lowering simulation-distance first. "
 - name: text.advice.reason_mspt
   args: [mspt]
-  text: "MSPT p95 {mspt}ms — prefer lowering simulation-distance first. "
+  text: "MSPT p95 {mspt}ms. Prefer lowering simulation-distance first. "
 - name: text.advice.reason_tps
   args: [tps]
-  text: "TPS {tps} — prefer lowering simulation-distance first. "
+  text: "TPS {tps}. Prefer lowering simulation-distance first. "
 - name: text.advice.reason_memory
   args: [heap, ram]
-  text: "Memory pressure (heap {heap}%, RAM {ram}%) — lower view-distance. "
+  text: "Memory pressure (heap {heap}%, RAM {ram}%). Lower view-distance. "
 - name: text.advice.reason_swap
   args: [swap]
-  text: "Swap {swap}% in use — cut distances more aggressively. "
+  text: "Swap {swap}% in use. Cut distances more aggressively. "
 - name: text.advice.reason_default
   text: "Based on player count and host memory for a modded dedicated server."
 - name: text.advice.title_view_distance
@@ -58,7 +58,7 @@
 - name: text.advice.title_idle_timeout
   text: "Player idle timeout"
 - name: text.advice.idle_never
-  text: "player-idle-timeout=0 never kicks AFK players — they can keep chunks loaded. Consider 30–60 minutes."
+  text: "player-idle-timeout=0 never kicks AFK players. They can keep chunks loaded. Consider 30–60 minutes."
 - name: text.advice.idle_on
   args: [current]
   text: "Idle kick is enabled ({current} minutes)."
@@ -80,7 +80,7 @@
   text: "Compression is off (-1). Fine on a private network or behind a proxy on the same machine. On a public server it uses more bandwidth."
 - name: text.advice.compression_high
   args: [cur]
-  text: "{cur} is high — packets compress less often. Consider 256."
+  text: "{cur} is high. Packets compress less often. Consider 256."
 - name: text.advice.compression_ok
   args: [current]
   text: "Compression threshold {current} is in a common range."
@@ -94,11 +94,11 @@
   text: "The watchdog is off (-1). A frozen server will not stop or write a crash report by itself."
 - name: text.advice.tick_low
   args: [cur]
-  text: "{cur}ms is below 60000 — the watchdog can kill a modded server during heavy ticks."
+  text: "{cur}ms is below 60000. The watchdog can kill a modded server during heavy ticks."
 - name: text.advice.title_native_transport
   text: "Native transport"
 - name: text.advice.native_on
-  text: "Native transport enabled — fine on Linux."
+  text: "Native transport enabled. Fine on Linux."
 - name: text.advice.native_off
   text: "Consider use-native-transport=true on Linux for optimized networking."
 - name: text.advice.title_region_compression
@@ -109,7 +109,7 @@
   text: "Spawn protection"
 - name: text.advice.spawn_ok
   args: [current]
-  text: "Spawn protection {current} is an ops choice — not a primary lag lever."
+  text: "Spawn protection {current} is an ops choice. It is not a main lag lever."
 - name: text.advice.spawn_large
   text: "Large spawn-protection radii rarely help performance; 16 is a common default."
 - name: text.advice.title_pause_when_empty
@@ -127,7 +127,7 @@
   text: "rate-limit is on at {current}. Players who send more packets than that per second are kicked. 0 turns it off."
 - name: text.advice.rate_detail
   args: [current]
-  text: "Packet rate-limit {current} — leave alone unless you are mitigating connection abuse."
+  text: "Packet rate-limit {current}. Leave alone unless you are mitigating connection abuse."
 # The GC advice on a JVM health sample. GcAdvisor picks the entry; the values fill the gaps.
 # GcAdvisor.buildAdvice joins the pieces by plain appending, so a piece that follows another keeps its own leading space.
 # The "_ctx" entries are the same sentence with the server context ("Forge, Minecraft 1.20.1, Java 17, 6G memory") added.
@@ -140,7 +140,7 @@
   text: "Java’s memory limit is nearly full ({pressure}% used). Give the server a higher -Xmx, or look for a memory leak. Tweaking GC flags alone will not help when memory is already maxed out."
 - name: text.advice.gc.single_thread
   args: [heap, pause]
-  text: "Memory looks fine right now — Java is not struggling to clean up (about {heap}% full, cleanup busy ~{pause}% of the time). Lag is more likely from mods or world work on the main game thread. Profile with Spark; buying more RAM will not fix this."
+  text: "Memory looks fine right now. Java is not struggling to clean up (about {heap}% full, cleanup busy ~{pause}% of the time). Lag is more likely from mods or world work on the main game thread. Profile with Spark; buying more RAM will not fix this."
 - name: text.advice.gc.single_thread_no_heap
   args: [pause]
   text: "Java is not struggling to clean up (cleanup busy ~{pause}% of the time). WatchTower has no memory reading from just after a cleanup, so it cannot say how full memory is. Lag is more likely from mods or world work on the main game thread. Profile with Spark to find the cause."
@@ -166,9 +166,9 @@
   args: [context]
   text: " You are already on WatchTower’s recommended Aikar / flags.sh setup for {context}."
 - name: text.advice.gc.tail_keep_advanced
-  text: " Keep your current advanced/custom setup if the server feels smooth — WatchTower will not replace it with the Temurin Aikar default."
+  text: " Keep your current advanced/custom setup if the server feels smooth. WatchTower will not replace it with the Temurin Aikar default."
 - name: text.advice.gc.tail_optional_zgc
-  text: " On this large heap with busy cleanup, Generational ZGC is an optional next step after measuring with Spark — not a must-switch."
+  text: " On this large heap with busy cleanup, Generational ZGC is an optional next step after measuring with Spark. You do not have to switch."
 - name: text.advice.gc.tail_defaults_ok
   text: " Java 21 and newer run well on their default settings. Only add tuned flags if Spark shows long garbage collection pauses."
 - name: text.advice.gc.heap_after_free
@@ -210,7 +210,7 @@
   text: "{first}, {second}, and {third}"
 - name: text.advice.gc.gc_bound_base
   args: [pause]
-  text: "Java is spending about {pause}% of its time cleaning up memory, but the memory limit itself is not full. Buying more RAM usually will not help — fix the launch flags first. "
+  text: "Java is spending about {pause}% of its time cleaning up memory, but the memory limit itself is not full. Buying more RAM usually will not help. Fix the launch flags first. "
 - name: text.advice.gc.gc_bound_use_set
   text: "Use the recommended Aikar / flags.sh G1 set below (same start and max memory). Optional check: /spark gcmonitor."
 - name: text.advice.gc.gc_bound_use_set_large
@@ -218,7 +218,7 @@
 - name: text.advice.gc.gc_bound_small_on_large
   text: "This server has a large memory limit (12G+) but still uses the small-server Aikar settings. Switch to the 12G+ recommended set on the next restart (bigger regions, higher young-gen %)."
 - name: text.advice.gc.gc_bound_advanced
-  text: "You are already on advanced/custom Java flags — WatchTower will not replace them. Check /spark gcmonitor, and only change the collector after measuring."
+  text: "You are already on advanced/custom Java flags. WatchTower will not replace them. Check /spark gcmonitor, and only change the collector after measuring."
 - name: text.advice.gc.gc_bound_zgc_few_cores
   text: "On Java 21 with a large memory limit you can try Generational ZGC (-XX:+UseZGC -XX:+ZGenerational) with matching start/max memory. Skip ZGC if you have fewer than about 8 CPU cores."
 - name: text.advice.gc.gc_bound_zgc_many_cores
@@ -238,23 +238,23 @@
 - name: text.advice.gc.healthy_aikar_small_regions
   text: "Aikar-style flags are present, but this 12G+ server still uses small-server region settings. Apply the 12G+ recommended set on the next restart."
 - name: text.advice.gc.healthy_aikar_ok
-  text: "Launch flags look good (Aikar / flags.sh). If the server still lags, it is likely mods or world work — not memory cleanup."
+  text: "Launch flags look good (Aikar / flags.sh). If the server still lags, it is likely mods or world work, not memory cleanup."
 - name: text.advice.gc.healthy_bruce
-  text: "Advanced G1 settings (Bruce-style) detected. Keep them if the server feels smooth — WatchTower will not force a different pause goal."
+  text: "Advanced G1 settings (Bruce-style) detected. Keep them if the server feels smooth. WatchTower will not force a different pause goal."
 - name: text.advice.gc.healthy_meowice
   text: "MeowIce-style G1 settings detected. Keep them if the server feels smooth. WatchTower’s default recommendation for Temurin Java 21 remains Aikar / flags.sh."
 - name: text.advice.gc.healthy_zgc
   text: "Low-pause ZGC is in use. If TPS feels fine, keep it. Do not switch back to G1 without measuring."
 - name: text.advice.gc.healthy_shenandoah
-  text: "Shenandoah cleanup is in use. Many Minecraft hosts prefer G1 or ZGC — keep Shenandoah only if measured cleanup stays healthy."
+  text: "Shenandoah cleanup is in use. Many Minecraft hosts prefer G1 or ZGC. Keep Shenandoah only if measured cleanup stays healthy."
 - name: text.advice.gc.healthy_graal
   text: "Graal with G1 detected. Keep it if the server feels smooth; measure carefully before changing collectors."
 - name: text.advice.gc.healthy_openj9
-  text: "OpenJ9 detected — it uses a different memory system. Do not paste HotSpot Aikar flags into it blindly."
+  text: "OpenJ9 detected. It uses a different memory system. Do not paste HotSpot Aikar flags into it blindly."
 - name: text.advice.gc.healthy_custom
-  text: "Custom Java flags detected — WatchTower will not replace them. Use Spark’s GC tools if you notice stuttering from memory cleanup."
+  text: "Custom Java flags detected. WatchTower will not replace them. Use Spark’s GC tools if you notice stuttering from memory cleanup."
 - name: text.advice.gc.healthy_other
-  text: "Memory and cleanup look fine — lag is more likely from mods or world work, not RAM."
+  text: "Memory and cleanup look fine. Lag is more likely from mods or world work, not RAM."
 - name: text.advice.gc.java21_needed
   text: "Install Java 21 before changing launch flags (Minecraft 1.20.5+ / current NeoForge need it)."
 - name: text.advice.gc.java17_needed
@@ -278,7 +278,7 @@
 - name: text.advice.techmod.kubejs_title
   text: "KubeJS script error"
 - name: text.advice.techmod.kubejs_summary
-  text: "KubeJS logged a script error — usually a syntax or missing-item problem in server_scripts."
+  text: "KubeJS logged a script error, usually a syntax or missing-item problem in server_scripts."
 - name: text.advice.techmod.kubejs_step_1
   text: "Open `kubejs/server_scripts/` and check the file named in the log line."
 - name: text.advice.techmod.kubejs_step_2
@@ -288,7 +288,7 @@
 - name: text.advice.techmod.create_title
   text: "Create contraption issue"
 - name: text.advice.techmod.create_summary
-  text: "Create logged a contraption/collision error — often a stuck or oversized build."
+  text: "Create logged a contraption/collision error, often a stuck or oversized build."
 - name: text.advice.techmod.create_step_1
   text: "Back up the world first. If the crash names ContraptionCollider, update Create or install a fix for your Create version."
 - name: text.advice.techmod.create_step_2
@@ -306,46 +306,46 @@
 - name: text.advice.techmod.ae2_step_3
   text: "Update AE2 and companion mods to matching pack versions."
 - name: text.advice.connector.sinytra_loaded
-  text: "Sinytra Connector loaded — Fabric mods can be unstable."
+  text: "Sinytra Connector loaded. Fabric mods can be unstable."
 # RAM sizing advice (RamSizingAdvisor). Java passes every number already formatted, so the digits stay as they were.
 - name: text.advice.ram.insufficient_history
   text: "Need at least 7 days of live heap history before WatchTower can right-size -Xmx."
 - name: text.advice.ram.insufficient_samples
   text: "Not enough heap readings yet. WatchTower needs about a day of readings in this window before it can right-size -Xmx."
 - name: text.advice.ram.blocked_single_thread
-  text: "Tick time is high while the heap looks fine — more RAM will not fix this. Check Live MSPT / Spark before changing the panel plan."
+  text: "Tick time is high while the heap looks fine. More RAM will not fix this. Check Live MSPT / Spark before changing the panel plan."
 - name: text.advice.ram.blocked_gc_flags
-  text: "GC pause share is high while heap pressure is not full — fix JVM flags (Insights → Configs) before buying more RAM."
+  text: "GC pause share is high while heap pressure is not full. Fix JVM flags (Insights → Configs) before buying more RAM."
 - name: text.advice.ram.under_range
   args: [peak, xmx, min, max]
-  text: "Heap pressure stayed high over this window (peak ~{peak} GB of {xmx} GB). Raising -Xmx toward {min}–{max} GB may help — leave OS/container headroom."
+  text: "Heap pressure stayed high over this window (peak ~{peak} GB of {xmx} GB). Raising -Xmx toward {min}–{max} GB may help. Leave OS/container headroom."
 - name: text.advice.ram.under_plain
-  text: "Heap pressure stayed high over this window — more -Xmx (with OS headroom) may help."
+  text: "Heap pressure stayed high over this window. More -Xmx (with OS headroom) may help."
 - name: text.advice.ram.right_fine
   args: [peak, xmx]
-  text: "Heap peaked around {peak} GB of {xmx} GB — sizing looks fine for this window."
+  text: "Heap peaked around {peak} GB of {xmx} GB. Sizing looks fine for this window."
 - name: text.advice.ram.over
   args: [peak, xmx, soft]
-  text: "Heap stayed near {peak} GB of {xmx} GB over this week — you could likely drop toward ~{soft} GB. Confirm after a busy week before changing the panel plan."
+  text: "Heap stayed near {peak} GB of {xmx} GB over this week. You could likely drop toward ~{soft} GB. Confirm after a busy week before changing the panel plan."
 - name: text.advice.ram.right_about
   args: [peak, xmx]
-  text: "Heap peaked around {peak} GB of {xmx} GB — sizing looks about right for this window."
+  text: "Heap peaked around {peak} GB of {xmx} GB. Sizing looks about right for this window."
 - name: text.advice.ram.right_plain
   text: "Heap sizing looks about right for this window."
 - name: text.advice.ram.envelope_tight
   args: [host, source, xmx, min, max]
-  text: "Host memory ~{host} GB ({source}). Java heap (-Xmx) {xmx} GB leaves little room outside Java — risk of an external OOM kill. Try -Xmx{min}G–{max}G on this host, or a larger plan."
+  text: "Host memory ~{host} GB ({source}). Java heap (-Xmx) {xmx} GB leaves little room outside Java, which risks an external OOM kill. Try -Xmx{min}G–{max}G on this host, or a larger plan."
 # Launch and config audit (ConfigLaunchAdvisor). Numbers are passed as text.
 - name: text.advice.launch_audit.props_unreadable
   text: "Could not read server.properties"
 - name: text.advice.launch_audit.jvm_load_advice
   text: "Run a report or open Live to load JVM flag advice."
 - name: text.advice.launch_audit.view_lower_detail
-  text: "Higher view-distance loads more chunks per player — often the first place modded servers cut lag."
+  text: "Higher view-distance loads more chunks per player, so it is often the first place modded servers cut lag."
 - name: text.advice.launch_audit.view_raise_detail
   text: "Very low view-distance can feel abrupt for players; consider raising if intentional."
 - name: text.advice.launch_audit.sim_lower_detail
-  text: "Higher simulation-distance keeps more chunks ticking — consider lowering on busy modded servers."
+  text: "Higher simulation-distance keeps more chunks ticking. Consider lowering on busy modded servers."
 - name: text.advice.launch_audit.sim_raise_detail
   text: "Very low simulation-distance can stall farms and redstone; consider raising if intentional."
 - name: text.advice.launch_audit.int_missing
@@ -380,7 +380,7 @@
   text: "max-tick-time {n}ms gives the server room before a watchdog kill."
 - name: text.advice.launch_audit.tick_low
   args: [n]
-  text: "{n}ms is below 60000 — the watchdog can kill a modded server during heavy ticks. Consider raising it toward 60000."
+  text: "{n}ms is below 60000. The watchdog can kill a modded server during heavy ticks. Consider raising it toward 60000."
 - name: text.advice.launch_audit.tick_odd
   text: "This max-tick-time value is unusual. The default is 60000. 0 or below turns the watchdog off, and then a frozen server stays frozen."
 - name: text.advice.launch_audit.compression_missing
@@ -393,7 +393,7 @@
   text: "Compression is off (-1). Fine on a private network or behind a proxy on the same machine. On a public server it uses more bandwidth."
 - name: text.advice.launch_audit.compression_high
   args: [n]
-  text: "{n} is high — packets compress less often. Consider lowering toward 256."
+  text: "{n} is high. Packets compress less often. Consider lowering toward 256."
 - name: text.advice.launch_audit.compression_common
   args: [n]
   text: "Compression threshold {n} is in a common range."
@@ -418,7 +418,7 @@
   text: "Entity broadcast {n}% is in a common range."
 - name: text.advice.launch_audit.entity_low
   args: [n]
-  text: "Entity broadcast {n}% is low — fine if intentional for performance."
+  text: "Entity broadcast {n}% is low. Fine if intentional for performance."
 # Disk fill projection (DiskProjectionAnalyzer).
 - name: text.advice.disk.not_enough_history
   text: "Not enough disk history to project fill rate."
@@ -465,17 +465,17 @@
   text: "Recent unreviewed crash"
 - name: text.advice.restart.recent_crash_detail
   args: [hours]
-  text: "Unreviewed crash about {hours}h ago — review before restarting if unsure."
+  text: "Unreviewed crash about {hours}h ago. Review before restarting if unsure."
 - name: text.advice.restart.unreviewed_crashes_label
   text: "Unreviewed crashes"
 - name: text.advice.restart.unreviewed_crashes_old_detail
-  text: "There are unreviewed crashes older than the lookback window — review before restarting if unsure."
+  text: "There are unreviewed crashes older than the lookback window. Review before restarting if unsure."
 - name: text.advice.restart.unreviewed_crashes_detail
-  text: "There are unreviewed crashes — review them on Crashes before restarting if unsure."
+  text: "There are unreviewed crashes. Review them on Crashes before restarting if unsure."
 - name: text.advice.restart.health_critical_label
   text: "Server health critical"
 - name: text.advice.restart.health_critical_detail
-  text: "Overview health is critical — check Issues before you restart."
+  text: "Overview health is critical. Check Issues before you restart."
 - name: text.advice.restart.backup_ok_label
   text: "Fresh backup"
 - name: text.advice.restart.pregen_clear_label
@@ -508,7 +508,7 @@
   text: "Safe to restart"
 - name: text.advice.restart.lead_summary
   args: [label, detail]
-  text: "{label} — {detail}"
+  text: "{label}. {detail}"
 - name: text.advice.restart.caution_fallback
   text: "You can restart, but check the notes first."
 - name: text.advice.restart.hygiene_headline

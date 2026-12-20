@@ -25,7 +25,7 @@ public final class JsonSnapshotStore implements SnapshotStore {
         Path path = pathFor(name);
         Files.createDirectories(path.getParent());
         synchronized (WatchtowerPathLocks.lockFor(path)) {
-            // Rebuildable: the next scan writes it again, so no fsync (D-62).
+            // Rebuildable: the next scan writes it again, so no fsync.
             SafeFiles.writeString(path, text, Durability.NO_SYNC);
         }
     }

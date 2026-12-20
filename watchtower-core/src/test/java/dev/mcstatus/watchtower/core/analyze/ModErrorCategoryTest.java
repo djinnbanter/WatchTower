@@ -16,11 +16,11 @@ class ModErrorCategoryTest {
 
         assertNull(ModErrorCategory.classify(
                 "[Server thread/INFO] [minecraft/]: <Player> create contraption looks cool"));
-        // Round 1 (review M6): a hyphenated mod id that holds "create" is not Create.
+        // A hyphenated mod id that holds "create" is not Create.
         ModErrorCategory.Hit near = ModErrorCategory.classify(
                 "[Server thread/ERROR] [ae2-create-compat/]: contraption collision failed");
         assertTrue(near == null || !ModErrorCategory.CREATE_CONTRAPTION.equals(near.category()));
-        // Round 4: the verb "create" is not the Create mod.
+        // The verb "create" is not the Create mod.
         for (String verb : new String[] {
                 "[Server thread/ERROR] [minecraft/]: Failed to create world: collision with existing save",
                 "[Server thread/ERROR] [minecraft/]: Could not create directory for contraption cache"}) {
@@ -40,7 +40,7 @@ class ModErrorCategoryTest {
                 "[Server thread/INFO] [KubeJS Server/]: Reloading server scripts / bindings"));
     }
 
-    // LL3 task 9 (M2): a line only the swapped-in known-issue list takes is not classified as a mod error.
+    // A line only the swapped-in known-issue list takes is not classified as a mod error.
     @Test
     void classifyFollowsTheLiveKnownIssueList() {
         String line = "[Server thread/ERROR] [ae2/]: Grid channel network overflow zzswapcatzz";
@@ -99,7 +99,7 @@ class ModErrorCategoryTest {
         assertEquals("someweirdmod", hit.primaryMod());
     }
 
-    /** LL2 #3: a KubeJS WARN line that mentions an exception is not a script error. */
+    /** A KubeJS WARN line that mentions an exception is not a script error. */
     @Test
     void kubejsWarnWithExceptionIsNotAScriptError() {
         ModErrorCategory.Hit hit = ModErrorCategory.classify("[12:00:00] [Server thread/WARN] [KubeJS Server/]: "
@@ -114,7 +114,7 @@ class ModErrorCategoryTest {
         assertEquals(ModErrorCategory.KUBEJS_SCRIPT, hit.category());
     }
 
-    // LL4 task 12 (audit #18): neoforge, forge and c are loader namespaces, never the mod behind a recipe format error.
+    // Neoforge, forge and c are loader namespaces, never the mod behind a recipe format error.
     @Test
     void recipeFormatNamesAModNotALoaderNamespace() {
         for (String ns : new String[] {"neoforge", "forge", "c"}) {
@@ -129,7 +129,7 @@ class ModErrorCategoryTest {
         assertEquals("examplemod", mod.primaryMod());
     }
 
-    // Beta.5 task 1.4: every kind has a plain title in the rulebook; the Problems row shows it.
+    // Every kind has a plain title in the rulebook; the Problems row shows it.
     @Test
     void everyKindHasAPlainTitle() {
         dev.mcstatus.watchtower.core.rulebook.RulebookText.install(

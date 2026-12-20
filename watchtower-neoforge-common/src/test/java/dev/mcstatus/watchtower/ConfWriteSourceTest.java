@@ -61,7 +61,7 @@ class ConfWriteSourceTest {
     private static final Pattern FILE_WRITE_OF_CONF = Pattern.compile(
             "Files\\.(write|writeString|newBufferedWriter)\\([^;]*\\b(conf|confFile|confPath)\\b");
 
-    /** Rule 2 of R41: only the store (and the writer it uses) writes watchtower.conf. */
+    /** Only the store (and the writer it uses) writes watchtower.conf. */
     @Test
     void onlyTheStoreWritesTheConf() throws IOException {
         List<String> bad = new ArrayList<>();

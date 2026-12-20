@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** MN1 B1 item 4: a silent-fail item may have more than one space between its fields. */
+/** A silent-fail item may have more than one space between its fields. */
 class LogDetectionListsTest {
 
     @Test

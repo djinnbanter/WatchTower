@@ -52,7 +52,7 @@ const HEAD_CATEGORY = {
   'crash.mod.load-script': 'mod',
   'crash.mod.runtime': 'mod',
   'crash.loader.failed': 'loader',
-  // LL2 crash rules, added on purpose; the Java twin (CrashKindRules, CrashKindWritersTest) has the same eight.
+  // Crash rules added on purpose; the Java twin (CrashKindRules, CrashKindWritersTest) has the same eight.
   'crash.mod.client-on-server': 'mod',
   'crash.mod.mekanism-cap-cache': 'mod',
   'crash.mod.carryon-potion': 'mod',
@@ -64,13 +64,13 @@ const HEAD_CATEGORY = {
   'crash.host.native-library-sable': 'host_resource',
   'crash.client.manual-debug': 'unknown',
   'crash.mod.duplicate-registry-key': 'mod',
-  // LL4 task 12 round 3: a gzip file that would not read, on purpose; the Java twin (CrashKindRules) has it too.
+  // A gzip file that would not read, on purpose; the Java twin (CrashKindRules) has it too.
   'crash.world.data-file-corrupt': 'host_resource',
-  // LL4 final review B3: errors of the machine, which name no mod.
+  // Errors of the machine, which name no mod.
   'crash.host.disk-full': 'host_resource',
   'crash.host.open-files': 'host_resource',
   'crash.host.file-access': 'host_resource',
-  // LL4 task 11: a failed mod load with no proven cause, taken out of crash.mod.load-dependency.
+  // A failed mod load with no proven cause, taken out of crash.mod.load-dependency.
   'crash.mod.load-error': 'mod',
 };
 
@@ -148,7 +148,7 @@ test('dynamic crash.host.native-library resolves to host_resource with no blame 
   assert.ok(narrative.fix_hints.length > 0);
 });
 
-// RFC E9: the Linux text of a locked world folder (session.lock: already locked) is an env_lock check too.
+// The Linux text of a locked world folder (session.lock: already locked) is an env_lock check too.
 test('a locked session.lock line reaches the DR env_lock check', async () => {
   const { senseCrash } = await import('./crashClassifier.js');
   const path = '/workspaces/asucar/servidor_minecraft/./world_nether/session.lock';
@@ -160,7 +160,7 @@ test('a locked session.lock line reaches the DR env_lock check', async () => {
   assert.equal(c.details.locked_path, path);
 });
 
-// RFC E1: the namespace form of an invalid resource name, with the location quoted.
+// The namespace form of an invalid resource name, with the location quoted.
 test('an invalid namespace location reaches the DR asset check', async () => {
   const { senseCrash } = await import('./crashClassifier.js');
   const row = { file: 'd.txt', exception: "net.minecraft.util.ResourceLocationException: Non [a-z0-9_.-] character in namespace of location: 'thermal:silver_nugget'" };

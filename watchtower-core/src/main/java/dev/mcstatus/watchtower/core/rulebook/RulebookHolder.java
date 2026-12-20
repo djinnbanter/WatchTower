@@ -1,7 +1,7 @@
 package dev.mcstatus.watchtower.core.rulebook;
 
 /**
- * Holds rulebook state (spec 9.4, ruling D10, R65 RUL-03). The state lives in {@link Slots}, an instance, so a
+ * Holds rulebook state. The state lives in {@link Slots}, an instance, so a
  * test can own a private set. The running JVM uses one process instance, {@link #shared()}, and the static
  * methods here are one-line calls on it, so the core readers ({@code AdviceRules}, {@code RulebookText},
  * {@code CrashRuleRegistry}, {@code IntelligencePackCatalog}, {@code StatusLimits}) and the server's

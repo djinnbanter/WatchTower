@@ -93,7 +93,7 @@ class CorpusWinnerAndBenignBaselineTest {
     }
 
     /**
-     * LL5: each crash patch keeps a positive sample and a near-miss in the recorded corpus, so the winner check above
+     * Each crash patch keeps a positive sample and a near-miss in the recorded corpus, so the winner check above
      * covers them. A near-miss records no winner or a different one.
      */
     @Test
@@ -125,7 +125,7 @@ class CorpusWinnerAndBenignBaselineTest {
         }
     }
 
-    /** LL5 log patches (7, 13, 14): each item hits its own line and not the near-miss line. */
+    /** Each item hits its own line and not the near-miss line. */
     @Test
     void ll5LogPatchesHitTheirLinesAndSkipNearMisses() {
         String err = "[01Dec2026 10:00:00.000] [Server thread/ERROR] [net.minecraft.server.Foo/]: ";

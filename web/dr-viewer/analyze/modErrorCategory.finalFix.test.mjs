@@ -1,4 +1,4 @@
-// MN1 final fix: loggers that are libraries, spelled with spaces or hyphens, or dotted from the mod id.
+// Loggers that are libraries, spelled with spaces or hyphens, or dotted from the mod id.
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyModErrorLine } from './modErrorCategory.js';

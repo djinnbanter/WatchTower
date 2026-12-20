@@ -11,7 +11,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * LL5 Task 4 (Seam 3a + Patch 4): reflection caller guard, ModLoadingException inner mixin ownership,
+ * Reflection caller guard, ModLoadingException inner mixin ownership,
  * RegistryDataLoader mixin bystander skip, and caughtOwner mixin resolution across vanilla frames.
  */
 class StackOwnershipTest {
@@ -335,7 +335,7 @@ class StackOwnershipTest {
         }
     }
 
-    /** LL5 Patch 14: a hybrid server's bridge (Arclight) only passes a plugin's call on. It is not the cause. */
+    /** A hybrid server's bridge (Arclight) only passes a plugin's call on. It is not the cause. */
     @Test
     void hybridBridgeAbovePluginIsNotBlamed() {
         List<String> lines = List.of(

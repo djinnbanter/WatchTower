@@ -1,5 +1,5 @@
 /**
- * Port of FmlIssueParser.java — NeoForge multi-block + dependency/conflict banners (G-10 / CA-18).
+ * Port of FmlIssueParser.java — NeoForge multi-block + dependency/conflict banners.
  */
 
 import { usableModFile } from './crashScanner.js';

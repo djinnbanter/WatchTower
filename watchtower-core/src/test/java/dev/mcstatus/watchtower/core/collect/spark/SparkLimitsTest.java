@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
- * R13 T5 (D10): the Spark cuts are limits. Each limit holds today's literal, and moving a limit moves every
+ * The Spark cuts are limits. Each limit holds today's literal, and moving a limit moves every
  * site that used the literal.
  */
 class SparkLimitsTest {
@@ -57,7 +57,7 @@ class SparkLimitsTest {
         assertEquals(want, got);
     }
 
-    // ---- profile helpers ---------------------------------------------------------------------------
+    // profile helpers
 
     private static JsonObject rollup(String modId, double ownPct, double pct, double involvement) {
         JsonObject r = new JsonObject();
@@ -166,7 +166,7 @@ class SparkLimitsTest {
                 rollups, limits);
     }
 
-    // ---- own share (8 %): five sites ---------------------------------------------------------------
+    // own share (8 %): five sites
 
     @Test
     void ownShareCutReadsLimit() throws Exception {
@@ -217,7 +217,7 @@ class SparkLimitsTest {
         return profile.has("key_findings") ? profile.getAsJsonArray("key_findings").size() : 0;
     }
 
-    // ---- own share warn (15 %): three sites --------------------------------------------------------
+    // own share warn (15 %): three sites
 
     @Test
     void ownShareWarnCutReadsLimit() {
@@ -234,7 +234,7 @@ class SparkLimitsTest {
         assertNotEquals(recA.get("priority").getAsInt(), recB.get("priority").getAsInt(), "priority (SRB:1390)");
     }
 
-    // ---- tick cuts: six limits, all sites ----------------------------------------------------------
+    // tick cuts: six limits, all sites
 
     private static final String TICK = "spark.tick.health";
 

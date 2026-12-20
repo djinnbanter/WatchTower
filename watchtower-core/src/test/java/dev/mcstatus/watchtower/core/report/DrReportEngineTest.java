@@ -72,7 +72,7 @@ class DrReportEngineTest {
         assertEquals(stateBefore, stateAfter, "DR run must not mutate server state file");
     }
 
-    /** R46 T4 (review M3): the report engine's status step puts the one block into the facts it writes. */
+    /** The report engine's status step puts the one block into the facts it writes. */
     @Test
     void factsCarryTheStatusBlockTheEngineStamped() throws Exception {
         buildCrashLoopFixture(serverDir);

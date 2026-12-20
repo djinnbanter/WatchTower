@@ -40,7 +40,7 @@ class ModJarDriftConditionTest {
             IssuesLiveRecord row = LiveRuleSupport.one(rows, "issue.mod.jar-drift.swap-jar");
             assertEquals("MOD_JAR_DRIFT:SWAP.JAR", row.legacyKey().toUpperCase(java.util.Locale.ROOT));
             assertEquals("warning", row.severity());
-            assertEquals("`swap.jar` changed without a version bump — verify this was intentional.", row.message());
+            assertEquals("`swap.jar` changed without a version bump. Verify this was intentional.", row.message());
         } finally {
             IntelligencePackCatalog.clearActive();
         }

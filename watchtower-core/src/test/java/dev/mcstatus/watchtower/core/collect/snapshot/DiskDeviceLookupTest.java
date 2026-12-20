@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/** A4: the device lookup, fed files that look like the real ones. */
+/** The device lookup, fed files that look like the real ones. */
 class DiskDeviceLookupTest {
 
     private static final String PCI = "/sys/devices/pci0000:00/0000:00:1f.2/ata1/host0/target0:0:0/0:0:0:0/block/";

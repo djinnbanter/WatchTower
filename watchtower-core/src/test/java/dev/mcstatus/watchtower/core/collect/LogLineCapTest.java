@@ -14,7 +14,7 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** LL2 #8: very long log lines (NBT dumps) are cut before any regex scan, so one log cannot stall a report. */
+/** Very long log lines (NBT dumps) are cut before any regex scan, so one log cannot stall a report. */
 class LogLineCapTest {
 
     @TempDir

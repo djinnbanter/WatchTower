@@ -21,8 +21,8 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- * Moves a damaged {@code watchtower.db} aside into {@code watchtower/corrupt-quarantine/<yyyy-MM-dd_HH-mm-ss>/}
- * (spec A3). A folder without {@code resolved.txt} is pending; a recovery action marks it resolved. Nothing in a
+ * Moves a damaged {@code watchtower.db} aside into {@code watchtower/corrupt-quarantine/<yyyy-MM-dd_HH-mm-ss>/}.
+ * A folder without {@code resolved.txt} is pending; a recovery action marks it resolved. Nothing in a
  * quarantine folder is ever deleted.
  */
 final class StorageQuarantine {

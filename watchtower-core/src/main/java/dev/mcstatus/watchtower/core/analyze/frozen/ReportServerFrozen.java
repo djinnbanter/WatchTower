@@ -8,11 +8,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Today's Java answer for the report's server, log, session and crash rows (R15b task 6), used only when no
+ * Today's Java answer for the report's server, log, session and crash rows, used only when no
  * rulebook can decide an id (a broken or missing book, a time-out, a stall, the budget). The conditions are the
  * ones {@code FactsBuilder} raised these rows with before they moved into rules, read from the report bag. A fact
  * that is absent makes its test false, as it does in a rule. The 30-minute gap of the second abnormal-stop branch
- * has no limit key (ruling D25) and stays a literal here and in the rule.
+ * has no limit key and stays a literal here and in the rule.
  */
 public final class ReportServerFrozen {
 

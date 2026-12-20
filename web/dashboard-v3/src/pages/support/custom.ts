@@ -8,10 +8,8 @@ import {
 } from './view';
 import type { BuiltCatalog } from './view';
 
-// ---------------------------------------------------------------------------------------------------------------
 // The custom pack. The four presets only fill these settings in. Every key sent below is one that
 // SupportComposeOptions.fromJson reads (core/report/support/SupportComposeOptions.java:249-322).
-// ---------------------------------------------------------------------------------------------------------------
 
 /** 0 means left out, 'full' means the whole file. */
 export type LogPick = 0 | 'full' | number;
@@ -111,7 +109,7 @@ function buildPreset(cat: BuiltCatalog, id: PresetId): { settings: CustomSetting
 }
 
 /**
- * What the Custom card starts with (beta.5): latest.log and the three newest crash reports ticked, records as the Quick preset.
+ * What the Custom card starts with: latest.log and the three newest crash reports ticked, records as the Quick preset.
  * Custom is not a server preset. The request carries the explicit file lists with preset 'CUSTOM'.
  */
 function customDefaults(cat: BuiltCatalog): CustomSettings {
@@ -182,9 +180,7 @@ export function currentLabel(cat: BuiltCatalog, from: PresetId, c: CustomSetting
   return sameSettings(c, customFromPreset(cat, from)) ? from : 'CUSTOM';
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // What the request carries
-// ---------------------------------------------------------------------------------------------------------------
 
 /** The body for the quality gate and for compose: exactly the choices on the page. */
 export function customPayload(cat: BuiltCatalog, from: PresetId, c: CustomSettings, override = false, forceCustom = false): Record<string, unknown> {
@@ -227,9 +223,7 @@ export function customPayload(cat: BuiltCatalog, from: PresetId, c: CustomSettin
   return out;
 }
 
-// ---------------------------------------------------------------------------------------------------------------
 // Size
-// ---------------------------------------------------------------------------------------------------------------
 
 export type CustomSize = {
   logs: number;
@@ -254,8 +248,8 @@ export function sizesKnown(cat: BuiltCatalog): boolean {
 }
 
 /**
- * How much smaller a plain text file gets in the zip. Measured on the AMP support pack of 14 Dec 2026
- * (.superpowers/sdd/2026-12-14-amp-beta3/pack-1014): latest.log 0.092, debug.log 0.073, crash reports 0.19.
+ * How much smaller a plain text file gets in the zip. Measured on the AMP support pack of 14 Dec 2026:
+ * latest.log 0.092, debug.log 0.073, crash reports 0.19.
  * 0.12 sits between the logs and the crashes and keeps the estimate on the cautious side.
  */
 export const TEXT_ZIP_RATIO = 0.12;

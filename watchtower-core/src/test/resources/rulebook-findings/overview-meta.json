@@ -141,7 +141,7 @@
     "show": true,
     "rss_gb": 10.82,
     "heap_max_gb": 8,
-    "message": "Native memory (RSS) is elevated vs Java heap max — possible off-heap/native leak; check mods using JNI or large direct buffers."
+    "message": "Native memory (RSS) is elevated vs Java heap max. Possible off-heap/native leak; check mods using JNI or large direct buffers."
   },
   "safe_restart": {
     "verdict": "caution",

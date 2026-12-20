@@ -15,7 +15,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * B1 of the AMP beta.1 feedback: a trimmed copy of the ops cache of the AMP server (five mods with data files the game
+ * A trimmed copy of the ops cache of the AMP server (five mods with data files the game
  * could not load, two mods with skipped client code, a Fabric jar, a stale backup). It used to raise 13 rows, four of
  * them about the same log lines twice. It must now raise one row for the data files and one for the client code.
  */

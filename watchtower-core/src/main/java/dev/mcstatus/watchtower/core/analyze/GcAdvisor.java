@@ -35,7 +35,7 @@ public final class GcAdvisor {
     public static final String ACTION_APPLY_LARGE_OVERRIDES = "apply_large_overrides";
     public static final String ACTION_KEEP = "keep";
     public static final String ACTION_KEEP_ADVANCED = "keep_advanced";
-    /** Java 21 or newer on plain default flags with no cleanup trouble: the defaults are fine (D13b). */
+    /** Java 21 or newer on plain default flags with no cleanup trouble: the defaults are fine. */
     public static final String ACTION_DEFAULTS_OK = "defaults_ok";
     public static final String ACTION_OPTIONAL_ZGC = "optional_zgc";
 
@@ -132,7 +132,7 @@ public final class GcAdvisor {
 
         boolean raise = VERDICT_HEAP_BOUND.equals(verdict) || VERDICT_GC_BOUND.equals(verdict);
         // Lifetime/uptime GC % is diluted on long-running servers — only raise gc_bound Issues
-        // when we have a sustained (L1) window or an explicit live delta sample.
+        // when we have a sustained window or an explicit live delta sample.
         if (raise && VERDICT_GC_BOUND.equals(verdict)) {
             String pauseSource = Json.str(input, "pause_source", null);
             boolean sustained = Json.bool(input, "sustained_gc_pause", false)
@@ -298,7 +298,7 @@ public final class GcAdvisor {
     }
 
     /**
-     * Research §6 matrix: always pick a recommend_action; paste baseline when adopt/complete/large. The action
+     * Research matrix: always pick a recommend_action; paste baseline when adopt/complete/large. The action
      * word comes from the {@code advice.gc.*} action rules, after the ZGC gate rule. The flag pastes and the
      * missing list are built here from that word. If no rule answers, today's matrix answers whole.
      */
@@ -501,7 +501,7 @@ public final class GcAdvisor {
 
     /**
      * Today's recommendation matrix, frozen. It is the answer of last resort for {@link #resolveRecommendation},
-     * and the reference a test compares the rules against. It goes with the Java audit (R15).
+     * and the reference a test compares the rules against. It goes with the Java audit.
      */
     static Recommendation frozenRecommendation(
             String verdict,
@@ -645,7 +645,7 @@ public final class GcAdvisor {
 
     /**
      * Today's verdict tree, frozen. It is the answer of last resort for {@link #verdictDecision}, and the
-     * reference a test compares the rules against. It goes with the Java audit (R15).
+     * reference a test compares the rules against. It goes with the Java audit.
      */
     static String resolveVerdict(
             double heapPressure,
@@ -719,7 +719,7 @@ public final class GcAdvisor {
             LimitResolver limits) {
         String text = adviceBody(verdict, profile, javaMajor, mcVersion, loader, xmxGb, xmsEq, largeOk,
                 heapPressure, gcPausePct, cpuCount, reco, limits);
-        // Q2: with no after-GC reading the advice says so for every verdict, whichever way the verdict was
+        // With no after-GC reading the advice says so for every verdict, whichever way the verdict was
         // reached (rule or frozen tree). The single-thread sentences already say it themselves, and a heap-bound
         // verdict always has a reading.
         if (Double.isNaN(heapPressure)
@@ -756,7 +756,7 @@ public final class GcAdvisor {
                     RulebookText.values("pressure", fmt(heapPressure)));
             case VERDICT_GC_BOUND -> gcBoundAdvice(profile, xmxGb, largeOk, gcPausePct, javaMajor, mcVersion,
                     loader, cpuCount, limits);
-            // Q2: no after-GC reading, so say the memory number is missing instead of printing a "?".
+            // No after-GC reading, so say the memory number is missing instead of printing a "?".
             case VERDICT_SINGLE_THREAD -> Double.isNaN(heapPressure) && Double.isNaN(gcPausePct)
                     ? RulebookText.say("text.advice.gc.single_thread_no_data", RulebookText.values())
                     : Double.isNaN(heapPressure)

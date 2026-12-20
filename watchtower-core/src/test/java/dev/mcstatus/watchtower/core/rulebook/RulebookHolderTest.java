@@ -20,12 +20,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Spec 9.4 and ruling D10: one class holds the live rulebook. No other main class has a static field of type
+ * One class holds the live rulebook. No other main class has a static field of type
  * {@code RulebookService} or {@code Rulebook}, except {@code RulebookService}'s own lazy built-in book
  * ({@code BuiltinBook.BOOK}).
  *
  * <p>The scan is type-exact on purpose. Two statics hold a service or a book inside another type and are not
- * holders: {@code CrashRuleRegistry.Carry.BY_SERVICE} is a weak map keyed by service (R57's pause carry; it holds
+ * holders: {@code CrashRuleRegistry.Carry.BY_SERVICE} is a weak map keyed by service (the pause carry; it holds
  * services as keys, never a live service of its own), and {@code IntelligencePackCatalog.words} caches the pack
  * words of one book next to that book. {@code RulebookRuntime}'s conf-link registration keeps the service it was
  * registered for in a record for the same reason: it is a key, not a second live service.

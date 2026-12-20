@@ -275,7 +275,7 @@ public final class JvmFlagsClassifier {
         String k = key.strip();
         return switch (k) {
             case "UseG1GC" -> "-XX:+UseG1GC";
-            // D13: no longer part of the baseline, so no longer pasted.
+            // No longer part of the baseline, so no longer pasted.
             case "ParallelRefProcEnabled", "MaxGCPauseMillis=200" -> null;
             case "DisableExplicitGC" -> "-XX:+DisableExplicitGC";
             case "AlwaysPreTouch" -> "-XX:+AlwaysPreTouch";

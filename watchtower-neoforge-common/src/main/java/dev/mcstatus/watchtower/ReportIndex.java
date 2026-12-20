@@ -79,7 +79,7 @@ public final class ReportIndex {
 
     /**
      * Whether this folder's records are the JSON files. The engine kind of the handle that owns the folder says so
-     * (D30); the store is a stable view that is never a {@code JsonReportStore}. With no handle, it is the store.
+     *; the store is a stable view that is never a {@code JsonReportStore}. With no handle, it is the store.
      */
     private static boolean readsFiles(Path dir, ReportStore store) {
         StorageHandle owner = StorageHandles.owner(SwappableStores.Kind.REPORTS, dir);

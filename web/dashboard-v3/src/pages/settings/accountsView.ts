@@ -147,7 +147,7 @@ export function extraToast(a: AccountRow, key: ExtraKey, on: boolean): string {
   return `${a.name} can ${on ? 'now' : 'no longer'} ${verb}.`;
 }
 
-// ---------- row actions and the inline confirm ----------
+// row actions and the inline confirm
 
 export type ConfirmKind = 'reset' | 'disable' | 'delete';
 export type ActionId = ConfirmKind | 'enable';
@@ -199,7 +199,7 @@ export function toggleRow(s: OpenState, id: string): OpenState {
 export const askConfirm = (s: OpenState, id: string, kind: ConfirmKind): OpenState => ({ ...s, confirm: { id, kind } });
 export const cancelConfirm = (s: OpenState): OpenState => ({ ...s, confirm: null });
 
-// ---------- add form ----------
+// add form
 
 export const NAME_RULE = 'Use 3 to 32 letters, numbers, _ or - for the username.';
 export const ADD_HELP = 'WatchTower makes a temporary password and shows it once.';
@@ -230,7 +230,7 @@ export function actionError(err: unknown): string {
   return accountError(err, 'That did not work. Try again.');
 }
 
-// ---------- request bodies ----------
+// request bodies
 
 export const createAccountPayload = (name: string, role: Role): { username: string; role: Role } => ({ username: name.trim(), role });
 
@@ -251,7 +251,7 @@ export function updateAccountPayload(id: string, patch: UpdatePatch): Record<str
 export const resetPayload = (id: string, clearTwoStep = false): { id: string; clear_2fa?: true } => (clearTwoStep ? { id, clear_2fa: true } : { id });
 export const deletePayload = (id: string): { id: string } => ({ id });
 
-// ---------- results ----------
+// results
 
 export type Temp = { name: string; password: string };
 export type Outcome = { toast: string; temp: Temp | null };

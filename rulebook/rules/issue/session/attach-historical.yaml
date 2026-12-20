@@ -17,4 +17,4 @@ result:
   window: report
 text:
   title: Crafty su session closed earlier
-  summary: "Crafty su session closed ({report.session.su_crafty_count} in window) — server has since recovered."
+  summary: "Crafty su session closed ({report.session.su_crafty_count} in window). The server has since recovered."

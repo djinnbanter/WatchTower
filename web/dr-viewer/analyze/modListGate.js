@@ -1,5 +1,5 @@
 /**
- * Port of ModListGate.java — early-return gate for mod-list–dependent crash rules (CA-17).
+ * Port of ModListGate.java — early-return gate for mod-list–dependent crash rules.
  */
 
 // Fallback for a bundle without lists; useConnectorList gives the gate the rulebook's list.mods.connector.

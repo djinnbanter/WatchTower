@@ -36,7 +36,7 @@ test('Fabric list gives ids and skips the runtime ids', () => {
   assert.deepEqual([...installedFromLog(lines)].sort(), ['examplemod', 'othermod']);
 });
 
-// Ruling (MN1 T5): a Fabric jar-in-jar child counts as installed; the loader really loaded it.
+// A Fabric jar-in-jar child counts as installed; the loader really loaded it.
 test('Fabric nested children count as installed', () => {
   const lines = [
     '\t- examplemod 1.2.0',
@@ -78,7 +78,7 @@ test('junk indented lines add no id', () => {
   assert.equal(installedFromLog(lines).size, 0);
 });
 
-// Ruling (MN1 T5 fix 1): only the last boot's list counts.
+// Only the last boot's list counts.
 test('only the last boot list counts', () => {
   const lines = [
     '[28Nov2026 09:00:00.000] [main/INFO]: Loading 2 mods:', '\t- oldmod 1.0.0', '\t- keepmod 1.0.0',

@@ -18,7 +18,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The seams of the OpsCacheWriter split (R65 task 18). */
+/** The seams of the OpsCacheWriter split. */
 class OpsCacheWriterSplitTest {
 
     private static Path mainOps() {

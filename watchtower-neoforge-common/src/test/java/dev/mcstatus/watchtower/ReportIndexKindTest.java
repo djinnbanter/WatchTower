@@ -16,7 +16,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** R51 T5c (D30): ReportIndex reads the engine kind, not the class of the store, to choose file or stored mode. */
+/** ReportIndex reads the engine kind, not the class of the store, to choose file or stored mode. */
 class ReportIndexKindTest {
 
     @TempDir
@@ -63,7 +63,7 @@ class ReportIndexKindTest {
         handle = StorageHandles.of(server);
         handle.engine(StorageHandle.Engine.SQLITE);
         Path dir = writeFacts("one");
-        // R65 T10: an empty slot in a SQLite world throws, so the test installs a store (JSON files stand in for the database)
+        // An empty slot in a SQLite world throws, so the test installs a store (JSON files stand in for the database)
         handle.install(dev.mcstatus.watchtower.core.storage.SwappableStores.Kind.REPORTS,
                 new dev.mcstatus.watchtower.core.report.JsonReportStore(dir));
 
@@ -81,7 +81,7 @@ class ReportIndexKindTest {
         ReportIndex.entries(dir);
         assertEquals(1, ReportIndex.rebuildCount());
 
-        handle.install(dev.mcstatus.watchtower.core.storage.SwappableStores.Kind.REPORTS, new dev.mcstatus.watchtower.core.report.JsonReportStore(dir)); // an empty slot refuses once the kind is not JSON (R65 T10 fix)
+        handle.install(dev.mcstatus.watchtower.core.storage.SwappableStores.Kind.REPORTS, new dev.mcstatus.watchtower.core.report.JsonReportStore(dir)); // an empty slot refuses once the kind is not JSON
         handle.engine(StorageHandle.Engine.MEMORY);
         ReportIndex.entries(dir);
 

@@ -89,7 +89,7 @@ public final class OpsCacheSchema {
     public static final int MOD_ERROR_RETENTION_DAYS = 7;
     public static final int SILENT_FAIL_RETENTION_DAYS = 7;
 
-    /** Old write-time key on activity, backups_live, world_pressure and the reconciled crashes block. Removed 24 Nov (R45); never written, stripped from stored data on rewrite. */
+    /** Old write-time key on activity, backups_live, world_pressure and the reconciled crashes block. Removed 24 Nov; never written, stripped from stored data on rewrite. */
     public static final String OLD_SCANNED_AT = "scanned_at";
     public static final String ACTIVITY_UPDATED_AT = "updated_at";
     public static final String ACTIVITY_NEW_COUNT = "new_count";

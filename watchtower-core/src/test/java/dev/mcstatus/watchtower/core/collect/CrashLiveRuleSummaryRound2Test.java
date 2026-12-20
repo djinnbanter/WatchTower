@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R66 live crash fix, round 2: servers upgraded from an older jar get the sentence once for crashes they
+ * Servers upgraded from an older jar get the sentence once for crashes they
  * already scanned; the sqlite row is checked from the file, not from memory; the saved row only borrows the
  * prior sentence when the same rule matched.
  */

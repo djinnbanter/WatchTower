@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R47 T4b: wizard progress is one file under watchtower/, the same in every storage mode. */
+/** Wizard progress is one file under watchtower/, the same in every storage mode. */
 class SetupWizardStoreTest {
 
     @TempDir

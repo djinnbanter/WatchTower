@@ -28,5 +28,5 @@ text:
   title: "A player cannot join: registry"
   summary: "{join.group.summary}"
   fix_steps:
-    - "Client and server registries disagree — sync the pack (same loader + same mod set)."
+    - "Client and server registries disagree. Sync the pack (same loader and same mod set)."
     - "Open Session → Join clinic and Copy fix for a player-safe list."

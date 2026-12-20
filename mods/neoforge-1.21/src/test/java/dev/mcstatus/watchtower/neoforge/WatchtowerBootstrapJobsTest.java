@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R49 T4c: the loader's start and stop of one server's {@code Jobs} (the seam under the NeoForge events). */
+/** The loader's start and stop of one server's {@code Jobs} (the seam under the NeoForge events). */
 class WatchtowerBootstrapJobsTest {
 
     private final List<String> infos = Collections.synchronizedList(new ArrayList<>());
@@ -149,7 +149,7 @@ class WatchtowerBootstrapJobsTest {
                 + " (1): spark-auto-capture.", warns.get(0));
     }
 
-    // Fix round 2 (review I1): a step that throws is logged with its name, and the later steps still run.
+    // A step that throws is logged with its name, and the later steps still run.
     @Test
     void aThrowingStopStepDoesNotSkipStorageClose() {
         List<String> ran = new ArrayList<>();

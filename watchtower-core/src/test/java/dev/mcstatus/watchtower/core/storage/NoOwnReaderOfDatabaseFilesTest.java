@@ -21,7 +21,7 @@ class NoOwnReaderOfDatabaseFilesTest {
             "SqliteAuditStore.java", "SqliteSnapshotStore.java", "SqliteIncidentStore.java", "SqliteOpsStore.java",
             "SqliteReportStore.java", "SqliteStateStore.java", "SqliteMetricsStore.java",
             "StorageImport.java", "StorageExport.java", "StorageUsage.java", "StorageSources.java", "StorageApi.java",
-            // the recovery CLI copies and reads the database when the game will not boot (sprint 30a spec 6.2)
+            // the recovery CLI copies and reads the database when the game will not boot
             "DatabaseRecords.java");
 
     private static Path repoRoot() {

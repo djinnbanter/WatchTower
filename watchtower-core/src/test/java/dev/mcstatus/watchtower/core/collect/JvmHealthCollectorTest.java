@@ -20,7 +20,7 @@ class JvmHealthCollectorTest {
     }
 
     /**
-     * R12 T2, spec 9.2. When the JVM has a last-GC record, the heap sample carries an after-GC reading
+     * Spec 9.2. When the JVM has a last-GC record, the heap sample carries an after-GC reading
      * (the sample key is after_gc_pct; the rule fact is jvm.heap_after_gc_pct). When it has none, the key is
      * absent and the pre-GC pressure_pct is not copied into it.
      */
@@ -102,7 +102,7 @@ class JvmHealthCollectorTest {
         }
     }
 
-    /** R12 T12: an average over L1 rows counts only the rows that carry an after-GC number. */
+    /** An average over L1 rows counts only the rows that carry an after-GC number. */
     @Test
     void averageSkipsRowsWithoutAfterGc() throws Exception {
         Path tmp = Files.createTempFile("wt-rollups-ag", ".json");

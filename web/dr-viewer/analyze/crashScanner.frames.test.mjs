@@ -59,7 +59,7 @@ test('the literal equals rulebook/lists/frames-framework.yaml', () => {
   assert.deepEqual([...FRAME_PREFIXES].sort(), [...yaml].sort());
 });
 
-// MN1 Task 3: with an installed set, a frame names the one installed mod it points at. Without one, nothing changes.
+// With an installed set, a frame names the one installed mod it points at. Without one, nothing changes.
 test('ioGithubFrameNamesInstalledMod', () => {
   const text = head + '\tat io.github.someauthor.examplemod.Tick.run(Tick.java:5)\n';
   assert.equal(parseCrashReport(text, 'c.txt', null, new Set(['examplemod'])).stack_frames[0].mod_id, 'examplemod');

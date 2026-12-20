@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5-0 (D30): {@link StateManager#batch} keeps the cross-process lock for a JSON state file. The decision comes
+ * {@link StateManager#batch} keeps the cross-process lock for a JSON state file. The decision comes
  * from the handle's engine kind, not from {@code instanceof}, so it holds when the caller has a handle view (a
  * Proxy) and not the raw store.
  */
@@ -114,7 +114,7 @@ class StateManagerEngineKindTest {
         assertEquals(7, StateManager.getLagBreachStreak(state));
     }
 
-    /** R62: every converted writer runs through batch on a SQLite-style store, where there is no file lock. */
+    /** Every converted writer runs through batch on a SQLite-style store, where there is no file lock. */
     @Test
     void everyConvertedWriterRunsOnSqlite() throws Exception {
         handle = StorageHandles.of(dir);
@@ -159,7 +159,7 @@ class StateManagerEngineKindTest {
         }
     }
 
-    /** R62: a skipped batch writes nothing on the store without a file lock (the SQLite branch of runOnce). */
+    /** A skipped batch writes nothing on the store without a file lock (the SQLite branch of runOnce). */
     @Test
     void skipWriteOnSqliteLeavesTheStoredValueAlone() throws Exception {
         handle = StorageHandles.of(dir);

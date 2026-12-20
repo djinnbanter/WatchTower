@@ -72,7 +72,7 @@ export function panelAccess(panel: string, role: string | undefined): PanelAcces
   return 'open';
 }
 
-/** The page model for `?tab=settings`: the tile grid with no panel, else one section. T8 builds on this. */
+/** The page model for `?tab=settings`: the tile grid with no panel, else one section. */
 export function settingsPageModel(params: { panel?: SectionId }, session: { role?: string } | null | undefined) {
   const id = params.panel;
   const [title, lead] = id ? LEADS[id]! : ['Settings', 'Changes on a tile save with the bar at the bottom.'];
@@ -166,7 +166,7 @@ export function tileSummary(id: string, form: SettingsForm): string {
   return '';
 }
 
-// ---------- Internet use ----------
+// Internet use
 
 /** Plain names for the calls the server declares (OutboundCalls). An unknown name shows as sent. */
 const LABELS: Record<string, string> = {
@@ -252,7 +252,7 @@ export function settingsWriteError(err: unknown): string {
   return /\s/.test(said) ? said : /\s/.test(sentence) ? sentence : SAVE_FAILED;
 }
 
-// ---------- storage and about ----------
+// storage and about
 
 const MOVE = { sqlite: 'the database', json: 'JSON files' } as const;
 

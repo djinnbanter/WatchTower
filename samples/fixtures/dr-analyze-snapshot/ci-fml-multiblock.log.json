@@ -1,8 +1,8 @@
 {
- "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-19T23:30:02.100Z — These mods failed to load: examplemod: Missing dependency: cloth_config; othermod: Missing dependency: architectury version 13.0.0 or above; thirdmod: File provided by mod thirdmod does not exist! (corrupt or incomplete jar)\n    → Back up the server first. Then fix the problem named for each mod and start the server again.\n\nMod recommendations:\n  • thirdmod: Back up the server first. Then find the line in latest.log. It names the file. Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.\n\nIssues:\n  [critical] ABNORMAL_STOP: The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup.\n  [critical] CRASH_REPORT: New crash report(s): latest-20260620-003002.log\n  [warning] MOD_LOAD_FAILED: Back up the server first. Then find the line in latest.log. It names the file. Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
+ "brief": "WatchTower DR: 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-19T23:30:02.100Z: These mods failed to load: examplemod: Missing dependency: cloth_config; othermod: Missing dependency: architectury version 13.0.0 or above; thirdmod: File provided by mod thirdmod does not exist! (corrupt or incomplete jar)\n    → Back up the server first. Then fix the problem named for each mod and start the server again.\n\nMod recommendations:\n  • thirdmod: Back up the server first. Then find the line in latest.log. It names the file. Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.\n\nIssues:\n  [critical] ABNORMAL_STOP: The server never reached \"Done!\" in the log and stopped without a clean shutdown. It most likely failed during startup.\n  [critical] CRASH_REPORT: New crash report(s): latest-20260620-003002.log\n  [warning] MOD_LOAD_FAILED: Back up the server first. Then find the line in latest.log. It names the file. Check the page of thirdmod for the version that is made for your Minecraft and NeoForge versions. If yours is another one, change it.",
  "facts": {
   "collection_warnings": [
-   "No crash reports found — diagnosis will rely on logs only."
+   "No crash reports found. Diagnosis will rely on logs only."
   ],
   "events": [],
   "health": {
@@ -36,7 +36,7 @@
   ],
   "meta": {
    "collection_warnings": [
-    "No crash reports found — diagnosis will rely on logs only."
+    "No crash reports found. Diagnosis will rely on logs only."
    ],
    "engine": "dr-browser",
    "engine_version": "0.1.0",
@@ -210,6 +210,6 @@
   }
  },
  "warnings": [
-  "No crash reports found — diagnosis will rely on logs only."
+  "No crash reports found. Diagnosis will rely on logs only."
  ]
 }

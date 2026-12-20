@@ -33,12 +33,12 @@ import org.slf4j.Logger;
 /**
  * The one place that holds the live rulebook for the running server. Startup installs the service once;
  * the scan code, the dashboard routes and the update scheduler read it from here. The service itself sits in
- * core's {@link RulebookHolder} (spec 9.4), so core readers see the same one.
+ * core's {@link RulebookHolder}, so core readers see the same one.
  */
 public final class RulebookRuntime {
 
     private static volatile List<String> confNotices = List.of();
-    /** Runs when the installed service's book changes (ruling D13); returns the new conf notices, or null. */
+    /** Runs when the installed service's book changes; returns the new conf notices, or null. */
     private static volatile Function<Rulebook, List<String>> onBookChange;
     /** Guards the migrated-book mark in {@link RulebookHolder}. */
     private static final Object BOOK_LOCK = new Object();
@@ -51,7 +51,7 @@ public final class RulebookRuntime {
     private static volatile Extra extra;
     private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(RulebookRuntime.class);
     /**
-     * Reload migrations run one at a time, in order, as a Jobs job (ruling D24). A stop of the world jobs cuts
+     * Reload migrations run one at a time, in order, as a Jobs job. A stop of the world jobs cuts
      * the one running and drops the rest; storage close ({@link #stopMigrations}) skips what is left and waits a
      * short while for the one running.
      */
@@ -173,7 +173,7 @@ public final class RulebookRuntime {
 
     /**
      * Installs the service together with the notices about watchtower.conf mutes that still name renamed
-     * rule ids. The dashboard shows them (sprint R3 Task 11, sources messages); nothing else reads them.
+     * rule ids. The dashboard shows them (in the sources messages); nothing else reads them.
      */
     public static void install(RulebookService service, List<String> confOldIdNotices) {
         install(service, confOldIdNotices, null);
@@ -219,7 +219,7 @@ public final class RulebookRuntime {
     private static void fanOut(RulebookService service, LimitResolver resolver) {
         try {
             if (service == RulebookHolder.installed()) {
-                // Never inline (ruling D24): a swap can come from a caller that holds the state lock (the rule
+                // Never inline: a swap can come from a caller that holds the state lock (the rule
                 // switch route), and the migration takes the ops lock before the state lock.
                 queue(() -> migrateIfBookChanged(service));
             }
@@ -374,7 +374,7 @@ public final class RulebookRuntime {
     static RulebookService start(Path serverDir, Logger log, BootOptions opts) {
         RulebookService service = RulebookService.builtin();
         List<String> confNotices = List.of();
-        // D17: put back what a crash during an install or rollback left half moved, before the official copy is read.
+        // Put back what a crash during an install or rollback left half moved, before the official copy is read.
         try {
             RulebookUpdate.recoverAtStartup(serverDir);
         } catch (RuntimeException e) {
@@ -393,7 +393,7 @@ public final class RulebookRuntime {
             Rulebook merged;
             LoadedSources loaded;
             try (InputStream builtin = opts.bundle().open()) {
-                // R15 T13 (D19): current/ is checked against its .sig with the jar's keys on every boot.
+                // The current/ folder is checked against its .sig with the jar's keys on every boot.
                 loaded = RulebookSources.load(serverDir, builtin, opts.jarVersion(), opts.publicKeys());
             }
             merged = RulebookSources.mergeWith(loaded, null, state,
@@ -408,7 +408,7 @@ public final class RulebookRuntime {
         // whatever book is installed: the built-in rules raise the new ids even when the merged
         // book cannot be built, and an old row must not sit beside the new one.
         opts.steps().carryIssues(log);
-        // D13: every later book change (a download or a rollback) runs the same migration.
+        // Every later book change (a download or a rollback) runs the same migration.
         install(service, confNotices, book -> migrateOnBookChange(serverDir, opts, log));
         RulebookConfLink.wire(service, WatchtowerConfStore.forServerDir(serverDir), log);
         return service;
@@ -436,11 +436,11 @@ public final class RulebookRuntime {
     }
 
     /**
-     * Renames old rule ids in saved history to the ids that {@code loaded} names now (ruling D13). Boot calls it,
+     * Renames old rule ids in saved history to the ids that {@code loaded} names now. Boot calls it,
      * and so does every change of the merged book. Official renames count only while official rules are on. It
      * is idempotent: {@code rulebook_migrations} marks each pair done, so a second run writes nothing. Returns the
      * notices about watchtower.conf entries that still name an old id. A book's renames stop once its aliases have
-     * expired on {@code clock}'s date (ruling D14, D31).
+     * expired on {@code clock}'s date.
      */
     static List<String> migrateRuleIds(Path serverDir, LoadedSources loaded, Logger log, java.time.Clock clock,
                                        BootSteps steps) throws IOException {
@@ -451,7 +451,7 @@ public final class RulebookRuntime {
                 conf.string(ConfKeys.ISSUE_SUPPRESSION_REGEX));
         Map<String, String> oldToNew = RulebookSources.replacesOf(loaded, RulebookUpdate.officialEnabled(serverDir),
                 clock);
-        // The state lock is taken in the callback, which apply runs after the ops save (D23, D28). Taking it around
+        // The state lock is taken in the callback, which apply runs after the ops save. Taking it around
         // the whole call would reverse the lock order against a sequenced ops save.
         Path statePath = WatchtowerFiles.state(serverDir);
         MigrationReport report = ServerThreadSaves.call("rule id migration",
@@ -476,7 +476,7 @@ public final class RulebookRuntime {
         try {
             LoadedSources loaded;
             try (InputStream builtin = opts.bundle().open()) {
-                // Same signature check as boot (R15 T13, D25): a tampered current/ must not rename saved history.
+                // Same signature check as boot: a tampered current/ must not rename saved history.
                 loaded = RulebookSources.load(serverDir, builtin, opts.jarVersion(), opts.publicKeys());
             }
             if (closing()) {

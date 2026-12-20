@@ -13,7 +13,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** LL4 task 16: a client-only mod that loads fine on a server is plain info. Only proof of a failure is a warning. */
+/** A client-only mod that loads fine on a server is plain info. Only proof of a failure is a warning. */
 class ClientOnlyLoadsFineTest {
 
     private static final String RULE = "issue.mod.client-on-server";

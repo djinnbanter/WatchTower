@@ -20,7 +20,7 @@ import static dev.mcstatus.watchtower.core.ops.write.ReconcileWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** Writers for disk, lag streak, world pressure, soft hangs and the weekly digest. Moved from OpsCacheWriter without changes (R65 task 18). */
+/** Writers for disk, lag streak, world pressure, soft hangs and the weekly digest. */
 public final class DiskWriters {
 
     private DiskWriters() {

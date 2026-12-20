@@ -93,7 +93,7 @@ export function sanitizeModId(raw, installed = null) {
   }
   if (PLACEHOLDER_MOD_IDS.has(lower) || VANILLA_IDS.has(lower)) return null;
   // A mod id is lower case letters, digits, underscore, dot and hyphen, and starts with a letter. "no file info" and
-  // display names such as "[xx] some-mod" are not ids (LL4 task 7).
+  // display names such as "[xx] some-mod" are not ids.
   // An id the server has installed passes even when its shape is odd; installed holds lower-case ids.
   if (!/^[a-z][a-z0-9_.-]*$/.test(lower)) return installed && installed.has(lower) ? lower : null;
   return lower;
@@ -104,7 +104,7 @@ const MOD_FRAME = /TRANSFORMER\/([a-z][\w-]*)@[^/\s]+\/([\w.$]+)\.[\w$<>]+(?=[\s
 const PROVIDER_CLASS = /(Provider|Api|API|Accessor)$/;
 
 /**
- * A missing method between two mods (LL4 G3), from the parser's link_error: { kind, mod, other }, or null. 'calls': mod
+ * A missing method between two mods, from the parser's link_error: { kind, mod, other }, or null. 'calls': mod
  * called a method that other does not have. 'lacks': mod does not have a method that other asked it for. Both owners are
  * proven by the report, or nothing is said. Twin of CrashClassifier.linkMismatch.
  */
@@ -288,7 +288,7 @@ function classification(category, failureKind, suspectModId, primaryModId, stall
   };
 }
 
-/** CA-01: mixin config initialisation failure → mod_load_mixin */
+/** Mixin config initialisation failure → mod_load_mixin */
 export function classifyMixinInit(scanText, ctx, fallbackPrimary) {
   if (!scanText || !String(scanText).trim()) return null;
   const lower = scanText.toLowerCase();
@@ -443,7 +443,7 @@ function mixinTextOwner(text, ctx, known) {
 }
 
 /**
- * LL4 #4: a mixin could not attach to the code it expects. The sentence and the step name only the mod the text gives as
+ * A mixin could not attach to the code it expects. The sentence and the step name only the mod the text gives as
  * the owner. A mod the report already blames stays the blamed mod, unless Mixin itself threw: the frames around it only say
  * which code loaded the class. Twin of the Java check.
  */
@@ -502,11 +502,11 @@ function classifyMixinConflict(scanText, ctx, fallbackPrimary) {
     if (conflictMod != null) details.conflict_mod_id = conflictMod;
     const hints = [];
     if (primary != null && conflictMod != null) {
-      hints.push(`Update or align mods '${primary}' and '${conflictMod}' — mixin configs conflict.`);
+      hints.push(`Update or align mods '${primary}' and '${conflictMod}'. Mixin configs conflict.`);
     } else if (primary != null) {
       hints.push(`Update or temporarily remove mod '${primary}' (mixin conflict on ${configA}).`);
     } else {
-      hints.push("Two mods' mixins conflict — update both or remove one.");
+      hints.push("Two mods' mixins conflict. Update both or remove one.");
     }
     return classification(
       'mod',
@@ -537,7 +537,7 @@ function classifyMixinConflict(scanText, ctx, fallbackPrimary) {
       primary,
       primary != null ? primary : fallbackPrimary,
       null,
-      [`Mixin configs conflict (${configA} vs ${configB}) — update both mods to versions tested together.`],
+      [`Mixin configs conflict (${configA} vs ${configB}). Update both mods to versions tested together.`],
       details,
     );
   }
@@ -619,7 +619,7 @@ function classifyInvalidResourceLocation(scanText, fallbackPrimary, known = null
     ns != null ? ns : fallbackPrimary,
     null,
     [
-      `A resource path has an illegal character: ${location} — fix the datapack/mod asset name (only a-z 0-9 / . _ -).`,
+      `A resource path has an illegal character: ${location}. Fix the datapack/mod asset name (only a-z 0-9 / . _ -).`,
     ],
     { invalid_location: location },
   );
@@ -682,7 +682,7 @@ function isPlatform(id) {
   return template(`text.crash.platform.${id}`) != null;
 }
 
-/** CA-06: language provider mismatch (boot only). */
+/** Language provider mismatch (boot only). */
 export function classifyLanguageProviderMismatch(scanText, ctx, fallbackPrimary) {
   if (!scanText || !ctx || !ctx.bootFailed) return null;
   if (!scanText.includes('needs language provider')) return null;
@@ -758,7 +758,7 @@ function classifyFeatureOrderCycle(scanText, fallbackPrimary) {
     null,
     [
       'Remove the last-added biome/terrain mod first, then retest boot.',
-      'Worldgen feature order cycle — remove or update the conflicting worldgen/biome mods.',
+      'Worldgen feature order cycle. Remove or update the conflicting worldgen/biome mods.',
       'Check Cyanide / feature-cycle reports in the log for the exact cycle path.',
     ],
   );
@@ -796,7 +796,7 @@ export function classifyCreateEcosystem(scanText, ctx, fallbackPrimary) {
   if (createVer != null && railwaysVer != null) {
     const railwaysBase = railwaysVer.split('-')[0];
     const create6 = createVer.startsWith('6');
-    // An unparseable Railways version is unknown, not a mismatch (R13 D12).
+    // An unparseable Railways version is unknown, not a mismatch.
     const vs = VersionCompare.compare(railwaysBase, '1.6.10');
     // Railways for 1.21.1 restarted its numbers at 0.3.x, which is the current line for Create 6.0.x.
     railwaysMismatch = create6 ? (vs === 'less' && !railwaysBase.startsWith('0.')) : (vs === 'equal' || vs === 'greater');
@@ -822,7 +822,7 @@ export function classifyCreateEcosystem(scanText, ctx, fallbackPrimary) {
       'Align Create addons to the same Create major version, then restart.',
     ];
   if (modVersion(ctx.mods, 'flywheel') || /flywheel/i.test(scanText)) {
-    hints.push('If a separate Flywheel jar is installed, remove conflicting copies — Create already bundles the matching Flywheel.');
+    hints.push('If a separate Flywheel jar is installed, remove conflicting copies: Create already bundles the matching Flywheel.');
   }
   return classification(
     'mod',
@@ -845,7 +845,7 @@ function classifyEpicFightOrAzure(scanText, ctx, fallbackPrimary) {
       'epicfight',
       'epicfight',
       null,
-      ['Epic Fight class missing — update Epic Fight and its addons together.'],
+      ['Epic Fight class missing. Update Epic Fight and its addons together.'],
       { ecosystem: 'epicfight' },
     );
   }
@@ -856,7 +856,7 @@ function classifyEpicFightOrAzure(scanText, ctx, fallbackPrimary) {
       'azurelib',
       'azurelib',
       null,
-      ['AzureLib class missing — update AzureLib and mods that depend on it.'],
+      ['AzureLib class missing. Update AzureLib and mods that depend on it.'],
       { ecosystem: 'azurelib' },
     );
   }
@@ -924,7 +924,7 @@ export function classifyUnsupportedClassVersion(scanText, fallbackPrimary) {
 /**
  * A class built for Java 22 or newer met a server on Java 21 or newer. Minecraft before 26.1 runs on Java 21 and
  * 26.1 on Java 25, so "move the server to Java 22" is the wrong answer. Java 25 is left out: a Java 25 class may be a
- * 26.1 mod on a server that should move to Java 25 (LL4 task 15). Twin of CrashClassifier.isJavaTooNew.
+ * 26.1 mod on a server that should move to Java 25. Twin of CrashClassifier.isJavaTooNew.
  */
 function isJavaTooNew(compiledJava, runtimeJava) {
   return compiledJava > 21 && compiledJava !== 25 && runtimeJava >= 21;
@@ -992,7 +992,7 @@ function classifyEnvLock(scanText, fallbackPrimary) {
   );
 }
 
-/** CA-02…CA-15 ordered rules (after CA-01, before generic isModLoad). */
+/** The ordered rules that run after the mixin-config rule and before the generic isModLoad. */
 export function resolveOomKind(scanText, combined) {
   const blob = `${scanText || ''} ${combined || ''}`.toLowerCase();
   if (blob.includes('outofmemoryerror: metaspace')
@@ -1095,7 +1095,7 @@ function stallModFrom(crash, primary, stackText, combined, known = null) {
   if (existing && PREGEN_STALL_MODS.has(existing)) return existing;
   if (primary && PREGEN_STALL_MODS.has(primary)) return primary;
   // A mod counts only when its frames are on the Server thread. A mention in the text, or a frame of another thread in
-  // the dump, does not prove it held the tick (LL4 patch 13).
+  // the dump, does not prove it held the tick.
   const serverStack = stackText ? serverThreadView(stackText).toLowerCase() : '';
   for (const id of PREGEN_STALL_MODS) {
     if (hasWord(serverStack, id)) return id;
@@ -1374,7 +1374,7 @@ export function classifyMissingDependency(text, fallbackPrimary, ctx = null) {
   if (!pairs.length) return unread.length ? quotedRequirements(unread, text, ctx, null) : null;
   if (unread.length) return quotedRequirements(unread, text, ctx, classifyDependencyPairs(pairs, text, ctx));
   // The log lists pairs (mod, missing dependency, version). They are never merged: a pair keeps its own version,
-  // and every pair is decided for itself (review of LL4 task 9, round 2).
+  // and every pair is decided for itself.
   if (pairs.length > 1) return classifyDependencyPairs(pairs, text, ctx);
   const [pair] = pairs;
   const modId = pair.mod;
@@ -1427,7 +1427,7 @@ export function classifyMissingDependency(text, fallbackPrimary, ctx = null) {
 // A frame line may start with a layer name that holds a space, such as "LAYER PLUGIN/alpha@4/com.x.Y.z(".
 const STACK_FRAME = /\bat\s+(?:[A-Z]+(?: [A-Z]+)*\/)?(\S+?)\(/g;
 
-/** True when a mod is linked to the crash or the stack holds a frame outside the framework prefixes. The loader rule fires only when this is false (LL4 patch 11). */
+/** True when a mod is linked to the crash or the stack holds a frame outside the framework prefixes. The loader rule fires only when this is false. */
 export function hasModFrame(scanText, primary, crash = null) {
   if (primary) return true;
   // A parsed crash report keeps its frames in stack_frames (method, source, mod_id), not as "at x(" lines.

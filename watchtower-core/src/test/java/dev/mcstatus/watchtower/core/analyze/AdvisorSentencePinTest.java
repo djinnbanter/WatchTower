@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R12 T4: the English of the three advisors is pinned byte for byte, so moving it into text ids
+ * The English of the three advisors is pinned byte for byte, so moving it into text ids
  * cannot change a sentence. These are pins: they were green on the inline Java and stay green on text ids.
  */
 class AdvisorSentencePinTest {
@@ -54,37 +54,37 @@ class AdvisorSentencePinTest {
 
         assertEquals("insufficient_data | Need at least 7 days of live heap history before WatchTower can right-size -Xmx.",
                 ram(notEnough, 12.0, GcAdvisor.VERDICT_HEALTHY, nan, null));
-        assertEquals("right_sized | Tick time is high while the heap looks fine — more RAM will not fix this. "
+        assertEquals("right_sized | Tick time is high while the heap looks fine. More RAM will not fix this. "
                         + "Check Live MSPT / Spark before changing the panel plan.",
                 ram(stats(11.0, 92.0), 12.0, GcAdvisor.VERDICT_SINGLE_THREAD, nan, null));
-        assertEquals("right_sized | GC pause share is high while heap pressure is not full — fix JVM flags "
+        assertEquals("right_sized | GC pause share is high while heap pressure is not full. Fix JVM flags "
                         + "(Insights → Configs) before buying more RAM.",
                 ram(stats(6.0, 40.0), 12.0, GcAdvisor.VERDICT_GC_BOUND, nan, null));
         assertEquals("under_provisioned | Heap pressure stayed high over this window (peak ~10.6 GB of 13 GB). "
-                        + "Raising -Xmx toward 14–16 GB may help — leave OS/container headroom.",
+                        + "Raising -Xmx toward 14–16 GB may help. Leave OS/container headroom.",
                 ram(stats(10.55, 92.0), 12.5, GcAdvisor.VERDICT_HEAP_BOUND, nan, null));
-        assertEquals("under_provisioned | Heap pressure stayed high over this window — more -Xmx (with OS headroom) may help.",
+        assertEquals("under_provisioned | Heap pressure stayed high over this window. More -Xmx (with OS headroom) may help.",
                 ram(stats(10.55, 92.0), nan, GcAdvisor.VERDICT_HEAP_BOUND, nan, null));
-        assertEquals("over_provisioned | Heap stayed near 4.5 GB of 12 GB over this week — you could likely drop toward ~7 GB. "
+        assertEquals("over_provisioned | Heap stayed near 4.5 GB of 12 GB over this week. You could likely drop toward ~7 GB. "
                         + "Confirm after a busy week before changing the panel plan.",
                 ram(stats(4.5, 30.0), 12.0, GcAdvisor.VERDICT_HEALTHY, nan, null));
-        assertEquals("right_sized | Heap peaked around 3.0 GB of 6 GB — sizing looks fine for this window.",
+        assertEquals("right_sized | Heap peaked around 3.0 GB of 6 GB. Sizing looks fine for this window.",
                 ram(stats(3.0, 30.0), 6.0, GcAdvisor.VERDICT_HEALTHY, nan, null));
-        assertEquals("right_sized | Heap peaked around 7.0 GB of 12 GB — sizing looks about right for this window.",
+        assertEquals("right_sized | Heap peaked around 7.0 GB of 12 GB. Sizing looks about right for this window.",
                 ram(stats(7.0, 40.0), 12.0, GcAdvisor.VERDICT_HEALTHY, nan, null));
         assertEquals("right_sized | Heap sizing looks about right for this window.",
                 ram(stats(7.0, 40.0), nan, GcAdvisor.VERDICT_HEALTHY, nan, null));
-        assertEquals("envelope_tight | Host memory ~16 GB (cgroup). Java heap (-Xmx) 15.5 GB leaves little room outside Java — "
-                        + "risk of an external OOM kill. Try -Xmx11G–12G on this host, or a larger plan.",
+        assertEquals("envelope_tight | Host memory ~16 GB (cgroup). Java heap (-Xmx) 15.5 GB leaves little room outside Java, which "
+                        + "risks an external OOM kill. Try -Xmx11G–12G on this host, or a larger plan.",
                 ram(stats(7.0, 40.0), 15.5, GcAdvisor.VERDICT_HEALTHY, 16.0, "cgroup_v2"));
-        assertEquals("envelope_tight | Host memory ~7.5 GB (host). Java heap (-Xmx) 6.5 GB leaves little room outside Java — "
-                        + "risk of an external OOM kill. Try -Xmx4G–5G on this host, or a larger plan.",
+        assertEquals("envelope_tight | Host memory ~7.5 GB (host). Java heap (-Xmx) 6.5 GB leaves little room outside Java, which "
+                        + "risks an external OOM kill. Try -Xmx4G–5G on this host, or a larger plan.",
                 ram(null, 6.5, GcAdvisor.VERDICT_HEALTHY, 7.5, "proc"));
-        assertEquals("envelope_tight | Host memory ~7.5 GB (host). Java heap (-Xmx) 6.5 GB leaves little room outside Java — "
-                        + "risk of an external OOM kill. Try -Xmx4G–5G on this host, or a larger plan.",
+        assertEquals("envelope_tight | Host memory ~7.5 GB (host). Java heap (-Xmx) 6.5 GB leaves little room outside Java, which "
+                        + "risks an external OOM kill. Try -Xmx4G–5G on this host, or a larger plan.",
                 ram(null, 6.5, GcAdvisor.VERDICT_HEALTHY, 7.5, null));
-        assertEquals("envelope_tight | Host memory ~7.5 GB (lxc). Java heap (-Xmx) 6.5 GB leaves little room outside Java — "
-                        + "risk of an external OOM kill. Try -Xmx4G–5G on this host, or a larger plan.",
+        assertEquals("envelope_tight | Host memory ~7.5 GB (lxc). Java heap (-Xmx) 6.5 GB leaves little room outside Java, which "
+                        + "risks an external OOM kill. Try -Xmx4G–5G on this host, or a larger plan.",
                 ram(null, 6.5, GcAdvisor.VERDICT_HEALTHY, 7.5, "lxc"));
     }
 
@@ -112,7 +112,7 @@ class AdvisorSentencePinTest {
         return m;
     }
 
-    // RFC E5: -1 turns compression off; the launch audit says so in its own sentence.
+    // -1 turns compression off; the launch audit says so in its own sentence.
     @Test
     void pinCompressionMinusOne() {
         assertEquals(List.of(
@@ -134,11 +134,11 @@ class AdvisorSentencePinTest {
 
         assertEquals(List.of(
                 "view-distance = consider_lowering | 16 is above the usual 6–10 range for modded dedicated servers. "
-                        + "Higher view-distance loads more chunks per player — often the first place modded servers cut lag.",
+                        + "Higher view-distance loads more chunks per player, so it is often the first place modded servers cut lag.",
                 "simulation-distance = consider_lowering | 12 is above the usual 4–8 range for modded dedicated servers. "
-                        + "Higher simulation-distance keeps more chunks ticking — consider lowering on busy modded servers.",
+                        + "Higher simulation-distance keeps more chunks ticking. Consider lowering on busy modded servers.",
                 "max-tick-time = fine | The watchdog is off (-1). A frozen server will not stop or write a crash report by itself. A higher value such as 120000 keeps the safety net.",
-                "network-compression-threshold = consider_lowering | 2000 is high — packets compress less often. Consider lowering toward 256.",
+                "network-compression-threshold = consider_lowering | 2000 is high. Packets compress less often. Consider lowering toward 256.",
                 "sync-chunk-writes = fine | sync-chunk-writes=true is the safe default: it protects the world if the server crashes. Turning it off can make saves faster on a slow disk, but a crash or power cut can then damage chunks. Only consider it if saves are lagging and you take regular backups.",
                 "entity-broadcast-range-percentage = consider_lowering | 150% sends entity updates farther than default. "
                         + "Consider lowering toward 100 or below on busy servers."),
@@ -149,11 +149,11 @@ class AdvisorSentencePinTest {
                         + "Very low view-distance can feel abrupt for players; consider raising if intentional.",
                 "simulation-distance = consider_raising | 3 is very low. "
                         + "Very low simulation-distance can stall farms and redstone; consider raising if intentional.",
-                "max-tick-time = consider_raising | 5000ms is below 60000 — the watchdog can kill a modded server during heavy ticks. "
+                "max-tick-time = consider_raising | 5000ms is below 60000. The watchdog can kill a modded server during heavy ticks. "
                         + "Consider raising it toward 60000.",
                 "network-compression-threshold = consider_raising | Compression threshold is 0, so every packet is compressed. That costs CPU. The default is 256.",
                 "sync-chunk-writes = fine | sync-chunk-writes is false. Saves are faster, but a crash or power cut can damage chunks. Keep regular backups, and set it back to true if you see damaged chunks.",
-                "entity-broadcast-range-percentage = fine | Entity broadcast 20% is low — fine if intentional for performance."),
+                "entity-broadcast-range-percentage = fine | Entity broadcast 20% is low. Fine if intentional for performance."),
                 audit(props("2", "3", "5000", "0", "off", "20")));
 
         assertEquals(List.of(
@@ -192,7 +192,7 @@ class AdvisorSentencePinTest {
 
         assertEquals(List.of(
                 "view-distance = fine | View distance 6 is in the usual range for modded dedicated servers.",
-                "max-tick-time = consider_raising | 59999ms is below 60000 — the watchdog can kill a modded server during heavy ticks. "
+                "max-tick-time = consider_raising | 59999ms is below 60000. The watchdog can kill a modded server during heavy ticks. "
                         + "Consider raising it toward 60000.",
                 "network-compression-threshold = fine | Compression threshold 1024 is acceptable.",
                 "sync-chunk-writes = fine | sync-chunk-writes=true is the safe default: it protects the world if the server crashes. Turning it off can make saves faster on a slow disk, but a crash or power cut can then damage chunks. Only consider it if saves are lagging and you take regular backups.",

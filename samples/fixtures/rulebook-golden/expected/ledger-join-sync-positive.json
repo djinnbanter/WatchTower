@@ -18,7 +18,7 @@
         "last_evidence_at": "2026-07-21T12:00:00Z",
         "last_seen": "2026-07-21T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "message": "FriendName can't join: create, flywheel (mismatched channels)",
         "players": [
           "FriendName"
         ],
@@ -47,7 +47,7 @@
         "last_evidence_at": "2026-07-21T12:00:00Z",
         "last_seen": "2026-07-21T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "message": "FriendName can't join: create, flywheel (mismatched channels)",
         "players": [
           "FriendName"
         ],
@@ -78,7 +78,7 @@
         "last_evidence_at": "2026-07-21T12:00:00Z",
         "last_seen": "2026-07-21T12:00:00Z",
         "legacy_key": "JOIN_SYNC:mismatched_channel|301e1d05aaa2",
-        "message": "FriendName can't join — create, flywheel (mismatched channels)",
+        "message": "FriendName can't join: create, flywheel (mismatched channels)",
         "players": [
           "FriendName"
         ],
@@ -99,7 +99,7 @@
   "limits": {},
   "normalised": [],
   "now": "2026-07-21T12:00:00Z",
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

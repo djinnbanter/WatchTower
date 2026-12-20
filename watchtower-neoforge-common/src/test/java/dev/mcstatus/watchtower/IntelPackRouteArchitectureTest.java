@@ -21,17 +21,17 @@ class IntelPackRouteArchitectureTest {
         String sink = Files.readString(resolve(
                 "../watchtower-core/src/main/java/dev/mcstatus/watchtower/core/rulebook/RuleFindingsSink.java",
                 "watchtower-core/src/main/java/dev/mcstatus/watchtower/core/rulebook/RuleFindingsSink.java"));
-        // R15 (Q2 yes): the two old pack routes are gone; the rulebook is the one update path.
+        // The two old pack routes are gone; the rulebook is the one update path.
         assertFalse(Files.exists(resolve(
                 "src/main/java/dev/mcstatus/watchtower/http/routes/IntelRoutes.java",
                 "watchtower-neoforge-common/src/main/java/dev/mcstatus/watchtower/http/routes/IntelRoutes.java")));
         assertFalse(http.contains("IntelRoutes"));
         assertFalse(http.contains("/api/intel/packs"));
         assertFalse(http.contains("Check for update"));
-        // R11 (Q6): the pack no longer rewords the rows a built-in rule raises.
+        // The pack no longer rewords the rows a built-in rule raises.
         assertFalse(sink.contains("IntelligencePackWords"));
 
-        // R11 (T13): the old world-pressure raiser is gone, so no Java class applies the pack to a world row.
+        // The old world-pressure raiser is gone, so no Java class applies the pack to a world row.
         assertFalse(Files.exists(resolve(
                 "../watchtower-core/src/main/java/dev/mcstatus/watchtower/core/condition/WorldPressureCondition.java",
                 "watchtower-core/src/main/java/dev/mcstatus/watchtower/core/condition/WorldPressureCondition.java")));
@@ -47,7 +47,7 @@ class IntelPackRouteArchitectureTest {
                 "mods/neoforge-1.21/src/main/java/dev/mcstatus/watchtower/neoforge/WatchtowerBootstrap.java"));
         assertTrue(bootstrap.contains("RulebookScheduler.get().start"));
         assertTrue(bootstrap.contains("RulebookScheduler.get().stop"));
-        // R15 (Q2 yes): the old pack scheduler is gone, so the bootstrap no longer names it.
+        // The old pack scheduler is gone, so the bootstrap no longer names it.
         assertFalse(bootstrap.contains("IntelligencePackScheduler"));
         assertFalse(Files.exists(resolve(
                 "src/main/java/dev/mcstatus/watchtower/IntelligencePackScheduler.java",
@@ -65,10 +65,10 @@ class IntelPackRouteArchitectureTest {
                 + "\n" + Files.readString(resolve(
                 "../web/dashboard-v3/src/pages/settings/RulebookBlock.tsx",
                 "web/dashboard-v3/src/pages/settings/RulebookBlock.tsx"));
-        // R5: the Rulebook plate replaces the Intelligence packs plate (spec 3.7).
+        // The Rulebook plate replaces the Intelligence packs plate.
         assertFalse(settings.contains("Intelligence packs"));
         assertTrue(settings.contains("Check for new rulebooks"));
-        // beta.4: the rulebook check rides on About's one "Check for updates" button; the fold keeps the rest.
+        // The rulebook check rides on About's one "Check for updates" button; the fold keeps the rest.
         String about = Files.readString(resolve(
                 "../web/dashboard-v3/src/pages/settings/AboutPanel.tsx",
                 "web/dashboard-v3/src/pages/settings/AboutPanel.tsx"));

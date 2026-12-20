@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 /**
- * Architecture test (R7 spec 3.5, rulings D5). Decision numbers and mod-id sets live in the rulebook, not in
+ * Architecture test. Decision numbers and mod-id sets live in the rulebook, not in
  * Java. Two checks over an explicit class list:
  * <ul>
  *   <li>a numeric {@code static final} (field or array) must be on {@link #ALLOWED_NUMBERS};</li>
@@ -27,7 +27,7 @@ class LimitConstantTest {
     private static final String CORE = "watchtower-core/src/main/java/dev/mcstatus/watchtower/core/";
     private static final String COMMON = "watchtower-neoforge-common/src/main/java/dev/mcstatus/watchtower/";
 
-    /** Classes whose numeric constants are checked (spec 3.5). */
+    /** Classes whose numeric constants are checked. */
     private static final Map<String, String> NUMERIC_CLASSES = classes(
             "analyze/GcAdvisor", "analyze/RamSizingAdvisor", "analyze/PerformanceInsightEngine",
             "ops/IssuesLiveEvaluators", "analyze/WeeklyDigestBuilder", "analyze/SoftHangThreshold",
@@ -59,7 +59,7 @@ class LimitConstantTest {
         SET_CLASSES.put("SparkAutoCaptureTrigger", COMMON + "SparkAutoCaptureTrigger.java");
     }
 
-    /** Not decision thresholds: sample-size floors and list caps (spec 3.5, review fix 31 Oct). */
+    /** Not decision thresholds: sample-size floors and list caps. */
     private static final Map<String, String> ALLOWED_NUMBERS = Map.ofEntries(
             Map.entry("PerformanceInsightEngine.MIN_MINUTES_PER_HOUR_BUCKET", "sample floor for one hour bucket"),
             Map.entry("PerformanceInsightEngine.MAX_OUTLIER_MINUTES", "outlier trim width, maths not a verdict"),
@@ -72,7 +72,7 @@ class LimitConstantTest {
             Map.entry("WorldPressureAnalyzer.LEARNING_MIN_MINUTES", "sample count"),
             Map.entry("WorldPressureAnalyzer.CORRELATION_MIN_MINUTES", "sample count"),
             Map.entry("WorldPressureAnalyzer.ITEMS_BASELINE_WEIGHT", "smoothing weight of a slow average, maths not a verdict"),
-            // Baseline tracker (R14 T5): capture and compare windows, sample floors. The 10 percent regression
+            // Baseline tracker: capture and compare windows, sample floors. The 10 percent regression
             // cut is the limit limit.baseline.regression_pct.
             Map.entry("PerformanceBaselineTracker.MIN_HEALTHY_MINUTES", "sample floor"),
             Map.entry("PerformanceBaselineTracker.CAPTURE_WINDOW_HOURS", "window width, not a verdict"),
@@ -81,7 +81,7 @@ class LimitConstantTest {
             Map.entry("PerformanceBaselineTracker.MOD_MTIME_SLACK_SEC", "time slack for matching a mod file date"),
             Map.entry("DiskIoLagAlign.MIN_CO_OCCUR_MINUTES", "single-use cut, becomes a literal in its rule file (D9)"),
             Map.entry("PerformanceContextMerger.MAX_RELATED_EVENTS", "list cap"),
-            // Spark (R13 T13): sizes, caps and parser limits. None of them decides a verdict.
+            // Spark: sizes, caps and parser limits. None of them decides a verdict.
             Map.entry("SparkBytebinImport.MAX_DOWNLOAD_BYTES", "download size cap"),
             Map.entry("SparkCallTrees.PROFILE_PREVIEW_NODES", "preview size cap"),
             Map.entry("SparkCallTrees.FIXTURE_PREVIEW_NODES", "preview size cap"),
@@ -105,7 +105,7 @@ class LimitConstantTest {
             Map.entry("SparkSourceRules.INVOLVEMENT_CUT", "the frozen HEAD copy's cut, the reference for the rule"),
             Map.entry("SparkSourceRules.CREATE_INVOLVEMENT_CUT", "the frozen HEAD copy's cut, the reference for the rule"));
 
-    /** Literal sets that stay in Java, each with the reason (F1 inventory, rulings T2 c1). */
+    /** Literal sets that stay in Java, each with the reason. */
     private static final Map<String, String> STAYS = Map.ofEntries(
             Map.entry("CrashClassifier.PREGEN_STALL_MODS", "maintainer edits in flight, tidy-up-later"),
             Map.entry("CrashClassifier.PLACEHOLDER_MOD_IDS", "maintainer edits in flight, tidy-up-later"),

@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R53 T6: main code gives the same answer on every host locale. No {@code toLowerCase()} or {@code toUpperCase()}
+ * Main code gives the same answer on every host locale. No {@code toLowerCase()} or {@code toUpperCase()}
  * without a locale (a Turkish "I"), no {@code String.format} or {@code formatted} with a numeric conversion
  * ({@code %d %f %e %g}, which print the host's digits and decimal mark) without a Locale, and no
  * {@code DateTimeFormatter.ofPattern} outside {@code core/util/Times}. Hex ({@code %x}) and {@code %s} are not

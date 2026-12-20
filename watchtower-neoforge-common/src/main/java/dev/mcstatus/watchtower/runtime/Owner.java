@@ -9,7 +9,7 @@ public enum Owner {
     SERVER,
     /**
      * Lives as long as one loaded world: scans, polls, captures. Not the disk writer: its final flush and storage
-     * close run after the jobs stop budget, outside {@link Jobs} (D-52).
+     * close run after the jobs stop budget, outside {@link Jobs}.
      */
     WORLD
 }

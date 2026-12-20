@@ -21,7 +21,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R44 task 7: who muted a row (conf or admin) is derived on every pass, and a conf mute lifts. */
+/** Who muted a row (conf or admin) is derived on every pass, and a conf mute lifts. */
 class ConfSuppressionTest {
 
     private static final String KEY = "issue.world.item-storm.minecraft-overworld";
@@ -139,8 +139,6 @@ class ConfSuppressionTest {
         assertEquals(1, r.clearPasses());
         assertTrue(r.clearSince() != null);
     }
-
-    // ---- Task 7 review, folded into Task 8 step 0 ----
 
     @Test
     void legacyBlankLabelStateMuteNotLifted() throws Exception {

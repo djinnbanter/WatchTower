@@ -121,10 +121,10 @@
         "title": "Lag spike — MSPT 118ms · TPS 8.4",
         "narrative": "MSPT hit 118ms with TPS 8.4 and 4 players online. World pregen was active. Last command: /chunky continue.",
         "hints": [
-          "4 players online — lag may be player-driven (entities, chunk loading)",
-          "World pregen running — competes with tick time; consider pausing during peak hours",
+          "4 players online: lag may be player-driven (entities, chunk loading)",
+          "World pregen running: competes with tick time; consider pausing during peak hours",
           "Recent command: /chunky continue",
-          "Entity count elevated (1247) — check farms / mob caps"
+          "Entity count elevated (1247): check farms / mob caps"
         ],
         "findings": [
           {
@@ -135,12 +135,12 @@
           {
             "kind": "confirmed",
             "category": "pregen",
-            "text": "World pregen was running — overworld 43%"
+            "text": "World pregen was running: overworld 43%"
           },
           {
             "kind": "confirmed",
             "category": "command",
-            "text": "Recent heavy command — Admin: /chunky continue"
+            "text": "Recent heavy command: Admin: /chunky continue"
           },
           {
             "kind": "confirmed",
@@ -148,7 +148,7 @@
             "text": "Entity count elevated (1247)"
           }
         ],
-        "primary_suspect": "World pregen was running — overworld 43%",
+        "primary_suspect": "World pregen was running: overworld 43%",
         "metrics": {
           "tps": 8.4,
           "mspt": 118.2,
@@ -1249,7 +1249,7 @@
     "plain_english": "The server process was killed from outside the JVM by the OS or container out-of-memory killer. There is no Minecraft crash report because the process was terminated by the host, not by a mod exception.",
     "likely_cause": "Container or host memory limit exceeded",
     "fix_hints": [
-      "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+      "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
       "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
       "Open Insights → Configs for the RAM sizing advisor before changing flags.",
       "Leave 1–2 GB above -Xmx for JVM overhead and the OS."
@@ -1329,7 +1329,7 @@
         "ops:external_kill"
       ],
       "fix_steps": [
-        "The server process was killed by the OS or container out-of-memory killer — nothing in Minecraft crashed.",
+        "The server process was killed by the OS or container out-of-memory killer. Nothing in Minecraft crashed.",
         "Raise the container / host memory limit, or lower -Xmx so the JVM fits under the limit.",
         "Open Insights → Configs for the RAM sizing advisor before changing flags."
       ]
@@ -1343,7 +1343,7 @@
       "last_seen": "2026-10-19T17:49:46.002Z",
       "evidence_fingerprint": "mod_drift:create-addons-extra-1.0.0.jar",
       "source": "ops",
-      "message": "`create-addons-extra-1.0.0.jar` changed without a version bump — verify this was intentional.",
+      "message": "`create-addons-extra-1.0.0.jar` changed without a version bump. Verify this was intentional.",
       "evidence_refs": [
         "ops:mods_inventory"
       ],
@@ -1361,7 +1361,7 @@
       "last_seen": "2026-10-19T17:48:46.002Z",
       "evidence_fingerprint": "silent_fail:kubejs|kubejs/server_scripts/machines.js:42",
       "source": "ops",
-      "message": "KubeJS script error — `kubejs/server_scripts/machines.js:42`",
+      "message": "KubeJS script error: `kubejs/server_scripts/machines.js:42`",
       "evidence_refs": [
         "ops:silent_fails"
       ],
@@ -1433,7 +1433,7 @@
       "last_seen": "2026-10-19T17:50:46.002Z",
       "evidence_fingerprint": "world_pressure:item_storm:minecraft:overworld",
       "source": "ops",
-      "message": "Item storm in Overworld — 2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+      "message": "Item storm in Overworld — 2,200 item entities in Overworld: 43% of entities there; total load is 2.8x quiet-hours normal.",
       "evidence_refs": [
         "ops:world_pressure"
       ],
@@ -1452,7 +1452,7 @@
       "last_seen": "2026-10-19T17:45:46.002Z",
       "evidence_fingerprint": "join_sync:mismatched_channel|NotchFan42|create,flywheel",
       "source": "ops",
-      "message": "NotchFan42 can't join — create, flywheel (mismatched channels)",
+      "message": "NotchFan42 can't join: create, flywheel (mismatched channels)",
       "evidence_refs": [
         "ops:join_clinic"
       ],
@@ -1471,7 +1471,7 @@
       "last_seen": "2026-10-19T17:39:46.002Z",
       "evidence_fingerprint": "join_sync:missing_mod|BuilderBob|jei,farmersdelight",
       "source": "ops",
-      "message": "BuilderBob can't join — jei, farmersdelight (missing mods)",
+      "message": "BuilderBob can't join: jei, farmersdelight (missing mods)",
       "evidence_refs": [
         "ops:join_clinic"
       ],
@@ -1489,7 +1489,7 @@
       "last_seen": "2026-10-19T17:26:46.002Z",
       "evidence_fingerprint": "join_sync:wrong_version|FridayGuest|supplementaries",
       "source": "ops",
-      "message": "FridayGuest can't join — supplementaries (wrong mod versions)",
+      "message": "FridayGuest can't join: supplementaries (wrong mod versions)",
       "evidence_refs": [
         "ops:join_clinic"
       ],
@@ -1528,7 +1528,7 @@
         "wrong_version": [],
         "suppressed_client_only": [],
         "vs_known_good": false,
-        "fix_copy": "Hey NotchFan42 — the server rejected your join (mismatched channels).\n\nInstall/update on your client:\n- create (server has 6.0.4)\n- flywheel (server has 1.0.2)\n\nAsk the admin if you need the pack download."
+        "fix_copy": "Hey NotchFan42, the server rejected your join (mismatched channels).\n\nInstall/update on your client:\n- create (server has 6.0.4)\n- flywheel (server has 1.0.2)\n\nAsk the admin if you need the pack download."
       },
       {
         "key": "missing_mod|BuilderBob|jei,farmersdelight",
@@ -1555,7 +1555,7 @@
         "wrong_version": [],
         "suppressed_client_only": [],
         "vs_known_good": false,
-        "fix_copy": "Hey BuilderBob — the server rejected your join (missing mods).\n\nInstall/update on your client:\n- jei (server has 19.21.0)\n- farmersdelight (server has 1.2.7)\n\nAsk the admin if you need the pack download."
+        "fix_copy": "Hey BuilderBob, the server rejected your join (missing mods).\n\nInstall/update on your client:\n- jei (server has 19.21.0)\n- farmersdelight (server has 1.2.7)\n\nAsk the admin if you need the pack download."
       },
       {
         "key": "wrong_version|FridayGuest|supplementaries",
@@ -1578,7 +1578,7 @@
         ],
         "suppressed_client_only": [],
         "vs_known_good": true,
-        "fix_copy": "Hey FridayGuest — the server rejected your join (wrong mod versions).\n\nInstall/update on your client:\n- supplementaries → need 3.1.14 (you have 3.0.9)\n\nNote: server jars have drifted since the last baseline — confirm the pack pin with an admin.\n\nAsk the admin if you need the pack download."
+        "fix_copy": "Hey FridayGuest, the server rejected your join (wrong mod versions).\n\nInstall/update on your client:\n- supplementaries → need 3.1.14 (you have 3.0.9)\n\nNote: server jars have drifted since the last baseline. Confirm the pack pin with an admin.\n\nAsk the admin if you need the pack download."
       },
       {
         "key": "mismatched_channel|Alex|create",
@@ -1609,7 +1609,7 @@
           }
         ],
         "vs_known_good": false,
-        "fix_copy": "Hey Alex — the server rejected your join (mismatched channels).\n\nInstall/update on your client:\n- create (server has 6.0.4)\n\nRemove these client-only extras (not on the server):\n- sodiumextras\n\nAsk the admin if you need the pack download."
+        "fix_copy": "Hey Alex, the server rejected your join (mismatched channels).\n\nInstall/update on your client:\n- create (server has 6.0.4)\n\nRemove these client-only extras (not on the server):\n- sodiumextras\n\nAsk the admin if you need the pack download."
       },
       {
         "key": "missing_mod|Steve|jei",
@@ -1631,7 +1631,7 @@
         "wrong_version": [],
         "suppressed_client_only": [],
         "vs_known_good": false,
-        "fix_copy": "Hey Steve — the server rejected your join (missing mods).\n\nInstall/update on your client:\n- jei (server has 19.21.0)\n\nAsk the admin if you need the pack download."
+        "fix_copy": "Hey Steve, the server rejected your join (missing mods).\n\nInstall/update on your client:\n- jei (server has 19.21.0)\n\nAsk the admin if you need the pack download."
       }
     ]
   },
@@ -1768,7 +1768,7 @@
         "first_seen": "2026-10-19T17:45:46.002Z",
         "last_seen": "2026-10-19T17:50:46.002Z",
         "headline": "Item storm in Overworld",
-        "detail": "2,200 item entities in Overworld — 43% of entities there; total load is 2.8x quiet-hours normal.",
+        "detail": "2,200 item entities in Overworld: 43% of entities there; total load is 2.8x quiet-hours normal.",
         "evidence": {
           "items": 2200,
           "entities": 5100,

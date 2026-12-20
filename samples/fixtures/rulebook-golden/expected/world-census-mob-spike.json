@@ -60,7 +60,7 @@
       {
         "classifiers": [
           {
-            "detail": "4,800 living entities in Overworld — total load is 2.7x the quiet-hours normal.",
+            "detail": "4,800 living entities in Overworld. Total load is 2.7x the quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 5200,
@@ -86,7 +86,7 @@
       {
         "classifiers": [
           {
-            "detail": "4,800 living entities in Overworld — total load is 2.7x the quiet-hours normal.",
+            "detail": "4,800 living entities in Overworld. Total load is 2.7x the quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 5200,
@@ -112,7 +112,7 @@
       {
         "classifiers": [
           {
-            "detail": "4,800 living entities in Overworld — total load is 2.7x the quiet-hours normal.",
+            "detail": "4,800 living entities in Overworld. Total load is 2.7x the quiet-hours normal.",
             "dimension": "minecraft:overworld",
             "evidence": {
               "entities": 5200,
@@ -169,7 +169,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

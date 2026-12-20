@@ -1,7 +1,7 @@
 # The server stopped with no clean shutdown in the log. This is the old report check ABNORMAL_STOP, and it runs
 # in both windows. The live branch reads the abnormal_stop block, which no live pass sets yet. The report branch
 # reads the report's own facts: Java is known to be down, no clean shutdown, and either log activity in the
-# window or a log gap of more than 30 minutes (no limit key, ruling D25). The report keeps one row per id.
+# window or a log gap of more than 30 minutes (no limit key). The report keeps one row per id.
 id: issue.server.abnormal-stop
 shows_on: issues
 priority: 100
@@ -32,6 +32,6 @@ text:
   title: Server stopped without a clean shutdown
   summary: "{abnormal_stop.summary}"
   fix_steps:
-    - "Server stopped without a clean 'Stopping server' message — likely crash, hang, or process kill."
+    - "Server stopped without a clean 'Stopping server' message. Likely crash, hang, or process kill."
     - "Avoid running the server attached to an SSH terminal; use systemd, screen, or tmux."
     - "Check panel/service logs and kernel OOM entries in the full report."

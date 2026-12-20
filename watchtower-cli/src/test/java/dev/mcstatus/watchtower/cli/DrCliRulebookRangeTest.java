@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15 D33: the rulebook line {@code watchtower dr} prints checks the official copy's WatchTower range, as the
+ * The rulebook line {@code watchtower dr} prints checks the official copy's WatchTower range, as the
  * main load does. Out of range it names no official copy; a blank version skips the check.
  */
 class DrCliRulebookRangeTest {

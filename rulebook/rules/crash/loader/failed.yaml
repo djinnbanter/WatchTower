@@ -1,5 +1,5 @@
 # The loader failed: the fatal line itself is a loader or launcher line, and no mod frame sits in the stack.
-# A launcher frame further down a log-only crash is not enough (LL4 patch 11). A crash with a mod frame is a mod
+# A launcher frame further down a log-only crash is not enough. A crash with a mod frame is a mod
 # crash (crash.mod.runtime, 820, answers it), and a network line such as "Connection reset" is never a loader failure.
 id: crash.loader.failed
 shows_on: crashes

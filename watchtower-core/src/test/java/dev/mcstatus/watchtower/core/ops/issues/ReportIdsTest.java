@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R11 T12 (D5 A): the report raisers stay in Java and emit the rule ids from the shared table. Every id they
+ * The report raisers stay in Java and emit the rule ids from the shared table. Every id they
  * raise has a rule id, a row def in the report window, and a place in the id map.
  */
 class ReportIdsTest {
@@ -76,7 +76,7 @@ class ReportIdsTest {
                 Pattern.compile("reportId\\(\"([A-Z][A-Z0-9_]+)\"\\)")));
         ids.addAll(scan(src.resolve("collect/ModForensicsCollector.java"),
                 Pattern.compile("reportId\\(\"([A-Z][A-Z0-9_]+)\"\\)")));
-        // R15b D36: raisers that ask the report seam name their rule id as a literal ("issue.<group>.<name>"). Each
+        // Raisers that ask the report seam name their rule id as a literal ("issue.<group>.<name>"). Each
         // is read back as the old id it moved from; a rule id with no old id stays as it is, so it fails below.
         Pattern ruleId = Pattern.compile("\"(issue\\.[a-z0-9-]+\\.[a-z0-9-]+)\"");
         for (String file : List.of("analyze/FactsBuilder.java", "collect/ModForensicsCollector.java",
@@ -156,7 +156,7 @@ class ReportIdsTest {
         assertEquals("issue.lag.cant-keep-up", IssueIdMoves.reportId("TICK_LAG"));
         // A Java-only id keeps its name.
         assertEquals("DH_PREGEN_INFO", IssueIdMoves.reportId("DH_PREGEN_INFO"));
-        // R15b D44: the DR command ids moved.
+        // The DR command ids moved.
         assertEquals("issue.server.crash-loop", IssueIdMoves.reportId("CRASH_LOOP"));
     }
 

@@ -48,7 +48,7 @@ public final class LogsRoutes {
                         false, false, true, false, LogsRoutes::handleLogsList),
                 new Route("/api/logs/content", Set.of("GET"), Access.ROLE_ADMIN, null, 0, Upload.NONE,
                         false, false, true, false, LogsRoutes::handleLogsContent),
-                // Beta.5: every line of this start's log that counts for one mod (the See all popup).
+                // Every line of this start's log that counts for one mod (the See all popup).
                 new Route("/api/mods/log-lines", Set.of("GET"), Access.ROLE_ADMIN, null, 0, Upload.NONE,
                         false, false, true, false, LogsRoutes::handleModLogLines));
     }

@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B13: the digest carries seven day rows, newest last, joined from the rollups, crashes, daily facts and change notes. */
+/** The digest carries seven day rows, newest last, joined from the rollups, crashes, daily facts and change notes. */
 class WeeklyDigestDaysTest {
 
     private static final Instant NOW = Instant.parse("2026-11-12T15:00:00Z");

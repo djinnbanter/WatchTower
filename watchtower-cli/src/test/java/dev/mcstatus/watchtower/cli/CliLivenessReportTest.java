@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R40 task 5: the report takes JAVA_RUNNING from the liveness probe. */
+/** The report takes JAVA_RUNNING from the liveness probe. */
 class CliLivenessReportTest {
 
     @TempDir

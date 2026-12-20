@@ -3,7 +3,7 @@
   "answer": {
     "advisor": "ram_sizing",
     "result": {
-      "advice": "Host memory ~8 GB (cgroup). Java heap (-Xmx) 7 GB leaves little room outside Java — risk of an external OOM kill. Try -Xmx5G–6G on this host, or a larger plan.",
+      "advice": "Host memory ~8 GB (cgroup). Java heap (-Xmx) 7 GB leaves little room outside Java, which risks an external OOM kill. Try -Xmx5G–6G on this host, or a larger plan.",
       "envelope": "critical",
       "gc_verdict": "healthy",
       "gc_verdict_source": "window",
@@ -32,7 +32,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

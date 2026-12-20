@@ -527,7 +527,7 @@ function hasStoppingServerBefore(lines, beforeIndex) {
  * exception stands on the next line, and the stop is proven: a crash report announcement or a saved line comes later in the
  * same boot, or the log ends with the entry and its whole stack.
  */
-// noDone: the boot never reached Done, so a later "Stopping server" line of the server also proves the stop (LL5 Patch 12).
+// noDone: the boot never reached Done, so a later "Stopping server" line of the server also proves the stop.
 function stopEntry(lines, noDone = false) {
   for (let i = 0; i + 1 < lines.length; i++) {
     const line = String(lines[i] ?? '').slice(0, MAX_LINE);
@@ -576,7 +576,7 @@ function bootKey(bootLines, first, fatalTime) {
  *   mod list; read from the boot window when not given. now: time used when the fatal line has none.
  *   lastLogTime: time of the last log line; the row's time then (the Java twin uses the file's mtime). Used when the fatal line has no time of its own, before now.
  *   reportMtimes: file times (epoch seconds) of every crash report in the bundle. When given and the boot
- *   window has a timestamp, only a report written since that boot began counts as present (I7). Without them
+ *   window has a timestamp, only a report written since that boot began counts as present. Without them
  *   the yes/no answer stands.
  */
 export function fatalCrashRow(logLines, crashReportPresent, opts = {}) {

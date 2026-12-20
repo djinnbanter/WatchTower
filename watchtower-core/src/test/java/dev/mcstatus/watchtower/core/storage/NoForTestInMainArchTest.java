@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * R51 T4c: test-only controls do not ship in the storage package. Tests reach internals through
+ * Test-only controls do not ship in the storage package. Tests reach internals through
  * {@code StorageTestHooks}, which lives in a test-only source set.
  */
 class NoForTestInMainArchTest {

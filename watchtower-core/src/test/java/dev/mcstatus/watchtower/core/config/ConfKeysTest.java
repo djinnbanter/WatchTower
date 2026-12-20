@@ -32,7 +32,7 @@ class ConfKeysTest {
         }
     }
 
-    /** R14 T12 (Q4): the baseline setting says what it does today. No issue is raised anywhere. */
+    /** The baseline setting says what it does today. No issue is raised anywhere. */
     @Test
     void baselineThresholdTextSaysWhatItDoesToday() {
         String sentence = ConfKeys.BASELINE_REGRESSION_THRESHOLD_PCT.sentence();

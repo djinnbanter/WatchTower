@@ -81,7 +81,7 @@ public final class LogScanner {
             p.detail("Found " + total + " log file" + (total == 1 ? "" : "s") + "…");
         }
 
-        // Ruling (MN1 T5): one installed set per scan. Jar ids when there are any, else the log's own mod list;
+        // One installed set per scan. Jar ids when there are any, else the log's own mod list;
         // every row writer reads this set. An empty set means unknown, so no filtering is done.
         Set<String> installedIds = installedIds(serverDir);
         ScanState state = new ScanState(now, config.errorIgnorePatterns(), installedIds);
@@ -271,7 +271,7 @@ public final class LogScanner {
                 staging.getAsJsonObject("optional").add("fml_issues", fmlIssues);
             }
         }
-        // CA-31: merge stderr; prefer last Done! boot from latest.log (outside incremental cutoff)
+        // Merge stderr; prefer last Done! boot from latest.log (outside incremental cutoff)
         {
             StderrBootMerger.Result stderr = StderrBootMerger.merge(
                     Path.of(serverDir),
@@ -352,8 +352,8 @@ public final class LogScanner {
 
     /**
      * A boot with no {@code Done}, a fatal line and no crash report in the window becomes a crash row built from
-     * latest.log (LL2 #5), so the crash rules can name the cause. A boot that reached {@code Done} gives a row when the
-     * server then stopped on an exception and wrote no report (LL4 #8).
+     * latest.log, so the crash rules can name the cause. A boot that reached {@code Done} gives a row when the
+     * server then stopped on an exception and wrote no report.
      */
     private static void addLatestLogCrash(String serverDir, Path latestLog, JsonObject staging, JsonObject mc,
                                           double cutoff, Set<String> installed, boolean keepStage) {
@@ -365,7 +365,7 @@ public final class LogScanner {
             if (!done && keepStage) {
                 keepBootStage(serverDir, window);
             }
-            // A report counts only when it is newer than the start of this unfinished boot (I7). Without a time on
+            // A report counts only when it is newer than the start of this unfinished boot. Without a time on
             // the boot window, the log file's creation time stands in, then the old report cutoff.
             double since = bootStartEpoch(window, latestLog, cutoff);
             boolean reportPresent = crashReportInWindow(Path.of(serverDir, "crash-reports"), since);
@@ -385,7 +385,7 @@ public final class LogScanner {
         }
     }
 
-    /** B18: remembers how far this unfinished boot got, so a boot-failure crash group can show it. Never throws. */
+    /** Remembers how far this unfinished boot got, so a boot-failure crash group can show it. Never throws. */
     private static void keepBootStage(String serverDir, List<String> window) {
         try {
             dev.mcstatus.watchtower.core.collect.BootStage.fromLines(window).ifPresent(w -> {
@@ -566,7 +566,7 @@ public final class LogScanner {
 
         LogLagLines lagLines = LogLagLines.active();
         boolean cantKeepUp = lagLines.matchesCantKeepUp(stripped);
-        // LL5 Seam 4: only a WARN "Can't keep up" line counts toward cant_keep_up_*. A watchdog or TabTPS line from
+        // Only a WARN "Can't keep up" line counts toward cant_keep_up_*. A watchdog or TabTPS line from
         // the scan items stays as lag evidence; a line only a both item matches (a chat quote) is neither.
         // Gap 15: a line that says 5 minutes or more behind is a frozen machine, so it is not lag at all here.
         long lagMs = LogPatterns.tickLagMs(stripped);
@@ -710,7 +710,7 @@ public final class LogScanner {
         final List<PlayerTracker.PlayerRawEvent> playerRawEvents = new ArrayList<>();
         final List<Pattern> errorIgnore;
         final List<JsonObject> tickLagEvidence = new ArrayList<>();
-        /** The "Can't keep up" lines only: the cant_keep_up_* counts (LL5 Seam 4). */
+        /** The "Can't keep up" lines only: the cant_keep_up_* counts. */
         final Set<String> tickLagSeen = new HashSet<>();
         /** Every lag line kept as evidence, so a repeated line is kept once. */
         final Set<String> tickLagKeys = new HashSet<>();

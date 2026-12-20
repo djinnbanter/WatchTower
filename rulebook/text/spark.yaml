@@ -5,9 +5,9 @@
 - name: text.spark.capture_mode_title_execution
   text: "CPU time profile"
 - name: text.spark.capture_mode_detail_allocation
-  text: "Percentages show where memory was allocated during the capture — not how long each tick took."
+  text: "Percentages show where memory was allocated during the capture. They do not show how long each tick took."
 - name: text.spark.capture_mode_detail_execution
-  text: "Percentages show how often Spark saw each piece of code on the main Server thread during the capture — not every millisecond of the whole machine."
+  text: "Percentages show how often Spark saw each piece of code on the main Server thread during the capture. They do not cover every millisecond of the whole machine."
 - name: text.spark.capture_mode_limit
   text: "A profile only covers the time window that was recorded."
 - name: text.spark.tick_title_info
@@ -38,7 +38,7 @@
 - name: text.spark.repeat_detail_execution
   text: "After one focused change, run another capture under the same kind of load to see if the same signals remain."
 - name: text.spark.repeat_why
-  text: "Useful as a follow-up after a concrete change — not the first move when the profile already points somewhere."
+  text: "Useful as a follow-up after a concrete change. It is not the first move when the profile already points somewhere."
 - name: text.spark.repeat_limit
   text: "Compare captures only when player activity and server setup are similar."
 - name: text.spark.repeat_step_start
@@ -63,7 +63,7 @@
 - name: text.spark.tick_filtered_title
   text: "This capture only includes slow ticks"
 - name: text.spark.tick_filtered_detail
-  text: "The percentages are for those slow ticks — not normal smooth play."
+  text: "The percentages are for those slow ticks. They do not describe normal smooth play."
 - name: text.spark.tick_filtered_limit
   text: "Useful for explaining spikes, but not a normal-load baseline."
 - name: text.spark.lag_sustained_title
@@ -83,7 +83,7 @@
   args: [minute, value, metric, mspt]
   text: "Minute {minute} had {value} {metric} and a worst tick of {mspt} ms."
 - name: text.spark.aligned_limit
-  text: "Happening at the same time is a clue — not proof this made the server lag."
+  text: "Happening at the same time is a clue. It does not prove this made the server lag."
 - name: text.spark.idle_share_title
   text: "The server thread had spare time"
 - name: text.spark.idle_share_detail
@@ -115,21 +115,21 @@
   args: [total, xp_items, glue, combined]
   text: "Of {total} loaded entities: about {xp_items}% XP+items, {glue}% glue-style entities (e.g. Create glue), {combined}% XP+items+glue combined."
 - name: text.spark.composition_limit_counts
-  text: "These are counts of what is loaded — not proof they made the server lag."
+  text: "These are counts of what is loaded. They do not prove they made the server lag."
 - name: text.spark.composition_limit_suspects
-  text: "Worth checking in-world first — common lag suspects, not a proven tick cost."
+  text: "Worth checking in-world first. These are common lag suspects, not a proven tick cost."
 - name: text.spark.concentration_title_quiet
   text: "Entities are packed into a few chunks (tick speed still looked fine)"
 - name: text.spark.concentration_title
   text: "Most entities are packed into a few chunks"
 - name: text.spark.concentration_detail_quiet
   args: [share, chunks]
-  text: "The top 20 busy chunks hold {share}% of loaded entities (across {chunks} chunks that have any). Tick speed looked healthy with nobody online — useful map context, not an urgent lag alarm."
+  text: "The top 20 busy chunks hold {share}% of loaded entities (across {chunks} chunks that have any). Tick speed looked healthy with nobody online. It is useful map context and not an urgent lag alarm."
 - name: text.spark.concentration_detail
   args: [share, chunks]
   text: "The top 20 busy chunks hold {share}% of loaded entities (across {chunks} chunks that have any)."
 - name: text.spark.concentration_limit
-  text: "This helps you know where to look — it does not prove those chunks made the server lag."
+  text: "This helps you know where to look. It does not prove those chunks made the server lag."
 - name: text.spark.hotspot_title_quiet_marker
   text: "Marker-heavy chunk (server still looked healthy)"
 - name: text.spark.hotspot_title_marker
@@ -138,7 +138,7 @@
   text: "Crowded chunk found"
 - name: text.spark.hotspot_detail_quiet_marker
   args: [dimension, x, z, total]
-  text: "{dimension} chunk {x},{z} has {total} entities (mostly markers). Useful later if lag appears — not a primary next step while TPS looks fine with nobody online."
+  text: "{dimension} chunk {x},{z} has {total} entities (mostly markers). Useful later if lag appears. It is not a main next step while TPS looks fine with nobody online."
 - name: text.spark.hotspot_detail_marker
   args: [dimension, x, z, total]
   text: "{dimension} chunk {x},{z} has {total} entities (mostly minecraft:marker)."
@@ -146,7 +146,7 @@
   args: [dimension, x, z, total, type]
   text: "{dimension} chunk {x},{z} has {total} entities (mostly {type})."
 - name: text.spark.hotspot_limit
-  text: "A crowded chunk is a clue to check in-world — not proof it made the server lag."
+  text: "A crowded chunk is a clue to check in-world. It does not prove it made the server lag."
 - name: text.spark.inspect_title
   args: [world, x, z]
   text: "Inspect {world} chunk {x}, {z} first"
@@ -166,7 +166,7 @@
 - name: text.spark.inspect_detail_suffix
   text: " Visit that spot in-game before changing global limits."
 - name: text.spark.inspect_why
-  text: "This capture’s busiest chunk is a concrete place to look — clearer than guessing from mod percentages alone."
+  text: "This capture’s busiest chunk is a concrete place to look. That is clearer than guessing from mod percentages alone."
 - name: text.spark.inspect_limit
   text: "Clearing entities without fixing what makes them will not prove a lasting fix."
 - name: text.spark.distant_title
@@ -175,7 +175,7 @@
   args: [count, threshold, farthest]
   text: "{count} busy chunks were at least {threshold} chunks away from the nearest player in that world (farthest {farthest})."
 - name: text.spark.distant_limit
-  text: "This can mean chunk loaders or leftover loaded areas — the profile cannot prove which."
+  text: "This can mean chunk loaders or leftover loaded areas. The profile cannot prove which."
 - name: text.spark.hotspot_no_tickets_limit
   text: "The profile has no chunk-ticket list, so force-loading is not proven."
 - name: text.spark.unattended_title
@@ -187,21 +187,21 @@
   args: [count, dimensions]
   text: "{count} busy chunks were in worlds with no located players ({dimensions})."
 - name: text.spark.unattended_limit
-  text: "No one online there can mean chunk loaders or leftover loaded farms — not proven from this profile alone."
+  text: "No one online there can mean chunk loaders or leftover loaded farms. This profile alone cannot prove it."
 - name: text.spark.create_present_title
   text: "Create showed up in the sample stacks"
 - name: text.spark.create_present_detail
   args: [pct]
-  text: "Create accounted for about {pct}% of measured Server-thread time — visible in stacks, below the share that counts as large."
+  text: "Create accounted for about {pct}% of measured Server-thread time. It is visible in stacks but below the share that counts as large."
 - name: text.spark.create_present_limit
   text: "Presence is not proof Create caused lag; check World composition and call stacks if machines look busy."
 - name: text.spark.datapacks_title
   text: "Many datapacks were loaded"
 - name: text.spark.datapacks_detail
   args: [total, unknown]
-  text: "{total} datapacks appear in this capture ({unknown} marked world/unknown source). Worldgen and custom packs can change what loads — not a proven tick cost by themselves."
+  text: "{total} datapacks appear in this capture ({unknown} marked world/unknown source). Worldgen and custom packs can change what loads. On their own they are not a proven tick cost."
 - name: text.spark.datapacks_limit
-  text: "Datapack names are metadata from Spark — disable or compare packs only with a before/after profile."
+  text: "Datapack names are metadata from Spark. Disable or compare packs only with a before/after profile."
 - name: text.spark.unresolved_title
   text: "A big chunk of time couldn’t be tied to a clear mod"
 - name: text.spark.unresolved_detail
@@ -262,11 +262,11 @@
   args: [count]
   text: "For context: about {count} GC collections were reported in the capture metadata. This is background, not a problem on its own."
 - name: text.spark.gc_limit
-  text: "Collection count is not pause length — check average pause time if lag feels hitchy."
+  text: "Collection count is not pause length. Check average pause time if lag feels hitchy."
 - name: text.spark.distance_title
   text: "View or simulation distance is set high"
 - name: text.spark.distance_detail
-  text: "These settings can add load. Try lowering one of them for a test — not a proven cause by itself."
+  text: "These settings can add load. Try lowering one of them for a test. On its own this is not a proven cause."
 - name: text.spark.distance_limit
   text: "Distance alone does not prove chunk loading was the lag."
 - name: text.spark.idle_timeout_title
@@ -274,27 +274,27 @@
 - name: text.spark.idle_timeout_detail
   text: "For context: player-idle-timeout=0 lets AFK players keep areas loaded forever. This is background, not a problem on its own."
 - name: text.spark.idle_timeout_limit
-  text: "That’s an ops choice — farm fail-safes matter more than the timeout alone."
+  text: "That’s an ops choice. Farm fail-safes matter more than the timeout alone."
 - name: text.spark.broadcast_title
   text: "Full entity tracking range with high view distance"
 - name: text.spark.broadcast_detail
   args: [view]
   text: "entity-broadcast-range-percentage=100 with view-distance={view} can make dense entity areas cost more to track for players."
 - name: text.spark.broadcast_limit
-  text: "Tracking cost is a secondary clue — not primary proof of tick lag."
+  text: "Tracking cost is a secondary clue. It is not the main proof of tick lag."
 - name: text.spark.chained_title
   text: "Neighbor-update chain limit is very high"
 - name: text.spark.chained_detail
   args: [value]
   text: "max-chained-neighbor-updates={value} is outside the usual range (the default is 1000000), so long chains of block updates are allowed."
 - name: text.spark.chained_limit
-  text: "This is a spike-risk setting — not proof of the worst tick in this capture."
+  text: "This is a spike-risk setting. It does not prove the worst tick in this capture."
 - name: text.spark.spectators_title
   text: "Spectators can generate new chunks"
 - name: text.spark.spectators_detail
   text: "For context: spectatorsGenerateChunks is on, so flying in spectator mode can generate terrain and add load. This is background, not a problem on its own."
 - name: text.spark.spectators_limit
-  text: "This is an occasional spike risk — not enough alone to explain long low TPS."
+  text: "This is an occasional spike risk. It is not enough alone to explain long low TPS."
 - name: text.spark.logrec_backup_step
   text: "Back up the current mod file and configuration before applying changes"
 - name: text.spark.logrec_restore_step
@@ -322,17 +322,17 @@
   args: [pct, mod, method]
   text: "About {pct}% of measured Server-thread time was spent inside {mod} itself (hot step: {method})."
 - name: text.spark.source_share_limit_proof
-  text: "This shows where time showed up in the sample — not proof this mod alone made the server lag."
+  text: "This shows where time showed up in the sample. It does not prove this mod alone made the server lag."
 - name: text.spark.source_share_limit_sampling
   text: "Sampling can miss short bursts or mis-label some code."
 - name: text.spark.create_farms_title
   text: "Check Create farms and item piles before tweaking Create configs"
 - name: text.spark.create_farms_detail
   args: [pct]
-  text: "Create shows up in stacks (~{pct}% own) and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them — a Create config tweak won’t clear a flooded farm."
+  text: "Create shows up in stacks (~{pct}% own) and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them. A Create config tweak won’t clear a flooded farm."
 - name: text.spark.create_farms_detail_involved
   args: [pct, involvement]
-  text: "Create shows up in stacks (~{pct}% own, ~{involvement}% involvement) and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them — a Create config tweak won’t clear a flooded farm."
+  text: "Create shows up in stacks (~{pct}% own, ~{involvement}% involvement) and the world is heavy on XP/items/glue. Start with the busy chunks and the machines feeding them. A Create config tweak won’t clear a flooded farm."
 - name: text.spark.create_farms_why
   text: "Create time plus a crowded automation/item composition usually means an in-world setup, not a random version bump."
 - name: text.spark.create_farms_step_visit
@@ -350,7 +350,7 @@
   args: [pct, method, hint]
   text: "About {pct}% of Server-thread time was inside Create. Hottest sampled step: {method}. {hint}"
 - name: text.spark.create_hot_why
-  text: "The profile names a Create code path — better than “change a Create setting at random.”"
+  text: "The profile names a Create code path. That is better than “change a Create setting at random.”"
 - name: text.spark.create_hot_step_find
   args: [method]
   text: "In Mods / call paths, open Create and find “{method}”"
@@ -362,7 +362,7 @@
   args: [pct, method]
   text: "Create used about {pct}% of measured Server-thread time (hot step: {method}). Find the in-world machine behind that stack before updating Create or flipping unrelated configs."
 - name: text.spark.create_inspect_why
-  text: "Create is measurable here, but the next step is locating the busy setup — not a blind version change."
+  text: "Create is measurable here, and the next step is to locate the busy setup before changing any versions."
 - name: text.spark.create_inspect_step_jump
   text: "Jump to Create in the Mods tab and note the top sampled method"
 - name: text.spark.create_inspect_step_find
@@ -388,7 +388,7 @@
   text: "Test one {mod} change aimed at “{method}”"
 - name: text.spark.mod_test_detail
   args: [pct, mod, method]
-  text: "About {pct}% of measured Server-thread time was inside {mod} itself. Hottest step: {method}. Change one setting or feature that feeds that path — not a random update."
+  text: "About {pct}% of measured Server-thread time was inside {mod} itself. Hottest step: {method}. Change one setting or feature that feeds that path, and leave version updates for later."
 - name: text.spark.mod_test_why
   args: [mod]
   text: "{mod} is the top actionable mod by exclusive time in this sample."
@@ -409,7 +409,7 @@
   text: "Lower view-distance from {view} for a short test"
 - name: text.spark.config_view_detail
   args: [view, suggested]
-  text: "This capture used view-distance={view} while ticks looked slow. Try {suggested} temporarily — that cuts how far chunks stay loaded for players without touching simulation yet."
+  text: "This capture used view-distance={view} while ticks looked slow. Try {suggested} temporarily. That cuts how far chunks stay loaded for players without touching simulation yet."
 - name: text.spark.config_view_why
   text: "View distance is high in the captured server.properties, so the advice names that setting instead of a generic tweak."
 - name: text.spark.config_view_step_set
@@ -446,7 +446,7 @@
   text: "Lower entity-broadcast-range-percentage from 100 for a test"
 - name: text.spark.config_broadcast_detail
   args: [view, entities]
-  text: "Entity tracking is at 100% with view-distance={view} and {entities} loaded entities. Lowering broadcast range can ease tracking cost in dense areas — it won’t clear farms by itself."
+  text: "Entity tracking is at 100% with view-distance={view} and {entities} loaded entities. Lowering broadcast range can ease tracking cost in dense areas. It won’t clear farms by itself."
 - name: text.spark.config_broadcast_why
   text: "Full entity tracking plus a crowded world is a concrete config lever."
 - name: text.spark.config_broadcast_step_try
@@ -548,15 +548,15 @@
   text: "{mod} used the most sampled memory allocation"
 - name: text.spark.verdict_headline_cpu_top
   args: [mod]
-  text: "{mod} used a large share of server time — check findings below"
+  text: "{mod} used a large share of server time. Check findings below"
 - name: text.spark.verdict_headline_healthy_alloc
   text: "No single mod dominated memory allocation in this capture"
 - name: text.spark.verdict_headline_healthy_cpu
-  text: "Tick speed looked okay — still review findings below"
+  text: "Tick speed looked okay. Still review findings below"
 - name: text.spark.verdict_headline_heavy_alloc
-  text: "Heavy memory allocation — review the findings below"
+  text: "Heavy memory allocation. Review the findings below"
 - name: text.spark.verdict_headline_lagging_cpu
-  text: "Your server was lagging — start with the findings below"
+  text: "Your server was lagging. Start with the findings below"
 - name: text.spark.verdict_headline_lagging_client
   text: "This game client was stuttering. Start with the findings below."
 - name: text.spark.verdict_summary_with_mean
@@ -577,7 +577,7 @@
 - name: text.spark.verdict_summary_entities
   args: [n]
   text: " · {n} entities"
-# Written on a lag incident when an automatic capture was skipped because someone had already started Spark (D-54).
+# Written on a lag incident when an automatic capture was skipped because someone had already started Spark.
 - name: text.spark.auto_capture_already_profiling
   text: "Spark was already profiling, so WatchTower did not start its own capture."
 - name: text.spark.client_capture

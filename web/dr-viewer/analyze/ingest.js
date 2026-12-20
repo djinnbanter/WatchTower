@@ -132,8 +132,8 @@ export async function loadExample(exampleId) {
 
 export function validateBundle(bundle) {
   const warnings = [];
-  if (!bundle.logs.length) warnings.push('No log files found — add logs/latest.log for best results.');
-  if (!bundle.crashes.length) warnings.push('No crash reports found — diagnosis will rely on logs only.');
+  if (!bundle.logs.length) warnings.push('No log files found. Add logs/latest.log for best results.');
+  if (!bundle.crashes.length) warnings.push('No crash reports found. Diagnosis will rely on logs only.');
   return warnings;
 }
 
@@ -153,10 +153,10 @@ export function parseFactsJson(text) {
     throw new Error('Facts JSON must be an object');
   }
   if (!data.meta || typeof data.meta !== 'object' || Array.isArray(data.meta)) {
-    throw new Error('Missing meta object — is this a Watchtower facts file?');
+    throw new Error('Missing meta object. Is this a WatchTower facts file?');
   }
   if (!data.health || typeof data.health !== 'object' || Array.isArray(data.health)) {
-    throw new Error('Missing health object — is this a Watchtower facts file?');
+    throw new Error('Missing health object. Is this a WatchTower facts file?');
   }
   // Old saved crash rows with kinds oom / mod_load read as their new kinds. The input text is not changed.
   const summaries = data.optional?.crash_summaries;

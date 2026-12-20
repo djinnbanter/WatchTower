@@ -1223,14 +1223,14 @@ public final class BriefFormatters {
             lines.add(RulebookText.say("text.brief.fmt.client_only_removable", RulebookText.values()));
             for (JsonObject m : removable) {
                 lines.add("    " + strOr(m, "mod_id", "?") + "  " + strOr(m, "version", "?")
-                        + "  — " + strOr(m, "reason", ""));
+                        + ": " + strOr(m, "reason", ""));
             }
             lines.add("");
         }
         if (!keep.isEmpty()) {
             lines.add(RulebookText.say("text.brief.fmt.client_only_keep", RulebookText.values()));
             for (JsonObject m : keep) {
-                lines.add("    " + strOr(m, "mod_id", "?") + "  — " + strOr(m, "reason", ""));
+                lines.add("    " + strOr(m, "mod_id", "?") + ": " + strOr(m, "reason", ""));
             }
             lines.add("");
         }

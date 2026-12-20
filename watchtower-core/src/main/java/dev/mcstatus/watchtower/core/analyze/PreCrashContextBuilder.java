@@ -153,7 +153,7 @@ public final class PreCrashContextBuilder {
 
         if (!hasLive) {
             out.addProperty("unavailable_reason",
-                    "Live history only covers recent uptime — no samples before this crash.");
+                    "Live history only covers recent uptime. No samples before this crash.");
         }
         return out;
     }

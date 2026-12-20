@@ -646,7 +646,7 @@ class RotatedModLogCatchUpTest {
         assertEquals(0, total("pride"));
     }
 
-    // MN1 task 6, fix round 1: the catch-up reads a client-class line's mod from the installed set and the next frame.
+    // The catch-up reads a client-class line's mod from the installed set and the next frame.
     @Test
     void clientLineInARotatedFileNamesTheInstalledMod() throws Exception {
         dev.mcstatus.watchtower.core.collect.mods.InstalledModIds.clearForTests();

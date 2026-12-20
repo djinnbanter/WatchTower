@@ -63,7 +63,7 @@ public final class SqliteEngine implements AutoCloseable {
 
     /**
      * Test seam for other modules: opens with a start-up check that never finishes in time, so the result is
-     * the "health unknown" case of D15. Pair it with a short {@link SqliteOpenRequest#withQuickCheckCapMs}.
+     * the "health unknown" case. Pair it with a short {@link SqliteOpenRequest#withQuickCheckCapMs}.
      */
     static StorageOpenResult openWithEndlessCheck(SqliteOpenRequest r) {
         return open(r, SqliteDriverLoader::isLoaded, s -> {
@@ -96,9 +96,9 @@ public final class SqliteEngine implements AutoCloseable {
     }
 
     /**
-     * The open order of spec 3.2: lock, then check, then backup, then migrate. A file whose
+     * The open order: lock, then check, then backup, then migrate. A file whose
      * {@code user_version} is above what this WatchTower knows is refused with {@code NEWER_DATABASE} and is
-     * never changed (D-68).
+     * never changed.
      */
     static StorageOpenResult open(SqliteOpenRequest r, BooleanSupplier driverLoaded, CheckRunner check,
             Clock clock) {
@@ -222,7 +222,7 @@ public final class SqliteEngine implements AutoCloseable {
             SqlitePragmas.apply(conn, r.walLimitMb(), r.pragmaReader());
 
             // 7. quick check on every start, at any size, before anything is backed up or migrated.
-            // A check that runs out of the cap is not a failure (D-69): the database opens, health is unknown.
+            // A check that runs out of the cap is not a failure: the database opens, health is unknown.
             boolean quickCheckRan = true;
             boolean[] timedOut = {false};
             String first = runCheck(conn, r.quickCheckCapMs(), check, timedOut, threads);
@@ -408,7 +408,7 @@ public final class SqliteEngine implements AutoCloseable {
         Object gate = new Object();
         boolean[] active = {true};
         ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor(task -> {
-            // D12: the handle's factory makes the thread when there is one; the name is ours either way.
+            // The handle's factory makes the thread when there is one; the name is ours either way.
             Thread t = threads != null ? threads.newThread(task) : new Thread(task);
             t.setName("watchtower-quick-check-cap");
             t.setDaemon(true);

@@ -8,7 +8,7 @@ import com.google.gson.JsonObject;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 
-/** B1: buckets sit on the clock, not on the moment the page asked. */
+/** Buckets sit on the clock, not on the moment the page asked. */
 class LiveBucketsTest {
 
     @Test

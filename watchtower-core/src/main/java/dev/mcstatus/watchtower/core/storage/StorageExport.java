@@ -42,7 +42,7 @@ import java.util.logging.Logger;
 import java.util.stream.Stream;
 
 /**
- * Copies the database back into the eight JSON sources (spec 6.2, steps 2 to 6 and the step 7 rename).
+ * Copies the database back into the eight JSON sources (steps 2 to 6 and the step 7 rename).
  *
  * <p>Everything is written into {@code watchtower/.export-staging/} first and checked there. JSON files
  * already at a destination are moved to {@code .migration-backup/<stamp>-replaced/} before the staged
@@ -223,7 +223,7 @@ public final class StorageExport {
         }
     }
 
-    // ---- writing one source into the staging folder ----
+    // Writing one source into the staging folder
 
     private static void write(Connection c, Source source, Path staging) throws IOException, SQLException {
         switch (source) {
@@ -339,7 +339,7 @@ public final class StorageExport {
         }
     }
 
-    // ---- step 6: move aside, move in, and undo on failure ----
+    // Step 6: move aside, move in, and undo on failure
 
     private record Step(Path from, Path to) {
     }

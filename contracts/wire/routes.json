@@ -1,5 +1,5 @@
 {
-  "note": "R45 D13. The dashboard route table as DashboardHttpServer.dashboardRoutes builds it. Written by WireShapeRecorder.",
+  "note": "The dashboard route table as DashboardHttpServer.dashboardRoutes builds it. Written by WireShapeRecorder.",
   "count": 143,
   "routes": [
     {"path":"/","methods":["GET"],"access":"PUBLIC"},

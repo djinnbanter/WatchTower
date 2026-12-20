@@ -6,7 +6,7 @@
  * DISK_WARN_PCT). It is read the way Java reads it: parseConf mirrors WatchtowerConf.parse and the number
  * rules mirror Integer.parseInt (when limitMeta[name].int is true) or Double.parseDouble.
  *
- * Old forms (JS only, ruling 7): when the ConfKeys key is absent from the file, the dotted name with dots as
+ * Old forms (JS only): when the ConfKeys key is absent from the file, the dotted name with dots as
  * underscores (limit.disk.warn_pct is disk_warn_pct), then the exact limit name, are tried. They are read
  * loosely (legacy line reader: trailing # comment allowed) and as Java doubles. A ConfKeys key that is
  * present but bad is unset and does NOT fall back, like Java.
@@ -41,7 +41,7 @@ export function parseConf(confText) {
   return out;
 }
 
-/** The pre-R7 reader, kept for the old lowercase key forms only. */
+/** The earlier reader, kept for the old lowercase key forms only. */
 function parseLegacy(confText) {
   const out = new Map();
   for (const line of String(confText || '').split(/\r?\n/)) {

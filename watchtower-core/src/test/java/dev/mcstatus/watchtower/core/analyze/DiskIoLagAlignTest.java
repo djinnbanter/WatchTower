@@ -80,7 +80,7 @@ class DiskIoLagAlignTest {
         assertNull(DiskIoLagAlign.evaluate(rows, 50.0, 50.0, limits()));
     }
 
-    /** Q3: the card needs a sentence (detail), an Insights link (tab) and its severity place. */
+    /** The card needs a sentence (detail), an Insights link (tab) and its severity place. */
     @Test
     void cardHasDetailTabAndSortedPlace() {
         Instant t0 = Instant.parse("2026-11-09T10:00:00Z");
@@ -119,7 +119,7 @@ class DiskIoLagAlignTest {
         assertTrue(diskAt < firstInfoAt, "warning card sits before info cards, not appended last");
     }
 
-    // ------------------------------------------------------------------ R14 T11: the rule decides the card
+    // The rule decides the card
 
     /** {@code highRows} slow minutes; the first {@code co} of them also show slow disk writes. */
     private static List<JsonObject> rowsWith(int highRows, int co, boolean await, boolean write) {
@@ -169,7 +169,7 @@ class DiskIoLagAlignTest {
     @Test
     void gridOfShippedRuleAgainstFrozen() {
         int[][] grid = {{0, 0}, {4, 4}, {5, 5}, {6, 5}, {12, 5}, {12, 12}, {30, 29}, {3, 3}};
-        // B6: write speed alone no longer makes a slow minute, so a write-only history has no card at all.
+        // Write speed alone no longer makes a slow minute, so a write-only history has no card at all.
         boolean[][] kinds = {{true, true}, {true, false}};
         for (boolean[] kind : kinds) {
             for (int[] g : grid) {

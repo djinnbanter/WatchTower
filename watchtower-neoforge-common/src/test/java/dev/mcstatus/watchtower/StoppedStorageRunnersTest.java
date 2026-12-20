@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R51 T5c fix round (D34): background runners survive a storage view that was closed under them. */
+/** Background runners survive a storage view that was closed under them. */
 class StoppedStorageRunnersTest {
 
     @TempDir

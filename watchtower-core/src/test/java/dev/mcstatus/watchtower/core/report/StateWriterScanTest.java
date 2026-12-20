@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R62: a state writer that reads and writes the store itself does both outside the cross-process lock and loses
+ * A state writer that reads and writes the store itself does both outside the cross-process lock and loses
  * another process's write. Writers go through {@code StateManager.batch}; only the store plumbing touches
  * {@code .write(} on the state store.
  */
@@ -27,7 +27,7 @@ class StateWriterScanTest {
     /**
      * Reviewed writers that still write a held state store. Each takes a StateStore, not a path, and runs once at boot
      * after the ops rows are saved (ops first, state last, so the lock order stays). Moving them onto batch needs a
-     * path parameter and changes the boot callers in neoforge-common, which R62 does not cover. The entry stays until
+     * path parameter and changes the boot callers in neoforge-common, which the batch change does not cover. The entry stays until
      * that change is made; the test fails when a listed file stops writing, so the list cannot go stale.
      */
     private static final java.util.Map<String, String> REVIEWED = java.util.Map.of(

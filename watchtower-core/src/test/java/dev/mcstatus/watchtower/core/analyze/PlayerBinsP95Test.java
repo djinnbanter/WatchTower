@@ -10,7 +10,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B10: each player bin also carries the worst-5% tick time, heap, CPU and low-TPS minutes, from the minute rows. */
+/** Each player bin also carries the worst-5% tick time, heap, CPU and low-TPS minutes, from the minute rows. */
 class PlayerBinsP95Test {
 
     private static JsonObject row(int players, Double p95, Double heap, Double cpu, boolean low) {

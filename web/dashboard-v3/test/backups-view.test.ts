@@ -70,7 +70,7 @@ test('week strip for the SAMPLE week has seven boxes and the last three are made
   assert.equal(v.weekDays[0].word, 'None kept');
   assert.equal(v.status, 'healthy');
   assert.equal(v.statusLabel, 'Healthy');
-  // B7: the hero is one short line; the made time, size and check sit in the line under the meter.
+  // The hero is one short line; the made time, size and check sit in the line under the meter.
   assert.equal(v.headline, 'Last backup 18 hours ago.');
   assert.equal(v.headlineDetail, 'Made today at 03:00, 9.2 GB. It was checked.');
   noBadText(v.weekDays);
@@ -369,7 +369,7 @@ test('day cards show the short change the board draws, the picked step keeps the
   assert.equal(view().pickedDelta, '+0.1 GB on the one before');
 });
 
-// ---- Cloud storage block ----
+// Cloud storage block
 const CNOW = new Date('2026-10-31T21:46:00Z');
 type Last = NonNullable<WireBackupsSources['sources'][number]['last']>;
 const OK_LAST: Last = { state: 'ok', count: 14, newest_at: '2026-10-31T03:00:41Z', newest_size_bytes: 19757547520, checked_at: '2026-10-31T20:46:12Z' };

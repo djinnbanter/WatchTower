@@ -31,7 +31,7 @@ class AckRecordsTest {
         JsonObject issue = StateManager.getAcknowledgedIssues(statePath).getAsJsonObject("issue:DISK_HIGH");
         JsonObject group = StateStores.at(statePath).read().getAsJsonObject("acknowledged_groups").getAsJsonObject("fp-1");
         assertEquals(AckRecords.WRITTEN, "acked_at");
-        // Both spellings are written so a jar from before R42 still sees the review after a rollback.
+        // Both spellings are written so a jar from before the rename still sees the review after a rollback.
         assertEquals(crash.get("acked_at").getAsString(), crash.get("ackedAt").getAsString());
         assertEquals(issue.get("acked_at").getAsString(), issue.get("ackedAt").getAsString());
         assertEquals(group.get("acked_at").getAsString(), group.get("ackedAt").getAsString());

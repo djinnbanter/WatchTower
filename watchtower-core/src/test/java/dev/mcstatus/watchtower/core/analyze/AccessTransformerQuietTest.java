@@ -17,7 +17,7 @@ import java.time.Instant;
 import org.junit.jupiter.api.Test;
 
 /**
- * LL4 patch #2: a missing access transformer line is quiet. NeoForge skips the entry and keeps loading, so the
+ * A missing access transformer line is quiet. NeoForge skips the entry and keeps loading, so the
  * recommendation carries no action and no blocking, opens no update-conflict row and stays info in the peek. It
  * stays severe when the same mod also failed to load.
  */
@@ -96,7 +96,7 @@ class AccessTransformerQuietTest {
     @Test
     void lineWithOtherErrorsFromTheSameModStaysSevere() {
         JsonObject rec = rec(row("examplemod", 13, "mod_version_mismatch", "{\"mod_version_mismatch\":12,\"logger_error\":1}", true));
-        // LL4 task 14 N1: the lines do not say that an update is the fix, and the row says no remove.
+        // The lines do not say that an update is the fix, and the row says no remove.
         assertFalse(rec.has("action"), rec.toString());
         assertFalse(rec.toString().contains("emove"), rec.toString());
         assertTrue(rec.get("action_needed").getAsBoolean());
@@ -109,7 +109,7 @@ class AccessTransformerQuietTest {
                 "{\"mod_version_mismatch\":1,\"mod_load_failed\":3}", false));
         assertEquals("mod_load_failed", rec.get("category").getAsString());
         assertTrue(rec.get("action_needed").getAsBoolean());
-        // LL4 task 14: the line does not say that an update is the fix.
+        // The line does not say that an update is the fix.
         assertFalse(rec.has("action"), rec.toString());
     }
 
@@ -120,7 +120,7 @@ class AccessTransformerQuietTest {
         assertTrue(rec.get("action_needed").getAsBoolean());
     }
 
-    // ---- the peek row (issue.mod.log)
+    // the peek row (issue.mod.log)
 
     private static JsonObject peek(JsonObject row) {
         JsonArray rows = new JsonArray();
@@ -157,7 +157,7 @@ class AccessTransformerQuietTest {
                 peek(row("examplemod", 1, "mod_corrupt", "{\"mod_corrupt\":1}", false)).get("severity").getAsString());
     }
 
-    // ---- the update-conflict row
+    // the update-conflict row
 
     private static JsonObject facts(String modRows) {
         JsonObject staging = json("{\"flags\":{\"java_running\":true},\"minecraft\":{},\"optional\":{\"mod_log_errors\":["

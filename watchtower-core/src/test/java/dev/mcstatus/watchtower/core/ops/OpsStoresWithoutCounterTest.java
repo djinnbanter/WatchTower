@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R51 T5e-3 (D30): {@code OpsStores.withoutCounter} picks the no-counter twin by what the store is, with no
+ * {@code OpsStores.withoutCounter} picks the no-counter twin by what the store is, with no
  * {@code instanceof Sqlite*} in the registry. Behaviour is the same as before for every store kind.
  */
 class OpsStoresWithoutCounterTest {

@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 
 import java.util.List;
 
-/** Small row-building helpers the live snapshot uses; moved out of the service so it keeps headroom (R65 task 19). */
+/** Small row-building helpers the live snapshot uses; moved out of the service so it keeps headroom. */
 public final class LiveRows {
     private LiveRows() {
     }

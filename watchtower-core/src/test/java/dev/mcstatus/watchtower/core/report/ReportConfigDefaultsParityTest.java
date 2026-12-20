@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * M7: for every conf key {@link ReportConfig#fromMap(Map)} reads, the value the config gets when the key is absent
+ * For every conf key {@link ReportConfig#fromMap(Map)} reads, the value the config gets when the key is absent
  * equals the {@link ConfKeys} default. A key that is read but missing from ConfKeys, or a default that drifted,
  * fails here.
  */

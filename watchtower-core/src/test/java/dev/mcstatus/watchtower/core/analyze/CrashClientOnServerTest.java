@@ -18,7 +18,7 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 
 /**
- * LL2 #4: a client-only Minecraft class loaded on the server is its own crash kind, ahead of the dependency kind.
+ * A client-only Minecraft class loaded on the server is its own crash kind, ahead of the dependency kind.
  * The cases live in samples/rulebook-conformance/crash-client-on-server.json; the DR viewer test reads the same file.
  */
 class CrashClientOnServerTest {
@@ -100,7 +100,7 @@ class CrashClientOnServerTest {
     @Test
     void aFramePackageThatIsNotAnInstalledModGivesNoCandidate() {
         assertNull(classify("framePackageNotAnInstalledMod"));
-        // A package word of a plain frame names none, installed or not (LL4 task 10 round 4).
+        // A package word of a plain frame names none, installed or not.
         assertNull(classify("framePackageIsAnInstalledMod"));
     }
 
@@ -162,7 +162,7 @@ class CrashClientOnServerTest {
         assertNull(CrashClassifier.classifyClientOnServer(text, cx, null));
     }
 
-    // LL3 task 4: no "from mod" line, so the headline names the mod the reader of the row decided.
+    // No "from mod" line, so the headline names the mod the reader of the row decided.
     @Test
     void clientOnServerHeadlineNamesFrameMod() {
         JsonObject k = caseOf("decide_cases", "headlineNamesFrameMod");

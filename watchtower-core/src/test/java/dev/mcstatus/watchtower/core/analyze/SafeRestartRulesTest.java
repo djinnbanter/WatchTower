@@ -27,8 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R13 T6: the restart reasons come from the advice.restart.* rules. Each test names the family or the reason it
- * guards. {@link SafeRestartReference} is the verbatim pre-T6 advisor; the grid compares the whole output object.
+ * The restart reasons come from the advice.restart.* rules. Each test names the family or the reason it
+ * guards. {@link SafeRestartReference} is the verbatim advisor from before the rules took over; the grid compares the whole output object.
  */
 class SafeRestartRulesTest {
 
@@ -39,7 +39,7 @@ class SafeRestartRulesTest {
         AdviceRules.install(null);
     }
 
-    // ---- inputs ---------------------------------------------------------------------------------------
+    // inputs
 
     private static JsonObject base() {
         JsonObject in = new JsonObject();
@@ -111,7 +111,7 @@ class SafeRestartRulesTest {
         assertEquals(SafeRestartReference.evaluate(in, limits()).toString(), out.toString(), reasonId);
     }
 
-    // ---- one test per reason ----------------------------------------------------------------------------
+    // one test per reason
 
     @Test
     void backupMissingUnconfigured() {
@@ -119,7 +119,7 @@ class SafeRestartRulesTest {
         JsonObject last = new JsonObject();
         last.addProperty("status", "unconfigured");
         in.add("last_backup", last);
-        // D8: no backup setup in sight is a caution; a setup that found nothing stays a blocker.
+        // No backup setup in sight is a caution; a setup that found nothing stays a blocker.
         reason(in, "restart.backup", "advice.restart.backup-missing", "backup_missing", "caution");
     }
 
@@ -282,7 +282,7 @@ class SafeRestartRulesTest {
         assertEquals(null, row(out, "pregen_clear"));
     }
 
-    // ---- grid -------------------------------------------------------------------------------------------
+    // grid
 
     private static List<JsonObject> backups() {
         List<JsonObject> out = new ArrayList<>();
@@ -387,7 +387,7 @@ class SafeRestartRulesTest {
         assertTrue(cases > 10000, "grid size " + cases);
     }
 
-    // ---- odd answers fall back, naming the family ---------------------------------------------------------
+    // odd answers fall back, naming the family
 
     private static final List<String> FAMILIES = List.of("restart.backup", "restart.pregen", "restart.players",
             "restart.disk", "restart.crash", "restart.health", "restart.backup_ok", "restart.pregen_clear");
@@ -567,7 +567,7 @@ class SafeRestartRulesTest {
         }
     }
 
-    // ---- the bag ----------------------------------------------------------------------------------------
+    // the bag
 
     @Test
     void factNamesAreTheKeysOfTheBag() {
@@ -594,7 +594,7 @@ class SafeRestartRulesTest {
         assertEquals(SafeRestartAdvisor.factNames(), keys);
     }
 
-    // ---- non-finite inputs -------------------------------------------------------------------------------
+    // non-finite inputs
 
     @Test
     void nonFiniteInputsLetTheFrozenAnswerDecide() {
@@ -617,7 +617,7 @@ class SafeRestartRulesTest {
         }
     }
 
-    // ---- live limits reach every production caller -------------------------------------------------------------
+    // live limits reach every production caller
 
     @Test
     void theAdvisorReadsTheLiveDiskWarnBand() {

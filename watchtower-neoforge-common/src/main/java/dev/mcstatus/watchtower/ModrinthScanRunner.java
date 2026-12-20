@@ -20,7 +20,7 @@ import java.util.function.Consumer;
 /** Runs {@link ModrinthScanJob} off the server thread with live progress into runtime state. */
 public final class ModrinthScanRunner {
 
-    /** The single-flight job a scan runs as (R49 D12). */
+    /** The single-flight job a scan runs as. */
     public static final String JOB = "modrinth-scan";
 
     private ModrinthScanRunner() {
@@ -35,13 +35,13 @@ public final class ModrinthScanRunner {
             WatchtowerRuntimeState state,
             Consumer<String> feedback
     ) {
-        // A throw here (often on the server thread) must not leave the begin lock held (R49 D9 M1).
+        // A throw here (often on the server thread) must not leave the begin lock held.
         boolean[] ownsLock = {true};
         try {
             return begin(server, state, feedback, ownsLock);
         } catch (RuntimeException e) {
             String msg = userMessage(e);
-            ModRuntime.logger().warn("[Watchtower] Modrinth scan failed to start", e);
+            ModRuntime.logger().warn("[WatchTower] Modrinth scan failed to start", e);
             if (ownsLock[0]) {
                 state.finishModrinthScan(false, msg, null);
             }
@@ -87,7 +87,7 @@ public final class ModrinthScanRunner {
                 .handle((result, err) -> {
                     if (err != null) {
                         String msg = userMessage(err);
-                        ModRuntime.logger().warn("[Watchtower] Modrinth scan error", err);
+                        ModRuntime.logger().warn("[WatchTower] Modrinth scan error", err);
                         return new ModrinthScanJob.ScanResult(false, msg, null);
                     }
                     return result;
@@ -141,7 +141,7 @@ public final class ModrinthScanRunner {
             };
             return ModrinthScanJob.run(serverDir, config, reportDir, ops, progress, RulebookRuntime.limits());
         } catch (Exception e) {
-            ModRuntime.logger().warn("[Watchtower] Modrinth scan failed", e);
+            ModRuntime.logger().warn("[WatchTower] Modrinth scan failed", e);
             return new ModrinthScanJob.ScanResult(
                     false,
                     userMessage(e),

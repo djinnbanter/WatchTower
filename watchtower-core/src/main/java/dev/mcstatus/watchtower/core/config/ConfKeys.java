@@ -6,7 +6,7 @@ import java.util.Optional;
 
 /**
  * Every watchtower.conf key WatchTower reads, in one table. Defaults are the values the running mod uses today.
- * Where copies disagreed, the ledger of sprint R41 names the loser.
+ * Where copies disagreed, one key won and the others were dropped.
  *
  * <p>Left out on purpose: OVERLAP_MINUTES, LOG_TAIL_LINES and REPORT_DIR. Old confs carry them; no code reads them.
  * The runtime-injected names (SERVER_DIR, STATE_FILE, REPORT_MODE and the like) are not conf keys either.
@@ -28,7 +28,7 @@ public final class ConfKeys {
         return key;
     }
 
-    // ---- Keys ReportConfig.fromMap reads ----
+    // Keys ReportConfig.fromMap reads
 
     public static final ConfKey LOOKBACK_HOURS = reg("LOOKBACK_HOURS", ConfKey.Type.INT, "24", 1, 720, true, "How many hours back a report looks.", "The mod path clamps 1..720 on read; the CLI builders and the settings read did not. The headless builder sets it from its own option.");
     public static final ConfKey PLAYER_HISTORY_DAYS = reg("PLAYER_HISTORY_DAYS", ConfKey.Type.INT, "90", 0, 365, true, "How many days WatchTower keeps each player's join and leave times, with their names, or 0 to keep them until the list is full.", "0 keeps all ages until the row cap; positive values outside 7 to 365 are clamped and logged once at start. The Players week view always shows the last 7 days of what is kept.");
@@ -173,7 +173,7 @@ public final class ConfKeys {
     public static final ConfKey ACTIVITY_GAP_THRESHOLD_MB = reg("ACTIVITY_GAP_THRESHOLD_MB", ConfKey.Type.DOUBLE, "5", null, null, false, "Counts this many megabytes of log growth as a gap.", "Megabytes; ReportConfig turns it into bytes with a floor of 1024 bytes.");
     public static final ConfKey ACTIVITY_GAP_CHUNK_MB = reg("ACTIVITY_GAP_CHUNK_MB", ConfKey.Type.DOUBLE, "2", null, null, false, "Sets the log chunk size, in megabytes, for backfill.", "Megabytes; ReportConfig turns it into bytes with a floor of 1024 bytes.");
 
-    // ---- Keys read outside ReportConfig.fromMap ----
+    // Keys read outside ReportConfig.fromMap
 
     public static final ConfKey REPORT_SCHEDULE_MODE = reg("REPORT_SCHEDULE_MODE", ConfKey.Type.STRING, "wall_clock", null, null, false,
             "How scheduled reports run: off, interval or wall_clock.",

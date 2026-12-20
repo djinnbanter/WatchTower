@@ -23,7 +23,7 @@ public final class IssuesLiveEvaluators {
     /**
      * Merge the storage notice into the ledger. Rows this pass looked at and found clear close through
      * {@link IssueLifecycle} after their hold-down. The four report-only ids ({@code issue.disk.high} and the
-     * report's three lag rows) also close after the hold-down, since no live check tests them (D53); a clean report
+     * report's three lag rows) also close after the hold-down, since no live check tests them; a clean report
      * does not close them, and a live lag row supersedes the report's lag rows. A local report rule's row is left
      * as it is: only the next report that does not raise it closes it.
      */

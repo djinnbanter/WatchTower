@@ -73,8 +73,8 @@ export function daysFromSettings(settings: { lookback_hours?: unknown } | undefi
 /** The engine POST goes out only when SQLite was picked, can start here, and is not the engine already. */
 /** New installs start on SQLite when it can start here; plain files are the fallback. */
 /**
- * New installs start on SQLite. A server already running on plain files stays preselected on plain files (maintainer, 14 Dec
- * 2026: nothing moves behind the owner's back); the owner can still pick SQLite.
+ * New installs start on SQLite. A server already running on plain files stays preselected on plain files
+ * (nothing moves behind the owner's back); the owner can still pick SQLite.
  */
 export const defaultEngine = (canPickSqlite: boolean, current?: string): 'json' | 'sqlite' =>
   current === 'json' ? 'json' : canPickSqlite ? 'sqlite' : 'json';
@@ -110,11 +110,11 @@ export function previewPalette(theme: string, accent: string, systemLight: boole
   return { bg: t.previewBg, card: t.previewCard, ink: t.previewInk, accent: a.hex };
 }
 
-// ---------- first check, backups, two-step, review, finish ----------
+// first check, backups, two-step, review, finish
 
 type Rec = Record<string, unknown>;
 
-/** The finish write. Only this body sets completedAt (REQ, P1): pause and defer never do. */
+/** The finish write. Only this body sets completedAt: pause and defer never do. */
 export const finishBody = (prev: SetupRecord | undefined, now: number): { state: SetupRecord } => ({ state: finishRecord(prev, now) });
 
 /** A finished first check saves discovery: ok in the record. Anything else saves nothing. */
@@ -153,7 +153,7 @@ export const rowsWithCodes = (rows: readonly ReviewRow[], codes: number): Review
 
 export const doneBadge = (n: number | null): string => (n ? DONE.badge(n) : '');
 
-// ---------- rail sub labels and the finished rail (board DeskSetup subFor) ----------
+// rail sub labels and the finished rail (board DeskSetup subFor)
 
 export type RailFacts = { theme: string; accent: string; days: number; engine: 'json' | 'sqlite'; internetOn: number; issues: number | null; backup: string; tfa: boolean };
 

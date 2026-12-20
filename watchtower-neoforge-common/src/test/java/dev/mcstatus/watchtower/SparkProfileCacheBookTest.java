@@ -12,7 +12,7 @@ import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-/** The host Spark page cache follows the live rulebook (R15 T18, tidy-up R13 M6). */
+/** The host Spark page cache follows the live rulebook. */
 class SparkProfileCacheBookTest {
 
     private static final String PATH = "spark/profile.sparkprofile";

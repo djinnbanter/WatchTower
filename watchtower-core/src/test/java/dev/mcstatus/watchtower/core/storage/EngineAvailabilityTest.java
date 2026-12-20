@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R51 T5e-3 (D28): the report-engine check that replaces the mod layer's EngineProbe. */
+/** The report-engine check that replaces the mod layer's EngineProbe. */
 class EngineAvailabilityTest {
 
     @Test

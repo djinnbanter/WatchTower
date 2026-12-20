@@ -1,12 +1,11 @@
 /**
  * The shared wire-contract files that web/dashboard-v3 reads: contracts/wire/preview-allow.json, fixture-gaps.json,
- * requests.json, writes.json. Ported from the archived Desk's contract.test.ts and wire-shape.test.ts (stage 9 part B
- * review I1), so the gate still checks those files now that the archive is out of the gate.
+ * requests.json, writes.json. Ported from the archived Desk's contract.test.ts and wire-shape.test.ts, so the gate still checks those files now that the archive is out of the gate.
  *
  * What runs here: the wire-shape unit tests, the entry rules for both lists, sprint expiry over every entry
  * (the private tracker; skipped when absent), the empty gap list, the RC pin list, exact gap matching
  * the keys v3 posts against writes.json, and that every non-preview allow entry still covers a line the v3 mock
- * sends (the stale-entry check, maintainer decision 4.10, 13 Dec).
+ * sends (the stale-entry check, decided 13 Dec).
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -35,7 +34,7 @@ function loadGaps(): AllowEntry[] {
   return readJson<{ entries: AllowEntry[] }>(p).entries;
 }
 
-/** Preview-only routes that never reach the jar: named, with a reason, and no `until` (D6, D12). */
+/** Preview-only routes that never reach the jar: named, with a reason, and no `until`. */
 function isPreviewOnlyRouteEntry(e: AllowEntry): boolean {
   return typeof e.route === 'string' && e.route.startsWith('/api/preview/') && e.field === '*';
 }
@@ -65,7 +64,7 @@ function gapCovers(e: AllowEntry, route: string, field: string): boolean {
   return e.route === route && e.field === field;
 }
 
-// ---------------------------------------------------------------- wire-shape unit tests
+// wire-shape unit tests
 
 describe('wire shape: absent fields', () => {
   it('requiredFieldMissingFromBodyIsAbsent', () => {
@@ -121,7 +120,7 @@ describe('wire shape: absent fields', () => {
   });
 });
 
-// ---------------------------------------------------------------- allow and gap files
+// allow and gap files
 
 describe('wire contract files: allow list and gap list', () => {
   it('allowEntryNeedsReason', () => {
@@ -188,9 +187,9 @@ describe('wire contract files: allow list and gap list', () => {
   });
 
   it('noR65AllowEntryIsLeftAndNoR65CloseRetagRemains', () => {
-    // The 23 until R65 entries were settled at R65 close. The two jar sample gaps that were kept until RC
+    // The 23 entries kept until the wire contract work were settled. The two jar sample gaps that were kept until the release candidate
     // (/api/live storage.delta_mb_24h, /api/ops-cache join_clinic.entries[].wrong_version) matched nothing in the v3 mock
-    // and were deleted with the other stale entries (maintainer decision 4.10, 13 Dec), so they are no longer pinned.
+    // and were deleted with the other stale entries (decided 13 Dec), so they are no longer pinned.
     const R65_CLOSE = 'R65 close (24 Nov)';
     const all = loadAllow();
     assert.deepEqual(all.filter((e) => e.until === 'R65').map((e) => `${e.route} ${e.field}`), [], 'an until R65 allow entry is left');
@@ -198,7 +197,7 @@ describe('wire contract files: allow list and gap list', () => {
   });
 });
 
-// ---------------------------------------------------------------- write bodies
+// write bodies
 
 type WriteRow = { path: string; method: string; fields: string[] };
 type DeskWrite = { file: string; method: string; path: string; keys: string[] | null };
@@ -334,7 +333,7 @@ describe('wire contract files: write bodies against the handlers', () => {
   });
 });
 
-// ---------------------------------------------------------------- stale allow entries
+// stale allow entries
 
 const MOCK_DIR = path.join(DESK, 'mock', 'routes');
 

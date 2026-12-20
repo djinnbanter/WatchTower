@@ -53,7 +53,7 @@ class IssueWindowTest {
 
     /**
      * The ids of the built-in rules the live pass runs: every rule file except a {@code window: report} one, which
-     * only the report seam runs (R15b D37); its id is written by its Java report raiser instead.
+     * only the report seam runs; its id is written by its Java report raiser instead.
      */
     private static Set<String> builtinRuleIds() throws IOException {
         Set<String> ids = new TreeSet<>();
@@ -79,7 +79,7 @@ class IssueWindowTest {
         olds.addAll(scan(src.resolve("analyze/FactsBuilder.java"), addIssue));
         olds.addAll(scan(src.resolve("analyze/FactsBuilder.java"), idProp));
         olds.addAll(scan(src.resolve("collect/ModForensicsCollector.java"), idProp));
-        // R15b D37: raisers that ask the report seam name their rule id as a literal ("issue.<group>.<name>"), read
+        // Raisers that ask the report seam name their rule id as a literal ("issue.<group>.<name>"), read
         // back as the old id it moved from. Since task 7, addRebootIssue names its rule id as a literal too, so this
         // scan sees it.
         Pattern ruleId = Pattern.compile("\"(issue\\.[a-z0-9-]+\\.[a-z0-9-]+)\"");

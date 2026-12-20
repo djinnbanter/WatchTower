@@ -388,11 +388,11 @@ public final class SupportBundlePackager {
         sb.append("Never includes dashboard-auth, the audit log, world/playerdata, backups, or mod jars.\n\n");
         if (composed) {
             sb.append("Composed from continuous Watching + Scanning data (ops-cache, rollups).\n");
-            sb.append("Facts/brief in this zip are synthesized for support only — not BAU dashboard truth.\n\n");
+            sb.append("Facts/brief in this zip are synthesized for support only.\n\n");
         } else if (hasFacts) {
             sb.append("Includes latest facts/brief when available.\n");
         } else {
-            sb.append("No full catch-up report was present — packed live ops data instead.\n");
+            sb.append("No full catch-up report was present. Packed live ops data instead.\n");
         }
         if (options.isUncapped()) {
             sb.append(RulebookText.say("text.outbound.pack_uncapped_note", RulebookText.values())).append("\n\n");

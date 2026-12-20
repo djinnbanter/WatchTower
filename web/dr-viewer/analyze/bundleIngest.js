@@ -1,10 +1,10 @@
 /**
- * Ingest Watchtower DR bundle zip (manifest + facts + brief + logs).
+ * Ingest WatchTower DR bundle zip (manifest + facts + brief + logs).
  */
 import { parseFactsJson } from './ingest.js';
 import { PACK_COPY_PATH, readPackCopy } from './rulebook/bundleSource.js';
 
-// R11: the Java side names report issues by their rule id (issue.server.down). The viewer's own pages still look
+// The Java side names report issues by their rule id (issue.server.down). The viewer's own pages still look
 // issues up by the old names, so the ids go back to the old names as the bundle comes in. Words are not touched.
 export const REPORT_ID_TO_VIEWER_ID = {
   'issue.server.down': 'SERVER_DOWN',
@@ -176,7 +176,7 @@ export async function ingestDrBundle(zipBuffer, onProgress) {
     if (entry) manifestText = decodeEntry(entry.data);
   }
   if (!manifestText) {
-    throw new Error('Not a Watchtower DR bundle — missing manifest.json');
+    throw new Error('Not a WatchTower DR bundle. Missing manifest.json');
   }
 
   let manifest;

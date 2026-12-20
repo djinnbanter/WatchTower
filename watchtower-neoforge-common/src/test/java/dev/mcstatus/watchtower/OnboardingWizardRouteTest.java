@@ -26,7 +26,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R47 T4b: GET and POST /api/onboarding/wizard, owner only. */
+/** GET and POST /api/onboarding/wizard, owner only. */
 class OnboardingWizardRouteTest {
 
     private final HttpClient client = HttpClient.newHttpClient();

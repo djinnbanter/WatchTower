@@ -642,7 +642,7 @@ public final class BackupVerifyScheduler {
 
         @Override
         public JsonObject check(Path file, java.util.function.BooleanSupplier stop) {
-            // The check's own listing carries file_count and size_bytes (R29): counted once on this worker, never
+            // The check's own listing carries file_count and size_bytes: counted once on this worker, never
             // on the server thread, with no second walk.
             return BackupVerifier.lightVerify(file, stop);
         }

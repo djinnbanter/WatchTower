@@ -71,7 +71,7 @@ class RuleIdMigrationTest {
         return IssueSuppressionStore.load(null, "", "");
     }
 
-    // ------------------------------------------------------------ named test
+    // named test
 
     @ParameterizedTest
     @MethodSource("engines")
@@ -116,7 +116,7 @@ class RuleIdMigrationTest {
         assertTrue(second.pairsApplied().isEmpty());
     }
 
-    // ------------------------------------------------------------ other places
+    // other places
 
     @ParameterizedTest
     @MethodSource("engines")
@@ -327,7 +327,7 @@ class RuleIdMigrationTest {
         assertFalse(after.has("old.id"));
     }
 
-    // ------------------------------------------------------------ id-map.tsv
+    // id-map.tsv
 
     private static Path repoFile(String rel) {
         Path p = Path.of("").toAbsolutePath();
@@ -354,7 +354,7 @@ class RuleIdMigrationTest {
         }
     }
 
-    // ------------------------------------------------------------ a live rule is never renamed
+    // a live rule is never renamed
 
     /** pregen and fired are both live built-in rules, so a reviewed plain watchdog group keeps its key. */
     @ParameterizedTest

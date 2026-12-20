@@ -76,7 +76,7 @@ public final class IntelligencePackCatalog {
 
     /**
      * Swaps in a book with every old pack rule removed and the given ones added. Other rules stay.
-     * Until the rulebook sources merge (R3) this is the only writer of the live book, so the lock is enough.
+     * Until the rulebook sources merge this is the only writer of the live book, so the lock is enough.
      */
     private static synchronized void replacePackRules(List<Rule> packRules) {
         RulebookService s = service();

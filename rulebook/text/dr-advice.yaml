@@ -97,7 +97,7 @@
   args: [need]
   text: "Install {need}."
 # The words the game writes for mod log advice (core/analyze/ModIssueAdvisor.java). Where a viewer sentence above says
-# something different, the game sentence has its own id here, so the viewer words do not move (R15b task 18, D22).
+# something different, the game sentence has its own id here, so the viewer words do not move.
 # {mod} is the mod id; {partner} is the second mod of a compat pair.
 - name: text.dradvice.mod_why_missing_item
   args: [mod]
@@ -156,7 +156,7 @@
 - name: text.dradvice.mod_severe_engine_missing
   text: "Install WatchTower 1.0 or newer."
 - name: text.dradvice.mod_worry_blocked
-  text: "Server may not start reliably or players may be blocked — fix before opening."
+  text: "Server may not start reliably or players may be blocked. Fix before opening."
 - name: text.dradvice.mod_worry_listed_file
   text: "The mod may not work until the file is there."
 - name: text.dradvice.mod_worry_config

@@ -51,7 +51,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Maintainer ruling Q1(b), R57 T9b: a crash rule keeps its strikes and pause when the crash rules are loaded
+ * A crash rule keeps its strikes and pause when the crash rules are loaded
  * again, keyed by engine id and the SHA-256 of the rule's source (the built-in book version for built-in rules).
  * A changed rule starts clean, and a rule the load no longer has is dropped.
  */
@@ -132,7 +132,7 @@ class CrashRuleRegistryPauseCarryTest {
     }
 
     /**
-     * Three regex time-outs on the very Rule object, on a stepped clock seeded from the live one (D2), started
+     * Three regex time-outs on the very Rule object, on a stepped clock seeded from the live one, started
      * {@code minutesAgo} minutes and 30 seconds back, so about {@code 60 - minutesAgo} minutes are left.
      */
     private static void pause(CrashRuleRegistry reg, Rule rule, long minutesAgo) {
@@ -272,7 +272,7 @@ class CrashRuleRegistryPauseCarryTest {
         Rule old = ruleOf(first, LOCAL_ID);
         assertEquals(Source.LOCAL, old.source());
         assertTrue(matches(first, "aaa"), "the rule runs before the pause");
-        // Three time-outs on a stepped clock seeded from the live one (D2).
+        // Three time-outs on a stepped clock seeded from the live one.
         AtomicLong now = new AtomicLong(System.nanoTime() - TimeUnit.SECONDS.toNanos(30));
         LongSupplier stepping = () -> now.addAndGet(1_000_000L);
         RunLimits tight = new RunLimits(Duration.ofMillis(1), Duration.ofSeconds(5), 262_144);

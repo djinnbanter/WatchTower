@@ -9,8 +9,8 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * LL4 task 12: log-only problems with no crash report. Each item fires on its own line and not on a near miss.
- * Round 1: the rows count only inside a WARN or ERROR record that is not chat, and the reviewer's inputs are cases.
+ * Log-only problems with no crash report. Each item fires on its own line and not on a near miss.
+ * The rows count only inside a WARN or ERROR record that is not chat, and the reviewer's inputs are cases.
  */
 class LogKnownIssuesLl4T12Test {
 
@@ -35,7 +35,7 @@ class LogKnownIssuesLl4T12Test {
         assertEquals(List.of("data-file-corrupt"), ids(WARN + zip, frame));
         // A GZIP line from an update checker, with no NbtIo frame, is not a damaged data file.
         assertFalse(ids(WARN + zip, "\tat com.example.UpdateChecker.fetch(UpdateChecker.java:9)").contains("data-file-corrupt"));
-        // A skin download that ends early is not a data file (review B2: the ZLIB branch is gone).
+        // The ZLIB branch is gone).
         assertFalse(ids(WARN + "java.io.EOFException: Unexpected end of ZLIB input stream", frame).contains("data-file-corrupt"));
     }
 
@@ -103,7 +103,7 @@ class LogKnownIssuesLl4T12Test {
 
     @Test
     void relayedChatLinesDoNotFire() {
-        // Round 2 (review N2): a chat relay with a prefix, a long name, or no angle brackets.
+        // A chat relay with a prefix, a long name, or no angle brackets.
         assertFalse(ids("[12:00:00] [Server thread/WARN]: [Discord] <Bob> **** FAILED TO BIND TO PORT!").contains("port-in-use"));
         assertFalse(ids("[12:00:00] [Server thread/WARN]: <[Admin] Bob> java.lang.OutOfMemoryError: Metaspace").contains("oom-metaspace"));
         assertFalse(ids("[12:00:00] [DiscordBridge/WARN]: Bob: java.lang.OutOfMemoryError: Metaspace").contains("oom-metaspace"));

@@ -47,9 +47,9 @@ Warnings show as boxes at the top of the row. **Test after updating** means Watc
 
 The tab shows count tiles and a **Check the log again** button. Open a problem to see a lead sentence and a **Recipes point at** table. It lists every mod the broken recipes mention, with the number of lines and a status:
 
-- **Not installed, safe**: the mod is missing, and the game skips those recipes.
-- **Installed, tell the author**: the mod is there, so send the lines to the author of the problem mod.
-- **This mod's own items**: the recipes point at items the problem mod itself should have.
+- **Not installed, safe** means the mod is missing, and the game skips those recipes.
+- **Installed, tell the author** means the mod is there, so send the lines to the author of the problem mod.
+- **This mod's own items** means the recipes point at items the problem mod itself should have.
 
 Select a row to open a popup with every recipe file and missing item. It has a filter box and **Copy list**. Admins and the owner can open it.
 

@@ -1,7 +1,6 @@
 /**
- * Stage 8 player story, one set of numbers for every Players mock. Sat 31 Oct 2026 21:46 UTC, 40 slots, 30 players
- * seen this week, 27 on now. It follows the Lantern Desk Players board (.superpowers/design/concept-9-lantern-desk/
- * generators/players.py) and the 31 Oct evening in activity.json. `buildPlayers` and `buildWeek` write
+ * Player story, one set of numbers for every Players mock. Sat 31 Oct 2026 21:46 UTC, 40 slots, 30 players
+ * seen this week, 27 on now. It follows the Lantern Desk Players board and the 31 Oct evening in activity.json. `buildPlayers` and `buildWeek` write
  * mock/routes/players.json and players-week.json; test/mock-stage8.test.ts keeps the files equal to them.
  * Java side: collect/world/PlayerWeekBuilder.java, PlayerWindowService.java, PlayerSessionService.java.
  */

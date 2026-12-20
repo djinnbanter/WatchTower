@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * RC A6 L343. The report reconcile merges a report into the ops cache with the limits the server runs on, so a
+ * The report reconcile merges a report into the ops cache with the limits the server runs on, so a
  * limit set in watchtower.conf reaches it. The CLI and the mod call it the same way: both pass their live
  * resolver, neither uses the overload that reads the built-in book alone.
  */

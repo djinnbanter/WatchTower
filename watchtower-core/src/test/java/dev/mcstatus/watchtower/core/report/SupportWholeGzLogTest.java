@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Beta.4 task 3.1: a packed log picked in full goes into the pack whole. */
+/** A packed log picked in full goes into the pack whole. */
 class SupportWholeGzLogTest {
 
     private static Path gz(Path dir, String name, int lines) throws Exception {

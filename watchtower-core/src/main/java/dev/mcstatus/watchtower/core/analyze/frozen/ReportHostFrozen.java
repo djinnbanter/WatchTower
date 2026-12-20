@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Today's Java answer for the report's host-number rows (R15b task 7): disk, memory, lag, panel, reboot, disk fill,
+ * Today's Java answer for the report's host-number rows: disk, memory, lag, panel, reboot, disk fill,
  * out-of-memory kind and GC pressure. It is used only when no rulebook can decide an id (a broken or missing book, a
  * time-out, a stall, the budget). The conditions are the ones {@code FactsBuilder} raised these rows with before
  * they moved into rules, read from the report bag. A fact that is absent makes its test false, as it does in a rule.
@@ -48,7 +48,7 @@ public final class ReportHostFrozen {
 
     public static final String DISK_PCT = "report.disk.use_pct";
     public static final String MEM_AVAILABLE = "report.memory.available_gb";
-    /** Free RAM as a share of the total; absent when the total is unknown or comes from a container limit (D11). */
+    /** Free RAM as a share of the total; absent when the total is unknown or comes from a container limit. */
     public static final String MEM_AVAILABLE_PCT = "report.memory.available_pct";
     public static final String CANT_KEEP_UP_SESSION = "report.lag.cant_keep_up_session";
     public static final String CANT_KEEP_UP_HISTORICAL = "report.lag.cant_keep_up_historical";

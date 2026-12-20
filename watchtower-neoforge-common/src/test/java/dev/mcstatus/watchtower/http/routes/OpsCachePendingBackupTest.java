@@ -10,7 +10,7 @@ import java.time.Instant;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** R29-T4: the /api/ops-cache answer shows a backup being checked as pending, from memory, never stored. */
+/** The /api/ops-cache answer shows a backup being checked as pending, from memory, never stored. */
 class OpsCachePendingBackupTest {
 
     private static final StatusLimits LIMITS = new StatusLimits(50.0, 30);

@@ -29,7 +29,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-/** Beta.6: a report saved before beta.6 holds each mod's page text; GET /api/reports/get and /latest leave it out. */
+/** A report saved by an older build holds each mod's page text; GET /api/reports/get and /latest leave it out. */
 class ReportPageTextDroppedTest {
 
     private static final Gson GSON = new Gson();

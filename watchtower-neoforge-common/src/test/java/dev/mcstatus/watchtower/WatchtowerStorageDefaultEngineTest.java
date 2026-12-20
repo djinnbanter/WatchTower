@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-/** Maintainer decision of 14 Dec 2026: new installs get SQLite; old JSON installs get json written once. */
+/** New installs get SQLite; old JSON installs get json written once. */
 class WatchtowerStorageDefaultEngineTest {
 
     @TempDir

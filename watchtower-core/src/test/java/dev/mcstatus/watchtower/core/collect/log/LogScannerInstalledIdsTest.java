@@ -20,7 +20,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** MN1 Task 5: one installed-mod set per scan. Jar ids win; with no jars the log's own mod list fills in. */
+/** One installed-mod set per scan. Jar ids win; with no jars the log's own mod list fills in. */
 class LogScannerInstalledIdsTest {
 
     private static final String FABRIC_LIST = String.join("\n",
@@ -118,7 +118,7 @@ class LogScannerInstalledIdsTest {
         assertTrue(LogScanner.installedIds(server.toString()).isEmpty());
     }
 
-    // Final fix M6: a disabled jar is in the cache token but not in the naming set.
+    // A disabled jar is in the cache token but not in the naming set.
     @Test
     void disabledJarIsNotInTheNamingSet(@TempDir Path server) throws IOException {
         jar(server.resolve("mods"), "examplemod");
@@ -130,7 +130,7 @@ class LogScannerInstalledIdsTest {
         assertEquals(Set.of("examplemod", "offmod"), LogScanner.installedIds(server.toString()));
     }
 
-    // Final fix M7: the jar-less answer is kept while latest.log keeps its size and time.
+    // The jar-less answer is kept while latest.log keeps its size and time.
     @Test
     void logListAnswerIsCachedOnPathSizeAndTime(@TempDir Path server) throws IOException {
         latestLog(server, FABRIC_LIST);

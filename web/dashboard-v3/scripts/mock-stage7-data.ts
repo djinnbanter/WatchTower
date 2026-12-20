@@ -1,5 +1,5 @@
 /**
- * Seed data for the Stage 7 mocks (Backups, Sources, Settings, Support). Time is Sat 31 Oct 2026 21:46 UTC, the
+ * Seed data for the Backups, Sources, Settings and Support mocks. Time is Sat 31 Oct 2026 21:46 UTC, the
  * Ironvale server from SAMPLE.md: 24 GB host, 14 GB heap, backups under /srv/backups. Nothing here imports the
  * handler; scripts/mock-stage7.ts reads it and keeps the changing state.
  */

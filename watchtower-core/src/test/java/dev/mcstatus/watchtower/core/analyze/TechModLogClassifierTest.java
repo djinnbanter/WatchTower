@@ -21,7 +21,7 @@ class TechModLogClassifierTest {
         assertEquals(TechModLogClassifier.TechCategory.CREATE_CONTRAPTION, hit.category());
     }
 
-    /** LL2 #7: a Netty channel error is not an AE2 grid problem. */
+    /** A Netty channel error is not an AE2 grid problem. */
     @Test
     void nettyChannelIsNotAe2() {
         TechModLogClassifier.Hit hit = TechModLogClassifier.classify("[12:00:00] [Netty Epoll Server IO #3/ERROR]: "

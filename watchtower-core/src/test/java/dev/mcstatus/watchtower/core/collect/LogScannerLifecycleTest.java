@@ -144,7 +144,7 @@ class LogScannerLifecycleTest {
         return n;
     }
 
-    // LL3 task 9 fix round 1 (I1): a known line in latest.log reaches the silent-fail rows the owner sees.
+    // A known line in latest.log reaches the silent-fail rows the owner sees.
     @Test
     void fullScanKnownRowReachesTheMergedSilentFails() throws Exception {
         Path logs = Files.createDirectories(serverDir.resolve("logs"));
@@ -154,7 +154,7 @@ class LogScannerLifecycleTest {
         assertEquals(1, noticeRows(mergedSilentFails(state)), mergedSilentFails(state).toString());
     }
 
-    // LL3 task 9 fix round 1 (I1): only the live log feeds Issues. A rotated or archived log never does.
+    // Only the live log feeds Issues. A rotated or archived log never does.
     @Test
     void archivedLogLineNeverReachesTheMergedSilentFails() throws Exception {
         Path logs = Files.createDirectories(serverDir.resolve("logs"));
@@ -167,7 +167,7 @@ class LogScannerLifecycleTest {
         assertEquals(false, staging.getAsJsonObject("optional").has("silent_fails"));
     }
 
-    // LL3 task 9 fix round 1 (I1): a row seen by the tail and by the full scan is one row.
+    // A row seen by the tail and by the full scan is one row.
     @Test
     void tailAndFullScanRowMergeIntoOne() throws Exception {
         Path logs = Files.createDirectories(serverDir.resolve("logs"));
@@ -181,7 +181,7 @@ class LogScannerLifecycleTest {
         assertEquals(1, noticeRows(mergedSilentFails(state)), mergedSilentFails(state).toString());
     }
 
-    // LL3 task 9 (M4): the full scan feeds list.log.known_issues, and a known line is not also a script error.
+    // The full scan feeds list.log.known_issues, and a known line is not also a script error.
     @Test
     void fullScanTakesKnownLines() throws Exception {
         Path logs = Files.createDirectories(serverDir.resolve("logs"));

@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** LL5 Seam 5 + Patch 9: a mod-log row's severity reads which mods are loaded, not a blanket rank cut. */
+/** A mod-log row's severity reads which mods are loaded, not a blanket rank cut. */
 class NamespaceRelevanceTest {
 
     private static final Set<String> LOADED = Set.of("alphamod", "betamod");

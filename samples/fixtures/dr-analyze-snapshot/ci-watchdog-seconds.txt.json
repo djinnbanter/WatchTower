@@ -1,8 +1,8 @@
 {
- "brief": "Watchtower DR — 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z — The main server thread stopped responding for ~60s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.\n    → Read the watchdog thread dump. The stuck stack names the hang (mod, worldgen or farm). Run a Spark profile (/spark profiler) or look at the server thread in the dump to see what the tick was doing.\n    → If the dump shows saving or disk calls, check free disk space and disk speed. If it shows garbage collection, check memory (Insights). If it shows nothing in the game, the host may have paused or throttled the machine. Pause Chunky, Distant Horizons or a map render only if they appear in the dump.\n    → Do not set max-tick-time to -1. It hides the stop and the server can freeze instead. If MSPT was high, reduce simulation distance or find chunk loaders and rogue entities.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): watchdog-seconds.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
+ "brief": "WatchTower DR: 2026-06-18T12:00:00.000Z\nStatus: CRITICAL\n\nCrashes:\n  • 2026-06-18T12:00:00.000Z: The main server thread stopped responding for ~60s (tick watchdog). Read the thread dump first. The cause can be lag, pregen or a heavy assembly, not always a broken mod.\n    → Read the watchdog thread dump. The stuck stack names the hang (mod, worldgen or farm). Run a Spark profile (/spark profiler) or look at the server thread in the dump to see what the tick was doing.\n    → If the dump shows saving or disk calls, check free disk space and disk speed. If it shows garbage collection, check memory (Insights). If it shows nothing in the game, the host may have paused or throttled the machine. Pause Chunky, Distant Horizons or a map render only if they appear in the dump.\n    → Do not set max-tick-time to -1. It hides the stop and the server can freeze instead. If MSPT was high, reduce simulation distance or find chunk loaders and rogue entities.\n\nIssues:\n  [critical] CRASH_REPORT: New crash report(s): watchdog-seconds.txt\n  [warning] NO_LOG_ACTIVITY: No log activity found in the uploaded files.",
  "facts": {
   "collection_warnings": [
-   "No log files found — add logs/latest.log for best results."
+   "No log files found. Add logs/latest.log for best results."
   ],
   "events": [
    {
@@ -36,7 +36,7 @@
   ],
   "meta": {
    "collection_warnings": [
-    "No log files found — add logs/latest.log for best results."
+    "No log files found. Add logs/latest.log for best results."
    ],
    "engine": "dr-browser",
    "engine_version": "0.1.0",
@@ -125,6 +125,6 @@
   }
  },
  "warnings": [
-  "No log files found — add logs/latest.log for best results."
+  "No log files found. Add logs/latest.log for best results."
  ]
 }

@@ -37,7 +37,7 @@ import java.util.function.Supplier;
  */
 public final class SwappableStores {
 
-    /** What a view over a closed handle says (D34). Plain words: it can reach a user. */
+    /** What a view over a closed handle says. Plain words: it can reach a user. */
     public static final String STOPPED_MESSAGE = "WatchTower storage for this world has stopped.";
 
     /** The seven slots. {@link #type} is the interface the slot's view implements. */
@@ -77,7 +77,7 @@ public final class SwappableStores {
         private final BooleanSupplier refuseWhenEmpty;
         private final AtomicReference<T> current = new AtomicReference<>();
         /**
-         * A sequence lock (D22). Odd while a rebind move of this slot runs, even when settled. {@link #beginMove}
+         * A sequence lock. Odd while a rebind move of this slot runs, even when settled. {@link #beginMove}
          * makes it odd; the move's own swap, or {@link #endMove} when the move ended without one, makes it even.
          * Any other swap or unbind adds two, so it never changes the parity. Every change is made while holding
          * {@link #settle}, which is also the monitor waiters sleep on, so no wakeup is lost. Reads need no lock.
@@ -91,7 +91,7 @@ public final class SwappableStores {
         /** Threads asleep in {@link #awaitEven} or {@link #awaitChange} on this slot. Guarded by {@link #settle}. */
         private int waiters;
         /**
-         * True when an install, unbind or close landed while a move ran (M2). The move's swap is then dropped, so
+         * True when an install, unbind or close landed while a move ran. The move's swap is then dropped, so
          * it can never undo a stop or overwrite a newer store with its older copy. Guarded by {@link #settle}.
          */
         private boolean superseded;
@@ -248,7 +248,7 @@ public final class SwappableStores {
         synchronized (s.settle) {
             Object previous = s.current.getAndSet(store);
             if (isOdd(s.generation.get())) {
-                s.superseded = true; // a move is running: its swap must not undo this change (M2)
+                s.superseded = true; // a move is running: its swap must not undo this change
             }
             s.generation.addAndGet(2L); // a plain change keeps the parity
             s.settle.notifyAll();
@@ -259,7 +259,7 @@ public final class SwappableStores {
     /**
      * The swap that ends a move, on the mover thread between {@link #beginMove} and {@link #endMove}: makes the
      * generation even. It installs {@code store} only when nothing else changed the slot during the move and the
-     * handle is not closed (M2: a stop or a newer install wins). Returns whether it installed.
+     * handle is not closed (a stop or a newer install wins). Returns whether it installed.
      */
     boolean moveSwap(Kind kind, Object store) {
         Slot<Object> s = slot(kind);
@@ -279,7 +279,7 @@ public final class SwappableStores {
     }
 
     /**
-     * Starts a rebind move of {@code kind}'s slot: makes the generation odd before the copy (D22). The caller must
+     * Starts a rebind move of {@code kind}'s slot: makes the generation odd before the copy. The caller must
      * call {@link #endMove} on the same thread in a finally block. A second move of the same slot waits here.
      */
     void beginMove(Kind kind) {
@@ -349,7 +349,7 @@ public final class SwappableStores {
     /**
      * Waits until {@code kind}'s generation is no longer {@code from}, the slot is emptied or the handle is closed,
      * and returns the generation then. Returns {@link #STILL_MOVING} once {@code deadlineNanos} passes. A batch whose
-     * save failed because its store stopped uses it to wait for the switch to memory that follows (N3).
+     * save failed because its store stopped uses it to wait for the switch to memory that follows.
      *
      * @throws InterruptedException when the thread is interrupted while waiting (the flag is then clear)
      */
@@ -387,7 +387,7 @@ public final class SwappableStores {
         return (generation & 1L) != 0L;
     }
 
-    /** The slot's sequence-lock generation (D22): odd while a move runs, even when settled. */
+    /** The slot's sequence-lock generation: odd while a move runs, even when settled. */
     public long generation(Kind kind) {
         return slot(kind).generation.get();
     }

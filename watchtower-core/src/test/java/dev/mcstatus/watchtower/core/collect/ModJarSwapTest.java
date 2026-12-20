@@ -31,7 +31,7 @@ class ModJarSwapTest {
                 "foo", "foo-1.0.jar",
                 new ModJarSwap.SwapMeta("1.0", "2.0", "mut_1", "acc", "owner", "new.jar"));
         assertTrue(r.ok(), r.message());
-        // spec 3.4: the new jar keeps its own name and the old jar leaves mods/
+        // The new jar keeps its own name and the old jar leaves mods/
         assertEquals("new-bytes", Files.readString(mods.resolve("new.jar")));
         assertFalse(Files.exists(mods.resolve("foo-1.0.jar")));
         assertEquals("new.jar", r.jarBasename());

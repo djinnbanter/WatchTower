@@ -25,7 +25,7 @@ public final class SecurityModScanner {
             row.addProperty("flag", "SECURITY_BACKDOOR_MOD");
             row.addProperty("severity", "critical");
             row.addProperty("message",
-                    "Mod '" + id + "' is a known creative-mode backdoor — remove it from mods/ immediately.");
+                    "Mod '" + id + "' is a known creative-mode backdoor. Remove it from mods/ immediately.");
             out.add(row);
         }
         return out;

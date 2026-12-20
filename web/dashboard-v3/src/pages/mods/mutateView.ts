@@ -337,7 +337,7 @@ export function requirementsRefusalView(
   };
 }
 
-/** Builds a new batch request adding the chosen S2 libraries so the user can retry immediately. */
+/** Builds a new batch request adding the chosen libraries so the user can retry immediately. */
 export function withAddedLibraries(
   request: ModMutateRequest,
   additions: readonly SuggestedAdditionView[],

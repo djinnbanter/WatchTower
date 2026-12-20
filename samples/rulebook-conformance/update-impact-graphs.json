@@ -87,7 +87,7 @@
       "expected": {
         "verdict": "unknown",
         "confidence": "low",
-        "summary": "No dependency metadata for this candidate — verify manually before updating."
+        "summary": "No dependency metadata for this candidate. Verify manually before updating."
       },
       "desk": {
         "row": {

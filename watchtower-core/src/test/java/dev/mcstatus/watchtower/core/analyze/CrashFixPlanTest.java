@@ -93,7 +93,7 @@ class CrashFixPlanTest {
                 + "{\"id\":\"createaddition\",\"version\":\"1.0.0\",\"dependencies\":[{\"mod_id\":\"create\",\"mandatory\":true,\"in_range\":\"no\"}]},"
                 + "{\"id\":\"create\",\"version\":\"6.0.4\",\"modrinth_compatible_version_number\":\"6.0.8\"}]").getAsJsonArray();
         JsonObject plan = CrashFixPlan.build(r, mods, FAMILIES);
-        assertEquals("Create Additions 1.0.0 conflicts with Create 6.0.4 — update Create Additions on Modrinth",
+        assertEquals("Create Additions 1.0.0 conflicts with Create 6.0.4: update Create Additions on Modrinth",
                 plan.get("headline").getAsString());
         assertEquals(List.of(
                 "Check Modrinth for a Create Additions build newer than 1.0.0 that matches your loader",

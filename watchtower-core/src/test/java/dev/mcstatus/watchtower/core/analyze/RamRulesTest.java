@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R12 T8: the RAM verdict is decided by {@code advice.ram.*} rules on facts the advisor publishes. The frozen
+ * The RAM verdict is decided by {@code advice.ram.*} rules on facts the advisor publishes. The frozen
  * evaluate ({@code frozenEvaluate}) is the reference every rule answer is compared with.
  */
 class RamRulesTest {
@@ -80,7 +80,7 @@ class RamRulesTest {
         assertEquals(verdict, d.verdict(), d.toString());
     }
 
-    // ---- one per verdict, from the five golden inputs -----------------------------------------
+    // one per verdict, from the five golden inputs
 
     @Test
     void goldenEnvelopeTight() throws Exception {
@@ -112,7 +112,7 @@ class RamRulesTest {
                 decideGolden(golden("ram-under-provisioned.json")));
     }
 
-    // ---- the order of HEAD ----------------------------------------------------------------------
+    // the order of HEAD
 
     @Test
     void envelopeBeatsInsufficient() {
@@ -156,10 +156,10 @@ class RamRulesTest {
         expect("advice.ram.right-sized-small-heap", RamSizingAdvisor.VERDICT_RIGHT, d);
         JsonObject out = RamSizingAdvisor.evaluate("7d", stats(3, 20), 6, "live", GcAdvisor.VERDICT_HEALTHY,
                 limits());
-        assertTrue(out.get("advice").getAsString().contains("sizing looks fine"), out.toString());
+        assertTrue(out.get("advice").getAsString().contains("Sizing looks fine"), out.toString());
     }
 
-    // ---- facts ------------------------------------------------------------------------------------
+    // facts
 
     @Test
     void factNamesAreTheKeysOfTheBag() {
@@ -187,7 +187,7 @@ class RamRulesTest {
         assertEquals("unknown", bag.get("ram.envelope").orElseThrow());
     }
 
-    // ---- odd answers from a winning rule fall back to the frozen answer ---------------------------
+    // odd answers from a winning rule fall back to the frozen answer
 
     private static void installLocalRule(Path dir, String resultLine) throws Exception {
         Path f = dir.resolve("rules/advice/ram/odd.yaml");
@@ -251,7 +251,7 @@ class RamRulesTest {
                         limits()));
     }
 
-    // ---- the rules against the frozen advisor -----------------------------------------------------
+    // the rules against the frozen advisor
 
     @Test
     void rulesFollowTheFrozenAdvisor() {

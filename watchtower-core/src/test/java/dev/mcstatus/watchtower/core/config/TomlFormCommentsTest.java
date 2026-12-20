@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B4: the form model keeps each setting's comment, default, range and allowed values. */
+/** The form model keeps each setting's comment, default, range and allowed values. */
 class TomlFormCommentsTest {
 
     private static JsonObject find(JsonArray fields, String path) {
@@ -201,7 +201,7 @@ class TomlFormCommentsTest {
         assertEquals(original.replace("a = 1 # inline", "a = 4 # inline"), out);
     }
 
-    // Gate-fix, review M6: a header with a trailing comment, and array lines that start with a bracket.
+    // A header with a trailing comment, and array lines that start with a bracket.
     @Test
     void aSectionHeaderWithATrailingCommentKeepsItsName() {
         JsonObject o = leaf("""

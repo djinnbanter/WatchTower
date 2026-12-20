@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B23: the step of a backup check and who asked for it show on the row while it runs, in memory only. */
+/** The step of a backup check and who asked for it show on the row while it runs, in memory only. */
 class BackupVerifyStepsTest {
 
     private static String p(String name) {

@@ -19,7 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** MN1 task 6, fix round 1: the live tail names a client-class line's mod from the installed set and the next frame. */
+/** The live tail names a client-class line's mod from the installed set and the next frame. */
 class OpsLogTailScannerMn1Test {
 
     private static final String CLIENT_LINE =
@@ -101,7 +101,7 @@ class OpsLogTailScannerMn1Test {
         assertTrue(scan.modLogErrors().size() > 0);
     }
 
-    // MN1 B1 fix round 1: a window closed on age names a mod only when it is installed, like the live path.
+    // A window closed on age names a mod only when it is installed, like the live path.
     @Test
     void staleWindowClosedWithoutLogUsesTheInstalledSet() throws Exception {
         String held = "[12Jun2024 10:00:01] [main/ERROR]: Attempted to load class net/minecraft/client/gui/screens/Screen"

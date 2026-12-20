@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Source guards: the server tick thread must never serialize or write Watchtower state itself.
- * See docs/superpowers/plans/2026-08-30-server-thread-overhead-and-self-cost.md.
  */
 class TickThreadDiskWriteArchitectureTest {
 
@@ -44,7 +43,7 @@ class TickThreadDiskWriteArchitectureTest {
         assertTrue(text.contains("private void sampleBlocking(ServerContext server)"),
                 "a synchronous path must remain for boot/stop");
         String body = between(text, "public void sampleNow(ServerContext server)", "\n    private ReportSchedule");
-        // R49 T4a (D4): named rewrite. sampleNow drains with flush(Duration), which keeps the writer; stop() now
+        // Named rewrite. sampleNow drains with flush(Duration), which keeps the writer; stop() now
         // means stop. Same order assertion.
         assertTrue(body.contains("WatchtowerDiskWriter.flush("),
                 "sampleNow must drain queued snapshot writes before the synchronous path");
@@ -115,7 +114,7 @@ class TickThreadDiskWriteArchitectureTest {
 
     /**
      * Everything the tick runs to refresh the slow readings: the service method and the two live classes it calls
-     * (R65 task 19 moved the bodies into them, so each is read whole).
+     * (the bodies moved into them, so each is read whole).
      */
     private static String slowPath() throws Exception {
         String text = read("src/main/java/dev/mcstatus/watchtower/LiveMetricsService.java");

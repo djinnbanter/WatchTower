@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** R12 final fix: the report's disk projection reads the live limits. */
+/** The report's disk projection reads the live limits. */
 class StagingDiskLimitsTest {
 
     @Test

@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R52 T2c: only {@code core/net} may build an {@code HttpClient}. Every other main file in core, common, cli and
+ * Only {@code core/net} may build an {@code HttpClient}. Every other main file in core, common, cli and
  * the mods reaches the internet through {@code Outbound}, so no call can skip the Internet use switch.
  */
 class OutboundArchTest {

@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T4: every sentence the insight classes write, pinned byte for byte. The expected strings are the English the
+ * Every sentence the insight classes write, pinned byte for byte. The expected strings are the English the
  * Java held before it moved into rulebook/text/insight.yaml, so a changed word or space in the yaml fails here.
  */
 class InsightSentencesPinTest {
@@ -66,7 +66,7 @@ class InsightSentencesPinTest {
                 "18:00–19:00 UTC (avg 6.5 players); 19:00–20:00 UTC");
         card(plain, "insight.hours.quiet", "Quietest hour", "03:00–04:00 UTC (avg 0.4 players)");
         card(plain, "insight.lag.outlier-idle", "High MSPT with no players",
-                "4 minute(s) in window had elevated MSPT while idle — check farms, chunk loaders, or background jobs.");
+                "4 minute(s) in window had elevated MSPT while idle. Check farms, chunk loaders, or background jobs.");
         card(plain, "insight.lag.player-correlation", "Ticks take longer with players online",
                 "Avg MSPT 10 ms idle vs 30 ms with more players online.");
 
@@ -76,7 +76,7 @@ class InsightSentencesPinTest {
                 """).getAsJsonObject();
         JsonArray bare = PerformanceInsightEngine.buildInsightsFull(quietNoAvg, new JsonArray(), new JsonArray(), noSticky, "24h",
                 LimitResolver.bookOnly(RulebookService.builtin().current()));
-        // B7: hours with no average player count can no longer raise a busy or quiet card.
+        // Hours with no average player count can no longer raise a busy or quiet card.
         for (var el : bare) {
             assertTrue(!el.getAsJsonObject().get("id").getAsString().startsWith("insight.hours."), "hours card without players");
         }
@@ -92,7 +92,7 @@ class InsightSentencesPinTest {
         card(up, "insight.lag.outliers-up", "More slow minutes than the last period", "Outlier minutes up 50% vs prior 7d window.");
         card(up, "insight.lag.mspt-trend", "Average MSPT up vs prior period", "Avg MSPT 30.0 ms now vs 25.0 ms prior window.");
         card(up, "insight.lag.idle", "Repeated idle lag",
-                "4 minutes with high MSPT and zero players — background work may be the cause.");
+                "4 minutes with high MSPT and zero players. Background work may be the cause.");
         card(up, "insight.lag.sticky-sessions", "Post-session sticky lag detected",
                 "2 episode(s) where MSPT stayed high after players left.");
         card(up, "insight.hours.busy-mspt", "Peak hours carry higher tick cost",

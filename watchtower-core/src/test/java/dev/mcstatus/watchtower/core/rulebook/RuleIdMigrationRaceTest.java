@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15 T9 (ruling D23): a reload migration runs beside live writers. A state write that lands while the migration
+ * A reload migration runs beside live writers. A state write that lands while the migration
  * saves ops must survive the migration's own state write.
  */
 class RuleIdMigrationRaceTest {

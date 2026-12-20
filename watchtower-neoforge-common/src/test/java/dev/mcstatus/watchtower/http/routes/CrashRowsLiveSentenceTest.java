@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-/** R66: the live scan's sentence and ticking object survive the merge with the report summaries. */
+/** The live scan's sentence and ticking object survive the merge with the report summaries. */
 class CrashRowsLiveSentenceTest {
 
     private static final String SENTENCE = "The block crashed while it was running. Back up the world first.";

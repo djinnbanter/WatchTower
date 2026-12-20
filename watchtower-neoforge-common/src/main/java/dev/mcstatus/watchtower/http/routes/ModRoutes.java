@@ -224,7 +224,7 @@ public final class ModRoutes {
                         false, false, ModRoutes::handleModsUpdatesPlan),
                 new Route("/api/mods/icon", Set.of("GET"), Access.FULL_SESSION, null, 0, Upload.NONE,
                         false, false, ModRoutes::handleModIcon),
-                // Beta.6: one mod's Modrinth page text from the cache; mod rows no longer carry it.
+                // One mod's Modrinth page text from the cache; mod rows no longer carry it.
                 new Route("/api/mods/modrinth-text", Set.of("GET"), Access.FULL_SESSION, null, 0, Upload.NONE,
                         false, false, ModRoutes::handleModrinthText),
                 new Route("/api/mods/forensics/status", Set.of("GET"), Access.FULL_SESSION, null, 0, Upload.NONE,
@@ -368,7 +368,7 @@ public final class ModRoutes {
         if (!state.handOff(ModrinthScanRunner.JOB, () -> ModrinthScanRunner.continueAfterBegin(
                 serverContext,
                 state,
-                msg -> ModRuntime.logger().info("[Watchtower] {}", msg)
+                msg -> ModRuntime.logger().info("[WatchTower] {}", msg)
         ), () -> state.finishModrinthScan(false, WatchtowerRuntimeState.STOPPED_MESSAGE, null))) {
             DashboardHttpServer.send(ex, 503, "text/plain", "Server not ready");
             return;
@@ -383,7 +383,7 @@ public final class ModRoutes {
     }
 
     /**
-     * Beta.5: empties the Modrinth cache and starts the normal scan, so every mod is looked up again now. Refused
+     * Empties the Modrinth cache and starts the normal scan, so every mod is looked up again now. Refused
      * with 409 while a scan runs, before anything is deleted.
      */
     private static void handleModrinthCacheClear(Request req) throws IOException {
@@ -417,7 +417,7 @@ public final class ModRoutes {
         if (!state.handOff(ModrinthScanRunner.JOB, () -> ModrinthScanRunner.continueAfterBegin(
                 serverContext,
                 state,
-                msg -> ModRuntime.logger().info("[Watchtower] {}", msg)
+                msg -> ModRuntime.logger().info("[WatchTower] {}", msg)
         ), () -> state.finishModrinthScan(false, WatchtowerRuntimeState.STOPPED_MESSAGE, null))) {
             DashboardHttpServer.send(ex, 503, "text/plain", "Server not ready");
             return;
@@ -489,7 +489,7 @@ public final class ModRoutes {
             JsonObject empty = new JsonObject();
             empty.addProperty("error", "scanning_pending");
             empty.addProperty("message",
-                    "No mod dependency data yet — Scanning fills mods_light / running_mods while the server runs.");
+                    "No mod dependency data yet. Scanning fills mods_light / running_mods while the server runs.");
             DashboardHttpServer.sendJson(ex, 404, empty);
             return;
         }
@@ -1181,7 +1181,7 @@ public final class ModRoutes {
         DashboardHttpServer.sendJson(ex, 200, body);
     }
 
-    /** B22: {@code backups_live.growth_gb_per_day} from the stored daily rows. Nothing is written; a failure leaves it out. */
+    /** {@code backups_live.growth_gb_per_day} from the stored daily rows. Nothing is written; a failure leaves it out. */
     static void addBackupGrowth(JsonObject body, Path statePath) {
         try {
             JsonObject state = StateManager.loadStateObject(statePath);
@@ -1205,7 +1205,7 @@ public final class ModRoutes {
 
     /**
      * The /api/ops-cache answer: the document with its stored status block. An old cache has no block, so the answer
-     * carries one worked out now; the stored document is not changed and nothing is written back (R46).
+     * carries one worked out now; the stored document is not changed and nothing is written back.
      */
     static JsonObject opsCacheAnswer(JsonObject doc, StatusLimits limits, Instant now, Set<String> pendingBackups) {
         return BackupPendingOverlay.onDocument(opsCacheBody(doc, limits, now), pendingBackups);
@@ -1292,7 +1292,7 @@ public final class ModRoutes {
         JsonObject out = doc.deepCopy();
         dev.mcstatus.watchtower.core.collect.ToldErrors.strip(out);
         if (out.has(OpsCacheSchema.MODRINTH_SCAN) && out.get(OpsCacheSchema.MODRINTH_SCAN).isJsonObject()) {
-            // beta.6: the page text comes from GET /api/mods/modrinth-text, one mod at a time.
+            // The page text comes from GET /api/mods/modrinth-text, one mod at a time.
             ModrinthLookupService.dropPageText(out.getAsJsonObject(OpsCacheSchema.MODRINTH_SCAN));
         }
         if (!out.has(OpsCacheSchema.STATUS)) {

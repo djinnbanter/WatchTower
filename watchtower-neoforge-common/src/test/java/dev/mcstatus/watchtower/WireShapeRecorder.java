@@ -51,7 +51,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
- * Records the shape of every JSON GET answer the Desk reads, over the three sample servers (R45 T2).
+ * Records the shape of every JSON GET answer the Desk reads, over the three sample servers.
  *
  * <p>Each sample under {@code samples/fixtures/wire-servers/} is copied to a temp folder and served by the real
  * dashboard on port 0, with the built-in rulebook installed through the boot path ({@code
@@ -86,13 +86,13 @@ class WireShapeRecorder {
             moveHistoryToNow(dir);
             Path conf = dir.resolve("watchtower").resolve("watchtower.conf");
             // Mod downloads are off by default; every sample turns them on in its temp copy so the version-list
-            // route answers (R52 T7a).
+            // route answers.
             String confText = Files.readString(conf, StandardCharsets.UTF_8) + "\nMOD_MUTATE_ENABLED=true\n";
             if ("busy".equals(sample)) {
-                // R52 T6a: the samples ship with the update check off. busy turns it on so the recorder reaches
+                // The samples ship with the update check off. busy turns it on so the recorder reaches
                 // the release writer; small and fresh keep the "off" answer.
                 confText = confText.replace("UPDATE_CHECK=false", "UPDATE_CHECK=true");
-                // R47 T6: the settings answer carries rulebook_source only when the key is set, so busy sets it and
+                // The settings answer carries rulebook_source only when the key is set, so busy sets it and
                 // small and fresh leave it out; the recorder then sees the field as optional.
                 confText += "\nRULEBOOK_SOURCE=builtin\n";            }
             Files.writeString(conf, confText, StandardCharsets.UTF_8);
@@ -106,15 +106,15 @@ class WireShapeRecorder {
                 Server.installPlayerWindow(sample);
                 Server.installPlayerHistory(dir, "busy".equals(sample));
                 if ("busy".equals(sample)) {
-                    // R65 T14: the other samples boot with no database probe, so they answer "could not check". busy
+                    // The other samples boot with no database probe, so they answer "could not check". busy
                     // answers as a JSON server where SQLite can run (available, no reason), so the recorder sees
                     // sqliteUnavailableReason as optional, as the jar sends it (StorageApi.document drops the null).
                     StorageApi.facts(dir).probe(c -> new dev.mcstatus.watchtower.core.storage.StorageFacts.Availability(true, null));
-                    // beta.4 2.1: on NeoForge the jar knows which mod owns each config file; the other samples have
+                    // On NeoForge the jar knows which mod owns each config file; the other samples have
                     // no owner list, so the recorder sees owner_mod_id as optional.
                     dev.mcstatus.watchtower.core.config.ConfigOwners.set(
                             () -> Map.of("config/create-server.toml", "create"));
-                    // beta.4 1.7: a check that found no rulebook for this jar (404) carries last_reason_code.
+                    // A check that found no rulebook for this jar (404) carries last_reason_code.
                     Path status = dev.mcstatus.watchtower.core.WatchtowerFiles.rulebookStatus(dir);
                     Files.createDirectories(status.getParent());
                     Files.writeString(status, "{\"last_result\":\"failed\",\"last_reason\":"
@@ -128,7 +128,7 @@ class WireShapeRecorder {
                 for (Request request : requests) {
                     for (String query : request.queriesFor(sample)) {
                         String target = query.isEmpty() ? request.path : request.path + "?" + query;
-                        // beta.6: lookup is off in every sample, so busy answers this one route from a cache hit
+                        // Lookup is off in every sample, so busy answers this one route from a cache hit
                         // made just for it (the text) and small answers null.
                         Answer answer = "busy".equals(sample) && "/api/mods/modrinth-text".equals(request.path)
                                 ? withCachedModrinthText(dir, conf, () -> server.get(target))
@@ -146,7 +146,7 @@ class WireShapeRecorder {
                             capPointsAt(json);
                         }
                         if ("small".equals(sample) && "/api/reports/latest".equals(request.path)) {
-                            // Rulebook fact-check B1: a server with no player source (no tick file, no native list yet) has no
+                            // A server with no player source (no tick file, no native list yet) has no
                             // players_online_now. The small sample boots with a source, so drop the key here to record it as optional.
                             dropPlayersOnlineNow(json);
                         }
@@ -212,7 +212,7 @@ class WireShapeRecorder {
         }
     }
 
-    // ---- canned internet (R52 T6a) ----
+    // canned internet
 
     /** The GitHub releases answer: a draft that is skipped, then the newest published release with its jar. */
     static final String GITHUB_RELEASES = """
@@ -327,7 +327,7 @@ class WireShapeRecorder {
         @Override public java.util.Optional<java.util.concurrent.Executor> executor() { return java.util.Optional.empty(); }
     }
 
-    // ---- contract inputs ----
+    // contract inputs
 
     record Request(String path, List<String> query, Map<String, List<String>> samples, String skip) {
         List<String> queriesFor(String sample) {
@@ -387,7 +387,7 @@ class WireShapeRecorder {
     static final String ROOT = "(root)";
 
     /**
-     * D19: {@code not-maps.txt}, one {@code <route> <path> -- <reason>} per line ({@code (root)} for the root).
+     * {@code not-maps.txt}, one {@code <route> <path> -- <reason>} per line ({@code (root)} for the root).
      * Gives route to the exact paths that stay typed objects past the 32-key rule. A line with no reason fails.
      */
     static Map<String, Set<String>> loadNotMaps(Path file) throws IOException {
@@ -412,7 +412,7 @@ class WireShapeRecorder {
         return out;
     }
 
-    // ---- where things live ----
+    // where things live
 
     /** The repo root: the first folder up from the test's working folder that holds settings.gradle. */
     static Path repoRoot() {
@@ -431,7 +431,7 @@ class WireShapeRecorder {
     }
 
     /**
-     * Rulebook fact-check B7: the slow-disk card needs write latency over the limit, and no sample is slow enough, so the
+     * The slow-disk card needs write latency over the limit, and no sample is slow enough, so the
      * recorder adds the card as DiskIoLagAlign.card writes it. Without it the wire shape would lose summary,
      * co_occur_minutes and high_mspt_minutes, which the jar still sends on that card.
      */
@@ -485,7 +485,7 @@ class WireShapeRecorder {
     }
 
     /**
-     * Beta.5 code review: a row whose lines point at more than 50 mods carries points_at_more. No sample log names that
+     * A row whose lines point at more than 50 mods carries points_at_more. No sample log names that
      * many, so the recorder writes such a list on the first row with points_at, through ModLogCause.putPointsAt as
      * the scan does. Without it the wire shape would lose points_at_more, which the jar still sends.
      */
@@ -561,14 +561,14 @@ class WireShapeRecorder {
         }
     }
 
-    // ---- host disk and history times (T5b) ----
+    // host disk and history times
 
     /**
      * The disk each sample reports, as {@code HostMetricsCollector.readDiskSpaceGb} gives it: use %, free GB,
      * total GB. The jar reads it with {@code df}, which Git Bash has and PowerShell has not, so the recorded
      * {@code disk_nudge} changed with the shell. The recorder pins the reading; the jar's own code still builds
      * every answer from it. busy: 82 % as its facts, brief, rollups and {@code disk_jump} say, and less free than
-     * the newest backup (14.6 GB), so the {@code disk_low} nudge is recorded (T5b fix round 2). small: 31 % as its
+     * the newest backup (14.6 GB), so the {@code disk_low} nudge is recorded. small: 31 % as its
      * facts say.
      */
     private static final Map<String, double[]> HOST_DISK = Map.of(
@@ -639,7 +639,7 @@ class WireShapeRecorder {
     }
 
     /**
-     * Moves every ops-cache {@code activity.events[].time} by {@code deltaSec} (T6, D27): {@code /api/activity}
+     * Moves every ops-cache {@code activity.events[].time} by {@code deltaSec}: {@code /api/activity}
      * keeps only events inside a window that ends now, so the events move with the history. Nothing else moves.
      */
     static void shiftActivity(JsonObject opsCache, long deltaSec) {
@@ -695,7 +695,7 @@ class WireShapeRecorder {
 
     /**
      * The recorded shape doc plus the {@code "source": "live"} entries of the file on disk that the samples do
-     * not record (D3, D-50: {@code tools/record-wire-live.mjs} writes them from a live jar). A path the samples
+     * not record ({@code tools/record-wire-live.mjs} writes them from a live jar). A path the samples
      * record wins. Fields stay in path order, as {@link WireShape#toJson} writes them.
      */
     static JsonObject withLiveFields(JsonObject recorded, JsonObject onDisk) {
@@ -788,7 +788,7 @@ class WireShapeRecorder {
         }
     }
 
-    // ---- sample names (D8) ----
+    // sample names
 
     private static final Pattern MOD_ID = Pattern.compile("modId\\s*=\\s*\"([^\"]+)\"");
     private static final Set<String> NAME_KEYS = Set.of("player", "player_name", "username", "players_online_names");
@@ -910,7 +910,7 @@ class WireShapeRecorder {
         return out;
     }
 
-    // ---- rendering ----
+    // rendering
 
     /** One field per line, so a review diff shows the field that moved. */
     static String renderShape(JsonObject doc) {
@@ -933,7 +933,7 @@ class WireShapeRecorder {
         return sb.toString();
     }
 
-    /** D13: the live route list, not the frozen routes-before.json. */
+    /** The live route list, not the frozen routes-before.json. */
     static List<Route> liveRoutes() {
         Deps deps = new Deps(Set.of(), () -> null, () -> {
         }, (event, session, target, detail, ip) -> {
@@ -941,7 +941,7 @@ class WireShapeRecorder {
         return new ArrayList<>(DashboardHttpServer.dashboardRoutes(deps));
     }
 
-    /** R65 T12 (WIRE-07): the JSON keys each POST and PUT handler reads. */
+    /** The JSON keys each POST and PUT handler reads. */
     static String renderWrites() throws IOException {
         return WireWrites.render(WireWrites.build(repoRoot(), liveRoutes()).writes());
     }
@@ -962,7 +962,7 @@ class WireShapeRecorder {
             }
             lines.add("    " + GSON.toJson(row));
         }
-        return "{\n  \"note\": \"R45 D13. The dashboard route table as DashboardHttpServer.dashboardRoutes builds it."
+        return "{\n  \"note\": \"The dashboard route table as DashboardHttpServer.dashboardRoutes builds it."
                 + " Written by WireShapeRecorder.\",\n  \"count\": " + routes.size() + ",\n  \"routes\": [\n"
                 + String.join(",\n", lines) + "\n  ]\n}\n";
     }
@@ -987,8 +987,8 @@ class WireShapeRecorder {
         sorted.sort(Comparator.comparing((JsonObject r) -> r.get("route").getAsString())
                 .thenComparing(r -> r.get("method").getAsString())
                 .thenComparing(r -> r.has("sample") ? SAMPLES.indexOf(r.get("sample").getAsString()) : -1));
-        StringBuilder sb = new StringBuilder("{\n  \"note\": \"R45 D4. Requests that did not answer 2xx JSON on a"
-                + " sample, and (R65 T12) the POST and PUT routes that read no JSON body, which carry a reason. Every row has a"
+        StringBuilder sb = new StringBuilder("{\n  \"note\": \"Requests that did not answer 2xx JSON on a"
+                + " sample, and the POST and PUT routes that read no JSON body, which carry a reason. Every row has a"
                 + " route and a method; a GET row also has a sample and a status. Written by WireShapeRecorder; compare mode fails when this list changes.\",\n");
         if (sorted.isEmpty()) {
             return sb.append("  \"skipped\": []\n}\n").toString();
@@ -1000,7 +1000,7 @@ class WireShapeRecorder {
         return sb.append("  \"skipped\": [\n").append(String.join(",\n", lines)).append("\n  ]\n}\n").toString();
     }
 
-    // ---- the server (setup copied from DashboardBootTest) ----
+    // the server (setup copied from DashboardBootTest)
 
     record Answer(int status, String contentType, String body) {
         JsonElement json() {
@@ -1029,11 +1029,11 @@ class WireShapeRecorder {
             this.rollups = rollups;
         }
 
-        /** Recorder input that a running jar holds in memory: {@code wire-runtime/} in the sample (T5b). */
+        /** Recorder input that a running jar holds in memory: {@code wire-runtime/} in the sample. */
         static final String RUNTIME_DIR = "wire-runtime";
 
         /**
-         * D21: the active mutate job, in {@code ModMutateJob.toJson} form, started the way a mutate route does.
+         * The active mutate job, in {@code ModMutateJob.toJson} form, started the way a mutate route does.
          * The file carries no actor: the job belongs to the owner account this boot creates, as a route sets it.
          */
         private static void startMutateJob(Path serverDir, WatchtowerRuntimeState runtime, DashboardAuthRecord actor)
@@ -1074,7 +1074,7 @@ class WireShapeRecorder {
         /**
          * The sample's history files, loaded into the live store the way {@code LiveMetricsService.bindServer}
          * loads them (live history, then rollups, and the rollups path bound to the store). The host sampler is
-         * not started: live host readings are D3's live capture, not this fake server's.
+         * not started: live host readings come from the live capture, not this fake server.
          */
         private static Path bindHistory(FakeServerContext context, Path serverDir) throws IOException {
             ReportConfig config = ModReportConfig.forServer(context);
@@ -1135,7 +1135,7 @@ class WireShapeRecorder {
             addAccounts(serverDir, owner.id);
             startMutateJob(serverDir, runtime, owner);
             Path rollups = bindHistory(context, serverDir);
-            // D4: the built-in book, installed the way boot does it (keyed load of current/, R15 D25).
+            // The built-in book, installed the way boot does it (keyed load of current/).
             WatchtowerStorage.startRulebook(serverDir, context.logger(), FakeServerContext.MOD_VERSION);
             DashboardHttpServer dashboard = new DashboardHttpServer();
             dashboard.start(context, "127.0.0.1", 0);
@@ -1146,7 +1146,7 @@ class WireShapeRecorder {
         }
 
         /**
-         * R49 T6: the health route lists what {@code Jobs} holds. The dashboard's own pool is there already; one
+         * The health route lists what {@code Jobs} holds. The dashboard's own pool is there already; one
          * job that finished and one that failed make every field of a job line appear in the recording.
          */
         private static void seedJobs() throws Exception {
@@ -1185,7 +1185,7 @@ class WireShapeRecorder {
         }
 
         /**
-         * R52 T6a: the two answers that need the internet (the update check and the Modrinth version list) are
+         * The two answers that need the internet (the update check and the Modrinth version list) are
          * recorded offline. The real {@code Outbound} door still runs, with its call switch, https and host checks;
          * only the HTTP client under it is replaced, so no packet leaves the test. The writers in
          * {@code ReleaseVersionChecker} and {@code ModMutateHttp} build every answer from the canned bodies.
@@ -1203,13 +1203,13 @@ class WireShapeRecorder {
         /**
          * The JVM-wide state a new server process starts with. The full suite leaves live host readings, a SQLite
          * probe result and live samples in singletons; without this the recorded shapes depend on test order.
-         * Live collectors (host, thermal, CPU) are D3's live capture, not this fake server's.
+         * Live collectors (host, thermal, CPU) come from the live capture, not this fake server.
          */
         private static void freshProcessState() {
             LiveHostSampler.resetAllReadingsForTest();
             LiveMetricsService live = LiveMetricsService.get();
             setField(LiveMetricsService.class, live, "metrics", new dev.mcstatus.watchtower.core.live.JsonMetricsStore());
-            // The host readings live in LiveEnvironmentScans since R65 task 19; reach it through the service.
+            // The host readings live in LiveEnvironmentScans now; reach it through the service.
             Object scans = staticOwner(LiveMetricsService.class, live, "environment");
             setField(scans.getClass(), scans, "cachedHostEnvironment", null);
             setAtomic(scans.getClass(), scans, "cachedStorage", new JsonObject());
@@ -1264,7 +1264,7 @@ class WireShapeRecorder {
         }
 
         /**
-         * R59: the real first /api/players after boot has no window stats, because the scan starts on that call and
+         * The real first /api/players after boot has no window stats, because the scan starts on that call and
          * runs apart. Small and fresh hold every scan, so they record the absent case. Busy answers from a finished
          * scan, so it records the present case. The merge across samples then makes both fields optional, every run.
          */
@@ -1333,7 +1333,7 @@ class WireShapeRecorder {
 
         private static void resetCaches() {
             freshProcessState();
-            PlayerRosterService.clearForTest(); // R49 T5: the kept roster is static; another test must not leak it here
+            PlayerRosterService.clearForTest(); // The kept roster is static; another test must not leak it here
             FactsCache.resetForTests();
             ActivityScanCache.resetForTests();
             BackupScanCache.resetForTests();

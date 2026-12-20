@@ -36,7 +36,7 @@ export const CATEGORY = Object.freeze({
   'crash.mod.load-script': 'mod',
   'crash.mod.runtime': 'mod',
   'crash.loader.failed': 'loader',
-  // LL2 crash rules, same map as CrashKindRules.java.
+  // Same map as CrashKindRules.java.
   'crash.mod.client-on-server': 'mod',
   'crash.mod.mekanism-cap-cache': 'mod',
   'crash.mod.carryon-potion': 'mod',
@@ -47,7 +47,6 @@ export const CATEGORY = Object.freeze({
   'crash.world.nbt-too-big': 'host_resource',
   'crash.host.native-library-sable': 'host_resource',
   'crash.client.manual-debug': 'unknown',
-  // LL4 task 12
   'crash.mod.duplicate-registry-key': 'mod',
 });
 

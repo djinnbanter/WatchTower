@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R66 Task 1 (maintainer ruling 24 Nov): the scan keeps a small {@code ticking} object on each crash, the facts read
+ * The scan keeps a small {@code ticking} object on each crash, the facts read
  * it before the report text, and the crash row carries the matched rule's filled sentence as {@code rule_summary}.
  */
 class CrashTickingRowTest {

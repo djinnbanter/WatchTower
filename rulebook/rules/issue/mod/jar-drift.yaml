@@ -17,7 +17,7 @@ result:
   key_suffix: [mod.jar_file, mod.jar_clash]
 text:
   title: Mod jar changed
-  summary: "`{mod.jar_file}` changed without a version bump — verify this was intentional."
+  summary: "`{mod.jar_file}` changed without a version bump. Verify this was intentional."
   fix_steps:
     - "Open Mods → Changes and confirm the jar swap was intentional."
     - "If unexpected, restore the jar from a known-good backup and re-check."

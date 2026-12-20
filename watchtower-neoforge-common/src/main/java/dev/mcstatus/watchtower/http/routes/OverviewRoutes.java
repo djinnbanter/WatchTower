@@ -444,21 +444,21 @@ public final class OverviewRoutes {
     }
 
     /**
-     * The window label for the span the answer really used (R45 D15). {@link PerformanceInsightEngine#windowToHours}
+     * The window label for the span the answer really used. {@link PerformanceInsightEngine#windowToHours}
      * maps {@code 30d} to 720 hours and every other label to 168, so an unknown label is answered as {@code 7d}.
      */
     static String answeredWindow(String asked) {
         return PerformanceInsightEngine.windowToHours(asked) == 720 ? "30d" : "7d";
     }
 
-    /** Hours of rollup rows the answer can hold: the asked span, cut to the rollup retention (R45 D15). */
+    /** Hours of rollup rows the answer can hold: the asked span, cut to the rollup retention. */
     static int dataHours(int hours, int retentionDays) {
         return Math.max(0, Math.min(hours, retentionDays * 24));
     }
 
     /**
      * The insights answer for the running server: the live limits, and the server's scope, so a rule's
-     * {@code applies_to} is matched against it (R15b spec 5.9).
+     * {@code applies_to} is matched against it.
      */
     static JsonObject insightsFor(List<JsonObject> rows, String window, ReportConfig config,
                                   ServerContext serverContext) {
@@ -498,7 +498,7 @@ public final class OverviewRoutes {
         }
     }
 
-    /** The dashboard context for the running server: its scope rides on the context (R15b D47, spec 5.9). */
+    /** The dashboard context for the running server: its scope rides on the context. */
     static PerformanceContext scopedContext(PerformanceContext ctx, ServerContext serverContext) {
         return ctx.withMeta(PerformanceInsightEngine.metaOf(RuleCards.scopeOf(serverContext)));
     }
@@ -542,7 +542,7 @@ public final class OverviewRoutes {
                     scorecardPerf = scorecard.getAsJsonObject("performance");
                 }
             } catch (Exception e) {
-                // The answer goes out without the scorecard block; say why at debug (R45 T5a).
+                // The answer goes out without the scorecard block; say why at debug.
                 ModRuntime.logger().debug("Performance dashboard scorecard skipped: {}", e.toString());
             }
 

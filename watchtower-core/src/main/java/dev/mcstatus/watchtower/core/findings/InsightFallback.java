@@ -5,7 +5,7 @@ import dev.mcstatus.watchtower.core.rulebook.Facts;
 /**
  * Today's Java answer for one Insights card id, kept only as the last resort. {@link InsightRules} calls it when
  * no installed book and no built-in book has a winning rule for the id, or when the rule pass itself fails, so
- * an Insights page never loses a card. Deleted with the Java audit (R15).
+ * an Insights page never loses a card. Deleted with the Java audit.
  */
 @FunctionalInterface
 public interface InsightFallback {

@@ -16,7 +16,7 @@ import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Sprint R8 final fix: a local or official text override cannot use a slot Java does not fill. */
+/** A local or official text override cannot use a slot Java does not fill. */
 class TextOverrideGuardTest {
 
     private static final String ID = "text.test.stale";

@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Beta.6: GET /api/mods/modrinth-text serves one mod's Modrinth page text from the cache. That it never asks Modrinth is
+ * GET /api/mods/modrinth-text serves one mod's Modrinth page text from the cache. That it never asks Modrinth is
  * pinned in ModrinthLookupServiceTest (cachedText with a transport that fails on any call).
  */
 class ModrinthTextRouteTest {

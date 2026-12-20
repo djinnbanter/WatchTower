@@ -8,7 +8,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
 
-/** Fix round 2: the brief reads a named client-class row like the client_noise row. */
+/** The brief reads a named client-class row like the client_noise row. */
 class BriefClientRowSitesTest {
 
     private static JsonObject optional(String rows) {

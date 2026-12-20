@@ -87,7 +87,7 @@ class CrashRuleRegistryBuiltinBookTest {
         RunResult off = RuleRunner.run(first.engine().current(), facts, tight, stepping);
         assertEquals(List.of(), off.skipped(), "after three strikes the rule is switched off");
 
-        // Ruling Q1(b): a reload of the same rule from the same service keeps the rule object and its pause.
+        // A reload of the same rule from the same service keeps the rule object and its pause.
         CrashRuleRegistry second = CrashRuleRegistry.load(dir, true, builtin);
         assertSame(first.engine().current().rules().get(0), second.engine().current().rules().get(0),
                 "the reload keeps the rule object");

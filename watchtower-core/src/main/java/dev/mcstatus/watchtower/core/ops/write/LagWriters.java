@@ -22,7 +22,7 @@ import static dev.mcstatus.watchtower.core.ops.write.ReconcileWriters.*;
 import static dev.mcstatus.watchtower.core.ops.write.CacheBlocks.*;
 import static dev.mcstatus.watchtower.core.ops.write.OpsCacheSave.*;
 
-/** Writers for lag incidents, performance spike events and lag issue resolution. Moved from OpsCacheWriter without changes (R65 task 18). */
+/** Writers for lag incidents, performance spike events and lag issue resolution. */
 public final class LagWriters {
 
     private LagWriters() {

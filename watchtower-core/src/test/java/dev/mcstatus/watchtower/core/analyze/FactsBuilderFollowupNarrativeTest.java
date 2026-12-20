@@ -30,7 +30,7 @@ class FactsBuilderFollowupNarrativeTest {
         watchdog.addProperty("exception",
                 "java.lang.Error: ServerHangWatchdog detected that a single server tick took 60.00 seconds");
         watchdog.addProperty("plain_english",
-                "Server tick hang — chunky blocked while Chunky pregen was active (~60s).");
+                "Server tick hang: chunky blocked while Chunky pregen was active (~60s).");
         watchdog.addProperty("likely_cause", "Tick hang / pregen contention");
         summaries.add(watchdog);
 

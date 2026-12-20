@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * R52 T7a (D-87): three calls used to be on and are now off ({@code UPDATE_CHECK}, and {@code MOD_MUTATE_ENABLED}
+ * Three calls used to be on and are now off ({@code UPDATE_CHECK}, and {@code MOD_MUTATE_ENABLED}
  * which covers the mod download and the version lookup before a mod change). A server that never set one of those
  * keys silently moves from on to off, so it is told once: one log line at boot and one notice on the Overview.
  *

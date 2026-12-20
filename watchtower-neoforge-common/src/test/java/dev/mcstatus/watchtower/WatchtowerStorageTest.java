@@ -99,7 +99,7 @@ class WatchtowerStorageTest {
     }
 
     /**
-     * The world's {@code kind} records are the JSON files: the engine kind says JSON (D30) and the slot holds no
+     * The world's {@code kind} records are the JSON files: the engine kind says JSON and the slot holds no
      * memory or database store. A JSON world may leave the slot empty; its view then reads the files.
      */
     private void assertJsonStore(dev.mcstatus.watchtower.core.storage.SwappableStores.Kind kind) {
@@ -110,7 +110,7 @@ class WatchtowerStorageTest {
         assertFalse(slot != null && slot.getClass().getSimpleName().startsWith("Sqlite"), kind + " holds a database store");
     }
 
-    // ---- helpers -----------------------------------------------------------------------------
+    // helpers
 
     record Entry(Level level, String text, Throwable error) {
     }
@@ -187,7 +187,7 @@ class WatchtowerStorageTest {
         }
     }
 
-    // ---- JSON path ---------------------------------------------------------------------------
+    // JSON path
 
     @Test
     void jsonCasesStaySilentAndCreateNothing() throws Exception {
@@ -276,7 +276,7 @@ class WatchtowerStorageTest {
         assertJsonStore(dev.mcstatus.watchtower.core.storage.SwappableStores.Kind.OPS);
     }
 
-    // ---- record stores ------------------------------------------------------------------------
+    // record stores
 
     private static final String RECORD_LINE = "SQLite stores state, the audit log, incidents, reports and snapshots.";
     private static final String COULD_NOT_OPEN = "SQLite could not open the WatchTower database";
@@ -371,7 +371,7 @@ class WatchtowerStorageTest {
     }
 
     /**
-     * R51 T7 I1 (spec Q1): a world that already has a database never goes back to JSON when one of its stores fails
+     * A world that already has a database never goes back to JSON when one of its stores fails
      * to open. It keeps watching from memory and writes no JSON file.
      */
     @Test
@@ -405,7 +405,7 @@ class WatchtowerStorageTest {
     }
 
     /**
-     * R65 T10 re-review (T-2): a failed open on a world with a database leaves the closed handle in a non-JSON kind.
+     * A failed open on a world with a database leaves the closed handle in a non-JSON kind.
      * The failure hook fires after the ops bind, so the failed-open branch has bound slots to let go of. A handle
      * that reports JSON afterwards would let a later reader build a JSON store beside the database.
      */
@@ -431,7 +431,7 @@ class WatchtowerStorageTest {
     }
 
     /**
-     * R51 T7 F2: the backup set-up runs after the stores are bound. A throw there on an existing database goes to
+     * The backup set-up runs after the stores are bound. A throw there on an existing database goes to
      * memory too, never to JSON, and the lock is let go.
      */
     @Test
@@ -585,7 +585,7 @@ class WatchtowerStorageTest {
         JsonObject flag = after.getAsJsonObject(dev.mcstatus.watchtower.core.net.OutboundUpgradeNotice.STATE_KEY);
         assertFalse(flag.get("pending").getAsBoolean(), "both keys are set, so nothing is pending");
         after.remove(dev.mcstatus.watchtower.core.net.OutboundUpgradeNotice.STATE_KEY);
-        // The one-time TPS_WARN check records that it ran (D10); a conf without the old 19.5 line moved nothing.
+        // The one-time TPS_WARN check records that it ran; a conf without the old 19.5 line moved nothing.
         assertFalse(after.getAsJsonObject(TpsWarnMove.STATE_KEY).get("moved").getAsBoolean());
         after.remove(TpsWarnMove.STATE_KEY);
         assertEquals(before, after);
@@ -593,7 +593,7 @@ class WatchtowerStorageTest {
 
     @Test
     void theUpgradeMarkerWriteOnTheServerThreadDoesNotWarn() throws Exception {
-        // R52 boot fix: an upgraded SQLite server saves the marker on the server thread, as a known boot save.
+        // An upgraded SQLite server saves the marker on the server thread, as a known boot save.
         conf("STORAGE_ENGINE=sqlite\n");
         RecordingLogger log = new RecordingLogger();
         List<java.util.logging.LogRecord> warnings = new ArrayList<>();
@@ -640,7 +640,7 @@ class WatchtowerStorageTest {
                         List.of("update_check", "mod_downloads")))), log.entries.toString());
     }
 
-    // ---- SQLite path -------------------------------------------------------------------------
+    // SQLite path
 
     @Test
     void sqliteOpensLogsAndCleanStopsOnClose() throws Exception {
@@ -747,7 +747,7 @@ class WatchtowerStorageTest {
     private static final String DEGRADED_TAIL = " WatchTower is still watching, but nothing new is saved until a restart."
             + " To recover, set STORAGE_RECOVERY in watchtower.conf to restore, new or json, then restart.";
 
-    // ---- Java 24 notice ----------------------------------------------------------------------
+    // Java 24 notice
 
     private static final String JAVA_LINE_25 = "Java 25 prints a warning when SQLite loads. "
             + "Start the server with --enable-native-access=ALL-UNNAMED to silence it.";
@@ -860,7 +860,7 @@ class WatchtowerStorageTest {
         assertTrue(javaLines(locked).isEmpty(), locked.entries.toString());
     }
 
-    // ---- failure lines -----------------------------------------------------------------------
+    // failure lines
 
     @Test
     void orphanWalStaysInMemoryModeWithAPlainSentence() throws Exception {
@@ -885,7 +885,7 @@ class WatchtowerStorageTest {
 
     @Test
     void garbageDatabaseIsQuarantinedWithOneDamagedLineAndNoThrowable() throws Exception {
-        // sprint 28 (spec 4.4 case 3, A11): a file that is not a database counts as damaged, not as a JSON fallback
+        // A file that is not a database counts as damaged, not as a JSON fallback
         conf("STORAGE_ENGINE=sqlite\n");
         Files.createDirectories(root());
         byte[] junk = new byte[6000];
@@ -952,7 +952,7 @@ class WatchtowerStorageTest {
         assertNull(WatchtowerStorage.engine());
         assertEquals(1, log.entries.size(), log.entries.toString());
         assertEquals(Level.WARN, log.entries.get(0).level());
-        // spec Q1: the database already existed, so the server stays on it in degraded mode, never back on JSON
+        // The database already existed, so the server stays on it in degraded mode, never back on JSON
         assertEquals("SQLite could not open the WatchTower database "
                 + "(the file has tables but no WatchTower version)." + DEGRADED_TAIL, log.entries.get(0).text());
         assertNull(log.entries.get(0).error());
@@ -966,7 +966,7 @@ class WatchtowerStorageTest {
         assertEquals("nfs", WatchtowerStorage.diskTypeText("nfs"));
     }
 
-    // ---- live charts follow the engine (R39 task 9) -------------------------------------------
+    // live charts follow the engine
 
     private static final String JSON_CONF = "STORAGE_ENGINE=json" + System.lineSeparator();
 
@@ -1027,7 +1027,7 @@ class WatchtowerStorageTest {
         assertEquals(1, StorageTestHooks.releaseCalls(engine));
     }
 
-    /** M1: a degraded rebind keeps the engine held. Only the world stop releases it, and only once. */
+    /** A degraded rebind keeps the engine held. Only the world stop releases it, and only once. */
     @Test
     void degradedRebindDoesNotReleaseEngine() throws Exception {
         conf("STORAGE_ENGINE=sqlite" + System.lineSeparator());

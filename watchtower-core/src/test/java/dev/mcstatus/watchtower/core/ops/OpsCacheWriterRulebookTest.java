@@ -46,7 +46,7 @@ class OpsCacheWriterRulebookTest {
         });
     }
 
-    /** A lag block with no entries: the lag check runs and finds nothing (R44: no block means not checked). */
+    /** A lag block with no entries: the lag check runs and finds nothing (no block means not checked). */
     private static void seedEmptyLag(OpsStore store) throws IOException {
         store.save(save -> {
             JsonObject lag = new JsonObject();
@@ -106,7 +106,7 @@ class OpsCacheWriterRulebookTest {
         OpsCacheWriter.refreshIssuesLive(a.store(), true, 7.0, null, 48.0, noSuppressions(a.name()), service);
         JsonObject doc = a.store().readDocument();
         assertEquals(IssuesLiveSchema.STATUS_OPEN, find(doc, "issue.example.disk").status());
-        // R44 (D3): the clean-scan count lives on the row as clear_passes; the doc key is gone.
+        // The clean-scan count lives on the row as clear_passes; the doc key is gone.
         assertEquals(1, find(doc, "issue.example.disk").clearPasses());
         assertFalse(doc.has(RuleFindingsSink.CLEAN_SCANS));
         OpsCacheWriter.refreshIssuesLive(a.store(), true, 7.0, null, 48.0, noSuppressions(a.name()), service);
@@ -311,7 +311,7 @@ class OpsCacheWriterRulebookTest {
         assertFalse(six.readDocument().has(RuleFindingsSink.CLEAN_SCANS));
     }
 
-    // ---- R11 T5 / A11: each finding reads the facts of the bag that raised it
+    // Each finding reads the facts of the bag that raised it
 
     private static dev.mcstatus.watchtower.core.findings.FactProducer killEntity(String subtype) {
         return new dev.mcstatus.watchtower.core.findings.FactProducer() {
@@ -366,7 +366,7 @@ class OpsCacheWriterRulebookTest {
         assertTrue(OpsCacheWriter.isPartial(held));
     }
 
-    /** Guard (spec 5.8): a stalled skip leaves the row unchecked, but never makes the pass partial. */
+    /** Guard: a stalled skip leaves the row unchecked, but never makes the pass partial. */
     @org.junit.jupiter.api.Test
     void stalledIsUncheckedNotPartial() {
         var stats = new dev.mcstatus.watchtower.core.findings.RunStats(3, 1, 10_000_000L, false);
@@ -376,7 +376,7 @@ class OpsCacheWriterRulebookTest {
         assertFalse(OpsCacheWriter.isPartial(stalled), "a stall is not a budget cut");
     }
 
-    // ---- R11 T14 / A30: a pass that did not really look at the rows never closes them or counts them clean
+    // A pass that did not really look at the rows never closes them or counts them clean
 
     /** An open disk rule row that has one clean scan counted on it (clear_passes = 1), then the state to test. */
     private InMemoryOpsStore storeWithOneCleanScan(RulebookService service) throws Exception {

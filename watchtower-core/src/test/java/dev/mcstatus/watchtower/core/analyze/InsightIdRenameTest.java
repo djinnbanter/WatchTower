@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R14 T8: insight and correlation cards carry their rulebook id, never the old snake id. The old names that are also
+ * Insight and correlation cards carry their rulebook id, never the old snake id. The old names that are also
  * JSON keys ({@code sticky_lag}, {@code busy_hours}, {@code quiet_hours}) stay legal as keys, so they are only
  * banned as a card id (the first argument of {@code insight(...)} or {@code correlationCallout(...)}).
  */

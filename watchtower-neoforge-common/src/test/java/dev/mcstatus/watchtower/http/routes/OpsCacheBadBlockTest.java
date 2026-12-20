@@ -10,7 +10,7 @@ import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** R64 final review Minor 4: a malformed peek block is skipped, the rest of /api/ops-cache is still served. */
+/** A malformed peek block is skipped, the rest of /api/ops-cache is still served. */
 class OpsCacheBadBlockTest {
 
     private static final StatusLimits LIMITS = new StatusLimits(50.0, 30);

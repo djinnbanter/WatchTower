@@ -46,7 +46,7 @@ class SupportBundleRulebookTest {
     @TempDir
     Path temp;
 
-    /** The official copy is signed with this test key and the pack checks it with the same key (R15 T13, D29). */
+    /** The official copy is signed with this test key and the pack checks it with the same key. */
     private final KeyPair pair = newPair();
 
     private static KeyPair newPair() {
@@ -171,7 +171,7 @@ class SupportBundleRulebookTest {
             assertTrue(zip.stream().noneMatch(e -> e.getName().endsWith("local-marker.yaml")));
         }
         JsonObject rb = manifest(zipPath).getAsJsonObject("rulebook");
-        // Custom rules were removed in beta.3 (B9): the manifest names no local rules at all.
+        // Custom rules were removed: the manifest names no local rules at all.
         assertFalse(rb.has("local_rules"), rb.toString());
         assertFalse(rb.has("local"), rb.toString());
         String text = rb.toString();

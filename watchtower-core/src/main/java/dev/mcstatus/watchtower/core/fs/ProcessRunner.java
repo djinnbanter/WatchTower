@@ -19,7 +19,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * The one place WatchTower starts an outside program (R50 3.2). Output of both streams is drained at the same
+ * The one place WatchTower starts an outside program. Output of both streams is drained at the same
  * time by reader threads, so a chatty child never stalls on a full pipe; a stream longer than the cap is cut and
  * the rest is read and thrown away. A time-out kills the child and everything it started. A program that is not
  * there (or not for this OS) is reported unavailable once, with one log line, and not tried again until restart.
@@ -69,7 +69,7 @@ public final class ProcessRunner {
         return r;
     }
 
-    /** The server swaps in a runner on Jobs threads at start (R50 D14); every static caller then uses it. */
+    /** The server swaps in a runner on Jobs threads at start; every static caller then uses it. */
     public static void useShared(ProcessRunner runner) {
         synchronized (ProcessRunner.class) {
             shared = runner;

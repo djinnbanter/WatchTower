@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * A5: the weekly digest is a headline, one short line per area and one "Do this". It never repeats the action,
+ * The weekly digest is a headline, one short line per area and one "Do this". It never repeats the action,
  * never prints an ISO date or a capped count, and does not count the first scan as added mods.
  * Numbers come from the AMP pack of 14 Dec: 3 unreviewed crashes from 25 Nov, 289 startup warnings from 12 mods,
  * 120 jars on the first scan.
@@ -93,7 +93,7 @@ class WeeklyDigestLinesTest {
         assertEquals(d.get("headline").getAsString(), d.get("summary").getAsString());
     }
 
-    // Beta.4 task 4.3: crashes that make the grade Critical come first, before anything about the week.
+    // Crashes that make the grade Critical come first, before anything about the week.
     @Test
     void headlineLeadsWithCrashesWhenTheyMakeItCritical() {
         JsonObject d = build(AMP_OPS, scorecard("critical", "Critical"));

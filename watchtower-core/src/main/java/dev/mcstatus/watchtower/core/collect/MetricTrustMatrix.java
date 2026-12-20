@@ -23,7 +23,7 @@ public final class MetricTrustMatrix {
             metrics.add("mem_available_gb", misleading("Use container limit or Java heap instead."));
         } else if ("container".equals(deployment)) {
             metrics.add("host_cpu_pct", misleading(
-                    "Host aggregate CPU reflects the whole machine, not your allocation — use panel/quota mode when cgroup is readable."));
+                    "Host aggregate CPU reflects the whole machine, not your allocation. Use panel/quota mode when cgroup is readable."));
             metrics.add("mem_used_gb", unavailable("cgroup_unreadable"));
             metrics.add("mem_total_gb", unavailable("cgroup_unreadable"));
             metrics.add("mem_available_gb", misleading("Use Java heap headroom instead of host MemAvailable."));
@@ -31,7 +31,7 @@ public final class MetricTrustMatrix {
             metrics.add("host_cpu_pct", approximate("Reflects the whole VM, not just this game server."));
             metrics.add("mem_used_gb", approximate("Reflects the whole VM when cgroup limits are unknown."));
             metrics.add("mem_total_gb", approximate("Reflects the whole VM when cgroup limits are unknown."));
-            metrics.add("mem_available_gb", approximate("Host MemAvailable — shared with other services on the VM."));
+            metrics.add("mem_available_gb", approximate("Host MemAvailable: shared with other services on the VM."));
         } else {
             metrics.add("host_cpu_pct", trusted());
             metrics.add("mem_used_gb", approximate("Derived from /proc/meminfo when cgroup limits are unknown."));
@@ -42,7 +42,7 @@ public final class MetricTrustMatrix {
         if (docker) {
             metrics.add("thermal", unavailable("docker_container"));
         } else {
-            metrics.add("thermal", approximate("Host sensor — may not reflect JVM load."));
+            metrics.add("thermal", approximate("Host sensor: may not reflect JVM load."));
         }
         metrics.add("network", approximate(null));
         metrics.add("backups", depends(null));

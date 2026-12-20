@@ -46,7 +46,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15b task 7: the report's host-number rows (disk, memory, lag, panel, reboot, disk fill, out-of-memory kind, GC
+ * The report's host-number rows (disk, memory, lag, panel, reboot, disk fill, out-of-memory kind, GC
  * pressure) come from rules ({@code window: report}, or {@code both} for disk fill). On a grid around each limit,
  * each flag both ways and each fact absent, the built-in rules give the same row or no row, and the same severity,
  * as today's Java ({@link ReportHostFrozen}), and never through the fallback. {@code FactsBuilder} still gives the
@@ -71,7 +71,7 @@ class ReportHostRulesTest {
     @TempDir
     Path temp;
 
-    // ------------------------------------------------------------------ the grid
+    // the grid
 
     private static List<Object> flags() {
         return List.of(true, false, ABSENT);
@@ -180,7 +180,7 @@ class ReportHostRulesTest {
 
     @Test
     void lowMemoryUsesPercentToo() {
-        // D11: free RAM must be under the GB line AND under 15% of the total; no percent fact means the GB line alone.
+        // Free RAM must be under the GB line AND under 15% of the total; no percent fact means the GB line alone.
         Object none = ABSENT;
         Object[][] cases = {
             {1.0, 12.5, true}, {1.5, 18.75, false}, {1.5, 2.3, true}, {1.5, none, true}, {2.5, 3.0, false}};
@@ -211,7 +211,7 @@ class ReportHostRulesTest {
         assertEquals(List.of(), asked.asked, "the frozen answer is never asked while the built-in book decides");
     }
 
-    // ------------------------------------------------------------------ FactsBuilder rows
+    // FactsBuilder rows
 
     private static List<RulebookGoldenRecorder.GoldenCase> stagingCases() throws IOException {
         return RulebookGoldenRecorder.loadManifest(RulebookGoldenRecorder.fixturesRoot()).stream()
@@ -399,7 +399,7 @@ class ReportHostRulesTest {
         JsonObject sure = stagingInput(stagingCase("staging-disk-fill-projected"));
         sure.getAsJsonObject("optional").getAsJsonObject("disk_projection").addProperty("confidence", "ok");
         bags.add(FactsBuilder.hostReportBag(sure));
-        // The free-memory percent is put only when the host reports its total from the same source as the free number (D11).
+        // The free-memory percent is put only when the host reports its total from the same source as the free number.
         JsonObject withTotal = stagingInput(stagingCase("staging-mem-low"));
         withTotal.getAsJsonObject("system").addProperty("mem_total_gb", 16.0);
         withTotal.getAsJsonObject("system").addProperty("ram_source", "proc");
@@ -430,7 +430,7 @@ class ReportHostRulesTest {
         assertEquals(put, read, "the family's rules read exactly the facts its bags hold");
     }
 
-    // ------------------------------------------------------------------ local rows
+    // local rows
 
     /** Spec 5.2 call 2: an admin's report rule reading a host number adds one row with its own summary. */
     @Test
@@ -475,7 +475,7 @@ class ReportHostRulesTest {
                 FactsBuilder.localRows(decided, ReportHostFrozen.IDS));
     }
 
-    // ------------------------------------------------------------------ the panel sentence (D1, D26)
+    // the panel sentence (D1, D26)
 
     /** The default panel-down sentence is the rulebook text {@code text.brief.panel_down}, bytes unchanged. */
     @Test
@@ -492,7 +492,7 @@ class ReportHostRulesTest {
         assertEquals("Crafty panel process is not running.", PanelLabels.panelDownMessage("crafty"));
     }
 
-    // ------------------------------------------------------------------ the "both" file, live side
+    // the "both" file, live side
 
     /** The live disk-fill rule as it was before this task. */
     private static final String HEAD_FILL = """

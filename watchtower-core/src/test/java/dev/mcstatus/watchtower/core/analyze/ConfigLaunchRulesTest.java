@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * R12 T10: each startup-audit row's verdict is decided by an {@code advice.properties.*} rule. The frozen audit
+ * Each startup-audit row's verdict is decided by an {@code advice.properties.*} rule. The frozen audit
  * ({@code frozenBuild}, today's code plus the F1 sentence) is the reference every rule answer is compared with.
  */
 class ConfigLaunchRulesTest {
@@ -69,7 +69,7 @@ class ConfigLaunchRulesTest {
         return ConfigLaunchAdvisor.decision(props(one(key, value)), key, limits());
     }
 
-    // ---- the ids -----------------------------------------------------------------------------------
+    // the ids
 
     @Test
     void propertiesMissingRowUsesPropertiesId() {
@@ -145,11 +145,11 @@ class ConfigLaunchRulesTest {
         JsonObject above = rowOf(ConfigLaunchAdvisor.build(props(one("view-distance", "13")), null, NOW, moved),
                 "view-distance");
         assertEquals("13 is above the usual 6–12 range for modded dedicated servers. "
-                + "Higher view-distance loads more chunks per player — often the first place modded servers cut lag.",
+                + "Higher view-distance loads more chunks per player, so it is often the first place modded servers cut lag.",
                 above.get("detail").getAsString());
     }
 
-    // ---- facts -------------------------------------------------------------------------------------
+    // facts
 
     @Test
     void factNamesAreTheKeysOfTheBags() {
@@ -181,7 +181,7 @@ class ConfigLaunchRulesTest {
         assertFalse(ok.get("properties.row.value_bool").isPresent());
     }
 
-    // ---- odd answers from a winning rule fall back to the frozen answer ----------------------------
+    // odd answers from a winning rule fall back to the frozen answer
 
     private static Path repoFile(String rel) {
         Path cwd = Path.of("").toAbsolutePath();
@@ -294,7 +294,7 @@ class ConfigLaunchRulesTest {
         assertEquals(ConfigLaunchAdvisor.frozenBuild(p, null, NOW), ConfigLaunchAdvisor.build(p, null, NOW, limits()));
     }
 
-    // ---- the rules follow the frozen audit ---------------------------------------------------------
+    // the rules follow the frozen audit
 
     private static JsonObject rowOf(JsonObject audit, String key) {
         JsonArray rows = audit.getAsJsonArray("properties");

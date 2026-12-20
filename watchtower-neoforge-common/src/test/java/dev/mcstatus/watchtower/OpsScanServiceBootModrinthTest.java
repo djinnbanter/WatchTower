@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** beta.23 T7: one Modrinth scan at every start; plus the command-line undo note read by the inventory scan. */
+/** One Modrinth scan at every start; plus the command-line undo note read by the inventory scan. */
 class OpsScanServiceBootModrinthTest {
 
     @TempDir
@@ -118,7 +118,7 @@ class OpsScanServiceBootModrinthTest {
         assertFalse(OpsScanService.bootModrinthScanWanted(live, false));
     }
 
-    // --- consumeCliUndoNote at the service level ---
+    // consumeCliUndoNote at the service level
 
     private static JsonObject row(String jar, String modId, String version) {
         JsonObject o = new JsonObject();

@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/** R51 T5b (D31): a pack source set built before a rebind reads and writes memory after it; after a close it refuses. */
+/** A pack source set built before a rebind reads and writes memory after it; after a close it refuses. */
 class SupportSourcesRebindTest {
 
     @TempDir

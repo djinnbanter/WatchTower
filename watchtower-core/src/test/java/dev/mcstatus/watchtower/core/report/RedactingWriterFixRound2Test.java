@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R52 T3 fix round 2: stack depth, regex cost, slice seams, one-line PEM, tail cut, entry-name counts. */
+/** Stack depth, regex cost, slice seams, one-line PEM, tail cut, entry-name counts. */
 class RedactingWriterFixRound2Test {
 
     private static final String SECRET = "hunter2xyz";
@@ -104,7 +104,7 @@ class RedactingWriterFixRound2Test {
     }
 
     /**
-     * Round 2 pinned slicing of long lines (secretStraddlingTheSliceCutIsRedacted). Round 3 ruled that a line over
+     * An earlier version pinned slicing of long lines (secretStraddlingTheSliceCutIsRedacted). Later a line over
      * the cap is removed whole, never sliced, so that test is gone; the over-cap cases live in FixRound3Test. What
      * stays true, and is checked here: a line right at the cap, with a secret at its very end, is still redacted.
      */

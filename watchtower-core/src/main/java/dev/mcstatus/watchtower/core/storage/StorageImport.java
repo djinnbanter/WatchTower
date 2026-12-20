@@ -253,7 +253,7 @@ public final class StorageImport {
         };
     }
 
-    // ---- reading the JSON side ----
+    // Reading the JSON side
 
     /** What JSON mode would show for this source if the watchtower folder were {@code root} (the export checks its staging folder this way). */
     static Totals jsonTotalsAtRoot(Path root, Source source) {
@@ -642,7 +642,7 @@ public final class StorageImport {
         }
     }
 
-    // ---- the next boot: what to do with a database that may be half done ----
+    // The next boot: what to do with a database that may be half done
 
     public record Marks(String startedAt, String doneAt) {
         public boolean started() {
@@ -768,7 +768,7 @@ public final class StorageImport {
         }
     }
 
-    // ---- writing and checking the database side ----
+    // Writing and checking the database side
 
     @FunctionalInterface
     private interface Body {

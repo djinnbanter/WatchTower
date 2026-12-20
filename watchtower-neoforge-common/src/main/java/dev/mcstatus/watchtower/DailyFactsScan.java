@@ -12,7 +12,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 /**
- * B13: once a local day, the first scan after midnight keeps the world, backup and server folder sizes. The sizes are
+ * Once a local day, the first scan after midnight keeps the world, backup and server folder sizes. The sizes are
  * read from what is already measured (the live storage block and the stored backup total); nothing is scanned here.
  */
 final class DailyFactsScan {

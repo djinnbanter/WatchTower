@@ -28,14 +28,14 @@ class FactsAssemblyTest {
     static final Path TODAY = Path.of("src/test/resources/facts-assembly/today-digests.tsv").toAbsolutePath();
 
     /**
-     * Records what the code at the start of R43 produced, case by case. Run once on the old tree with
+     * Records what the code before the facts rewrite produced, case by case. Run once on the old tree with
      * FACTS_ASSEMBLY_WRITE=true. The test below compares the new path against that file.
      *
-     * <p>Run it ONLY on the tree before R43 Task 5. On any later tree {@code ReportPipeline.buildFacts} is the new
+     * <p>Run it ONLY on the tree before the facts rewrite. On any later tree {@code ReportPipeline.buildFacts} is the new
      * path, so recording would copy the code under test into its own oracle. It stays skipped by default. The
-     * file holds the recorded answer from that tree. After R43 the approved way to re-record is a throwaway
+     * file holds the recorded answer from that tree. Since then the approved way to re-record is a throwaway
      * test that runs FactsGather plus FactsAssembly and writes the file, with the reason recorded in the sprint
-     * ledger (R12 T12 did this for the after-GC sentence). Never remove this guard to do it, and delete the
+     * ledger (the after-GC sentence was re-recorded this way). Never remove this guard to do it, and delete the
      * throwaway test afterwards.
      */
     @Test
@@ -70,7 +70,7 @@ class FactsAssemblyTest {
                 .assemble(inputs);
     }
 
-    // ------------------------------------------------------------------ same answer as before
+    // same answer as before
 
     @Test
     void sameDocumentAsToday() throws Exception {
@@ -223,7 +223,7 @@ class FactsAssemblyTest {
         return true;
     }
 
-    // ------------------------------------------------------------------ contributors
+    // contributors
 
     private record Contributor(String name, Set<String> paths, java.util.function.Consumer<FactsDocument.Writer> body)
             implements FactsContributor {

@@ -21,7 +21,7 @@
           "tab_params": null
         }
       ],
-      "summary": "Pregen running — Chunky or Distant Horizons is mid-run. For Chunky, run /chunky pause before you restart, then /chunky continue after. Distant Horizons has no pause command, so wait for its run to finish.",
+      "summary": "Pregen running. Chunky or Distant Horizons is mid-run. For Chunky, run /chunky pause before you restart, then /chunky continue after. Distant Horizons has no pause command, so wait for its run to finish.",
       "verdict": "wait"
     }
   },
@@ -30,7 +30,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

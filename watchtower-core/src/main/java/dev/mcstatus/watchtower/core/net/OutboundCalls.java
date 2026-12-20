@@ -47,7 +47,7 @@ public final class OutboundCalls {
 
     /**
      * Rulebook updates. The official host, plus the one in RULEBOOK_DEV_URL or INTEL_PACK_URL. On by default
-     * (maintainer, 12 Dec 2026); the scheduler waits for the setup wizard before the first fetch.
+     *; the scheduler waits for the setup wizard before the first fetch.
      */
     public static final OutboundCall RULEBOOK = new OutboundCall("rulebook",
             Set.of("djinnbanter.github.io"), List.of(ConfKeys.RULEBOOK_DEV_URL, ConfKeys.INTEL_PACK_URL),

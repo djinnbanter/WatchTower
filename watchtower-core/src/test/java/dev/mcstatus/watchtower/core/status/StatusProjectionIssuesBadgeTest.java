@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** Beta.4 task 1.3: the Issues badge no longer counts the crash-report pointer; the grade still does. */
+/** The Issues badge no longer counts the crash-report pointer; the grade still does. */
 class StatusProjectionIssuesBadgeTest {
 
     private static JsonObject open(String severity, String id) {

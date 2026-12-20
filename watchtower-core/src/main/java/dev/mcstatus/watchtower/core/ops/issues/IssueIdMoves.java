@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * R11: the old issue ids and the rule ids that replace them, in one place. The one-time carry
+ * The old issue ids and the rule ids that replace them, in one place. The one-time carry
  * ({@code IssueIdMigration}) and the conf mutes ({@code IssueSuppressionStore}) both read it.
  *
  * <p>A fixed old id maps to one rule id and a row key that equals it. An old id that carries a segment
@@ -361,7 +361,7 @@ public final class IssueIdMoves {
     }
 
     private static Optional<Move> family(String k) {
-        // LL2: the old advice id of the client-on-server hint is the known-issue rule now (the live row keys by mod).
+        // The old advice id of the client-on-server hint is the known-issue rule now (the live row keys by mod).
         if ("advice.mod.client-on-server".equalsIgnoreCase(k)) {
             return Optional.of(new Move("issue.known.client-on-server", "issue.known.client-on-server"));
         }

@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Ratchet for sprint 24b (metrics store seam). Callers must reach live history and performance
+ * Ratchet for the metrics store seam. Callers must reach live history and performance
  * rollups through a MetricsStore, not by parsing the rollup file or building the engine classes.
  * This scans main sources for text that does either.
  *
@@ -86,7 +86,7 @@ class MetricsStoreSeamArchitectureTest {
             "ReconcileWriters.",
             "MetricsStores.rollupsAt(");
 
-    // ---- tests -------------------------------------------------------------------------------
+    // tests
 
     @Test
     void movedFilesDoNotParseRollupsOrReachIntoTheService() throws IOException {
@@ -123,8 +123,8 @@ class MetricsStoreSeamArchitectureTest {
     }
 
     /**
-     * The ops-cache writers (core.ops.write) are public since R65 task 18. Only code inside core/ops may use them;
-     * everything else (live/, the tick, a job) goes through OpsCacheWriter or the ops store (T20 fix, review I1).
+     * The ops-cache writers (core.ops.write) are public. Only code inside core/ops may use them;
+     * everything else (live/, the tick, a job) goes through OpsCacheWriter or the ops store.
      */
     @Test
     void opsWritePackageIsUsedOnlyInsideCoreOps() throws IOException {
@@ -171,7 +171,7 @@ class MetricsStoreSeamArchitectureTest {
                 }
             }
         }
-        // The minute closes in LiveRollups and the counts refresh in LiveCensus, both on the tick (R65 task 19).
+        // The minute closes in LiveRollups and the counts refresh in LiveCensus, both on the tick.
         for (String moved : List.of(COMMON + "live/LiveRollups.java", COMMON + "live/LiveCensus.java")) {
             List<String> movedLines = lines(root().resolve(moved));
             for (int i = 0; i < movedLines.size(); i++) {
@@ -188,7 +188,7 @@ class MetricsStoreSeamArchitectureTest {
 
     /**
      * Words no live/ file may carry outside a job. The tick calls these classes, so a disk write here is a disk
-     * write on the server tick (R65 task 19 review I1).
+     * write on the server tick.
      */
     private static final List<String> LIVE_FILE_FORBIDDEN = List.of(
             "Files.",
@@ -344,7 +344,7 @@ class MetricsStoreSeamArchitectureTest {
         return code;
     }
 
-    // ---- cutScope itself (R65 T19 re-review M1): strings, chars and comments do not count, an open cut fails loudly
+    // cutScope itself: strings, chars and comments do not count, an open cut fails loudly
 
     private static final String SCRATCH_TAIL = "\nFiles.write(p, bytes);\n";
 
@@ -397,7 +397,7 @@ class MetricsStoreSeamArchitectureTest {
                 "unbindServer must call handle.unbind( after flushLive()");
     }
 
-    /** R51 T5e-2 (D29, D30): the live-metrics owner and the storage API read the handle, not the statics. */
+    /** The live-metrics owner and the storage API read the handle, not the statics. */
     @Test
     void movedFilesUseTheHandleNotTheStatics() throws IOException {
         List<String> bad = new ArrayList<>();
@@ -430,7 +430,7 @@ class MetricsStoreSeamArchitectureTest {
         return text.substring(start, end);
     }
 
-    // ---- rules -------------------------------------------------------------------------------
+    // rules
 
     /** Every violation for this file, as "path:line: text". */
     private static List<String> violationsFor(String rel, List<String> lines) {
@@ -455,7 +455,7 @@ class MetricsStoreSeamArchitectureTest {
         return out;
     }
 
-    // ---- plumbing ----------------------------------------------------------------------------
+    // plumbing
 
     /** Fails with a clear message when a listed path is missing, so a typo cannot weaken the guard. */
     private static void checkListsAreReal() {

@@ -122,7 +122,7 @@ The support pack is redacted. The disaster-recovery zip keeps player names, and 
 
 1. Open **Live** to see when it started.
 2. Open **Issues** for what WatchTower already flagged.
-3. Capture a Spark profile while it lags. See [[Using-Spark-with-Watchtower]].
+3. Capture a Spark profile while it lags. See [[Using-Spark-with-WatchTower]].
 
 ### Lag that comes and goes over days
 

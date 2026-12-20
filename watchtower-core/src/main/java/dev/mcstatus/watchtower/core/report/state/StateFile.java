@@ -193,7 +193,7 @@ public final class StateFile {
 
     public static void write(Path statePath, JsonObject state) throws IOException {
         synchronized (WatchtowerPathLocks.lockFor(statePath)) {
-            // The CLI and the server both write this file (D15).
+            // The CLI and the server both write this file.
             try (SafeFiles.Lock ignored = SafeFiles.lock(statePath, LOCK_WAIT)) {
                 writeUnlocked(statePath, state);
             }

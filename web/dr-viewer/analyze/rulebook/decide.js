@@ -1,5 +1,5 @@
 /**
- * One advice answer per family from one rulebook pass (R15b spec 5.7). The DR twin of AdviceRules.decideAll
+ * One advice answer per family from one rulebook pass. The DR twin of AdviceRules.decideAll
  * for a single book: the winner of a family is the first advice finding, in the runner's priority order, whose
  * result.data.family names it. A family no rule answers, a winner whose severity is present but not a schema word,
  * a missing book and a pass that throws all give fallback(family). A winner with no severity is accepted with

@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R15b task 7b (D1, D55): the "could not tell" line reads {@code text.brief.java_unknown}, bytes unchanged. */
+/** The "could not tell" line reads {@code text.brief.java_unknown}, bytes unchanged. */
 class DrCliLivenessWordsTest {
 
     private static final String ID = "text.brief.java_unknown";

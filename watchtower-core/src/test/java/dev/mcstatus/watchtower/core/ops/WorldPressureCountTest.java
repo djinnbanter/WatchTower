@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R11 task 13: the world-pressure counts are rule limits. A rule reads the dimension bags (items, living, share,
+ * The world-pressure counts are rule limits. A rule reads the dimension bags (items, living, share,
  * ratio, streaks) and one chunk write bag; the Java scan only counts the streaks. Each case seeds the ops cache
  * the scan writes and reads the rows the built-in rules raise.
  */
@@ -90,7 +90,7 @@ class WorldPressureCountTest {
         IssuesLiveRecord row = one(rows, CRIT_ITEM);
         assertEquals("critical", row.severity());
         assertEquals(CRIT_ITEM + ".minecraft-overworld", row.key());
-        assertEquals("Item storm in Overworld — 4,000 item entities in Overworld — 40% of entities there.",
+        assertEquals("Item storm in Overworld — 4,000 item entities in Overworld: 40% of entities there.",
                 row.message());
         assertEquals("WORLD_PRESSURE:item_storm:" + OVER, row.legacyKey(), "the old id, so a conf mute still reaches it");
     }
@@ -124,7 +124,7 @@ class WorldPressureCountTest {
         List<IssuesLiveRecord> rows = LiveRuleSupport.raise(cache);
         assertEquals(List.of(MOB), ids(rows));
         assertEquals("warning", one(rows, MOB).severity());
-        assertEquals("Mob spike in Overworld — 900 living entities in Overworld — total load is 2.0x the "
+        assertEquals("Mob spike in Overworld — 900 living entities in Overworld. Total load is 2.0x the "
                 + "quiet-hours normal.", one(rows, MOB).message());
     }
 
@@ -302,7 +302,7 @@ class WorldPressureCountTest {
         assertEquals(IssuesLiveSchema.STATUS_REVIEWED, row.status());
         assertEquals(carried.firstSeen(), row.firstSeen());
         assertEquals(LiveRuleSupport.NOW, row.lastSeen(), "the rule touched it on this pass");
-        assertEquals("Item storm in Overworld — 2,000 item entities in Overworld — 40% of entities there.",
+        assertEquals("Item storm in Overworld — 2,000 item entities in Overworld: 40% of entities there.",
                 row.message());
     }
 
@@ -316,7 +316,7 @@ class WorldPressureCountTest {
         try {
             IssuesLiveRecord row = one(
                     LiveRuleSupport.raise(itemCache(2000, 5000, 3, false, false, 0)), WARN_ITEM);
-            assertEquals("Item storm in Overworld — 2,000 item entities in Overworld — 40% of entities there.",
+            assertEquals("Item storm in Overworld — 2,000 item entities in Overworld: 40% of entities there.",
                     row.message());
             assertEquals(3, row.fixSteps().size());
         } finally {

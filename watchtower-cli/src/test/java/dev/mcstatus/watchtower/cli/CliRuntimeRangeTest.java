@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R15 T6 (D9, D18): with official updates on, the CLI's signature re-check must not undo the WatchTower range
+ * With official updates on, the CLI's signature re-check must not undo the WatchTower range
  * check. A signed copy that this WatchTower is outside the range of falls back to the built-in book, as on the
  * server.
  */

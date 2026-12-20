@@ -17,7 +17,7 @@ import dev.mcstatus.watchtower.core.rulebook.RuleFindingsSink;
 import dev.mcstatus.watchtower.core.rulebook.ServerScope;
 import java.util.List;
 
-/** The rule pass of the issue ledger and its held-back log. Moved out of IssueWriters without changes (MN1 B1 fix round 1). */
+/** The rule pass of the issue ledger and its held-back log. */
 public final class RulePassWriters {
 
     private RulePassWriters() {

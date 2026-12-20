@@ -34,7 +34,7 @@ const amp = read('fixtures/amp-live-history.json') as { _end: string; series: Re
 const NOW = Date.parse('2026-10-31T21:45:30Z');
 const base = { windowId: '1h' as const, customRange: null };
 
-// ---- the adapter: avg for the line, max as a band, raw points as before ----
+// the adapter: avg for the line, max as a band, raw points as before
 
 test('readPoint uses avg when the server bucketed, v when it did not, and keeps max only above the line', () => {
   assert.deepEqual(readPoint({ t: '2026-12-14T10:00:00Z', avg: 5, max: 9, v: 4 }), { ms: Date.parse('2026-12-14T10:00:00Z'), value: 5, max: 9 });
@@ -72,7 +72,7 @@ test('bucketed points: avg is the line, max rides along and the card says it has
   assert.ok(shaped.msptBand![1] > shaped.msptBand![0]);
 });
 
-// ---- time axis ----
+// time axis
 
 const liveAxis: TimeAxis = { spanMs: 3_600_000, live: true, fixed: null, dataEndMs: 1_000_000_000_000 };
 
@@ -149,7 +149,7 @@ test('bandPath is empty without peaks and a closed shape with them', () => {
   assert.ok(d.startsWith('M') && d.endsWith('Z'));
 });
 
-// ---- memo stability: an unrelated refetch redraws nothing ----
+// memo stability: an unrelated refetch redraws nothing
 
 test('memoLast returns the same result for the same inputs and a new one when an input changes', () => {
   let calls = 0;
@@ -182,7 +182,7 @@ test('the same inputs a second apart build the same view, because the view reads
   assert.deepEqual(a, b);
 });
 
-// ---- the Disk slot (A4) ----
+// the Disk slot
 
 const noActivity = (() => {
   const l = JSON.parse(JSON.stringify(live)) as WireLive & { disk_write_latency_ms?: number };
@@ -241,7 +241,7 @@ test('latency alone, with no device and no space numbers, is still shown', () =>
   assert.match(v.hostCards[0]!.keyNote ?? '', /writes take 3\.1 ms/);
 });
 
-// ---- the mock states ----
+// the mock states
 
 function call(url: string, referer: string) {
   const out = { status: 0, body: '' };
@@ -292,7 +292,7 @@ test('?history=amp serves 10 s and 30 s buckets with avg and max, ending now', a
   assert.equal(s.bucket_sec, 10);
 });
 
-// ---- the card chart draws from time, not from position (server render, no browser needed) ----
+// the card chart draws from time, not from position (server render, no browser needed)
 
 test('CardChart draws a line, a faint band and round-time labels from bucketed history', async () => {
   const { createElement } = await import('react');

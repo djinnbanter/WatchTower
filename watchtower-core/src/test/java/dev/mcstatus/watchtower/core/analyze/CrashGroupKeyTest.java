@@ -11,7 +11,7 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** R10 Task 4: the group key follows the rule id, the label follows the title, and rows carry {@code rule_id} only. */
+/** The group key follows the rule id, the label follows the title, and rows carry {@code rule_id} only. */
 class CrashGroupKeyTest {
 
     private static final String NPE = "java.lang.NullPointerException: boom";

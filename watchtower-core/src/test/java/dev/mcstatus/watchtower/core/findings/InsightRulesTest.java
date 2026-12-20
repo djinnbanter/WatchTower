@@ -264,7 +264,7 @@ class InsightRulesTest {
     }
 
     /**
-     * Guard for the report seam (R15b spec 5.2): an insight rule that ran and did not fire still gives its id the
+     * Guard for the report seam: an insight rule that ran and did not fire still gives its id the
      * frozen card answer. Only the report kind reads "ran" as an answer.
      */
     @Test
@@ -283,7 +283,7 @@ class InsightRulesTest {
     }
 
     /**
-     * R15b spec 5.9 hide path: an installed or official insight rule that wins with {@code severity: none} answers
+     * An installed or official insight rule that wins with {@code severity: none} answers
      * "no card" ({@link AdviceDecision#none()}) instead of the frozen card. It also beats a built-in rule that fires.
      */
     @Test
@@ -305,7 +305,7 @@ class InsightRulesTest {
                 .get("insight.lag.a"));
     }
 
-    /** A built-in rule with {@code severity: none} never hides a card: the frozen answer stays, as before R15b. */
+    /** A built-in rule with {@code severity: none} never hides a card: the frozen answer stays. */
     @Test
     void builtinNeverHides() throws Exception {
         RulebookService builtin = book(Source.BUILTIN, "insight.lag.a", "50", "none");
@@ -350,7 +350,7 @@ class InsightRulesTest {
     }
 
     /**
-     * R15b spec 5.9 server scope (D19: the scope rides on the bag, callers pass the meta in). An installed rule
+     * The scope rides on the bag, callers pass the meta in). An installed rule
      * narrowed to one Minecraft version and loader answers on that server.
      */
     @Test

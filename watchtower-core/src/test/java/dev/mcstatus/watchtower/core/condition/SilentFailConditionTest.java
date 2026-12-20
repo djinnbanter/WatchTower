@@ -41,7 +41,7 @@ class SilentFailConditionTest {
                     .filter(r -> r.normalizedKey().startsWith("ISSUE.SCRIPT.KUBEJS"))
                     .findFirst()
                     .orElseThrow();
-            assertEquals("KubeJS script error — `kubejs/server_scripts/machines.js:42`", kubejs.message());
+            assertEquals("KubeJS script error: `kubejs/server_scripts/machines.js:42`", kubejs.message());
             assertTrue(rows(cache, false).isEmpty());
         } finally {
             IntelligencePackCatalog.clearActive();

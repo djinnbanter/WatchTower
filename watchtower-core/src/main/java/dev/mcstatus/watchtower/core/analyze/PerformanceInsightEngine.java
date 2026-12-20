@@ -71,7 +71,7 @@ public final class PerformanceInsightEngine {
 
     /**
      * Same, with the running server's {@code meta} ({@link ServerScope#fromMeta}): the insight rules see the
-     * server's Minecraft version and loader, so a rule's {@code applies_to} is matched against them (R15b 5.9).
+     * server's Minecraft version and loader, so a rule's {@code applies_to} is matched against them.
      */
     public static JsonObject analyze(
             List<JsonObject> rows, String window, double msptWarn, double tpsWarn, Instant now,
@@ -581,7 +581,7 @@ public final class PerformanceInsightEngine {
         return idle;
     }
 
-    // ------------------------------------------------------------------ the five list cards (R14 T9)
+    // The five list cards
 
     private static final String CARD_STICKY = "insight.lag.sticky";
     private static final String CARD_BUSY = "insight.hours.busy";
@@ -723,7 +723,7 @@ public final class PerformanceInsightEngine {
         return idleMspt >= 0 && busyMspt >= 0 ? new double[] {idleMspt, busyMspt} : null;
     }
 
-    /** Today's answer for one list card, frozen: exists or not, and how severe. Goes with the Java audit (R15). */
+    /** Today's answer for one list card, frozen: exists or not, and how severe. Goes with the Java audit. */
     public static AdviceDecision frozen(String id, JsonObject busyQuiet, JsonArray playerBins, long idleOutliers,
                                         JsonArray stickyLag) {
         boolean exists = switch (id) {
@@ -1142,7 +1142,7 @@ public final class PerformanceInsightEngine {
             return s;
         }
         // Only rows with a heap reading count, for the span and for the floor: a server whose rollups carry no JVM
-        // numbers has no heap history (RC A6).
+        // numbers has no heap history.
         List<JsonObject> heap = sorted.stream().filter(PerformanceInsightEngine::hasHeapReading).toList();
         long heapRows = heap.size();
         double spanDays = heap.isEmpty() ? 0
@@ -1179,7 +1179,7 @@ public final class PerformanceInsightEngine {
             return in;
         }
         // The verdict reads the heap after collections. The RAM stats keep the before-GC p95 for sizing, but
-        // it is not used here: with no after-GC number the heap is missing, not guessed (spec 9.2, Q2).
+        // it is not used here: with no after-GC number the heap is missing, not guessed.
         if (ramStats.has("heap_after_gc_pct_p95")) {
             in.addProperty("heap_pressure_pct", ramStats.get("heap_after_gc_pct_p95").getAsDouble());
             in.addProperty("sustained_heap_pressure", true);
@@ -1254,7 +1254,7 @@ public final class PerformanceInsightEngine {
         return out;
     }
 
-    // ------------------------------------------------------------------ the correlation cards (R14 T10)
+    // The correlation cards
 
     private static final String CORR_OUTLIERS_UP = "insight.lag.outliers-up";
     private static final String CORR_MSPT_TREND = "insight.lag.mspt-trend";
@@ -1319,7 +1319,7 @@ public final class PerformanceInsightEngine {
     /**
      * Puts the correlation facts in {@code b}. A number that is not there is left out, so a rule never reads a
      * guess. {@code count} (how many cards pass 1 made) is put only for pass 2. The idle count is the full count of
-     * slow idle minutes (R14 Q1).
+     * slow idle minutes.
      */
     public static void putCorrelationFacts(Facts.Builder b, JsonObject busyQuiet, JsonArray stickyLag,
                                            JsonObject periodCompare, long idleOutliers, Integer count) {
@@ -1363,7 +1363,7 @@ public final class PerformanceInsightEngine {
 
     /**
      * Today's answer for one correlation card, frozen: exists or not, and how severe. {@code count} is how many
-     * cards pass 1 made; only the busy-hour card reads it. Goes with the Java audit (R15).
+     * cards pass 1 made; only the busy-hour card reads it. Goes with the Java audit.
      */
     public static AdviceDecision frozenCorrelation(String id, JsonObject busyQuiet, JsonArray stickyLag,
                                                    JsonObject periodCompare, long idleOutliers, int count) {
@@ -1456,7 +1456,7 @@ public final class PerformanceInsightEngine {
      * independent cards, then the number of cards made so far is published and pass 2 answers the busy-hour card.
      * Java keeps the words, the order (outliers up, MSPT trend, idle lag, sticky sessions, busy hour) and the cap of
      * six, which real input cannot reach (at most five cards are built here). {@code idleOutliers} is the full count
-     * of slow idle minutes (R14 Q1), not the 20 kept as examples.
+     * of slow idle minutes, not the 20 kept as examples.
      */
     static JsonArray buildCorrelations(
             JsonObject busyQuiet,

@@ -24,7 +24,7 @@ const settings = (over: Record<string, unknown> = {}) => ({ spark_mod_loaded: tr
 
 const finished = { saved: true, state: { completed: true, completedAt: 1000 } } as WireOnboardingWizard;
 
-// ---------- steps ----------
+// steps
 test('STEPS: the board order, minutes and the two optional steps', () => {
   assert.deepEqual(STEPS.map((s) => s.id), ['welcome', 'look', 'history', 'connections', 'first-check', 'backups', 'two-step', 'review']);
   assert.deepEqual(STEPS.filter((s) => s.optional).map((s) => s.id), ['backups', 'two-step']);
@@ -40,7 +40,7 @@ test('minutesLeft goes down as the steps go and is zero when done', () => {
   assert.equal(minutesLeft(99), 0);
 });
 
-// ---------- boot check ----------
+// boot check
 test('shouldOpenSetup: owner with an unfinished or missing record opens, a finished one does not', () => {
   assert.equal(shouldOpenSetup('owner', { saved: false }, false, { open: false }).open, true);
   assert.equal(shouldOpenSetup('owner', { saved: true, state: { completed: false } }, false, { open: false }).open, true);
@@ -73,7 +73,7 @@ test('shouldOpenSetup: a failed read opens the desk, and waiting for the read op
   assert.equal(shouldOpenSetup('owner', undefined, true, { open: true }).open, true);
 });
 
-// ---------- the record ----------
+// the record
 test('resumeStep: a saved step, an unknown step, no record', () => {
   assert.equal(resumeStep({ stepId: 'backups' }), 'backups');
   assert.equal(resumeStep({ stepId: 'map-tour' }), 'welcome');
@@ -132,7 +132,7 @@ test('relaunch clears the saved setup and says what that pauses', () => {
   assert.match(RELAUNCH_NOTE, /rulebook/i);
 });
 
-// ---------- connections ----------
+// connections
 test('connectionRows: one row per conf key, rulebook ticked from the server, the rest off', () => {
   const rows = connectionRows(outbound(), settings(), 'owner');
   const keys = rows.map((r) => r.key);
@@ -242,7 +242,7 @@ test('connectionChanges: a non-owner never sends anything', () => {
   assert.equal(connectionChanges(rows, { RULEBOOK_UPDATES: false, MODRINTH_LOOKUP: true }, formFromSettings(settings())), null);
 });
 
-// ---------- history and storage ----------
+// history and storage
 test('historyBody clamps the days to 1 to 30 and writes lookbackHours only', () => {
   assert.deepEqual(historyBody(7), { lookbackHours: 168 });
   assert.deepEqual(historyBody(1), { lookbackHours: 24 });
@@ -266,7 +266,7 @@ test('engineChoice: only the owner can pick SQLite, and only when the server can
   assert.equal(engineChoice(undefined, 'owner').canPickSqlite, false);
 });
 
-// ---------- the first check ----------
+// the first check
 const T0 = 1_000_000;
 const run = (events: Parameters<typeof discoveryReducer>[1][]): DiscoveryState => events.reduce(discoveryReducer, { phase: 'idle' } as DiscoveryState);
 const running = (stage: string): WireOnboardingDiscoveryStatus => ({ running: true, stage });
@@ -341,7 +341,7 @@ test('discovery: try again after a failure, and nothing starts while running', (
   assert.deepEqual(discoveryReducer(live, { type: 'reset' }), { phase: 'idle' });
 });
 
-// ---------- backups (M3: only what 1.0.0 has) ----------
+// backups (only what 1.0.0 has)
 test('backupBodies: the v2 bodies for folder, none, and a script', () => {
   assert.deepEqual(backupBodies.folder('  backups/main '), { dirs: { dirs: ['backups/main'] }, external: { trackingEnabled: true, trackingMode: 'off' } });
   assert.equal(backupBodies.folder('   '), null);
@@ -358,7 +358,7 @@ test('the setup module offers no host panel, OneDrive, Dropbox, Azure or Google 
   }
 });
 
-// ---------- gates ----------
+// gates
 const gate = (over: Record<string, unknown> = {}) => ({
   discovery: { phase: 'idle' } as DiscoveryState, connectionsReady: true,
   backup: { chosen: false, saved: false, busy: false }, tfa: { on: false, codesSaved: false }, ...over,
@@ -380,7 +380,7 @@ test('nextBlockedReason: the board reason lines, and none when the step can go o
   assert.equal(nextBlockedReason('connections', gate()), '');
 });
 
-// ---------- welcome, port, review ----------
+// welcome, port, review
 test('welcomeFacts: five facts from three reads, with fallbacks', () => {
   const f = welcomeFacts({ running_mod_count: 146 } as never, { minecraft: '1.21.1', loader: 'NeoForge', loader_version: '21.1.233', java: '21' } as never, { hostname: 'box' } as never);
   assert.deepEqual(f, [
@@ -443,7 +443,7 @@ test('reviewRows: the board empty texts and Later tags', () => {
   assert.equal(reviewRows({}, choices({ sparkAuto: true })).at(4)!.v, 'Spark profiles on, taken when lag lasts');
 });
 
-// ---------- copy hygiene ----------
+// copy hygiene
 test('setupCopy and setupView have no em or en dashes', () => {
   for (const f of ['setupCopy.ts', 'setupView.ts']) {
     const src = readFileSync(new URL(`../src/pages/setup/${f}`, import.meta.url), 'utf8');

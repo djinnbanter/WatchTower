@@ -5,7 +5,7 @@
     "result": [
       {
         "band": "6–10",
-        "detail": "Memory pressure (heap 50%, RAM 92%) — lower view-distance. Swap 30% in use — cut distances more aggressively. Suggested view-distance=4 (band 6–10).",
+        "detail": "Memory pressure (heap 50%, RAM 92%). Lower view-distance. Swap 30% in use. Cut distances more aggressively. Suggested view-distance=4 (band 6–10).",
         "drivers": [
           "ram",
           "swap",
@@ -19,7 +19,7 @@
       },
       {
         "band": "4–8",
-        "detail": "Memory pressure (heap 50%, RAM 92%) — lower view-distance. Swap 30% in use — cut distances more aggressively. Suggested simulation-distance=3 (band 4–8). Keep sim ≤ view.",
+        "detail": "Memory pressure (heap 50%, RAM 92%). Lower view-distance. Swap 30% in use. Cut distances more aggressively. Suggested simulation-distance=3 (band 4–8). Keep sim ≤ view.",
         "drivers": [
           "ram",
           "swap",
@@ -38,7 +38,7 @@
   "limits": {},
   "normalised": [],
   "now": null,
-  "recorded_at_commit": "58f2db72",
+  "recorded_at_commit": "6b9f58ce",
   "schema": "rulebook-golden-v1",
   "zone": "UTC"
 }

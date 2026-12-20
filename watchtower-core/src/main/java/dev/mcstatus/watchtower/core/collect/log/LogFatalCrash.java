@@ -1190,7 +1190,7 @@ public final class LogFatalCrash {
     /**
      * The entry a server stopped on: a stop line, its exception on the next line, and proof that it stopped (a crash
      * report announcement or saved line later, or the log ends with the whole entry). {@code noDone}: the boot never
-     * reached Done, so a later "Stopping server" line of the server also proves it (LL5 Patch 12).
+     * reached Done, so a later "Stopping server" line of the server also proves it.
      */
     private int[] stopEntry(List<String> lines, boolean noDone) {
         for (int i = 0; i + 1 < lines.size(); i++) {

@@ -219,7 +219,7 @@ class ModMutateRunnerTest {
     }
 
     /**
-     * R62 T18: every write the runner makes to a job goes through the job's own lock, so a reader that holds that
+     * Every write the runner makes to a job goes through the job's own lock, so a reader that holds that
      * lock (the HTTP snapshot does) never sees a change half made. The test holds the lock mid-batch: the runner's
      * next step write must wait for it. On the old code the runner wrote its fields directly and moved on.
      */
@@ -363,7 +363,7 @@ class ModMutateRunnerTest {
 
         assertEquals(ModMutateJob.STATE_DONE, job.state, job.error);
         assertNotNull(job.snapshot().backup_id, "the done state and the backup id arrive in one step");
-        assertTrue(audit.recent(20).stream().noneMatch(e -> "mod_restore".equals(e.event())), "R52 ruling: no mod_restore row");
+        assertTrue(audit.recent(20).stream().noneMatch(e -> "mod_restore".equals(e.event())), "a restore writes no mod_restore row");
         var row = audit.recent(20).stream().filter(e -> "mod_change_done".equals(e.event())).findFirst().orElseThrow();
         assertEquals("ok", row.result());
         assertEquals("owner", row.actor());
@@ -386,7 +386,7 @@ class ModMutateRunnerTest {
         ModMutateRunner.continueAfterBegin(new FakeServer(serverDir), state, job).get(30, TimeUnit.SECONDS);
 
         assertEquals(ModMutateJob.STATE_FAILED, job.state);
-        assertTrue(audit.recent(20).stream().noneMatch(e -> "mod_restore".equals(e.event())), "R52 ruling: no mod_restore row");
+        assertTrue(audit.recent(20).stream().noneMatch(e -> "mod_restore".equals(e.event())), "a restore writes no mod_restore row");
         var row = audit.recent(20).stream().filter(e -> "mod_change_failed".equals(e.event())).findFirst().orElseThrow();
         assertEquals("failed", row.result());
         assertEquals(job.id, row.target());
@@ -590,7 +590,7 @@ class ModMutateRunnerTest {
         }
     }
 
-    // ---- R13 T2 (D14, Q3): the Minecraft version in the Modrinth version-list URL ----
+    // The Minecraft version in the Modrinth version-list URL
 
     private String versionListUrl(Path serverDir) throws Exception {
         List<String> urls = new ArrayList<>();
@@ -678,7 +678,7 @@ class ModMutateRunnerTest {
         assertFalse(urls.get(0).contains("cdn.modrinth.com") || urls.get(0).endsWith(".jar"), urls.get(0));
     }
 
-    // ---- beta.6: a swap or install refuses a version built for another loader or Minecraft version ----
+    // A swap or install refuses a version built for another loader or Minecraft version
 
     private ModMutateJob swapTo(Path serverDir, String loadersJson, String gameVersionsJson, List<String> downloads)
             throws Exception {
@@ -806,7 +806,7 @@ class ModMutateRunnerTest {
         assertEquals("old-bytes", Files.readString(serverDir.resolve("mods").resolve("foo-1.0.jar")));
     }
 
-    // ---- beta.6 A2: every version, for the Versions table ----
+    // Every version, for the Versions table
 
     @Test
     void allVersionsAskWithNoFiltersAndComeNewestFirst() throws Exception {
@@ -841,7 +841,7 @@ class ModMutateRunnerTest {
         assertTrue(all.truncated());
     }
 
-    // ---- Stage 1 (1.1): Pre-swap requirements check and S2 library suggestion ----
+    // Pre-swap requirements check and library suggestion
 
     private static byte[] modJarWithToml(String toml) throws java.io.IOException {
         java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
@@ -942,7 +942,7 @@ class ModMutateRunnerTest {
         Files.write(mods.resolve("woodworks-4.0.0.jar"),
                 modJarWithToml(modToml("woodworks", "Woodworks", "4.0.0", "")));
 
-        // Seed ops-cache so ModMutateRunner can look up moonlight's Modrinth project_id for S2
+        // Seed ops-cache so ModMutateRunner can look up moonlight's Modrinth project_id for the library suggestion
         Files.writeString(dev.mcstatus.watchtower.core.WatchtowerFiles.opsCache(serverDir), """
                 {
                   "modrinth_scan": {
@@ -1032,7 +1032,7 @@ class ModMutateRunnerTest {
         assertEquals("1.21.1-3.9.0", mlAdd.version_number);
         assertNotNull(mlAdd.impact_fingerprint);
         assertFalse(mlAdd.impact_fingerprint.isBlank());
-        // Verify S2 fingerprint passes ModMutateHttp.batchRefusal
+        // Verify the fingerprint passes ModMutateHttp.batchRefusal
         ModMutateJob.Step mlStep = makeStep("moonlight", mlAdd.jar_basename, mlAdd.project_id, mlAdd.version_id, null);
         com.google.gson.JsonObject retryBody = new com.google.gson.JsonObject();
         com.google.gson.JsonArray fps = new com.google.gson.JsonArray();

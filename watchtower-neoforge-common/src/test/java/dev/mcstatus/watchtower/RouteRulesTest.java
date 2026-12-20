@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 
-/** R65 T1: the route row carries the role and the right; the handlers do not repeat them. */
+/** The route row carries the role and the right; the handlers do not repeat them. */
 class RouteRulesTest {
 
     @TempDir

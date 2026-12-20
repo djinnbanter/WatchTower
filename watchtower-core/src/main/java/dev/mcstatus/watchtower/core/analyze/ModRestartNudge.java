@@ -76,7 +76,7 @@ public final class ModRestartNudge {
         }
         JsonObject meta = new JsonObject();
         meta.addProperty("active", !jars.isEmpty());
-        meta.addProperty("message", "Mod jars changed — restart when ready");
+        meta.addProperty("message", "Mod jars changed. Restart when ready");
         JsonArray arr = new JsonArray();
         for (String j : jars) {
             arr.add(j);

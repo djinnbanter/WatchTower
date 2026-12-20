@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 public interface ServerContext {
     Path serverDirectory();
 
-    /** The storage handle for this server's directory (D27): engine kind, health and the live metrics view. */
+    /** The storage handle for this server's directory: engine kind, health and the live metrics view. */
     default dev.mcstatus.watchtower.core.storage.StorageHandle storage() {
         return dev.mcstatus.watchtower.WatchtowerStorage.handle(serverDirectory());
     }
@@ -25,7 +25,7 @@ public interface ServerContext {
      */
     boolean runSparkCommand(SparkCommand cmd);
 
-    /** What Spark did with a command WatchTower sent (D15). */
+    /** What Spark did with a command WatchTower sent. */
     enum SparkOutcome { STARTED, ALREADY_RUNNING, FAILED }
 
     /**

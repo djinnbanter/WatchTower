@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** R37 tasks 4 and 5 in the store: sign-in code limits and the two-step 2FA setup, on an injected clock. */
+/** Sign-in code limits and the two-step 2FA setup, on an injected clock. */
 class DashboardAuthStoreTotpTest {
 
     private static final long T0 = 1_700_000_010L;
@@ -43,7 +43,7 @@ class DashboardAuthStoreTotpTest {
         return gen.generate(secret, atSeconds / 30);
     }
 
-    /** Turns 2FA on at T0 and returns the secret and the recovery codes. */
+    /** Turns 2FA on at the start time and returns the secret and the recovery codes. */
     private record Enabled(String secret, RecoveryCodeService.GeneratedCodes recovery) {
     }
 

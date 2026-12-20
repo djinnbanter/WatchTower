@@ -132,7 +132,7 @@ test('scanLogs carries the hits and the client_noise entry comes from them', asy
   assert.deepEqual(noise.by_category, { client_on_server: 1 });
 });
 
-// MN1 task 6: a row names a mod only when it is installed; a stack frame names the mod of a client-class line.
+// A row names a mod only when it is installed; a stack frame names the mod of a client-class line.
 const FRAMEWORK_FRAME = '\tat net.neoforged.fml.loading.Something.load(Something.java:1)';
 const HUD_FRAME = '\tat com.examplemod.client.Hud.<clinit>(Hud.java:3)';
 const TRANSFORMER_FRAME = '\tat TRANSFORMER/examplemod@1.0/com.examplemod.client.Hud.<clinit>(Hud.java:3)';
@@ -153,7 +153,7 @@ test('clientOnServerNamesModFromFrame', () => {
   assert.equal(hits[0].mod, 'examplemod');
 });
 
-// Fix round 1 item 4: a frame that points at no installed mod makes no row that did not exist before frames were read.
+// A frame that points at no installed mod makes no row that did not exist before frames were read.
 test('frameModNotInstalledGivesNoRow', () => {
   const hits = runInstalled(new Set(['othermod']), [CLIENT_LINE, FRAMEWORK_FRAME, HUD_FRAME]);
   assert.equal(hits.length, 0);
@@ -189,7 +189,7 @@ test('frameAfterTheWindowNamesNoMod', () => {
   assert.equal(runInstalled(new Set(['examplemod']), lines).length, 0);
 });
 
-// Fix round 1 item 8: prose that says "at" before a word and a bracket is not a stack frame.
+// Prose that says "at" before a word and a bracket is not a stack frame.
 test('proseWithAtIsNotAFrame', () => {
   useKnownIssues(book.lists);
   const prose = '[29Nov2026 12:00:02.000] [main/ERROR]: failed at com.examplemod.Thing.run( for reasons';
@@ -224,7 +224,7 @@ test('frameWithTwoInstalledModsNamesNone', () => {
   assert.equal(near.mod, null);
 });
 
-// Fix round 3 N1: a [HH:MM:SS] [thread/LEVEL] line starts a record too.
+// A [HH:MM:SS] [thread/LEVEL] line starts a record too.
 test('timeOnlyRecordEndsTheWait', () => {
   const hits = runInstalled(new Set(['othermod']), [CLIENT_LINE,
     '[12:00:05] [main/ERROR]: other',
@@ -282,7 +282,7 @@ test('reflection getDeclaredMethods stops client-on-server before lithium and ca
   assert.equal(cableHits.some((h) => h.id === 'handler-error' && h.mod === 'cable_facades'), true);
 });
 
-// Batch B (B11): list rows that used to false-hit. The same lines are checked in Java LogKnownIssuesTest.
+// List rows that used to false-hit. The same lines are checked in Java LogKnownIssuesTest.
 function rowOf(list, prefix) {
   const row = (book.lists[list] || []).find((i) => i.startsWith(prefix));
   assert.ok(row, `${list} has no row ${prefix}`);

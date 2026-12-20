@@ -29,7 +29,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * R44 final fix round: the one-time key carry followed by real live passes. A reviewed row the carry renamed stays
+ * The one-time key carry followed by real live passes. A reviewed row the carry renamed stays
  * reviewed when the detector sends it again, and a stale ranked mod peek raises no second row next to the renamed
  * one before the next log scan rebuilds the peek.
  */
@@ -158,7 +158,7 @@ class IssueKeyCarryLivePassTest {
             live.add(obj("{\"id\":\"MOD-sable-1\",\"key\":\"MOD-sable-1\",\"status\":\"open\",\"window\":\"live\","
                     + "\"severity\":\"warning\",\"evidence_fingerprint\":\"mod:MOD-sable-1\"}"));
             save.document().add("issues_live", live);
-            // The pre-R44 peek: ranked ids, kept until a log scan with new data rebuilds it.
+            // The earlier peek: ranked ids, kept until a log scan with new data rebuilds it.
             save.document().add("mod_issues", modPeek("MOD-create-0", "MOD-sable-1", "MOD-ae2-2"));
         });
         assertFalse(IssueKeyMigration.apply(e.state(), e.ops()).failed());

@@ -374,7 +374,7 @@ class RulebookSchemaTest {
         assertTrue(d.stream().anyMatch(x -> x.message().contains("priority must be")), d.toString());
     }
 
-    // ---- Rule ----
+    // Rule
 
     @Test
     void ruleAccessorsArePublic() throws Exception {
@@ -414,7 +414,7 @@ class RulebookSchemaTest {
         assertEquals(3, RulebookSchema.levenshtein("kitten", "sitting"));
     }
 
-    // ---- review fixes (task 4) ----
+    // review fixes (task 4)
 
     private static Node deepChain(int depth, boolean sequences) {
         Node n = new org.yaml.snakeyaml.nodes.ScalarNode(org.yaml.snakeyaml.nodes.Tag.STR, "leaf", null, null,

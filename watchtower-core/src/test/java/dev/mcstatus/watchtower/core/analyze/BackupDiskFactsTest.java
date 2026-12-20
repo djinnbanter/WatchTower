@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** B22: where the disk space goes. The mount label, a backup folder inside the server folder, backup size. */
+/** Where the disk space goes. The mount label, a backup folder inside the server folder, backup size. */
 class BackupDiskFactsTest {
 
     @Test

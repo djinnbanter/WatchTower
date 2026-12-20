@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Every state-changing dashboard route goes through the same-site gate (spec 3.9, 3.10). R42 moved the gate into
+ * Every state-changing dashboard route goes through the same-site gate. The gate now lives in
  * {@code RequestPolicy}, so this reads the live route table, not the old lambda list in the server class.
  */
 class DashboardWriteGateSourceTest {
@@ -200,7 +200,7 @@ class DashboardWriteGateSourceTest {
         }
     }
 
-    /** R65 T1: the row holds the admin rule; the handler no longer repeats it. */
+    /** The row holds the admin rule; the handler no longer repeats it. */
     @Test
     void supportBundleAndLogsContentNeedAdminOrOwner() throws Exception {
         String logs = read("http/routes/LogsRoutes.java");

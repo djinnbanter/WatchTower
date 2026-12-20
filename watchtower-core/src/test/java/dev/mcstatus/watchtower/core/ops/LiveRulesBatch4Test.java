@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** R11 T11: external kill, script, world risk and join are built-in rules, and the old Java raisers are gone. */
+/** External kill, script, world risk and join are built-in rules, and the old Java raisers are gone. */
 class LiveRulesBatch4Test {
 
     @TempDir
@@ -66,7 +66,7 @@ class LiveRulesBatch4Test {
         return "issue.join." + idKind + "." + IssueKeyMoves.joinKey(kind, List.of(mods)).split("\\|")[1];
     }
 
-    // ------------------------------------------------------------------ external kill
+    // external kill
 
     @Test
     void oomRowUsesTheCacheLabelAndHints() {
@@ -138,12 +138,12 @@ class LiveRulesBatch4Test {
         assertEquals("open", one(rows, "issue.external.oom").status());
     }
 
-    // ------------------------------------------------------------------ scripts
+    // scripts
 
     @Test
     void scriptRowWordsStepsAndKey() {
         IssuesLiveRecord row = one(raise(cache(KUBE)), "issue.script.kubejs.kubejs-server-scripts-a-js-12");
-        assertEquals("KubeJS script error — `kubejs/server_scripts/a.js:12`", row.message());
+        assertEquals("KubeJS script error: `kubejs/server_scripts/a.js:12`", row.message());
         assertEquals("warning", row.severity());
         assertEquals(SilentFailSignatures.fixStepsFor("kubejs"), row.fixSteps());
         assertEquals("issue.script.kubejs", row.evidenceFingerprint());
@@ -160,7 +160,7 @@ class LiveRulesBatch4Test {
         }
     }
 
-    /** B1: the same log lines are in the one data-files row, so this kind raises no row of its own. */
+    /** The same log lines are in the one data-files row, so this kind raises no row of its own. */
     @Test
     void datapackRegistryRaisesNoRow() {
         assertTrue(raise(cache("{\"silent_fails\":{\"entries\":[{\"kind\":\"datapack_registry\","
@@ -183,7 +183,7 @@ class LiveRulesBatch4Test {
         assertEquals("info", row.severity());
     }
 
-    /** A17: 40 entries with repeats. The old raiser stopped at 30 entries; the rules stop at 30 distinct rows. */
+    /** 40 entries with repeats. The old raiser stopped at 30 entries; the rules stop at 30 distinct rows. */
     @Test
     void scriptRowsAreDedupedBeforeTheCap() {
         StringBuilder sb = new StringBuilder();
@@ -195,7 +195,7 @@ class LiveRulesBatch4Test {
         assertEquals(30, rows.stream().map(IssuesLiveRecord::id).distinct().count());
     }
 
-    // ------------------------------------------------------------------ world risk
+    // world risk
 
     @Test
     void riskRowWordsStepsAndKey() {
@@ -224,7 +224,7 @@ class LiveRulesBatch4Test {
                 + "\"world_risk\":{\"level\":\"low\"}}]}}")).isEmpty());
     }
 
-    /** A17: 30 mods with repeats, the cap is 20 distinct rows. */
+    /** 30 mods with repeats, the cap is 20 distinct rows. */
     @Test
     void riskRowsAreDedupedBeforeTheCap() {
         StringBuilder sb = new StringBuilder();
@@ -237,14 +237,14 @@ class LiveRulesBatch4Test {
         assertEquals(20, rows.stream().map(IssuesLiveRecord::id).distinct().count());
     }
 
-    // ------------------------------------------------------------------ join
+    // join
 
     @Test
     void missingModIsWarning() {
         IssuesLiveRecord row = one(raise(join(entry("missing_mod", "Steve", "create", "create", "", ""))),
                 joinId("missing-mod", "missing_mod", "create"));
         assertEquals("warning", row.severity());
-        assertEquals("Steve can't join — create (missing mods)", row.message());
+        assertEquals("Steve can't join: create (missing mods)", row.message());
         assertEquals(List.of("Steve"), row.players());
     }
 
@@ -253,7 +253,7 @@ class LiveRulesBatch4Test {
         IssuesLiveRecord row = one(raise(join(entry("wrong_version", "Alex", "jei", "", "jei", ""))),
                 joinId("wrong-version", "wrong_version", "jei"));
         assertEquals("warning", row.severity());
-        assertEquals("Alex can't join — jei (wrong mod versions)", row.message());
+        assertEquals("Alex can't join: jei (wrong mod versions)", row.message());
     }
 
     @Test
@@ -261,7 +261,7 @@ class LiveRulesBatch4Test {
         IssuesLiveRecord row = one(raise(join(entry("missing_mod", "Alex", "xaeros", "", "", "xaeros"))),
                 joinId("missing-mod", "missing_mod", "xaeros"));
         assertEquals("info", row.severity());
-        assertEquals("Alex can't join — xaeros (missing mods)", row.message());
+        assertEquals("Alex can't join: xaeros (missing mods)", row.message());
     }
 
     @Test
@@ -277,11 +277,11 @@ class LiveRulesBatch4Test {
         String a = entry("mismatched_channel", "Steve", "a,b", "a,b", "", "");
         String b = entry("mismatched_channel", "Alex", "a,b", "a,b", "", "");
         String c = entry("mismatched_channel", "Kim", "a,b", "a,b", "", "");
-        assertEquals("Join rejected — a, b (mismatched channels)", messageOf(
+        assertEquals("Join rejected: a, b (mismatched channels)", messageOf(
                 "{\"key\":\"mismatched_channel||a,b\",\"kind\":\"mismatched_channel\",\"missing\":"
                         + modList("a,b") + "}"));
-        assertEquals("Steve and 1 other can't join — a, b (mismatched channels)", messageOf(a, b));
-        assertEquals("Steve and 2 others can't join — a, b (mismatched channels)", messageOf(a, b, c));
+        assertEquals("Steve and 1 other can't join: a, b (mismatched channels)", messageOf(a, b));
+        assertEquals("Steve and 2 others can't join: a, b (mismatched channels)", messageOf(a, b, c));
         assertEquals(List.of("Steve", "Alex", "Kim"), raise(join(a, b, c)).getFirst().players());
     }
 
@@ -297,7 +297,7 @@ class LiveRulesBatch4Test {
         }
         IssuesLiveRecord row = raise(join(es.toArray(new String[0]))).getFirst();
         assertEquals(20, row.players().size());
-        assertEquals("p0 and 24 others can't join — a (missing mods)", row.message());
+        assertEquals("p0 and 24 others can't join: a (missing mods)", row.message());
     }
 
     @Test
@@ -322,14 +322,14 @@ class LiveRulesBatch4Test {
         IssuesLiveRecord row = raise(cache("{\"join_clinic\":{\"entries\":[{\"key\":\"|Steve|a\",\"player\":\"Steve\","
                 + "\"missing\":" + modList("a") + "}]}}")).getFirst();
         assertEquals("issue.join.unknown", row.ruleId());
-        assertEquals("Steve can't join — a (pack sync mismatch)", row.message());
+        assertEquals("Steve can't join: a (pack sync mismatch)", row.message());
     }
 
     @Test
     void joinNamesAreFourAtMost() {
         IssuesLiveRecord row = raise(join(entry("missing_mod", "Steve", "a,b,c,d,e", "a,b,c,d,e", "", "")))
                 .getFirst();
-        assertEquals("Steve can't join — a, b, c, d (missing mods)", row.message());
+        assertEquals("Steve can't join: a, b, c, d (missing mods)", row.message());
     }
 
     @Test
@@ -338,7 +338,7 @@ class LiveRulesBatch4Test {
                 new DetectorSettings(true, true, true, true, false, true)).isEmpty());
     }
 
-    /** A17: 40 entries, 35 distinct mod sets. 30 rows, no repeats. */
+    /** 40 entries, 35 distinct mod sets. 30 rows, no repeats. */
     @Test
     void joinRowsAreDedupedBeforeTheCap() {
         List<String> es = new ArrayList<>();
@@ -350,7 +350,7 @@ class LiveRulesBatch4Test {
         assertEquals(30, rows.stream().map(IssuesLiveRecord::id).distinct().count());
     }
 
-    // ------------------------------------------------------------------ the ledger (A18, A26)
+    // the ledger (A18, A26)
 
     private static final String[][] CASES = {
         {"issue.external.oom", OOM, "issue.external.oom|2026-11-09T10:00:00Z", "EXTERNAL_KILL:oom", "warning"},

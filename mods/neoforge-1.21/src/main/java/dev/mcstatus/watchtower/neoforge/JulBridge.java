@@ -7,7 +7,7 @@ import java.util.logging.Logger;
 
 /**
  * Sends java.util.logging records from WatchTower code into the mod's own logger, so a library or a job that logs
- * through JUL shows up in the server log with the rest of WatchTower (R49 T5).
+ * through JUL shows up in the server log with the rest of WatchTower.
  */
 final class JulBridge {
 

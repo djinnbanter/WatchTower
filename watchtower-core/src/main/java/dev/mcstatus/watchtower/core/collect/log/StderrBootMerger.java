@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * CA-31 — read existing stderr log files into the boot timeline (no System.err hijack).
+ * Read existing stderr log files into the boot timeline (no System.err hijack).
  */
 public final class StderrBootMerger {
 

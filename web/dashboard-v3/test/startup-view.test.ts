@@ -242,7 +242,7 @@ test('stripped or empty startup_profile degrades calmly without throwing, NaN, u
   assertCleanCopy(noInputsView, 'undefined inputs');
 });
 
-// DeskStartup board fidelity (F2 Task 6). Numbers come from mock/routes/ops-cache.json startup_profile.
+// DeskStartup board fidelity. Numbers come from mock/routes/ops-cache.json startup_profile.
 test('board headline, subline and Change tile use the board wording', () => {
   const view = buildStartupView({ ops: mockOps }, 'UTC');
   assert.equal(view.headline, 'The last start took 142 s, 13 s over the usual 129 s, mostly datapack and loot loading.');
@@ -392,7 +392,7 @@ test('the boot checks strip only shows what needs a look: an unclean stop, mod e
   assert.equal(clean.showLastStop, false);
 });
 
-// Task 6.5: Startup has two tabs, "This start" and "Warnings (N)".
+// Startup has two tabs, "This start" and "Warnings (N)".
 import { startupTabs, startupViewParam } from '../src/pages/startup/view';
 
 test('startup view param: only warnings opens the second tab, anything else is This start', () => {

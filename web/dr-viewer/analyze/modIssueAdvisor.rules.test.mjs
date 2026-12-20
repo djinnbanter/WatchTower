@@ -1,4 +1,4 @@
-// R15b task 19: the DR viewer reads the advice.mod.* rules (spec 5.7). Twin of ModIssueAdvisorRulesTest.
+// The DR viewer reads the advice.mod.* rules. Twin of ModIssueAdvisorRulesTest.
 // sharedCases reads the same table as the Java test; the DR words stay what the DR viewer said at HEAD.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -125,7 +125,7 @@ test('sharedCases', () => {
   assert.ok(compared >= 15, `only ${compared} sentences compared`);
 });
 
-// Fix round 1: as Java AdviceRules.collect, a winner with no severity is accepted (read as info or low);
+// As Java AdviceRules.collect, a winner with no severity is accepted (read as info or low);
 // only a present word that is not a schema word blocks the family.
 test('winnerWithNoSeverityIsAccepted', () => {
   const book = withRule(builtin, 'advice.mod.corrupt', (r) => { delete r.result.severity; });

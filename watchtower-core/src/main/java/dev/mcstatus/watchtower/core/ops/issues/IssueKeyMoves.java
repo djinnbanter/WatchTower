@@ -13,7 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The R44 key moves, in one place. A join-clinic row used to be one row per player and mod set; it is now one row
+ * The key moves, in one place. A join-clinic row was one row per player and mod set; it is now one row
  * per kind and mod set, with the players kept on the row. A mod issue id used to end in a rank
  * ({@code MOD-create-3}); it is now {@code MOD-create}. This class builds the new keys and reads the old ones,
  * for the lifecycle (supersede), the one-time carry and the conf aliases.

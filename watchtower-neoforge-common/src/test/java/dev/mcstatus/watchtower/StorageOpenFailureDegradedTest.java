@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Spec Q1: once a server has moved to the database, an open that fails never goes back to JSON. */
+/** Once a server has moved to the database, an open that fails never goes back to JSON. */
 class StorageOpenFailureDegradedTest {
 
     @TempDir

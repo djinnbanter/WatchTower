@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit;
  * {@code watchtower-disk-writer}. Writes stay serialized so Watchtower never competes with
  * itself for the disk.
  *
- * <p>Not a {@code Jobs} job (D-52): its final drain runs after the jobs stop budget, with its own 10 s limit.
+ * <p>Not a {@code Jobs} job: its final drain runs after the jobs stop budget, with its own 10 s limit.
  * {@link #flush} waits for queued writes and keeps the writer; {@link #stop} drains and ends it, and later
  * {@link #submit}s are refused until {@link #start} (the next server start).
  */
@@ -58,7 +58,7 @@ public final class WatchtowerDiskWriter {
                 try {
                     task.run();
                 } catch (Exception e) {
-                    ModRuntime.logger().debug("Watchtower disk write failed ({}): {}", label, e.toString());
+                    ModRuntime.logger().debug("WatchTower disk write failed ({}): {}", label, e.toString());
                 }
             });
             return true;
@@ -146,7 +146,7 @@ public final class WatchtowerDiskWriter {
                 return null;
             }
             if (exec == null || exec.isShutdown()) {
-                // Threads come from the jobs adapter, but the writer is not registered with Jobs (D-52).
+                // Threads come from the jobs adapter, but the writer is not registered with Jobs.
                 exec = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<>(),
                         r -> JobExecutorFactory.real().newThread(THREAD_NAME, r).thread());
             }

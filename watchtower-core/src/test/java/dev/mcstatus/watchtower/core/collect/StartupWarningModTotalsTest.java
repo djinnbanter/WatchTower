@@ -13,7 +13,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * Beta.3 B2: the Startup page shows 24 sample lines, all of them Railways. The totals per mod are complete, so the page
+ * The Startup page shows 24 sample lines, all of them Railways. The totals per mod are complete, so the page
  * can say "289 warnings from 12 mods". The lines are the AMP server's boot of 14 Dec 2026.
  */
 class StartupWarningModTotalsTest {

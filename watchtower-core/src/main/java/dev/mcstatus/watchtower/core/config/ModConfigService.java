@@ -213,7 +213,7 @@ public final class ModConfigService {
         }
     }
 
-    /** One lock per config file: two Undos, or an Undo and a save, never interleave (R62 final review M10). */
+    /** One lock per config file: two Undos, or an Undo and a save, never interleave. */
     static Object lockFor(Path file) {
         return dev.mcstatus.watchtower.core.util.WatchtowerPathLocks.lockFor(file);
     }

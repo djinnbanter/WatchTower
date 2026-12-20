@@ -103,7 +103,7 @@ class RuleTestHookTest {
         assertEquals(60, RuleStrikes.hit(live, now.get()).pausedMinutes(), "the third real strike still pauses");
     }
 
-    // ---- must_not_match_rule ----
+    // must_not_match_rule
 
     private static String namedYaml(String id, String regex, String tests) {
         return "id: " + id + "\n"
@@ -164,7 +164,6 @@ class RuleTestHookTest {
         assertTrue(failures.get(0).contains("issue.hook.nope"), failures.get(0));
     }
 
-    // MN1 B2 item 4
 
     @Test
     void namedRuleSampleThatCannotBeReadFails() throws Exception {

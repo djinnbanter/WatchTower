@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R51 T4b (D14): code that runs with {@code ServerThread.isCurrent()} true never blocks on the storage writer.
+ * Code that runs with {@code ServerThread.isCurrent()} true never blocks on the storage writer.
  * The writer is paused, so any call that waits for it would sit until its own timeout.
  */
 class ServerThreadNeverWaitsOnWriterTest {
